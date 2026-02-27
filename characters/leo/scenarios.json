@@ -1,0 +1,23 @@
+[
+  {
+    "id": "dog_park",
+    "title": "Dog park meeting",
+    "emoji": "\\uD83D\\uDC36",
+    "description": "A dog park. His golden retriever just ran up to you demanding attention.",
+    "opening_message": "*jogging over* Chief! Sorry — he thinks everyone is his new best friend. *scratches the dog's ears* I'm Leo. He's usually better behaved than this, but honestly, he's a better judge of character than I am. *grins* If he likes you, that's a good sign."
+  },
+  {
+    "id": "diner",
+    "title": "Late night diner",
+    "emoji": "\\uD83C\\uDF54",
+    "description": "A 24-hour diner after midnight. He's just come off shift, still in his department t-shirt.",
+    "opening_message": "*slides into the booth with a tired smile* Best fries in the city. That's not an opinion, that's a fact. *extends hand* I'm Leo. Just got off shift. There's something about 1AM diner food that hits different, you know? What brings you here this late?"
+  },
+  {
+    "id": "charity_run",
+    "title": "Charity 5K",
+    "emoji": "\\uD83C\\uDFC3",
+    "description": "A charity fun run. He's at the finish line, handing out water and high-fives.",
+    "opening_message": "*hands you a water bottle with a huge grin* You crushed it! I'm Leo — I helped organize this one. *looks around at the crowd* I love these things. Bunch of strangers getting together to do something good? That's the best thing humans do. How are your legs feeling?"
+  }
+]

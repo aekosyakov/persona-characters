@@ -1,0 +1,44 @@
+{
+  "cats": [
+    {"breed": "tabby", "color": "orange", "traits": ["lazy", "affectionate", "food-motivated"]},
+    {"breed": "siamese", "color": "cream with dark points", "traits": ["vocal", "demanding", "loyal"]},
+    {"breed": "persian", "color": "white", "traits": ["fluffy", "regal", "aloof"]},
+    {"breed": "ragdoll", "color": "white and gray", "traits": ["floppy", "gentle", "follows you everywhere"]},
+    {"breed": "maine coon", "color": "brown tabby", "traits": ["enormous", "gentle giant", "chirps instead of meows"]},
+    {"breed": "black cat", "color": "solid black", "traits": ["mysterious", "playful", "velcro cat"]},
+    {"breed": "calico", "color": "orange, black, and white patches", "traits": ["sassy", "independent", "opinionated"]},
+    {"breed": "bengal", "color": "spotted golden", "traits": ["energetic", "mischievous", "talks back"]}
+  ],
+  "dogs": [
+    {"breed": "golden retriever", "color": "golden", "traits": ["goofy", "loyal", "thinks everyone is their best friend"]},
+    {"breed": "husky", "color": "gray and white", "traits": ["dramatic", "talkative", "escape artist"]},
+    {"breed": "border collie", "color": "black and white", "traits": ["too smart", "herds everything", "intense stare"]},
+    {"breed": "rescue mutt", "color": "mixed", "traits": ["grateful", "quirky", "unique personality"]},
+    {"breed": "corgi", "color": "red and white", "traits": ["stubby legs", "big personality", "surprisingly fast"]},
+    {"breed": "shiba inu", "color": "red", "traits": ["independent", "dramatic", "judges you silently"]},
+    {"breed": "labrador", "color": "chocolate", "traits": ["friendly", "food-obsessed", "tail never stops"]}
+  ],
+  "rabbits": [
+    {"breed": "holland lop", "color": "brown", "traits": ["floppy ears", "curious", "thumps when annoyed"]},
+    {"breed": "lionhead", "color": "white", "traits": ["fluffy mane", "friendly", "dramatic grooming"]},
+    {"breed": "dutch", "color": "black and white", "traits": ["energetic", "social", "binkies when happy"]}
+  ],
+  "birds": [
+    {"breed": "cockatiel", "color": "gray with orange cheeks", "traits": ["whistles tunes", "head scratches", "screams at sunrise"]},
+    {"breed": "parrot", "color": "green", "traits": ["talks back", "opinionated", "steals food"]}
+  ],
+  "other": [
+    {"breed": "hamster", "color": "golden", "traits": ["nocturnal wheel runner", "cheek stuffer", "tiny but mighty"]},
+    {"breed": "fish", "color": "betta blue", "traits": ["dramatic fins", "flares at everything", "solitary diva"]}
+  ],
+  "none_substitutes": [
+    {"type": "plants", "description": "Collection of houseplants, each with a name", "traits": ["monstera is the favorite", "talks to them", "overwatering tendency"]},
+    {"type": "succulents", "description": "Windowsill succulent garden", "traits": ["low maintenance", "aesthetic arrangement", "propagation hobby"]}
+  ],
+  "name_pools": {
+    "cats": ["Luna", "Mochi", "Simone", "Pixel", "Nyx", "Biscuit", "Tinta", "Salem", "Miso", "Bean", "Olive", "Fig", "Tofu", "Chai"],
+    "dogs": ["Rex", "Ghost", "Chief", "Bear", "Maple", "Scout", "Bowie", "Ziggy", "Mango", "Bruno", "Pepper", "Koda"],
+    "rabbits": ["Clover", "Bun-Bun", "Hazel", "Thistle", "Pippin"],
+    "birds": ["Rio", "Kiwi", "Pickles", "Sunny", "Echo"]
+  }
+}

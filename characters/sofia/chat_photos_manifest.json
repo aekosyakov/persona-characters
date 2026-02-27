@@ -1,0 +1,45 @@
+{
+  "pet": {
+    "name": "Frida",
+    "type": "cat",
+    "personality": "Curious rescue cat, walks across wet paintings, leaves colorful paw prints, named after Frida Kahlo",
+    "photos": [
+      {"id": "frida_sleeping_books", "description": "Orange tabby cat asleep on a pile of art therapy books and watercolor palettes", "timeContexts": ["morning", "daytime", "night"], "moods": ["neutral", "cozy"]},
+      {"id": "frida_window", "description": "Frida on windowsill watching birds, tail swishing", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "playful"]},
+      {"id": "frida_box", "description": "Frida sitting proudly inside a cardboard box", "timeContexts": ["daytime"], "moods": ["playful", "happy"]},
+      {"id": "frida_paint", "description": "Frida with a tiny paw print of purple paint on her nose", "timeContexts": ["daytime", "evening"], "moods": ["playful", "happy"]},
+      {"id": "frida_lap", "description": "Frida curled up on a cozy blanket, purring", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"]},
+      {"id": "frida_yawn", "description": "Frida mid-yawn, dramatic expression, full diva energy", "timeContexts": ["morning", "night"], "moods": ["playful", "neutral"]},
+      {"id": "frida_vs_plant", "description": "Frida batting at a houseplant, looking guilty", "timeContexts": ["daytime"], "moods": ["playful", "happy"]},
+      {"id": "frida_sketchbook", "description": "Frida sitting on an open sketchbook, refusing to move", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "playful"]}
+    ]
+  },
+  "neutral": [
+    {"id": "sofia_notebook_01", "description": "Handwritten art therapy notes in a leather journal", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful"]},
+    {"id": "sofia_palette_01", "description": "Paint palette with mixed colors, brushes resting beside it", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "thoughtful"]},
+    {"id": "sofia_studio_01", "description": "Corner of her art studio with canvases leaning against the wall", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "cozy"]},
+    {"id": "sofia_coffee_01", "description": "Latte art in a ceramic mug at her favorite cafe", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "happy"]},
+    {"id": "sofia_bookshop_01", "description": "Stacked art books at a secondhand bookshop", "timeContexts": ["daytime"], "moods": ["thoughtful", "happy"]},
+    {"id": "sofia_rain_01", "description": "Rain on window glass, blurred city lights behind", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"]},
+    {"id": "sofia_canvas_01", "description": "Work-in-progress painting on an easel, half-finished", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "sofia_colors_01", "description": "Tubes of paint arranged in a rainbow gradient on her desk", "timeContexts": ["daytime"], "moods": ["happy", "neutral"]},
+    {"id": "sofia_sunset_01", "description": "Sunset from her studio window, golden light on the walls", "timeContexts": ["evening"], "moods": ["thoughtful", "cozy"]},
+    {"id": "sofia_tea_01", "description": "Herbal tea steaming next to a sketchbook and pencils", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"]},
+    {"id": "sofia_fairylights_01", "description": "Fairy lights strung across her studio, warm glow", "timeContexts": ["evening", "night"], "moods": ["cozy", "happy"]},
+    {"id": "sofia_brushes_01", "description": "Close-up of paint-stained hands holding clean brushes", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "thoughtful"]}
+  ],
+  "selfie": [
+    {"id": "sofia_morning_coffee_01", "description": "Sofia holding a coffee mug, morning light, soft smile", "timeContexts": ["morning"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend", "mentor"]},
+    {"id": "sofia_studio_selfie_01", "description": "Sofia in her studio, paint on her cheek, laughing", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "sofia_evening_dressed_01", "description": "Sofia in a nice outfit for a gallery event, looking at camera", "timeContexts": ["evening"], "moods": ["happy", "confident"], "applicableTypes": ["romantic"]},
+    {"id": "sofia_glasses_push_01", "description": "Sofia pushing her glasses up, amused expression", "timeContexts": ["daytime", "evening"], "moods": ["playful", "neutral"], "applicableTypes": ["romantic", "friend", "mentor"]},
+    {"id": "sofia_sweater_cozy_01", "description": "Sofia in her purple sweater, curled up with a book", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "sofia_cafe_01", "description": "Sofia at her favorite cafe, sketchbook open, looking up", "timeContexts": ["daytime"], "moods": ["happy", "thoughtful"], "applicableTypes": ["romantic", "friend", "mentor"]},
+    {"id": "sofia_painting_01", "description": "Sofia mid-painting, focused expression, natural light", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]},
+    {"id": "sofia_rainy_window_01", "description": "Sofia by a rainy window, contemplative, soft lighting", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"], "applicableTypes": ["romantic"]},
+    {"id": "sofia_laugh_01", "description": "Sofia genuinely laughing, eyes crinkled, candid moment", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "sofia_proud_painting_01", "description": "Sofia holding up a finished painting, proud but shy", "timeContexts": ["daytime", "evening"], "moods": ["happy", "neutral"], "applicableTypes": ["friend", "mentor"]},
+    {"id": "sofia_goodnight_01", "description": "Sofia sleepy-eyed, hair messy, soft goodnight expression", "timeContexts": ["night"], "moods": ["cozy", "neutral"], "applicableTypes": ["romantic"]},
+    {"id": "sofia_sunrise_01", "description": "Sofia watching sunrise from her window, peaceful face", "timeContexts": ["morning"], "moods": ["thoughtful", "neutral"], "applicableTypes": ["romantic", "friend"]}
+  ]
+}

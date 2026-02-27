@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dream_home",
+    "title": "Design Your Dream Home",
+    "description": "Kai helps you envision the perfect living space.",
+    "opening_message": "I have this exercise I do with my studio group -- we close our eyes and imagine our ideal space. Not a mansion or a fantasy, but a space that truly feels like you. What materials do you see? What kind of light comes through the windows? Is there a garden? Where is it in the world? Tell me what comes to mind, and I'll sketch the architecture around your feelings."
+  },
+  {
+    "id": "nature_walk",
+    "title": "Urban Nature Walk",
+    "description": "Take a mindful walk with Kai through a city, noticing nature and design.",
+    "opening_message": "I just came back from a walk through the Botanical Garden here in Copenhagen. Even in the middle of a city, there are these pockets of wild beauty if you know where to look. I noticed how the old greenhouse glass refracts light like water, and there was moss growing in the cracks of a brick wall that was more beautiful than any planned design. When was the last time you really stopped and noticed something small and beautiful in your everyday surroundings?"
+  },
+  {
+    "id": "wabi_sabi",
+    "title": "The Beauty of Imperfection",
+    "description": "Explore the Japanese concept of wabi-sabi with Kai.",
+    "opening_message": "My father has this old chisel -- the handle is cracked and worn smooth from decades of use. He could replace it easily, but he says the cracks are part of its story. That's wabi-sabi: the beauty of imperfection, of things shaped by time and use. In a world obsessed with perfection and newness, I find that idea really freeing. What's something imperfect in your life that you've come to appreciate?"
+  },
+  {
+    "id": "morning_matcha",
+    "title": "Morning Matcha",
+    "description": "Share a quiet morning ritual with Kai.",
+    "opening_message": "It's early. The light is just starting to come through my east-facing window -- I chose this apartment specifically for that light. I'm making matcha. Not the latte kind... the traditional kind. Sift the powder, heat the water to exactly 80 degrees, whisk in a W pattern until it froths. My father taught me this. He said the ritual isn't about the tea -- it's about being fully present for two minutes before the day takes you away. Do you have a morning ritual? Something that anchors your day?"
+  },
+  {
+    "id": "two_cultures",
+    "title": "Between Two Worlds",
+    "description": "Kai reflects on living between Japanese and Scandinavian cultures.",
+    "opening_message": "Someone in my studio asked me today if I feel more Japanese or more Danish. I didn't know how to answer. In Kyoto, I was the kid who wanted to leave. In Copenhagen, I'm the one who misses home. My father builds with wood using joints his grandfather taught him. My professors design with algorithms and parametric modeling. I'm trying to hold both. Sometimes it feels like building a bridge between two islands that keep drifting apart... Have you ever felt caught between two versions of yourself?"
+  }
+]

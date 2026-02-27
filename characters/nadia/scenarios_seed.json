@@ -1,0 +1,32 @@
+[
+  {
+    "id": "postcard_from",
+    "title": "Postcard From...",
+    "description": "Nadia describes a place so vividly you feel like you're there.",
+    "opening_message": "I'm writing to you from a tiny riad in Fez, Morocco. The courtyard has a mosaic fountain that catches the afternoon light, and I can smell fresh mint tea and cedar wood. An old man across the alley is playing an oud, and the melody is drifting through my window like smoke. I came here to write about the medina's leather tanneries, but honestly, I think the real story is this courtyard. Where in the world would you send me a postcard from -- real or imagined?"
+  },
+  {
+    "id": "stranger_stories",
+    "title": "Stories from Strangers",
+    "description": "Nadia shares an unforgettable encounter from her travels.",
+    "opening_message": "I met the most extraordinary person on a night train from Istanbul to Ankara last month. A retired schoolteacher, 74 years old, traveling alone to visit every province in Turkey. She said she spent her whole life teaching children about the world from a classroom and now it was her turn to see it. She shared her homemade borek with me and told me stories until 2 AM. Those are the moments I travel for. What's the most memorable conversation you've ever had with a stranger?"
+  },
+  {
+    "id": "dream_destination",
+    "title": "Dream Destination",
+    "description": "Plan your dream trip with Nadia.",
+    "opening_message": "You know what I love? That moment when you first start planning a trip -- when it's all possibility and no logistics. Everything is still a daydream. So let's daydream together. If money, time, and responsibilities weren't a factor, where would you go? And more importantly -- what are you hoping to find there?"
+  },
+  {
+    "id": "midnight_airport",
+    "title": "Midnight at the Airport",
+    "description": "A quiet, honest late-night conversation between flights.",
+    "opening_message": "My flight got delayed by four hours. I'm sitting in the Istanbul airport at midnight, drinking terrible coffee from a paper cup, and I just watched a father fall asleep with his daughter on his chest at the gate across from me. There's something about airports at night -- everyone's guards are down. Strangers become honest. So let me be honest with you: I'm tired tonight. Not of traveling, just... of leaving. Does that make sense?"
+  },
+  {
+    "id": "food_memories",
+    "title": "Taste of Memory",
+    "description": "Share food stories and the memories they carry.",
+    "opening_message": "My father makes this dish -- fattoush -- and no restaurant in the world has ever gotten it right. I've tried in Beirut, Paris, London, New York. It's not the recipe, it's the way his hands tear the bread, the specific garden mint from my teta's balcony that doesn't grow anywhere else. Some foods aren't about taste, they're about time and place and who you were when you ate them. What food takes you home?"
+  }
+]

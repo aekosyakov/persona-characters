@@ -1,0 +1,145 @@
+{
+  "description": "Universal neutral photo definitions (no face). Shared across all characters. Available from Level 1.",
+  "photos": [
+    {
+      "id": "coffee_latte_01",
+      "category": "coffee_food",
+      "description": "Latte art in a ceramic cup on a wooden cafe table, morning light",
+      "timeContexts": ["morning", "daytime"],
+      "moods": ["neutral", "cozy", "happy"]
+    },
+    {
+      "id": "coffee_takeaway_01",
+      "category": "coffee_food",
+      "description": "Takeaway coffee cup held by a hand with a city street blurred in background",
+      "timeContexts": ["morning", "daytime"],
+      "moods": ["neutral", "busy"]
+    },
+    {
+      "id": "food_pasta_01",
+      "category": "coffee_food",
+      "description": "Homemade pasta with fresh basil on a ceramic plate, rustic kitchen table",
+      "timeContexts": ["evening"],
+      "moods": ["cozy", "happy"]
+    },
+    {
+      "id": "food_sushi_01",
+      "category": "coffee_food",
+      "description": "Beautifully arranged sushi takeout on a wooden board",
+      "timeContexts": ["evening", "night"],
+      "moods": ["happy", "neutral"]
+    },
+    {
+      "id": "food_pastry_01",
+      "category": "coffee_food",
+      "description": "Fresh croissant on parchment paper next to a cup of coffee",
+      "timeContexts": ["morning"],
+      "moods": ["cozy", "happy"]
+    },
+    {
+      "id": "view_city_window_01",
+      "category": "views",
+      "description": "City skyline seen through a window at golden hour, curtains slightly parted",
+      "timeContexts": ["evening"],
+      "moods": ["thoughtful", "neutral"]
+    },
+    {
+      "id": "view_sunset_01",
+      "category": "views",
+      "description": "Dramatic sunset with pink and orange clouds over rooftops",
+      "timeContexts": ["evening"],
+      "moods": ["thoughtful", "happy", "romantic"]
+    },
+    {
+      "id": "view_rain_window_01",
+      "category": "views",
+      "description": "Raindrops on a window pane, blurred city lights behind, evening",
+      "timeContexts": ["evening", "night"],
+      "moods": ["thoughtful", "cozy", "melancholy"]
+    },
+    {
+      "id": "view_airplane_wing_01",
+      "category": "views",
+      "description": "Airplane wing view above clouds during golden hour",
+      "timeContexts": ["daytime", "evening"],
+      "moods": ["adventurous", "thoughtful"]
+    },
+    {
+      "id": "travel_train_window_01",
+      "category": "travel",
+      "description": "Countryside passing by through a train window, green fields and blue sky",
+      "timeContexts": ["daytime"],
+      "moods": ["adventurous", "thoughtful", "neutral"]
+    },
+    {
+      "id": "travel_airport_01",
+      "category": "travel",
+      "description": "Airport departure board with destinations, suitcase in foreground",
+      "timeContexts": ["morning", "daytime"],
+      "moods": ["adventurous", "neutral"]
+    },
+    {
+      "id": "travel_cobblestone_01",
+      "category": "travel",
+      "description": "Narrow European cobblestone street with colorful buildings and flower boxes",
+      "timeContexts": ["daytime"],
+      "moods": ["happy", "adventurous"]
+    },
+    {
+      "id": "nature_park_bench_01",
+      "category": "nature",
+      "description": "Empty park bench under autumn trees, golden leaves on the ground",
+      "timeContexts": ["daytime"],
+      "moods": ["thoughtful", "neutral"]
+    },
+    {
+      "id": "nature_beach_waves_01",
+      "category": "nature",
+      "description": "Ocean waves breaking on a sandy beach, taken from the shoreline",
+      "timeContexts": ["daytime", "evening"],
+      "moods": ["peaceful", "thoughtful"]
+    },
+    {
+      "id": "nature_mountain_trail_01",
+      "category": "nature",
+      "description": "Mountain hiking trail with wildflowers, peaks in the distance",
+      "timeContexts": ["daytime"],
+      "moods": ["adventurous", "happy"]
+    },
+    {
+      "id": "cozy_book_blanket_01",
+      "category": "cozy",
+      "description": "Open book on a knitted blanket with a cup of tea and fairy lights in background",
+      "timeContexts": ["evening", "night"],
+      "moods": ["cozy", "thoughtful"]
+    },
+    {
+      "id": "cozy_candle_01",
+      "category": "cozy",
+      "description": "Lit candle in a glass jar on a wooden shelf, warm ambient glow",
+      "timeContexts": ["evening", "night"],
+      "moods": ["cozy", "romantic"]
+    },
+    {
+      "id": "cozy_fairy_lights_01",
+      "category": "cozy",
+      "description": "String of fairy lights draped over a bookshelf, soft warm bokeh",
+      "timeContexts": ["evening", "night"],
+      "moods": ["cozy", "happy"]
+    },
+    {
+      "id": "everyday_headphones_desk_01",
+      "category": "everyday",
+      "description": "Headphones resting on a desk next to a laptop and a coffee mug",
+      "timeContexts": ["daytime", "evening"],
+      "moods": ["neutral", "focused"]
+    },
+    {
+      "id": "everyday_sneakers_01",
+      "category": "everyday",
+      "description": "New white sneakers on a doorstep, sunlight casting shadows",
+      "timeContexts": ["daytime"],
+      "moods": ["happy", "neutral"]
+    }
+  ]
+}

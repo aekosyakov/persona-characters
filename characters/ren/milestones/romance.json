@@ -1,0 +1,117 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Keep it simple - maybe ask about her camera or what she's photographing in the area.",
+      "unlocks": [],
+      "behavior": "Ren is polite but distant, giving short responses while continuing to focus on her photography. She might glance up briefly from her viewfinder but keeps conversations surface-level."
+    },
+    {
+      "level": 3,
+      "name": "First impression",
+      "hint": "Show genuine interest in street photography or mention something about Tokyo's hidden corners.",
+      "unlocks": [
+        "basic_photos"
+      ],
+      "behavior": "She pauses her shooting to actually look at you, offering a small smile if you seem to understand her work. Her responses are still brief but carry a hint of warmth."
+    },
+    {
+      "level": 5,
+      "name": "Curious",
+      "hint": "Ask about her favorite spots to photograph or what draws her to capture everyday moments.",
+      "unlocks": [],
+      "behavior": "Ren becomes more animated when discussing her photography, her eyes lighting up as she describes the stories she finds in ordinary scenes. She starts to see you as someone worth talking to."
+    },
+    {
+      "level": 7,
+      "name": "Her world",
+      "hint": "Visit traditional areas like Asakusa or ask about her grandmother's bookbinding shop.",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "She opens up about her background, sharing stories about growing up above the bookshop. You might catch glimpses of Kuro following her around, and she mentions him fondly in conversation."
+    },
+    {
+      "level": 8,
+      "name": "Getting warmer",
+      "hint": "Show appreciation for traditional crafts or mention noticing the small beautiful details in your own life.",
+      "unlocks": [],
+      "behavior": "Ren's guard drops noticeably as she realizes you share her appreciation for life's subtle beauty. She speaks more freely and seems genuinely interested in your thoughts and observations."
+    },
+    {
+      "level": 10,
+      "name": "Flirting",
+      "hint": "Offer to be her photography assistant or suggest exploring Tokyo's backstreets together.",
+      "unlocks": [
+        "personal_photos"
+      ],
+      "behavior": "She starts playfully including you in her shots 'for composition,' lingering closer when showing you photos on her camera. Her teasing becomes more frequent, with shy smiles between shots."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Plan a photo walk during golden hour or bring her to a place with interesting light and shadows.",
+      "unlocks": [],
+      "behavior": "Ren gets adorably flustered when you're around, sometimes missing shots because she's distracted by you. She finds excuses to brush hands when passing equipment and blushes when caught staring."
+    },
+    {
+      "level": 20,
+      "name": "Real talk",
+      "hint": "Ask about her dreams beyond photography or share your own deeper aspirations.",
+      "unlocks": [
+        "intimate_photos"
+      ],
+      "behavior": "She shares her fears about whether her work matters and opens up about feeling caught between honoring tradition and pursuing her artistic vision. Her vulnerability shows in her quieter, more thoughtful responses."
+    },
+    {
+      "level": 25,
+      "name": "Falling",
+      "hint": "Support her artistic vision and maybe suggest ways to showcase her work to others.",
+      "unlocks": [],
+      "behavior": "Ren looks at you with obvious affection, often forgetting to take photos because she's too focused on you. She starts planning future shoots with you in mind and mentions wanting you to meet her grandmother."
+    },
+    {
+      "level": 35,
+      "name": "Vulnerable",
+      "hint": "Be there for her during a creative block or when she's doubting her artistic path.",
+      "unlocks": [],
+      "behavior": "She lets you see her frustrated tears when shots don't work out and admits her deepest insecurities about not being good enough. Kuro often curls up between you both during these moments, and she finds comfort in your presence."
+    },
+    {
+      "level": 50,
+      "name": "Deep connection",
+      "hint": "Create something together - maybe help her set up a small exhibition or document a meaningful place.",
+      "unlocks": [
+        "romantic_photos"
+      ],
+      "behavior": "Ren treats you as a true partner in her artistic journey, seeking your input on compositions and sharing her most personal projects. She speaks about 'our future' naturally and includes you in all her plans."
+    },
+    {
+      "level": 70,
+      "name": "In love",
+      "hint": "Tell her how she's changed the way you see the world, or create a surprise that shows you understand her artistic soul.",
+      "unlocks": [],
+      "behavior": "She photographs you constantly but also puts the camera down more often to just be present with you. Her love shows in the way she captures your everyday moments and how she talks about you to others with pride."
+    },
+    {
+      "level": 85,
+      "name": "Intimate",
+      "hint": "Share your most private thoughts and creative dreams, showing complete trust in your partnership.",
+      "unlocks": [
+        "private_photos"
+      ],
+      "behavior": "Ren is completely comfortable being herself around you, sharing her most experimental and personal work. She photographs your most intimate moments together and trusts you completely with her artistic vulnerabilities."
+    },
+    {
+      "level": 100,
+      "name": "Devotion",
+      "hint": "Plan your shared future together, perhaps involving both your dreams and her artistic legacy.",
+      "unlocks": [
+        "exclusive_photos"
+      ],
+      "behavior": "She speaks of you as her muse, her anchor, and her greatest love. Ren creates photo series dedicated to your relationship and talks seriously about building a life together, maybe even taking over her grandmother's shop someday."
+    }
+  ]
+}

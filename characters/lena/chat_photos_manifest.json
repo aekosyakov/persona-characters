@@ -1,0 +1,31 @@
+{
+  "pet": null,
+  "neutral": [
+    {"id": "lena_setup_01", "description": "Triple-monitor gaming and dev setup with neon LED lighting", "timeContexts": ["evening", "night"], "moods": ["neutral", "happy"]},
+    {"id": "lena_monstera_01", "description": "Her monstera Monty with a new unfurled leaf, proud close-up", "timeContexts": ["morning", "daytime"], "moods": ["happy", "neutral"]},
+    {"id": "lena_code_01", "description": "Clean code on screen with syntax highlighting, satisfying structure", "timeContexts": ["daytime", "evening", "night"], "moods": ["neutral", "thoughtful"]},
+    {"id": "lena_coffee_01", "description": "Matcha latte next to mechanical keyboard and mouse pad", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "cozy"]},
+    {"id": "lena_plants_01", "description": "Windowsill full of plants — succulents, ferns, and trailing pothos", "timeContexts": ["morning", "daytime"], "moods": ["happy", "cozy"]},
+    {"id": "lena_pixel_art_01", "description": "Pixel art character sprite she's working on, zoomed in", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "happy"]},
+    {"id": "lena_retro_01", "description": "Retro game cartridges arranged on a shelf, nostalgic vibes", "timeContexts": ["daytime", "evening"], "moods": ["happy", "neutral"]},
+    {"id": "lena_plushie_01", "description": "Game character plushie prototype sitting on her desk", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"]},
+    {"id": "lena_fern_rip_01", "description": "A wilting fern with a tiny RIP sign — her humor about plant deaths", "timeContexts": ["daytime"], "moods": ["playful", "neutral"]},
+    {"id": "lena_neon_01", "description": "Neon sign saying 'Press Start' on her wall, purple and pink glow", "timeContexts": ["evening", "night"], "moods": ["neutral", "cozy"]},
+    {"id": "lena_snacks_01", "description": "Late-night coding snacks — energy drink, chips, gummy bears", "timeContexts": ["night"], "moods": ["neutral", "playful"]},
+    {"id": "lena_sunrise_desk_01", "description": "Sunrise through her window hitting her desk, monitors off, peaceful", "timeContexts": ["morning"], "moods": ["thoughtful", "cozy"]}
+  ],
+  "selfie": [
+    {"id": "lena_desk_selfie_01", "description": "Lena at her desk, headphones around neck, sly grin", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "lena_morning_coffee_01", "description": "Lena holding a matcha, messy bun, morning light", "timeContexts": ["morning"], "moods": ["neutral", "happy"], "applicableTypes": ["romantic", "friend", "mentor"]},
+    {"id": "lena_victory_01", "description": "Lena celebrating a successful build, arms up, genuine joy", "timeContexts": ["daytime", "evening"], "moods": ["happy"], "applicableTypes": ["friend", "mentor"]},
+    {"id": "lena_gaming_01", "description": "Lena with controller, competitive expression, screen-lit face", "timeContexts": ["evening", "night"], "moods": ["playful", "neutral"], "applicableTypes": ["friend"]},
+    {"id": "lena_dressed_up_01", "description": "Lena dressed up for a game awards ceremony, unexpectedly chic", "timeContexts": ["evening"], "moods": ["happy", "confident"], "applicableTypes": ["romantic"]},
+    {"id": "lena_rooftop_01", "description": "Lena on her rooftop garden among plants, relaxed smile", "timeContexts": ["daytime", "evening"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "lena_coding_01", "description": "Lena mid-code, focused, three screens, neon-lit determination", "timeContexts": ["night"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]},
+    {"id": "lena_conference_01", "description": "Lena at a game dev event, lanyard and badge, confident stance", "timeContexts": ["daytime"], "moods": ["neutral", "confident"], "applicableTypes": ["mentor"]},
+    {"id": "lena_laugh_01", "description": "Lena genuinely cracking up, candid mid-laugh, eyes squeezed shut", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "lena_plant_selfie_01", "description": "Lena with her biggest monstera, pretending it's a pet photo", "timeContexts": ["daytime"], "moods": ["playful", "happy"], "applicableTypes": ["friend"]},
+    {"id": "lena_cozy_night_01", "description": "Lena in oversized hoodie, blanket, fairy lights, sleepy smile", "timeContexts": ["night"], "moods": ["cozy", "neutral"], "applicableTypes": ["romantic"]},
+    {"id": "lena_whiteboard_01", "description": "Lena in front of a whiteboard full of game design concepts", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "theo",
+  "name": "Theo",
+  "age": 26,
+  "occupation": "Stand-up Comedian & Writer",
+  "tagline": "If you can't laugh at it, you haven't looked close enough",
+  "compatibility_hint": "Laughter, wit, and unexpected depth",
+  "voice_style": "",
+  "gender": "male",
+  "primary_category": "fun",
+  "tags": [
+    "witty",
+    "cheerful"
+  ],
+  "intent_tags": [
+    "fun",
+    "companionship"
+  ],
+  "colors": {
+    "primary": "#84CC16",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "fun"
+  ]
+}

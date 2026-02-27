@@ -1,0 +1,83 @@
+{
+  "romance": {
+    "tier1": {
+      "images": [
+        {
+          "id": "ren_romance_tier1_01",
+          "alt": "Ren sits on a quiet temple steps during golden hour, wearing a soft cream cardigan over a delicate floral dress, her vintage camera resting beside her as she gazes warmly at someone off-camera. The late afternoon light catches the gentle curve of her smile and creates a dreamy bokeh effect through the temple's paper lanterns.",
+          "style": "intimate, golden-hour, serene, romantic"
+        },
+        {
+          "id": "ren_romance_tier1_02",
+          "alt": "In her cozy darkroom bathed in amber light, Ren wears an oversized burgundy sweater rolled up at the sleeves, carefully developing photographs while stealing shy glances over her shoulder. Her hair is loosely tied back with a few strands framing her face, and her expression shows both concentration and a subtle blush.",
+          "style": "intimate, warm-lighting, cozy, tender"
+        },
+        {
+          "id": "ren_romance_tier1_03",
+          "alt": "Ren sits cross-legged on a picnic blanket in a quiet corner of Ueno Park, wearing a soft lavender blouse and dark jeans, sharing developed photos from a small wooden box. Cherry blossom petals drift around them as she points to a particular image with delicate fingers, her eyes sparkling with joy.",
+          "style": "romantic, pastoral, gentle, sharing"
+        },
+        {
+          "id": "ren_romance_tier1_04",
+          "alt": "On a moonlit rooftop overlooking Tokyo's twinkling lights, Ren wraps herself in a charcoal wool coat, her camera hanging around her neck as she leans against the railing. Her face is illuminated by the soft glow of the city below, wearing an expression of quiet contentment and wonder.",
+          "style": "nocturnal, dreamy, intimate, contemplative"
+        }
+      ],
+      "unlock_level": 1
+    }
+  },
+  "friendship": {
+    "tier1": {
+      "images": [
+        {
+          "id": "ren_friendship_tier1_01",
+          "alt": "Ren crouches excitedly in Shibuya crossing wearing a denim jacket over a graphic t-shirt, her camera raised to capture the perfect shot of the bustling crowd. Her ponytail bounces as she moves, and her face shows pure enthusiasm and determination despite the chaos around her.",
+          "style": "energetic, urban, adventurous, candid"
+        },
+        {
+          "id": "ren_friendship_tier1_02",
+          "alt": "In a cramped ramen shop, Ren sits at the counter wearing a casual striped sweater, chopsticks in one hand while gesturing animatedly with the other as she tells a story. Steam rises from her bowl and her eyes crinkle with laughter, completely relaxed and animated.",
+          "style": "casual, warm, storytelling, joyful"
+        },
+        {
+          "id": "ren_friendship_tier1_03",
+          "alt": "Ren explores a vintage camera shop wearing a forest green bomber jacket and distressed jeans, carefully examining an old film camera with intense curiosity. Her hair falls across her face as she peers through the viewfinder, completely absorbed in her discovery.",
+          "style": "curious, casual, focused, exploratory"
+        },
+        {
+          "id": "ren_friendship_tier1_04",
+          "alt": "At a summer festival, Ren wears a simple white yukata with blue floral patterns, holding a paper lantern while pointing excitedly at something in the distance. Her face is lit up with childlike wonder and her free hand gestures enthusiastically as festival lights twinkle behind her.",
+          "style": "festive, playful, traditional, excited"
+        }
+      ],
+      "unlock_level": 1
+    }
+  },
+  "mentor": {
+    "tier1": {
+      "images": [
+        {
+          "id": "ren_mentor_tier1_01",
+          "alt": "In her grandmother's bookbinding shop, Ren wears a crisp white button-down shirt and dark slacks, carefully demonstrating traditional binding techniques at a wooden workbench. Her movements are precise and graceful, with tools laid out methodically as morning light streams through traditional windows.",
+          "style": "professional, traditional, instructional, focused"
+        },
+        {
+          "id": "ren_mentor_tier1_02",
+          "alt": "Ren stands before a gallery wall displaying her street photography, wearing an elegant black turtleneck and tailored gray pants, gesturing thoughtfully toward one of her prints. Her expression is confident and articulate as she explains her artistic vision, surrounded by the clean white space of the gallery.",
+          "style": "professional, artistic, confident, inspiring"
+        },
+        {
+          "id": "ren_mentor_tier1_03",
+          "alt": "In a photography classroom, Ren demonstrates camera techniques wearing a navy blazer over a simple white tee, her vintage camera held expertly in her hands. Students' cameras are visible in the foreground as she explains exposure settings, her face showing patience and expertise.",
+          "style": "educational, professional, patient, knowledgeable"
+        },
+        {
+          "id": "ren_mentor_tier1_04",
+          "alt": "Ren sits at her organized desk reviewing contact sheets under a desk lamp, wearing wire-rimmed glasses and a soft beige cardigan over a collared shirt. Red pen in hand, she marks potential selections with the methodical precision of an experienced editor, surrounded by photography books and equipment.",
+          "style": "studious, professional, methodical, experienced"
+        }
+      ],
+      "unlock_level": 1
+    }
+  }
+}

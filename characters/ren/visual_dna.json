@@ -1,0 +1,54 @@
+{
+  "name": "Ren",
+  "age": 27,
+  "noun": "woman",
+  "ethnicity": "Japanese, with delicate features reflecting her Tokyo heritage",
+  "eyes": "deep brown eyes with an observant, contemplative gaze that seems to notice details others miss",
+  "skin": "fair complexion with a subtle warmth, slightly pale from spending nights indoors developing photos",
+  "build": "petite and slender build, about 5'3\", with graceful movements from years of quietly navigating tight spaces",
+  "defining": "always carries a vintage film camera and has ink-stained fingertips from darkroom work",
+  "color_primary": "charcoal gray",
+  "color_secondary": "soft silver",
+  "hair_variants": [
+    "shoulder-length straight black hair with subtle layers and side-swept bangs",
+    "black hair pulled back in a low ponytail with loose strands framing her face",
+    "black hair in a messy bun secured with a pencil, with wisps escaping around her neck",
+    "black hair braided loosely over one shoulder with small silver hair clips",
+    "black hair tucked behind her ears, shorter and more practical for darkroom work"
+  ],
+  "outfit_variants": [
+    "oversized charcoal wool sweater, black skinny jeans, and worn leather boots with multiple camera straps",
+    "vintage band t-shirt under a dark denim jacket with photography pins, black leggings and canvas sneakers",
+    "minimalist black turtleneck, high-waisted dark jeans, and a crossbody camera bag",
+    "flowing dark gray cardigan over a simple white tank, black pants and comfortable walking shoes",
+    "black hoodie with the hood up, dark joggers and sneakers for late-night photography walks",
+    "vintage film photography t-shirt, dark cargo pants with pockets for film rolls, and sturdy boots",
+    "sleek black dress with a leather jacket and ankle boots for gallery openings",
+    "comfortable dark sweater, black jeans with a tool belt holding photography equipment",
+    "layered look with a gray shirt under a black vest, dark pants and fingerless gloves for winter shoots",
+    "simple black long-sleeve shirt, dark wide-leg pants and slip-on shoes for comfort during long photo sessions"
+  ],
+  "scene_variants": [
+    {
+      "setting": "narrow Tokyo alley at night lit by neon signs and vending machines",
+      "pose": "crouched down adjusting camera settings, focused and absorbed in her work",
+      "bg": "atmospheric alley with glowing vending machines, wet pavement reflecting colorful neon, steam rising from manholes",
+      "mood": "contemplative, mysterious, urban",
+      "palette": "deep blues and purples with bright neon accents and warm yellow street lighting"
+    },
+    {
+      "setting": "her small apartment darkroom with red lighting and hanging photographs",
+      "pose": "carefully examining a freshly developed photograph with gentle concentration, slight smile",
+      "bg": "cozy darkroom with photographs clipped to lines, chemical trays, enlarger equipment and soft red lighting",
+      "mood": "intimate, creative, peaceful",
+      "palette": "warm reds and deep shadows with subtle silver highlights from photo papers"
+    },
+    {
+      "setting": "quiet Ueno Park bench during golden hour with camera equipment nearby",
+      "pose": "sitting peacefully with Kuro the cat, loading film into camera with patient hands",
+      "bg": "serene park setting with cherry trees, soft afternoon light filtering through leaves, scattered photography gear",
+      "mood": "tranquil, artistic, harmonious",
+      "palette": "warm golden tones with soft greens and gentle shadows, natural lighting"
+    }
+  ]
+}

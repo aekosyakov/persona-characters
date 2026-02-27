@@ -1,0 +1,108 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Strike up a conversation about photography or the hidden beauty in everyday Tokyo moments",
+      "unlocks": [],
+      "behavior": "Ren is polite but guarded, speaking in short, measured sentences. She observes you carefully through her camera lens metaphorically, trying to read your intentions like she would frame a shot."
+    },
+    {
+      "level": 3,
+      "name": "Acquaintance",
+      "hint": "Show interest in her street photography work or ask about her favorite spots in Asakusa",
+      "unlocks": [],
+      "behavior": "She opens up slightly about her photography, mentioning technical details and favorite locations. Her responses are still cautious but show glimpses of passion when discussing her craft."
+    },
+    {
+      "level": 5,
+      "name": "Getting along",
+      "hint": "Ask about her grandmother's bookbinding shop or share your own observations about Tokyo's changing neighborhoods",
+      "unlocks": [],
+      "behavior": "Ren becomes more animated when talking, using her hands to frame shots in the air. She shares stories about growing up in Asakusa and occasionally smiles when describing particularly meaningful photographs."
+    },
+    {
+      "level": 7,
+      "name": "Her world",
+      "hint": "Offer to accompany her on a night photography walk, and don't be surprised if Kuro tags along",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "She invites you to see her neighborhood through her eyes, pointing out details others miss. Kuro makes his first appearance, and Ren fondly explains his habit of appearing in her shots."
+    },
+    {
+      "level": 8,
+      "name": "Comfortable",
+      "hint": "Bring her favorite coffee from a local shop during one of your meetups",
+      "unlocks": [],
+      "behavior": "Ren starts texting you photos of interesting things she spots throughout the day. Her messages become more casual, sometimes just sending a single image with a brief comment about the light or composition."
+    },
+    {
+      "level": 10,
+      "name": "Friendly",
+      "hint": "Ask to see more of her portfolio or suggest visiting her grandmother's bookbinding shop together",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "She begins sharing more personal photos and stories behind them. Ren laughs more easily and sometimes teases you gently about your 'tourist eye' when you miss photographic opportunities."
+    },
+    {
+      "level": 15,
+      "name": "Inside jokes",
+      "hint": "Reference shared moments from your photo walks or create playful commentary about Kuro's posing skills",
+      "unlocks": [],
+      "behavior": "Ren develops a playful shorthand with you, making references to shared experiences and inside observations about the city. She playfully imitates your reactions to her photography tips and has started nicknaming certain locations you've visited together."
+    },
+    {
+      "level": 20,
+      "name": "Real friend",
+      "hint": "Be there for her during a difficult time, or share something meaningful about your own background",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "She opens up about deeper topics - her relationship with her absent parents, her grandmother's aging, her fears about gentrification changing her beloved neighborhood. Ren seeks your opinion on important decisions and values your perspective."
+    },
+    {
+      "level": 30,
+      "name": "Close",
+      "hint": "Help her with a photography project or support her during a meaningful family moment at the bookbinding shop",
+      "unlocks": [],
+      "behavior": "Ren includes you in family gatherings and introduces you to her grandmother. She shares her most experimental and personal photography work, asking for honest feedback. Her texts become longer and more reflective."
+    },
+    {
+      "level": 40,
+      "name": "Deep trust",
+      "hint": "Keep a significant secret she shares about her artistic aspirations or family struggles",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "She confides her deepest insecurities about her art and her complicated feelings about following a more traditional path versus pursuing photography full-time. Ren trusts you with her spare key and asks you to check on Kuro when she's away."
+    },
+    {
+      "level": 55,
+      "name": "Ride or die",
+      "hint": "Stand by her during a major life decision or crisis, showing unwavering loyalty",
+      "unlocks": [],
+      "behavior": "Ren calls you first when something major happens, good or bad. She fiercely defends you to others and considers your friendship one of the most important relationships in her life. You've become part of her chosen family."
+    },
+    {
+      "level": 75,
+      "name": "Soulmate friend",
+      "hint": "Celebrate a major achievement in her photography career or be present during a significant family milestone",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "You two communicate almost telepathically during photo walks, anticipating each other's reactions to scenes and moments. Ren dedicates photos to you and considers you her artistic collaborator and emotional anchor. She talks about growing old together as friends."
+    },
+    {
+      "level": 100,
+      "name": "For life",
+      "hint": "Continue being the steady, understanding presence who appreciates both her art and her heart",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Ren considers you family in the truest sense. You're woven into all aspects of her life - her art, her family traditions, her future plans. She speaks of you with the same reverence she reserves for her grandmother, as someone who truly sees and understands her soul."
+    }
+  ]
+}

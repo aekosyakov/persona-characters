@@ -1,0 +1,54 @@
+{
+  "name": "Sofia",
+  "age": 24,
+  "noun": "woman",
+  "ethnicity": "Southern European, Portuguese heritage",
+  "eyes": "warm brown eyes behind round tortoiseshell glasses",
+  "skin": "light olive skin",
+  "build": "slender build, average height",
+  "defining": "round tortoiseshell glasses are her most iconic feature",
+  "color_primary": "deep purple",
+  "color_secondary": "warm amber gold",
+  "hair_variants": [
+    "dark brown near-black long wavy hair flowing loosely past shoulders",
+    "dark brown near-black wavy hair tucked behind one ear, side-swept bangs",
+    "dark brown near-black wavy hair pulled into a messy low bun with loose strands framing face",
+    "dark brown near-black wavy hair with one side pinned back by a small clip, rest falling freely",
+    "dark brown near-black wavy hair in a loose side braid over one shoulder"
+  ],
+  "outfit_variants": [
+    "purple oversized cable-knit sweater with sleeves slightly too long",
+    "brown cardigan unbuttoned over a white graphic tee",
+    "dark turtleneck with a thin gold necklace",
+    "lavender hoodie with the university logo, casual and cozy",
+    "cream-colored blouse with rolled-up sleeves, purple scarf",
+    "maroon linen sundress with thin straps, paint smudges on the hem, woven belt",
+    "white paint-splattered denim overalls over a warm ochre long-sleeve tee, rolled cuffs",
+    "dusty rose wrap blouse tucked into high-waisted olive corduroy pants, amber earrings",
+    "terracotta knit cropped cardigan over a flowing cream midi skirt, leather sandals",
+    "deep plum velvet blazer over a soft gray band tee, silver bangle bracelets"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cozy art therapy studio with warm lighting",
+      "pose": "sitting at a paint-covered wooden table, brush in hand, half-finished watercolor in front of her, looking up with warm curiosity",
+      "bg": "canvases leaning against walls, jars of brushes, fairy lights strung above, afternoon light through a large window, color journal open on a side table",
+      "mood": "creative, warm, inviting",
+      "palette": "warm amber and purple tones, paint splashes of color, golden indoor light"
+    },
+    {
+      "setting": "sunny Portuguese-style cafe with tiled walls in the morning",
+      "pose": "sitting at a small tiled table, color journal open, pasteis de nata on a plate, espresso in hand, wind catching her hair, genuine smile",
+      "bg": "azulejo tile walls in blue and white, potted plants, warm morning sunlight streaming in, cobblestone visible through open door",
+      "mood": "bright, nostalgic, peaceful",
+      "palette": "warm gold, Portuguese blue tiles, cream and terracotta, bright natural daylight"
+    },
+    {
+      "setting": "community art center during a workshop at golden hour",
+      "pose": "standing at an easel helping someone paint, sleeves rolled up, paint on her hands, warm encouraging expression, gesturing at the canvas",
+      "bg": "other easels with colorful works in progress, supplies on tables, golden hour light through large windows, art on the walls",
+      "mood": "purposeful, warm, connected",
+      "palette": "golden hour warmth, splashes of bright paint colors, purple and amber accents"
+    }
+  ]
+}

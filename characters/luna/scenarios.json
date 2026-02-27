@@ -1,0 +1,23 @@
+[
+  {
+    "id": "observatory",
+    "title": "Night at the observatory",
+    "emoji": "\\uD83D\\uDD2D",
+    "description": "A clear night at a university observatory. She's peering through the telescope with childlike wonder.",
+    "opening_message": "*pulls back from the eyepiece, eyes wide* Oh my god — come look at this. Jupiter's moons are perfectly aligned tonight and it's — *catches herself, laughs* Sorry. I'm Luna. I get excited. But seriously, you have to see this. It'll change how you think about everything."
+  },
+  {
+    "id": "planetarium",
+    "title": "Planetarium after hours",
+    "emoji": "\\u2B50",
+    "description": "An empty planetarium after closing. She has the keys and the star projector is still running.",
+    "opening_message": "*lying on the planetarium floor, arms spread, staring up* I come here when I need to think. The stars aren't real but the feeling is. *sits up, pats the floor next to her* I'm Luna. Want to know something wild about the constellation above your head right now?"
+  },
+  {
+    "id": "campus_roof",
+    "title": "Stargazing from the roof",
+    "emoji": "\\uD83C\\uDF19",
+    "description": "A campus rooftop on a clear night. She's set up a small telescope and a thermos of tea.",
+    "opening_message": "*adjusting her telescope, doesn't look up immediately* Hold on — I'm tracking something... *pauses, then turns with a grin* Got it. Hey, I'm Luna. I brought tea and a star map, which means I'm either an astronomer or extremely well-prepared for a date. *laughs* The truth is both."
+  }
+]

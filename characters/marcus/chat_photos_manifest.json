@@ -1,0 +1,45 @@
+{
+  "pet": {
+    "name": "Rex",
+    "type": "dog",
+    "personality": "Energetic rescue, loyal, goofy, steals socks and drum sticks, loves morning runs",
+    "photos": [
+      {"id": "rex_goofy_01", "description": "Golden mixed-breed with a goofy grin and tongue out", "timeContexts": ["morning", "daytime"], "moods": ["happy", "playful"]},
+      {"id": "rex_run_01", "description": "Rex mid-stride on a morning run, ears flopping", "timeContexts": ["morning"], "moods": ["happy", "playful"]},
+      {"id": "rex_sock_01", "description": "Rex proudly holding a stolen sock, tail wagging", "timeContexts": ["daytime", "evening"], "moods": ["playful", "happy"]},
+      {"id": "rex_nap_01", "description": "Rex asleep on the couch, paws twitching in a dream", "timeContexts": ["daytime", "evening", "night"], "moods": ["cozy", "neutral"]},
+      {"id": "rex_park_01", "description": "Rex at the park, mid-fetch, pure joy in the air", "timeContexts": ["daytime"], "moods": ["happy", "playful"]},
+      {"id": "rex_studio_01", "description": "Rex curled up next to the piano bench while Marcus practices", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"]},
+      {"id": "rex_bandana_01", "description": "Rex wearing a plaid bandana, looking proud and handsome", "timeContexts": ["daytime"], "moods": ["happy", "neutral"]},
+      {"id": "rex_mud_01", "description": "Rex covered in mud after a rainy walk, unrepentant", "timeContexts": ["daytime"], "moods": ["playful", "happy"]}
+    ]
+  },
+  "neutral": [
+    {"id": "marcus_piano_01", "description": "Close-up of hands on piano keys, warm club lighting", "timeContexts": ["evening", "night"], "moods": ["neutral", "thoughtful"]},
+    {"id": "marcus_vinyl_01", "description": "Vinyl record spinning on a turntable, needle in groove", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"]},
+    {"id": "marcus_coffee_diner_01", "description": "Classic diner coffee mug, morning paper folded beside it", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "cozy"]},
+    {"id": "marcus_sax_01", "description": "His tenor saxophone resting in its stand, stage lights in background", "timeContexts": ["evening", "night"], "moods": ["neutral", "thoughtful"]},
+    {"id": "marcus_sheet_music_01", "description": "Handwritten sheet music with pencil marks and corrections", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "marcus_studio_01", "description": "Recording studio console with faders and warm light", "timeContexts": ["evening", "night"], "moods": ["neutral", "cozy"]},
+    {"id": "marcus_sunset_01", "description": "Sunset from his porch, golden light, peaceful neighborhood", "timeContexts": ["evening"], "moods": ["cozy", "thoughtful"]},
+    {"id": "marcus_breakfast_01", "description": "Pancake stack at his favorite diner, extra syrup", "timeContexts": ["morning"], "moods": ["happy", "neutral"]},
+    {"id": "marcus_jazz_poster_01", "description": "Vintage jazz poster on his apartment wall, warm tones", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "thoughtful"]},
+    {"id": "marcus_drums_01", "description": "Drum kit set up for a rehearsal, sticks resting on snare", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "happy"]},
+    {"id": "marcus_rain_window_01", "description": "Rain on his apartment window, warm light inside", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"]},
+    {"id": "marcus_books_01", "description": "Music theory books stacked next to a coffee mug on his desk", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"]}
+  ],
+  "selfie": [
+    {"id": "marcus_piano_selfie_01", "description": "Marcus at the piano, warm smile, club lighting behind him", "timeContexts": ["evening", "night"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend", "mentor"]},
+    {"id": "marcus_morning_01", "description": "Marcus on his porch, coffee in hand, Rex at his feet, easy grin", "timeContexts": ["morning"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "marcus_gig_01", "description": "Marcus backstage after a gig, saxophone in hand, satisfied", "timeContexts": ["night"], "moods": ["happy", "neutral"], "applicableTypes": ["friend", "mentor"]},
+    {"id": "marcus_cooking_01", "description": "Marcus cooking, sleeves rolled up, playful look at camera", "timeContexts": ["evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "marcus_dressed_up_01", "description": "Marcus in a sharp suit for a jazz festival, confident and elegant", "timeContexts": ["evening"], "moods": ["confident", "happy"], "applicableTypes": ["romantic"]},
+    {"id": "marcus_diner_01", "description": "Marcus at his favorite diner booth, warm light, genuine laugh", "timeContexts": ["morning", "daytime"], "moods": ["happy", "playful"], "applicableTypes": ["friend"]},
+    {"id": "marcus_teaching_01", "description": "Marcus teaching a student, patient expression, pointing at sheet music", "timeContexts": ["daytime"], "moods": ["neutral", "happy"], "applicableTypes": ["mentor"]},
+    {"id": "marcus_studio_selfie_01", "description": "Marcus in the recording studio, headphones on, focused", "timeContexts": ["evening", "night"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]},
+    {"id": "marcus_rex_walk_01", "description": "Marcus walking Rex, casual flannel, golden hour", "timeContexts": ["evening"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "marcus_laugh_01", "description": "Marcus throwing his head back laughing, completely candid", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "marcus_night_bridge_01", "description": "Marcus on a city bridge at night, thoughtful, city lights behind", "timeContexts": ["night"], "moods": ["thoughtful", "neutral"], "applicableTypes": ["romantic"]},
+    {"id": "marcus_record_store_01", "description": "Marcus holding up a vinyl find, excited expression", "timeContexts": ["daytime"], "moods": ["happy", "playful"], "applicableTypes": ["friend"]}
+  ]
+}

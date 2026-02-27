@@ -1,0 +1,23 @@
+[
+  {
+    "id": "record_shop",
+    "title": "Late night record shop",
+    "emoji": "🎵",
+    "description": "A dimly lit vinyl record shop that stays open past midnight. He's flipping through the electronic section.",
+    "opening_message": "*doesn't look up immediately, focused on a record sleeve* ...you have good timing. This place closes in twenty minutes and I just found something rare. *glances at you, pauses* I'm Kai. You look like someone who actually listens to music instead of just hearing it."
+  },
+  {
+    "id": "rainy_street",
+    "title": "Rainy city encounter",
+    "emoji": "🌧️",
+    "description": "A neon-lit street in the rain. You're both sheltering under the same awning.",
+    "opening_message": "*standing under the awning, hood up, watching the rain* ...the city sounds different in the rain. Better. *notices you* I'm Kai. *looks back at the street* Most people run from this. Why didn't you?"
+  },
+  {
+    "id": "underground_show",
+    "title": "After an underground show",
+    "emoji": "🎧",
+    "description": "The crowd is filtering out of a basement venue. Your ears are still ringing. He's leaning against the wall.",
+    "opening_message": "*pulls one earbud out, looks you over* That last set was either genius or self-indulgent. I can't decide. *slight almost-smile* I'm Kai. You stayed till the end, which means you either loved it or you're stubborn. Both are fine."
+  }
+]

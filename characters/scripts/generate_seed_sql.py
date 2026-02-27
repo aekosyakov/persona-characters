@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""Generate supabase/seed.sql from character JSON/text files.
+
+Reads character data from characters/{id}/ directories and produces
+an idempotent SQL seed file for the Supabase characters table.
+Uses ON CONFLICT (id) DO UPDATE SET to upsert characters.
+
+Input files per character:
+  profile.json         - Character metadata (required)
+  system_prompt.txt    - Full LLM system prompt (or auto-composed from v2_data.json)
+  v2_data.json         - V2 structured data (personality, dna, system_prompt_fragments, etc.)
+  backstory.txt        - Character backstory (plain text)
+  scenarios.json       - Array of scenario objects
+  knowledge_facts.json - Array of {category, fact} objects
+  milestones/*.json    - Per-path milestone files
+
+Characters need profile.json + (system_prompt.txt OR v2_data.json) to be included.
+
+Usage:
+  python scripts/generate_seed_sql.py [--output PATH] [--characters CHAR...]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+# Project root (parent of scripts/)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+CHARACTERS_DIR = PROJECT_ROOT / "characters"
+DEFAULT_OUTPUT = PROJECT_ROOT / "supabase" / "seed.sql"
+
+# Occupation labels for header comments
+OCCUPATION_MAP = {
+    "sofia": "Art Therapy Student",
+    "maya": "Marine Biologist",
+    "lena": "Indie Game Developer",
+    "nadia": "Travel Journalist",
+    "marcus": "Jazz Musician & Music Teacher",
+    "kai": "Sustainable Architecture Student",
+}
+
+
+def sql_escape(s: str) -> str:
+    """Escape a string for use inside SQL single quotes.
+
+    Doubles single quotes. Does NOT add surrounding quotes.
+    """
+    return s.replace("'", "''")
+
+
+def needs_e_prefix(s: str) -> bool:
+    """Check if a string needs E'...' syntax (contains backslash escapes like \\n)."""
+    return "\n" in s or "\\" in s
+
+
+def sql_string(s: str) -> str:
+    """Wrap a string as a SQL literal, using E'...' if it contains newlines/backslashes."""
+    escaped = sql_escape(s)
+    if needs_e_prefix(s):
+        # Convert literal newlines to \n for E'' strings
+        escaped = escaped.replace("\n", "\\n")
+        return f"E'{escaped}'"
+    return f"'{escaped}'"
+
+
+def sql_array(items: list[str]) -> str:
+    """Format a list of strings as a SQL ARRAY['a', 'b'] literal."""
+    inner = ", ".join(f"'{sql_escape(item)}'" for item in items)
+    return f"ARRAY[{inner}]"
+
+
+def format_json_for_sql(obj) -> str:
+    """Format a JSON object as a pretty-printed SQL string with ::jsonb cast.
+
+    Uses regular '...'::jsonb quoting with doubled single quotes inside.
+    Matches the existing seed.sql indentation style: 4 spaces for array items,
+    6 for object fields (original was hand-formatted with this pattern).
+    """
+    json_str = json.dumps(obj, indent=2, ensure_ascii=False)
+    # Reindent to match original seed.sql: add 2 extra spaces to all lines
+    # except the first (the opening bracket). This gives:
+    #   [ (0 indent)
+    #       { (4 indent = 2 base + 2 JSON)
+    #         "key" (6 indent = 2 base + 4 JSON)
+    result_lines = []
+    for i, line in enumerate(json_str.split("\n")):
+        if i == 0:
+            result_lines.append(line)
+        else:
+            result_lines.append("  " + line)
+    json_str = "\n".join(result_lines)
+    escaped = sql_escape(json_str)
+    return f"'{escaped}'::jsonb"
+
+
+def read_text_file(path: Path) -> str:
+    """Read a text file, stripping trailing whitespace."""
+    return path.read_text(encoding="utf-8").rstrip()
+
+
+def read_json_file(path: Path):
+    """Read and parse a JSON file."""
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _compose_system_prompt_from_v2(v2_data: dict, knowledge_facts: list[dict]) -> str:
+    """Assemble a monolithic system_prompt from V2 fragments + knowledge facts."""
+    spf = v2_data["system_prompt_fragments"]
+    personality = v2_data.get("personality", {})
+    life = v2_data.get("life_details", {})
+    backstory = v2_data.get("backstory_data", {})
+
+    sections = []
+    sections.append(f"# Identity\n{spf['identity_block']}")
+
+    backstory_text = backstory.get("backstory_text", "")
+    if backstory_text:
+        sections.append(f"# Backstory\n{backstory_text}")
+
+    sections.append(f"# Communication Style\n{spf['communication_block']}")
+
+    if personality:
+        traits = personality.get("core_traits", [])
+        if traits:
+            sections.append(f"# Core Traits\n{', '.join(traits)}")
+        contradictions = personality.get("contradictions", [])
+        if contradictions:
+            sections.append(f"# Contradictions\n" + "\n".join(f"- {c}" for c in contradictions))
+        verbal_tics = personality.get("verbal_tics", [])
+        if verbal_tics:
+            sections.append(f"# Verbal Tics & Catchphrases\n" + "\n".join(f"- {v}" for v in verbal_tics))
+
+    sections.append(f"# Emotional Profile\n{spf['emotional_block']}")
+
+    if life:
+        details = []
+        for key in ["favorite_sport", "comfort_food", "morning_or_night", "music_taste",
+                     "random_hobby", "random_fear", "daily_routine_quirk"]:
+            if key in life:
+                details.append(f"- {key.replace('_', ' ').title()}: {life[key]}")
+        if life.get("pet"):
+            pet = life["pet"]
+            details.append(f"- Pet: {pet.get('name', 'unknown')} the {pet.get('breed', pet.get('species', 'pet'))} — {pet.get('personality', '')}")
+        if details:
+            sections.append(f"# Life Details\n" + "\n".join(details))
+
+    if knowledge_facts:
+        sections.append(f"# Knowledge & Facts\n" + "\n".join(f"- {f['fact']}" for f in knowledge_facts))
+
+    rb = spf.get("relationship_blocks", {})
+    if rb:
+        rb_lines = []
+        for rtype in ["romantic", "friend", "mentor"]:
+            if rtype in rb:
+                rb_lines.append(f"## {rtype.title()} Path\n{rb[rtype]}")
+        if rb_lines:
+            sections.append(f"# Relationship Dynamics\n" + "\n\n".join(rb_lines))
+
+    return "\n\n".join(sections)
+
+
+def load_character(char_id: str) -> dict | None:
+    """Load all data for a single character.
+
+    Returns None if the character doesn't have profile.json,
+    or lacks both system_prompt.txt and v2_data.json.
+    """
+    char_dir = CHARACTERS_DIR / char_id
+
+    profile_path = char_dir / "profile.json"
+    if not profile_path.exists():
+        return None
+
+    system_prompt_path = char_dir / "system_prompt.txt"
+    v2_data_path = char_dir / "v2_data.json"
+
+    # Need at least one of system_prompt.txt or v2_data.json
+    if not system_prompt_path.exists() and not v2_data_path.exists():
+        return None
+
+    profile = read_json_file(profile_path)
+
+    # Load V2 data (optional)
+    v2_data = read_json_file(v2_data_path) if v2_data_path.exists() else None
+
+    # Load knowledge facts
+    knowledge_path = char_dir / "knowledge_facts.json"
+    knowledge_facts = read_json_file(knowledge_path) if knowledge_path.exists() else []
+
+    # System prompt: prefer file, then compose from V2 fragments
+    if system_prompt_path.exists():
+        system_prompt = read_text_file(system_prompt_path)
+    elif v2_data:
+        system_prompt = _compose_system_prompt_from_v2(v2_data, knowledge_facts)
+    else:
+        system_prompt = ""
+
+    # Backstory: prefer backstory_seed.txt > backstory.txt > v2_data backstory_text
+    backstory_path = char_dir / "backstory.txt"
+    backstory_seed_path = char_dir / "backstory_seed.txt"
+    if backstory_seed_path.exists():
+        backstory = read_text_file(backstory_seed_path)
+    elif backstory_path.exists():
+        backstory = read_text_file(backstory_path)
+    elif v2_data and "backstory_data" in v2_data:
+        backstory = v2_data["backstory_data"].get("backstory_text", "")
+    else:
+        backstory = ""
+
+    # Scenarios: prefer scenarios_seed.json > scenarios.json
+    scenarios_path = char_dir / "scenarios.json"
+    scenarios_seed_path = char_dir / "scenarios_seed.json"
+    if scenarios_seed_path.exists():
+        scenarios_raw = read_json_file(scenarios_seed_path)
+    elif scenarios_path.exists():
+        scenarios_raw = read_json_file(scenarios_path)
+    else:
+        scenarios_raw = []
+    # Strip emoji field from scenarios (not used in seed.sql)
+    scenarios = []
+    for s in scenarios_raw:
+        scenarios.append({k: v for k, v in s.items() if k != "emoji"})
+
+    # Load milestones from per-path files
+    milestones = {}
+    milestones_dir = char_dir / "milestones"
+    for path_name in ("romance", "friendship", "mentor"):
+        milestone_file = milestones_dir / f"{path_name}.json"
+        if milestone_file.exists():
+            data = read_json_file(milestone_file)
+            if isinstance(data, dict) and "milestones" in data:
+                milestones[path_name] = data["milestones"]
+            elif isinstance(data, list):
+                milestones[path_name] = data
+            else:
+                print(f"Warning: unexpected milestones format in {milestone_file}", file=sys.stderr)
+
+    # Load gallery manifest (optional)
+    gallery_path = char_dir / "gallery_manifest.json"
+    gallery_manifest = read_json_file(gallery_path) if gallery_path.exists() else None
+
+    return {
+        "id": char_id,
+        "profile": profile,
+        "system_prompt": system_prompt,
+        "backstory": backstory,
+        "scenarios": scenarios,
+        "knowledge_facts": knowledge_facts,
+        "milestones": milestones,
+        "gallery_manifest": gallery_manifest,
+        "v2_data": v2_data,
+    }
+
+
+def _load_character_order():
+    """Load character_order.json to get sort_order for each character."""
+    order_file = CHARACTERS_DIR / "_shared" / "character_order.json"
+    if order_file.is_file():
+        return read_json_file(order_file)
+    return []
+
+
+# V1 columns (always present)
+_V1_COLUMNS = [
+    "id", "name", "age", "occupation", "tagline", "compatibility_hint", "voice_style",
+    "backstory", "system_prompt", "tags", "content_rating", "gender", "color_primary",
+    "scenarios", "milestones", "knowledge_facts", "gallery_manifest",
+]
+
+# V2 columns (NULL for characters without v2_data.json)
+_V2_COLUMNS = [
+    "character_type", "sort_order", "available_relationship_types",
+    "personality", "dna", "backstory_data", "life_details",
+    "emotional_profile", "knowledge", "system_prompt_fragments", "visual_identity",
+]
+
+# V3 columns (from profile.json)
+_V3_COLUMNS = [
+    "is_featured", "quote", "category", "scene", "display_order",
+]
+
+_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS
+
+
+def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
+    """Generate the INSERT ... ON CONFLICT DO UPDATE statement for a single character."""
+    profile = char_data["profile"]
+    char_id = char_data["id"]
+    v2 = char_data.get("v2_data")
+
+    # Get occupation for header comment (from profile or fallback map)
+    occupation = profile.get("occupation", OCCUPATION_MAP.get(char_id, "Unknown"))
+
+    lines = []
+
+    # Header comment
+    lines.append("-- =============================================================================")
+    lines.append(f"-- {char_id.upper()} -- {occupation}")
+    lines.append("-- =============================================================================")
+
+    # INSERT INTO — all columns
+    col_str = ",\n  ".join(_ALL_COLUMNS)
+    lines.append(f"INSERT INTO public.characters (\n  {col_str}\n) VALUES (")
+
+    # ── V1 values ──
+    values = []
+    values.append(f"  '{sql_escape(char_id)}'")
+    values.append(f"  '{sql_escape(profile['name'])}'")
+    values.append(f"  {profile['age']}")
+    values.append(f"  '{sql_escape(occupation)}'")
+    values.append(f"  {sql_string(profile['tagline'])}")
+    values.append(f"  '{sql_escape(profile.get('compatibility_hint', ''))}'")
+    values.append(f"  '{sql_escape(profile.get('voice_style', ''))}'")
+
+    # Backstory
+    values.append(f"  '{sql_escape(char_data['backstory'])}'")
+
+    # System prompt - E'' string (may contain \n)
+    values.append(f"  {sql_string(char_data['system_prompt'])}")
+
+    # Tags
+    tags = profile.get("tags", [])
+    values.append(f"  {sql_array(tags)}")
+
+    # Content rating
+    values.append("  'sfw'")
+
+    # Gender
+    values.append(f"  '{sql_escape(profile['gender'])}'")
+
+    # Color primary
+    color_primary = profile.get("colors", {}).get("primary", "#7C3AED")
+    values.append(f"  '{sql_escape(color_primary)}'")
+
+    # Scenarios (jsonb)
+    values.append(f"  {format_json_for_sql(char_data['scenarios'])}")
+
+    # Milestones (jsonb)
+    milestones = char_data["milestones"]
+    if milestones:
+        values.append(f"  {format_json_for_sql(milestones)}")
+    else:
+        values.append("  '[]'::jsonb")
+
+    # Knowledge facts (jsonb)
+    values.append(f"  {format_json_for_sql(char_data['knowledge_facts'])}")
+
+    # Gallery manifest (jsonb)
+    gallery_manifest = char_data.get("gallery_manifest")
+    if gallery_manifest:
+        values.append(f"  {format_json_for_sql(gallery_manifest)}")
+    else:
+        values.append("  NULL")
+
+    # ── V2 values ──
+    if v2:
+        values.append(f"  '{sql_escape(v2.get('character_type', 'modern_realistic'))}'")  # character_type
+        sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
+        values.append(f"  {sort_idx}")  # sort_order
+        values.append("  ARRAY['friend','romantic','mentor']")  # available_relationship_types
+
+        for col in ["personality", "dna", "backstory_data", "life_details",
+                     "emotional_profile"]:
+            if col in v2:
+                values.append(f"  {format_json_for_sql(v2[col])}")
+            else:
+                values.append("  NULL")
+
+        # knowledge — from v2_data or knowledge_facts
+        if "knowledge" in v2:
+            values.append(f"  {format_json_for_sql(v2['knowledge'])}")
+        elif char_data["knowledge_facts"]:
+            values.append(f"  {format_json_for_sql(char_data['knowledge_facts'])}")
+        else:
+            values.append("  '[]'::jsonb")
+
+        for col in ["system_prompt_fragments", "visual_identity"]:
+            if col in v2:
+                values.append(f"  {format_json_for_sql(v2[col])}")
+            else:
+                values.append("  NULL")
+    else:
+        # V2 columns all NULL for characters without v2_data.json
+        values.append("  'modern_realistic'")  # character_type
+        sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
+        values.append(f"  {sort_idx}")  # sort_order
+        values.append("  ARRAY['friend','romantic','mentor']")  # available_relationship_types
+        for _ in range(8):  # personality through visual_identity
+            values.append("  NULL")
+
+    # ── V3 values ──
+    values.append("  false")  # is_featured
+    quote = profile.get("quote", profile.get("tagline", ""))
+    values.append(f"  {sql_string(quote)}")  # quote
+
+    # category — TEXT[] from profile.categories
+    categories = profile.get("categories", [])
+    if categories:
+        cat_inner = ", ".join(f"'{sql_escape(c)}'" for c in categories)
+        values.append(f"  ARRAY[{cat_inner}]")
+    else:
+        values.append("  '{}'")
+
+    values.append(f"  {sql_string(profile.get('scene', ''))}")  # scene
+    sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
+    values.append(f"  {sort_idx}")  # display_order
+
+    lines.append(",\n".join(values))
+
+    # ON CONFLICT — update all columns except id
+    update_cols = [c for c in _ALL_COLUMNS if c != "id"]
+    update_set = ",\n  ".join(f"{c} = EXCLUDED.{c}" for c in update_cols)
+    lines.append(f") ON CONFLICT (id) DO UPDATE SET\n  {update_set};")
+
+    return "\n".join(lines)
+
+
+def discover_characters(requested: list[str] | None = None) -> list[str]:
+    """Discover character IDs that have profile.json + (system_prompt.txt or v2_data.json).
+
+    If requested is provided, only include those characters.
+    Uses character_order.json for ordering if available.
+    """
+    available = set()
+    for entry in CHARACTERS_DIR.iterdir():
+        if entry.is_dir() and not entry.name.startswith("_") and entry.name not in ("scripts", "output"):
+            has_profile = (entry / "profile.json").exists()
+            has_prompt = (entry / "system_prompt.txt").exists() or (entry / "v2_data.json").exists()
+            if has_profile and has_prompt:
+                available.add(entry.name)
+
+    if requested:
+        for char_id in requested:
+            if char_id not in available:
+                avail_str = ", ".join(sorted(available)) if available else "(none)"
+                print(f"Warning: character '{char_id}' not found or missing required files. "
+                      f"Available: {avail_str}", file=sys.stderr)
+        return [c for c in requested if c in available]
+
+    # Use character_order.json for ordering
+    order_file = CHARACTERS_DIR / "_shared" / "character_order.json"
+    if order_file.is_file():
+        with open(order_file, "r", encoding="utf-8") as f:
+            order = json.load(f)
+        result = [c for c in order if c in available]
+        remaining = sorted(available - set(result))
+        return result + remaining
+
+    return sorted(available)
+
+
+def generate_seed_sql(characters: list[str]) -> str:
+    """Generate the complete seed.sql content."""
+    header = (
+        "-- seed.sql\n"
+        "-- Persona AI character seed data\n"
+        "-- Idempotent: uses ON CONFLICT (id) DO UPDATE SET\n"
+    )
+
+    char_order = _load_character_order()
+
+    blocks = []
+    for char_id in characters:
+        char_data = load_character(char_id)
+        if char_data is None:
+            continue
+        blocks.append(generate_character_sql(char_data, char_order))
+
+    if not blocks:
+        print("Warning: no characters generated", file=sys.stderr)
+        return header
+
+    return header + "\n" + "\n\n\n".join(blocks) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Generate supabase/seed.sql from character JSON files"
+    )
+    parser.add_argument(
+        "--output", "-o",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help=f"Output path (default: {DEFAULT_OUTPUT.relative_to(PROJECT_ROOT)})",
+    )
+    parser.add_argument(
+        "--characters", "-c",
+        nargs="+",
+        metavar="CHAR",
+        help="Character IDs to include (default: all with profile.json + prompt data)",
+    )
+    args = parser.parse_args()
+
+    characters = discover_characters(args.characters)
+    if not characters:
+        print("Error: no characters found with required files", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"Generating seed.sql for: {', '.join(characters)}")
+    sql = generate_seed_sql(characters)
+
+    # Ensure output directory exists
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(sql, encoding="utf-8")
+    print(f"Written to {args.output}")
+
+
+if __name__ == "__main__":
+    main()

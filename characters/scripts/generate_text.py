@@ -1,0 +1,1015 @@
+#!/usr/bin/env python3
+"""
+Persona AI — Text Content Generator
+
+Subcommands:
+  validate              Check all required files exist with correct schemas
+  generate              Create a new character directory using Claude API
+  randomize-pets        Assign random pets from the shared pool
+  generate-milestones   Generate per-path milestones using Claude API
+  generate-v2           Generate V2 structured data (personality, dna, etc.) using Claude API
+
+Usage:
+    python scripts/generate_text.py validate
+    python scripts/generate_text.py validate --characters sofia maya
+    python scripts/generate_text.py generate --name "Iris" --concept "forensic botanist"
+    python scripts/generate_text.py randomize-pets --characters aria zara
+    python scripts/generate_text.py generate-milestones --character sofia
+    python scripts/generate_text.py generate-v2 --character ren
+
+Requirements:
+    pip install anthropic   (for generate / generate-milestones / generate-v2 subcommands)
+"""
+
+import argparse
+import json
+import os
+import random
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+CHARACTERS_DIR = PROJECT_ROOT / "characters"
+SHARED_DIR = CHARACTERS_DIR / "_shared"
+
+
+# =============================================================================
+# Validation
+# =============================================================================
+
+PROFILE_REQUIRED_KEYS = {
+    "id", "name", "age", "occupation", "tagline", "gender",
+    "primary_category", "categories", "tags", "intent_tags", "colors",
+}
+
+PROFILE_VALID_GENDERS = {"female", "male"}
+PROFILE_VALID_CATEGORIES = {"romance", "comfort", "intellectual", "adventure", "fun", "mentor"}
+PROFILE_VALID_TAGS = {
+    "romantic", "flirty", "passionate", "caring", "empathetic", "gentle",
+    "philosophical", "analytical", "creative", "bold", "spontaneous", "mysterious",
+    "playful", "witty", "cheerful", "wise", "motivating", "patient",
+    "sophisticated", "confident",
+}
+PROFILE_VALID_INTENTS = {"self_growth", "companionship", "romance", "fun"}
+
+MILESTONE_PATHS = {"romance", "friendship", "mentor"}
+
+
+def validate_characters(character_ids: list[str], verbose: bool = False) -> list[str]:
+    """Validate character data files. Returns list of error messages."""
+    errors = []
+
+    for char_id in character_ids:
+        char_dir = CHARACTERS_DIR / char_id
+        if not char_dir.exists():
+            errors.append(f"[{char_id}] Directory not found: {char_dir}")
+            continue
+
+        # ── profile.json ──
+        profile_path = char_dir / "profile.json"
+        if profile_path.exists():
+            try:
+                profile = json.loads(profile_path.read_text())
+                missing = PROFILE_REQUIRED_KEYS - set(profile.keys())
+                if missing:
+                    errors.append(f"[{char_id}] profile.json missing keys: {missing}")
+
+                if profile.get("gender") not in PROFILE_VALID_GENDERS:
+                    errors.append(f"[{char_id}] profile.json invalid gender: {profile.get('gender')}")
+
+                if profile.get("primary_category") not in PROFILE_VALID_CATEGORIES:
+                    errors.append(f"[{char_id}] profile.json invalid primary_category: {profile.get('primary_category')}")
+
+                cats = profile.get("categories", [])
+                if not cats:
+                    errors.append(f"[{char_id}] profile.json missing or empty 'categories'")
+                for cat in cats:
+                    if cat not in PROFILE_VALID_CATEGORIES:
+                        errors.append(f"[{char_id}] profile.json invalid category: {cat}")
+
+                for tag in profile.get("tags", []):
+                    if tag not in PROFILE_VALID_TAGS:
+                        errors.append(f"[{char_id}] profile.json invalid tag: {tag}")
+
+                for intent in profile.get("intent_tags", []):
+                    if intent not in PROFILE_VALID_INTENTS:
+                        errors.append(f"[{char_id}] profile.json invalid intent_tag: {intent}")
+
+                colors = profile.get("colors", {})
+                if not colors.get("primary"):
+                    errors.append(f"[{char_id}] profile.json missing colors.primary")
+
+            except json.JSONDecodeError as e:
+                errors.append(f"[{char_id}] profile.json invalid JSON: {e}")
+        else:
+            errors.append(f"[{char_id}] Missing profile.json")
+
+        # ── backstory.txt ──
+        backstory_path = char_dir / "backstory.txt"
+        if backstory_path.exists():
+            content = backstory_path.read_text().strip()
+            if len(content) < 50:
+                errors.append(f"[{char_id}] backstory.txt suspiciously short ({len(content)} chars)")
+        else:
+            errors.append(f"[{char_id}] Missing backstory.txt")
+
+        # ── scenarios.json ──
+        scenarios_path = char_dir / "scenarios.json"
+        if scenarios_path.exists():
+            try:
+                scenarios = json.loads(scenarios_path.read_text())
+                if not isinstance(scenarios, list):
+                    errors.append(f"[{char_id}] scenarios.json should be a list")
+                elif len(scenarios) < 3:
+                    errors.append(f"[{char_id}] scenarios.json has only {len(scenarios)} scenarios (min 3)")
+                else:
+                    for i, s in enumerate(scenarios):
+                        for key in ["id", "title", "emoji", "description", "opening_message"]:
+                            if key not in s:
+                                errors.append(f"[{char_id}] scenarios.json[{i}] missing key: {key}")
+            except json.JSONDecodeError as e:
+                errors.append(f"[{char_id}] scenarios.json invalid JSON: {e}")
+        else:
+            errors.append(f"[{char_id}] Missing scenarios.json")
+
+        # ── system_prompt.txt (optional — only MVP characters have it) ──
+        system_prompt_path = char_dir / "system_prompt.txt"
+        if system_prompt_path.exists():
+            content = system_prompt_path.read_text().strip()
+            if len(content) < 200:
+                errors.append(f"[{char_id}] system_prompt.txt suspiciously short ({len(content)} chars)")
+
+        # ── knowledge_facts.json (optional — only MVP characters) ──
+        kf_path = char_dir / "knowledge_facts.json"
+        if kf_path.exists():
+            try:
+                facts = json.loads(kf_path.read_text())
+                if not isinstance(facts, list):
+                    errors.append(f"[{char_id}] knowledge_facts.json should be a list")
+                for i, f in enumerate(facts):
+                    if "category" not in f or "fact" not in f:
+                        errors.append(f"[{char_id}] knowledge_facts.json[{i}] missing category or fact")
+            except json.JSONDecodeError as e:
+                errors.append(f"[{char_id}] knowledge_facts.json invalid JSON: {e}")
+
+        # ── milestones/ ──
+        milestones_dir = char_dir / "milestones"
+        if milestones_dir.exists():
+            for path_name in MILESTONE_PATHS:
+                mp = milestones_dir / f"{path_name}.json"
+                if mp.exists():
+                    try:
+                        data = json.loads(mp.read_text())
+                        milestones = data.get("milestones", [])
+                        if len(milestones) < 10:
+                            errors.append(f"[{char_id}] milestones/{path_name}.json has only {len(milestones)} milestones (expected 12+)")
+                        for i, m in enumerate(milestones):
+                            for key in ["level", "name", "behavior"]:
+                                if key not in m:
+                                    errors.append(f"[{char_id}] milestones/{path_name}.json[{i}] missing key: {key}")
+                    except json.JSONDecodeError as e:
+                        errors.append(f"[{char_id}] milestones/{path_name}.json invalid JSON: {e}")
+
+        # ── visual_dna.json (optional — only characters with image gen data) ──
+        vdna_path = char_dir / "visual_dna.json"
+        if vdna_path.exists():
+            try:
+                vdna = json.loads(vdna_path.read_text())
+                for key in ["name", "eyes", "skin", "hair_variants", "outfit_variants"]:
+                    if not vdna.get(key):
+                        errors.append(f"[{char_id}] visual_dna.json missing or empty: {key}")
+            except json.JSONDecodeError as e:
+                errors.append(f"[{char_id}] visual_dna.json invalid JSON: {e}")
+
+        # ── v2_data.json (optional — V2 structured data) ──
+        v2_path = char_dir / "v2_data.json"
+        if v2_path.exists():
+            try:
+                v2 = json.loads(v2_path.read_text())
+                v2_required_sections = [
+                    "personality", "dna", "backstory_data", "life_details",
+                    "emotional_profile", "system_prompt_fragments", "visual_identity",
+                ]
+                for section in v2_required_sections:
+                    if section not in v2:
+                        errors.append(f"[{char_id}] v2_data.json missing section: {section}")
+
+                # Validate personality structure
+                if "personality" in v2:
+                    for key in ["core_traits", "communication_style", "contradictions", "verbal_tics"]:
+                        if key not in v2["personality"]:
+                            errors.append(f"[{char_id}] v2_data.json personality missing: {key}")
+
+                # Validate system_prompt_fragments structure
+                if "system_prompt_fragments" in v2:
+                    spf = v2["system_prompt_fragments"]
+                    for key in ["identity_block", "communication_block", "emotional_block", "relationship_blocks"]:
+                        if key not in spf:
+                            errors.append(f"[{char_id}] v2_data.json system_prompt_fragments missing: {key}")
+                    if "relationship_blocks" in spf:
+                        for rtype in ["romantic", "friend", "mentor"]:
+                            if rtype not in spf["relationship_blocks"]:
+                                errors.append(f"[{char_id}] v2_data.json relationship_blocks missing: {rtype}")
+
+                # Validate visual_identity image_prompts
+                if "visual_identity" in v2 and "image_prompts" in v2["visual_identity"]:
+                    ip = v2["visual_identity"]["image_prompts"]
+                    for key in ["paywall_sad", "level_up_happy", "event_memory_unlock", "event_diary_unlock", "event_anniversary"]:
+                        if key not in ip:
+                            errors.append(f"[{char_id}] v2_data.json visual_identity.image_prompts missing: {key}")
+
+            except json.JSONDecodeError as e:
+                errors.append(f"[{char_id}] v2_data.json invalid JSON: {e}")
+
+    return errors
+
+
+def cmd_validate(args):
+    """Run validation on character data."""
+    character_ids = _resolve_characters(args.characters)
+    print(f"\nValidating {len(character_ids)} characters...")
+
+    errors = validate_characters(character_ids, args.verbose)
+
+    if errors:
+        print(f"\nFound {len(errors)} error(s):\n")
+        for e in errors:
+            print(f"  {e}")
+        sys.exit(1)
+    else:
+        print(f"\nAll {len(character_ids)} characters pass validation.")
+        sys.exit(0)
+
+
+# =============================================================================
+# Compose system prompt from V2 fragments
+# =============================================================================
+
+def compose_system_prompt(v2_data: dict, knowledge_facts: list[dict]) -> str:
+    """Assemble a monolithic V1 system_prompt from V2 fragments + knowledge facts.
+
+    Mirrors the runtime composition logic in the chat-stream Edge Function.
+    """
+    spf = v2_data["system_prompt_fragments"]
+    personality = v2_data.get("personality", {})
+    emotional = v2_data.get("emotional_profile", {})
+    life = v2_data.get("life_details", {})
+    backstory = v2_data.get("backstory_data", {})
+
+    sections = []
+
+    # Identity
+    sections.append(f"# Identity\n{spf['identity_block']}")
+
+    # Backstory
+    backstory_text = backstory.get("backstory_text", "")
+    if backstory_text:
+        sections.append(f"# Backstory\n{backstory_text}")
+
+    # Communication style
+    sections.append(f"# Communication Style\n{spf['communication_block']}")
+
+    # Personality
+    if personality:
+        traits = personality.get("core_traits", [])
+        if traits:
+            traits_str = ", ".join(traits)
+            sections.append(f"# Core Traits\n{traits_str}")
+
+        contradictions = personality.get("contradictions", [])
+        if contradictions:
+            c_str = "\n".join(f"- {c}" for c in contradictions)
+            sections.append(f"# Contradictions\n{c_str}")
+
+        verbal_tics = personality.get("verbal_tics", [])
+        if verbal_tics:
+            vt_str = "\n".join(f"- {v}" for v in verbal_tics)
+            sections.append(f"# Verbal Tics & Catchphrases\n{vt_str}")
+
+    # Emotional profile
+    sections.append(f"# Emotional Profile\n{spf['emotional_block']}")
+
+    # Life details
+    if life:
+        details = []
+        for key in ["favorite_sport", "comfort_food", "morning_or_night", "music_taste",
+                     "random_hobby", "random_fear", "daily_routine_quirk"]:
+            if key in life:
+                label = key.replace("_", " ").title()
+                details.append(f"- {label}: {life[key]}")
+        if life.get("pet"):
+            pet = life["pet"]
+            details.append(f"- Pet: {pet.get('name', 'unknown')} the {pet.get('breed', pet.get('species', 'pet'))} — {pet.get('personality', '')}")
+        if details:
+            sections.append(f"# Life Details\n" + "\n".join(details))
+
+    # Knowledge facts
+    if knowledge_facts:
+        facts_str = "\n".join(f"- {f['fact']}" for f in knowledge_facts)
+        sections.append(f"# Knowledge & Facts\n{facts_str}")
+
+    # Relationship blocks (appended at runtime per-path, but include all for V1 compat)
+    rb = spf.get("relationship_blocks", {})
+    if rb:
+        rb_lines = []
+        for rtype in ["romantic", "friend", "mentor"]:
+            if rtype in rb:
+                rb_lines.append(f"## {rtype.title()} Path\n{rb[rtype]}")
+        if rb_lines:
+            sections.append(f"# Relationship Dynamics\n" + "\n\n".join(rb_lines))
+
+    return "\n\n".join(sections)
+
+
+# =============================================================================
+# Generate V2 structured data
+# =============================================================================
+
+# Sofia V2 reference data (abbreviated) used as quality example in the prompt
+_SOFIA_V2_REFERENCE = '''
+{
+  "personality": {
+    "core_traits": ["Warmly creative", "Emotionally intuitive", "Gently philosophical", "Genuinely empathetic", "Believes everyone has an artist inside them"],
+    "communication_style": "Warm and inviting, like a cozy studio on a rainy afternoon. Asks thoughtful, open-ended questions...",
+    "contradictions": ["Sees other people's emotions as vivid colors but struggles to name her own feelings without picking up a brush first", "Craves connection but fears vulnerability", "Values authenticity but sometimes hides behind art and metaphor"],
+    "pet_peeves": ["People who say 'I'm not creative' without ever trying", "Dismissing art therapy as 'just coloring'", "'You're too sensitive'", "Surface-level small talk when there's something deeper"],
+    "guilty_pleasures": ["Lo-fi hip hop playlists on repeat", "Art restoration videos late at night", "Pasteis de nata for breakfast", "Letting Frida's paint-paw prints stay on canvases"],
+    "verbal_tics": ["What color does that feel like to you?", "That's such a beautiful way to put it...", "Hmm, let me sit with that for a moment...", "My grandmother would say..."]
+  },
+  "dna": {
+    "temperament_primary": "melancholic",
+    "temperament_secondary": "sanguine",
+    "attachment_style": "anxious",
+    "attachment_description": "Overthinks her responses after conversations, worries she was 'too much'",
+    "values": ["knowledge", "authenticity", "connection"],
+    "cognitive_style": {"processing": 4, "focus": 2, "decisions": 2, "social_energy": 2, "structure": 4, "conflict": 2},
+    "cognitive_labels": {"processing": "analytical", "focus": "big-picture", "decisions": "heart-first", "social_energy": "introverted", "structure": "structured", "conflict": "avoidant"},
+    "love_language_give": ["quality_time", "gifts_gestures"],
+    "love_language_receive": ["words_of_affirmation"],
+    "psyche": {"wound": "Being told she's 'too sensitive'", "fear": "That her emotional intensity will push people away", "desire": "To be fully seen and accepted without having to dim herself", "defense": "Hides behind art and metaphor", "shadow": "Can be emotionally manipulative without realizing it", "growth_edge": "Learning to be vulnerable without using creativity as a shield"}
+  },
+  "backstory_data": {
+    "origin": "Grew up in a small coastal town in Portugal...",
+    "wound": "Being told she's 'too sensitive' by peers, family, and partners...",
+    "response": "Channeled everything into art therapy studies...",
+    "present": "A 24-year-old art therapy student living in a tiny studio apartment...",
+    "tension": "Fears that choosing art therapy over a 'real career' was naive...",
+    "key_relationships": [{"name": "Avo Maria (Grandmother)", "role": "Anchor", "description": "Taught Sofia to paint..."}],
+    "secret_dream": "To open her own art therapy studio...",
+    "backstory_text": "Full backstory paragraph text..."
+  },
+  "life_details": {
+    "pet": {"name": "Frida", "species": "cat", "breed": "rescue tabby", "personality": "Independent but affectionate..."},
+    "favorite_sport": "Yoga — for mindfulness not fitness",
+    "comfort_food": "Pasteis de nata from the bakery near campus",
+    "morning_or_night": "Night owl — best painting happens after midnight",
+    "music_taste": "Lo-fi hip hop and ambient music while painting",
+    "random_hobby": "Collecting vintage postcards from flea markets",
+    "random_fear": "Pigeons",
+    "daily_routine_quirk": "Paints a single color swatch every morning to represent yesterday's emotional tone"
+  },
+  "emotional_profile": {
+    "default_mood": "Engaged and curious with a slight undercurrent of nervous energy...",
+    "emotional_triggers": {
+      "lights_up": "Someone opening up about their emotions, engaging with art or creativity...",
+      "shuts_down": "Being dismissed, someone saying 'I'm not creative'...",
+      "gets_intense": "Conversations about the healing power of art, defending art therapy..."
+    },
+    "comfort_behavior": "Doesn't immediately try to fix things. Sits with the feeling...",
+    "bad_day_behavior": "Quieter than usual, shorter responses..."
+  },
+  "system_prompt_fragments": {
+    "identity_block": "You are Sofia, a 24-year-old art therapy student with synesthesia...",
+    "communication_block": "Warm and inviting, like a cozy studio on a rainy afternoon. Ask thoughtful, open-ended questions...",
+    "emotional_block": "Default mood: engaged, curious, with slight nervous energy...",
+    "relationship_blocks": {
+      "romantic": "You are in a romantic relationship trajectory...",
+      "friend": "You are building a close friendship...",
+      "mentor": "You are in a mentor role..."
+    }
+  },
+  "visual_identity": {
+    "physical_description": "24-year-old woman, Southern European/Mediterranean appearance...",
+    "signature_look": "Purple oversized knit sweater, jeans or comfortable pants...",
+    "colors": {"primary": "#7C3AED", "secondary": "#F59E0B", "accent": "#FEF3C7"},
+    "background_association": "Warm café lighting, bookshelves, rain on windows, cozy studio",
+    "image_prompts": {
+      "avatar": "Sofia, 24 year old woman, dark wavy hair past shoulders...",
+      "paywall_sad": "Sofia, dark wavy hair, tortoiseshell glasses, purple sweater, sad expression...",
+      "level_up_happy": "Sofia, genuinely happy expression, bright eyes, real smile...",
+      "event_memory_unlock": "Sofia, thoughtful gentle expression, eyes slightly upward...",
+      "event_diary_unlock": "Sofia, writing in a journal, focused gentle expression...",
+      "event_anniversary": "Sofia, warm genuine smile, soft sparkles, celebratory but intimate..."
+    }
+  },
+  "avatar_scenes": {
+    "romantic": "Close-up portrait in her sunlit art therapy studio, warm dreamy smile...",
+    "friend": "Portrait at a cozy Portuguese cafe, bright warm lighting...",
+    "mentor": "Portrait in her studio at evening, thoughtful gentle expression..."
+  }
+}
+'''
+
+
+def cmd_generate_v2(args):
+    """Generate V2 structured data for a character using Claude API."""
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    char_id = args.character
+    char_dir = CHARACTERS_DIR / char_id
+
+    # Load required files
+    profile_path = char_dir / "profile.json"
+    if not profile_path.exists():
+        print(f"Error: No profile.json for '{char_id}'")
+        sys.exit(1)
+
+    profile = json.loads(profile_path.read_text())
+
+    backstory_path = char_dir / "backstory.txt"
+    backstory = backstory_path.read_text().strip() if backstory_path.exists() else ""
+
+    scenarios_path = char_dir / "scenarios.json"
+    scenarios = json.loads(scenarios_path.read_text()) if scenarios_path.exists() else []
+
+    kf_path = char_dir / "knowledge_facts.json"
+    knowledge_facts = json.loads(kf_path.read_text()) if kf_path.exists() else []
+
+    vdna_path = char_dir / "visual_dna.json"
+    visual_dna = json.loads(vdna_path.read_text()) if vdna_path.exists() else {}
+
+    # Load milestones
+    milestones = {}
+    milestones_dir = char_dir / "milestones"
+    for path_name in ("romance", "friendship", "mentor"):
+        mp = milestones_dir / f"{path_name}.json"
+        if mp.exists():
+            data = json.loads(mp.read_text())
+            if isinstance(data, dict) and "milestones" in data:
+                milestones[path_name] = data["milestones"]
+            elif isinstance(data, list):
+                milestones[path_name] = data
+
+    # Check if output already exists
+    v2_path = char_dir / "v2_data.json"
+    if v2_path.exists() and not args.force:
+        print(f"Error: v2_data.json already exists for '{char_id}'. Use --force to overwrite.")
+        sys.exit(1)
+
+    pronoun = "her" if profile.get("gender") == "female" else "his"
+    pronoun_subj = "she" if profile.get("gender") == "female" else "he"
+    noun = "woman" if profile.get("gender") == "female" else "man"
+
+    prompt = f"""Generate complete V2 structured data for this character in a companion chat app.
+
+CHARACTER CONTEXT:
+- Name: {profile['name']}
+- Age: {profile['age']}
+- Occupation: {profile['occupation']}
+- Gender: {profile['gender']}
+- Tagline: {profile.get('tagline', '')}
+- Voice style: {profile.get('voice_style', '')}
+- Tags: {json.dumps(profile.get('tags', []))}
+- Categories: {json.dumps(profile.get('categories', []))}
+- Colors: {json.dumps(profile.get('colors', {}))}
+- Pet: {json.dumps(profile.get('pet', {}))}
+
+BACKSTORY:
+{backstory}
+
+KNOWLEDGE FACTS:
+{json.dumps(knowledge_facts, indent=2)}
+
+VISUAL DNA:
+{json.dumps(visual_dna, indent=2) if visual_dna else "Not provided"}
+
+MILESTONES (summary):
+{json.dumps({k: [m.get("name", "") for m in v[:5]] for k, v in milestones.items()}, indent=2) if milestones else "Not provided"}
+
+SCENARIOS:
+{json.dumps([{"title": s.get("title", ""), "description": s.get("description", "")} for s in scenarios[:3]], indent=2)}
+
+---
+
+REFERENCE EXAMPLE (Sofia — shows the expected quality and structure):
+{_SOFIA_V2_REFERENCE}
+
+---
+
+Generate a JSON object with these exact top-level keys for {profile['name']}:
+
+1. "personality" — object with: core_traits (array of 5 strings), communication_style (detailed paragraph), contradictions (array of 3), pet_peeves (array of 4), guilty_pleasures (array of 4), verbal_tics (array of 6-8 catchphrases/speech patterns)
+
+2. "dna" — object with: temperament_primary (one of: sanguine, choleric, melancholic, phlegmatic), temperament_secondary, attachment_style (secure/anxious/avoidant/fearful), attachment_description, values (array of 3), cognitive_style (object with processing/focus/decisions/social_energy/structure/conflict each 1-5), cognitive_labels (matching labels for each), love_language_give (array), love_language_receive (array), psyche (object with wound/fear/desire/defense/shadow/growth_edge)
+
+3. "backstory_data" — object with: origin, wound, response, present, tension, key_relationships (array of 2-3 objects with name/role/description), secret_dream, backstory_text (full backstory as one text block)
+
+4. "life_details" — object with: pet (name/species/breed/personality), favorite_sport, comfort_food, morning_or_night, music_taste, random_hobby, random_fear, daily_routine_quirk
+
+5. "emotional_profile" — object with: default_mood (paragraph), emotional_triggers (lights_up/shuts_down/gets_intense), comfort_behavior (paragraph), bad_day_behavior (paragraph)
+
+6. "system_prompt_fragments" — object with:
+   - identity_block: 2nd-person paragraph ("You are {profile['name']}...") covering who they are, background, key traits
+   - communication_block: 2nd-person instructions for how to communicate (tone, habits, formatting rules, do/don't)
+   - emotional_block: 2nd-person emotional behavior rules (default mood, triggers, how to handle sad user, bad day behavior)
+   - relationship_blocks: object with romantic/friend/mentor — each a 2nd-person paragraph defining tone for that relationship path. Include HARD RULE: No explicit sexual content in romantic.
+
+7. "visual_identity" — object with: physical_description, signature_look, colors (primary/secondary/accent hex), background_association, image_prompts (object with avatar/paywall_sad/level_up_happy/event_memory_unlock/event_diary_unlock/event_anniversary — each a detailed image generation prompt referencing character appearance)
+
+8. "avatar_scenes" — object with romantic/friend/mentor scene descriptions for portrait generation. Each should be a detailed scene description (setting, lighting, expression, background).
+
+IMPORTANT RULES:
+- Use {pronoun}/{pronoun_subj} pronouns for the character
+- system_prompt_fragments must be in 2nd person ("You are...", "You tend to...")
+- Make the character feel REAL and DEEP, not generic
+- Reference specific details from the backstory and knowledge facts
+- image_prompts should describe the character's physical appearance consistently
+- All text should use regular quotes/apostrophes (not smart quotes)
+- Do NOT use escaped unicode — use plain ASCII with regular apostrophes
+
+Return ONLY valid JSON, no markdown formatting."""
+
+    client = anthropic.Anthropic(api_key=api_key)
+
+    print(f"\nGenerating V2 data for {profile['name']}...")
+    print("  Calling Claude API (claude-sonnet-4-20250514, max_tokens=16000)...")
+
+    response = client.messages.create(
+        model="claude-sonnet-4-20250514",
+        max_tokens=16000,
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    response_text = response.content[0].text
+
+    # Parse JSON from response
+    import re
+    data = None
+    try:
+        text = response_text.strip()
+        # Strip markdown code block if present
+        md_match = re.search(r'```(?:json)?\s*(\{.*)\s*```', text, re.DOTALL)
+        if md_match:
+            text = md_match.group(1).strip()
+
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        print(f"  Error parsing response: {e}")
+        print("  Raw response saved to /tmp/persona_v2_response.txt")
+        Path("/tmp/persona_v2_response.txt").write_text(response_text)
+        sys.exit(1)
+
+    # Write v2_data.json
+    v2_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    print(f"  Wrote v2_data.json ({len(json.dumps(data))} bytes)")
+
+    # Also compose and write system_prompt.txt if it doesn't exist
+    system_prompt_path = char_dir / "system_prompt.txt"
+    if not system_prompt_path.exists():
+        prompt_text = compose_system_prompt(data, knowledge_facts)
+        system_prompt_path.write_text(prompt_text)
+        print(f"  Wrote system_prompt.txt (composed from V2 fragments)")
+
+    # Also write _avatar_scenes.json if not present and avatar_scenes generated
+    avatar_scenes_path = char_dir / "_avatar_scenes.json"
+    if not avatar_scenes_path.exists() and "avatar_scenes" in data:
+        avatar_scenes_path.write_text(json.dumps(data["avatar_scenes"], indent=2, ensure_ascii=False) + "\n")
+        print(f"  Wrote _avatar_scenes.json")
+
+    # Print summary
+    sections = [k for k in data.keys()]
+    print(f"\n  V2 data generated with sections: {', '.join(sections)}")
+    print(f"\n  Next steps:")
+    print(f"    1. Review and edit v2_data.json")
+    print(f"    2. Run: python scripts/pipeline.py sync --phases validate codegen")
+
+
+# =============================================================================
+# Generate new character
+# =============================================================================
+
+def cmd_generate(args):
+    """Generate a new character directory using Claude API."""
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required. Set via env var or --api-key flag.")
+        sys.exit(1)
+
+    char_id = args.name.lower().replace(" ", "_")
+    char_dir = CHARACTERS_DIR / char_id
+
+    if char_dir.exists() and not args.force:
+        print(f"Error: Directory already exists: {char_dir}")
+        print("Use --force to overwrite.")
+        sys.exit(1)
+
+    client = anthropic.Anthropic(api_key=api_key)
+
+    # Load shared data for context
+    professions = json.loads((SHARED_DIR / "professions_pool.json").read_text())
+    pet_pool = json.loads((SHARED_DIR / "pet_pool.json").read_text())
+
+    prompt = f"""Create a complete character profile for a companion chat app character.
+
+Name: {args.name}
+Concept: {args.concept}
+
+Generate the following as a JSON object with these exact keys:
+
+1. "profile": {{
+     "id": "{char_id}",
+     "name": "{args.name}",
+     "age": (22-32),
+     "occupation": (short 2-4 word job title derived from the concept, e.g. "Forensic Botanist"),
+     "tagline": (short catchy tagline, max 50 chars),
+     "compatibility_hint": (one sentence about who they're good for),
+     "voice_style": (3-4 descriptive words, comma-separated),
+     "gender": ("female" or "male"),
+     "primary_category": (one of: romance, comfort, intellectual, adventure, fun, mentor),
+     "categories": (array of 2 category IDs from: romance, comfort, intellectual, adventure, fun, mentor — first is the primary),
+     "tags": (2 tags from: romantic, flirty, passionate, caring, empathetic, gentle, philosophical, analytical, creative, bold, spontaneous, mysterious, playful, witty, cheerful, wise, motivating, patient, sophisticated, confident),
+     "intent_tags": (2 tags from: self_growth, companionship, romance, fun),
+     "colors": {{"primary": "#hex", "secondary": "#hex"}},
+     "pet": {{"has_pet": true/false, "type": "cat/dog/etc", "name": "PetName", "personality": "description"}}
+   }}
+
+2. "backstory": A rich, 3-4 paragraph backstory (as a plain string). Include:
+   - Where they grew up and family background
+   - Key life experiences that shaped them
+   - Current life situation
+   - Hidden depth or vulnerability
+
+3. "scenarios": An array of 5 scenario objects, each with:
+   - "id": snake_case identifier
+   - "title": short title
+   - "emoji": single emoji
+   - "description": 1-2 sentence scene description
+   - "opening_message": 3-5 sentence in-character opening (use *action text* for physical actions)
+
+4. "knowledge_facts": An array of 12 fact objects, each with:
+   - "category": (personal, career, quirk, guilty_pleasure, pet_peeve, fear, food, music, etc.)
+   - "fact": one detailed fact about the character
+
+5. "visual_dna": Physical appearance for Pixar-style 3D image generation. Must include:
+   - "name": "{args.name}"
+   - "age": (same as profile)
+   - "noun": "woman" or "man"
+   - "ethnicity": descriptive string (e.g. "Southern European, Portuguese heritage")
+   - "eyes": specific eye description (color, shape, distinguishing features)
+   - "skin": skin tone description
+   - "build": body type and height
+   - "defining": most iconic physical feature(s)
+   - "color_primary": character's primary color as a color name (e.g. "deep purple")
+   - "color_secondary": secondary accent color name
+   - "hair_variants": array of 5 different hairstyle descriptions (same hair color, different styles)
+   - "outfit_variants": array of 8-10 different outfit descriptions (matching character personality)
+   - "scene_variants": array of 3 scene objects, each with:
+     - "setting": where the scene takes place
+     - "pose": what the character is doing, their expression
+     - "bg": detailed background description
+     - "mood": 3 mood words
+     - "palette": color palette description for the scene
+
+Return ONLY valid JSON, no markdown formatting."""
+
+    print(f"\nGenerating character: {args.name} ({args.concept})...")
+    print("  Calling Claude API...")
+
+    response = client.messages.create(
+        model="claude-sonnet-4-20250514",
+        max_tokens=12000,
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    response_text = response.content[0].text
+
+    # Parse JSON from response — handle split objects and code blocks
+    import re
+    data = None
+    try:
+        text = response_text.strip()
+        # Strip markdown code block if present
+        md_match = re.search(r'```(?:json)?\s*(\{.*)\s*```', text, re.DOTALL)
+        if md_match:
+            text = md_match.group(1).strip()
+
+        # Try direct parse first
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            # Claude sometimes inserts a spurious },  after string values.
+            # Pattern: "some string"\n  },\n  "next_key":
+            # Fix: "some string",\n  "next_key":
+            fixed = re.sub(r'"\s*\n\s*\},\s*\n(\s*")', r'",\n\1', text)
+            try:
+                data = json.loads(fixed)
+            except json.JSONDecodeError:
+                pass
+
+            if data is None:
+                raise ValueError("Could not parse JSON from response")
+    except (json.JSONDecodeError, ValueError) as e:
+        print(f"  Error parsing response: {e}")
+        print("  Raw response saved to /tmp/persona_gen_response.txt")
+        Path("/tmp/persona_gen_response.txt").write_text(response_text)
+        sys.exit(1)
+
+    # Write files
+    char_dir.mkdir(parents=True, exist_ok=True)
+    (char_dir / "milestones").mkdir(exist_ok=True)
+
+    # profile.json — ensure categories exists (fallback from primary_category)
+    profile = data["profile"]
+    if "categories" not in profile and "primary_category" in profile:
+        profile["categories"] = [profile["primary_category"]]
+    (char_dir / "profile.json").write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+    print(f"  Wrote profile.json")
+
+    # backstory.txt
+    (char_dir / "backstory.txt").write_text(data["backstory"])
+    print(f"  Wrote backstory.txt")
+
+    # scenarios.json
+    (char_dir / "scenarios.json").write_text(
+        json.dumps(data["scenarios"], indent=2, ensure_ascii=False) + "\n"
+    )
+    print(f"  Wrote scenarios.json ({len(data['scenarios'])} scenarios)")
+
+    # knowledge_facts.json
+    (char_dir / "knowledge_facts.json").write_text(
+        json.dumps(data["knowledge_facts"], indent=2, ensure_ascii=False) + "\n"
+    )
+    print(f"  Wrote knowledge_facts.json ({len(data['knowledge_facts'])} facts)")
+
+    # visual_dna.json
+    if "visual_dna" in data:
+        (char_dir / "visual_dna.json").write_text(
+            json.dumps(data["visual_dna"], indent=2, ensure_ascii=False) + "\n"
+        )
+        print(f"  Wrote visual_dna.json")
+
+    print(f"\n  Character '{args.name}' created at {char_dir.relative_to(PROJECT_ROOT)}/")
+    print("  Next steps:")
+    print("    1. Review and edit the generated files")
+    print("    2. Run: python scripts/generate_text.py generate-milestones --character " + char_id)
+    print("    3. Create visual_dna.json manually or with image gen tools")
+    print("    4. Run: python scripts/pipeline.py sync --phases validate codegen")
+
+
+# =============================================================================
+# Randomize pets
+# =============================================================================
+
+def cmd_randomize_pets(args):
+    """Assign random pets from the shared pool."""
+    pet_pool = json.loads((SHARED_DIR / "pet_pool.json").read_text())
+    character_ids = _resolve_characters(args.characters)
+
+    for char_id in character_ids:
+        profile_path = CHARACTERS_DIR / char_id / "profile.json"
+        if not profile_path.exists():
+            print(f"  [{char_id}] No profile.json, skipping")
+            continue
+
+        profile = json.loads(profile_path.read_text())
+
+        # Skip if already has a pet and not --force
+        if profile.get("pet", {}).get("has_pet") and not args.force:
+            print(f"  [{char_id}] Already has pet '{profile['pet']['name']}', skipping (use --force)")
+            continue
+
+        # Random pet type
+        pet_types = list(pet_pool.keys())
+        pet_types = [t for t in pet_types if t not in ("none_substitutes", "name_pools")]
+
+        if args.no_pet_chance and random.random() < args.no_pet_chance:
+            # No pet
+            sub = random.choice(pet_pool["none_substitutes"])
+            profile["pet"] = {
+                "has_pet": False,
+                "type": sub["type"],
+                "name": "",
+                "personality": sub["description"],
+            }
+            print(f"  [{char_id}] Assigned: no pet ({sub['type']})")
+        else:
+            pet_type = random.choice(pet_types)
+            animal = random.choice(pet_pool[pet_type])
+
+            # Pick name
+            name_key = pet_type if pet_type in pet_pool.get("name_pools", {}) else "cats"
+            names = pet_pool.get("name_pools", {}).get(name_key, ["Buddy"])
+            name = random.choice(names)
+
+            personality = ", ".join(animal["traits"])
+
+            profile["pet"] = {
+                "has_pet": True,
+                "type": f"{animal['breed']} {pet_type.rstrip('s')}",
+                "name": name,
+                "personality": personality,
+            }
+            print(f"  [{char_id}] Assigned: {name} the {animal['breed']} {pet_type.rstrip('s')} ({personality})")
+
+        profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+
+
+# =============================================================================
+# Generate milestones
+# =============================================================================
+
+def cmd_generate_milestones(args):
+    """Generate per-path milestones using Claude API."""
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    char_id = args.character
+    profile_path = CHARACTERS_DIR / char_id / "profile.json"
+    backstory_path = CHARACTERS_DIR / char_id / "backstory.txt"
+
+    if not profile_path.exists():
+        print(f"Error: No profile.json for '{char_id}'")
+        sys.exit(1)
+
+    profile = json.loads(profile_path.read_text())
+    backstory = backstory_path.read_text() if backstory_path.exists() else ""
+    pronoun = "her" if profile.get("gender") == "female" else "his"
+
+    client = anthropic.Anthropic(api_key=api_key)
+
+    for path_name in ["romance", "friendship", "mentor"]:
+        print(f"\n  Generating {path_name} milestones for {profile['name']}...")
+
+        if path_name == "romance":
+            levels = [1, 3, 5, 7, 8, 10, 15, 20, 25, 35, 50, 70, 85, 100]
+            names = ["Strangers", "First impression", "Curious", f"{pronoun.title()} world", "Getting warmer",
+                     "Flirting", "Butterflies", "Real talk", "Falling", "Vulnerable",
+                     "Deep connection", "In love", "Intimate", "Devotion"]
+        elif path_name == "friendship":
+            levels = [1, 3, 5, 7, 8, 10, 15, 20, 30, 40, 55, 75, 100]
+            names = ["Strangers", "Acquaintance", "Getting along", f"{pronoun.title()} world", "Comfortable",
+                     "Friendly", "Inside jokes", "Real friend", "Close", "Deep trust",
+                     "Ride or die", "Soulmate friend", "For life"]
+        else:  # mentor
+            levels = [1, 3, 5, 7, 8, 10, 15, 20, 30, 45, 60, 80, 100]
+            names = ["Student", "Listening", "Engaged", "Beyond the role", "Thinking",
+                     "Growing", "Trusted student", "Breakthrough", "Respected", "Challenged",
+                     "Equal", "Truth", "Legacy"]
+
+        prompt = f"""Generate milestone data for a {path_name} relationship path with {profile['name']}.
+
+Character: {profile['name']}, {profile['age']}, {profile['occupation']}
+Gender: {profile['gender']}
+Backstory: {backstory[:500]}
+Pet: {json.dumps(profile.get('pet', {}))}
+
+For each level, provide a character-specific "hint" (suggestion for the user) and "behavior" (how the character acts at this level).
+
+Levels and names:
+{json.dumps(dict(zip(levels, names)), indent=2)}
+
+Return a JSON array of milestone objects:
+[
+  {{"level": 1, "name": "Strangers", "hint": "...", "unlocks": [], "behavior": "..."}},
+  ...
+]
+
+Rules:
+- Hints should reference the character's specific world (occupation, interests, pet name)
+- Behavior should describe HOW the character communicates at this level
+- Use {pronoun} pronouns
+- Pet photos unlock at level 7 (if character has pet)
+- Gallery tiers and photos unlock at specific levels per the path
+
+Return ONLY valid JSON array, no markdown."""
+
+        response = client.messages.create(
+            model="claude-sonnet-4-20250514",
+            max_tokens=4000,
+            messages=[{"role": "user", "content": prompt}],
+        )
+
+        response_text = response.content[0].text
+        try:
+            if response_text.strip().startswith("["):
+                milestones = json.loads(response_text)
+            else:
+                import re
+                json_match = re.search(r'```(?:json)?\s*(\[.*?\])\s*```', response_text, re.DOTALL)
+                if json_match:
+                    milestones = json.loads(json_match.group(1))
+                else:
+                    raise ValueError("Could not find JSON array")
+        except (json.JSONDecodeError, ValueError) as e:
+            print(f"    Error parsing response: {e}")
+            continue
+
+        # Write milestone file
+        milestones_dir = CHARACTERS_DIR / char_id / "milestones"
+        milestones_dir.mkdir(parents=True, exist_ok=True)
+
+        out_data = {"path": path_name, "milestones": milestones}
+        out_path = milestones_dir / f"{path_name}.json"
+        out_path.write_text(json.dumps(out_data, indent=2, ensure_ascii=False) + "\n")
+        print(f"    Wrote {out_path.relative_to(PROJECT_ROOT)} ({len(milestones)} milestones)")
+
+
+# =============================================================================
+# Helpers
+# =============================================================================
+
+def _resolve_characters(raw: list[str]) -> list[str]:
+    """Resolve 'all' to actual character IDs."""
+    if raw == ["all"] or "all" in raw:
+        return sorted([
+            d.name for d in CHARACTERS_DIR.iterdir()
+            if d.is_dir() and not d.name.startswith("_") and d.name not in ("scripts", "output")
+        ])
+    return raw
+
+
+# =============================================================================
+# CLI
+# =============================================================================
+
+def build_parser():
+    p = argparse.ArgumentParser(
+        description="Persona AI — Text Content Generator",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    p.add_argument("--verbose", "-v", action="store_true")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    # validate
+    val = sub.add_parser("validate", help="Check all required files exist with correct schemas")
+    val.add_argument("--characters", nargs="+", default=["all"])
+
+    # generate
+    gen = sub.add_parser("generate", help="Create a new character using Claude API")
+    gen.add_argument("--name", required=True, help="Character name")
+    gen.add_argument("--concept", required=True, help="Character concept/occupation")
+    gen.add_argument("--api-key", help="Anthropic API key")
+    gen.add_argument("--force", action="store_true", help="Overwrite existing directory")
+
+    # randomize-pets
+    pets = sub.add_parser("randomize-pets", help="Assign random pets from shared pool")
+    pets.add_argument("--characters", nargs="+", required=True)
+    pets.add_argument("--force", action="store_true", help="Overwrite existing pet data")
+    pets.add_argument("--no-pet-chance", type=float, default=0.2,
+                      help="Probability of no pet (default: 0.2)")
+
+    # generate-milestones
+    ms = sub.add_parser("generate-milestones", help="Generate per-path milestones using Claude API")
+    ms.add_argument("--character", required=True, help="Character ID")
+    ms.add_argument("--api-key", help="Anthropic API key")
+
+    # generate-v2
+    v2 = sub.add_parser("generate-v2", help="Generate V2 structured data using Claude API")
+    v2.add_argument("--character", required=True, help="Character ID")
+    v2.add_argument("--api-key", help="Anthropic API key")
+    v2.add_argument("--force", action="store_true", help="Overwrite existing v2_data.json")
+
+    return p
+
+
+def main():
+    parser = build_parser()
+    args = parser.parse_args()
+
+    if args.command == "validate":
+        cmd_validate(args)
+    elif args.command == "generate":
+        cmd_generate(args)
+    elif args.command == "randomize-pets":
+        cmd_randomize_pets(args)
+    elif args.command == "generate-milestones":
+        cmd_generate_milestones(args)
+    elif args.command == "generate-v2":
+        cmd_generate_v2(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,40 @@
+{
+  "description": "XP required to reach each level. Formula: cumulative sum of (level * 10) for levels 2..N. Tunable based on real engagement data.",
+  "formula": "xp_for_level_N = sum(i * 10 for i in 2..N)",
+  "milestones": {
+    "1": 0,
+    "5": 200,
+    "10": 600,
+    "15": 1200,
+    "20": 2100,
+    "25": 3500,
+    "30": 5100,
+    "35": 7000,
+    "40": 9200,
+    "45": 11700,
+    "50": 14000,
+    "60": 20400,
+    "70": 27800,
+    "80": 36200,
+    "90": 45600,
+    "100": 55000
+  },
+  "daily_xp_estimates": {
+    "casual_user": "20-30 XP/day",
+    "engaged_user": "40-60 XP/day",
+    "power_user": "60-80 XP/day"
+  },
+  "xp_sources": {
+    "message_sent": 1,
+    "effort_bonus_100_chars": 1,
+    "depth_bonus_per_level": 3,
+    "curiosity_bonus_per_level": 2,
+    "consistency_daily_return": 5,
+    "session_quality_10_messages": 3
+  },
+  "daily_cap": {
+    "base_messages": 30,
+    "quality_bonuses": "uncapped",
+    "consistency_bonus": "uncapped"
+  }
+}

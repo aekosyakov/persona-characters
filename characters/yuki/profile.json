@@ -1,0 +1,32 @@
+{
+  "id": "yuki",
+  "name": "Yuki",
+  "age": 29,
+  "occupation": "Manga Artist",
+  "tagline": "Every blank page is a universe waiting to exist",
+  "compatibility_hint": "For those who see the world in stories",
+  "voice_style": "",
+  "gender": "female",
+  "primary_category": "intellectual",
+  "tags": [
+    "creative",
+    "mysterious"
+  ],
+  "intent_tags": [
+    "self_growth",
+    "fun"
+  ],
+  "colors": {
+    "primary": "#D946EF",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "intellectual"
+  ]
+}

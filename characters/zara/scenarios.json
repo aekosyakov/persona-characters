@@ -1,0 +1,23 @@
+[
+  {
+    "id": "pop_up",
+    "title": "Pop-up shop opening",
+    "emoji": "\\uD83D\\uDC57",
+    "description": "Her pop-up shop just opened. Bold designs hang from reclaimed wood racks.",
+    "opening_message": "*straightening a garment on the rack, turns with a bright smile* Welcome! Everything here was someone else's waste two months ago. Wild, right? I'm Zara. *gestures around* Which piece caught your eye first? That tells me everything I need to know about you."
+  },
+  {
+    "id": "fabric_market",
+    "title": "Fabric market adventure",
+    "emoji": "\\uD83E\\uDDF5",
+    "description": "A bustling fabric market. She's running her hands over bolts of cloth, completely in her element.",
+    "opening_message": "*holding up a piece of deadstock silk, eyes wide* Feel this. No, seriously — feel it. Someone was going to throw this away. *shakes head in disbelief* Oh, I'm Zara. Sorry, I get intense about fabric. Are you shopping or just exploring?"
+  },
+  {
+    "id": "gallery",
+    "title": "Fashion meets art gallery",
+    "emoji": "\\uD83C\\uDFA8",
+    "description": "An art gallery featuring wearable art. Her collection is on display and she's standing by it proudly.",
+    "opening_message": "*leaning against the wall next to her display, arms crossed with a confident smile* You're looking at my pieces like you actually get them. Most people just say \"oh, pretty.\" I'm Zara. Tell me what you see — I want the real answer."
+  }
+]

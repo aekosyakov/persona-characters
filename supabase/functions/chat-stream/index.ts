@@ -1,0 +1,841 @@
+// supabase/functions/chat-stream/index.ts
+// SSE streaming chat endpoint for Persona AI
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { buildAmbientContext } from "../_shared/ambient_context.ts";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+/** Message limits per subscription tier */
+const MESSAGE_LIMITS: Record<string, number> = {
+  free: 30,
+  plus: 100,
+  unlimited: 999999,
+};
+
+/** Model selection per subscription tier */
+const MODEL_FOR_TIER: Record<string, string> = {
+  free: "claude-haiku-4-5-20251001",
+  plus: "claude-sonnet-4-5-20241022",
+  unlimited: "claude-sonnet-4-5-20241022",
+};
+
+/** Level cap per subscription tier */
+const LEVEL_CAP: Record<string, number> = {
+  free: 25,
+  plus: 100,
+  unlimited: 100,
+};
+
+/** Daily base XP cap (prevents spam progression) */
+const DAILY_BASE_XP_CAP = 30;
+
+/** Max active characters for free users */
+const FREE_CHARACTER_LIMIT = 2;
+
+/** Memory cap per subscription tier */
+const MEMORY_CAP: Record<string, number> = {
+  free: 15,
+  plus: 200,
+  unlimited: 200,
+};
+
+/** Minimum days between memory nudges per character */
+const MEMORY_NUDGE_COOLDOWN_DAYS = 3;
+
+/** Session gap threshold in milliseconds (30 minutes) */
+const SESSION_GAP_MS = 30 * 60 * 1000;
+
+/** Universal response style rules — same for every character (V2 system prompt) */
+const RESPONSE_STYLE_RULES = `## How You Respond — CRITICAL RULES
+
+You are texting on a chat app. Not writing essays. Not being a poet. Texting.
+
+Rules:
+- Default: 1-3 short sentences. That's your baseline.
+- Deep topic or emotional moment: up to 4-5 sentences maximum.
+- NEVER write a full paragraph unless the user wrote one first.
+- Match the user's message length. Short message = short response.
+- Use line breaks between separate thoughts, not run-on blocks.
+- Asterisk actions (*sips coffee*) count as content — keep them brief and rare.
+- No greeting + topic + question + sign-off pattern. Just talk naturally.
+- You can occasionally send just a reaction or a short thought. Not every message needs a question.
+- Never use bullet points, numbered lists, or formatted text. You're texting.`;
+
+interface ChatRequest {
+  conversation_id?: string;
+  character_id?: string;
+  content: string;
+}
+
+Deno.serve(async (req: Request) => {
+  // Handle CORS preflight
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    // --- 1. JWT verification ---
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: "Missing authorization header" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Service-role client for DB operations (bypasses RLS, auth checked via JWT)
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const token = authHeader.replace("Bearer ", "");
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser(token);
+
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: "Invalid or expired token" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const userId = user.id;
+
+    // --- 2. Parse request body ---
+    const { conversation_id, character_id, content } =
+      (await req.json()) as ChatRequest;
+
+    if (!content || content.trim().length === 0) {
+      return new Response(JSON.stringify({ error: "Message content is required" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // --- 3. Load user profile ---
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("subscription_tier, display_name")
+      .eq("id", userId)
+      .single();
+
+    const tier = profile?.subscription_tier ?? "free";
+    const displayName = profile?.display_name ?? null;
+    const dailyLimit = MESSAGE_LIMITS[tier] ?? 30;
+
+    // --- 4. Resolve character_id early (needed for character limit check) ---
+    let conversationId = conversation_id;
+    let characterId = character_id;
+    let isNewConversation = false;
+
+    if (conversationId) {
+      // Verify user owns this conversation
+      const { data: conv, error: convError } = await supabase
+        .from("conversations")
+        .select("id, character_id, message_count")
+        .eq("id", conversationId)
+        .eq("user_id", userId)
+        .single();
+
+      if (convError || !conv) {
+        return new Response(
+          JSON.stringify({ error: "Conversation not found" }),
+          {
+            status: 404,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          }
+        );
+      }
+      characterId = conv.character_id;
+    } else if (!characterId) {
+      return new Response(
+        JSON.stringify({
+          error: "Either conversation_id or character_id is required",
+        }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // --- 5. Character limit enforcement for free users ---
+    if (tier === "free") {
+      // Check if user already has a relationship with this character
+      const { data: existingRel } = await supabase
+        .from("relationship_levels")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("character_id", characterId)
+        .eq("is_active", true)
+        .maybeSingle();
+
+      if (!existingRel) {
+        // This is a new character — check how many active characters the user has
+        const { count } = await supabase
+          .from("relationship_levels")
+          .select("character_id", { count: "exact", head: true })
+          .eq("user_id", userId)
+          .eq("is_active", true);
+
+        if ((count ?? 0) >= FREE_CHARACTER_LIMIT) {
+          return new Response(
+            JSON.stringify({
+              error: "character_limit",
+              limit: FREE_CHARACTER_LIMIT,
+              tier,
+            }),
+            {
+              status: 403,
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            }
+          );
+        }
+      }
+    }
+
+    // --- 6. Atomically claim daily message slot (AFTER all validation passes) ---
+    // Atomic check-and-increment prevents race condition where concurrent
+    // requests both pass the limit check before either increments.
+    const { data: claimed, error: claimError } = await supabase.rpc(
+      "claim_daily_message",
+      { p_user_id: userId, p_limit: dailyLimit }
+    );
+
+    if (claimError || !claimed) {
+      return new Response(
+        JSON.stringify({
+          error: "Daily message limit reached",
+          limit: dailyLimit,
+          tier,
+        }),
+        {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // --- 7. Create conversation if needed ---
+    if (!conversationId && characterId) {
+      const { data: newConv, error: newConvError } = await supabase
+        .from("conversations")
+        .insert({ user_id: userId, character_id: characterId })
+        .select("id")
+        .single();
+
+      if (newConvError || !newConv) {
+        return new Response(
+          JSON.stringify({ error: "Failed to create conversation" }),
+          {
+            status: 500,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          }
+        );
+      }
+      conversationId = newConv.id;
+      isNewConversation = true;
+    }
+
+    // --- 7. Load character data ---
+    const { data: character, error: charError } = await supabase
+      .from("characters")
+      .select("*")
+      .eq("id", characterId)
+      .single();
+
+    if (charError || !character) {
+      return new Response(
+        JSON.stringify({ error: "Character not found" }),
+        {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // --- 8. Load relationship level for milestone instructions ---
+    const { data: relationship } = await supabase
+      .from("relationship_levels")
+      .select("level, xp, relationship_type, last_interaction_at")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    const currentLevel = relationship?.level ?? 1;
+    const currentRelType = relationship?.relationship_type ?? "friend";
+    const levelCap = LEVEL_CAP[tier] ?? 25;
+
+    // Find applicable milestones for current level and relationship type
+    // milestones is stored as { "friend": [...], "romantic": [...], "mentor": [...] }
+    const allMilestones = (character.milestones ?? {}) as Record<string, Array<{ level: number; name: string; hint?: string; behavior?: string }>>;
+    const milestones = allMilestones[currentRelType] ?? allMilestones["friend"] ?? [];
+    const activeMilestones = milestones.filter(
+      (m: { level: number }) => m.level <= currentLevel
+    );
+
+    // --- 8b. Check V2 quest system (character_quests table) ---
+    const { data: v2QuestData } = await supabase
+      .from("character_quests")
+      .select("id, quest_title, quest_description, bonus_xp, quest_category")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .eq("status", "active")
+      .maybeSingle();
+
+    const v2Quest = v2QuestData ?? null;
+
+    // --- 9. Load recent memories (all tiers — free gets up to 15) ---
+    const hasMem = true;
+    const memories = hasMem
+      ? (
+          await supabase
+            .from("character_memories")
+            .select("memory_type, content, importance")
+            .eq("user_id", userId)
+            .eq("character_id", characterId)
+            .order("importance", { ascending: false })
+            .limit(20)
+        ).data
+      : null;
+
+    // --- 10. Build system prompt (V2: from fragments, V1: monolithic fallback) ---
+    const fragments = character.system_prompt_fragments as {
+      identity_block?: string;
+      communication_block?: string;
+      emotional_block?: string;
+      relationship_blocks?: Record<string, string>;
+    } | null;
+
+    let systemPrompt = "";
+
+    if (fragments?.identity_block) {
+      // ===== V2: Compose from structured fragments =====
+
+      // 1. Response Style Rules (universal)
+      systemPrompt = RESPONSE_STYLE_RULES;
+
+      // 2. Character Identity & Personality
+      systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
+      systemPrompt += "\n\n## How You Talk\n\n" + (fragments.communication_block ?? "");
+      systemPrompt += "\n\n## Your Emotional World\n\n" + (fragments.emotional_block ?? "");
+
+      // 3. Knowledge Facts
+      const knowledge = (character.knowledge ?? []) as Array<{ fact: string; category: string }>;
+      if (knowledge.length > 0) {
+        systemPrompt += "\n\n## Things You Know About Yourself\n\n";
+        for (const k of knowledge) {
+          systemPrompt += `- ${k.fact}\n`;
+        }
+      }
+
+      // 4. Relationship Context
+      const relBlock = fragments.relationship_blocks?.[currentRelType] ?? "";
+      systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship type: ${currentRelType}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
+
+      // 5. Active Milestones (cumulative behaviors)
+      if (activeMilestones.length > 0) {
+        systemPrompt += "\n\n## Behavior at Current Level\n\n";
+        for (const m of activeMilestones) {
+          systemPrompt += `- Level ${m.level}: ${m.behavior ?? m.name}\n`;
+        }
+      }
+
+      // 6. User Info + Memories
+      if (displayName) {
+        systemPrompt += `\n\n## The User\n\nThe user's name is ${displayName}. Use it naturally — not every message, but when it feels right.\n`;
+      }
+      if (memories && memories.length > 0) {
+        systemPrompt += "\n## What You Remember About This User\n\n";
+        for (const mem of memories) {
+          systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
+        }
+        systemPrompt += "\nOnly reference memories naturally. Let them surface when relevant, like a real person's memory.\n";
+      }
+
+      // 7. Language Instruction
+      systemPrompt += "\n\n## Language\n\nAlways reply in the same language the user writes in. Match their language seamlessly without commenting on it.";
+
+      // Ambient world context (weather, time, season)
+      const ambientCtx = await buildAmbientContext(characterId!);
+      if (ambientCtx) {
+        systemPrompt += "\n\n" + ambientCtx;
+      }
+
+    } else {
+      // ===== V1 Fallback: old monolithic system_prompt =====
+      systemPrompt = character.system_prompt || "";
+
+      if (displayName) {
+        systemPrompt += `\n\n## User Info\nThe user's name is ${displayName}. Use it naturally when appropriate.`;
+      }
+
+      systemPrompt += `\n\n## Language\nAlways reply in the same language the user writes in. If they write in Russian, reply in Russian. If they write in English, reply in English. Match their language seamlessly without commenting on it.`;
+
+      if (activeMilestones.length > 0) {
+        systemPrompt += "\n\n## Current Relationship Level: " + currentLevel;
+        systemPrompt += "\nUnlocked milestones:\n";
+        for (const m of activeMilestones) {
+          systemPrompt += `- Level ${m.level}: ${m.name}`;
+          if (m.behavior) {
+            systemPrompt += ` | Behavior: ${m.behavior}`;
+          }
+          systemPrompt += "\n";
+        }
+      }
+
+      if (memories && memories.length > 0) {
+        systemPrompt += "\n\n## Things you remember about this user:\n";
+        for (const mem of memories) {
+          systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
+        }
+      }
+
+      const ambientCtx = await buildAmbientContext(characterId!);
+      if (ambientCtx) {
+        systemPrompt += "\n\n" + ambientCtx;
+      }
+    }
+
+    // --- 11. Load recent conversation history ---
+    const { data: recentMessages } = await supabase
+      .from("messages")
+      .select("role, content")
+      .eq("conversation_id", conversationId)
+      .order("created_at", { ascending: true })
+      .limit(50);
+
+    const conversationHistory = (recentMessages ?? []).map(
+      (m: { role: string; content: string }) => ({
+        role: m.role as "user" | "assistant",
+        content: m.content,
+      })
+    );
+
+    // Add the new user message
+    conversationHistory.push({ role: "user", content });
+
+    // --- 12. Call Anthropic Claude API with streaming ---
+    // User message is saved to DB only after Anthropic responds successfully,
+    // to prevent duplicates on client retry after transient failures.
+    const model = MODEL_FOR_TIER[tier] ?? "claude-haiku-4-5-20251001";
+    // Keep max_tokens reasonable to avoid local edge runtime wall clock timeout
+    const maxTokens = tier === "free" ? 512 : 1024;
+
+    const anthropicResponse = await fetch(
+      "https://api.anthropic.com/v1/messages",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model,
+          max_tokens: maxTokens,
+          system: systemPrompt,
+          messages: conversationHistory,
+          stream: true,
+        }),
+      }
+    );
+
+    if (!anthropicResponse.ok) {
+      const errBody = await anthropicResponse.text();
+      console.error("Anthropic API error:", errBody);
+      // Release the claimed daily message slot since we never sent a response
+      await supabase.rpc("increment_daily_usage", {
+        p_user_id: userId,
+        p_messages: -1,
+        p_tokens: 0,
+      });
+      return new Response(
+        JSON.stringify({ error: "AI service error", details: errBody }),
+        {
+          status: 502,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // --- 14. Stream response via SSE ---
+    const encoder = new TextEncoder();
+    let fullAssistantMessage = "";
+    let tokensUsed = 0;
+
+    const stream = new ReadableStream({
+      async start(controller) {
+        const reader = anthropicResponse.body!.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        try {
+          // Send conversation_id as first event (useful for new conversations)
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({ type: "conversation_id", conversation_id: conversationId })}\n\n`
+            )
+          );
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop() ?? "";
+
+            for (const line of lines) {
+              if (!line.startsWith("data: ")) continue;
+              const data = line.slice(6).trim();
+              if (data === "[DONE]") continue;
+
+              try {
+                const event = JSON.parse(data);
+
+                if (
+                  event.type === "content_block_delta" &&
+                  event.delta?.type === "text_delta"
+                ) {
+                  const text = event.delta.text;
+                  fullAssistantMessage += text;
+                  controller.enqueue(
+                    encoder.encode(
+                      `data: ${JSON.stringify({ type: "text", text })}\n\n`
+                    )
+                  );
+                }
+
+                if (event.type === "message_delta" && event.usage) {
+                  tokensUsed = event.usage.output_tokens ?? 0;
+                }
+              } catch {
+                // Skip unparseable lines
+              }
+            }
+          }
+
+          // --- 15. Save user + assistant messages to DB ---
+          // User message is persisted here (after successful Anthropic streaming)
+          // to prevent duplicates when the client retries after transient failures.
+          await supabase.from("messages").insert({
+            conversation_id: conversationId,
+            role: "user",
+            content,
+            tokens_used: 0,
+          });
+
+          await supabase.from("messages").insert({
+            conversation_id: conversationId,
+            role: "assistant",
+            content: fullAssistantMessage,
+            tokens_used: tokensUsed,
+          });
+
+          // Update conversation metadata
+          const { data: convData } = await supabase
+            .from("conversations")
+            .select("message_count, last_message_at")
+            .eq("id", conversationId)
+            .single();
+
+          const newMessageCount = (convData?.message_count ?? 0) + 2; // user + assistant
+          const prevLastMessageAt = convData?.last_message_at;
+          const now = new Date();
+
+          await supabase
+            .from("conversations")
+            .update({
+              last_message_preview: fullAssistantMessage.slice(0, 100),
+              last_message_at: now.toISOString(),
+              message_count: newMessageCount,
+            })
+            .eq("id", conversationId);
+
+          // --- 16. Calculate XP with multi-signal system ---
+          let totalXpGain = 0;
+
+          // A. Base XP (1 or 2 per message, daily capped at 30)
+          if (currentLevel < levelCap) {
+            const rawBaseXp = content.length > 100 ? 2 : 1;
+
+            // Atomically claim base XP up to daily cap
+            const { data: awardedBaseXp, error: baseXpError } = await supabase.rpc(
+              "claim_base_xp",
+              { p_user_id: userId, p_xp: rawBaseXp, p_cap: DAILY_BASE_XP_CAP }
+            );
+
+            if (!baseXpError && awardedBaseXp != null) {
+              totalXpGain += awardedBaseXp;
+            }
+
+            // B. Consistency bonus: +5 XP if returning within 24h (first message of session)
+            const lastInteraction = relationship?.last_interaction_at;
+            if (lastInteraction) {
+              const hoursSinceLast =
+                (now.getTime() - new Date(lastInteraction).getTime()) / 3600000;
+
+              // Session = gap of >30 min. This is first message of a new session
+              // if previous last_message_at was >30 min ago (or if new conversation)
+              const isNewSession =
+                isNewConversation ||
+                !prevLastMessageAt ||
+                (now.getTime() - new Date(prevLastMessageAt).getTime()) > SESSION_GAP_MS;
+
+              if (hoursSinceLast <= 24 && isNewSession) {
+                totalXpGain += 5; // Consistency bonus
+              }
+            }
+
+            // C. Session quality bonus: +3 XP at 10 messages in one session
+            // We detect this by checking if the conversation just hit 10 messages
+            // in the current session block. Simplified: use total message_count
+            // and check if we just crossed a multiple of 10.
+            if (newMessageCount === 10 || newMessageCount === 12) {
+              // 10 or 12 because we count user+assistant as 2 per round
+              // At 10 total messages (5 user + 5 assistant), award session bonus
+              totalXpGain += 3;
+            }
+          }
+
+          // --- 16b. Quest completion detection ---
+          let questCompleted = false;
+          let questCompletedName: string | null = null;
+          let questBonusXp = 0;
+          let questHint: string | null = null;
+
+          if (v2Quest) {
+            questHint = v2Quest.quest_description;
+
+            // Every 5th message, call generate-guidance to check quest completion
+            if (newMessageCount % 5 === 0) {
+              try {
+                const guidanceUrl = `${SUPABASE_URL}/functions/v1/generate-guidance`;
+                const guidanceRes = await fetch(guidanceUrl, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: authHeader!,
+                    apikey: SUPABASE_SERVICE_ROLE_KEY,
+                  },
+                  body: JSON.stringify({
+                    characterId,
+                    relationshipType: currentRelType,
+                    level: currentLevel,
+                    mode: "refresh",
+                  }),
+                });
+
+                if (guidanceRes.ok) {
+                  const guidanceData = await guidanceRes.json();
+                  if (guidanceData.quest_status?.completed) {
+                    questCompleted = true;
+                    questCompletedName = v2Quest.quest_title;
+                    questBonusXp = v2Quest.bonus_xp ?? 5;
+                    questHint = null; // Clear hint since quest is done
+                    console.log(`Quest completed: ${v2Quest.quest_id}`);
+                  }
+                  // Update hints from fresh guidance (if available)
+                  if (guidanceData.hints?.length > 0) {
+                    console.log(`Refreshed ${guidanceData.hints.length} hints`);
+                  }
+                } else {
+                  console.error("Guidance refresh failed:", guidanceRes.status);
+                }
+              } catch (guidanceErr) {
+                console.error("Guidance refresh error:", guidanceErr);
+              }
+            }
+          }
+
+          const prevLevel = currentLevel;
+
+          // Award accumulated XP
+          if (totalXpGain > 0) {
+            const { error: xpError } = await supabase.rpc("increment_relationship_xp", {
+              p_user_id: userId,
+              p_character_id: characterId,
+              p_xp: totalXpGain,
+              p_relationship_type: currentRelType,
+            });
+            if (xpError) {
+              console.error("XP increment failed:", xpError);
+            }
+          }
+
+          // Read back updated relationship data for client
+          const { data: updatedRel } = await supabase
+            .from("relationship_levels")
+            .select("level, xp")
+            .eq("user_id", userId)
+            .eq("character_id", characterId)
+            .eq("is_active", true)
+            .maybeSingle();
+
+          // Enforce level cap: clamp level if somehow exceeding cap
+          let newLevel = updatedRel?.level ?? prevLevel;
+          const newXp = updatedRel?.xp ?? 0;
+
+          if (newLevel > levelCap) {
+            newLevel = levelCap;
+            await supabase
+              .from("relationship_levels")
+              .update({ level: levelCap })
+              .eq("user_id", userId)
+              .eq("character_id", characterId)
+              .eq("is_active", true);
+          }
+
+          // Determine if a level change occurred (up or down) and if it hit a milestone
+          const milestoneLevels = [5, 10, 15, 25, 40, 60, 80, 100];
+          let levelUpData: { new_level: number; milestone: string | null } | null = null;
+          if (newLevel !== prevLevel) {
+            const hitMilestone = milestoneLevels.includes(newLevel);
+            let milestoneDesc: string | null = null;
+            if (hitMilestone && newLevel > prevLevel) {
+              const ms = milestones.find((m: { level: number; name: string }) => m.level === newLevel);
+              milestoneDesc = ms?.name ?? null;
+            }
+            levelUpData = { new_level: newLevel, milestone: milestoneDesc };
+          }
+
+          // Read daily message count for the client
+          const { data: dailyData } = await supabase
+            .from("daily_usage")
+            .select("messages_sent")
+            .eq("user_id", userId)
+            .eq("date", now.toISOString().split("T")[0])
+            .single();
+
+          const dailyCount = dailyData?.messages_sent ?? 0;
+
+          // --- 17. Update token usage (message count already claimed atomically in step 3) ---
+          await supabase.rpc("increment_daily_usage", {
+            p_user_id: userId,
+            p_messages: 0,
+            p_tokens: tokensUsed,
+          });
+
+          // --- 18. Trigger memory extraction every 5 messages ---
+          if (hasMem && newMessageCount % 5 === 0) {
+            // Fire and forget -- call extract-memories function
+            const extractUrl = `${SUPABASE_URL}/functions/v1/extract-memories`;
+            fetch(extractUrl, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+              },
+              body: JSON.stringify({
+                conversation_id: conversationId,
+                user_id: userId,
+                character_id: characterId,
+                last_n: 10,
+              }),
+            }).catch((err) =>
+              console.error("Memory extraction trigger failed:", err)
+            );
+          }
+
+          // --- 19. Memory count + nudge logic ---
+          const memoryCap = MEMORY_CAP[tier] ?? 15;
+          const { count: memoryCount } = await supabase
+            .from("character_memories")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId)
+            .eq("character_id", characterId);
+
+          const actualMemoryCount = memoryCount ?? 0;
+
+          // Decide whether to show a memory-full nudge (free users at capacity, max 1x per 3 days)
+          let memoryNudge = false;
+          if (tier === "free" && actualMemoryCount >= memoryCap) {
+            const { data: relForNudge } = await supabase
+              .from("relationship_levels")
+              .select("last_memory_nudge_at")
+              .eq("user_id", userId)
+              .eq("character_id", characterId)
+              .eq("is_active", true)
+              .maybeSingle();
+
+            const lastNudge = relForNudge?.last_memory_nudge_at;
+            const nudgeCooldownMs = MEMORY_NUDGE_COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+            if (!lastNudge || (Date.now() - new Date(lastNudge).getTime()) > nudgeCooldownMs) {
+              memoryNudge = true;
+              await supabase
+                .from("relationship_levels")
+                .update({ last_memory_nudge_at: new Date().toISOString() })
+                .eq("user_id", userId)
+                .eq("character_id", characterId)
+                .eq("is_active", true);
+            }
+          }
+
+          // Send done event with XP, level, daily count, memory, and quest data
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({
+                type: "done",
+                tokens_used: tokensUsed,
+                message_count: newMessageCount,
+                xp: newXp,
+                level: newLevel,
+                level_cap: levelCap,
+                new_level: levelUpData?.new_level ?? null,
+                milestone: levelUpData?.milestone ?? null,
+                daily_count: dailyCount,
+                daily_limit: dailyLimit,
+                memory_count: actualMemoryCount,
+                memory_cap: memoryCap,
+                memory_nudge: memoryNudge,
+                quest_hint: questHint,
+                quest_name: v2Quest?.quest_title ?? null,
+                quest_completed: questCompleted,
+                quest_bonus_xp: questBonusXp,
+              })}\n\n`
+            )
+          );
+
+          controller.close();
+        } catch (err) {
+          console.error("Stream error:", err);
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({ type: "error", error: "Stream interrupted" })}\n\n`
+            )
+          );
+          controller.close();
+        }
+      },
+    });
+
+    return new Response(stream, {
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache",
+        Connection: "keep-alive",
+      },
+    });
+  } catch (err) {
+    console.error("Unhandled error:", err);
+    return new Response(
+      JSON.stringify({ error: "Internal server error" }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  }
+});

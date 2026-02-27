@@ -1,0 +1,5 @@
+ALTER TABLE characters
+  ADD COLUMN IF NOT EXISTS card_size TEXT DEFAULT 'm' CHECK (card_size IN ('s', 'm', 'l')),
+  ADD COLUMN IF NOT EXISTS is_featured BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS category TEXT,
+  ADD COLUMN IF NOT EXISTS quote TEXT;

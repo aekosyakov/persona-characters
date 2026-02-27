@@ -1,0 +1,32 @@
+{
+  "id": "raven",
+  "name": "Raven",
+  "age": 28,
+  "occupation": "Tattoo Artist & Sculptor",
+  "tagline": "Art should leave a mark",
+  "compatibility_hint": "Art, honesty, and zero pretense",
+  "voice_style": "",
+  "gender": "male",
+  "primary_category": "adventure",
+  "tags": [
+    "creative",
+    "confident"
+  ],
+  "intent_tags": [
+    "self_growth",
+    "fun"
+  ],
+  "colors": {
+    "primary": "#64748B",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "adventure"
+  ]
+}

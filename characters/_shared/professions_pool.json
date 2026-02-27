@@ -1,0 +1,115 @@
+{
+  "creative": [
+    "Tattoo Artist",
+    "Ceramic Potter",
+    "Music Producer",
+    "UX Designer",
+    "Filmmaker",
+    "Illustrator",
+    "Photographer",
+    "Interior Designer",
+    "Creative Director",
+    "Art Restorer",
+    "Calligrapher",
+    "Costume Designer"
+  ],
+  "science": [
+    "Marine Biologist",
+    "Astrophysicist",
+    "Botanist",
+    "Neuroscientist",
+    "Geneticist",
+    "Volcanologist",
+    "Oceanographer",
+    "Paleontologist",
+    "Climate Scientist",
+    "Epidemiologist"
+  ],
+  "tech": [
+    "Indie Game Developer",
+    "AI Researcher",
+    "Cybersecurity Analyst",
+    "Robotics Engineer",
+    "Data Scientist",
+    "Full-Stack Developer",
+    "Blockchain Developer",
+    "DevOps Engineer",
+    "Machine Learning Engineer",
+    "VR/AR Developer"
+  ],
+  "social": [
+    "Social Worker",
+    "Crisis Counselor",
+    "Community Organizer",
+    "Midwife",
+    "School Counselor",
+    "Youth Mentor",
+    "Public Defender",
+    "Grief Therapist",
+    "Art Therapist",
+    "Occupational Therapist"
+  ],
+  "adventure": [
+    "Wildlife Photographer",
+    "Volcanologist",
+    "Deep-Sea Diver",
+    "Pilot",
+    "Park Ranger",
+    "Mountain Guide",
+    "Storm Chaser",
+    "Archaeological Field Researcher",
+    "Travel Journalist",
+    "Safari Guide"
+  ],
+  "business": [
+    "Startup Founder",
+    "Sommelier",
+    "Vintage Shop Owner",
+    "Barista Champion",
+    "Restaurant Owner",
+    "Strategy Consultant",
+    "Investment Analyst",
+    "Brand Strategist",
+    "Fashion Buyer",
+    "Event Producer"
+  ],
+  "healthcare": [
+    "ER Doctor",
+    "Physical Therapist",
+    "Veterinarian",
+    "Paramedic",
+    "Nurse Practitioner",
+    "Sports Medicine Doctor",
+    "Pediatrician",
+    "Psychiatrist"
+  ],
+  "arts_performance": [
+    "Jazz Musician",
+    "Classical Violinist",
+    "Stand-up Comedian",
+    "Theater Director",
+    "Ballet Dancer",
+    "Opera Singer",
+    "Circus Performer",
+    "Spoken Word Poet"
+  ],
+  "food_hospitality": [
+    "Pastry Chef",
+    "Street Food Chef",
+    "Food Scientist",
+    "Chocolatier",
+    "Fermentation Specialist",
+    "Tea Sommelier",
+    "Farm-to-Table Chef",
+    "Food Stylist"
+  ],
+  "education": [
+    "University Professor",
+    "Montessori Teacher",
+    "Literacy Program Director",
+    "Science Communicator",
+    "Museum Curator",
+    "Documentary Historian",
+    "Language Teacher"
+  ]
+}

@@ -1,0 +1,427 @@
+// supabase/functions/extract-memories/index.ts
+// Background memory extraction from recent conversation messages
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+/** Tier-aware memory caps */
+const MAX_FREE_MEMORIES = 15;
+const MAX_PREMIUM_MEMORIES = 200;
+
+interface ExtractRequest {
+  conversation_id: string;
+  user_id: string;
+  character_id: string;
+  last_n?: number;
+}
+
+interface ExtractedMemory {
+  memory_type: "fact" | "preference" | "event" | "emotion";
+  content: string;
+  importance: number;
+}
+
+interface InteractionSignals {
+  emotional_depth: number;
+  curiosity_about_character: number;
+  effort_level: number;
+}
+
+interface ExtractedReminder {
+  reminder_content: string;
+  reminder_date: string;
+}
+
+/**
+ * Check if the request is authenticated with a service-role key.
+ * Supports direct key comparison AND JWT role claim check (for gateway-proxied calls).
+ */
+function isServiceRole(req: Request): boolean {
+  const authHeader = req.headers.get("Authorization") ?? "";
+  if (authHeader === `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) return true;
+  const token = authHeader.replace("Bearer ", "");
+  if (token) {
+    try {
+      const parts = token.split(".");
+      if (parts.length === 3) {
+        const payload = JSON.parse(atob(parts[1]));
+        if (payload.role === "service_role") return true;
+      }
+    } catch { /* ignore */ }
+  }
+  return false;
+}
+
+Deno.serve(async (req: Request) => {
+  // Handle CORS preflight
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    // --- 0. Verify caller is internal (service-role only) ---
+    if (!isServiceRole(req)) {
+      return new Response(
+        JSON.stringify({ error: "Forbidden: internal use only" }),
+        {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // Use service role client for background processing
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+
+    // --- 1. Parse request ---
+    const { conversation_id, user_id, character_id, last_n = 10 } =
+      (await req.json()) as ExtractRequest;
+
+    if (!conversation_id || !user_id || !character_id) {
+      return new Response(
+        JSON.stringify({
+          error: "conversation_id, user_id, and character_id are required",
+        }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // --- 2. Load last N messages ---
+    const { data: messages, error: msgError } = await supabase
+      .from("messages")
+      .select("role, content, created_at")
+      .eq("conversation_id", conversation_id)
+      .order("created_at", { ascending: false })
+      .limit(last_n);
+
+    if (msgError || !messages || messages.length === 0) {
+      return new Response(
+        JSON.stringify({ extracted: 0, message: "No messages to process" }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // Reverse so they are in chronological order
+    const chronologicalMessages = messages.reverse();
+
+    // --- 3. Load user profile for tier-aware memory cap ---
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("subscription_tier")
+      .eq("id", user_id)
+      .single();
+
+    const tier = profile?.subscription_tier ?? "free";
+    const isPremium = tier === "plus" || tier === "unlimited";
+    const maxMemories = isPremium ? MAX_PREMIUM_MEMORIES : MAX_FREE_MEMORIES;
+
+    // --- 4. Load existing memories to avoid duplicates ---
+    const { data: existingMemories } = await supabase
+      .from("character_memories")
+      .select("content")
+      .eq("user_id", user_id)
+      .eq("character_id", character_id);
+
+    const existingContents = new Set(
+      (existingMemories ?? []).map((m: { content: string }) =>
+        m.content.toLowerCase().trim()
+      )
+    );
+
+    // --- 5. Load active relationship type for signal XP ---
+    const { data: relationship } = await supabase
+      .from("relationship_levels")
+      .select("relationship_type")
+      .eq("user_id", user_id)
+      .eq("character_id", character_id)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    const relationshipType = relationship?.relationship_type ?? "friend";
+
+    // --- 6. Build transcript for Claude ---
+    const transcript = chronologicalMessages
+      .map(
+        (m: { role: string; content: string }) =>
+          `${m.role === "user" ? "User" : "Character"}: ${m.content}`
+      )
+      .join("\n");
+
+    // --- 7. Call Claude Haiku to extract memories + interaction signals ---
+    // Format existing memories for deduplication context
+    const existingList = (existingMemories ?? [])
+      .map((m: { content: string }) => `- ${m.content}`)
+      .join("\n");
+
+    const todayISO = new Date().toISOString().slice(0, 10);
+
+    const extractionPrompt = `Analyze this conversation and extract important facts, preferences, events, and emotions about the USER. Return a JSON object with three keys: "memories", "interaction_signals", and "reminders".
+
+## Memories
+A JSON array of objects with these fields:
+- memory_type: one of "fact", "preference", "event", "emotion"
+- content: a concise statement in SECOND PERSON (max 150 chars)
+- importance: integer 1-10 (10 = most important)
+
+CRITICAL RULES:
+- Write memories in second person: "You are a developer", "You live in Utrecht", "You have two cats named Mous and Pixel" — NOT "User is..." or "The user..."
+- Only extract information about the USER, not the AI character.
+- Focus on personal details, preferences, life events, emotional states, and opinions.
+- Each memory should be a standalone statement that makes sense without context.
+- Be selective: only extract genuinely meaningful information (aim for 2-5 items max).
+- DO NOT extract anything that duplicates or overlaps with existing memories listed below. If the conversation confirms something already known, skip it.
+- If there is nothing NEW and meaningful to extract, return an empty array [].
+
+Existing memories (do NOT duplicate these):
+${existingList || "(none yet)"}
+
+## Interaction Signals
+Classify the USER's messages in this batch:
+- emotional_depth: 0-2 (0=surface chitchat, 1=personal sharing, 2=vulnerable/deep)
+- curiosity_about_character: 0-2 (0=none, 1=casual questions, 2=deep interest in character)
+- effort_level: 0-2 (0=minimal one-word replies, 1=moderate engagement, 2=thoughtful/detailed)
+
+## Reminders
+If the user mentions a future event, deadline, or date, include a "reminders" array of objects:
+- reminder_content: what to remind about (concise, e.g. "Your job interview at Google")
+- reminder_date: ISO date string (YYYY-MM-DD), calculated from today: ${todayISO}
+  - "tomorrow" → next day's date
+  - "next Tuesday" → calculate the actual date
+  - "March 15" → 2026-03-15 (or 3 days before if it's a birthday/event → remind early)
+  - "next week" → next Monday's date
+
+Only extract clear, date-anchored events. Skip vague mentions like "someday" or "eventually".
+If no date-anchored events, return an empty reminders array.
+
+Conversation:
+${transcript}
+
+Respond ONLY with a valid JSON object in this exact format (no markdown, no explanation):
+{"memories": [...], "interaction_signals": {"emotional_depth": 0, "curiosity_about_character": 0, "effort_level": 0}, "reminders": []}`;
+
+    const anthropicResponse = await fetch(
+      "https://api.anthropic.com/v1/messages",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: "claude-haiku-4-5-20251001",
+          max_tokens: 1024,
+          messages: [{ role: "user", content: extractionPrompt }],
+        }),
+      }
+    );
+
+    if (!anthropicResponse.ok) {
+      const errText = await anthropicResponse.text();
+      console.error("Anthropic API error:", errText);
+      return new Response(
+        JSON.stringify({ error: "AI extraction failed", details: errText }),
+        {
+          status: 502,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    const anthropicResult = await anthropicResponse.json();
+    const rawText =
+      anthropicResult.content?.[0]?.text ?? '{"memories":[],"interaction_signals":{"emotional_depth":0,"curiosity_about_character":0,"effort_level":0}}';
+
+    let extracted: ExtractedMemory[];
+    let signals: InteractionSignals = {
+      emotional_depth: 0,
+      curiosity_about_character: 0,
+      effort_level: 0,
+    };
+    let reminders: ExtractedReminder[] = [];
+
+    try {
+      // Strip markdown fences if Claude wraps the JSON in ```json ... ```
+      const cleaned = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+      const parsed = JSON.parse(cleaned);
+
+      // Handle both old format (plain array) and new format (object with memories + signals)
+      if (Array.isArray(parsed)) {
+        extracted = parsed;
+      } else {
+        extracted = Array.isArray(parsed.memories) ? parsed.memories : [];
+        if (parsed.interaction_signals) {
+          signals = {
+            emotional_depth: Math.min(2, Math.max(0, parsed.interaction_signals.emotional_depth ?? 0)),
+            curiosity_about_character: Math.min(2, Math.max(0, parsed.interaction_signals.curiosity_about_character ?? 0)),
+            effort_level: Math.min(2, Math.max(0, parsed.interaction_signals.effort_level ?? 0)),
+          };
+        }
+        if (Array.isArray(parsed.reminders)) {
+          reminders = parsed.reminders.filter(
+            (r: ExtractedReminder) => r.reminder_content && r.reminder_date
+          );
+        }
+      }
+    } catch {
+      console.error("Failed to parse extraction result:", rawText);
+      extracted = [];
+    }
+
+    // --- 8. Award signal XP (no daily cap — quality bonuses) ---
+    const depthBonus = signals.emotional_depth * 3;   // 0, 3, or 6
+    const curiosityBonus = signals.curiosity_about_character * 2; // 0, 2, or 4
+
+    if (depthBonus > 0 || curiosityBonus > 0) {
+      const { error: signalXpError } = await supabase.rpc("award_signal_xp", {
+        p_user_id: user_id,
+        p_character_id: character_id,
+        p_relationship_type: relationshipType,
+        p_depth_bonus: depthBonus,
+        p_curiosity_bonus: curiosityBonus,
+      });
+      if (signalXpError) {
+        console.error("Signal XP award failed:", signalXpError);
+      }
+    }
+
+    // --- 9. Filter out duplicates and validate ---
+    const newMemories = extracted.filter((mem) => {
+      if (
+        !mem.content ||
+        !["fact", "preference", "event", "emotion"].includes(mem.memory_type)
+      ) {
+        return false;
+      }
+      // Check for near-duplicate
+      return !existingContents.has(mem.content.toLowerCase().trim());
+    });
+
+    // --- 10. Check capacity and evict if needed (tier-aware) ---
+    const currentCount = existingMemories?.length ?? 0;
+    const availableSlots = maxMemories - currentCount;
+
+    let memoriesToInsert = newMemories;
+    if (memoriesToInsert.length > availableSlots) {
+      if (availableSlots <= 0) {
+        // Evict lowest importance existing memories to make room
+        const { data: lowestMemories } = await supabase
+          .from("character_memories")
+          .select("id, importance")
+          .eq("user_id", user_id)
+          .eq("character_id", character_id)
+          .order("importance", { ascending: true })
+          .limit(memoriesToInsert.length);
+
+        if (lowestMemories && lowestMemories.length > 0) {
+          const idsToDelete = lowestMemories.map(
+            (m: { id: string }) => m.id
+          );
+          await supabase
+            .from("character_memories")
+            .delete()
+            .in("id", idsToDelete);
+        }
+      } else {
+        // Only insert what fits
+        memoriesToInsert = newMemories
+          .sort((a, b) => b.importance - a.importance)
+          .slice(0, availableSlots);
+      }
+    }
+
+    // --- 11. Insert new memories ---
+    if (memoriesToInsert.length > 0) {
+      const rows = memoriesToInsert.map((mem) => ({
+        user_id,
+        character_id,
+        memory_type: mem.memory_type,
+        content: mem.content.slice(0, 500),
+        importance: Math.min(10, Math.max(1, mem.importance)),
+      }));
+
+      const { error: insertError } = await supabase
+        .from("character_memories")
+        .insert(rows);
+
+      if (insertError) {
+        console.error("Memory insert error:", insertError);
+      }
+    }
+
+    // --- 11b. Insert reminders as memories with reminder_date ---
+    if (reminders.length > 0) {
+      const reminderRows = reminders.map((r) => ({
+        user_id,
+        character_id,
+        memory_type: "event" as const,
+        content: r.reminder_content.slice(0, 500),
+        importance: 8,
+        reminder_date: r.reminder_date,
+        reminder_status: "pending",
+      }));
+
+      const { error: reminderError } = await supabase
+        .from("character_memories")
+        .insert(reminderRows);
+
+      if (reminderError) {
+        console.error("Reminder insert error:", reminderError);
+      }
+    }
+
+    // --- 12. Return result ---
+    const { count: actualTotal } = await supabase
+      .from("character_memories")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user_id)
+      .eq("character_id", character_id);
+
+    return new Response(
+      JSON.stringify({
+        extracted: memoriesToInsert.length,
+        total_memories: actualTotal ?? 0,
+        max_memories: maxMemories,
+        signal_xp_awarded: depthBonus + curiosityBonus,
+        interaction_signals: signals,
+        memories: memoriesToInsert.map((m) => ({
+          type: m.memory_type,
+          content: m.content,
+        })),
+        reminders: reminders.map((r) => ({
+          content: r.reminder_content,
+          date: r.reminder_date,
+        })),
+      }),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  } catch (err) {
+    console.error("Unhandled error:", err);
+    return new Response(
+      JSON.stringify({ error: "Internal server error" }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  }
+});

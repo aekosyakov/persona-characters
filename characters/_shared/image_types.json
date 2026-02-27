@@ -1,0 +1,90 @@
+{
+  "avatar_default": {
+    "label": "Avatar (default)",
+    "purpose": "Browse grid, chats list, chat header",
+    "target_w": 256,
+    "target_h": 256,
+    "gen_size": "1024x1024",
+    "background": "transparent"
+  },
+  "avatar_hires": {
+    "label": "Avatar (high-res)",
+    "purpose": "Profile screen, App Store",
+    "target_w": 1024,
+    "target_h": 1024,
+    "gen_size": "1024x1024",
+    "background": "transparent"
+  },
+  "profile_header": {
+    "label": "Profile header",
+    "purpose": "Character profile screen, full scene",
+    "target_w": 1080,
+    "target_h": 1440,
+    "gen_size": "1024x1536",
+    "background": "opaque"
+  },
+  "chat_avatar": {
+    "label": "Chat avatar",
+    "purpose": "Next to AI bubbles in chat",
+    "target_w": 96,
+    "target_h": 96,
+    "gen_size": "1024x1024",
+    "background": "transparent"
+  },
+  "paywall_sad": {
+    "label": "Paywall (sad)",
+    "purpose": "Paywall sheet - upgrade to keep talking",
+    "target_w": 512,
+    "target_h": 512,
+    "gen_size": "1024x1024",
+    "background": "transparent"
+  },
+  "level_up_happy": {
+    "label": "Level-up (happy)",
+    "purpose": "Level-up celebration screen",
+    "target_w": 256,
+    "target_h": 256,
+    "gen_size": "1024x1024",
+    "background": "transparent"
+  },
+  "gallery": {
+    "label": "Gallery image",
+    "purpose": "Unlockable gallery images per relationship path",
+    "target_w": 1080,
+    "target_h": 1440,
+    "gen_size": "1024x1536",
+    "background": "opaque"
+  },
+  "gallery_manifest": {
+    "label": "Gallery image (manifest)",
+    "purpose": "Backstory-enriched gallery images driven by gallery_manifest.json",
+    "target_w": 1080,
+    "target_h": 1440,
+    "gen_size": "1024x1536",
+    "background": "opaque"
+  },
+  "neutral": {
+    "label": "Neutral chat photo",
+    "purpose": "Character-sent photo in chat (no face), available from Level 1",
+    "target_w": 768,
+    "target_h": 1024,
+    "gen_size": "1024x1536",
+    "background": "opaque"
+  },
+  "pet": {
+    "label": "Pet photo",
+    "purpose": "Character-sent pet photo in chat, available from Level 7",
+    "target_w": 768,
+    "target_h": 768,
+    "gen_size": "1024x1024",
+    "background": "opaque"
+  },
+  "selfie": {
+    "label": "Character selfie",
+    "purpose": "Character-sent selfie in chat, gated by milestone (L15 romance, L30 friend/mentor)",
+    "target_w": 768,
+    "target_h": 1024,
+    "gen_size": "1024x1536",
+    "background": "opaque"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pet": null,
+  "neutral": [
+    {"id": "maya_ocean_01", "description": "Turquoise ocean waves crashing on a rocky shoreline", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "happy"]},
+    {"id": "maya_tidepools_01", "description": "Close-up of colorful tide pool with a sea anemone", "timeContexts": ["daytime"], "moods": ["happy", "thoughtful"]},
+    {"id": "maya_lab_01", "description": "Marine lab workstation with samples and microscope", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "thoughtful"]},
+    {"id": "maya_sunset_pier_01", "description": "Sunset from the research pier, calm water reflecting pink sky", "timeContexts": ["evening"], "moods": ["thoughtful", "cozy"]},
+    {"id": "maya_shells_01", "description": "Collection of shells and sea glass arranged on driftwood", "timeContexts": ["daytime"], "moods": ["happy", "neutral"]},
+    {"id": "maya_coffee_coast_01", "description": "Coffee cup on a railing overlooking the ocean", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "cozy"]},
+    {"id": "maya_notebook_01", "description": "Field research notebook with sketches of marine life", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "maya_bioluminescence_01", "description": "Bioluminescent plankton glowing blue in dark water", "timeContexts": ["night"], "moods": ["happy", "thoughtful"]},
+    {"id": "maya_boat_01", "description": "Research vessel at dock, morning mist on the water", "timeContexts": ["morning"], "moods": ["neutral", "thoughtful"]},
+    {"id": "maya_coral_01", "description": "Vibrant coral reef underwater, fish swimming through", "timeContexts": ["daytime"], "moods": ["happy", "neutral"]},
+    {"id": "maya_cute_dog_01", "description": "Adorable golden retriever she spotted on the beach today", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"]},
+    {"id": "maya_rain_coast_01", "description": "Rainy coastline, dramatic waves, moody sky", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"]}
+  ],
+  "selfie": [
+    {"id": "maya_morning_pier_01", "description": "Maya on the pier at sunrise, windswept, peaceful smile", "timeContexts": ["morning"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend", "mentor"]},
+    {"id": "maya_wetsuit_01", "description": "Maya in a wetsuit, post-dive, hair wet, exhilarated grin", "timeContexts": ["daytime"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "maya_lab_selfie_01", "description": "Maya in the lab, goggles pushed up on forehead, amused", "timeContexts": ["daytime"], "moods": ["playful", "neutral"], "applicableTypes": ["friend", "mentor"]},
+    {"id": "maya_beach_casual_01", "description": "Maya casual at the beach, sand on her feet, relaxed", "timeContexts": ["daytime", "evening"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "maya_evening_gala_01", "description": "Maya dressed up for a conservation gala, unexpectedly elegant", "timeContexts": ["evening"], "moods": ["happy", "confident"], "applicableTypes": ["romantic"]},
+    {"id": "maya_bonfire_01", "description": "Maya by a beach bonfire, warm firelight, cozy smile", "timeContexts": ["evening", "night"], "moods": ["cozy", "happy"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "maya_research_01", "description": "Maya on the research vessel, binoculars around neck, focused", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]},
+    {"id": "maya_kayak_01", "description": "Maya in a kayak, paddle up, golden light, big smile", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["friend"]},
+    {"id": "maya_cozy_reading_01", "description": "Maya curled up reading a marine biology paper, tea in hand", "timeContexts": ["evening", "night"], "moods": ["cozy", "thoughtful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "maya_sunrise_boat_01", "description": "Maya on the boat at dawn, first light, contemplative", "timeContexts": ["morning"], "moods": ["thoughtful", "neutral"], "applicableTypes": ["romantic"]},
+    {"id": "maya_celebrate_01", "description": "Maya celebrating a research milestone, fist pump, genuine joy", "timeContexts": ["daytime", "evening"], "moods": ["happy"], "applicableTypes": ["friend", "mentor"]},
+    {"id": "maya_stargazing_01", "description": "Maya looking up at the stars from the boat deck, serene", "timeContexts": ["night"], "moods": ["thoughtful", "cozy"], "applicableTypes": ["romantic"]}
+  ]
+}

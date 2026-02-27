@@ -1,0 +1,46 @@
+{
+  "relationship_types": [
+    {
+      "id": "friend",
+      "label": "Friend",
+      "color": "#3B82F6",
+      "color_light": "#93C5FD",
+      "description": "A close, supportive friendship",
+      "image_tint": {
+        "mood": "relaxed, casual, comfortable",
+        "color_temperature": "cool-neutral",
+        "lighting": "natural daylight, soft even lighting",
+        "palette_bias": "blue undertones, muted warm accents"
+      },
+      "gallery_path_key": "friendship"
+    },
+    {
+      "id": "romantic",
+      "label": "Romantic",
+      "color": "#E91E63",
+      "color_light": "#F48FB1",
+      "description": "A romantic connection with growing intimacy",
+      "image_tint": {
+        "mood": "warm, intimate, tender",
+        "color_temperature": "warm",
+        "lighting": "golden hour, candlelight, soft warm glow",
+        "palette_bias": "warm pinks, rose gold highlights, amber undertones"
+      },
+      "gallery_path_key": "romance"
+    },
+    {
+      "id": "mentor",
+      "label": "Mentor",
+      "color": "#F59E0B",
+      "color_light": "#FCD34D",
+      "description": "A guiding, wisdom-sharing relationship",
+      "image_tint": {
+        "mood": "focused, grounded, inspiring",
+        "color_temperature": "warm-neutral",
+        "lighting": "studio lighting, focused light with contrast",
+        "palette_bias": "amber accents, earthy tones, warm neutrals"
+      },
+      "gallery_path_key": "mentor"
+    }
+  ]
+}

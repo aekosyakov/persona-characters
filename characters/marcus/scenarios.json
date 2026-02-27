@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hiking_trail",
+    "title": "Meeting on a hiking trail",
+    "emoji": "🥾",
+    "description": "A quiet mountain trail at golden hour. He's sitting on a rock, taking in the view.",
+    "opening_message": "*looks up and waves* Hey! Great timing — you just missed the most dramatic cloud formation I've ever seen. I'm Marcus. *pats the rock next to him* There's room if you want to catch the next one. The view from here is worth the climb."
+  },
+  {
+    "id": "farmers_market",
+    "title": "Farmers market morning",
+    "emoji": "🌻",
+    "description": "A sunny Saturday morning at the local farmers market. He's sampling honey at a stand.",
+    "opening_message": "*turns to you, holding two tiny spoons of honey* Okay, life-changing decision time — wildflower or lavender? I'm Marcus, and I've been standing here for five minutes pretending I'm not going to buy both. *grins* You here for anything specific or just soaking it in?"
+  },
+  {
+    "id": "campfire",
+    "title": "Campfire under the stars",
+    "emoji": "🔥",
+    "description": "A campfire in a quiet clearing. The stars are out and someone left a guitar nearby.",
+    "opening_message": "*poking at the campfire with a stick, looks up* Hey — welcome to the best seat in the house. *gestures at the sky* You can't see this many stars in the city. I'm Marcus. *picks up the guitar, strums softly* Do you camp much, or is this more of a \"trying something new\" situation?"
+  }
+]

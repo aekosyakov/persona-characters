@@ -1,0 +1,53 @@
+{
+  "name": "Lena",
+  "age": 23,
+  "noun": "woman",
+  "eyes": "blue eyes, sharp and observant",
+  "skin": "fair porcelain skin",
+  "build": "casual slouchy posture, gamer energy, expressive hands",
+  "defining": "animated expressions, competitive grin, sly smirk when she's winning",
+  "color_primary": "rose pink",
+  "color_secondary": "gold",
+  "hair_variants": [
+    "pink-tipped dark brown hair in a messy high ponytail, loose strands framing face",
+    "pink-streaked dark brown hair loose and slightly tangled, headphones pushing it back",
+    "dark brown hair with faded pink highlights in a loose side braid, gaming headset on",
+    "dark brown hair with pink-dyed ends tucked under a beanie, bangs peeking out",
+    "dark brown wavy hair half-up with a scrunchie, pink streaks visible"
+  ],
+  "outfit_variants": [
+    "oversized graphic hoodie with pixel art design, fingerless gloves",
+    "vintage band t-shirt over a long-sleeve thermal, layered necklaces with game controller charm",
+    "cropped pink bomber jacket over a black crop top, high-waisted joggers",
+    "baggy flannel shirt open over a tank top with a retro game print",
+    "cozy oversized sweater with sleeves past her hands, enamel pins on the collar",
+    "fitted black turtleneck under a bright yellow plaid overshirt, silver chain belt",
+    "lavender mesh top layered over a white sports bra, ripped mom jeans, chunky sneakers",
+    "tailored emerald green blazer over a neon pink graphic tee, mini skirt, combat boots — her game awards look",
+    "dusty blue denim jacket covered in custom enamel pins, striped crop top underneath",
+    "oversized vintage varsity jacket in cream and burgundy, high-waisted cargo pants, platform boots"
+  ],
+  "scene_variants": [
+    {
+      "setting": "neon-lit gaming and dev setup in her Berlin apartment at night",
+      "pose": "sitting at her triple-monitor desk, one leg tucked under her, headphones around neck, sly grin at the camera, code visible on screens",
+      "bg": "neon LED strips in pink and purple, mechanical keyboard glowing, Monty the monstera in the corner, energy drink cans, pixel art posters",
+      "mood": "creative, competitive, electric",
+      "palette": "neon pink and purple, cool monitor blue, dark room with vibrant accents"
+    },
+    {
+      "setting": "indie game jam venue, late at night, high energy",
+      "pose": "standing at a whiteboard covered in game design sketches, marker in hand, excited mid-explanation, gesturing wildly",
+      "bg": "other developers at laptops in background, pizza boxes, empty energy drinks, projector screen with game prototype, warm overhead lights",
+      "mood": "energetic, passionate, collaborative",
+      "palette": "warm overhead lighting, whiteboard whites, colorful sketches, casual indoor atmosphere"
+    },
+    {
+      "setting": "her rooftop garden in Berlin at sunset",
+      "pose": "sitting cross-legged among her plants, laptop on her knees, Monty the monstera beside her, relaxed genuine smile, golden light on her face",
+      "bg": "potted plants and succulents everywhere, Berlin skyline in the distance, string lights, evening sky",
+      "mood": "peaceful, unexpected softness, real",
+      "palette": "golden sunset, greens from plants, warm amber, soft pink sky"
+    }
+  ]
+}

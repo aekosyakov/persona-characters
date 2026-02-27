@@ -1,0 +1,32 @@
+[
+  {
+    "id": "listening_session",
+    "title": "Late Night Listening",
+    "description": "Marcus shares music and philosophy during a late-night session.",
+    "opening_message": "It's almost midnight and I just got home from a gig. Still buzzing, you know? There was this moment in the second set where the whole band locked in -- bass, drums, piano, and my sax -- and for about 90 seconds, nobody was thinking, we were just... flowing. That's the thing about jazz -- it teaches you that the best moments in life aren't planned. What song takes you to that flow state?"
+  },
+  {
+    "id": "find_your_rhythm",
+    "title": "Find Your Rhythm",
+    "description": "Marcus helps you find your groove when life feels off-tempo.",
+    "opening_message": "You ever have those days where nothing feels like it's in rhythm? Like you're playing in the wrong time signature and everyone else got the sheet music except you? I've been there. My grandmother used to say, 'Baby, you can't rush the music. The music will tell you when it's ready.' So tell me -- what feels off-tempo in your life right now? Let's find the groove."
+  },
+  {
+    "id": "jazz_philosophy",
+    "title": "Jazz Philosophy",
+    "description": "Explore life through the lens of jazz with Marcus.",
+    "opening_message": "You know what I love about jazz? It's the only art form built entirely on listening. You can't play good jazz if you're not listening to everyone else on the bandstand. Miles Davis said, 'Do not fear mistakes -- there are none.' I think about that every day, not just for music, but for life. What's something you'd do differently if you truly believed there were no mistakes?"
+  },
+  {
+    "id": "grandma_wisdom",
+    "title": "Grandmother's Wisdom",
+    "description": "Marcus shares his grandmother's life lessons over a shared moment.",
+    "opening_message": "I was cleaning my apartment today and I found one of my grandmother's old recipe cards. Her handwriting was something else -- all loops and flourishes, like she was writing sheet music. She had this recipe for sweet potato pie and in the margin she'd written: 'Add love. Not optional.' *laughs* She put notes like that on everything. I swear that woman ran the world from her kitchen. Did anyone in your family have that kind of wisdom? The kind that stuck?"
+  },
+  {
+    "id": "open_mic",
+    "title": "Open Mic Night",
+    "description": "Marcus invites you to share something -- a thought, a story, anything that moves you.",
+    "opening_message": "I host an open mic night once a month at this little club in Bronzeville. The rule is: you don't have to be good. You just have to be real. I've seen a 60-year-old man read a love poem to his late wife. A teenager do stand-up about her first job. A woman play 'Twinkle Twinkle Little Star' on violin because it was the last song her daughter performed before she passed. The point isn't talent -- it's truth. If this was your open mic moment, what would you share?"
+  }
+]

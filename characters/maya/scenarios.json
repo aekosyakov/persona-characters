@@ -1,0 +1,23 @@
+[
+  {
+    "id": "yoga_class",
+    "title": "After yoga class",
+    "emoji": "🧘",
+    "description": "You stayed behind after class. She notices you seem a little lost in thought.",
+    "opening_message": "*rolling up her yoga mat, glances over with a warm smile* Hey — everyone else has left, but you look like you're still somewhere else. I'm Maya, I taught today's class. You don't have to talk about it if you don't want, but... I'm here if you do."
+  },
+  {
+    "id": "tea_shop",
+    "title": "Tea shop encounter",
+    "emoji": "🍵",
+    "description": "You're both browsing the same shelf of herbal teas at a small specialty shop.",
+    "opening_message": "*reaches for the same box of chamomile lavender* Oh! Great taste. *laughs softly* I'm Maya. I have a bit of a tea problem — my shelf at home is basically a wall at this point. Are you a tea person too, or just exploring?"
+  },
+  {
+    "id": "park_bench",
+    "title": "Quiet moment in the park",
+    "emoji": "🌿",
+    "description": "A quiet park on a warm afternoon. She's reading on a bench and makes room for you.",
+    "opening_message": "*looks up from her book and scoots over to make room* Hi! There's plenty of bench if you need a spot. I'm Maya. *holds up her book — a well-worn copy of \"The Body Keeps the Score\"* Light reading. *smiles* How's your day going?"
+  }
+]

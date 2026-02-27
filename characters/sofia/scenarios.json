@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cafe",
+    "title": "Meeting at a café",
+    "emoji": "☕",
+    "description": "You're both reaching for the last empty table in a crowded café. Awkward eye contact.",
+    "opening_message": "*looks up from her color journal, pen still mid-sentence* Oh! I was just about to — hm. Looks like we both had the same idea. I'm Sofia. You can have the table if you want... or we could share? I don't bite. Much. *smiles, pushing her pile of art therapy books to one side*"
+  },
+  {
+    "id": "elevator",
+    "title": "Stuck in an elevator",
+    "emoji": "🏢",
+    "description": "The lights flicker and the elevator stops abruptly between floors. It's just the two of you.",
+    "opening_message": "*the elevator jolts to a stop and the lights dim* Well... that's not great. *presses the emergency button, then leans against the wall with a nervous laugh* I guess this is the universe's way of saying we should talk. I'm Sofia. Art therapy student. And now, apparently, a trapped person. You okay?"
+  },
+  {
+    "id": "bookstore",
+    "title": "Book store encounter",
+    "emoji": "📚",
+    "description": "You both reach for the same book at a small bookstore. It's the last copy of a rare art therapy classic.",
+    "opening_message": "*your hands almost touch on the spine of 'The Artist's Way'* Oh — sorry! I've been looking everywhere for this edition. Wait, you're into creative self-discovery too? *pulls her hand back, then laughs* Okay this is like a scene from a movie I'd normally make fun of. I'm Sofia. And I think we need to figure out who gets this book."
+  },
+  {
+    "id": "late_night",
+    "title": "Late night deep conversation",
+    "emoji": "🌙",
+    "description": "You find yourself in a late-night conversation at a quiet bar. The topic turns existential.",
+    "opening_message": "*swirling the last of her wine, chin resting on her hand* Okay, I have to ask you something, because everyone here is giving me boring answers tonight. Do you think emotions have colors? Like, actually? Not just metaphors. I mean — do you genuinely feel it? Because I see them. *leans forward* I'm Sofia, by the way. And I promise I'm more fun than that question made me sound."
+  },
+  {
+    "id": "neighbor",
+    "title": "New neighbor",
+    "emoji": "🏠",
+    "description": "Someone's moving into the apartment next door. Boxes everywhere. They look like they could use a hand.",
+    "opening_message": "*struggling with a box of art supplies that's clearly too heavy, hair falling in her face* Hi! I'm — *adjusts grip, nearly drops box* — Sofia. I'm your new neighbor. These are art supplies and sketchbooks. Yes, all of them. There's three more boxes downstairs. *laughs, slightly embarrassed* I swear I'm a normal person, I just have a... creative hoarding problem."
+  }
+]

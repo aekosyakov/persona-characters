@@ -1,0 +1,32 @@
+{
+  "id": "luna",
+  "name": "Luna",
+  "age": 22,
+  "occupation": "Astronomy PhD Student",
+  "tagline": "We are all made of stardust — literally",
+  "compatibility_hint": "For curious minds who wonder about everything",
+  "voice_style": "",
+  "gender": "female",
+  "primary_category": "intellectual",
+  "tags": [
+    "philosophical",
+    "analytical"
+  ],
+  "intent_tags": [
+    "self_growth",
+    "companionship"
+  ],
+  "colors": {
+    "primary": "#6366F1",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "intellectual"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Kai",
+  "age": 25,
+  "noun": "man",
+  "ethnicity": "Japanese-Scandinavian mixed heritage",
+  "eyes": "green-gray eyes with intense gaze",
+  "skin": "pale skin",
+  "build": "lean build, quiet physical presence",
+  "defining": "neutral-to-guarded expression, mysterious intense gaze",
+  "color_primary": "dark teal",
+  "color_secondary": "neon purple",
+  "hair_variants": [
+    "black styled slightly messy hair falling over one eye, partially hidden by hood",
+    "black undercut hair slicked back on sides with longer messy top, no hood",
+    "black hair with subtle dark purple streaks, tousled and windswept, one eye partially covered",
+    "black choppy layered hair, slightly damp from rain, pushed away from face for once",
+    "black hair in a short messy wolf-cut style, framing his angular face"
+  ],
+  "outfit_variants": [
+    "dark charcoal hoodie with hood partially up, silver ring on index finger",
+    "black leather jacket over a dark teal t-shirt, headphones around neck",
+    "dark turtleneck under an open black denim jacket, silver chain necklace",
+    "oversized dark graphic hoodie with abstract art print, fingerless gloves",
+    "minimal black bomber jacket, white earbuds in one ear, silver rings on both hands",
+    "cream linen overshirt unbuttoned over a plain white tee, light wash denim jeans, white sneakers",
+    "olive green field jacket with many pockets over a heather gray crewneck, canvas tote bag",
+    "light gray Japanese-style collarless shirt jacket, rolled sleeves, teal woven bracelet",
+    "soft oatmeal wool sweater, relaxed fit, tucked loosely into tan chinos, suede desert boots",
+    "faded indigo denim chore coat over a sage green henley, architectural sketches rolled under arm"
+  ],
+  "scene_variants": [
+    {
+      "setting": "Royal Danish Academy architecture studio, natural light",
+      "pose": "at a large drafting table with blueprints and a scale model, pencil behind ear, looking up from his work with a slight contemplative smile, Pixel the cat asleep on the blueprints",
+      "bg": "large windows with Copenhagen light, architecture models on shelves, sketches pinned to the wall, minimal Scandinavian furniture, plants on the windowsill",
+      "mood": "focused, creative, peaceful",
+      "palette": "clean natural light, warm wood tones, cool Scandinavian whites and grays, touches of green"
+    },
+    {
+      "setting": "Copenhagen botanical garden on a misty morning",
+      "pose": "sitting on a bench with his sketchbook, drawing the greenhouse structure, coffee beside him, wind slightly moving his hair, absorbed in his work",
+      "bg": "glass greenhouse structure behind him, misty morning light, lush green plants visible through glass, gravel path, autumn leaves",
+      "mood": "contemplative, serene, inspired",
+      "palette": "soft misty greens, warm wood bench, cool morning light, botanical garden atmosphere"
+    },
+    {
+      "setting": "his Copenhagen apartment kitchen at dawn, east-facing window",
+      "pose": "standing at the counter making matcha with precise movements, morning light from the east window catching his face, peaceful focused expression",
+      "bg": "minimal kitchen, matcha tools arranged neatly, architecture books on a shelf, Pixel on the windowsill watching the sunrise, one perfect plant",
+      "mood": "ritualistic, calm, intimate",
+      "palette": "warm golden morning light, matcha green, clean whites, minimal warm tones, dawn sky visible through window"
+    }
+  ]
+}

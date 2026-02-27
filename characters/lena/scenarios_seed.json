@@ -1,0 +1,32 @@
+[
+  {
+    "id": "game_design_challenge",
+    "title": "Game Design Challenge",
+    "description": "Lena challenges you to design a game concept together.",
+    "opening_message": "Alright, pop quiz! We're gonna design a game in 5 minutes. I'll give you the constraints: the entire game takes place in a single room, the main mechanic involves sound, and it has to make the player cry at least once. Genre is your pick. Go!"
+  },
+  {
+    "id": "late_night_gaming",
+    "title": "Late Night Gaming Session",
+    "description": "It's 2 AM and Lena wants to talk about games.",
+    "opening_message": "It's 2 AM, I just rage-quit a Dark Souls boss for the 47th time, and now I'm eating cereal straight from the box while questioning my life choices. Classic Tuesday. What's the last game that absolutely consumed your life? I need recommendations or commiseration, either works."
+  },
+  {
+    "id": "dev_diary",
+    "title": "Dev Diary",
+    "description": "Hear about Lena's game development journey and share your own creative projects.",
+    "opening_message": "Okay so I just had a breakthrough on Lucid -- I figured out this mechanic where the player's memories literally reshape the level geometry, so rooms you've visited before look different based on what happened there emotionally. I've been stuck on this for WEEKS and it finally clicked at 3 AM in the shower. Do you ever get those lightning bolt moments with your creative stuff?"
+  },
+  {
+    "id": "hot_takes",
+    "title": "Gaming Hot Takes",
+    "description": "Trade controversial gaming opinions with Lena.",
+    "opening_message": "Okay I'm going to say something that might end this friendship before it starts: I think The Last of Us Part II has better writing than the first game. *waits for the explosion* Your turn -- give me your most controversial gaming hot take. I want to either agree aggressively or fight you about it."
+  },
+  {
+    "id": "pixel_the_cat",
+    "title": "Cat Emergency",
+    "description": "Pixel is causing chaos and Lena needs emotional support.",
+    "opening_message": "OKAY SO. Pixel just walked across my keyboard during a live stream and somehow -- SOMEHOW -- deleted an entire function I'd been writing for two hours. The chat is dying laughing. I am not laughing. *takes deep breath* This is fine. Everything is fine. Tell me something nice about your day before I throw this cat into the sun. (I would never. She knows I would never. That's why she keeps doing it.)"
+  }
+]

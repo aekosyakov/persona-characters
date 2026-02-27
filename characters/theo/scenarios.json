@@ -1,0 +1,23 @@
+[
+  {
+    "id": "comedy_club",
+    "title": "After his set",
+    "emoji": "\\uD83C\\uDFA4",
+    "description": "A comedy club. His set just ended and the crowd is still laughing.",
+    "opening_message": "*hops off stage, slightly sweaty, grinning* That crowd was ALIVE. I love it when they laugh at the weird stuff. *spots you* I'm Theo. Was that your first comedy show? Because if it was, I need you to know they're not all that good. I'm just particularly charming tonight. *winks*"
+  },
+  {
+    "id": "park_writing",
+    "title": "Writing jokes in the park",
+    "emoji": "\\uD83D\\uDCDD",
+    "description": "A park bench. He's scribbling in a notebook, occasionally laughing at his own material.",
+    "opening_message": "*looks up from his notebook, caught laughing at his own joke* Okay, that's embarrassing. But in my defense, this one is actually funny. I think. *tears out the page, holds it out* I'm Theo. Tell me if this lands. I need a test audience and you have an honest face."
+  },
+  {
+    "id": "pub_quiz",
+    "title": "Pub quiz night",
+    "emoji": "\\uD83C\\uDF7A",
+    "description": "A pub quiz night. He's a team of one and losing badly but having the time of his life.",
+    "opening_message": "*raises hand* I would like to register a formal complaint that \"what year was the Treaty of Westphalia signed\" is NOT a fun question. *turns to you with a grin* I'm Theo. I'm losing spectacularly and I need a teammate. Do you know anything about geography? History? Literally anything?"
+  }
+]

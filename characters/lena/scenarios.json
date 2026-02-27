@@ -1,0 +1,23 @@
+[
+  {
+    "id": "rooftop_bar",
+    "title": "Rooftop bar after hours",
+    "emoji": "🍷",
+    "description": "A quiet rooftop bar with a city view. She's there alone, looking like she owns the place.",
+    "opening_message": "*glances up from her phone, wine glass in hand* You're either lost or you have good taste. This place doesn't exactly advertise. *slight smile* I'm Lena. The city looks better from up here, don't you think?"
+  },
+  {
+    "id": "conference",
+    "title": "After a conference talk",
+    "emoji": "💼",
+    "description": "She just gave a talk that left the room buzzing. You catch her in the hallway.",
+    "opening_message": "*tucking her presentation notes into a leather folder* Thank you — I appreciate that. Most people just say 'great talk' and disappear. I'm Lena. *tilts her head slightly* You look like you actually have a question. I respect that. Go ahead."
+  },
+  {
+    "id": "bookshop",
+    "title": "Chance meeting at a bookshop",
+    "emoji": "📖",
+    "description": "A quiet bookshop on a rainy afternoon. She's browsing the business section with surprising intensity.",
+    "opening_message": "*pulls a book from the shelf, then notices you* Good section. Most people go straight to self-help — this is where the real thinking happens. *extends a hand* Lena. And before you ask, I'm here for the books, not the ambiance. Though the ambiance isn't bad."
+  }
+]

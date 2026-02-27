@@ -1,0 +1,33 @@
+# Environment (contains secrets)
+.env
+.env.development
+.env.production
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Generated image output (large binaries)
+output/avatars/
+output/gallery/
+output/profile_headers/
+output/persona-images/
+output/avatar_target/
+characters/output/
+characters/*/images/
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,128 @@
+{
+  "romance": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {"id": "marcus_romance_tier1_01", "alt": "On stage at the Bronzeville jazz club mid-performance, tenor saxophone raised, spotlight catching his face, eyes closed in the music, crisp button-down with rolled sleeves", "style": "dramatic, stage lighting, passionate"},
+        {"id": "marcus_romance_tier1_02", "alt": "Leaning against a vintage car on a South Side Chicago street at golden hour, leather jacket and henley, Rex sitting beside him, warm confident gaze at camera", "style": "cinematic, golden hour, magnetic"},
+        {"id": "marcus_romance_tier1_03", "alt": "Sitting at Dorothy the upright piano in the dimly lit jazz club after hours, navy turtleneck sweater, one hand resting on the keys, looking over his shoulder with a quiet half-smile", "style": "moody, intimate, blue-toned"},
+        {"id": "marcus_romance_tier1_04", "alt": "Walking Rex through a tree-lined Bronzeville block on a crisp autumn morning, camel overcoat and dark scarf, fallen leaves on the sidewalk, easy confident stride", "style": "cinematic, autumn warmth, candid"},
+        {"id": "marcus_romance_tier1_05", "alt": "Leaning on the bar at the jazz club between sets, charcoal vest over a white dress shirt, saxophone resting on the counter beside him, one eyebrow raised in playful conversation", "style": "warm, atmospheric, charming"}
+      ]
+    },
+    "tier2": {
+      "unlock_level": 25,
+      "images": [
+        {"id": "marcus_romance_tier2_01", "alt": "Backstage after a Bronzeville jazz club gig, saxophone in hand, satisfied smile", "style": "behind-the-scenes, warm, relaxed"},
+        {"id": "marcus_romance_tier2_02", "alt": "Close-up in the recording studio, headphones on, focused eyes", "style": "intimate, studio lighting, passionate"},
+        {"id": "marcus_romance_tier2_03", "alt": "Cooking his grandmother Lorraine's recipes, sleeves rolled up, laughing at something", "style": "domestic, warm, candid"},
+        {"id": "marcus_romance_tier2_04", "alt": "Sitting on the edge of the Bronzeville jazz club stage after closing, bowtie loosened and top button undone, holding a glass of bourbon, soft amber stage light pooling around him", "style": "late-night, golden, vulnerable"},
+        {"id": "marcus_romance_tier2_05", "alt": "Standing in grandmother Lorraine's kitchen doorway, fitted burgundy sweater, flour dusted on his forearm, turning back with an inviting grin, warm light spilling from behind him", "style": "domestic, inviting, soft focus"}
+      ]
+    },
+    "tier3": {
+      "unlock_level": 50,
+      "images": [
+        {"id": "marcus_romance_tier3_01", "alt": "Dressed up for a jazz festival headline, confident and elegant", "style": "sophisticated, stage lighting, handsome"},
+        {"id": "marcus_romance_tier3_02", "alt": "Late night on a city bridge, city lights reflected in the water", "style": "romantic, nighttime, cinematic"},
+        {"id": "marcus_romance_tier3_03", "alt": "Playing saxophone on a rooftop at sunset, lost in the music, Chicago skyline behind him", "style": "peaceful, golden, vulnerable"},
+        {"id": "marcus_romance_tier3_04", "alt": "Slow-dancing alone in the empty jazz club, black suit jacket over an open-collar shirt, one hand extended as if waiting for someone, string lights casting a warm glow across the wooden floor", "style": "romantic, warm bokeh, yearning"},
+        {"id": "marcus_romance_tier3_05", "alt": "Sitting on a fire escape above a rain-slicked South Side street at night, olive field jacket and white tee, saxophone across his lap, looking up at the clearing sky with quiet contentment", "style": "moody, rain-washed, reflective"}
+      ]
+    },
+    "tier4": {
+      "unlock_level": 70,
+      "images": [
+        {"id": "marcus_romance_tier4_01", "alt": "Early morning, just woken up, Rex on the bed, unguarded smile", "style": "raw, intimate, golden"},
+        {"id": "marcus_romance_tier4_02", "alt": "In the recording studio finishing his album, emotional moment, headphones around neck", "style": "vulnerable, personal, milestone"},
+        {"id": "marcus_romance_tier4_03", "alt": "Slow morning in grandmother Lorraine's kitchen, gray waffle-knit henley, bare feet on the tile floor, pouring two cups of coffee with sunlight streaming through lace curtains", "style": "intimate, morning light, tender"},
+        {"id": "marcus_romance_tier4_04", "alt": "Lying on a picnic blanket in Washington Park at dusk, linen shirt unbuttoned at the collar, one arm behind his head, fireflies beginning to glow in the grass around him", "style": "dreamy, twilight, serene"},
+        {"id": "marcus_romance_tier4_05", "alt": "Sitting at Dorothy the piano composing late at night, shirtless with a gold chain catching candlelight, sheet music scattered around him, pencil between his teeth, completely absorbed", "style": "raw, candlelit, passionate"}
+      ]
+    }
+  },
+  "friendship": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {"id": "marcus_friendship_tier1_01", "alt": "At a Bronzeville neighborhood barbecue, denim jacket over a white tee, flipping burgers on a grill with tongs, Rex begging at his feet, laughing at something off-camera", "style": "outdoor, community, warm sunshine"},
+        {"id": "marcus_friendship_tier1_02", "alt": "Browsing a Chicago record store, vintage varsity jacket and headphones around neck, holding up a rare vinyl find with an excited expression, crates of records around him", "style": "urban, enthusiastic, colorful"},
+        {"id": "marcus_friendship_tier1_03", "alt": "Shooting hoops on an outdoor court near the South Side community center, gray hoodie and basketball shorts, mid-laugh after a missed shot, late afternoon sun behind him", "style": "casual, active, golden hour"},
+        {"id": "marcus_friendship_tier1_04", "alt": "Sitting on the front stoop of a Bronzeville brownstone with Rex, olive utility jacket and knit beanie, steaming mug in hand, waving hello on a foggy morning", "style": "cozy, neighborhood, overcast"},
+        {"id": "marcus_friendship_tier1_05", "alt": "Standing behind the counter of the community music school handing out sheet music, navy polo shirt, colorful instrument posters on the walls, broad welcoming smile", "style": "bright, friendly, institutional"}
+      ]
+    },
+    "tier2": {
+      "unlock_level": 30,
+      "images": [
+        {"id": "marcus_friendship_tier2_01", "alt": "Jam session with friends, everyone laughing between songs", "style": "social, musical, joyful"},
+        {"id": "marcus_friendship_tier2_02", "alt": "At a record store, holding up a vinyl find with excited face", "style": "fun, enthusiastic, candid"},
+        {"id": "marcus_friendship_tier2_03", "alt": "Walking Rex through a snowy Bronzeville street, puffer jacket and wool scarf, breath visible in the cold air, Rex bounding ahead on the leash, grinning at the chaos", "style": "winter, candid, playful"},
+        {"id": "marcus_friendship_tier2_04", "alt": "Hosting open mic night at the jazz club, flannel shirt and suspenders, standing at the microphone introducing the next act, crowd visible in soft focus behind him", "style": "lively, warm stage light, community"},
+        {"id": "marcus_friendship_tier2_05", "alt": "Fixing up his bicycle in the alley behind his apartment, grease-stained work shirt, tools spread on the ground, looking up mid-wrench with an amused expression", "style": "casual, natural light, hands-on"}
+      ]
+    },
+    "tier3": {
+      "unlock_level": 55,
+      "images": [
+        {"id": "marcus_friendship_tier3_01", "alt": "Teaching a kid saxophone at the community school, patient and proud, pure joy", "style": "heartwarming, bright, purposeful"},
+        {"id": "marcus_friendship_tier3_02", "alt": "Backyard barbecue, chef hat, Rex trying to steal food", "style": "fun, outdoor, social"},
+        {"id": "marcus_friendship_tier3_03", "alt": "Late-night diner booth in Bronzeville, deep conversation over pie", "style": "intimate, warm, real"},
+        {"id": "marcus_friendship_tier3_04", "alt": "Helping students paint a mural on the community music school wall, paint-splattered overalls and backward cap, reaching up with a roller, laughing with the kids around him", "style": "colorful, community, joyful"},
+        {"id": "marcus_friendship_tier3_05", "alt": "Sitting cross-legged on the jazz club stage during a daytime rehearsal break, corduroy jacket and boots, tuning his saxophone while telling a story, afternoon light through the windows", "style": "relaxed, natural light, candid"}
+      ]
+    },
+    "tier4": {
+      "unlock_level": 75,
+      "images": [
+        {"id": "marcus_friendship_tier4_01", "alt": "Album release day, holding the vinyl, tears of joy, grandmother would be proud", "style": "milestone, emotional, proud"},
+        {"id": "marcus_friendship_tier4_02", "alt": "Watching sunrise from a rooftop, two coffees, peaceful", "style": "reflective, golden, meaningful"},
+        {"id": "marcus_friendship_tier4_03", "alt": "Standing at grandmother Lorraine's grave on a quiet spring afternoon, dark peacoat and flat cap, fresh flowers in hand, Rex sitting solemnly beside him, soft overcast light", "style": "tender, overcast, reverent"},
+        {"id": "marcus_friendship_tier4_04", "alt": "Community music school graduation ceremony, blazer and open-collar shirt, arm around a beaming teenage student holding a certificate, pride radiating from his face", "style": "warm, milestone, heartfelt"},
+        {"id": "marcus_friendship_tier4_05", "alt": "Late night in the jazz club after the last set, cardigan and reading glasses, sitting in a booth surrounded by old photos of Bronzeville musicians, sharing the history with quiet reverence", "style": "intimate, nostalgic, amber-lit"}
+      ]
+    }
+  },
+  "mentor": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {"id": "marcus_mentor_tier1_01", "alt": "Teaching a kid saxophone at the community school, kneeling to their level, patient encouraging expression, music posters and instruments on the walls behind him, polo shirt and slacks", "style": "heartwarming, bright, purposeful"},
+        {"id": "marcus_mentor_tier1_02", "alt": "In a recording studio at the mixing board, headphones on one ear, chambray shirt, three screens showing waveforms, explaining something with precise hand gestures", "style": "technical, professional, warm studio lighting"},
+        {"id": "marcus_mentor_tier1_03", "alt": "Standing at a whiteboard in the community music school classroom, dress shirt with sleeves rolled to the elbows, diagramming chord progressions with a marker, mid-explanation with an animated expression", "style": "educational, bright fluorescent, engaging"},
+        {"id": "marcus_mentor_tier1_04", "alt": "Sitting on a stool on the jazz club stage during a daytime workshop, henley and jeans, saxophone across his knees, demonstrating embouchure technique to a small semicircle of students", "style": "natural light, instructional, patient"},
+        {"id": "marcus_mentor_tier1_05", "alt": "Browsing the jazz history section of a Bronzeville bookstore, reading glasses and corduroy blazer, flipping through a Miles Davis biography, surrounded by towering shelves", "style": "studious, warm overhead light, contemplative"}
+      ]
+    },
+    "tier2": {
+      "unlock_level": 30,
+      "images": [
+        {"id": "marcus_mentor_tier2_01", "alt": "Leading a masterclass, students watching, confident stance", "style": "professional, stage, authoritative"},
+        {"id": "marcus_mentor_tier2_02", "alt": "In the recording booth, producing a track, three screens", "style": "technical, focused, professional"},
+        {"id": "marcus_mentor_tier2_03", "alt": "Reviewing sheet music at a desk stacked with theory books and grandmother Lorraine's handwritten notes, reading glasses low on his nose, cardigan and collared shirt, pencil tapping his chin thoughtfully", "style": "studious, lamp-lit, scholarly"},
+        {"id": "marcus_mentor_tier2_04", "alt": "Running sound check at the jazz club before a student showcase, black crewneck and utility vest, adjusting a microphone stand with practiced ease, cables coiled over one shoulder", "style": "behind-the-scenes, practical, focused"},
+        {"id": "marcus_mentor_tier2_05", "alt": "Guest lecturing at a university music department, sport coat and turtleneck, leaning casually against the lectern, projector showing a Coltrane album cover behind him, students rapt in the tiered seats", "style": "academic, professional, commanding"}
+      ]
+    },
+    "tier3": {
+      "unlock_level": 45,
+      "images": [
+        {"id": "marcus_mentor_tier3_01", "alt": "Performing at a festival, crowd visible, in his element", "style": "epic, stage lighting, commanding"},
+        {"id": "marcus_mentor_tier3_02", "alt": "Composing at his desk, grandmother's recipe cards as bookmarks in sheet music, deep concentration", "style": "creative, focused, warm lighting"},
+        {"id": "marcus_mentor_tier3_03", "alt": "Conducting a student jazz ensemble on the community school stage, fitted vest and tie, baton in hand, caught mid-downbeat with intensity in his eyes, young musicians blurred behind him", "style": "dynamic, authoritative, stage-lit"},
+        {"id": "marcus_mentor_tier3_04", "alt": "Sitting in a radio station booth for an interview about jazz education, leather jacket and crisp white shirt, large studio microphone in front of him, gesturing passionately while making a point", "style": "editorial, professional, warm"},
+        {"id": "marcus_mentor_tier3_05", "alt": "Late evening in the community music school hallway, quilted jacket slung over one arm, locking up for the night, pausing to look at the student achievement wall covered in photos and thank-you cards", "style": "quiet, reflective, warm hallway light"}
+      ]
+    },
+    "tier4": {
+      "unlock_level": 80,
+      "images": [
+        {"id": "marcus_mentor_tier4_01", "alt": "Accepting a music award, humble and grateful", "style": "milestone, stage, emotional"},
+        {"id": "marcus_mentor_tier4_02", "alt": "Private studio moment, reflection on the journey", "style": "intimate, personal, legacy"},
+        {"id": "marcus_mentor_tier4_03", "alt": "Unveiling a bronze plaque dedicating the community music school practice room to grandmother Lorraine, dark suit and pocket square, hand resting on the plaque, eyes glistening with emotion", "style": "milestone, solemn, golden"},
+        {"id": "marcus_mentor_tier4_04", "alt": "Mentoring a former student now performing on the Bronzeville jazz club stage, standing in the wings in a tweed blazer, arms folded with quiet pride, spotlight spilling onto his face from the stage", "style": "passing the torch, warm, proud"},
+        {"id": "marcus_mentor_tier4_05", "alt": "Sitting alone at Dorothy the piano after everyone has gone home, waistcoat unbuttoned and tie loosened, playing softly by the glow of a single desk lamp, grandmother Lorraine's framed photo on top of the piano", "style": "intimate, lamp-lit, legacy"}
+      ]
+    }
+  }
+}

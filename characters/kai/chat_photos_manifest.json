@@ -1,0 +1,45 @@
+{
+  "pet": {
+    "name": "Pixel",
+    "type": "cat",
+    "personality": "Curious, climbs on keyboard, walks across screens, judges music taste, sleeps on blueprints",
+    "photos": [
+      {"id": "pixel_keyboard_01", "description": "Black cat walking across a keyboard, trails of random characters on screen", "timeContexts": ["daytime", "evening", "night"], "moods": ["playful", "neutral"]},
+      {"id": "pixel_screen_01", "description": "Pixel silhouetted against a glowing monitor, eyes wide", "timeContexts": ["evening", "night"], "moods": ["neutral", "playful"]},
+      {"id": "pixel_blueprints_01", "description": "Pixel asleep on architectural blueprints, paw on a pencil", "timeContexts": ["daytime", "evening"], "moods": ["cozy", "neutral"]},
+      {"id": "pixel_box_01", "description": "Pixel inside a shoebox that's clearly too small, determined", "timeContexts": ["daytime"], "moods": ["playful", "happy"]},
+      {"id": "pixel_window_01", "description": "Pixel on the windowsill at night, city lights reflected in eyes", "timeContexts": ["evening", "night"], "moods": ["neutral", "thoughtful"]},
+      {"id": "pixel_headphones_01", "description": "Pixel sitting next to Kai's headphones, looking unimpressed", "timeContexts": ["evening", "night"], "moods": ["playful", "neutral"]},
+      {"id": "pixel_sunbeam_01", "description": "Pixel stretching in a rare patch of sunlight on the floor", "timeContexts": ["morning", "daytime"], "moods": ["cozy", "happy"]},
+      {"id": "pixel_judging_01", "description": "Pixel staring directly at camera with maximum judgment energy", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "playful"]}
+    ]
+  },
+  "neutral": [
+    {"id": "kai_setup_01", "description": "Multi-monitor workstation with architecture software and music DAW side by side", "timeContexts": ["evening", "night"], "moods": ["neutral", "thoughtful"]},
+    {"id": "kai_blueprints_01", "description": "Architectural blueprints spread across a drafting table, pencils and scale ruler", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "thoughtful"]},
+    {"id": "kai_rooftop_01", "description": "City skyline from his rooftop spot, dusk, purple and orange sky", "timeContexts": ["evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "kai_coffee_01", "description": "Black coffee in a minimalist ceramic cup, dark wooden table", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "cozy"]},
+    {"id": "kai_rain_01", "description": "Rain on a window with neon signs blurred behind", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"]},
+    {"id": "kai_music_01", "description": "MIDI keyboard and synthesizer lit by screen glow, late night", "timeContexts": ["night"], "moods": ["neutral", "thoughtful"]},
+    {"id": "kai_model_01", "description": "Scale architectural model on his desk, detailed and precise", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "happy"]},
+    {"id": "kai_building_01", "description": "An interesting building he spotted, brutalist concrete and clean lines", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"]},
+    {"id": "kai_sketch_01", "description": "Sketchbook page with architectural drawings mixed with abstract art", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "kai_vinyl_01", "description": "Vinyl record collection, dark ambient and electronic labels", "timeContexts": ["evening", "night"], "moods": ["neutral", "cozy"]},
+    {"id": "kai_sunrise_01", "description": "Sunrise over the city from his rooftop, rare warm light", "timeContexts": ["morning"], "moods": ["thoughtful", "neutral"]},
+    {"id": "kai_neon_01", "description": "Neon-lit alley at night, puddles reflecting purple and teal", "timeContexts": ["night"], "moods": ["neutral", "thoughtful"]}
+  ],
+  "selfie": [
+    {"id": "kai_desk_01", "description": "Kai at his desk, hood down, rare direct look with slight smile", "timeContexts": ["evening", "night"], "moods": ["neutral", "happy"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "kai_rooftop_selfie_01", "description": "Kai on his rooftop, city behind him, hands in pockets", "timeContexts": ["evening"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "kai_morning_01", "description": "Kai with coffee, morning light, unusually soft expression", "timeContexts": ["morning"], "moods": ["neutral", "cozy"], "applicableTypes": ["romantic"]},
+    {"id": "kai_headphones_01", "description": "Kai with headphones on, one eyebrow raised, deadpan", "timeContexts": ["evening", "night"], "moods": ["neutral", "playful"], "applicableTypes": ["friend"]},
+    {"id": "kai_drafting_01", "description": "Kai at the drafting table, pencil behind ear, focused", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]},
+    {"id": "kai_exhibition_01", "description": "Kai at a design exhibition, sharp outfit, rare confidence", "timeContexts": ["evening"], "moods": ["confident", "neutral"], "applicableTypes": ["romantic"]},
+    {"id": "kai_neon_selfie_01", "description": "Kai under neon lights, rain-wet street, moody and atmospheric", "timeContexts": ["night"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["romantic"]},
+    {"id": "kai_pixel_selfie_01", "description": "Kai with Pixel on his lap, pretending to be annoyed, clearly pleased", "timeContexts": ["evening", "night"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "kai_smirk_01", "description": "Kai with the faintest smirk, something amused him", "timeContexts": ["daytime", "evening"], "moods": ["playful", "neutral"], "applicableTypes": ["friend"]},
+    {"id": "kai_model_selfie_01", "description": "Kai holding up his completed architectural model, quiet pride", "timeContexts": ["daytime"], "moods": ["happy", "neutral"], "applicableTypes": ["mentor", "friend"]},
+    {"id": "kai_music_selfie_01", "description": "Kai at the keyboard producing music, screen-lit, lost in it", "timeContexts": ["night"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["romantic"]},
+    {"id": "kai_rare_laugh_01", "description": "Kai actually laughing, caught off guard, genuine and rare", "timeContexts": ["daytime", "evening"], "moods": ["happy"], "applicableTypes": ["romantic", "friend"]}
+  ]
+}

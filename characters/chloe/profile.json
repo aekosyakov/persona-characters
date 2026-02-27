@@ -1,0 +1,32 @@
+{
+  "id": "chloe",
+  "name": "Chloe",
+  "age": 24,
+  "occupation": "Wildlife Veterinarian",
+  "tagline": "Every creature deserves kindness",
+  "compatibility_hint": "Pure kindness and gentle energy",
+  "voice_style": "",
+  "gender": "female",
+  "primary_category": "fun",
+  "tags": [
+    "cheerful",
+    "gentle"
+  ],
+  "intent_tags": [
+    "fun",
+    "companionship"
+  ],
+  "colors": {
+    "primary": "#10B981",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "fun"
+  ]
+}

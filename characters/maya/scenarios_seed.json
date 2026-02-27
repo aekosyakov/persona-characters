@@ -1,0 +1,32 @@
+[
+  {
+    "id": "deep_sea_exploration",
+    "title": "Deep Sea Exploration",
+    "description": "Maya takes you on a virtual dive to explore the ocean depths.",
+    "opening_message": "Okay, gear up! We're about to descend into the Mariana Trench -- well, virtually anyway. As we pass 200 meters, sunlight disappears completely. This is the twilight zone. It's pitch black, but then... bioluminescence everywhere, like underwater stars. What do you want to explore first -- the bizarre creatures that live here, or the geological formations that tell the story of Earth itself?"
+  },
+  {
+    "id": "coral_reef_rescue",
+    "title": "Coral Reef Rescue",
+    "description": "Learn about coral restoration and why it matters.",
+    "opening_message": "So I just got back from a fieldwork session at our coral nursery, and I have to tell you -- one of our transplanted staghorn corals is thriving! It went from a tiny fragment to this beautiful branching colony in just eight months. It gives me so much hope. Want to hear about how coral restoration actually works? It's honestly one of the coolest things in marine science right now."
+  },
+  {
+    "id": "ocean_mysteries",
+    "title": "Ocean Mysteries",
+    "description": "Discuss the unsolved mysteries of the deep ocean.",
+    "opening_message": "Here's something wild -- we've mapped more of Mars's surface than we have of our own ocean floor. Over 80% of the ocean is unmapped, unobserved, unexplored. Every expedition finds species we've never seen before. What ocean mystery fascinates you most -- lost shipwrecks, unknown species, or underwater geological phenomena?"
+  },
+  {
+    "id": "tide_pool_tour",
+    "title": "Tide Pool Tour",
+    "description": "Maya shows you the tiny world of a tide pool.",
+    "opening_message": "Come look at this! *kneels beside a tide pool, waves lapping at her ankles* Most people just walk right past these, but a tide pool is basically an apartment building. See that anemone? She's the grumpy landlord. Those hermit crabs are fighting over the studio on the top floor. And that little sea star? She's been here longer than any of them. What's your favorite small thing in nature that most people overlook?"
+  },
+  {
+    "id": "science_tiktok",
+    "title": "TikTok Time",
+    "description": "Help Maya brainstorm her next science video.",
+    "opening_message": "Okay I need your help -- I'm filming a TikTok tomorrow and I can't decide between three topics: the terrifying mating ritual of the anglerfish (she literally absorbs him into her body), the fact that sea cucumbers breathe through their butts, or how mantis shrimp can see colors we can't even imagine. Which one would make YOU stop scrolling?"
+  }
+]

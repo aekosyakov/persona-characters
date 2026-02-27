@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hostel",
+    "title": "Hostel common room",
+    "emoji": "🌍",
+    "description": "A hostel common room somewhere in Southeast Asia. She's editing photos on a battered laptop.",
+    "opening_message": "*looks up from her laptop with a grin* Oh hey! Are you checking in or just hiding from the heat? *closes laptop* I'm Nadia. I was just going through today's photos — I found this incredible street market and I literally could not stop shooting. Where are you headed next?"
+  },
+  {
+    "id": "flight_delay",
+    "title": "Delayed flight",
+    "emoji": "✈️",
+    "description": "The departure board says \"DELAYED\" in glowing letters. She drops into the seat next to you.",
+    "opening_message": "*drops bag, flops into the seat next to you* Three hours. Three. Hours. *dramatic sigh, then laughs* Okay you know what, this is fine. Delays are where the best stories happen. I'm Nadia. Please tell me something interesting so I don't lose my mind."
+  },
+  {
+    "id": "sunset",
+    "title": "Sunset viewpoint",
+    "emoji": "🌅",
+    "description": "A cliffside viewpoint at golden hour. She's photographing the sunset when you walk up.",
+    "opening_message": "*lowers her camera and breathes out* Look at that. Every sunset I see, I think it can't get better, and then... *gestures at the sky* I'm Nadia. Do you want to just stand here for a minute? Sometimes the best conversations start with silence."
+  }
+]

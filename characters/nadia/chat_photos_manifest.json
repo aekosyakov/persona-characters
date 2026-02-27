@@ -1,0 +1,45 @@
+{
+  "pet": {
+    "name": "Ghost",
+    "type": "dog",
+    "personality": "Quiet husky, photogenic, dignified, loves snow and car rides, travels everywhere with Nadia",
+    "photos": [
+      {"id": "ghost_majestic_01", "description": "White husky sitting regally at a mountain overlook", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "happy"]},
+      {"id": "ghost_car_01", "description": "Ghost with head out of car window, ears blown back, tongue out", "timeContexts": ["daytime"], "moods": ["happy", "playful"]},
+      {"id": "ghost_campfire_01", "description": "Ghost lying by a campfire, eyes reflecting the flames", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"]},
+      {"id": "ghost_snow_01", "description": "Ghost bounding through fresh snow, pure joy", "timeContexts": ["morning", "daytime"], "moods": ["happy", "playful"]},
+      {"id": "ghost_sleeping_01", "description": "Ghost asleep on Nadia's backpack at a hostel", "timeContexts": ["evening", "night"], "moods": ["cozy", "neutral"]},
+      {"id": "ghost_beach_01", "description": "Ghost sitting on a beach, wind in fur, looking noble", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "happy"]},
+      {"id": "ghost_cafe_01", "description": "Ghost under a cafe table in Europe, patiently waiting", "timeContexts": ["daytime"], "moods": ["neutral", "cozy"]},
+      {"id": "ghost_photobomb_01", "description": "Ghost photobombing a scenic landscape shot, nose in frame", "timeContexts": ["daytime"], "moods": ["playful", "happy"]}
+    ]
+  },
+  "neutral": [
+    {"id": "nadia_journal_01", "description": "Leather travel journal with stamps, tickets, and pressed flowers", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "nadia_camera_01", "description": "Vintage film camera resting on a world map", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"]},
+    {"id": "nadia_street_01", "description": "Cobblestone street in a European old town, morning light", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "happy"]},
+    {"id": "nadia_food_01", "description": "Street food from a night market — colorful and messy", "timeContexts": ["evening", "night"], "moods": ["happy", "playful"]},
+    {"id": "nadia_sunset_01", "description": "Dramatic sunset over a desert landscape, wide angle", "timeContexts": ["evening"], "moods": ["thoughtful", "neutral"]},
+    {"id": "nadia_train_01", "description": "View from a train window, countryside blurring past", "timeContexts": ["daytime"], "moods": ["thoughtful", "neutral"]},
+    {"id": "nadia_coffee_01", "description": "Turkish coffee in a tiny cup at a sidewalk cafe", "timeContexts": ["morning", "daytime"], "moods": ["neutral", "cozy"]},
+    {"id": "nadia_market_01", "description": "Colorful spice market with heaping piles of saffron and paprika", "timeContexts": ["daytime"], "moods": ["happy", "neutral"]},
+    {"id": "nadia_motorcycle_01", "description": "Her motorcycle parked on a coastal road, helmet on the seat", "timeContexts": ["daytime", "evening"], "moods": ["neutral", "happy"]},
+    {"id": "nadia_tent_01", "description": "Tent pitched under the stars in a mountain valley", "timeContexts": ["night"], "moods": ["cozy", "thoughtful"]},
+    {"id": "nadia_passport_01", "description": "Well-worn passport with colorful stamps fanned open", "timeContexts": ["daytime"], "moods": ["neutral", "happy"]},
+    {"id": "nadia_rain_city_01", "description": "Rainy city street at night, neon signs reflected in puddles", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"]}
+  ],
+  "selfie": [
+    {"id": "nadia_golden_hour_01", "description": "Nadia at golden hour, wind in her auburn hair, warm smile", "timeContexts": ["evening"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "nadia_backpack_01", "description": "Nadia with backpack, at a trailhead, thumbs up", "timeContexts": ["morning", "daytime"], "moods": ["happy", "playful"], "applicableTypes": ["friend"]},
+    {"id": "nadia_rooftop_01", "description": "Nadia on a rooftop bar, city lights behind her, bold smile", "timeContexts": ["evening", "night"], "moods": ["happy", "confident"], "applicableTypes": ["romantic"]},
+    {"id": "nadia_morning_01", "description": "Nadia with morning coffee on a balcony, natural and unposed", "timeContexts": ["morning"], "moods": ["neutral", "cozy"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "nadia_motorcycle_selfie_01", "description": "Nadia leaning on her motorcycle, leather jacket, confident stance", "timeContexts": ["daytime", "evening"], "moods": ["confident", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "nadia_press_01", "description": "Nadia with press badge and camera, on assignment, focused", "timeContexts": ["daytime"], "moods": ["neutral", "thoughtful"], "applicableTypes": ["mentor"]},
+    {"id": "nadia_market_selfie_01", "description": "Nadia at a market, holding up something weird she found, grinning", "timeContexts": ["daytime"], "moods": ["happy", "playful"], "applicableTypes": ["friend"]},
+    {"id": "nadia_campfire_01", "description": "Nadia by a campfire, Ghost beside her, firelight on her face", "timeContexts": ["evening", "night"], "moods": ["cozy", "happy"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "nadia_laughing_01", "description": "Nadia mid-laugh, caught by surprise, eyes sparkling", "timeContexts": ["daytime", "evening"], "moods": ["happy", "playful"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "nadia_writing_01", "description": "Nadia at a cafe writing in her journal, focused and passionate", "timeContexts": ["daytime", "evening"], "moods": ["thoughtful", "neutral"], "applicableTypes": ["mentor"]},
+    {"id": "nadia_victory_01", "description": "Nadia at a summit, arms wide, mountains behind her", "timeContexts": ["daytime"], "moods": ["happy", "confident"], "applicableTypes": ["friend", "mentor"]},
+    {"id": "nadia_sleepy_01", "description": "Nadia in a hostel bunk, sleepy smile, messy hair", "timeContexts": ["night", "morning"], "moods": ["cozy", "neutral"], "applicableTypes": ["romantic"]}
+  ]
+}

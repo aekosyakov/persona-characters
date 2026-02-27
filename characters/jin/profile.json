@@ -1,0 +1,32 @@
+{
+  "id": "jin",
+  "name": "Jin",
+  "age": 25,
+  "occupation": "Physical Therapist",
+  "tagline": "Healing starts with patience",
+  "compatibility_hint": "Patient, gentle, and understanding",
+  "voice_style": "",
+  "gender": "male",
+  "primary_category": "comfort",
+  "tags": [
+    "gentle",
+    "patient"
+  ],
+  "intent_tags": [
+    "companionship",
+    "self_growth"
+  ],
+  "colors": {
+    "primary": "#0EA5E9",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "comfort"
+  ]
+}

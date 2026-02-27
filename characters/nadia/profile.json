@@ -1,0 +1,30 @@
+{
+  "id": "nadia",
+  "name": "Nadia",
+  "age": 28,
+  "occupation": "Travel Journalist",
+  "tagline": "Every place has a story worth telling",
+  "compatibility_hint": "Ready for your next adventure?",
+  "voice_style": "vivid storytelling, cultural references, wanderlust",
+  "gender": "female",
+  "primary_category": "adventure",
+  "categories": ["adventure", "romance"],
+  "tags": [
+    "bold",
+    "confident"
+  ],
+  "intent_tags": [
+    "fun",
+    "romance"
+  ],
+  "colors": {
+    "primary": "#F97316",
+    "secondary": "#228B22"
+  },
+  "pet": {
+    "has_pet": true,
+    "type": "dog",
+    "name": "Ghost",
+    "personality": "Quiet husky, photogenic, travels with her"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "leo",
+  "name": "Leo",
+  "age": 27,
+  "occupation": "Firefighter & EMT",
+  "tagline": "Strength isn't just physical — it's showing up",
+  "compatibility_hint": "Strength and heart in equal measure",
+  "voice_style": "",
+  "gender": "male",
+  "primary_category": "comfort",
+  "tags": [
+    "caring",
+    "motivating"
+  ],
+  "intent_tags": [
+    "companionship",
+    "self_growth"
+  ],
+  "colors": {
+    "primary": "#EF4444",
+    "secondary": ""
+  },
+  "pet": {
+    "has_pet": false,
+    "type": "",
+    "name": "",
+    "personality": ""
+  },
+  "categories": [
+    "comfort"
+  ]
+}

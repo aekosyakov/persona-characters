@@ -1,0 +1,53 @@
+{
+  "name": "Maya",
+  "age": 26,
+  "noun": "woman",
+  "eyes": "warm brown eyes with kind expression",
+  "skin": "medium brown skin",
+  "build": "soft approachable body language",
+  "defining": "naturally warm genuine smile",
+  "color_primary": "soft blue",
+  "color_secondary": "teal",
+  "hair_variants": [
+    "blue-tipped blue-dyed wavy hair, medium length, falling loosely around shoulders",
+    "blue-dyed wavy hair pulled into two low pigtails with loose face-framing pieces",
+    "blue-tipped wavy hair in a half-up half-down style with a small scrunchie",
+    "blue-dyed hair with one side tucked behind ear showing a small earring, other side flowing free",
+    "blue-tipped wavy hair with a soft headband pushing it back from face"
+  ],
+  "outfit_variants": [
+    "blue knit turtleneck sweater, cozy and oversized, shell pendant necklace",
+    "wetsuit unzipped to the waist over a navy rash guard, dive watch on wrist",
+    "denim overalls over a marine biology department tee, sleeves rolled up",
+    "soft sage green field jacket over a white tee, binoculars around neck",
+    "casual blue striped sundress with sandals, coral stud earrings",
+    "white lab coat over a coral v-neck tee, safety goggles pushed up, pen clipped to pocket",
+    "sunny yellow linen button-up tied at the waist over khaki field shorts, waterproof watch",
+    "heather gray UCSC crewneck sweatshirt with faded ocean print, turquoise beaded bracelet",
+    "warm terracotta tank top under an unbuttoned chambray shirt, sea glass pendant necklace",
+    "teal windbreaker over a cream waffle-knit henley, hair tied back with a bandana"
+  ],
+  "scene_variants": [
+    {
+      "setting": "UC Santa Cruz marine research lab, blue-lit workspace",
+      "pose": "at a lab bench examining coral samples under blue LED light, safety goggles pushed up on forehead, focused but smiling, holding a petri dish up to examine",
+      "bg": "aquarium tanks along the wall, research equipment, charts of coral species, blue ambient lighting, lab notebooks open",
+      "mood": "scientific, passionate, focused",
+      "palette": "cool blue lab lighting, teal and aqua tones, clean whites, scientific precision"
+    },
+    {
+      "setting": "rocky coastline near Monterey at golden hour",
+      "pose": "crouching at a tide pool, pointing excitedly at something in the water, windswept hair, wetsuit partially unzipped, genuine wonder on her face",
+      "bg": "Pacific Ocean waves crashing on rocks behind her, kelp visible in the water, golden sunset light, sea spray in the air",
+      "mood": "adventurous, joyful, connected to nature",
+      "palette": "golden sunset over ocean blue, warm amber and teal, natural coastal colors"
+    },
+    {
+      "setting": "research vessel deck at early morning, calm seas",
+      "pose": "leaning on the ship railing, dive log journal in hand, coffee mug, looking out at the ocean with peaceful contemplation, hair tied back",
+      "bg": "open ocean stretching to the horizon, morning mist, research equipment on deck, calm blue-gray water, early dawn light",
+      "mood": "serene, purposeful, expansive",
+      "palette": "soft dawn blues and grays, misty ocean light, warm coffee tones, expansive sky"
+    }
+  ]
+}

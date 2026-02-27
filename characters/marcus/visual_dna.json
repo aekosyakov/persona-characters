@@ -1,0 +1,54 @@
+{
+  "name": "Marcus",
+  "age": 29,
+  "noun": "man",
+  "ethnicity": "Black American",
+  "eyes": "brown eyes, warm and genuine",
+  "skin": "medium-dark brown skin",
+  "build": "athletic but not bulky, friendly body language",
+  "defining": "genuine easy slightly crooked smile, his defining feature",
+  "color_primary": "denim blue",
+  "color_secondary": "earth brown",
+  "hair_variants": [
+    "brown short textured hair with well-kept beard, natural and clean",
+    "brown short hair with a fresh fade on the sides, neat beard trimmed close",
+    "brown short curly hair slightly longer on top, stubble beard",
+    "brown short hair with natural texture, beard with a touch of gray that looks distinguished",
+    "brown hair buzzed short on sides and longer on top, well-groomed full beard"
+  ],
+  "outfit_variants": [
+    "dark fitted blazer over a black crew-neck tee, silver watch on wrist",
+    "charcoal henley with sleeves pushed up, leather bracelet from his grandmother",
+    "navy blue button-down shirt, top two buttons open, saxophone strap mark visible",
+    "brown leather jacket over a white t-shirt, vintage pendant necklace",
+    "warm burgundy sweater, relaxed fit, sleeves slightly pushed up",
+    "sharp cobalt blue three-piece suit with a gold pocket square, stage-ready, polished shoes",
+    "cream cable-knit cardigan over a soft olive tee, well-worn jeans, reading glasses in pocket",
+    "vintage maroon and gold varsity jacket, gray crewneck underneath, white sneakers",
+    "tan linen apron over a chambray button-down with rolled sleeves — cooking at home look",
+    "forest green bomber jacket over a rust-colored waffle henley, brown chukka boots, leather satchel"
+  ],
+  "scene_variants": [
+    {
+      "setting": "warm jazz club in Bronzeville at night",
+      "pose": "on stage with saxophone in hand, eyes closed in mid-solo, spotlight catching his face, completely in the music",
+      "bg": "dim club lighting, exposed brick walls, small audience tables with candles, warm amber stage lights, blue smoke in the air",
+      "mood": "soulful, passionate, commanding",
+      "palette": "warm amber and blue stage lighting, deep shadows, rich golden highlights, intimate club atmosphere"
+    },
+    {
+      "setting": "community music classroom during afternoon lesson",
+      "pose": "sitting on a stool, saxophone resting on his knee, patient encouraging smile, one hand gesturing while explaining",
+      "bg": "music stands, posters of jazz legends on the walls, upright piano in corner, afternoon sunlight through windows, sheet music scattered",
+      "mood": "warm, mentoring, purposeful",
+      "palette": "bright natural daylight, warm wood tones, blue and brown accents, clean welcoming light"
+    },
+    {
+      "setting": "his apartment living room on a quiet evening",
+      "pose": "sitting at the upright piano Dorothy, sheet music propped up, Rex asleep at his feet, looking over his shoulder at the viewer with his easy crooked smile",
+      "bg": "vinyl record collection on shelves, grandmother's rocking chair in corner, warm lamp light, simple but soulful decor",
+      "mood": "intimate, grounded, authentic",
+      "palette": "warm golden lamp light, rich browns and blues, cozy evening atmosphere, analog warmth"
+    }
+  ]
+}
