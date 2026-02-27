@@ -24,9 +24,9 @@ const MESSAGE_LIMITS: Record<string, number> = {
 
 /** Model selection per subscription tier */
 const MODEL_FOR_TIER: Record<string, string> = {
-  free: "claude-haiku-4-5-20251001",
-  plus: "claude-sonnet-4-5-20241022",
-  unlimited: "claude-sonnet-4-5-20241022",
+  free: "claude-sonnet-4-6",
+  plus: "claude-sonnet-4-6",
+  unlimited: "claude-sonnet-4-6",
 };
 
 /** Level cap per subscription tier */
@@ -714,39 +714,58 @@ Deno.serve(async (req: Request) => {
               // Map DB relationship type to gallery manifest key
               const galleryRelType = currentRelType === "friend" ? "friendship" : currentRelType;
 
-              // Find all images that unlock at levels between prevLevel+1 and newLevel
-              const { data: newPhotos } = await supabase
+              // Find images that unlock between prevLevel and newLevel.
+              // Tier1 images (unlock_level=1) are always available from the
+              // start — never queue them for delivery or mark as "new".
+              const photoQuery = supabase
                 .from("gallery_photo_levels")
                 .select("image_id, relationship_type, unlock_level")
                 .eq("character_id", characterId)
                 .eq("relationship_type", galleryRelType)
-                .gt("unlock_level", prevLevel)
+                .gt("unlock_level", Math.max(prevLevel, 1))
                 .lte("unlock_level", newLevel);
 
+              const { data: newPhotos } = await photoQuery;
+
               if (newPhotos && newPhotos.length > 0) {
-                // Insert into gallery_unlocks (permanent record)
-                const unlockRows = newPhotos.map((p: { image_id: string; relationship_type: string }) => ({
-                  user_id: userId,
-                  character_id: characterId,
-                  relationship_type: p.relationship_type,
-                  image_id: p.image_id,
-                }));
-                await supabase
+                // Check which images are already unlocked to avoid duplicate deliveries
+                const { data: existingUnlocks } = await supabase
                   .from("gallery_unlocks")
-                  .upsert(unlockRows, { onConflict: "user_id,character_id,image_id" });
+                  .select("image_id")
+                  .eq("user_id", userId)
+                  .eq("character_id", characterId);
+                const alreadyUnlocked = new Set(
+                  (existingUnlocks ?? []).map((r: { image_id: string }) => r.image_id)
+                );
+                const trulyNew = newPhotos.filter(
+                  (p: { image_id: string }) => !alreadyUnlocked.has(p.image_id)
+                );
 
-                // Queue for between-session delivery
-                const deliveryRows = newPhotos.map((p: { image_id: string; relationship_type: string }) => ({
-                  user_id: userId,
-                  character_id: characterId,
-                  image_id: p.image_id,
-                  relationship_type: p.relationship_type,
-                }));
-                await supabase
-                  .from("pending_photo_deliveries")
-                  .insert(deliveryRows);
+                if (trulyNew.length > 0) {
+                  // Insert into gallery_unlocks (permanent record)
+                  const unlockRows = trulyNew.map((p: { image_id: string; relationship_type: string }) => ({
+                    user_id: userId,
+                    character_id: characterId,
+                    relationship_type: p.relationship_type,
+                    image_id: p.image_id,
+                  }));
+                  await supabase
+                    .from("gallery_unlocks")
+                    .upsert(unlockRows, { onConflict: "user_id,character_id,image_id" });
 
-                console.log(`Queued ${newPhotos.length} photos for delivery (level ${prevLevel} → ${newLevel})`);
+                  // Queue for between-session delivery
+                  const deliveryRows = trulyNew.map((p: { image_id: string; relationship_type: string }) => ({
+                    user_id: userId,
+                    character_id: characterId,
+                    image_id: p.image_id,
+                    relationship_type: p.relationship_type,
+                  }));
+                  await supabase
+                    .from("pending_photo_deliveries")
+                    .insert(deliveryRows);
+
+                  console.log(`Queued ${trulyNew.length} photos for delivery (level ${prevLevel} → ${newLevel})`);
+                }
               }
             }
           }
