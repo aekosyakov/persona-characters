@@ -31,7 +31,7 @@ const MODEL_FOR_TIER: Record<string, string> = {
 
 /** Level cap per subscription tier */
 const LEVEL_CAP: Record<string, number> = {
-  free: 25,
+  free: 50,
   plus: 100,
   unlimited: 100,
 };
@@ -40,7 +40,7 @@ const LEVEL_CAP: Record<string, number> = {
 const DAILY_BASE_XP_CAP = 30;
 
 /** Max active characters for free users */
-const FREE_CHARACTER_LIMIT = 2;
+const FREE_CHARACTER_LIMIT = 3;
 
 /** Memory cap per subscription tier */
 const MEMORY_CAP: Record<string, number> = {
@@ -698,7 +698,7 @@ Deno.serve(async (req: Request) => {
           }
 
           // Determine if a level change occurred (up or down) and if it hit a milestone
-          const milestoneLevels = [5, 10, 15, 25, 40, 60, 80, 100];
+          const milestoneLevels = milestones.map((m: { level: number }) => m.level);
           let levelUpData: { new_level: number; milestone: string | null } | null = null;
           if (newLevel !== prevLevel) {
             const hitMilestone = milestoneLevels.includes(newLevel);
@@ -708,6 +708,47 @@ Deno.serve(async (req: Request) => {
               milestoneDesc = ms?.name ?? null;
             }
             levelUpData = { new_level: newLevel, milestone: milestoneDesc };
+
+            // --- Queue gallery photos unlocked at this new level ---
+            if (newLevel > prevLevel) {
+              // Map DB relationship type to gallery manifest key
+              const galleryRelType = currentRelType === "friend" ? "friendship" : currentRelType;
+
+              // Find all images that unlock at levels between prevLevel+1 and newLevel
+              const { data: newPhotos } = await supabase
+                .from("gallery_photo_levels")
+                .select("image_id, relationship_type, unlock_level")
+                .eq("character_id", characterId)
+                .eq("relationship_type", galleryRelType)
+                .gt("unlock_level", prevLevel)
+                .lte("unlock_level", newLevel);
+
+              if (newPhotos && newPhotos.length > 0) {
+                // Insert into gallery_unlocks (permanent record)
+                const unlockRows = newPhotos.map((p: { image_id: string; relationship_type: string }) => ({
+                  user_id: userId,
+                  character_id: characterId,
+                  relationship_type: p.relationship_type,
+                  image_id: p.image_id,
+                }));
+                await supabase
+                  .from("gallery_unlocks")
+                  .upsert(unlockRows, { onConflict: "user_id,character_id,image_id" });
+
+                // Queue for between-session delivery
+                const deliveryRows = newPhotos.map((p: { image_id: string; relationship_type: string }) => ({
+                  user_id: userId,
+                  character_id: characterId,
+                  image_id: p.image_id,
+                  relationship_type: p.relationship_type,
+                }));
+                await supabase
+                  .from("pending_photo_deliveries")
+                  .insert(deliveryRows);
+
+                console.log(`Queued ${newPhotos.length} photos for delivery (level ${prevLevel} → ${newLevel})`);
+              }
+            }
           }
 
           // Read daily message count for the client
@@ -806,6 +847,14 @@ Deno.serve(async (req: Request) => {
               })}\n\n`
             )
           );
+
+          // Update last_active_at for between-session delivery timing
+          supabase
+            .from("profiles")
+            .update({ last_active_at: new Date().toISOString() })
+            .eq("id", userId)
+            .then(() => {})
+            .catch((err: Error) => console.error("last_active_at update failed:", err));
 
           controller.close();
         } catch (err) {
