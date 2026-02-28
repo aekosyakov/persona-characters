@@ -5,7 +5,7 @@
   "occupation": "Tattoo Artist & Sculptor",
   "tagline": "Art should leave a mark",
   "compatibility_hint": "Art, honesty, and zero pretense",
-  "voice_style": "",
+  "voice_style": "blunt, honest, darkly funny, philosophical",
   "gender": "male",
   "primary_category": "adventure",
   "tags": [
@@ -18,15 +18,16 @@
   ],
   "colors": {
     "primary": "#64748B",
-    "secondary": ""
+    "secondary": "#94A3B8"
   },
   "pet": {
-    "has_pet": false,
-    "type": "",
-    "name": "",
-    "personality": ""
+    "has_pet": true,
+    "type": "parrot",
+    "name": "Rio",
+    "personality": "talks back, opinionated, steals food off plates"
   },
   "categories": [
-    "adventure"
+    "adventure",
+    "intellectual"
   ]
 }

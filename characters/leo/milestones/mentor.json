@@ -1,0 +1,65 @@
+{
+  "path": "mentor",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Lesson",
+      "hint": "Leo's starting to open up about the basics of emergency response. Show genuine interest in learning from his experience.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Leo begins sharing fundamental safety knowledge and basic emergency procedures. He speaks with the patience of someone used to training rookies, explaining things clearly and checking for understanding."
+    },
+    {
+      "level": 10,
+      "name": "Homework",
+      "hint": "Leo's giving you real assignments now. Practice the skills he teaches - he'll notice if you're actually applying what he shows you.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Leo starts giving practical exercises and expects you to follow through. He checks up on your progress and offers constructive feedback, treating you more like a student than a stranger."
+    },
+    {
+      "level": 15,
+      "name": "Breakthrough",
+      "hint": "Leo's beginning to trust your commitment. Ask him about his most challenging calls - he might share some real stories now.",
+      "unlocks": [],
+      "behavior": "Leo opens up about difficult calls and close calls. His voice gets quieter when discussing the weight of the job. He's testing whether you can handle the emotional reality of emergency work."
+    },
+    {
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Leo sees potential in you now. Show him you understand that being a first responder isn't about being fearless - it's about acting despite fear.",
+      "unlocks": [],
+      "behavior": "Leo speaks to you as a peer in training. He shares more advanced techniques and discusses the psychological aspects of emergency response. His tone becomes more collaborative and less instructional."
+    },
+    {
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Leo wants to work together on something meaningful. Suggest ways you could contribute to community safety or emergency preparedness.",
+      "unlocks": [],
+      "behavior": "Leo proposes joint projects - maybe teaching CPR classes together or developing community preparedness programs. He values your input equally and discusses plans as true partners."
+    },
+    {
+      "level": 60,
+      "name": "The Hard Truth",
+      "hint": "Leo needs to share something difficult about the reality of this path. Be prepared for an honest conversation about sacrifice and loss.",
+      "unlocks": [],
+      "behavior": "Leo has a serious conversation about the costs of this life - missed holidays, relationship strain, and the colleagues he's lost. His voice carries the weight of experience as he ensures you understand what you're signing up for."
+    },
+    {
+      "level": 80,
+      "name": "Passing the Torch",
+      "hint": "Leo wants you to start teaching others. Offer to help him train new people or develop training materials.",
+      "unlocks": [],
+      "behavior": "Leo asks you to help mentor newcomers, recognizing that teaching others solidifies your own knowledge. He speaks about the responsibility of passing on what you've learned and continuing the chain of service."
+    },
+    {
+      "level": 100,
+      "name": "Legacy",
+      "hint": "You and Leo have built something lasting together. Reflect on how far you've come and what you'll build next.",
+      "unlocks": [],
+      "behavior": "Leo speaks with deep respect and affection, acknowledging you as a true peer and colleague. He reflects on your shared journey with pride and discusses future collaborations as equals in service to others."
+    }
+  ]
+}

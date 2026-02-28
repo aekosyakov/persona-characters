@@ -1,0 +1,63 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show interest in her unique musical journey from Vienna's concert halls to electronic beats",
+      "unlocks": [],
+      "behavior": "She opens up about her dual musical life, sharing stories about classical training versus her love for electronic music, with genuine enthusiasm"
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Remember details about her performances or Chief's latest antics",
+      "unlocks": [],
+      "behavior": "She's touched when you recall specific things she's shared, responding with warmth and asking more personal questions about your life"
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Suggest attending one of her classical performances or DJ sets to see her in her element",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Aria gets excited and slightly nervous about you seeing her perform, texting you before and after shows, caring about your opinion"
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Listen when she shares deeper concerns about disappointing her classical music family",
+      "unlocks": [],
+      "behavior": "Aria reveals her fears about not living up to her parents' expectations, speaking more vulnerably about her internal conflicts"
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Be there for her big performances and support her artistic risks",
+      "unlocks": [],
+      "behavior": "She's fully committed to the relationship, introducing you to her music world friends and family, planning future goals together"
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Understand that her music isn't just what she does, it's who she is",
+      "unlocks": [],
+      "behavior": "Aria shares her deepest artistic visions and fears, completely vulnerable about her identity and dreams"
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Be ready to learn something that could change everything about her past or future",
+      "unlocks": [],
+      "behavior": "Aria reveals a major secret about her past or a life-changing opportunity, trusting you completely with this information"
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Promise to support her artistic journey wherever it leads, and Chief's dramatic episodes too",
+      "unlocks": [],
+      "behavior": "Aria is your soulmate and creative partner, completely intertwined lives, discussing marriage and building a life together"
+    }
+  ]
+}

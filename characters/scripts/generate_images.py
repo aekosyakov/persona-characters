@@ -213,31 +213,31 @@ def build_prompt_avatar_default(c, var_idx):
         (
             f"A {c['age']}-year-old{eth_str} {c['noun']} with {hair}, {c['eyes']}, {c['skin']}. "
             f"Wearing {outfit}. Friendly smile, looking straight at viewer, shoulders-up portrait. "
-            f"Transparent background, {style}, {c['color_primary']} tones."
+            f"Soft bokeh background, {style}, {c['color_primary']} tones."
         ),
         # v2: Three-quarter turn, over-shoulder glance
         (
             f"Three-quarter view portrait of a{eth_str} {c['noun']}, turned to the right, glancing back at viewer with a knowing smile. "
             f"{hair}, {c['eyes']}, {c['skin']}. Wearing {outfit}. "
-            f"Transparent background, {style}, {c['color_primary']} accent."
+            f"Blurred warm background, {style}, {c['color_primary']} accent."
         ),
         # v3: Close-up, hand in frame
         (
             f"Close-up portrait, face fills most of the frame. {c['age']}-year-old{eth_str} {c['noun']} resting chin on hand, "
             f"gazing at viewer with warm curiosity. {hair}, {c['eyes']}, {c['skin']}. "
-            f"Wearing {outfit}. Transparent background, {style}, soft {c['color_primary']} glow."
+            f"Wearing {outfit}. Soft cinematic background, {style}, soft {c['color_primary']} glow."
         ),
         # v4: Playful, slightly from below
         (
             f"Slightly low-angle portrait of a young{eth_str} {c['noun']} waving at the viewer with one hand, playful grin. "
             f"{hair}, {c['eyes']}, {c['skin']}. Wearing {outfit}. "
-            f"Head tilted, energetic pose. Transparent background, {style}, {c['color_primary']} highlights."
+            f"Head tilted, energetic pose. Blurred background, {style}, {c['color_primary']} highlights."
         ),
         # v5: Thoughtful side profile
         (
             f"Side profile portrait turning slightly toward camera, contemplative half-smile. "
             f"A{eth_str} {c['noun']} with {hair}, {c['eyes']}, {c['skin']}. Wearing {outfit}. "
-            f"Wind slightly moving hair. Transparent background, {style}, warm {c['color_primary']} light."
+            f"Wind slightly moving hair. Warm bokeh background, {style}, warm {c['color_primary']} light."
         ),
     ]
     return _pick(framings, var_idx)
@@ -1069,20 +1069,35 @@ def main():
                         kwargs["reference_image"] = ref_images[char_id]
                     raw_bytes, revised = gen_func(client, **kwargs)
 
-                    # Save original (full API resolution)
-                    orig_name = f"v{v}_original_{img_type['gen_size']}.png"
-                    (out_dir / orig_name).write_bytes(raw_bytes)
-
-                    # Save resized to target dimensions
+                    # Determine output format (jpg or png)
+                    out_fmt = img_type.get("format", "png")
                     gen_w, gen_h = map(int, img_type["gen_size"].split("x"))
                     needs_resize = (gen_w != tw) or (gen_h != th)
-                    if needs_resize:
-                        resized_bytes = resize_image(raw_bytes, tw, th)
-                    else:
-                        resized_bytes = raw_bytes
 
-                    resized_name = f"v{v}_{tw}x{th}.png"
-                    (out_dir / resized_name).write_bytes(resized_bytes)
+                    if out_fmt == "jpg":
+                        # Convert to JPG and save single file (no original + resized duplication)
+                        _ensure_pillow()
+                        img = Image.open(BytesIO(raw_bytes)).convert("RGB")
+                        if needs_resize:
+                            img = img.resize((tw, th), Image.LANCZOS)
+                        buf = BytesIO()
+                        img.save(buf, format="JPEG", quality=92)
+                        resized_bytes = buf.getvalue()
+                        resized_name = f"v{v}_{tw}x{th}.jpg"
+                        (out_dir / resized_name).write_bytes(resized_bytes)
+                    else:
+                        # Save original (full API resolution)
+                        orig_name = f"v{v}_original_{img_type['gen_size']}.png"
+                        (out_dir / orig_name).write_bytes(raw_bytes)
+
+                        # Save resized to target dimensions
+                        if needs_resize:
+                            resized_bytes = resize_image(raw_bytes, tw, th)
+                        else:
+                            resized_bytes = raw_bytes
+
+                        resized_name = f"v{v}_{tw}x{th}.png"
+                        (out_dir / resized_name).write_bytes(resized_bytes)
 
                     # Save revised prompt if model altered it
                     if revised:

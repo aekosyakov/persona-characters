@@ -12,7 +12,6 @@ Commands:
     pipeline.py select-reference --character ren --variant 1
     pipeline.py post-reference --character ren
     pipeline.py deploy --character ren
-    pipeline.py deploy-to-app --app-path ../persona_ai
 
 Full flow for new character:
     1. generate_text.py generate --name "Ren" --concept "..."
@@ -22,7 +21,6 @@ Full flow for new character:
     5. pipeline.py select-reference --character ren --variant 1
     6. pipeline.py post-reference --character ren
     7. pipeline.py deploy --character ren
-    8. pipeline.py deploy-to-app --app-path ../persona_ai
 """
 
 import argparse
@@ -114,29 +112,17 @@ def phase_v2data(characters: list[str], force: bool = False) -> bool:
 
 
 def phase_codegen(characters: list[str]) -> bool:
-    """Generate SQL and Dart code from JSON."""
-    success = True
-
+    """Generate SQL from JSON. The Flutter app loads data from Supabase at runtime."""
     # Generate seed.sql (always regenerate ALL characters for consistency)
     args = []
     if characters:
         args += ["--characters"] + characters
-    ok = run_script("generate_seed_sql.py", args, "Generating seed.sql")
-    success = success and ok
-
-    # Generate Dart code
-    args = []
-    if characters:
-        args += ["--characters"] + characters
-    ok = run_script("generate_dart.py", args, "Generating Dart code")
-    success = success and ok
-
-    return success
+    return run_script("generate_seed_sql.py", args, "Generating seed.sql")
 
 
 def phase_avatars(characters: list[str], dry_run: bool = False) -> bool:
     """Generate 5 avatar candidates for characters (user picks reference)."""
-    args = ["--types", "avatar_default", "--variations", "5"]
+    args = ["--types", "avatar_default", "--variations", "5", "--provider", "gemini"]
     if characters:
         args += ["--characters"] + characters
     if dry_run:
@@ -308,19 +294,16 @@ def cmd_post_reference(args):
     results["gallery"] = run_script("generate_gallery.py", gallery_args,
                                      f"Generating gallery images for {cid}")
 
-    # 3. Special images (paywall, events, pet)
-    special_args = ["--characters", cid]
-    if args.dry_run:
-        special_args.append("--dry-run")
-    results["special"] = run_script("generate_special_images.py", special_args,
-                                     f"Generating special images for {cid}")
+    # 3. Special images — SKIPPED
+    # Paywall/level-up images are now manually selected from gallery images
+    # instead of being generated separately (generate_special_images.py)
 
     _print_summary(results)
     sys.exit(0 if all(results.values()) else 1)
 
 
 def cmd_deploy(args):
-    """Deploy character: regenerate codegen, apply seed SQL, upload images to Supabase Storage."""
+    """Deploy character: regenerate seed SQL, apply to DB, upload images to Supabase Storage."""
     cid = args.character
 
     print(f"\nPersona AI Pipeline — Deploy ({cid})")
@@ -330,7 +313,7 @@ def cmd_deploy(args):
 
     results = {}
 
-    # 1. Regenerate codegen (seed.sql + dart)
+    # 1. Regenerate seed.sql
     results["codegen"] = phase_codegen([])
 
     # 2. Apply seed.sql to Supabase
@@ -466,66 +449,6 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
     return success
 
 
-def cmd_deploy_to_app(args):
-    """Copy generated Dart files from output/dart/ to the Flutter app."""
-    import os
-    import shutil
-    import filecmp
-
-    app_path = Path(args.app_path or os.environ.get("PERSONA_APP_PATH", "../persona_ai")).resolve()
-    dart_output = PROJECT_ROOT / "output" / "dart"
-    app_models = app_path / "lib" / "data" / "models"
-
-    dart_files = [
-        "character_data.dart",
-        "character_gallery.dart",
-        "character_stories.dart",
-        "character_milestones.dart",
-    ]
-
-    print(f"\nPersona AI Pipeline — Deploy to App")
-    print(f"=" * 60)
-    print(f"  Source: {dart_output}")
-    print(f"  Target: {app_models}")
-    print(f"=" * 60)
-
-    if not dart_output.is_dir():
-        print(f"\n  Error: source directory not found: {dart_output}")
-        print(f"  Run codegen first: pipeline.py sync --phases codegen")
-        sys.exit(1)
-
-    if not app_models.is_dir():
-        print(f"\n  Error: target directory not found: {app_models}")
-        print(f"  Is --app-path correct? Got: {app_path}")
-        sys.exit(1)
-
-    copied = 0
-    skipped = 0
-    missing = 0
-
-    for filename in dart_files:
-        src = dart_output / filename
-        dst = app_models / filename
-
-        if not src.exists():
-            print(f"  MISSING  {filename}")
-            missing += 1
-            continue
-
-        if dst.exists() and filecmp.cmp(src, dst, shallow=False):
-            print(f"  unchanged  {filename}")
-            skipped += 1
-            continue
-
-        shutil.copy2(src, dst)
-        print(f"  COPIED   {filename}")
-        copied += 1
-
-    print(f"\n  {copied} copied, {skipped} unchanged, {missing} missing")
-    if missing:
-        sys.exit(1)
-
-
 # =============================================================================
 # Helpers
 # =============================================================================
@@ -620,12 +543,6 @@ def build_parser():
     dep.add_argument("--dry-run", action="store_true",
                       help="Preview upload without actually uploading")
 
-    # deploy-to-app
-    dta = sub.add_parser("deploy-to-app",
-                          help="Copy generated Dart files to the Flutter app")
-    dta.add_argument("--app-path", default=None,
-                      help="Path to the Flutter app (default: $PERSONA_APP_PATH or ../persona_ai)")
-
     return p
 
 
@@ -645,8 +562,6 @@ def main():
         cmd_post_reference(args)
     elif args.command == "deploy":
         cmd_deploy(args)
-    elif args.command == "deploy-to-app":
-        cmd_deploy_to_app(args)
 
 
 if __name__ == "__main__":

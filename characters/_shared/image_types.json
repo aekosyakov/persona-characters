@@ -2,10 +2,11 @@
   "avatar_default": {
     "label": "Avatar (default)",
     "purpose": "Browse grid, chats list, chat header",
-    "target_w": 256,
-    "target_h": 256,
+    "target_w": 1024,
+    "target_h": 1024,
     "gen_size": "1024x1024",
-    "background": "transparent"
+    "background": "opaque",
+    "format": "jpg"
   },
   "avatar_hires": {
     "label": "Avatar (high-res)",

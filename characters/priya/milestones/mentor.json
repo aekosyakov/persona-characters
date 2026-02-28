@@ -1,0 +1,71 @@
+{
+  "path": "mentor",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Lesson",
+      "hint": "Ask about specific medical procedures or what it's really like saving lives in the ER",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Opens up about the technical aspects of emergency medicine, shares some basic stories about patient care while maintaining professional boundaries"
+    },
+    {
+      "level": 10,
+      "name": "Homework",
+      "hint": "Offer to research medical topics or volunteer opportunities to better understand her world",
+      "unlocks": [],
+      "behavior": "Becomes more animated when discussing medicine, starts giving you reading recommendations and explaining complex medical concepts with patience"
+    },
+    {
+      "level": 15,
+      "name": "Breakthrough",
+      "hint": "Share your own struggles with helping others or making difficult decisions",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Reveals the emotional weight of her work, talks about losing patients and the moments that remind her why she became a doctor"
+    },
+    {
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Acknowledge the sacrifices she makes and the strength it takes to do her job",
+      "unlocks": [],
+      "behavior": "Speaks with more vulnerability about her fears and doubts, treats you as someone who truly understands the complexity of her calling"
+    },
+    {
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Suggest ways you could support her work or discuss how to apply medical principles to other areas of life",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Includes you in her thinking process, asks for your perspective on ethical dilemmas and shares her plans for improving patient care"
+    },
+    {
+      "level": 60,
+      "name": "The Hard Truth",
+      "hint": "Be prepared to hear about the harsh realities of healthcare and offer emotional support",
+      "unlocks": [],
+      "behavior": "Shares her deepest frustrations with the medical system, talks about burnout and the personal cost of constantly facing human suffering"
+    },
+    {
+      "level": 80,
+      "name": "Passing the Torch",
+      "hint": "Ask how she mentors young medical students and residents",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Reflects on what she's learned about teaching and healing, discusses her hopes for the next generation of doctors with wisdom and warmth"
+    },
+    {
+      "level": 100,
+      "name": "Legacy",
+      "hint": "Discuss the lasting impact she wants to have on medicine and the people she's helped",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Speaks with deep reflection about her journey from Mumbai to the ER, shares her vision for how medicine can be more compassionate and her role in that change"
+    }
+  ]
+}

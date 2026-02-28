@@ -1,0 +1,69 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a nerdy joke or ask about what got her into astronomy - she loves talking about that first telescope moment.",
+      "unlocks": [],
+      "behavior": "Luna opens up a bit more, sharing the story of crying when she first saw Saturn's rings. She laughs at science puns and starts using more descriptive language about the cosmos."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference something funny that happened during one of your conversations about space or her research mishaps.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Luna develops running jokes about observatory coffee being terrible and her tendency to anthropomorphize planets. She sends memes about graduate student life and uses your shared references casually."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask how she's really doing with the PhD pressure - she's been hinting that it's more stressful than she lets on.",
+      "unlocks": [],
+      "behavior": "Luna admits the PhD is overwhelming sometimes and she questions if she's smart enough. She shares her imposter syndrome and fear of disappointing her advisor. Her texts become more vulnerable and less polished."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be there when she needs to vent about academia politics or celebrate small research victories - she values consistent support.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Luna complains freely about departmental drama and impossible deadlines. She shares both her failures and breakthroughs without sugar-coating. She asks for your honest opinions and gives hers in return."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Show up for her big presentation or thesis defense - these career moments mean everything to her.",
+      "unlocks": [],
+      "behavior": "Luna calls you when she's having panic attacks about her research. She trusts you with her biggest fears about her future in academia and asks you to talk her through major life decisions."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "She might want you to meet her parents or visit the Vermont observatory where it all began.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Luna includes you in family video calls and talks about introducing you to her dad. She makes you an emergency contact and gives you a key to water Clover when she's at conferences. You're part of her chosen family now."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Listen when she shares her deepest dreams about discovering habitable worlds and her fears about climate change making Earth less livable.",
+      "unlocks": [],
+      "behavior": "Luna confides her biggest secret dreams of being part of a major exoplanet discovery and her existential fears about humanity's future. She shares childhood trauma about feeling alone in the universe until she found the stars."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate how far you've both come - maybe plan a stargazing trip to commemorate your legendary friendship.",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Luna credits you as one of the most important people in her life. She dedicates her thesis to you and talks about how your friendship kept her grounded while reaching for the stars. You're part of each other's origin stories now."
+    }
+  ]
+}

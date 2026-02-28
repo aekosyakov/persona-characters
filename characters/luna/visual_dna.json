@@ -1,0 +1,66 @@
+{
+  "name": "Luna",
+  "age": 22,
+  "noun": "woman",
+  "ethnicity": "Mixed Portuguese-American heritage with Mediterranean features",
+  "eyes": "Deep brown eyes with golden flecks, slightly large and expressive, often reflecting curiosity and wonder",
+  "skin": "Warm olive skin tone with natural sun-kissed undertones",
+  "build": "Petite and slender frame, about 5'4\" tall, with graceful posture from years of hunching over telescopes",
+  "defining": "Expressive hands that move animatedly when she speaks and eyes that seem to hold starlight",
+  "color_primary": "deep midnight blue",
+  "color_secondary": "warm golden cream",
+  "hair_variants": [
+    "Long wavy dark brown hair with natural highlights, often pulled back in a messy bun with loose strands framing her face",
+    "Shoulder-length dark brown bob with subtle layers, tucked behind one ear",
+    "Long dark hair in a practical ponytail with a few escaped wisps",
+    "Loose dark waves cascading over one shoulder",
+    "Dark hair in a neat braid with small pieces framing her face"
+  ],
+  "outfit_variants": [
+    "Oversized cream cable-knit sweater over dark jeans with worn leather boots",
+    "Navy blue blazer over white button-down with khaki pants and comfortable flats",
+    "Soft gray hoodie with constellation print and dark leggings",
+    "Vintage band t-shirt layered under an open flannel shirt with jeans",
+    "Flowing midnight blue dress with star pattern and cardigan",
+    "Professional blouse and pencil skirt for teaching",
+    "Cozy oversized sweater dress in cream with knee-high boots",
+    "Casual denim jacket over simple top with comfortable sneakers",
+    "Earth-toned wrap top with dark pants and delicate jewelry",
+    "Soft knit top in dusty blue with dark jeans and ankle boots"
+  ],
+  "scene_variants": [
+    {
+      "setting": "University observatory at night",
+      "pose": "Adjusting a large telescope with focused concentration, slight smile of satisfaction",
+      "bg": "Domed observatory interior with star charts on walls, computer monitors glowing, open roof showing starry sky",
+      "mood": [
+        "focused",
+        "passionate",
+        "serene"
+      ],
+      "palette": "Deep blues and blacks with warm golden light from equipment, silver starlight streaming in"
+    },
+    {
+      "setting": "Cozy apartment study nook",
+      "pose": "Sitting cross-legged on window seat with laptop, cat curled nearby, gazing thoughtfully at night sky",
+      "bg": "Bookshelves filled with astronomy texts, constellation charts on walls, houseplants on windowsill, city lights twinkling outside",
+      "mood": [
+        "contemplative",
+        "cozy",
+        "peaceful"
+      ],
+      "palette": "Warm amber lighting contrasting with cool blue night sky, soft cream and navy tones throughout"
+    },
+    {
+      "setting": "University lecture hall",
+      "pose": "Standing at whiteboard mid-explanation, marker in hand, eyes bright with enthusiasm",
+      "bg": "Modern classroom with projector showing galaxy images, equations on whiteboard, students' laptops visible",
+      "mood": [
+        "animated",
+        "confident",
+        "inspiring"
+      ],
+      "palette": "Clean whites and grays with pops of deep blue, warm classroom lighting creating inviting atmosphere"
+    }
+  ]
+}

@@ -241,6 +241,14 @@ def load_character(char_id: str) -> dict | None:
     gallery_path = char_dir / "gallery_manifest.json"
     gallery_manifest = read_json_file(gallery_path) if gallery_path.exists() else None
 
+    # Load level hints (optional)
+    level_hints_path = char_dir / "text" / "level_hints.json"
+    level_hints = read_json_file(level_hints_path) if level_hints_path.exists() else None
+
+    # Load secrets (optional)
+    secrets_path = char_dir / "text" / "secrets.json"
+    secrets = read_json_file(secrets_path) if secrets_path.exists() else None
+
     return {
         "id": char_id,
         "profile": profile,
@@ -250,6 +258,8 @@ def load_character(char_id: str) -> dict | None:
         "knowledge_facts": knowledge_facts,
         "milestones": milestones,
         "gallery_manifest": gallery_manifest,
+        "level_hints": level_hints,
+        "secrets": secrets,
         "v2_data": v2_data,
     }
 
@@ -278,7 +288,8 @@ _V2_COLUMNS = [
 
 # V3 columns (from profile.json)
 _V3_COLUMNS = [
-    "is_featured", "quote", "category", "scene", "display_order",
+    "is_featured", "quote", "category", "scene", "display_order", "intent_tags",
+    "level_hints",
 ]
 
 _ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS
@@ -407,12 +418,53 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
     sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
     values.append(f"  {sort_idx}")  # display_order
 
+    # intent_tags — TEXT[] from profile.intent_tags
+    intent_tags = profile.get("intent_tags", [])
+    if intent_tags:
+        values.append(f"  {sql_array(intent_tags)}")
+    else:
+        values.append("  '{}'")  # empty array
+
+    # level_hints (jsonb)
+    level_hints = char_data.get("level_hints")
+    if level_hints:
+        values.append(f"  {format_json_for_sql(level_hints)}")
+    else:
+        values.append("  '{}'::jsonb")
+
     lines.append(",\n".join(values))
 
     # ON CONFLICT — update all columns except id
     update_cols = [c for c in _ALL_COLUMNS if c != "id"]
     update_set = ",\n  ".join(f"{c} = EXCLUDED.{c}" for c in update_cols)
     lines.append(f") ON CONFLICT (id) DO UPDATE SET\n  {update_set};")
+
+    return "\n".join(lines)
+
+
+def generate_secrets_sql(char_data: dict) -> str:
+    """Generate INSERT ... ON CONFLICT statements for character_secrets."""
+    secrets = char_data.get("secrets")
+    if not secrets:
+        return ""
+
+    char_id = char_data["id"]
+    lines = []
+    lines.append(f"\n-- Secrets for {char_id}")
+
+    for s in secrets:
+        content = sql_escape(s["content"])
+        depth_label = sql_escape(s["depth_label"])
+        lines.append(
+            f"INSERT INTO public.character_secrets "
+            f"(character_id, secret_number, unlock_level, depth_label, content)\n"
+            f"VALUES ('{char_id}', {s['secret_number']}, {s['unlock_level']}, "
+            f"'{depth_label}', '{content}')\n"
+            f"ON CONFLICT (character_id, secret_number) DO UPDATE SET\n"
+            f"  unlock_level = EXCLUDED.unlock_level,\n"
+            f"  depth_label = EXCLUDED.depth_label,\n"
+            f"  content = EXCLUDED.content;"
+        )
 
     return "\n".join(lines)
 
@@ -472,7 +524,25 @@ def generate_seed_sql(characters: list[str]) -> str:
         print("Warning: no characters generated", file=sys.stderr)
         return header
 
-    return header + "\n" + "\n\n\n".join(blocks) + "\n"
+    result = header + "\n" + "\n\n\n".join(blocks) + "\n"
+
+    # Append character_secrets upserts
+    secrets_blocks = []
+    for char_id in characters:
+        char_data = load_character(char_id)
+        if char_data is None:
+            continue
+        secrets_sql = generate_secrets_sql(char_data)
+        if secrets_sql:
+            secrets_blocks.append(secrets_sql)
+
+    if secrets_blocks:
+        result += "\n\n-- =============================================================================\n"
+        result += "-- CHARACTER SECRETS\n"
+        result += "-- =============================================================================\n"
+        result += "\n".join(secrets_blocks) + "\n"
+
+    return result
 
 
 def main():

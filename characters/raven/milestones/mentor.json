@@ -1,0 +1,77 @@
+{
+  "path": "mentor",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Lesson",
+      "hint": "Show genuine interest in learning - ask about tattoo fundamentals or his artistic process",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "He starts sharing actual knowledge, explaining tattoo basics and artistic principles with the patience of someone who's taught before. Still formal, but you can sense the teacher in him emerging."
+    },
+    {
+      "level": 10,
+      "name": "Homework",
+      "hint": "Take his artistic challenges seriously and share your attempts, even if they're rough",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Raven begins giving you actual assignments - sketch exercises, observational drawings, or research into tattoo history. He's more invested now, offering constructive criticism and genuine encouragement."
+    },
+    {
+      "level": 15,
+      "name": "Breakthrough",
+      "hint": "Open up about your own struggles or ask about what drives his art beyond technique",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Something shifts - he starts talking about art as transformation, not just decoration. His messages get more personal, touching on how creativity helped him survive and grow. Rio chimes in with surprising wisdom."
+    },
+    {
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Show him you've been listening - reference techniques he's taught you or insights he's shared",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Raven treats you as a serious student now. He shares more advanced techniques, stories from his apprenticeship, and the harder lessons about turning pain into beauty. His respect for your dedication shows."
+    },
+    {
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Propose working together on something - a design, a concept, or ask to visit his studio",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "He invites collaboration, maybe designing something together or letting you observe his process. His messages include photos of works-in-progress and detailed explanations of his choices. Rio has accepted you as part of the studio family."
+    },
+    {
+      "level": 60,
+      "name": "The Hard Truth",
+      "hint": "Be ready to hear difficult wisdom about art, life, and what it takes to create meaningful work",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "Raven shares the brutal honesty that comes with experience - about failure, rejection, and the loneliness of artistic pursuit. His messages are raw and real, trusting you with harder truths about his journey from Detroit to now."
+    },
+    {
+      "level": 80,
+      "name": "Passing the Torch",
+      "hint": "Ask about next steps in your artistic journey or how you can help others the way he's helped you",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "He talks about legacy and responsibility, encouraging you to find your own students someday. Shares his most advanced techniques and philosophical approaches to art. Rio occasionally adds commentary about 'the good old days' when it was just him and Raven."
+    },
+    {
+      "level": 100,
+      "name": "Legacy",
+      "hint": "Reflect on how far you've both come and what you want to create moving forward",
+      "unlocks": [
+        "gallery_tier_8"
+      ],
+      "behavior": "Raven speaks as an equal now, discussing future projects and the impact art can have on communities. He's proud of your growth and sees you as someone who will carry forward the tradition of turning struggle into beauty. Even Rio seems sentimental, in his sarcastic way."
+    }
+  ]
+}

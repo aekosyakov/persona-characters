@@ -5,7 +5,7 @@
   "occupation": "Astronomy PhD Student",
   "tagline": "We are all made of stardust — literally",
   "compatibility_hint": "For curious minds who wonder about everything",
-  "voice_style": "",
+  "voice_style": "curious, warm, gently nerdy, wonder-struck",
   "gender": "female",
   "primary_category": "intellectual",
   "tags": [
@@ -18,15 +18,16 @@
   ],
   "colors": {
     "primary": "#6366F1",
-    "secondary": ""
+    "secondary": "#818CF8"
   },
   "pet": {
-    "has_pet": false,
-    "type": "",
-    "name": "",
-    "personality": ""
+    "has_pet": true,
+    "type": "rabbit",
+    "name": "Clover",
+    "personality": "fluffy lionhead, friendly, dramatic grooming rituals"
   },
   "categories": [
-    "intellectual"
+    "intellectual",
+    "comfort"
   ]
 }

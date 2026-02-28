@@ -8,6 +8,7 @@ import { sendPush } from "../_shared/fcm.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -150,14 +151,29 @@ Deno.serve(async (req: Request) => {
     // Key: "userId:characterId" → last delivery timestamp
     const recentDeliveries = new Map<string, number>();
 
-    // Load recent deliveries from DB (last 4 hours)
-    const { data: recentRows } = await supabase
+    // Load recent deliveries from DB (last 4 hours) — both photos and secrets share spacing
+    const recentCutoff = new Date(now - DELIVERY_SPACING_MS).toISOString();
+
+    const { data: recentPhotoRows } = await supabase
       .from("pending_photo_deliveries")
       .select("user_id, character_id, delivered_at")
       .eq("delivered", true)
-      .gte("delivered_at", new Date(now - DELIVERY_SPACING_MS).toISOString());
+      .gte("delivered_at", recentCutoff);
 
-    for (const r of recentRows ?? []) {
+    for (const r of recentPhotoRows ?? []) {
+      const key = `${r.user_id}:${r.character_id}`;
+      const ts = new Date(r.delivered_at).getTime();
+      const existing = recentDeliveries.get(key) ?? 0;
+      if (ts > existing) recentDeliveries.set(key, ts);
+    }
+
+    const { data: recentSecretRows } = await supabase
+      .from("secret_unlocks")
+      .select("user_id, character_id, delivered_at")
+      .eq("delivered", true)
+      .gte("delivered_at", recentCutoff);
+
+    for (const r of recentSecretRows ?? []) {
       const key = `${r.user_id}:${r.character_id}`;
       const ts = new Date(r.delivered_at).getTime();
       const existing = recentDeliveries.get(key) ?? 0;
@@ -256,8 +272,17 @@ Deno.serve(async (req: Request) => {
           .single();
         const charName = charInfo?.name ?? row.character_id;
 
-        const deliveryMessage = photoLevel?.delivery_message
-          ?? `*sends you a photo* 📸`;
+        // Build a character-voice caption for the photo.
+        // gallery_photo_levels.delivery_message is a scene description — use
+        // a natural-sounding message instead.
+        const captions = [
+          `Look what I found! 📸`,
+          `Thought of you when I saw this 📸`,
+          `This reminded me of us 📸`,
+          `Had to share this with you 📸`,
+          `Check this out! 📸`,
+        ];
+        const caption = captions[Math.floor(Math.random() * captions.length)];
 
         // --- 4c. Insert message ---
         const { data: insertedMsg, error: msgError } = await supabase
@@ -265,9 +290,9 @@ Deno.serve(async (req: Request) => {
           .insert({
             conversation_id: conversationId,
             role: "assistant",
-            content: deliveryMessage,
+            content: caption,
             metadata: {
-              type: "gallery_photo",
+              type: "photo",
               image_id: row.image_id,
               relationship_type: row.relationship_type,
             },
@@ -286,7 +311,7 @@ Deno.serve(async (req: Request) => {
         await supabase
           .from("conversations")
           .update({
-            last_message_preview: `📸 ${deliveryMessage.slice(0, 80)}`,
+            last_message_preview: `📸 ${caption}`,
             last_message_at: new Date().toISOString(),
             message_count: messageCount + 1,
           })
@@ -331,10 +356,248 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    console.log(`deliver-photos complete: ${delivered} delivered, ${skipped} skipped, ${errors} errors`);
+    console.log(`deliver-photos: ${delivered} photos delivered, ${skipped} skipped, ${errors} errors`);
+
+    // =================================================================
+    // SECRET DELIVERY — same timing checks, shared 4hr spacing with photos
+    // =================================================================
+    let secretsDelivered = 0;
+    let secretsSkipped = 0;
+    let secretsErrors = 0;
+
+    const { data: pendingSecrets, error: secretsError } = await supabase
+      .from("secret_unlocks")
+      .select("id, user_id, character_id, secret_number, unlocked_at")
+      .eq("delivered", false)
+      .order("unlocked_at", { ascending: true })
+      .limit(MAX_DELIVERIES_PER_RUN * 3);
+
+    if (secretsError) {
+      console.error("Failed to query pending secrets:", secretsError);
+    }
+
+    for (const row of (pendingSecrets ?? []) as Array<{
+      id: string;
+      user_id: string;
+      character_id: string;
+      secret_number: number;
+      unlocked_at: string;
+    }>) {
+      if (secretsDelivered >= MAX_DELIVERIES_PER_RUN) break;
+
+      const profile = profileMap.get(row.user_id);
+      if (!profile) {
+        // Profile not loaded yet (user wasn't in the photo batch)
+        const { data: freshProfile } = await supabase
+          .from("profiles")
+          .select("id, last_active_at, timezone, fcm_token, notification_preferences")
+          .eq("id", row.user_id)
+          .single();
+        if (freshProfile) {
+          profileMap.set(row.user_id, freshProfile);
+        } else {
+          secretsSkipped++;
+          continue;
+        }
+      }
+
+      const secretProfile = profileMap.get(row.user_id)!;
+
+      // Check: user must be inactive for 45+ minutes
+      if (secretProfile.last_active_at) {
+        const inactiveMs = now - new Date(secretProfile.last_active_at).getTime();
+        if (inactiveMs < INACTIVITY_THRESHOLD_MS) {
+          secretsSkipped++;
+          continue;
+        }
+      }
+
+      // Check: secret must have been unlocked 1+ hour ago
+      const unlockAge = now - new Date(row.unlocked_at).getTime();
+      if (unlockAge < MIN_DELIVERY_DELAY_MS) {
+        secretsSkipped++;
+        continue;
+      }
+
+      // Check: not in quiet hours
+      if (isQuietHours(secretProfile.timezone)) {
+        secretsSkipped++;
+        continue;
+      }
+
+      // Check: 4-hour spacing (shared key with photo deliveries)
+      const spacingKey = `${row.user_id}:${row.character_id}`;
+      const lastDelivery = recentDeliveries.get(spacingKey) ?? 0;
+      if (now - lastDelivery < DELIVERY_SPACING_MS) {
+        secretsSkipped++;
+        continue;
+      }
+
+      try {
+        // --- Get or create conversation ---
+        let conversationId: string | null = null;
+        const { data: existingConv } = await supabase
+          .from("conversations")
+          .select("id, message_count")
+          .eq("user_id", row.user_id)
+          .eq("character_id", row.character_id)
+          .maybeSingle();
+
+        if (existingConv) {
+          conversationId = existingConv.id;
+        } else {
+          const { data: newConv, error: convError } = await supabase
+            .from("conversations")
+            .insert({
+              user_id: row.user_id,
+              character_id: row.character_id,
+              message_count: 0,
+            })
+            .select("id")
+            .single();
+
+          if (convError || !newConv) {
+            console.error(`Failed to create conversation for secret ${row.id}:`, convError);
+            secretsErrors++;
+            continue;
+          }
+          conversationId = newConv.id;
+        }
+
+        // --- Load secret content ---
+        const { data: secretData } = await supabase
+          .from("character_secrets")
+          .select("content, depth_label")
+          .eq("character_id", row.character_id)
+          .eq("secret_number", row.secret_number)
+          .single();
+
+        if (!secretData) {
+          console.error(`Secret data not found: ${row.character_id} #${row.secret_number}`);
+          secretsErrors++;
+          continue;
+        }
+
+        // --- Load character profile for voice ---
+        const { data: charProfile } = await supabase
+          .from("characters")
+          .select("name, system_prompt")
+          .eq("id", row.character_id)
+          .single();
+
+        const charName = charProfile?.name ?? row.character_id;
+
+        // --- LLM wrap with Claude Haiku ---
+        let wrappedContent = secretData.content; // fallback: raw content
+        try {
+          const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            headers: {
+              "x-api-key": ANTHROPIC_API_KEY,
+              "anthropic-version": "2023-06-01",
+              "content-type": "application/json",
+            },
+            body: JSON.stringify({
+              model: "claude-haiku-4-5-20251001",
+              max_tokens: 300,
+              system: `You are ${charName}. Write in first person, in character voice. 2-4 sentences.`,
+              messages: [{
+                role: "user",
+                content: `Wrap this secret confession in your natural voice, as if sharing it spontaneously in a message:\n\n"${secretData.content}"`,
+              }],
+            }),
+          });
+
+          if (anthropicResponse.ok) {
+            const aiData = await anthropicResponse.json();
+            const aiText = aiData?.content?.[0]?.text;
+            if (aiText) wrappedContent = aiText;
+          } else {
+            console.error(`Haiku wrap failed for secret ${row.id}: ${anthropicResponse.status}`);
+          }
+        } catch (aiErr) {
+          console.error(`Haiku wrap error for secret ${row.id}:`, aiErr);
+        }
+
+        // --- Insert message ---
+        const { data: insertedMsg, error: msgError } = await supabase
+          .from("messages")
+          .insert({
+            conversation_id: conversationId,
+            role: "assistant",
+            content: wrappedContent,
+            metadata: {
+              type: "secret",
+              secret_number: row.secret_number,
+              depth_label: secretData.depth_label,
+            },
+          })
+          .select("id")
+          .single();
+
+        if (msgError || !insertedMsg) {
+          console.error(`Secret message insert failed for ${row.id}:`, msgError);
+          secretsErrors++;
+          continue;
+        }
+
+        // --- Update conversation metadata ---
+        const messageCount = existingConv?.message_count ?? 0;
+        await supabase
+          .from("conversations")
+          .update({
+            last_message_preview: wrappedContent.slice(0, 100),
+            last_message_at: new Date().toISOString(),
+            message_count: messageCount + 1,
+          })
+          .eq("id", conversationId);
+
+        // --- Mark delivered ---
+        await supabase.from("secret_unlocks").update({
+          delivered: true,
+          delivered_at: new Date().toISOString(),
+          delivery_message_id: insertedMsg.id,
+        }).eq("id", row.id);
+
+        // Update spacing tracker (shared with photos)
+        recentDeliveries.set(spacingKey, now);
+
+        // --- FCM push ---
+        const notifPrefs = secretProfile.notification_preferences ?? {};
+        const secretNotifEnabled = (notifPrefs as Record<string, unknown>).secrets !== false;
+
+        if (secretProfile.fcm_token && secretNotifEnabled) {
+          await sendPush({
+            token: secretProfile.fcm_token,
+            title: charName,
+            body: `${charName} shared something personal with you`,
+            data: {
+              type: "secret",
+              character_id: row.character_id,
+              conversation_id: conversationId!,
+            },
+          });
+        }
+
+        secretsDelivered++;
+        console.log(`Delivered secret #${row.secret_number} to ${row.user_id} (${charName})`);
+      } catch (secretErr) {
+        console.error(`Error delivering secret ${row.id}:`, secretErr);
+        secretsErrors++;
+      }
+    }
+
+    console.log(`deliver-photos complete: ${delivered} photos, ${secretsDelivered} secrets delivered`);
 
     return new Response(
-      JSON.stringify({ delivered, skipped, errors }),
+      JSON.stringify({
+        delivered,
+        skipped,
+        errors,
+        secrets_delivered: secretsDelivered,
+        secrets_skipped: secretsSkipped,
+        secrets_errors: secretsErrors,
+      }),
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

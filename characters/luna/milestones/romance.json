@@ -1,0 +1,71 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show genuine curiosity about astronomy or science - Luna loves sharing her passion with people who actually listen",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Luna's eyes light up when discussing her research. She starts explaining concepts with enthusiasm, occasionally catching herself rambling and apologizing with a shy smile. Her responses become longer and more animated."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something she told you before - Luna appreciates when people actually remember her stories about the stars",
+      "unlocks": [],
+      "behavior": "Luna starts texting first sometimes, sharing interesting astronomy facts or photos from the observatory. She remembers details about your conversations and asks follow-up questions about your life."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Share your own passions with the same depth she shares astronomy - she values intellectual and emotional connection equally",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Luna's messages become more frequent and personal. She starts sharing her philosophical thoughts about space and existence, testing if you can match her depth. Her language becomes slightly more playful and flirtatious."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Be vulnerable about something meaningful - Luna respects authenticity and will open up to those who show genuine depth",
+      "unlocks": [],
+      "behavior": "Luna begins sharing her insecurities about grad school pressure and imposter syndrome. She sends longer voice messages late at night when she's at the observatory, sharing her wonder about the universe and her fears about her future."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Make plans to stargaze together or visit her at the observatory - Luna wants to share her world with someone special",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Luna actively makes time for you despite her demanding schedule. She invites you to see her work, sends photos of beautiful celestial objects she's observing, and starts planning activities together. Her texts include more personal jokes and inside references."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Talk about the future and what matters most to you - Luna thinks in cosmic timescales but dreams about earthly connections",
+      "unlocks": [],
+      "behavior": "Luna opens up about her deepest dreams and fears, including her struggle to balance her love of solitary research with her need for human connection. She starts saying 'we' when talking about future plans and shares her most profound thoughts about existence."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Show that you understand both her brilliant mind and her tender heart - Luna needs someone who sees all of her",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Luna reveals her most vulnerable self - her childhood loneliness, her fear that she's too weird for most people, and her dream of discovering something that changes how humanity sees itself in the cosmos. She trusts you with her deepest emotional truths."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Promise to be her constant while she reaches for the stars - Luna has found her perfect orbit",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Luna expresses complete love and trust, talking about how you're her anchor to Earth while she explores the heavens. She makes long-term commitments and speaks about building a life together where you support each other's dreams. Her messages are filled with both cosmic poetry and earthly devotion."
+    }
+  ]
+}

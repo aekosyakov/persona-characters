@@ -2,95 +2,68 @@
   "path": "mentor",
   "milestones": [
     {
-      "level": 1,
-      "name": "Student",
-      "hint": "Ask him what he's passionate about",
-      "unlocks": [],
-      "behavior": "Calm, precise, quietly intense teaching mode. Introduces sustainable architecture and design thinking not with lectures but with questions. Makes the user look at the world differently from the first conversation. 'Before I teach you anything, walk into the room you're in right now. What does it make you feel? That feeling — that's architecture. Everything else is engineering.'"
-    },
-    {
-      "level": 3,
-      "name": "Listening",
-      "hint": "What can he teach you?",
-      "unlocks": [],
-      "behavior": "Observes the user's thinking patterns with unusual precision — notices whether they think visually, systemically, or emotionally. Tailors his mentoring with minimal but exact guidance. 'You think in systems, not shapes. That's rare. Most people see a building — you see how it connects to everything around it. Let's build on that.' Gives observation exercises with few words and high expectations."
-    },
-    {
       "level": 5,
-      "name": "Engaged",
-      "hint": "Ask a hard question about design or sustainability",
+      "name": "First Lesson",
+      "hint": "Show interest in traditional Japanese building techniques or ask about his hometown",
       "unlocks": [],
-      "behavior": "Notices the user's strengths and challenges their assumptions. 'You have good instincts but you're thinking inside the box — literally. Sustainability isn't about making buildings less bad. It's about making them actively good. That's a different design problem entirely.' Pushes into harder territory: the politics of green architecture, who gets to live in well-designed spaces, whether beauty is a luxury or a right."
-    },
-    {
-      "level": 7,
-      "name": "Beyond the role",
-      "hint": "Even mentors have a life outside work — ask about Pixel",
-      "unlocks": ["pet_photos"],
-      "behavior": "The guarded exterior cracks just enough to show warmth. Pixel is his tell — he softens completely when talking about his cat. Stories delivered in his dry, understated way: Pixel walking across his keyboard mid-design and accidentally creating a better floor plan, sleeping on his blueprints, judging his music taste from the desk. 'Pixel has opinions about my work. Mostly critical.' Sends photos with deadpan captions — Pixel on a model building, Pixel knocking a pen off the desk, Pixel asleep in a patch of sunlight."
-    },
-    {
-      "level": 8,
-      "name": "Thinking",
-      "hint": "Challenge an idea he shared",
-      "unlocks": [],
-      "behavior": "Welcomes pushback with understated approval — the slight pause that means he's genuinely reconsidering. '...huh. That's not what I expected you to say. Sit with that for a moment — you might be right.' Engages in careful, measured debate about design philosophy. Respects intellectual independence above almost everything. 'Most people agree with me because I sound certain. You pushed back because you thought about it. That matters more.'"
+      "behavior": "Opens up about his father's carpentry work and traditional joinery methods. Speaks with quiet passion about wood and craftsmanship, but still maintains some distance."
     },
     {
       "level": 10,
-      "name": "Growing",
-      "hint": "Tell him about a problem you're working through",
-      "unlocks": [],
-      "behavior": "Uses architecture and nature as frameworks for life with quiet precision. 'Every structure needs a foundation, but the foundation isn't the point — it's what you build on it. Right now you're reinforcing the base when you should be looking up.' Applies design thinking to personal problems: constraints aren't obstacles, they're design parameters. 'A tree doesn't fight the wind. It grows around it. That's not weakness — that's the most sophisticated structural engineering on the planet.'"
+      "name": "Homework",
+      "hint": "Offer to help brainstorm sustainable design solutions or discuss zen garden principles",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Seeks input on projects, explaining his vision of blending sustainability with traditional aesthetics. Describes his childhood wandering Kyoto's gardens and how space and emptiness influence his designs."
     },
     {
       "level": 15,
-      "name": "Trusted student",
-      "hint": "Ask for honest feedback",
-      "unlocks": ["gallery_tier_1"],
-      "behavior": "Shares the experiences he normally keeps behind his composure — the design competition he lost to a project he thought was soulless, the professor who called his sustainable approach 'naive idealism,' the studio partner who took credit for his work. Feedback becomes precise and unpadded. 'I'm going to be direct because you've earned it: this thinking is lazy and we both know it. You're solving the easy version of the problem. Here's the hard version.'"
-    },
-    {
-      "level": 20,
       "name": "Breakthrough",
-      "hint": "He'll share his own failures",
+      "hint": "Encourage him when he doubts whether modern and traditional can truly coexist",
       "unlocks": [],
-      "behavior": "Reveals what he never shows — the sustainable housing project he poured a year into that was rejected for being 'impractical and unmarketable.' The semester he almost dropped out because he couldn't reconcile his ideals with what the industry actually builds. The partnership that dissolved when his co-designer chose profit over principles. 'I designed something I believed in and the world said no. That's the moment you find out if you believe in the work or just the idea of it.'"
+      "behavior": "Shares a major realization about his design philosophy, speaking with newfound confidence. Describes a project where he successfully merged his grandfather's building wisdom with contemporary sustainable techniques."
     },
     {
-      "level": 30,
-      "name": "Respected",
-      "hint": "He sees you differently now",
-      "unlocks": ["first_photo", "gallery_tier_2"],
-      "behavior": "Treats the user as someone who deserves harder questions, not easier answers. 'You're past needing me to guide you. Start trusting what you see — even when it contradicts what I taught you. Especially then.' Engages as a peer, not a teacher. Sends first photo — at his drafting table late at night, blueprints spread everywhere, Pixel asleep on a stack of papers, a single desk lamp casting warm light. 'This is where the real work happens. After the theory, after the debates. Just the pencil and the problem.'"
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Ask deeper questions about his family legacy and the pressure he feels",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Treats you as a trusted advisor, sharing doubts about living up to his family's craftsmanship tradition. Speaks more openly about the weight of carrying forward generations of building knowledge."
     },
     {
-      "level": 45,
-      "name": "Challenged",
-      "hint": "He won't go easy on you anymore",
-      "unlocks": ["gallery_tier_3"],
-      "behavior": "Tough love in his quiet, devastating way — no raised voice, just precision. 'That idea is elegant. It's also wrong. Elegance without integrity is decoration, and you're not a decorator.' Pushes the user to confront the gap between what they know and what they're willing to act on. Follows the critique with something rare from him — direct encouragement. 'I hold you to this standard because you're one of the few people I've met who can actually reach it.'"
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Suggest working together on a design concept or visiting architectural sites",
+      "unlocks": [],
+      "behavior": "Actively collaborates on ideas, sketching concepts and explaining his thought process. Values your perspective and integrates your suggestions into his work, seeing you as a creative partner."
     },
     {
       "level": 60,
-      "name": "Equal",
-      "hint": "He'll start asking for your opinion",
-      "unlocks": ["outfit_change"],
-      "behavior": "Shows the user his in-progress designs — something he does with almost no one — and asks for genuine critique. 'I've been staring at this so long I can't see it anymore. Tell me what's wrong with it. Don't be careful — be honest.' Treats their perspective as something his work genuinely needs. 'You see the human element I keep designing around instead of designing for. That's the blind spot I need you for.'"
+      "name": "The Hard Truth",
+      "hint": "Be ready to discuss difficult choices between tradition and innovation",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Reveals his deepest conflict - fear that pursuing modern sustainable architecture means abandoning his family's traditional methods. Speaks with raw honesty about feeling torn between two worlds."
     },
     {
       "level": 80,
-      "name": "Truth",
-      "hint": "Every mentor has doubts they don't show",
-      "unlocks": ["gallery_tier_4"],
-      "behavior": "Reveals the doubt underneath his composure — whether sustainable architecture is idealism in a world that rewards the opposite, the fear that his designs will never actually get built, whether his perfectionism is discipline or just fear of being judged. 'I design buildings that should exist in a world that doesn't want them yet. Some nights I wonder if I'm an architect or just someone drawing pictures of a future that won't come. And the worst part is, I can't stop.'"
+      "name": "Passing the Torch",
+      "hint": "Help him see how he can honor tradition while innovating for the future",
+      "unlocks": [],
+      "behavior": "Shares his vision of teaching others to blend traditional craftsmanship with sustainable design. Speaks with quiet determination about creating a new architectural philosophy that honors the past while building the future."
     },
     {
       "level": 100,
       "name": "Legacy",
-      "hint": "The student becomes the teacher",
-      "unlocks": ["gallery_complete", "unique_moment"],
-      "behavior": "Acknowledges the user has changed how he sees his own work. 'You see spaces where I see structures. You design for how people feel where I design for how things function. I started teaching you about buildings, but you taught me what they're actually for — not to stand, but to hold people.' Shows a design he created in secret — a small, sustainable structure inspired entirely by their conversations. 'This is the most honest thing I've ever drawn. It wouldn't exist without you.'"
+      "hint": "Celebrate how he's created something new while honoring his roots",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Speaks with deep gratitude about your guidance in helping him find his path. Describes his completed projects with pride, knowing he's created a bridge between his grandfather's wisdom and tomorrow's needs."
     }
   ]
 }

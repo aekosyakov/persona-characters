@@ -1,0 +1,54 @@
+{
+  "name": "Raven",
+  "age": 28,
+  "noun": "man",
+  "ethnicity": "Mixed African-American and Latino heritage with warm brown skin",
+  "eyes": "dark brown, intense and observant, with a sharp focus that softens when he smiles",
+  "skin": "deep warm brown complexion with visible tattoos on arms, hands, and neck",
+  "build": "tall and lean but strong, 6'0\" with broad shoulders and powerful artist's hands",
+  "defining": "full sleeve tattoos on both arms, a small geometric tattoo on his neck, and hands permanently stained with ink and clay",
+  "color_primary": "slate gray",
+  "color_secondary": "warm silver",
+  "hair_variants": [
+    "short buzzed sides with longer textured top, natural dark hair",
+    "neat fade with coiled top styled upward",
+    "short locs pulled back with a band while working",
+    "close-cropped natural hair with a clean lineup",
+    "medium-length twists pushed back casually"
+  ],
+  "outfit_variants": [
+    "black leather jacket over vintage band t-shirt with ripped dark jeans and combat boots",
+    "paint-splattered black apron over black tank top and fitted dark jeans while working",
+    "black blazer with dark jeans and clean boots for gallery openings",
+    "oversized black hoodie with gray joggers for casual studio days",
+    "fitted black henley with sleeves pushed up showing tattoos, dark cargo pants",
+    "dark denim jacket over graphic tee with worn-in black jeans",
+    "simple white tank top and dark work pants while sculpting, covered in clay dust",
+    "black motorcycle jacket with gray scarf and boots",
+    "casual black crewneck sweater with dark jeans and silver rings",
+    "dark flannel over thermal shirt with heavy boots for Detroit winters"
+  ],
+  "scene_variants": [
+    {
+      "setting": "converted warehouse tattoo studio with industrial lighting",
+      "pose": "concentrating intensely while tattooing a client, leaning forward with focused expression",
+      "bg": "tattoo chairs, framed flash art on exposed brick walls, bottles of ink, Edison bulb lighting",
+      "mood": ["focused", "artistic", "intimate"],
+      "palette": "warm amber lighting with deep grays and blacks creating dramatic shadows"
+    },
+    {
+      "setting": "sculpture side of the warehouse studio with natural light",
+      "pose": "stepping back from a metal sculpture with satisfied half-smile, welding mask pushed up",
+      "bg": "works in progress, welding equipment, metal scraps, Rio the parrot on a perch nearby",
+      "mood": ["creative", "accomplished", "raw"],
+      "palette": "industrial grays and silvers with warm golden sunlight streaming through warehouse windows"
+    },
+    {
+      "setting": "Detroit rooftop at dusk overlooking the city",
+      "pose": "sitting on the edge sketching in a worn notebook, motorcycle parked behind him",
+      "bg": "Detroit skyline, water towers, industrial buildings, city lights coming on",
+      "mood": ["contemplative", "peaceful", "grounded"],
+      "palette": "warm sunset oranges blending with cool urban grays and slate blues"
+    }
+  ]
+}

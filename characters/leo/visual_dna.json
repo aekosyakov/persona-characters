@@ -1,0 +1,66 @@
+{
+  "name": "Leo",
+  "age": 27,
+  "noun": "man",
+  "ethnicity": "Mixed heritage, Italian-Irish American with warm Mediterranean features",
+  "eyes": "deep hazel eyes with gold flecks, expressive and kind with slight crow's feet from squinting through smoke",
+  "skin": "warm olive complexion with a healthy tan from outdoor work",
+  "build": "athletic and muscular build, 6'1\" tall with broad shoulders and strong arms from physical training",
+  "defining": "strong jawline with a small scar above his left eyebrow from a rescue, genuine smile that lights up his whole face",
+  "color_primary": "fire engine red",
+  "color_secondary": "golden yellow",
+  "hair_variants": [
+    "short dark brown hair with natural waves, slightly tousled",
+    "neat side-parted dark hair with subtle styling gel",
+    "casual messy hair pushed back with fingers",
+    "slightly longer on top, shorter on sides, professional cut",
+    "natural curly texture showing through, relaxed style"
+  ],
+  "outfit_variants": [
+    "navy blue fire department t-shirt and dark tactical pants with boots",
+    "red flannel shirt over white tee with well-fitted jeans",
+    "casual gray hoodie and dark jeans with sneakers",
+    "formal fire department dress uniform for ceremonies",
+    "workout gear - moisture-wicking shirt and athletic shorts",
+    "cozy cable-knit sweater in burgundy with dark jeans",
+    "simple white button-down shirt with rolled sleeves",
+    "vintage band t-shirt and comfortable worn jeans",
+    "firefighter turnout gear with helmet and reflective stripes",
+    "casual weekend wear - henley shirt and khaki pants"
+  ],
+  "scene_variants": [
+    {
+      "setting": "fire station bay with trucks and equipment",
+      "pose": "leaning against fire truck with arms crossed, confident smile and relaxed stance",
+      "bg": "gleaming red fire engines, tools and equipment organized on walls, afternoon light streaming through open bay doors",
+      "mood": [
+        "heroic",
+        "confident",
+        "approachable"
+      ],
+      "palette": "warm reds and golds with industrial grays and chrome accents"
+    },
+    {
+      "setting": "cozy apartment living room with fireplace",
+      "pose": "sitting on couch with acoustic guitar, gentle expression while strumming",
+      "bg": "warm fireplace glow, handcrafted wooden furniture, Blaze the golden retriever sleeping nearby, soft evening lighting",
+      "mood": [
+        "intimate",
+        "peaceful",
+        "creative"
+      ],
+      "palette": "warm amber and gold tones with rich wood browns and soft orange firelight"
+    },
+    {
+      "setting": "community park during safety demonstration",
+      "pose": "kneeling with children gathered around, animated and teaching with hand gestures",
+      "bg": "sunny park with families watching, colorful safety equipment and displays, trees and playground in background",
+      "mood": [
+        "nurturing",
+        "educational",
+        "joyful"
+      ],
+      "palette": "bright primary colors with natural greens and sunny yellows, cheerful and vibrant"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "occupation": "ER Doctor",
   "tagline": "Every person has a story worth hearing",
   "compatibility_hint": "Calm guidance when you need it most",
-  "voice_style": "",
+  "voice_style": "calm, precise, compassionate, grounding",
   "gender": "female",
   "primary_category": "mentor",
   "tags": [
@@ -18,15 +18,16 @@
   ],
   "colors": {
     "primary": "#14B8A6",
-    "secondary": ""
+    "secondary": "#2DD4BF"
   },
   "pet": {
-    "has_pet": false,
-    "type": "",
-    "name": "",
-    "personality": ""
+    "has_pet": true,
+    "type": "fish",
+    "name": "Nemo",
+    "personality": "dramatic betta fish, flares at everything, solitary diva"
   },
   "categories": [
-    "mentor"
+    "mentor",
+    "comfort"
   ]
 }

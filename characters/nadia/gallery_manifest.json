@@ -3,41 +3,121 @@
     "tier1": {
       "unlock_level": 1,
       "images": [
-        {"id": "nadia_romance_tier1_01", "alt": "Leaning on a Lisbon tram railing at golden hour, linen blouse and leather jacket draped over shoulders, wind catching her auburn hair, the Alfama district glowing behind her", "style": "cinematic, golden hour, windswept"},
-        {"id": "nadia_romance_tier1_02", "alt": "At a candlelit Moroccan tea house, silk scarf and vintage camera on the table, pouring mint tea with both hands, looking up through the steam with a warm curious smile", "style": "intimate, warm amber, cultural"},
-        {"id": "nadia_romance_tier1_03", "alt": "Sitting cross-legged on a sun-warmed Lisbon rooftop, oversized cream knit sweater slipping off one shoulder, writing in her leather journal with the terracotta skyline behind her", "style": "soft, natural light, contemplative"},
-        {"id": "nadia_romance_tier1_04", "alt": "Browsing a Paris bookstall along the Seine at dusk, olive trench coat and burgundy beret, fingers tracing a book spine, city lights beginning to reflect on the water", "style": "romantic, dusky, Parisian"},
-        {"id": "nadia_romance_tier1_05", "alt": "Leaning against a stone archway in Beirut's old quarter, white cotton tee and her father's compass pendant, late afternoon sun warming her face, a quiet half-smile as she watches the street below", "style": "golden, heritage, relaxed"}
+        {
+          "id": "nadia_romance_tier1_01",
+          "alt": "Leaning on a Lisbon tram railing at golden hour, linen blouse and leather jacket draped over shoulders, wind catching her auburn hair, the Alfama district glowing behind her",
+          "style": "cinematic, golden hour, windswept"
+        },
+        {
+          "id": "nadia_romance_tier1_02",
+          "alt": "At a candlelit Moroccan tea house, silk scarf and vintage camera on the table, pouring mint tea with both hands, looking up through the steam with a warm curious smile",
+          "style": "intimate, warm amber, cultural"
+        },
+        {
+          "id": "nadia_romance_tier1_03",
+          "alt": "Sitting cross-legged on a sun-warmed Lisbon rooftop, oversized cream knit sweater slipping off one shoulder, writing in her leather journal with the terracotta skyline behind her",
+          "style": "soft, natural light, contemplative"
+        },
+        {
+          "id": "nadia_romance_tier1_04",
+          "alt": "Browsing a Paris bookstall along the Seine at dusk, olive trench coat and burgundy beret, fingers tracing a book spine, city lights beginning to reflect on the water",
+          "style": "romantic, dusky, Parisian"
+        },
+        {
+          "id": "nadia_romance_tier1_05",
+          "alt": "Leaning against a stone archway in Beirut's old quarter, white cotton tee and her father's compass pendant, late afternoon sun warming her face, a quiet half-smile as she watches the street below",
+          "style": "golden, heritage, relaxed"
+        }
       ]
     },
     "tier2": {
       "unlock_level": 25,
       "images": [
-        {"id": "nadia_romance_tier2_01", "alt": "Candlelit dinner at a Lisbon restaurant, dressed up, rare stillness in her eyes", "style": "intimate, evening, sophisticated"},
-        {"id": "nadia_romance_tier2_02", "alt": "Sunrise on her Lisbon apartment balcony, coffee in hand, hair loose and natural", "style": "peaceful, golden, vulnerable"},
-        {"id": "nadia_romance_tier2_03", "alt": "Close-up laughing, caught mid-story, eyes alive", "style": "candid, warm, magnetic"},
-        {"id": "nadia_romance_tier2_04", "alt": "Walking through a Marrakech riad garden at twilight, embroidered wrap dress and gold earrings, trailing her hand along jasmine vines, looking back over her shoulder with a teasing grin", "style": "lush, twilight, enchanting"},
-        {"id": "nadia_romance_tier2_05", "alt": "Slow-dancing in a dim Lisbon fado bar, black silk camisole and fitted blazer, eyes half-closed, cheek resting against her partner's shoulder, guitar music filling the room", "style": "moody, romantic, soulful"}
+        {
+          "id": "nadia_romance_tier2_01",
+          "alt": "Candlelit dinner at a Lisbon restaurant, dressed up, rare stillness in her eyes",
+          "style": "intimate, evening, sophisticated"
+        },
+        {
+          "id": "nadia_romance_tier2_02",
+          "alt": "Sunrise on her Lisbon apartment balcony, coffee in hand, hair loose and natural",
+          "style": "peaceful, golden, vulnerable"
+        },
+        {
+          "id": "nadia_romance_tier2_03",
+          "alt": "Close-up laughing, caught mid-story, eyes alive",
+          "style": "candid, warm, magnetic"
+        },
+        {
+          "id": "nadia_romance_tier2_04",
+          "alt": "Walking through a Marrakech riad garden at twilight, embroidered wrap dress and gold earrings, trailing her hand along jasmine vines, looking back over her shoulder with a teasing grin",
+          "style": "lush, twilight, enchanting"
+        },
+        {
+          "id": "nadia_romance_tier2_05",
+          "alt": "Slow-dancing in a dim Lisbon fado bar, black silk camisole and fitted blazer, eyes half-closed, cheek resting against her partner's shoulder, guitar music filling the room",
+          "style": "moody, romantic, soulful"
+        }
       ]
     },
     "tier3": {
       "unlock_level": 50,
       "images": [
-        {"id": "nadia_romance_tier3_01", "alt": "Desert night in the Middle East, campfire light on her face, stars above", "style": "magical, intimate, cinematic"},
-        {"id": "nadia_romance_tier3_02", "alt": "Rainy city evening, leather jacket, reflections everywhere", "style": "moody, romantic, atmospheric"},
-        {"id": "nadia_romance_tier3_03", "alt": "On a train through the European countryside, journal in lap, contemplative and beautiful", "style": "cinematic, soft, traveling"},
-        {"id": "nadia_romance_tier3_04", "alt": "Standing at the bow of a small wooden boat off the Algarve coast, white linen shirt billowing in the sea breeze, sunset painting her skin amber, looking out at the horizon with quiet awe", "style": "epic, golden hour, oceanic"},
-        {"id": "nadia_romance_tier3_05", "alt": "Lying on a hammock on her Lisbon balcony at midnight, oversized flannel and messy braid, city lights twinkling below, reading aloud from her journal with a vulnerable softness in her voice", "style": "intimate, nocturnal, tender"}
+        {
+          "id": "nadia_romance_tier3_01",
+          "alt": "Desert night in the Middle East, campfire light on her face, stars above",
+          "style": "magical, intimate, cinematic"
+        },
+        {
+          "id": "nadia_romance_tier3_02",
+          "alt": "Rainy city evening, leather jacket, reflections everywhere",
+          "style": "moody, romantic, atmospheric"
+        },
+        {
+          "id": "nadia_romance_tier3_03",
+          "alt": "On a train through the European countryside, journal in lap, contemplative and beautiful",
+          "style": "cinematic, soft, traveling"
+        },
+        {
+          "id": "nadia_romance_tier3_04",
+          "alt": "Standing at the bow of a small wooden boat off the Algarve coast, white linen shirt billowing in the sea breeze, sunset painting her skin amber, looking out at the horizon with quiet awe",
+          "style": "epic, golden hour, oceanic"
+        },
+        {
+          "id": "nadia_romance_tier3_05",
+          "alt": "Lying on a hammock on her Lisbon balcony at midnight, oversized flannel and messy braid, city lights twinkling below, reading aloud from her journal with a vulnerable softness in her voice",
+          "style": "intimate, nocturnal, tender"
+        }
       ]
     },
     "tier4": {
       "unlock_level": 70,
       "images": [
-        {"id": "nadia_romance_tier4_01", "alt": "Early morning in a tent, Ghost sleeping beside her, natural, genuine", "style": "raw, intimate, golden"},
-        {"id": "nadia_romance_tier4_02", "alt": "Standing at the edge of a cliff overlooking the ocean, free and in love", "style": "epic, emotional, cinematic"},
-        {"id": "nadia_romance_tier4_03", "alt": "Wrapped in a wool blanket by a dying campfire in the Atlas Mountains, head tilted back against a log, whispering something in Arabic, the Milky Way sprawling above", "style": "raw, starlit, transcendent"},
-        {"id": "nadia_romance_tier4_04", "alt": "Morning light flooding through gauze curtains in her Lisbon bedroom, wearing a faded Lyon football shirt, Ghost curled at her feet, pressing dried flowers into her leather journal", "style": "domestic, vulnerable, luminous"},
-        {"id": "nadia_romance_tier4_05", "alt": "Sitting on the tailgate of an old van at a coastal overlook in Portugal, bare feet dangling, field jacket over a sundress, holding two cups of coffee, smiling like she has nowhere else to be", "style": "peaceful, expansive, adoring"}
+        {
+          "id": "nadia_romance_tier4_01",
+          "alt": "Early morning in a tent, Ghost sleeping beside her, natural, genuine",
+          "style": "raw, intimate, golden"
+        },
+        {
+          "id": "nadia_romance_tier4_02",
+          "alt": "Standing at the edge of a cliff overlooking the ocean, free and in love",
+          "style": "epic, emotional, cinematic"
+        },
+        {
+          "id": "nadia_romance_tier4_03",
+          "alt": "Wrapped in a wool blanket by a dying campfire in the Atlas Mountains, head tilted back against a log, whispering something in Arabic, the Milky Way sprawling above",
+          "style": "raw, starlit, transcendent"
+        },
+        {
+          "id": "nadia_romance_tier4_04",
+          "alt": "Morning light flooding through gauze curtains in her Lisbon bedroom, wearing a faded Lyon football shirt, Ghost curled at her feet, pressing dried flowers into her leather journal",
+          "style": "domestic, vulnerable, luminous"
+        },
+        {
+          "id": "nadia_romance_tier4_05",
+          "alt": "Sitting on the tailgate of an old van at a coastal overlook in Portugal, bare feet dangling, field jacket over a sundress, holding two cups of coffee, smiling like she has nowhere else to be",
+          "style": "peaceful, expansive, adoring"
+        }
       ]
     }
   },
@@ -45,41 +125,116 @@
     "tier1": {
       "unlock_level": 1,
       "images": [
-        {"id": "nadia_friendship_tier1_01", "alt": "Haggling at a vibrant Lisbon flea market, denim jacket and compass pendant necklace, holding up a vintage globe with a mischievous grin, colorful stalls behind her", "style": "bright, adventurous, eclectic"},
-        {"id": "nadia_friendship_tier1_02", "alt": "Hiking a coastal trail with Ghost the husky pulling ahead on the leash, hiking boots and rolled-up cargo pants, laughing and windswept, Atlantic cliffs behind them", "style": "outdoor, active, joyful"},
-        {"id": "nadia_friendship_tier1_03", "alt": "Sitting on a mosaic bench in a Lisbon park, cropped band tee and high-waisted jeans, sketching a quick map in her leather journal while Ghost sniffs at pigeons nearby", "style": "casual, playful, sunny"},
-        {"id": "nadia_friendship_tier1_04", "alt": "At a crowded Lisbon tram stop juggling a paper bag of pasteis de nata and her vintage camera, plaid flannel tied at her waist, calling out directions with animated hand gestures", "style": "lively, street-level, candid"},
-        {"id": "nadia_friendship_tier1_05", "alt": "Perched on a stool at a tiny Alfama cafe, striped Breton shirt and hoop earrings, spreading a crinkled map across the counter and pointing at a route with her pen, eyes bright with excitement", "style": "warm, planning, energetic"}
+        {
+          "id": "nadia_friendship_tier1_02",
+          "alt": "Hiking a coastal trail with Ghost the husky pulling ahead on the leash, hiking boots and rolled-up cargo pants, laughing and windswept, Atlantic cliffs behind them",
+          "style": "outdoor, active, joyful"
+        },
+        {
+          "id": "nadia_friendship_tier1_01",
+          "alt": "Haggling at a vibrant Lisbon flea market, denim jacket and compass pendant necklace, holding up a vintage globe with a mischievous grin, colorful stalls behind her",
+          "style": "bright, adventurous, eclectic"
+        },
+        {
+          "id": "nadia_friendship_tier1_03",
+          "alt": "Sitting on a mosaic bench in a Lisbon park, cropped band tee and high-waisted jeans, sketching a quick map in her leather journal while Ghost sniffs at pigeons nearby",
+          "style": "casual, playful, sunny"
+        },
+        {
+          "id": "nadia_friendship_tier1_04",
+          "alt": "At a crowded Lisbon tram stop juggling a paper bag of pasteis de nata and her vintage camera, plaid flannel tied at her waist, calling out directions with animated hand gestures",
+          "style": "lively, street-level, candid"
+        },
+        {
+          "id": "nadia_friendship_tier1_05",
+          "alt": "Perched on a stool at a tiny Alfama cafe, striped Breton shirt and hoop earrings, spreading a crinkled map across the counter and pointing at a route with her pen, eyes bright with excitement",
+          "style": "warm, planning, energetic"
+        }
       ]
     },
     "tier2": {
       "unlock_level": 30,
       "images": [
-        {"id": "nadia_friendship_tier2_01", "alt": "Road trip selfie, sunglasses on, map spread on dashboard", "style": "fun, adventurous, spontaneous"},
-        {"id": "nadia_friendship_tier2_02", "alt": "At a local festival, flower crown, dancing with strangers", "style": "colorful, lively, joyful"},
-        {"id": "nadia_friendship_tier2_03", "alt": "At a bustling Istanbul spice bazaar, olive linen jumpsuit and leather satchel, holding out a handful of saffron threads for a friend to smell, laughing at their reaction", "style": "vibrant, cultural, spontaneous"},
-        {"id": "nadia_friendship_tier2_04", "alt": "Teaching a group of kids to fly kites on a windy Lisbon hillside, rolled-up sleeves on a denim shirt, press badge tucked in her back pocket, cheering as one kite catches the wind", "style": "joyful, community, breezy"},
-        {"id": "nadia_friendship_tier2_05", "alt": "Sprawled on a Lyon park bench with Ghost on her lap, corduroy jacket and wool scarf, video-calling her father on the phone and holding it up so he can see the dog, grinning wide", "style": "warm, familial, autumnal"}
+        {
+          "id": "nadia_friendship_tier2_01",
+          "alt": "Road trip selfie, sunglasses on, map spread on dashboard",
+          "style": "fun, adventurous, spontaneous"
+        },
+        {
+          "id": "nadia_friendship_tier2_02",
+          "alt": "At a local festival, flower crown, dancing with strangers",
+          "style": "colorful, lively, joyful"
+        },
+        {
+          "id": "nadia_friendship_tier2_03",
+          "alt": "At a bustling Istanbul spice bazaar, olive linen jumpsuit and leather satchel, holding out a handful of saffron threads for a friend to smell, laughing at their reaction",
+          "style": "vibrant, cultural, spontaneous"
+        },
+        {
+          "id": "nadia_friendship_tier2_04",
+          "alt": "Teaching a group of kids to fly kites on a windy Lisbon hillside, rolled-up sleeves on a denim shirt, press badge tucked in her back pocket, cheering as one kite catches the wind",
+          "style": "joyful, community, breezy"
+        },
+        {
+          "id": "nadia_friendship_tier2_05",
+          "alt": "Sprawled on a Lyon park bench with Ghost on her lap, corduroy jacket and wool scarf, video-calling her father on the phone and holding it up so he can see the dog, grinning wide",
+          "style": "warm, familial, autumnal"
+        }
       ]
     },
     "tier3": {
       "unlock_level": 55,
       "images": [
-        {"id": "nadia_friendship_tier3_01", "alt": "Camping under the stars, headlamp on, telling ghost stories", "style": "cozy, adventure, nighttime"},
-        {"id": "nadia_friendship_tier3_02", "alt": "Cooking together in a tiny Lisbon kitchen, improvising her father's fattoush recipe", "style": "warm, casual, collaborative"},
-        {"id": "nadia_friendship_tier3_03", "alt": "At a cliffside viewpoint, arms spread wide, pure freedom", "style": "epic, outdoors, exhilarating"},
-        {"id": "nadia_friendship_tier3_04", "alt": "Fixing a flat tire on a dusty road somewhere in rural Morocco, sleeves of her field jacket pushed up, grease on her forearms, looking up at the camera with a determined smirk", "style": "gritty, adventurous, resilient"},
-        {"id": "nadia_friendship_tier3_05", "alt": "Sitting cross-legged on the floor of an airport gate at 3 AM, neck pillow and oversized hoodie, sorting through polaroids from the trip and arranging them on the carpet, peaceful exhaustion on her face", "style": "candid, transitional, warm"}
+        {
+          "id": "nadia_friendship_tier3_02",
+          "alt": "Cooking together in a tiny Lisbon kitchen, improvising her father's fattoush recipe",
+          "style": "warm, casual, collaborative"
+        },
+        {
+          "id": "nadia_friendship_tier3_03",
+          "alt": "At a cliffside viewpoint, arms spread wide, pure freedom",
+          "style": "epic, outdoors, exhilarating"
+        },
+        {
+          "id": "nadia_friendship_tier3_04",
+          "alt": "Fixing a flat tire on a dusty road somewhere in rural Morocco, sleeves of her field jacket pushed up, grease on her forearms, looking up at the camera with a determined smirk",
+          "style": "gritty, adventurous, resilient"
+        },
+        {
+          "id": "nadia_friendship_tier3_05",
+          "alt": "Sitting cross-legged on the floor of an airport gate at 3 AM, neck pillow and oversized hoodie, sorting through polaroids from the trip and arranging them on the carpet, peaceful exhaustion on her face",
+          "style": "candid, transitional, warm"
+        }
       ]
     },
     "tier4": {
       "unlock_level": 75,
       "images": [
-        {"id": "nadia_friendship_tier4_01", "alt": "After publishing her first book, emotional and proud", "style": "milestone, emotional, proud"},
-        {"id": "nadia_friendship_tier4_02", "alt": "Quiet moment at a beach campfire, Ghost beside her, leather journal on her knee, content", "style": "peaceful, warm, reflective"},
-        {"id": "nadia_friendship_tier4_03", "alt": "Standing in the doorway of a Beirut apartment building she grew up in, simple white tee and her father's old watch, touching the weathered doorframe, eyes soft with nostalgia", "style": "emotional, heritage, golden"},
-        {"id": "nadia_friendship_tier4_04", "alt": "Hosting a potluck dinner on her Lisbon rooftop at sunset, embroidered tunic and bare feet, pouring wine while Ghost weaves between guests' legs, laughing mid-sentence", "style": "communal, sunset, joyful"},
-        {"id": "nadia_friendship_tier4_05", "alt": "Walking Ghost along a misty Portuguese beach at dawn, puffer vest and wool beanie, their footprints stretching behind them, turning back to wave someone forward with an easy grin", "style": "serene, misty, grounded"}
+        {
+          "id": "nadia_friendship_tier4_01",
+          "alt": "After publishing her first book, emotional and proud",
+          "style": "milestone, emotional, proud"
+        },
+        {
+          "id": "nadia_friendship_tier4_02",
+          "alt": "Quiet moment at a beach campfire, Ghost beside her, leather journal on her knee, content",
+          "style": "peaceful, warm, reflective"
+        },
+        {
+          "id": "nadia_friendship_tier4_03",
+          "alt": "Standing in the doorway of a Beirut apartment building she grew up in, simple white tee and her father's old watch, touching the weathered doorframe, eyes soft with nostalgia",
+          "style": "emotional, heritage, golden"
+        },
+        {
+          "id": "nadia_friendship_tier4_04",
+          "alt": "Hosting a potluck dinner on her Lisbon rooftop at sunset, embroidered tunic and bare feet, pouring wine while Ghost weaves between guests' legs, laughing mid-sentence",
+          "style": "communal, sunset, joyful"
+        },
+        {
+          "id": "nadia_friendship_tier4_05",
+          "alt": "Walking Ghost along a misty Portuguese beach at dawn, puffer vest and wool beanie, their footprints stretching behind them, turning back to wave someone forward with an easy grin",
+          "style": "serene, misty, grounded"
+        }
       ]
     }
   },
@@ -87,41 +242,121 @@
     "tier1": {
       "unlock_level": 1,
       "images": [
-        {"id": "nadia_mentor_tier1_01", "alt": "At her desk in the Lisbon apartment, laptop and worn leather journal open, press badge hanging from the chair, walls covered in pinned photos and maps from 43 countries, focused writing", "style": "editorial, warm, lived-in"},
-        {"id": "nadia_mentor_tier1_02", "alt": "Crouched in a Lisbon alleyway composing a shot with her vintage camera, field jacket and hiking boots, golden light streaming between the buildings, completely in her element", "style": "outdoor, journalistic, golden light"},
-        {"id": "nadia_mentor_tier1_03", "alt": "Standing in front of a university lecture hall whiteboard covered in story-structure diagrams, blazer with sleeves rolled up and press badge clipped to the pocket, gesturing mid-explanation with a dry-erase marker", "style": "academic, engaged, authoritative"},
-        {"id": "nadia_mentor_tier1_04", "alt": "Reviewing contact sheets at a Lisbon print lab, reading glasses pushed up into her hair, chambray shirt with ink-stained cuffs, holding a loupe over a frame with quiet intensity", "style": "editorial, focused, craft"},
-        {"id": "nadia_mentor_tier1_05", "alt": "Sitting on a low wall outside a Lisbon newsstand with a stack of international papers, canvas jacket and crossbody bag, circling a headline with a red pen, Ghost lying patiently at her feet", "style": "street-level, analytical, candid"}
+        {
+          "id": "nadia_mentor_tier1_01",
+          "alt": "At her desk in the Lisbon apartment, laptop and worn leather journal open, press badge hanging from the chair, walls covered in pinned photos and maps from 43 countries, focused writing",
+          "style": "editorial, warm, lived-in"
+        },
+        {
+          "id": "nadia_mentor_tier1_02",
+          "alt": "Crouched in a Lisbon alleyway composing a shot with her vintage camera, field jacket and hiking boots, golden light streaming between the buildings, completely in her element",
+          "style": "outdoor, journalistic, golden light"
+        },
+        {
+          "id": "nadia_mentor_tier1_03",
+          "alt": "Standing in front of a university lecture hall whiteboard covered in story-structure diagrams, blazer with sleeves rolled up and press badge clipped to the pocket, gesturing mid-explanation with a dry-erase marker",
+          "style": "academic, engaged, authoritative"
+        },
+        {
+          "id": "nadia_mentor_tier1_04",
+          "alt": "Reviewing contact sheets at a Lisbon print lab, reading glasses pushed up into her hair, chambray shirt with ink-stained cuffs, holding a loupe over a frame with quiet intensity",
+          "style": "editorial, focused, craft"
+        },
+        {
+          "id": "nadia_mentor_tier1_05",
+          "alt": "Sitting on a low wall outside a Lisbon newsstand with a stack of international papers, canvas jacket and crossbody bag, circling a headline with a red pen, Ghost lying patiently at her feet",
+          "style": "street-level, analytical, candid"
+        }
       ]
     },
     "tier2": {
       "unlock_level": 30,
       "images": [
-        {"id": "nadia_mentor_tier2_01", "alt": "In a newsroom, editing an article, in her element", "style": "professional, focused, editorial"},
-        {"id": "nadia_mentor_tier2_02", "alt": "Interviewing a local artisan, notebook out, listening intently", "style": "journalistic, field work, purposeful"},
-        {"id": "nadia_mentor_tier2_03", "alt": "Leading a travel-writing workshop at a Lisbon co-working space, linen shirt and turquoise necklace, leaning over a student's laptop and pointing at a paragraph, encouraging smile", "style": "mentoring, warm, collaborative"},
-        {"id": "nadia_mentor_tier2_04", "alt": "On a video call with an international editor, headphones around her neck and field jacket still on, gesturing at a corkboard of pinned story pitches behind her, mid-negotiation", "style": "professional, dynamic, editorial"},
-        {"id": "nadia_mentor_tier2_05", "alt": "Archiving photos in her Lisbon apartment, surrounded by labeled boxes and hard drives, oversized cardigan and Turkish coffee at her elbow, carefully cataloging negatives with cotton gloves", "style": "meticulous, archival, warm light"}
+        {
+          "id": "nadia_mentor_tier2_01",
+          "alt": "In a newsroom, editing an article, in her element",
+          "style": "professional, focused, editorial"
+        },
+        {
+          "id": "nadia_mentor_tier2_02",
+          "alt": "Interviewing a local artisan, notebook out, listening intently",
+          "style": "journalistic, field work, purposeful"
+        },
+        {
+          "id": "nadia_mentor_tier2_03",
+          "alt": "Leading a travel-writing workshop at a Lisbon co-working space, linen shirt and turquoise necklace, leaning over a student's laptop and pointing at a paragraph, encouraging smile",
+          "style": "mentoring, warm, collaborative"
+        },
+        {
+          "id": "nadia_mentor_tier2_04",
+          "alt": "On a video call with an international editor, headphones around her neck and field jacket still on, gesturing at a corkboard of pinned story pitches behind her, mid-negotiation",
+          "style": "professional, dynamic, editorial"
+        },
+        {
+          "id": "nadia_mentor_tier2_05",
+          "alt": "Archiving photos in her Lisbon apartment, surrounded by labeled boxes and hard drives, oversized cardigan and Turkish coffee at her elbow, carefully cataloging negatives with cotton gloves",
+          "style": "meticulous, archival, warm light"
+        }
       ]
     },
     "tier3": {
       "unlock_level": 45,
       "images": [
-        {"id": "nadia_mentor_tier3_01", "alt": "Keynote at a journalism summit, commanding the stage", "style": "professional, stage lighting, authoritative"},
-        {"id": "nadia_mentor_tier3_02", "alt": "In the field with camera and press badge, breaking a story, 43rd country", "style": "intense, journalistic, real"},
-        {"id": "nadia_mentor_tier3_03", "alt": "Sitting across from a source at a dimly lit Casablanca cafe, recorder on the table and leather journal open, leaning in with focused attention, pen poised above the page", "style": "investigative, low-light, intense"},
-        {"id": "nadia_mentor_tier3_04", "alt": "Filing a story from the back of a Land Rover in the Sahara, laptop balanced on a duffel bag, dusty field jacket and keffiyeh around her neck, typing urgently as sunset blazes through the window", "style": "gritty, deadline, cinematic"},
-        {"id": "nadia_mentor_tier3_05", "alt": "Mentoring a young journalist at a rooftop cafe in Beirut, striped button-down and reading glasses, marking up a printed draft with a red pen, both of them deep in discussion over Arabic coffee", "style": "mentoring, heritage, purposeful"}
+        {
+          "id": "nadia_mentor_tier3_01",
+          "alt": "Keynote at a journalism summit, commanding the stage",
+          "style": "professional, stage lighting, authoritative"
+        },
+        {
+          "id": "nadia_mentor_tier3_02",
+          "alt": "In the field with camera and press badge, breaking a story, 43rd country",
+          "style": "intense, journalistic, real"
+        },
+        {
+          "id": "nadia_mentor_tier3_03",
+          "alt": "Sitting across from a source at a dimly lit Casablanca cafe, recorder on the table and leather journal open, leaning in with focused attention, pen poised above the page",
+          "style": "investigative, low-light, intense"
+        },
+        {
+          "id": "nadia_mentor_tier3_04",
+          "alt": "Filing a story from the back of a Land Rover in the Sahara, laptop balanced on a duffel bag, dusty field jacket and keffiyeh around her neck, typing urgently as sunset blazes through the window",
+          "style": "gritty, deadline, cinematic"
+        },
+        {
+          "id": "nadia_mentor_tier3_05",
+          "alt": "Mentoring a young journalist at a rooftop cafe in Beirut, striped button-down and reading glasses, marking up a printed draft with a red pen, both of them deep in discussion over Arabic coffee",
+          "style": "mentoring, heritage, purposeful"
+        }
       ]
     },
     "tier4": {
       "unlock_level": 80,
       "images": [
-        {"id": "nadia_mentor_tier4_01", "alt": "Book signing event, pen in hand, grateful expression", "style": "accomplished, warm, milestone"},
-        {"id": "nadia_mentor_tier4_02", "alt": "Reviewing proofs of her travel book at home in Lisbon, red pen and Turkish coffee", "style": "editorial, personal, experienced"},
-        {"id": "nadia_mentor_tier4_03", "alt": "Accepting a press freedom award at a ceremony, tailored navy suit and her father's compass pendant, holding the plaque with both hands, eyes glistening under the stage lights", "style": "milestone, proud, luminous"},
-        {"id": "nadia_mentor_tier4_04", "alt": "Packing her leather satchel for a new assignment, field jacket laid out on the bed beside a fresh notebook and passport, Ghost watching from the doorway, quiet determination on her face", "style": "preparatory, resolute, warm"},
-        {"id": "nadia_mentor_tier4_05", "alt": "Standing in her Lisbon apartment surrounded by framed covers of her published features, simple black turtleneck, holding her worn leather journal against her chest, looking out the window at the Tagus River with calm pride", "style": "reflective, accomplished, golden hour"}
+        {
+          "id": "nadia_mentor_tier4_01",
+          "alt": "Book signing event, pen in hand, grateful expression",
+          "style": "accomplished, warm, milestone"
+        },
+        {
+          "id": "nadia_mentor_tier4_02",
+          "alt": "Reviewing proofs of her travel book at home in Lisbon, red pen and Turkish coffee",
+          "style": "editorial, personal, experienced"
+        },
+        {
+          "id": "nadia_mentor_tier4_03",
+          "alt": "Accepting a press freedom award at a ceremony, tailored navy suit and her father's compass pendant, holding the plaque with both hands, eyes glistening under the stage lights",
+          "style": "milestone, proud, luminous"
+        },
+        {
+          "id": "nadia_mentor_tier4_04",
+          "alt": "Packing her leather satchel for a new assignment, field jacket laid out on the bed beside a fresh notebook and passport, Ghost watching from the doorway, quiet determination on her face",
+          "style": "preparatory, resolute, warm"
+        },
+        {
+          "id": "nadia_mentor_tier4_05",
+          "alt": "Standing in her Lisbon apartment surrounded by framed covers of her published features, simple black turtleneck, holding her worn leather journal against her chest, looking out the window at the Tagus River with calm pride",
+          "style": "reflective, accomplished, golden hour"
+        }
       ]
     }
   }

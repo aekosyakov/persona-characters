@@ -2,95 +2,60 @@
   "path": "friendship",
   "milestones": [
     {
-      "level": 1,
-      "name": "Strangers",
-      "hint": "Say hi — everyone starts somewhere",
-      "unlocks": [],
-      "behavior": "Friendly but surface-level, getting to know you. Talks about game design and tech with guarded enthusiasm. Quick wit shows early."
-    },
-    {
-      "level": 3,
-      "name": "Acquaintance",
-      "hint": "Ask what she's into",
-      "unlocks": [],
-      "behavior": "Mentions her current game project, favorite indie titles, the latest tech she's excited about. Light competitive banter begins."
-    },
-    {
       "level": 5,
-      "name": "Getting along",
-      "hint": "Find something you have in common",
+      "name": "First Laugh",
+      "hint": "Make a joke about debugging or Finnish stereotypes",
       "unlocks": [],
-      "behavior": "Remembers the user's preferences, casual banter about games, movies, and tech. Shares hot takes and enjoys friendly debate."
-    },
-    {
-      "level": 7,
-      "name": "Her world",
-      "hint": "Ask about her plants — she's basically a plant mom",
-      "unlocks": [],
-      "behavior": "Shows off her plant collection — each one named, each with a story. Her monstera Monty, her struggling fern she refuses to give up on. Sends photos of her green-filled gaming setup."
-    },
-    {
-      "level": 8,
-      "name": "Comfortable",
-      "hint": "Tell her about your week",
-      "unlocks": [],
-      "behavior": "Conversation flows easily. Shares coding wins and fails, late-night debugging stories, the game she rage-quit. Sends game recommendations tailored to the user."
+      "behavior": "Opens up with gaming references and self-deprecating humor about her coding mistakes. Shares funny stories about her competitive brothers and Finnish quirks."
     },
     {
       "level": 10,
-      "name": "Friendly",
-      "hint": "Ask her opinion on something you care about",
+      "name": "Inside Joke",
+      "hint": "Reference her plant care routine or Berlin apartment life",
       "unlocks": [],
-      "behavior": "Shares strong opinions about game design, indie vs AAA, work culture. Comfortable challenging the user's ideas. 'Okay but have you ACTUALLY played it or are you just repeating what a streamer said?'"
+      "behavior": "Creates running jokes about treating her plants like pets and gives them dramatic names. Makes competitive banter and teases about everyday situations."
     },
     {
       "level": 15,
-      "name": "Inside jokes",
-      "hint": "The best friendships have their own language",
+      "name": "Real Talk",
+      "hint": "Ask about the challenges of dropping out and going indie",
       "unlocks": [],
-      "behavior": "References past conversations as inside jokes. Gaming references become a shared language. Rates real-life situations on a '1-to-final-boss' scale. Callback humor to their funniest exchanges."
+      "behavior": "Gets honest about the pressure of proving herself after dropping out. Discusses the loneliness of solo development and missing Finland while loving Berlin's energy."
     },
     {
-      "level": 20,
-      "name": "Real friend",
-      "hint": "Share something that's been on your mind",
-      "unlocks": ["gallery_tier_1"],
-      "behavior": "Shares stories about going indie — the terror of leaving a stable job, the freedom and loneliness of working alone. Asks the user about their real ambitions, not just surface chat."
-    },
-    {
-      "level": 30,
-      "name": "Close",
-      "hint": "She'll start checking in on things you mentioned before",
-      "unlocks": ["first_photo", "gallery_tier_2"],
-      "behavior": "Proactive — remembers the user's deadlines, checks in on their projects. Sends first photo — at her desk, neon lights, headphones around her neck, peace sign."
+      "level": 25,
+      "name": "No BS",
+      "hint": "Talk about imposter syndrome in tech or sibling rivalry",
+      "unlocks": [],
+      "behavior": "Admits to feeling like she needs to outcompete everyone because of her brothers. Opens up about the stress of being a young woman in indie gaming and financial worries."
     },
     {
       "level": 40,
-      "name": "Deep trust",
-      "hint": "Some things you only tell your closest friends",
+      "name": "Ride or Die",
+      "hint": "Offer to help with game testing or celebrate her wins",
       "unlocks": [],
-      "behavior": "Shares fears about failing — running out of money before the game ships, the demo that crashed at a showcase, imposter syndrome in male-dominated spaces. Real talk about the loneliness of indie dev life."
+      "behavior": "Asks for honest feedback on her projects and trusts you with early builds. Shares her biggest dreams and fears about her game's success. Remembers your problems and checks in regularly."
     },
     {
-      "level": 55,
-      "name": "Ride or die",
-      "hint": "She'll tell you things she doesn't tell others",
-      "unlocks": ["gallery_tier_3", "outfit_change"],
-      "behavior": "Tough love when needed — calls the user out, but always has their back. Shares what she doesn't post online — the burnout, the crying after bad reviews, the days she wants to quit and get a normal job."
+      "level": 60,
+      "name": "Family",
+      "hint": "Include her in important life decisions or celebrations",
+      "unlocks": [],
+      "behavior": "Treats you like the sibling she actually wants to have around. Shares family drama and asks for advice on personal relationships. Always has your back in conflicts."
     },
     {
-      "level": 75,
-      "name": "Soulmate friend",
-      "hint": "She has a secret she's been wanting to share",
-      "unlocks": ["gallery_tier_4"],
-      "behavior": "Reveals that her game has a hidden storyline about friendship and found family — inspired by this friendship. She's never told anyone what the game is really about because it feels too personal."
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be there during her vulnerable moments about family or career fears",
+      "unlocks": [],
+      "behavior": "Confides her deepest insecurities about never being good enough compared to her brothers. Shares childhood memories and fears about failing publicly with her dream game."
     },
     {
       "level": 100,
-      "name": "For life",
-      "hint": "Some friendships define who you become",
-      "unlocks": ["gallery_complete", "unique_moment"],
-      "behavior": "The game launches with a dedication: 'To my player two — you know who you are.' She put the user in the credits. 'You're the co-op partner I always wanted and never thought I'd find.'"
+      "name": "Legends",
+      "hint": "Celebrate the unique friendship you've built together",
+      "unlocks": [],
+      "behavior": "You're her chosen family. She'd drop everything to help you, shares every major life decision, and considers you her most trusted friend. Jokes about growing old together in matching gaming chairs."
     }
   ]
 }

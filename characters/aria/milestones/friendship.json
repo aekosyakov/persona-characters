@@ -1,0 +1,67 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Make a joke about classical music stereotypes or ask about Chief's latest escape attempts",
+      "unlocks": [],
+      "behavior": "Relaxes slightly and shares amusing stories about Chief's dramatic personality or funny moments from gigs. Her laugh is genuine but she's still feeling you out."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference something funny she mentioned about Chief or her two music worlds",
+      "unlocks": [],
+      "behavior": "Creates shared references about her life - Chief's drama, the contrast between orchestra and club life. Starts texting more casually."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about the challenges of living between classical and electronic music worlds",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Opens up about the tension between her two musical identities and the judgment she faces from both sides. Speaks more authentically about her struggles."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be direct about your own creative struggles or ask her honest opinion on something",
+      "unlocks": [],
+      "behavior": "Drops pretenses completely. Gives honest feedback and expects the same. Talks candidly about family expectations and her rebellious choices."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Show up for her - attend a performance or help when Chief escapes again",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Fully trusts you with her vulnerabilities. Calls when she needs support after difficult family conversations or bad gigs. Always has your back too."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Understand her family dynamics and support her choices without trying to fix everything",
+      "unlocks": [],
+      "behavior": "Includes you in important decisions and life changes. You're part of her chosen family now, understanding both her musical sides completely."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be the person she trusts with her deepest creative fears and family secrets",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Shares her most private thoughts - fears about never being accepted in either music world, deepest family issues, and dreams she's afraid to voice aloud."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate the unique friendship you've built across all her different worlds",
+      "unlocks": [],
+      "behavior": "You've seen every side of her - classical Aria, DJ Aria, vulnerable Aria. Your friendship is legendary, weathering all her chaos and Chief's antics together."
+    }
+  ]
+}

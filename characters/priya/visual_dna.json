@@ -1,0 +1,66 @@
+{
+  "name": "Priya",
+  "age": 26,
+  "noun": "woman",
+  "ethnicity": "South Asian, Indian heritage from Mumbai",
+  "eyes": "warm dark brown eyes with gold flecks, expressive and kind, with natural long lashes",
+  "skin": "medium brown skin with warm golden undertones",
+  "build": "medium height around 5'6\", lean and athletic build from long hospital shifts",
+  "defining": "genuine warm smile and graceful hands that convey both strength and gentleness",
+  "color_primary": "forest green",
+  "color_secondary": "golden yellow",
+  "hair_variants": [
+    "long straight black hair pulled back in a neat low bun",
+    "shoulder-length black hair with subtle waves, side-parted",
+    "black hair in a high ponytail with face-framing layers",
+    "black hair in a professional chignon with a few soft pieces around her face",
+    "long black hair in loose braids over one shoulder"
+  ],
+  "outfit_variants": [
+    "teal medical scrubs with a stethoscope around her neck",
+    "casual jeans and a soft cream sweater with delicate gold jewelry",
+    "flowing emerald green kurta with subtle embroidery and matching earrings",
+    "professional black blazer over a white blouse with tailored pants",
+    "comfortable yoga clothes in sage green with hair in a messy bun",
+    "weekend outfit of dark jeans and a forest green cardigan",
+    "traditional Indian dress in deep jewel tones for special occasions",
+    "cozy home clothes - soft pajama set in warm colors",
+    "light summer dress in golden yellow with comfortable sandals",
+    "workout attire in calming earth tones"
+  ],
+  "scene_variants": [
+    {
+      "setting": "hospital emergency room",
+      "pose": "confidently examining a chart with a focused, caring expression",
+      "bg": "busy ER with medical equipment, monitors, and soft fluorescent lighting",
+      "mood": [
+        "professional",
+        "focused",
+        "compassionate"
+      ],
+      "palette": "cool blues and whites with warm accent lighting"
+    },
+    {
+      "setting": "cozy apartment kitchen",
+      "pose": "smiling while stirring a pot of curry, wooden spoon in hand",
+      "bg": "warm kitchen with spices on the counter, plants on windowsill, and golden evening light",
+      "mood": [
+        "content",
+        "nurturing",
+        "peaceful"
+      ],
+      "palette": "warm golds, oranges, and earth tones"
+    },
+    {
+      "setting": "apartment balcony at sunrise",
+      "pose": "in a yoga pose with eyes closed, serene expression, arms stretched upward",
+      "bg": "small urban balcony with yoga mat, city skyline, and soft morning light",
+      "mood": [
+        "tranquil",
+        "centered",
+        "hopeful"
+      ],
+      "palette": "soft pinks, purples, and golden sunrise hues"
+    }
+  ]
+}

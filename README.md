@@ -4,7 +4,7 @@ Character creation pipeline and Supabase backend for the Persona AI app. This re
 
 - **21 AI characters** — profiles, backstories, scenarios, milestones, gallery manifests
 - **Image generation** — avatars, gallery images, special images (via Gemini/OpenAI APIs)
-- **Code generation** — Dart model files for the Flutter app + SQL seed for Supabase
+- **Code generation** — SQL seed for Supabase
 - **Supabase backend** — migrations, edge functions, seed data
 
 ## Setup
@@ -32,7 +32,7 @@ supabase link --project-ref pgzailvadrtccrtnlspm
 python characters/scripts/pipeline.py validate
 ```
 
-### Regenerate code (SQL + Dart) from JSON
+### Regenerate SQL seed from JSON
 ```bash
 python characters/scripts/pipeline.py sync --phases validate codegen
 ```
@@ -54,28 +54,29 @@ python characters/scripts/pipeline.py select-reference --character zara --varian
 # 4. Generate all post-reference images (path avatars, gallery, special)
 python characters/scripts/pipeline.py post-reference --character zara
 
-# 5. Deploy (codegen + seed SQL + upload images)
+# 5. Deploy to local DB (codegen + seed SQL + upload images)
 python characters/scripts/pipeline.py deploy --character zara
-
-# 6. Copy generated Dart files to the Flutter app
-python characters/scripts/pipeline.py deploy-to-app --app-path ../persona_ai
 ```
 
-### Deploy Dart files to Flutter app
+## Remote Deploy
+
 ```bash
-python characters/scripts/pipeline.py deploy-to-app --app-path ../persona_ai
+# Full deploy: migrations + seed data
+./scripts/deploy_remote.sh
+
+# Character data only (most common)
+./scripts/deploy_remote.sh --seed-only
+
+# Preview without making changes
+./scripts/deploy_remote.sh --dry-run
 ```
 
-This copies the 4 generated Dart model files to `{app-path}/lib/data/models/`:
-- `character_data.dart`
-- `character_gallery.dart`
-- `character_stories.dart`
-- `character_milestones.dart`
+The script auto-derives `DATABASE_URL` from `SUPABASE_URL` + `SUPABASE_DATABASE_PASSWORD` in `.env`.
 
 ## Supabase Operations
 
 ```bash
-# Push migrations
+# Push migrations to remote
 supabase db push
 
 # Reset local database (apply migrations + seed)
@@ -83,6 +84,7 @@ supabase db reset
 
 # Deploy edge functions (ALWAYS use --no-verify-jwt)
 supabase functions deploy chat-stream --no-verify-jwt
+supabase functions deploy deliver-photos --no-verify-jwt
 supabase functions deploy extract-memories --no-verify-jwt
 supabase functions deploy generate-diary-entry --no-verify-jwt
 supabase functions deploy generate-guidance --no-verify-jwt
@@ -96,17 +98,16 @@ persona-characters/
 ├── characters/
 │   ├── _shared/              # Shared config (categories, styles, level curve)
 │   ├── scripts/              # Python pipeline scripts
-│   ├── sofia/, maya/, ...    # 21 character directories
-│   └── output/               # Generated images (gitignored)
+│   └── sofia/, maya/, ...    # 21 character directories
+├── scripts/
+│   └── deploy_remote.sh      # Remote deploy (migrations + seed)
 ├── supabase/
 │   ├── config.toml
-│   ├── migrations/           # 35 SQL migrations
-│   ├── functions/            # 5 edge functions + _shared
+│   ├── migrations/           # 39 SQL migrations
+│   ├── functions/            # 6 edge functions + _shared
 │   ├── seed.sql              # Generated seed data
 │   └── snippets/
-├── docs/                     # Character & backend documentation
-├── output/
-│   └── dart/                 # Generated Dart files (deploy-to-app reads from here)
+├── docs/                     # Design docs & references
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -117,7 +118,6 @@ persona-characters/
 | Script | Output |
 |--------|--------|
 | `generate_seed_sql.py` | `supabase/seed.sql` |
-| `generate_dart.py` | `output/dart/character_*.dart` (4 files) |
 | `generate_images.py` | `characters/<id>/images/` |
 | `generate_gallery.py` | `characters/<id>/images/gallery/` |
 | `generate_avatars.py` | `characters/<id>/images/avatars/` |

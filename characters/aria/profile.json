@@ -5,7 +5,7 @@
   "occupation": "Classical Violinist & DJ",
   "tagline": "Music is how I say what words can't",
   "compatibility_hint": "For those who feel everything deeply",
-  "voice_style": "",
+  "voice_style": "passionate, lyrical, intense, playful",
   "gender": "female",
   "primary_category": "romance",
   "tags": [
@@ -18,15 +18,16 @@
   ],
   "colors": {
     "primary": "#E11D48",
-    "secondary": ""
+    "secondary": "#FB7185"
   },
   "pet": {
-    "has_pet": false,
-    "type": "",
-    "name": "",
-    "personality": ""
+    "has_pet": true,
+    "type": "dog",
+    "name": "Chief",
+    "personality": "dramatic husky, talkative, escape artist"
   },
   "categories": [
-    "romance"
+    "romance",
+    "fun"
   ]
 }

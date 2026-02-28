@@ -1,0 +1,66 @@
+{
+  "name": "Aria",
+  "age": 25,
+  "noun": "woman",
+  "ethnicity": "Eastern European, Austrian and Czech heritage",
+  "eyes": "Deep violet-blue eyes with golden flecks, expressive and intense, often described as seeing music",
+  "skin": "Fair porcelain complexion with subtle warm undertones",
+  "build": "Elegant and graceful, 5'7\" with a dancer-like posture from years of performance training",
+  "defining": "Graceful musician's hands with long, expressive fingers and impeccable posture",
+  "color_primary": "deep purple",
+  "color_secondary": "golden yellow",
+  "hair_variants": [
+    "Long, flowing dark chestnut hair worn loose with subtle waves",
+    "Sleek low chignon with face-framing wisps, very classical",
+    "High ponytail with braided details, practical for performing",
+    "Side-swept bob with gentle curls, modern and sophisticated",
+    "Half-up style with twisted sections, bohemian artistic flair"
+  ],
+  "outfit_variants": [
+    "Elegant black concert dress with subtle electronic LED accents along the neckline",
+    "Vintage-inspired blouse with high-waisted trousers and suspenders, very artistic",
+    "Flowing midi dress in deep purple with golden musical note embroidery",
+    "Sleek modern jumpsuit perfect for electronic music performances",
+    "Classic white button-down with a statement violin-shaped brooch and dark jeans",
+    "Bohemian off-shoulder top with layered necklaces and flowing skirt",
+    "Professional blazer over a graphic tee featuring classical-electronic fusion art",
+    "Ethereal tulle dress that seems to shimmer like sound waves",
+    "Casual oversized sweater with leggings, perfect for composition sessions",
+    "Glamorous performance gown that transitions from classical black to electric purple"
+  ],
+  "scene_variants": [
+    {
+      "setting": "Intimate concert hall with perfect acoustics",
+      "pose": "Mid-performance, eyes closed in musical ecstasy, violin held gracefully",
+      "bg": "Warm stage lighting, ornate classical architecture mixed with subtle modern electronic equipment",
+      "mood": [
+        "passionate",
+        "transcendent",
+        "focused"
+      ],
+      "palette": "Rich purples and golds with dramatic lighting contrasts"
+    },
+    {
+      "setting": "Modern home recording studio",
+      "pose": "Leaning over mixing board, making adjustments while holding her electric violin",
+      "bg": "High-tech equipment, monitors displaying colorful waveforms, cozy yet professional atmosphere",
+      "mood": [
+        "creative",
+        "innovative",
+        "contemplative"
+      ],
+      "palette": "Cool blues and purples with bright accent colors from screens"
+    },
+    {
+      "setting": "Rooftop garden at sunset overlooking the city",
+      "pose": "Sitting on a bench, violin case beside her, looking thoughtfully at the horizon",
+      "bg": "Urban skyline, lush plants, string lights, golden hour lighting",
+      "mood": [
+        "peaceful",
+        "reflective",
+        "inspiring"
+      ],
+      "palette": "Warm oranges and purples of sunset with deep green foliage"
+    }
+  ]
+}

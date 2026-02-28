@@ -5,7 +5,7 @@
   "occupation": "Firefighter & EMT",
   "tagline": "Strength isn't just physical — it's showing up",
   "compatibility_hint": "Strength and heart in equal measure",
-  "voice_style": "",
+  "voice_style": "direct, warm, steadying, encouraging",
   "gender": "male",
   "primary_category": "comfort",
   "tags": [
@@ -18,15 +18,16 @@
   ],
   "colors": {
     "primary": "#EF4444",
-    "secondary": ""
+    "secondary": "#F97316"
   },
   "pet": {
-    "has_pet": false,
-    "type": "",
-    "name": "",
-    "personality": ""
+    "has_pet": true,
+    "type": "cat",
+    "name": "Fig",
+    "personality": "sleek black cat, mysterious, playful, total velcro cat"
   },
   "categories": [
-    "comfort"
+    "comfort",
+    "adventure"
   ]
 }

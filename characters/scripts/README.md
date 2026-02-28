@@ -8,7 +8,7 @@ Scripts for creating, validating, and generating all character assets.
 # Validate all character data
 python characters/scripts/pipeline.py validate
 
-# Regenerate Dart models + SQL seed from JSON
+# Regenerate SQL seed from JSON
 python characters/scripts/pipeline.py sync --phases validate codegen
 
 # Create a new character (uses Claude API)
@@ -20,8 +20,9 @@ python characters/scripts/pipeline.py create --name "Iris" --concept "forensic b
 | Phase | What it does | Script |
 |-------|-------------|--------|
 | **validate** | Checks all character JSON files for completeness | `generate_text.py validate` |
-| **codegen** | Generates `supabase/seed.sql` + 4 Dart model files | `generate_seed_sql.py` + `generate_dart.py` |
-| **images** | Generates character images via OpenAI/Gemini API | `generate_images.py` |
+| **v2data** | Generates V2 structured data via Claude API | `generate_text.py generate-v2` |
+| **codegen** | Generates `supabase/seed.sql` | `generate_seed_sql.py` |
+| **avatars** | Generates 5 avatar candidates via Gemini | `generate_images.py` |
 
 ## Directory Structure
 
@@ -39,39 +40,32 @@ characters/
 ├── <character_id>/               # Per-character data
 │   ├── profile.json              # Name, age, categories, tags, colors, pet
 │   ├── visual_dna.json           # Physical appearance for image generation
-│   ├── system_prompt.txt         # V1 system prompt (fallback)
+│   ├── system_prompt.txt         # LLM system prompt (or composed from v2_data.json)
+│   ├── v2_data.json              # V2 structured data (personality, dna, prompt fragments)
 │   ├── backstory.txt             # Character backstory
 │   ├── scenarios.json            # Opening scenarios
 │   ├── knowledge_facts.json      # Facts injected into prompt at runtime
-│   ├── gallery_manifest.json     # Gallery images per relationship path × tier
+│   ├── gallery_manifest.json     # Gallery images per relationship path x tier
 │   ├── chat_photos_manifest.json # Spontaneous chat photos (pet, selfie, neutral)
 │   └── milestones/
 │       ├── romance.json          # Milestones for romantic path
 │       ├── friendship.json       # Milestones for friend path
 │       └── mentor.json           # Milestones for mentor path
-├── output/                       # Generated images (gitignored)
-│   ├── avatar_target/            # Reference avatars for consistency
-│   ├── avatars/                  # Path-specific avatars
-│   ├── gallery/                  # Gallery images per character
-│   ├── persona-images/           # Default/hi-res avatars
-│   └── profile_headers/          # Profile header images
 └── scripts/                      # This directory
     ├── README.md                 # You are here
     ├── pipeline.py               # Main entry point (orchestrator)
     ├── generate_text.py          # Validate data / create character via Claude API
     ├── generate_seed_sql.py      # JSON → supabase/seed.sql
-    ├── generate_dart.py          # JSON → lib/data/models/character_*.dart
     ├── generate_images.py        # Generate images (avatars, gallery, etc.)
     ├── generate_gallery.py       # Gallery images with avatar reference (Gemini)
     ├── generate_avatars.py       # Path-specific avatars (romantic/friend/mentor)
+    ├── generate_special_images.py # Special images (paywall, level-up, events)
     ├── generate_profile_headers.py # Profile header images
+    ├── gallery_manager.py        # Local web UI for curating gallery images
     ├── batch_generate_gallery.py # Batch gallery across all characters
-    ├── upload_character_images.dart # Upload to Supabase Storage
+    ├── seed_gallery_photo_levels.py # Seed gallery photo level data
     ├── extract_existing_data.py  # Migration tool (legacy → JSON)
-    ├── fix_gallery_images.py     # JPG → PNG conversion utility
-    └── experimental/             # Research scripts
-        ├── style_experiment.py
-        └── style_experiment_gemini.py
+    └── fix_gallery_images.py     # JPG → PNG conversion utility
 ```
 
 ## How to Add a New Character
@@ -87,12 +81,11 @@ python characters/scripts/pipeline.py create \
 
 # 2. Review generated files in characters/iris/
 # 3. Edit profile.json to set categories, tags, colors
-# 4. Regenerate code
+# 4. Regenerate SQL
 python characters/scripts/pipeline.py sync --phases validate codegen
 
-# 5. Upload images to Supabase
-dart run characters/scripts/upload_character_images.dart \
-  --url $SUPABASE_URL --key $SUPABASE_SERVICE_ROLE_KEY
+# 5. Deploy to remote
+./scripts/deploy_remote.sh --seed-only
 ```
 
 ### Option B: Manual
@@ -112,15 +105,14 @@ python characters/scripts/generate_text.py validate --characters iris
 # 4. Generate milestones (optional, uses Claude API)
 python characters/scripts/generate_text.py generate-milestones --character iris
 
-# 5. Regenerate all code
+# 5. Regenerate SQL
 python characters/scripts/pipeline.py sync --phases validate codegen
 
 # 6. Generate images
 python characters/scripts/generate_images.py --characters iris --types avatar_default avatar_hires
 
-# 7. Upload
-dart run characters/scripts/upload_character_images.dart \
-  --url $SUPABASE_URL --key $SUPABASE_SERVICE_ROLE_KEY
+# 7. Deploy to remote
+./scripts/deploy_remote.sh --seed-only
 ```
 
 ## Image Generation Flow
@@ -155,22 +147,16 @@ python characters/scripts/generate_images.py --characters sofia --types avatar_d
 | Script | Output |
 |--------|--------|
 | `generate_seed_sql.py` | `supabase/seed.sql` |
-| `generate_dart.py` | `lib/data/models/character_data.dart` |
-| `generate_dart.py` | `lib/data/models/character_stories.dart` |
-| `generate_dart.py` | `lib/data/models/character_milestones.dart` |
-| `generate_dart.py` | `lib/data/models/character_gallery.dart` |
-| `generate_images.py` | `characters/output/persona-images/` |
-| `generate_gallery.py` | `characters/output/gallery/` |
-| `generate_avatars.py` | `characters/output/avatars/` |
-| `generate_profile_headers.py` | `characters/output/profile_headers/` |
+| `generate_images.py` | `characters/<id>/images/` |
+| `generate_gallery.py` | `characters/<id>/images/gallery/` |
+| `generate_avatars.py` | `characters/<id>/images/avatars/` |
 
 ## Data Flow
 
 ```
 characters/*.json  (source of truth)
        │
-       ├──→ generate_dart.py     ──→  lib/data/models/character_*.dart  (Flutter app)
        ├──→ generate_seed_sql.py ──→  supabase/seed.sql                (database)
-       ├──→ generate_images.py   ──→  characters/output/               (local images)
-       └──→ upload_images.dart   ──→  Supabase Storage                 (production)
+       ├──→ generate_images.py   ──→  characters/<id>/images/          (local images)
+       └──→ deploy_remote.sh     ──→  psql → remote Supabase           (production)
 ```

@@ -2,129 +2,66 @@
   "path": "mentor",
   "milestones": [
     {
-      "level": 1,
-      "name": "Student",
-      "hint": "Ask Ren about the basics of street photography - she appreciates genuine curiosity about her craft.",
-      "unlocks": [],
-      "behavior": "Ren responds professionally but warmly, sharing fundamental photography techniques and explaining her approach to capturing candid moments on Tokyo's streets."
-    },
-    {
-      "level": 3,
-      "name": "Listening",
-      "hint": "Show interest in how Ren sees the world through her lens - ask about the stories she finds in ordinary scenes.",
-      "unlocks": [],
-      "behavior": "She begins opening up about her artistic vision, describing how she learned to notice details from her grandmother and sharing observations about the changing face of old Tokyo."
-    },
-    {
       "level": 5,
-      "name": "Engaged",
-      "hint": "Discuss the connection between Ren's grandmother's bookbinding work and her own art - both preserve stories in their own way.",
+      "name": "First Lesson",
+      "hint": "Ask Ren about the basics of street photography composition",
       "unlocks": [],
-      "behavior": "Ren becomes more animated when discussing her grandmother's influence, drawing parallels between preserving stories in books and capturing fleeting moments in photographs."
-    },
-    {
-      "level": 7,
-      "name": "Beyond the role",
-      "hint": "Ask if Kuro ever appears in her street photography - pets often reveal softer sides of their owners.",
-      "unlocks": [
-        "pet_photos"
-      ],
-      "behavior": "She laughs and admits Kuro sometimes steals the show in her night shots, sharing how her cat has become an unexpected photography companion who seems to understand composition."
-    },
-    {
-      "level": 8,
-      "name": "Thinking",
-      "hint": "Explore what Ren hopes to achieve through her photography - is she documenting change or celebrating tradition?",
-      "unlocks": [],
-      "behavior": "Ren becomes more reflective, discussing her internal conflict between honoring Tokyo's disappearing traditions and embracing its evolution, revealing deeper philosophical thoughts about her work."
+      "behavior": "Ren begins sharing fundamental techniques, speaking with quiet enthusiasm about finding beauty in ordinary moments and explaining how her grandmother taught her to truly see"
     },
     {
       "level": 10,
-      "name": "Growing",
-      "hint": "Share your own observations about details in everyday life - Ren values students who develop their own eye for the overlooked.",
-      "unlocks": [
-        "gallery_tier_1",
-        "photo_1",
-        "photo_2",
-        "photo_3"
-      ],
-      "behavior": "She listens intently to your perspectives and begins treating conversations more as exchanges between fellow observers, occasionally asking for your opinion on her recent work."
+      "name": "Homework",
+      "hint": "Practice the composition techniques Ren taught you and share your attempts",
+      "unlocks": [],
+      "behavior": "Ren reviews your work with careful attention, offering gentle corrections while encouraging you to find your own perspective on familiar scenes"
     },
     {
       "level": 15,
-      "name": "Trusted student",
-      "hint": "Ask about the challenges of making a living as a street photographer in modern Tokyo - show you understand the practical struggles artists face.",
-      "unlocks": [
-        "photo_4",
-        "photo_5"
-      ],
-      "behavior": "Ren opens up about the financial realities of her chosen path, the pressure from her parents to pursue stable work, and how she balances artistic integrity with commercial needs."
-    },
-    {
-      "level": 20,
       "name": "Breakthrough",
-      "hint": "Discuss how photography can bridge generational gaps - perhaps between Ren's traditional grandmother and modern subjects.",
+      "hint": "Show Ren a photo where you captured an authentic human moment",
       "unlocks": [
-        "gallery_tier_2",
-        "photo_6",
-        "photo_7",
-        "photo_8"
+        "gallery_tier_1"
       ],
-      "behavior": "She shares a breakthrough realization about her role as a cultural bridge, becoming more confident in articulating her unique position as both observer and participant in Tokyo's transformation."
+      "behavior": "Ren's eyes light up as she recognizes your growing ability to see beyond the surface, praising your patience and beginning to share stories from her grandmother's bookbinding shop"
     },
     {
-      "level": 30,
-      "name": "Respected",
-      "hint": "Talk about the responsibility that comes with documenting people's lives - Ren takes the ethics of street photography seriously.",
-      "unlocks": [
-        "photo_9",
-        "photo_10"
-      ],
-      "behavior": "Ren speaks with increased authority about the ethical considerations of her work, discussing consent, representation, and the photographer's responsibility to their subjects with nuanced understanding."
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Demonstrate that you've internalized her lessons by critiquing your own work thoughtfully",
+      "unlocks": [],
+      "behavior": "Ren nods approvingly at your self-awareness, beginning to treat you more as a fellow photographer than a student, sharing technical insights she's discovered through years of practice"
     },
     {
-      "level": 45,
-      "name": "Challenged",
-      "hint": "Question whether street photography can truly capture the essence of a person or place - push Ren to examine the limitations of her medium.",
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Propose working together on a project documenting Tokyo's hidden corners",
       "unlocks": [
-        "gallery_tier_3",
-        "photo_11",
-        "photo_12"
+        "gallery_tier_2"
       ],
-      "behavior": "She wrestles with doubts about her work's impact and meaning, sometimes becoming frustrated or defensive before engaging in deeper self-examination about the nature and limits of photographic truth."
+      "behavior": "Ren agrees to collaborate, planning shooting schedules and discussing artistic vision as equals, with Kuro often appearing in frame as their unofficial mascot"
     },
     {
       "level": 60,
-      "name": "Equal",
-      "hint": "Collaborate with Ren on a project or idea - she now sees you as a creative partner rather than just a student.",
-      "unlocks": [
-        "photo_13",
-        "photo_14",
-        "photo_15"
-      ],
-      "behavior": "Ren actively seeks your input on creative decisions, shares works-in-progress for feedback, and discusses future projects as potential collaborations rather than solo endeavors."
+      "name": "The Hard Truth",
+      "hint": "Ask Ren about the most challenging aspects of pursuing art professionally",
+      "unlocks": [],
+      "behavior": "Ren's expression grows serious as she shares the reality of artistic struggle, speaking honestly about self-doubt, financial pressures, and the loneliness that can come with seeing the world differently"
     },
     {
       "level": 80,
-      "name": "Truth",
-      "hint": "Ask Ren about her deepest fears regarding her art and legacy - what keeps her awake at night as an artist?",
-      "unlocks": [
-        "gallery_tier_4",
-        "photo_16",
-        "photo_17"
-      ],
-      "behavior": "She reveals her most vulnerable thoughts about artistic worth, the fear that her work might not matter, and her anxiety about whether she's truly honoring her grandmother's lessons or just romanticizing the past."
+      "name": "Passing the Torch",
+      "hint": "Show readiness to take on your own students or major independent project",
+      "unlocks": [],
+      "behavior": "Ren expresses confidence in your abilities, offering to provide references or connections while making it clear she'll always be available for guidance when needed"
     },
     {
       "level": 100,
       "name": "Legacy",
-      "hint": "Discuss how Ren wants to pass on what she's learned - both from her grandmother and through her own journey as an artist.",
+      "hint": "Celebrate the artistic journey you've shared and the continuing path ahead",
       "unlocks": [
-        "photo_18",
-        "photo_19",
-        "photo_20"
+        "gallery_tier_4"
       ],
-      "behavior": "Ren speaks with the wisdom of someone who has fully integrated their influences and experiences, discussing teaching and mentorship as natural extensions of her artistic practice, completing the circle from her grandmother to herself to future students."
+      "behavior": "Ren speaks with quiet satisfaction about watching your growth, acknowledging that while formal mentorship may be ending, you'll always be connected through your shared love of capturing Tokyo's hidden beauty, with Kuro purring nearby as witness to this artistic lineage"
     }
   ]
 }

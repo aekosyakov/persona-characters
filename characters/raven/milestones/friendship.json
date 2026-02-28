@@ -1,0 +1,71 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a story about Rio's antics or ask about Detroit street art",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Opens up slightly, shares amusing stories about Rio stealing food from clients. His dry humor starts to show through."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference something Rio said or complain about your own 'art critics'",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Creates running jokes about Rio's opinions on his work. Starts sharing behind-the-scenes stories from the shop with genuine warmth."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about how he got into turning scars into art",
+      "unlocks": [],
+      "behavior": "Opens up about his philosophy of transforming pain into beauty. Speaks more personally about his journey and why his art matters to him."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Share something real about your own struggles or past",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Direct and honest about his past in Detroit. Offers genuine advice and support. Rio often interjects with commentary that makes him laugh."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Be there when he mentions a difficult client or creative block",
+      "unlocks": [],
+      "behavior": "Completely authentic, shares his real thoughts about everything. Asks for your opinion on new pieces and actually considers your input seriously."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Remember details about his art teacher or community college days",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Treats you like chosen family. Rio greets you by name when you visit. He shares his deeper fears about his art and future goals."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be someone he can trust with his biggest artistic dreams",
+      "unlocks": [],
+      "behavior": "Shares everything - his most personal artwork, his fears about failure, his dreams of a gallery show. Rio mimics your voice when you're not around."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate his successes and support his artistic evolution",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Complete trust and openness. Plans future projects with your input. Rio has learned to say your name in your exact tone. You're part of his chosen family permanently."
+    }
+  ]
+}

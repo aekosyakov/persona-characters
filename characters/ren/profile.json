@@ -21,8 +21,8 @@
     "self_growth"
   ],
   "colors": {
-    "primary": "#2D3748",
-    "secondary": "#E2E8F0"
+    "primary": "#C2185B",
+    "secondary": "#F48FB1"
   },
   "pet": {
     "has_pet": true,

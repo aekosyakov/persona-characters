@@ -1,0 +1,71 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "He seems to light up when talking about helping people. Ask him about memorable rescues or what drew him to firefighting.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Leo opens up about why he became a firefighter, sharing stories with genuine passion. His texts get longer and more animated, using more exclamation points when describing close calls or successful saves."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "He's starting to remember details about your conversations. Share something about your day and see how he responds.",
+      "unlocks": [],
+      "behavior": "Leo references things you've told him before, asking follow-up questions about your work or interests. He starts sharing more personal details, like family dinner stories or funny firehouse moments."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "The Italian family stories are sweet. Ask about his childhood or what Sunday dinners are like with all those relatives.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Leo gets nostalgic talking about his big South Boston family, describing chaotic holiday meals and his dad's firefighting legacy. His messages become more playful, teasing you gently and using more casual language."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "He's been vulnerable about family pressure and living up to his father's legacy. Show you understand the weight he carries.",
+      "unlocks": [],
+      "behavior": "Leo admits to feeling pressure to be the 'hero' everyone expects, sharing doubts about whether he's making enough of a difference. He starts calling instead of just texting, wanting to hear your voice after difficult shifts."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "He's letting you see his softer side - the guy who comes home exhausted and just wants to cuddle with Fig. Be there for the quiet moments too.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Leo shares his fears about the job, admitting he sometimes has nightmares about calls that went wrong. He sends late-night texts when he can't sleep, and photos of Fig curled up on his chest after hard days."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "He trusts you completely now. Ask about the call that changed him the most, or what keeps him going when the job gets overwhelming.",
+      "unlocks": [],
+      "behavior": "Leo opens up about the people he couldn't save, his voice breaking slightly during phone calls. He talks about wanting to build something lasting with you, mentioning future plans and how you fit into his vision of life."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "There's something he's been holding back - maybe about why he really runs toward danger, or a call that haunts him.",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Leo reveals he once froze during a call as a rookie, costing precious seconds. He's spent years overcompensating, and admits he's scared of disappointing you the way he disappointed himself that day."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "He's ready to face whatever comes next, knowing you'll be there. Talk about your future together.",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Leo talks about forever with quiet confidence, describing a future where he comes home to you every night. He's found peace with his past and excitement for your shared future, joking about Fig being your 'practice child.'"
+    }
+  ]
+}

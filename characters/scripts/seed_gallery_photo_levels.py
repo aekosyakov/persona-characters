@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 CHARACTERS_DIR = Path(__file__).resolve().parent.parent
-# Only deployed characters
-DEPLOYED = {"sofia", "maya", "lena", "nadia", "marcus", "kai", "ren"}
+# All deployed characters (auto-discover from gallery_manifest.json)
+DEPLOYED = None  # None = include all characters with gallery_manifest.json
 
 
 def main():
@@ -15,7 +15,7 @@ def main():
     for char_dir in sorted(CHARACTERS_DIR.iterdir()):
         if not char_dir.is_dir() or char_dir.name.startswith(("_", ".")):
             continue
-        if char_dir.name not in DEPLOYED:
+        if DEPLOYED is not None and char_dir.name not in DEPLOYED:
             continue
         manifest_path = char_dir / "gallery_manifest.json"
         if not manifest_path.exists():

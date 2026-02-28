@@ -768,6 +768,41 @@ Deno.serve(async (req: Request) => {
                 }
               }
             }
+
+            // --- Queue secrets unlocked at this new level ---
+            const { data: newSecrets } = await supabase
+              .from("character_secrets")
+              .select("secret_number, unlock_level")
+              .eq("character_id", characterId)
+              .gt("unlock_level", prevLevel)
+              .lte("unlock_level", newLevel);
+
+            if (newSecrets && newSecrets.length > 0) {
+              const { data: existingSecretUnlocks } = await supabase
+                .from("secret_unlocks")
+                .select("secret_number")
+                .eq("user_id", userId)
+                .eq("character_id", characterId);
+              const alreadyUnlockedSecrets = new Set(
+                (existingSecretUnlocks ?? []).map((r: { secret_number: number }) => r.secret_number)
+              );
+              const trulyNewSecrets = newSecrets.filter(
+                (s: { secret_number: number }) => !alreadyUnlockedSecrets.has(s.secret_number)
+              );
+
+              if (trulyNewSecrets.length > 0) {
+                const secretRows = trulyNewSecrets.map((s: { secret_number: number }) => ({
+                  user_id: userId,
+                  character_id: characterId,
+                  secret_number: s.secret_number,
+                  delivered: false,
+                }));
+                await supabase
+                  .from("secret_unlocks")
+                  .upsert(secretRows, { onConflict: "user_id,character_id,secret_number" });
+                console.log(`Queued ${trulyNewSecrets.length} secrets for delivery (level ${prevLevel} → ${newLevel})`);
+              }
+            }
           }
 
           // Read daily message count for the client

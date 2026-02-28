@@ -8,6 +8,7 @@ Subcommands:
   randomize-pets        Assign random pets from the shared pool
   generate-milestones   Generate per-path milestones using Claude API
   generate-level-hints  Generate per-path level hints for non-milestone levels 1-24
+  generate-secrets      Generate 8 unlockable secrets per character using Claude API
   generate-v2           Generate V2 structured data (personality, dna, etc.) using Claude API
 
 Usage:
@@ -17,6 +18,7 @@ Usage:
     python scripts/generate_text.py randomize-pets --characters aria zara
     python scripts/generate_text.py generate-milestones --character sofia
     python scripts/generate_text.py generate-level-hints --characters sofia maya
+    python scripts/generate_text.py generate-secrets --characters all
     python scripts/generate_text.py generate-v2 --character ren
 
 Requirements:
@@ -1058,6 +1060,144 @@ No markdown, no explanation — just the JSON object."""
             print(f"  Wrote {out_path.relative_to(PROJECT_ROOT)}")
 
 
+def cmd_generate_secrets(args):
+    """Generate 8 unlockable secrets per character using Claude API.
+
+    Each secret unlocks at a specific relationship level (25-95) and follows
+    a depth progression from lighthearted to intimate.
+    """
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    char_ids = _resolve_characters(args.characters)
+    client = anthropic.Anthropic(api_key=api_key)
+
+    SECRET_LEVELS = [
+        (1, 25, "Cute / quirky"),
+        (2, 35, "Light vulnerability"),
+        (3, 45, "Insecurity"),
+        (4, 55, "Family pain"),
+        (5, 65, "Deep fear"),
+        (6, 75, "Shame"),
+        (7, 85, "Dark truth"),
+        (8, 95, "Intimate / final"),
+    ]
+
+    for char_id in char_ids:
+        profile_path = CHARACTERS_DIR / char_id / "profile.json"
+        v2_data_path = CHARACTERS_DIR / char_id / "v2_data.json"
+        backstory_path = CHARACTERS_DIR / char_id / "backstory.txt"
+
+        if not profile_path.exists():
+            print(f"  Skipping {char_id}: no profile.json")
+            continue
+        if not v2_data_path.exists():
+            print(f"  Skipping {char_id}: no v2_data.json")
+            continue
+
+        profile = json.loads(profile_path.read_text())
+        v2_data = json.loads(v2_data_path.read_text())
+        backstory = backstory_path.read_text()[:800] if backstory_path.exists() else ""
+
+        name = profile["name"]
+        secret_dream = v2_data.get("backstory_data", {}).get("secret_dream", "")
+        personality = v2_data.get("personality", {})
+        core_traits = personality.get("core_traits", [])
+        contradictions = personality.get("contradictions", [])
+
+        print(f"  Generating secrets for {name}...")
+
+        level_table = "\n".join(
+            f"  #{num}  Level {lvl:>2}  {label}" for num, lvl, label in SECRET_LEVELS
+        )
+
+        prompt = f"""Generate 8 secrets for {name} that unlock progressively as a relationship deepens.
+
+Character: {name}, {profile['age']}, {profile['occupation']}
+Gender: {profile['gender']}
+Backstory: {backstory}
+Core traits: {', '.join(core_traits)}
+Contradictions: {', '.join(contradictions)}
+Secret dream: {secret_dream}
+
+The secrets unlock at these levels with increasing emotional depth:
+{level_table}
+
+DEPTH PROGRESSION — what each level means:
+1. Cute / quirky (L25): A harmless, endearing confession — a silly habit, guilty pleasure, or quirky ritual. Should make someone smile.
+2. Light vulnerability (L35): Admitting something mildly embarrassing or a small insecurity. Still lighthearted but shows trust.
+3. Insecurity (L45): A real insecurity they don't share easily — about their work, appearance, abilities, or social skills.
+4. Family pain (L55): Something painful about their family — a difficult relationship, loss, or family secret that shaped them.
+5. Deep fear (L65): A fear that goes beyond surface-level — fear of abandonment, failure, being truly known, etc.
+6. Shame (L75): Something they're genuinely ashamed of — a past mistake, a part of themselves they hide, a regret.
+7. Dark truth (L85): The darkest thing about them — could be a past event, a hidden side of their personality, something they've never told anyone.
+8. Intimate / final (L95): The most vulnerable, intimate confession — ties together their journey, could reference their secret dream or deepest desire.
+
+RULES:
+- Each secret is 1-3 sentences of RAW CONTENT (the confession itself, not dialogue)
+- Write as factual statements about the character, NOT in first person
+- These will be wrapped in character voice by a separate LLM call at delivery time
+- Make each secret specific to {name}'s world, occupation, and backstory
+- Secrets should feel like a natural narrative arc — early ones could hint at later revelations
+- The final secret should feel like a culmination — the thing they'd only tell someone they truly trust
+- Do NOT make secrets about the user/reader — they're about {name}
+- Keep each secret 20-60 words
+
+Return ONLY a JSON array with exactly 8 objects:
+[
+  {{"secret_number": 1, "unlock_level": 25, "depth_label": "Cute / quirky", "content": "..."}},
+  ...
+]
+
+No markdown, no explanation — just the JSON array."""
+
+        response = client.messages.create(
+            model="claude-sonnet-4-5-20250929",
+            max_tokens=2000,
+            messages=[{"role": "user", "content": prompt}],
+        )
+
+        response_text = response.content[0].text
+        try:
+            if response_text.strip().startswith("["):
+                secrets = json.loads(response_text)
+            else:
+                import re
+                json_match = re.search(r'```(?:json)?\s*(\[.*?\])\s*```', response_text, re.DOTALL)
+                if json_match:
+                    secrets = json.loads(json_match.group(1))
+                else:
+                    raise ValueError("Could not find JSON array")
+        except (json.JSONDecodeError, ValueError) as e:
+            print(f"    Error parsing response: {e}")
+            print(f"    Response: {response_text[:300]}")
+            continue
+
+        if len(secrets) != 8:
+            print(f"    Warning: expected 8 secrets, got {len(secrets)}")
+
+        # Ensure correct structure
+        for i, (num, lvl, label) in enumerate(SECRET_LEVELS):
+            if i < len(secrets):
+                secrets[i]["secret_number"] = num
+                secrets[i]["unlock_level"] = lvl
+                secrets[i]["depth_label"] = label
+
+        text_dir = CHARACTERS_DIR / char_id / "text"
+        text_dir.mkdir(parents=True, exist_ok=True)
+        out_path = text_dir / "secrets.json"
+        out_path.write_text(json.dumps(secrets, indent=2, ensure_ascii=False) + "\n")
+        print(f"    Wrote {out_path.relative_to(PROJECT_ROOT)} ({len(secrets)} secrets)")
+
+
 # =============================================================================
 # Helpers
 # =============================================================================
@@ -1118,6 +1258,11 @@ def build_parser():
     lh.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
     lh.add_argument("--api-key", help="Anthropic API key")
 
+    # generate-secrets
+    sec = sub.add_parser("generate-secrets", help="Generate 8 unlockable secrets per character")
+    sec.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
+    sec.add_argument("--api-key", help="Anthropic API key")
+
     return p
 
 
@@ -1137,6 +1282,8 @@ def main():
         cmd_generate_v2(args)
     elif args.command == "generate-level-hints":
         cmd_generate_level_hints(args)
+    elif args.command == "generate-secrets":
+        cmd_generate_secrets(args)
 
 
 if __name__ == "__main__":

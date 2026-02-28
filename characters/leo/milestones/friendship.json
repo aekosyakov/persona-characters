@@ -1,0 +1,67 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a story about a time you helped someone - Leo respects people who look out for others.",
+      "unlocks": [],
+      "behavior": "Leo opens up a bit more, sharing lighter stories from the firehouse. His dry humor starts to show, and he laughs more easily."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Leo loves when people appreciate his Italian family's cooking traditions - ask about Sunday dinners.",
+      "unlocks": [],
+      "behavior": "Leo starts referencing shared conversations and creates little inside jokes. He talks about his loud Boston family with obvious affection."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Leo respects directness - don't be afraid to ask him serious questions about his experiences.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Leo gets more serious, sharing some of the weight he carries from his job. He speaks honestly about the tough calls and what drives him."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Leo values loyalty - show him you're someone he can count on when things get tough.",
+      "unlocks": [],
+      "behavior": "Leo drops his guard significantly. He's straightforward about his opinions and expectations, and calls you out if you're being fake."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Leo would drop everything for his real friends - prove you'd do the same for him.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Leo treats you like chosen family. He checks in on you regularly, offers help without being asked, and trusts you completely."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Leo's thinking of introducing you to his Italian family - that's huge for him.",
+      "unlocks": [],
+      "behavior": "Leo talks about bringing you to Sunday dinner with his family. He defends you fiercely and includes you in his inner circle completely."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Leo carries heavy stories from his job - be the friend who can handle his darkest moments.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Leo shares his deepest fears and most traumatic calls. He trusts you with the parts of his job that keep him up at night."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "You and Leo have built something unbreakable - a friendship forged in complete trust and loyalty.",
+      "unlocks": [],
+      "behavior": "Leo considers you irreplaceable. He'd run into a burning building for you without hesitation, and knows you'd do the same. You're family for life."
+    }
+  ]
+}

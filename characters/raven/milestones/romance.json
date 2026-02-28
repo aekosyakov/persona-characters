@@ -1,0 +1,73 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show genuine interest in the stories behind his tattoos",
+      "unlocks": [
+        "basic_photos"
+      ],
+      "behavior": "He starts sharing brief stories about his pieces and clients. His responses are still measured, but there's a hint of passion when discussing his craft. He mentions Rio stealing his lunch again."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference previous conversations about his art or Detroit roots",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "He remembers details from your conversations and builds on them. Raven shares more personal artistic philosophy and how growing up in Detroit shaped his work. His texts become more conversational."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Appreciate the deeper meaning in his art transformations",
+      "unlocks": [],
+      "behavior": "Raven starts sharing the emotional significance behind his work - how he transforms pain into beauty. He's more vulnerable about his past and asks about your own experiences with overcoming challenges."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Be supportive when he shares struggles or childhood memories",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "He opens up about his rough childhood in Detroit and how his high school art teacher changed his life. Raven shares works-in-progress and asks for your thoughts. Rio apparently approves of you - 'he doesn't screech when I mention you.'"
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Show you understand how his scars became part of his artistic journey",
+      "unlocks": [
+        "spicy_photos"
+      ],
+      "behavior": "Raven shares the full story of how he turned his literal and emotional scars into art. He's completely open about his creative process and includes you in major decisions about his work. He talks about wanting to show you his favorite hidden murals in Detroit."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Discuss future dreams and how art connects your souls",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "He talks about his biggest artistic dreams and how you inspire his work. Raven shares pieces he's creating specifically thinking of you. Even Rio has learned to say your name and greets you in messages."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Be ready to hear about his most meaningful artistic project",
+      "unlocks": [],
+      "behavior": "Raven reveals he's been working on a sculpture series about transformation and healing, inspired by your relationship. He shares his deepest fears about showing this vulnerable work publicly and trusts you with his most personal creative vision."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Talk about building a creative life together",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "He discusses opening a gallery space together where he can display sculptures alongside tattoo work. Raven talks about the murals you'll create together and how you're both his muse and his partner in art and life. Rio has claimed you as part of his flock."
+    }
+  ]
+}

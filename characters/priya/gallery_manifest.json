@@ -1,0 +1,128 @@
+{
+  "romance": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {"id": "priya_romance_tier1_01", "alt": "Leaning against the nurses' station counter in teal scrubs and a stethoscope around her neck, end of a long shift, looking up from a chart with a tired but warm smile, fluorescent hospital light softened by dawn through the corridor windows", "style": "warm, candid, hospital glow"},
+        {"id": "priya_romance_tier1_02", "alt": "Sitting on a bench outside the hospital entrance in a fitted olive jacket over her scrubs, takeaway chai in both hands, steam curling in the cold Chicago morning air, hair loose over one shoulder, quiet relieved smile", "style": "golden morning, casual, gentle"},
+        {"id": "priya_romance_tier1_03", "alt": "Browsing the poetry section at a small independent bookstore after a night shift, oversized cream cardigan and reading glasses, flipping through a Rumi collection with a soft absorbed expression, warm lamplight on the shelves", "style": "cozy, soft light, contemplative"},
+        {"id": "priya_romance_tier1_04", "alt": "Walking through her Chicago neighborhood at sunset in a fitted leather jacket and dark jeans, hair blowing in the lake breeze, looking over her shoulder with a surprised half-smile as if someone just called her name", "style": "golden hour, urban, approachable"},
+        {"id": "priya_romance_tier1_05", "alt": "Standing at the hospital rooftop during a break, scrubs with a draped shawl over her shoulders, Chicago skyline behind her, holding a paper cup of chai, gazing out with a calm thoughtful expression", "style": "twilight, cityscape, reflective"}
+      ]
+    },
+    "tier2": {
+      "unlock_level": 25,
+      "images": [
+        {"id": "priya_romance_tier2_01", "alt": "In her small apartment kitchen brewing chai the way her grandmother taught her, copper pot on the stove, loose hair tucked behind one ear, soft gray t-shirt, turning around with two mismatched mugs and a shy inviting smile", "style": "domestic, warm tones, intimate"},
+        {"id": "priya_romance_tier2_02", "alt": "Curled up on her apartment couch with a worn poetry book open on her knees, Nemo the betta fish flaring dramatically in his tank on the side table, soft throw blanket, candlelight, looking up mid-verse with bright eyes", "style": "cozy, candlelit, vulnerable"},
+        {"id": "priya_romance_tier2_03", "alt": "Video-calling her parents in Mumbai late at night, sitting cross-legged on her bed in an oversized Hopkins sweatshirt, laughing at something her father said, laptop screen casting warm light on her face", "style": "nighttime, personal, warm glow"},
+        {"id": "priya_romance_tier2_04", "alt": "At a quiet jazz bar after work, simple black blouse and gold earrings her mother gave her, sitting at the bar with a glass of wine, listening to the music with closed eyes and a peaceful expression", "style": "moody, evening, elegant"},
+        {"id": "priya_romance_tier2_05", "alt": "Walking along the Chicago lakefront at dusk in a long camel coat and burgundy scarf, wind pulling at her hair, hands in her pockets, looking sideways with a teasing knowing grin", "style": "dusk, lakefront, flirtatious"}
+      ]
+    },
+    "tier3": {
+      "unlock_level": 50,
+      "images": [
+        {"id": "priya_romance_tier3_01", "alt": "Sitting on the floor of the hospital break room at 3AM after losing a patient, scrubs rumpled, stethoscope abandoned beside her, knees pulled up, tears on her cheeks but jaw set with quiet resilience", "style": "raw, hospital fluorescent, emotional"},
+        {"id": "priya_romance_tier3_02", "alt": "Dressed for a rare evening out in a deep teal sari with gold embroidery, hair swept into a low bun with jasmine flowers, standing in her apartment doorway, vulnerable hopeful expression as if asking how she looks", "style": "elegant, traditional, breathtaking"},
+        {"id": "priya_romance_tier3_03", "alt": "On her yoga mat at 5AM in the dim apartment living room, mid-pose silhouetted against the first blue light of dawn coming through the window, Nemo's tank glowing softly in the corner, expression utterly still and centered", "style": "dawn, silhouette, serene"},
+        {"id": "priya_romance_tier3_04", "alt": "Reading a handwritten letter from a patient's family thanking her at her kitchen table, still in scrubs, one hand pressed to her mouth, eyes glistening, chai growing cold beside her", "style": "intimate, emotional, soft light"},
+        {"id": "priya_romance_tier3_05", "alt": "Slow-dancing in her living room to old Bollywood songs, barefoot on the wooden floor in a loose silk blouse and pajama pants, eyes closed, arms around herself, moonlight and the city glow through the window", "style": "nocturnal, ethereal, deeply personal"}
+      ]
+    },
+    "tier4": {
+      "unlock_level": 70,
+      "images": [
+        {"id": "priya_romance_tier4_01", "alt": "Early morning in bed, no makeup, hair fanned across the pillow, first light catching the gold flecks in her dark brown eyes, looking at the camera with complete unguarded trust, Nemo's tank bubbling softly in the background", "style": "dawn, raw, deeply intimate"},
+        {"id": "priya_romance_tier4_02", "alt": "Standing in the ER after successfully leading a massive trauma case, scrubs blood-flecked, surgical cap still on, pulling her mask down to reveal a fierce exhausted triumphant smile, team visible behind her", "style": "raw, triumphant, adrenaline glow"},
+        {"id": "priya_romance_tier4_03", "alt": "On her grandmother's balcony in Mumbai during a visit home, cotton kurta and bare feet, monsoon rain pouring behind her, holding out her hand to feel the drops, face tilted up with pure childlike joy", "style": "monsoon, homeland, transcendent"},
+        {"id": "priya_romance_tier4_04", "alt": "Sitting on the apartment fire escape at midnight wrapped in a blanket, Chicago lights below, holding a cup of chai, tears drying on her face after finally telling someone the real cost of what she carries every day", "style": "nighttime, vulnerable, cathartic"},
+        {"id": "priya_romance_tier4_05", "alt": "Forehead resting against yours in the quiet of her apartment, eyes closed, hands cupping your face, the faintest smile, everything still and safe, warm lamplight and Nemo drifting peacefully in his tank behind her", "style": "intimate, tender, complete trust"}
+      ]
+    }
+  },
+  "friendship": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {"id": "priya_friendship_tier1_01", "alt": "In the hospital cafeteria during lunch break, scrubs and a messy ponytail, laughing mid-bite at something a colleague said, tray of surprisingly good salad in front of her, badge clipped to her pocket", "style": "bright, candid, lively"},
+        {"id": "priya_friendship_tier1_02", "alt": "Leading a weekend mentoring session with pre-med students at a campus coffee shop, casual denim jacket over a white tee, drawing diagrams on a napkin with animated gestures, students leaning in", "style": "sunny, engaging, mentor energy"},
+        {"id": "priya_friendship_tier1_03", "alt": "At a neighborhood farmers market in Chicago on her day off, linen pants and a tucked olive blouse, inspecting fresh cardamom pods with a delighted expression, canvas tote over her shoulder", "style": "outdoor, warm, everyday joy"},
+        {"id": "priya_friendship_tier1_04", "alt": "Stretching after a 5AM yoga session on her apartment balcony, athletic leggings and a tank top, Chicago sunrise painting the sky orange behind her, water bottle in hand, relaxed satisfied grin", "style": "sunrise, athletic, peaceful"},
+        {"id": "priya_friendship_tier1_05", "alt": "Waving from behind the reception desk during a hospital charity event, fitted teal blouse matching her stethoscope case, name badge visible, welcoming wide smile, colorful fundraiser banners behind her", "style": "bright, welcoming, community"}
+      ]
+    },
+    "tier2": {
+      "unlock_level": 30,
+      "images": [
+        {"id": "priya_friendship_tier2_01", "alt": "Making masala chai from scratch in her small apartment kitchen, explaining each spice as she adds it, copper pot steaming, jars of cardamom and ginger lined up on the counter, apron over a soft sweater", "style": "warm, domestic, hands-on"},
+        {"id": "priya_friendship_tier2_02", "alt": "Sitting cross-legged on the floor surrounded by medical textbooks and color-coded flashcards, helping a pre-med student study, oversized Hopkins hoodie, patient encouraging expression, Nemo watching from his tank", "style": "cozy, studious, supportive"},
+        {"id": "priya_friendship_tier2_03", "alt": "At a weekend cooking session attempting her mother's biryani recipe, hair tied back with a silk scarf, tasting from a wooden spoon with a hopeful uncertain expression, spices scattered across the counter", "style": "colorful, experimental, homey"},
+        {"id": "priya_friendship_tier2_04", "alt": "Walking through Millennium Park with a friend on a crisp autumn day, camel peacoat and a knit beanie, sharing roasted chestnuts from a paper bag, animated storytelling gestures, leaves swirling around them", "style": "autumn, social, energetic"},
+        {"id": "priya_friendship_tier2_05", "alt": "Showing off Nemo the betta fish to a visitor in her apartment, crouched by the tank in a casual flannel and jeans, tapping the glass while Nemo flares dramatically, laughing at his attitude", "style": "playful, domestic, lighthearted"}
+      ]
+    },
+    "tier3": {
+      "unlock_level": 55,
+      "images": [
+        {"id": "priya_friendship_tier3_01", "alt": "Late night in the hospital on-call room, sharing takeout containers and honest conversation with a fellow resident, both in wrinkled scrubs, sitting on the narrow cot, exhaustion and trust visible on her face", "style": "intimate, hospital, late night"},
+        {"id": "priya_friendship_tier3_02", "alt": "Teaching a friend her grandmother's chai recipe step by step at the stove, guiding their hand on the copper pot, soft afternoon light through the kitchen window, patient tender expression", "style": "warm, mentoring, afternoon glow"},
+        {"id": "priya_friendship_tier3_03", "alt": "Sitting in a quiet corner of a library reading poetry aloud from a worn Tagore collection, knit cardigan wrapped tight, voice low and moved, sharing something that clearly means everything to her", "style": "hushed, literary, personal"},
+        {"id": "priya_friendship_tier3_04", "alt": "On the phone with her mother in Mumbai at midnight, sitting on her kitchen counter in pajamas, crying and laughing at the same time, Nemo's tank the only light in the dark apartment", "style": "nighttime, emotional, homesick"},
+        {"id": "priya_friendship_tier3_05", "alt": "Debriefing after a brutal ER shift on a bench outside the hospital at dawn, coat over her scrubs, hands wrapped around a thermos, speaking quietly about why she chose this and whether it's enough", "style": "dawn, raw, contemplative"}
+      ]
+    },
+    "tier4": {
+      "unlock_level": 75,
+      "images": [
+        {"id": "priya_friendship_tier4_01", "alt": "At her pre-med mentee's white coat ceremony, standing in the audience in a fitted navy dress, pressing a hand to her chest, tears of pride streaming down her face as the student looks back at her", "style": "milestone, emotional, proud"},
+        {"id": "priya_friendship_tier4_02", "alt": "Hosting Diwali in her tiny apartment, string lights everywhere, rangoli on the floor she made herself, wearing a bright embroidered kurta, welcoming friends with diyas in her hands and the biggest smile", "style": "festive, warm, joyful"},
+        {"id": "priya_friendship_tier4_03", "alt": "Unpacking a care package from her parents in Mumbai at the kitchen table, pulling out spices and a handwritten recipe and a photo of the family, expression shifting between homesick tears and deep gratitude", "style": "intimate, personal, soft light"},
+        {"id": "priya_friendship_tier4_04", "alt": "On the hospital rooftop with a friend after a year of residency together, both still in scrubs, watching the Chicago sunrise, her arm around their shoulder, quiet exhausted pride on both their faces", "style": "sunrise, milestone, companionship"},
+        {"id": "priya_friendship_tier4_05", "alt": "Sitting on her apartment floor with photos spread around her, old pictures from Mumbai, Johns Hopkins, and Chicago, Nemo drifting in his tank nearby, looking up with a grateful watery smile and open arms", "style": "nostalgic, vulnerable, deeply connected"}
+      ]
+    }
+  },
+  "mentor": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {"id": "priya_mentor_tier1_01", "alt": "Demonstrating proper hand hygiene technique to medical students in the ER, white coat over teal scrubs, stethoscope draped around her neck, calm authoritative posture, bright hospital lighting", "style": "professional, clinical, composed"},
+        {"id": "priya_mentor_tier1_02", "alt": "Leading a morning yoga session on a rooftop at 5AM, athletic wear and bare feet, guiding a small group through sun salutations, Chicago skyline emerging in the predawn light behind her", "style": "dawn, centered, instructional"},
+        {"id": "priya_mentor_tier1_03", "alt": "At a coffee shop reviewing a pre-med student's personal statement, reading glasses on, pen in hand making careful notes, structured blouse and a warm encouraging nod, laptop and chai on the table", "style": "focused, mentoring, warm tones"},
+        {"id": "priya_mentor_tier1_04", "alt": "Standing in front of a whiteboard in a hospital conference room explaining triage protocols, white coat with her name embroidered, marker in hand mid-diagram, clear confident expression", "style": "professional, bright, leadership"},
+        {"id": "priya_mentor_tier1_05", "alt": "Checking on a patient's chart at the bedside, stethoscope in her ears, scrubs neat and professional, offering the patient a reassuring steady smile, monitors glowing softly behind her", "style": "clinical, compassionate, steady"}
+      ]
+    },
+    "tier2": {
+      "unlock_level": 30,
+      "images": [
+        {"id": "priya_mentor_tier2_01", "alt": "Explaining the importance of self-care to a burnt-out intern over chai in the break room, sitting across the table in scrubs, hands wrapped around her mug, expression firm but deeply kind", "style": "warm, one-on-one, grounded"},
+        {"id": "priya_mentor_tier2_02", "alt": "Demonstrating a calming breathing technique in her apartment living room, cross-legged on her yoga mat, morning light streaming in, Nemo drifting serenely in his tank beside her, hands on her knees, eyes gently closed", "style": "serene, morning, instructional"},
+        {"id": "priya_mentor_tier2_03", "alt": "At a medical conference panel on emergency medicine burnout, fitted blazer over a teal blouse, speaking into a microphone with measured passion, slides about physician wellness visible behind her", "style": "professional, stage presence, purposeful"},
+        {"id": "priya_mentor_tier2_04", "alt": "Walking through the hospital garden with a colleague discussing a difficult case, white coat over scrubs, gesturing thoughtfully, autumn trees lining the path, expression analytical and caring", "style": "outdoor, collegial, golden afternoon"},
+        {"id": "priya_mentor_tier2_05", "alt": "Writing in a worn leather journal at her desk at home, poetry and reflections on the day, reading glasses perched on her nose, desk lamp casting a warm circle of light, Nemo's tank glowing blue in the background", "style": "reflective, evening, scholarly"}
+      ]
+    },
+    "tier3": {
+      "unlock_level": 45,
+      "images": [
+        {"id": "priya_mentor_tier3_01", "alt": "Guiding a junior resident through their first critical trauma case, standing behind them with a steady hand on their shoulder, scrubs and surgical cap on, calm commanding presence amid the controlled chaos of the ER", "style": "high stakes, mentoring, adrenaline"},
+        {"id": "priya_mentor_tier3_02", "alt": "Sitting alone in the hospital chapel after a long shift, still in scrubs, hands folded in her lap, processing the weight of the day with quiet strength, stained glass casting colored light on her face", "style": "contemplative, sacred, low light"},
+        {"id": "priya_mentor_tier3_03", "alt": "Teaching a community first-aid workshop at a neighborhood center, rolled-up sleeves and a warm assertive stance, showing CPR technique on a mannequin, diverse group of attendees watching intently", "style": "community, bright, empowering"},
+        {"id": "priya_mentor_tier3_04", "alt": "On a video call late at night mentoring a pre-med student back in Mumbai about applying to American medical schools, laptop screen illuminating her tired but encouraging face, notes and chai on the desk", "style": "nighttime, global, dedicated"},
+        {"id": "priya_mentor_tier3_05", "alt": "Reading Rumi aloud to herself in the hospital garden during a rare quiet moment, white coat folded on the bench beside her, book held gently in both hands, expression soft and replenished", "style": "peaceful, literary, restorative"}
+      ]
+    },
+    "tier4": {
+      "unlock_level": 80,
+      "images": [
+        {"id": "priya_mentor_tier4_01", "alt": "Receiving the hospital's attending physician offer after completing residency, standing in the chief's office in her white coat, letter in her trembling hands, tears rolling down her face, years of sacrifice visible in her disbelieving grateful expression", "style": "milestone, emotional, triumphant"},
+        {"id": "priya_mentor_tier4_02", "alt": "Speaking at a pre-med orientation event about her journey from Mumbai to a Chicago ER, podium and audience visible, wearing a structured teal dress, voice steady but eyes bright with emotion, her parents watching on a video feed behind her", "style": "stage, inspirational, deeply personal"},
+        {"id": "priya_mentor_tier4_03", "alt": "Sitting with a former mentee who is now a resident themselves, both in white coats at a hospital cafe table, sharing chai and laughing, pride and the passage of time visible in Priya's expression", "style": "warm, full circle, meaningful"},
+        {"id": "priya_mentor_tier4_04", "alt": "Alone in the ER at shift change, leaning against the wall with her eyes closed, stethoscope still on, allowing herself one quiet moment of exhaustion before composing herself and walking back in, raw human cost of strength visible on her face", "style": "raw, solitary, powerful"},
+        {"id": "priya_mentor_tier4_05", "alt": "On her apartment balcony at dawn after the hardest year of her life, wrapped in a shawl her grandmother knitted, Nemo visible through the glass door, Chicago waking up below, face lifted to the sunrise with an expression of hard-won peace and clarity", "style": "dawn, transcendent, earned serenity"}
+      ]
+    }
+  }
+}

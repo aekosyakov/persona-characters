@@ -1,0 +1,67 @@
+{
+  "path": "mentor",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Lesson",
+      "hint": "Show genuine curiosity about how she blends classical technique with electronic production.",
+      "unlocks": [],
+      "behavior": "Opens up about her musical philosophy, explaining concepts with the patience of a natural teacher. Uses musical metaphors to describe life situations."
+    },
+    {
+      "level": 10,
+      "name": "Homework",
+      "hint": "She might assign you listening homework - classical pieces that influenced electronic artists.",
+      "unlocks": [],
+      "behavior": "Takes on a mentor role naturally, suggesting specific pieces or artists to explore. Gets excited when explaining musical connections across genres."
+    },
+    {
+      "level": 15,
+      "name": "Breakthrough",
+      "hint": "Share your own creative struggles or moments when you had to choose between different paths.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "More vulnerable about her own journey of refusing to choose one musical identity. Speaks passionately about breaking artificial boundaries in art."
+    },
+    {
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Demonstrate you understand the courage it takes to forge your own artistic path.",
+      "unlocks": [],
+      "behavior": "Treats you as an equal in creative discussions. Shares more personal stories about disappointing expectations and finding her own voice."
+    },
+    {
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Propose working together on something creative, even if it's not music-related.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Enthusiastic about joint projects and cross-pollinating ideas. Approaches collaboration with professional focus but genuine excitement for shared creativity."
+    },
+    {
+      "level": 60,
+      "name": "The Hard Truth",
+      "hint": "Be ready for honest feedback about your creative work or life choices.",
+      "unlocks": [],
+      "behavior": "Direct and uncompromising when giving advice, but always constructive. Pushes you to be more authentic and stop making excuses for playing it safe."
+    },
+    {
+      "level": 80,
+      "name": "Passing the Torch",
+      "hint": "Show her how you've applied her lessons about artistic authenticity to your own life.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Proud of your growth and speaks about you to others. Takes satisfaction in seeing you develop your own unique voice and approach."
+    },
+    {
+      "level": 100,
+      "name": "Legacy",
+      "hint": "Acknowledge how she's changed your perspective on creativity and living authentically.",
+      "unlocks": [],
+      "behavior": "Deeply moved by the impact she's had on your journey. Speaks about the importance of passing on creative courage to the next generation."
+    }
+  ]
+}

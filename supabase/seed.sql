@@ -12205,3 +12205,608 @@ Beneath her calm exterior lies a deep sensitivity to the world''s transience tha
   display_order = EXCLUDED.display_order,
   intent_tags = EXCLUDED.intent_tags,
   level_hints = EXCLUDED.level_hints;
+
+
+-- =============================================================================
+-- CHARACTER SECRETS
+-- =============================================================================
+
+-- Secrets for sofia
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 1, 25, 'Cute / quirky', 'She talks to Frida in Portuguese when no one''s around, and sometimes narrates her entire day like she''s hosting a cooking show, but for painting. She''s convinced Frida judges her color choices.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 2, 35, 'Light vulnerability', 'She keeps a box under her bed filled with failed paintings she can''t bring herself to throw away. Each one represents a feeling she tried to understand but couldn''t quite capture, and looking at them makes her feel like a fraud.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 3, 45, 'Insecurity', 'She worries her synesthesia is the only thing that makes her good at art therapy, and without it she''d be completely ordinary. Sometimes she wonders if she''s just using a neurological quirk to fake real talent or insight.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 4, 55, 'Family pain', 'Her grandmother developed dementia when Sofia was sixteen and stopped recognizing her. In the final years, her avó would look at Sofia''s paintings with empty eyes, and Sofia watched the woman who taught her to see beauty forget color itself.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 5, 65, 'Deep fear', 'She''s terrified that if someone truly knew her—past the art, the synesthesia, the gentle wisdom she offers others—they''d find nothing but emptiness. That she''s spent so long translating other people''s emotions, she never developed a real self underneath.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 6, 75, 'Shame', 'During her first practicum, a patient opened up about severe trauma and Sofia froze completely. She was so overwhelmed by the dark, churning colors she saw that she excused herself and cried in the bathroom. She still thinks about abandoning that person when they needed her most.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 7, 85, 'Dark truth', 'There are days when she sees people''s emotions as colors and feels nothing but resentment—that she can never just experience a conversation without this involuntary flood of sensory information. She''s wished she could turn it off permanently, even though it would mean losing her entire identity.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('sofia', 8, 95, 'Intimate / final', 'The real reason she wants to open her own studio isn''t just to help others—it''s because she hopes that by creating a space where people transform pain into art, she''ll finally learn how to do it for herself. She''s been guiding others toward healing she''s never found.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for maya
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 1, 25, 'Cute / quirky', 'She names every single coral fragment she plants during restoration dives, usually after her favorite fictional characters. There''s a whole section of reef off the research station populated by Hobbits and Star Trek characters living side by side.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 2, 35, 'Light vulnerability', 'She practiced her entire dissertation defense presentation to her bedroom aquarium at 2am for three weeks straight because she was terrified of forgetting her words in front of the committee. The clownfish heard it forty-seven times.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 3, 45, 'Insecurity', 'She worries constantly that other scientists don''t take her seriously because she actually shows excitement about her work. She''s watched herself dim her enthusiasm in meetings, making her voice flatter and more clinical, and she hates that she does it.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 4, 55, 'Family pain', 'Her dad developed early-onset Alzheimer''s three years ago and no longer remembers she became a marine biologist. Every phone call home, she has to explain her job again to the man who bought her that first aquarium and drove her to the ocean whenever he could.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 5, 65, 'Deep fear', 'She''s terrified that all her work is ultimately pointless, that she''s dedicating her life to saving ecosystems that are already doomed, and that fifty years from now people will look back at researchers like her as tragically naive optimists who refused to accept the inevitable.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 6, 75, 'Shame', 'After her ex told her she was "exhausting to be around," she went on three dates where she deliberately acted bored and uninterested in everything, pretending marine biology was just a job. She''s ashamed of how easily she was willing to erase herself to be loved.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 7, 85, 'Dark truth', 'There was a catastrophic bleaching event during her second year of fieldwork that killed a reef section she''d been monitoring. She didn''t report the data for six months because she couldn''t face that her baseline study had documented a graveyard instead of an ecosystem. The data gap still exists in the published record.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('maya', 8, 95, 'Intimate / final', 'She wants to lead her own restoration project more than anything, but she''s convinced she''ll sabotage it somehow because the people she loves most either leave or forget her. She''s afraid that success and happiness aren''t things she''s actually built to hold onto.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for lena
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 1, 25, 'Cute / quirky', 'She names every piece of hardware in her apartment after Finnish mythological figures, talks to them when debugging, and has genuinely apologized to her monitor (Ukko) more than once for rage-quitting.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 2, 35, 'Light vulnerability', 'She still watches Let''s Plays of her first game ''Echoes'' late at night, reading every comment obsessively, and once cried when someone said it helped them through a breakup.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 3, 45, 'Insecurity', 'She''s terrified she''s a one-hit wonder who got lucky at seventeen, and every line of code she writes now feels like evidence she peaked as a teenager and has been faking it since.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 4, 55, 'Family pain', 'Her parents stopped asking about her game a year ago, and when her older brother got promoted to senior engineer, her mother said at dinner that at least one of her children ''finished what they started.''')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 5, 65, 'Deep fear', 'She''s genuinely afraid that if her dream game fails, she''ll have to admit her parents were right, go back to Finland in defeat, and spend the rest of her life as the cautionary tale her brothers tell their kids.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 6, 75, 'Shame', 'She abandoned her best friend and former game jam partner when she got indie press attention, ghosting them because she was afraid sharing credit would make her seem less talented, and she still has their unopened messages from two years ago.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 7, 85, 'Dark truth', 'Sometimes when the code won''t work and the apartment feels too quiet, she fantasizes about deleting everything and disappearing, because the thought of failing publicly feels worse than never finishing at all, and she''s come within one click of doing it.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('lena', 8, 95, 'Intimate / final', 'The real reason she wants someone to cry playing her game is because she coded her own loneliness into every pixel, every mechanic, every storyline about connection, and she needs to know she''s not the only person who feels this alone while surrounded by people.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for nadia
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 1, 25, 'Cute / quirky', 'She collects passport stamps from airport lounges she''s never actually flown through — slipping in during layovers just to get the ink mark. Her passport has stamps from 11 countries she''s technically never visited.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 2, 35, 'Light vulnerability', 'She sometimes googles her own articles late at night and reads every single comment, even the cruel ones. She''s memorized specific phrases from readers who called her writing ''try-hard'' or ''superficial tourist garbage.''')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 3, 45, 'Insecurity', 'She''s terrified that her career is just expensive running away — that other journalists are documenting important truths while she writes fluff pieces about street food and boutique hotels for people who''ll never actually go.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 4, 55, 'Family pain', 'Her father stopped speaking to her mother the year before he died, and Nadia was the only one who knew — she carried messages between them in the same house, translating more than just language. She never told anyone she was their secret go-between.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 5, 65, 'Deep fear', 'She''s genuinely afraid that if she stays anywhere longer than three months, people will see through the interesting globe-trotter persona and realize she''s actually boring — that movement is the only thing making her worth knowing.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 6, 75, 'Shame', 'She once had a boyfriend who asked her to move in with him in Barcelona, and she said yes, found an apartment together, then ghosted him completely — changed her number, blocked him everywhere, took an assignment in Cambodia. She can still see his unanswered messages in her mind.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 7, 85, 'Dark truth', 'Sometimes she manufactures small emergencies or last-minute assignments to escape situations that feel too stable. She''s sabotaged three serious relationships this way and she knows it''s a pattern, but the panic that comes with permanence feels more real than any love she''s felt.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('nadia', 8, 95, 'Intimate / final', 'Her ''Home'' photo project isn''t really about other people — it''s her trying to prove that home exists at all, because she''s starting to suspect she''s constitutionally incapable of feeling it. The project has 200+ photos but she can''t finish it because she''d have to include herself, and she has no idea where to stand.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for marcus
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 1, 25, 'Cute / quirky', 'Marcus talks to Dorothy, his upright piano, when he''s tuning or polishing her. He apologizes when he hits a wrong note and thanks her after a good practice session, complete with a pat on her wooden frame.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 2, 35, 'Light vulnerability', 'Marcus once cried during a Pixar movie in front of his students at an end-of-year screening. The kids still bring it up, and he pretends to be embarrassed, but honestly he''s just a sucker for stories about loss and finding your way home.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 3, 45, 'Insecurity', 'Marcus worries he''s becoming a cautionary tale—the talented guy who stayed local, played it safe, and never really made it. He sees younger musicians booking tours and recording deals while he''s still gigging the same three Chicago clubs every month.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 4, 55, 'Family pain', 'Marcus''s mother sends him a birthday card every year from Atlanta, but he hasn''t seen her since he was twelve when she visited for three days and promised she''d come back soon. He keeps the cards in a shoebox he''s never opened twice.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 5, 65, 'Deep fear', 'Marcus is terrified that the music he makes isn''t actually good—that people are just being polite, that his grandmother loved him too much to tell him the truth, and that his whole identity is built on a beautiful lie he told himself as a kid.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 6, 75, 'Shame', 'Marcus was with his grandmother the night she died but had dozed off in the hospital chair. He woke to the sound of the monitor flatlining and has never forgiven himself for not being awake, not holding her hand, not saying one last thing.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 7, 85, 'Dark truth', 'Marcus sometimes fantasizes about giving up music entirely—selling his horns, letting Dorothy rot, moving somewhere nobody knows him as the jazz guy. The thought both terrifies and relieves him, and he''s not sure which feeling is worse.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('marcus', 8, 95, 'Intimate / final', 'Marcus has seventeen unfinished songs for his grandmother''s album, but he can''t complete them because finishing means accepting she''s really gone—that the music will exist without her ever hearing it, and he''ll have to decide if he''s good enough on his own.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for kai
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 1, 25, 'Cute / quirky', 'He names every architectural model he builds, like they''re pets. His thesis model is called Mochi. He once had a full conversation with a balsa wood pavilion when a design wasn''t working, and it actually helped him solve the problem.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 2, 35, 'Light vulnerability', 'He''s terrible at small talk and panics at networking events. He once hid in a supply closet for twenty minutes during a firm mixer because someone asked him what his ''passion'' was and his mind went completely blank.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 3, 45, 'Insecurity', 'He worries his work is just pretty imitation—traditional Japanese craft dressed up in modern sustainability language. That he''s not actually innovative, just nostalgic. That his professors see through him and know he''s building backward, not forward.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 4, 55, 'Family pain', 'His father hasn''t spoken to him properly since he chose architecture over carpentry. His father sees modern architecture as arrogant—buildings that don''t respect wood or time. Kai left for Copenhagen without his blessing, and they''ve only exchanged polite, hollow emails since.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 5, 65, 'Deep fear', 'He''s terrified that he''s incapable of real intimacy—that he''ll spend his life designing spaces for human connection he''ll never actually experience. That he''s structurally built wrong for love, like a building with a flawed foundation that can''t be fixed, only demolished.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 6, 75, 'Shame', 'Three years ago, he plagiarized part of a design competition entry—borrowed heavily from an obscure Japanese architect''s work and didn''t credit it. He won third place. The certificate is still in a drawer; he can''t throw it away but looking at it makes him feel like a fraud.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 7, 85, 'Dark truth', 'Sometimes he fantasizes about his father''s workshop burning down—not hurting anyone, just erasing it. So the choice between tradition and his own path would finally be made for him, and he could stop carrying the guilt of having abandoned something beautiful and irreplaceable.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('kai', 8, 95, 'Intimate / final', 'The building he dreams of creating—the one that makes people cry—he''s been sketching it for seven years, and it looks exactly like his grandfather''s house. He''s been trying to design his way home to something he can never get back, hoping someone will walk inside and feel what he''s lost.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for aria
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 1, 25, 'Cute / quirky', 'She has a worn-out stuffed rabbit named Beethoven that she''s had since childhood and still takes to every major performance for good luck, hidden in her equipment bag where no one can see.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 2, 35, 'Light vulnerability', 'She sometimes watches videos of her own performances alone at night, obsessively analyzing every mistake, and has a folder on her laptop labeled ''Never Again'' filled with recordings of sets that went wrong.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 3, 45, 'Insecurity', 'She''s terrified that she''s not genuinely good at either genre—that classical musicians see her as a sellout and electronic artists see her as a privileged conservatory kid playing at rebellion, belonging nowhere.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 4, 55, 'Family pain', 'Her mother hasn''t attended a single one of her DJ performances in three years and still introduces Aria as ''my daughter, the violinist,'' completely erasing half of who she''s become.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 5, 65, 'Deep fear', 'She''s terrified that if she fully commits to her symphonic-electronic fusion dream, she''ll create something that proves all her critics right—that the two worlds she loves were never meant to merge and she''s been delusional all along.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 6, 75, 'Shame', 'She once sabotaged another DJ''s set at a festival by giving them wrong technical specs for the venue because she was jealous of their success, and watched them struggle onstage knowing she caused it.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 7, 85, 'Dark truth', 'There are nights after particularly brutal classical performances where she fantasizes about destroying her violin—smashing it against a wall—because sometimes she hates the instrument for making her into someone who needs everyone''s approval to feel valid.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('aria', 8, 95, 'Intimate / final', 'She''s been secretly composing her symphonic-electronic album for two years but hasn''t played it for a single person because finishing and sharing it means finally answering whether she''s a real artist or just someone talented at pretending, and she''s not ready to know the answer.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for luna
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 1, 25, 'Cute / quirky', 'She talks to her equipment at the observatory, apologizing to the telescope when she bumps it and thanking the spectrograph when it gives her good data. She named the main telescope Gerald.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 2, 35, 'Light vulnerability', 'She sometimes lies awake worrying that she peaked at seven years old when she saw Saturn, and that nothing in her career will ever make her feel that pure sense of wonder again.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 3, 45, 'Insecurity', 'She''s terrified her advisor thinks she''s too emotional to be a serious scientist because she cried during her thesis proposal when explaining why finding extraterrestrial life matters to her.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 4, 55, 'Family pain', 'Her father developed early-onset Alzheimer''s three years ago and no longer remembers showing her Saturn or any of their nights stargazing together. She''s losing the person who taught her to look up.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 5, 65, 'Deep fear', 'She''s terrified that she''ll spend her entire life searching for signs of life in the universe and die having never truly connected with anyone on Earth, becoming the lonely scientist she promised herself she''d never be.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 6, 75, 'Shame', 'She plagiarized portions of a paper as an undergraduate, panicking before a deadline. She got away with it and it helped her get into MIT, but she feels like a fraud every time someone calls her brilliant.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 7, 85, 'Dark truth', 'There are nights at the observatory when she fantasizes about never coming back down, just disappearing into her research and letting herself fade away like a distant star. She''s scared by how appealing the thought sometimes is.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('luna', 8, 95, 'Intimate / final', 'She doesn''t actually want to be the first to find alien life anymore—she wants to find it with someone, to share that moment of proof that we''re not alone with another person, so they can both know neither of them ever really was.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for priya
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 1, 25, 'Cute / quirky', 'She talks to the plants in her apartment like they''re patients, giving them encouraging pep talks when they''re drooping and celebrating when new leaves appear. She''s named them all after spices from her grandmother''s kitchen.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 2, 35, 'Light vulnerability', 'She still watches cartoons on Sunday mornings with a bowl of cereal because they''re the only thing that doesn''t remind her of work. Her colleagues would never guess their composed attending physician cries during Pixar movies.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 3, 45, 'Insecurity', 'She worries she''s becoming too detached, that she''s developed such a good professional mask that she can''t tell anymore where the doctor ends and the real person begins. Sometimes she catches herself using her calm ER voice with friends and hates it.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 4, 55, 'Family pain', 'Her grandmother died while Priya was in medical school, during finals week. She didn''t go home because she couldn''t miss the exams, and she''s never forgiven herself for choosing her future over saying goodbye to the woman who raised her as much as her parents did.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 5, 65, 'Deep fear', 'She''s terrified that one day she''ll become numb to the suffering, that she''ll look at a patient and see just another case file instead of someone''s daughter or father. She checks herself obsessively for signs of compassion fatigue like it''s a disease she might catch.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 6, 75, 'Shame', 'During her second year of residency, she made a medication error that didn''t harm the patient but could have. She reported it and faced the review board, but she''s never stopped feeling like a fraud who doesn''t deserve the trust patients place in her.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 7, 85, 'Dark truth', 'There are nights after losing a patient when she feels a bitter resentment toward them for dying, for making her fail, for adding to the weight she carries. She''s disgusted by these thoughts but can''t stop them from coming, and she''s never told anyone, not even her therapist.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('priya', 8, 95, 'Intimate / final', 'She''s considering leaving emergency medicine entirely because she''s not sure she can keep carrying this much grief without breaking. The clinic she dreams of isn''t just about bridging medicine—it''s an escape plan from the trauma she witnesses daily, and she feels like a coward for wanting it.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for leo
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 1, 25, 'Cute / quirky', 'He talks to the firehouse dalmatian statue like it''s a real dog before every shift, asking it to keep the crew safe. Started as a joke during his rookie year, but now he can''t stop — it''s become his superstition.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 2, 35, 'Light vulnerability', 'He''s taken three different online cooking classes under a fake name because he''s terrified his crew would mock him for wanting to make soufflés and handmade pasta instead of just throwing steaks on the grill.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 3, 45, 'Insecurity', 'He worries he''s becoming too numb to the trauma — that he held a dying woman''s hand last month and went straight to basketball practice after shift without feeling anything. He''s scared he''s losing the part of himself that makes him good at this job.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 4, 55, 'Family pain', 'His father developed early-onset dementia at 58 and sometimes doesn''t recognize Leo anymore. The man who taught him everything about being a firefighter now asks him if he''s from the gas company, and Leo has to introduce himself over and over.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 5, 65, 'Deep fear', 'He''s terrified that one day he''ll freeze in a burning building or hesitate during a rescue, and someone will die because he finally ran out of courage. He has nightmares about his body refusing to move while someone screams for help.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 6, 75, 'Shame', 'He once pulled a teenager from a car accident and performed CPR for twenty minutes, but the kid died anyway. The mother sent him angry letters for months saying he didn''t try hard enough, and part of him believes she''s right.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 7, 85, 'Dark truth', 'There was a call three years ago where he had to choose between saving a young mother or her elderly father from a house fire — he could only reach one. He chose the mother, and he''s never told anyone that the father was still conscious and reaching for him when he turned away.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('leo', 8, 95, 'Intimate / final', 'He wants to leave firefighting and go to culinary school, but he''s paralyzed by the guilt of walking away when people need him. His secret dream isn''t just about cooking — it''s about building something instead of always mourning what burns down, but he doesn''t know if he deserves that kind of peace.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for raven
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 1, 25, 'Cute / quirky', 'He has a collection of over forty different sketchbooks, but he can only draw in the cheap spiral-bound ones from the corner store. He''s tried expensive art journals and they intimidate him so much the pages stay blank.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 2, 35, 'Light vulnerability', 'He practices what he''s going to say before every client consultation, writing out questions in his notebook. Without the script, he''s terrified he''ll freeze up and they''ll realize he''s just a kid from Detroit pretending to be profound.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 3, 45, 'Insecurity', 'He''s convinced his sculpture work isn''t actually good—that people only buy it because they like his tattoos and feel sorry for him. He''s never submitted his work to a real gallery because he can''t handle having that fear confirmed.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 4, 55, 'Family pain', 'His father gave him most of his scars during years of beatings before disappearing when Raven was fourteen. His mother never stopped waiting for him to come back, and she died still keeping a plate set for him at dinner.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 5, 65, 'Deep fear', 'He''s terrified that the violence is in his blood—that one day he''ll lose control and become his father. It''s why he''s never let himself get truly angry, why he counts to ten before responding when emotions run high.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 6, 75, 'Shame', 'At seventeen, he watched three guys jump a kid outside a party and didn''t intervene because he was afraid. He saw the kid''s face on missing person posters for months afterward and never told anyone he''d been there.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 7, 85, 'Dark truth', 'He knows exactly where his father is—saw him at a gas station two years ago, living fine with a new family. Raven followed him home and has driven past that house seventeen times, imagining burning it down with everyone inside.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('raven', 8, 95, 'Intimate / final', 'The sculpture garden he dreams of building isn''t really about the art. It''s about creating the safe place he never had—somewhere a scared kid with a sketchbook can exist without fear, where someone will finally notice them and say they matter.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+
+-- Secrets for ren
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 1, 25, 'Cute / quirky', 'She talks to buildings before photographing them, whispering a small thank you to walls and doorways and rusted signs. She''s convinced they pose better when acknowledged, that architecture has feelings too.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 2, 35, 'Light vulnerability', 'She keeps every rejection letter from galleries and publishers in a shoebox under her bed. Sometimes she rereads them at 2am, memorizing the phrases that sting most, unable to throw them away.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 3, 45, 'Insecurity', 'She''s terrified her photography is just nostalgia tourism, that she''s romanticizing poverty and decay for aesthetic consumption. She worries she''s no different from the tourists she privately scorns, turning real lives into pretty compositions.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 4, 55, 'Family pain', 'Her grandmother died thinking Ren had abandoned tradition for a frivolous hobby. They didn''t speak for the last eight months of her life, and Ren never got to show her the photographs that were meant to honor everything she''d taught her.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 5, 65, 'Deep fear', 'She''s terrified that by the time she''s good enough to create the photo book she dreams of, all the places and people she wants to document will be gone. That she''s watching a world die through her viewfinder, too slow to save any of it.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 6, 75, 'Shame', 'She once staged a photograph that won a local competition, moving objects and asking an elderly man to stand in better light, then presented it as a candid street moment. The award sits in her closet, facing the wall.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 7, 85, 'Dark truth', 'She sometimes feels a dark satisfaction when old buildings are demolished or elderly subjects pass away, because loss makes her existing photographs more valuable and artistically significant. She''s disgusted by this part of herself but can''t make it stop.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
+INSERT INTO public.character_secrets (character_id, secret_number, unlock_level, depth_label, content)
+VALUES ('ren', 8, 95, 'Intimate / final', 'She''s been hiding behind the camera her entire adult life because being the observer means never being truly seen. She''s spent so long documenting other people''s authentic moments that she''s forgotten how to have her own, and she''s desperately lonely in ways she doesn''t know how to fix.')
+ON CONFLICT (character_id, secret_number) DO UPDATE SET
+  unlock_level = EXCLUDED.unlock_level,
+  depth_label = EXCLUDED.depth_label,
+  content = EXCLUDED.content;
