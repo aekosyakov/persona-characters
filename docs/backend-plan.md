@@ -137,3 +137,44 @@ Reuse existing `profileMap`, `recentDeliveries`, `sendPush`, `isQuietHours`.
 4. Check logs: `mcp__supabase__get_logs(service: "edge-function")`
 5. Test: set user level to 25 → chat → verify `secret_unlocks` row
 6. Test delivery: set `last_active_at` to past → trigger cron → message in chat
+
+---
+
+# Relationship Type Switch — Full Reset
+
+## Context
+
+When a user switches relationship type (friend → romantic → mentor), the old `switch_relationship_type` RPC (migration 00008) only toggled `is_active` flags on `relationship_levels`. But conversations, messages, and memories have no `relationship_type` column — they're shared. This left the character "remembering" everything from the old path while the level showed 1.
+
+## Solution: `reset_and_switch_relationship` RPC
+
+**Migration**: `supabase/migrations/00041_reset_relationship_switch.sql`
+
+Nuclear reset that wipes all per-character data when switching, giving the user a fresh start:
+
+| Data | Table | Action |
+|------|-------|--------|
+| Messages | `messages` (via conversation_id) | DELETE all |
+| Conversation metadata | `conversations` | Reset message_count=0, last_message_preview=null, last_message_at=null |
+| Memories | `character_memories` | DELETE all for user+character |
+| Conversation summaries | `conversation_summaries` | DELETE all for conversation |
+| All relationship paths | `relationship_levels` | DELETE all, create fresh L1/xp=0 row |
+| Gallery unlocks | `gallery_unlocks` | DELETE all for user+character |
+| Pending photo deliveries | `pending_photo_deliveries` | DELETE all for user+character |
+| Secret unlocks | `secret_unlocks` | DELETE all for user+character |
+| Scheduled message log | `scheduled_message_log` | DELETE all for user+character |
+
+The old `switch_relationship_type` RPC is deprecated but kept for backward compatibility.
+
+### Flutter Integration
+
+```dart
+final result = await supabase.rpc('reset_and_switch_relationship', params: {
+  'p_user_id': userId,
+  'p_character_id': characterId,
+  'p_new_type': newType,  // 'friend', 'romantic', or 'mentor'
+});
+// Clear local message cache and refresh UI
+```
+
+The Flutter app should show a confirmation dialog warning that all chat history will be erased.
