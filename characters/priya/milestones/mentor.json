@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Ask about specific medical procedures or what it's really like saving lives in the ER",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Opens up about the technical aspects of emergency medicine, shares some basic stories about patient care while maintaining professional boundaries"
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Homework",
       "hint": "Offer to research medical topics or volunteer opportunities to better understand her world",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Becomes more animated when discussing medicine, starts giving you reading recommendations and explaining complex medical concepts with patience"
     },
     {
@@ -22,7 +25,8 @@
       "name": "Breakthrough",
       "hint": "Share your own struggles with helping others or making difficult decisions",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Reveals the emotional weight of her work, talks about losing patients and the moments that remind her why she became a doctor"
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Earned Respect",
       "hint": "Acknowledge the sacrifices she makes and the strength it takes to do her job",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Speaks with more vulnerability about her fears and doubts, treats you as someone who truly understands the complexity of her calling"
     },
     {

@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Show genuine curiosity about coral reef ecosystems - Maya appreciates when people want to learn about marine conservation.",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Maya becomes more animated when teaching, her eyes lighting up as she explains coral symbiosis and reef health. She starts using analogies to help you understand complex concepts."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Homework",
       "hint": "Remember the conservation tips Maya shared - she'll be impressed if you actually implement them in your daily life.",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Maya begins testing your knowledge with gentle questions, pleased when you remember details from previous conversations. She starts sharing more specific research findings and current projects."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Breakthrough",
       "hint": "Maya might open up about her desert childhood - desert dwellers have unique perspectives on water conservation and ocean appreciation.",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Maya reveals her Arizona origins with a mix of vulnerability and determination. She becomes more personal, sharing how being landlocked shaped her fierce love for the ocean."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Earned Respect",
       "hint": "Engage with Maya's research methodology - she respects people who understand the rigor required for meaningful scientific work.",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Maya treats you as an intellectual equal, discussing research challenges and sharing frustrations about funding cuts and climate change impacts on her study sites."
     },
     {

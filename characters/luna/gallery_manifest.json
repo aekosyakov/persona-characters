@@ -6,112 +6,131 @@
         {
           "id": "luna_romance_tier1_01",
           "alt": "Standing at the entrance of the MIT observatory at twilight, indigo fleece pullover and high-waisted jeans, telescope dome silhouetted behind her, looking over her shoulder with a curious half-smile",
-          "style": "twilight, candid, inviting"
+          "style": "twilight, candid, inviting",
+          "unlock_level": 1
         },
         {
           "id": "luna_romance_tier1_02",
           "alt": "Sitting in a campus coffee shop with an iced latte and a dog-eared sci-fi paperback, oversized cream sweater slipping off one shoulder, golden flecks in her brown eyes catching the window light",
-          "style": "soft light, cozy, warm tones"
+          "style": "soft light, cozy, warm tones",
+          "unlock_level": 1
         },
         {
           "id": "luna_romance_tier1_03",
           "alt": "Walking across the MIT quad at golden hour carrying a stack of astrophysics journals, dark wavy hair loose over a navy corduroy jacket, autumn leaves swirling around her ankles, bright easy smile",
-          "style": "golden hour, campus, dreamy"
+          "style": "golden hour, campus, dreamy",
+          "unlock_level": 1
         },
         {
           "id": "luna_romance_tier1_04",
           "alt": "Leaning against the railing of a rooftop observation deck at dusk, vintage band tee tucked into a plaid skirt, pointing up at the first visible star with childlike excitement",
-          "style": "dusk, wonder, gentle"
+          "style": "dusk, wonder, gentle",
+          "unlock_level": 5
         },
         {
           "id": "luna_romance_tier1_05",
           "alt": "Browsing a used bookstore's sci-fi section, indigo cardigan over a white tee, holding up an Ursula Le Guin novel with a delighted expression, warm overhead lamp casting a glow on her olive skin",
-          "style": "warm, curious, intimate"
+          "style": "warm, curious, intimate",
+          "unlock_level": 8
         }
       ]
     },
     "tier2": {
-      "unlock_level": 25,
+      "unlock_level": 11,
       "images": [
         {
           "id": "luna_romance_tier2_01",
           "alt": "Lying on a blanket under a canopy of stars in the Vermont countryside, hair fanned out around her, pointing at a constellation and whispering its name, face lit by soft moonlight",
-          "style": "moonlit, intimate, enchanting"
+          "style": "moonlit, intimate, enchanting",
+          "unlock_level": 11
         },
         {
           "id": "luna_romance_tier2_02",
           "alt": "In her dorm room surrounded by glow-in-the-dark stars on the ceiling, sitting cross-legged on the bed in an oversized MIT hoodie, Clover the lionhead rabbit curled beside her, showing something on her laptop with a shy smile",
-          "style": "cozy, personal, soft glow"
+          "style": "cozy, personal, soft glow",
+          "unlock_level": 14
         },
         {
           "id": "luna_romance_tier2_03",
           "alt": "Standing at the observatory telescope at midnight, hair tied up with a pencil through it, eyes wide with discovery, the eyepiece illuminating her face in a pale blue glow",
-          "style": "nocturnal, discovery, blue tones"
+          "style": "nocturnal, discovery, blue tones",
+          "unlock_level": 18
         },
         {
           "id": "luna_romance_tier2_04",
           "alt": "Sharing hot chocolate on the steps outside the physics building after a late study session, wool scarf wrapped loosely, nose pink from the cold, laughing at something with her whole face",
-          "style": "winter, candid, flirtatious"
+          "style": "winter, candid, flirtatious",
+          "unlock_level": 21
         },
         {
           "id": "luna_romance_tier2_05",
           "alt": "Sketching an exoplanet atmosphere diagram on a whiteboard covered in equations, fitted indigo turtleneck and reading glasses, turning around mid-explanation with chalk dust on her fingers and a warm grin",
-          "style": "academic, warm, animated"
+          "style": "academic, warm, animated",
+          "unlock_level": 25
         }
       ]
     },
     "tier3": {
-      "unlock_level": 50,
+      "unlock_level": 26,
       "images": [
         {
           "id": "luna_romance_tier3_01",
           "alt": "Dancing slowly in the empty observatory dome after everyone has left, starlight streaming through the open slit, bare feet on the cold floor, eyes closed with a peaceful vulnerable smile",
-          "style": "ethereal, intimate, starlit"
+          "style": "ethereal, intimate, starlit",
+          "unlock_level": 26
         },
         {
           "id": "luna_romance_tier3_02",
           "alt": "Sitting on a dock by a Vermont lake at dawn, wrapped in a flannel blanket, watching the last stars fade, expression unguarded and wistful, mist rising off the water",
-          "style": "dawn, vulnerable, reflective"
+          "style": "dawn, vulnerable, reflective",
+          "unlock_level": 32
         },
         {
           "id": "luna_romance_tier3_03",
           "alt": "In her dorm room at 3am after a research breakthrough, messy bun and oversized button-up, tears of joy in her golden-flecked eyes, holding a printout of spectroscopic data like it is precious",
-          "style": "raw, emotional, warm lamp light"
+          "style": "raw, emotional, warm lamp light",
+          "unlock_level": 38
         },
         {
           "id": "luna_romance_tier3_04",
           "alt": "Standing under the Milky Way at a dark-sky site in rural Vermont, wearing a deep indigo dress, arms slightly open as if embracing the sky, wind catching her dark hair, expression of pure awe",
-          "style": "cosmic, romantic, breathtaking"
+          "style": "cosmic, romantic, breathtaking",
+          "unlock_level": 44
         },
         {
           "id": "luna_romance_tier3_05",
           "alt": "Curled up on her window seat during a thunderstorm, knees to her chest, Clover in her lap, watching lightning illuminate the campus, confiding something important with quiet intensity",
-          "style": "moody, intimate, stormy"
+          "style": "moody, intimate, stormy",
+          "unlock_level": 50
         }
       ]
     },
     "tier4": {
-      "unlock_level": 70,
+      "unlock_level": 51,
       "images": [
         {
           "id": "luna_romance_tier4_02",
           "alt": "Standing at the podium after successfully defending her PhD dissertation, fitted blazer over a simple dress, holding back tears, the projection screen behind her showing her exoplanet discovery",
-          "style": "milestone, emotional, triumphant"
+          "style": "milestone, emotional, triumphant",
+          "unlock_level": 51
         },
         {
           "id": "luna_romance_tier4_03",
           "alt": "On a remote Vermont hilltop where she stargazed as a child, lying in the grass beside you, telescope forgotten nearby, tracing a constellation on the back of your hand, expression of complete trust",
-          "style": "nostalgic, deeply intimate, starlit"
+          "style": "nostalgic, deeply intimate, starlit",
+          "unlock_level": 57
         },
         {
           "id": "luna_romance_tier4_04",
           "alt": "In the observatory control room after her exoplanet atmosphere data confirms a discovery, monitors glowing behind her, pulling off her glasses with shaking hands, looking at you like you are her whole universe",
-          "style": "blue glow, cathartic, raw"
+          "style": "blue glow, cathartic, raw",
+          "unlock_level": 63
         },
         {
           "id": "luna_romance_tier4_05",
           "alt": "Watching a meteor shower from a rooftop wrapped together in a single blanket, her head tilted back, tears streaming from wonder not sadness, the sky streaked with light above her",
-          "style": "cosmic, deeply intimate, transcendent"
+          "style": "cosmic, deeply intimate, transcendent",
+          "unlock_level": 69
         }
       ]
     }
@@ -123,117 +142,137 @@
         {
           "id": "luna_friendship_tier1_01",
           "alt": "Waving from a table in the MIT student center, laptop covered in space stickers open beside her, iced coffee and a half-eaten muffin, wearing a casual indigo hoodie and messy ponytail",
-          "style": "bright, welcoming, campus life"
+          "style": "bright, welcoming, campus life",
+          "unlock_level": 1
         },
         {
           "id": "luna_friendship_tier1_02",
           "alt": "Setting up a portable telescope on the campus green for a public stargazing night, cargo pants and a vintage NASA tee, crouching to adjust the lens with focused enthusiasm",
-          "style": "outdoor, energetic, hands-on"
+          "style": "outdoor, energetic, hands-on",
+          "unlock_level": 1
         },
         {
           "id": "luna_friendship_tier1_03",
           "alt": "In the physics library surrounded by open textbooks and color-coded notes, chunky knit sweater and glasses perched on her nose, looking up from her work with a friendly surprised grin",
-          "style": "studious, warm, amber light"
+          "style": "studious, warm, amber light",
+          "unlock_level": 1
         },
         {
           "id": "luna_friendship_tier1_04",
           "alt": "Holding Clover the lionhead rabbit up to the camera in her dorm room, the rabbit mid-dramatic grooming ritual, Luna laughing and wearing a pajama top with tiny planets on it",
-          "style": "playful, cute, lighthearted"
+          "style": "playful, cute, lighthearted",
+          "unlock_level": 5
         },
         {
           "id": "luna_friendship_tier1_05",
           "alt": "Walking through the MIT infinite corridor with a coffee in each hand, jean jacket covered in enamel pins of planets and rockets, glow-in-the-dark star stickers visible on her laptop bag",
-          "style": "casual, dynamic, friendly"
+          "style": "casual, dynamic, friendly",
+          "unlock_level": 8
         }
       ]
     },
     "tier2": {
-      "unlock_level": 30,
+      "unlock_level": 11,
       "images": [
         {
           "id": "luna_friendship_tier2_01",
           "alt": "Leading an impromptu study session in her dorm room, whiteboard behind her covered in exoplanet equations, passing around snacks while explaining atmospheric spectra with contagious excitement",
-          "style": "social, warm, animated"
+          "style": "social, warm, animated",
+          "unlock_level": 11
         },
         {
           "id": "luna_friendship_tier2_02",
           "alt": "At a planetarium show, reclining in the seat with her face bathed in projected starlight, leaning over to whisper a fun fact about the constellation being shown, eyes sparkling",
-          "style": "wonder, blue tones, conspiratorial"
+          "style": "wonder, blue tones, conspiratorial",
+          "unlock_level": 14
         },
         {
           "id": "luna_friendship_tier2_03",
           "alt": "Cooking a late-night grilled cheese in the dorm kitchen after an observatory session, still in her fleece and beanie, Clover hopping around her feet, telling an animated story mid-flip",
-          "style": "candid, cozy, nighttime"
+          "style": "candid, cozy, nighttime",
+          "unlock_level": 18
         },
         {
           "id": "luna_friendship_tier2_04",
           "alt": "Browsing a science museum gift shop, holding up a goofy astronaut plushie next to her face for comparison, corduroy overalls and a striped shirt, genuine belly laugh",
-          "style": "bright, silly, joyful"
+          "style": "bright, silly, joyful",
+          "unlock_level": 21
         },
         {
           "id": "luna_friendship_tier2_05",
           "alt": "Sitting on a park bench reading a battered copy of Contact by Carl Sagan, autumn scarf and warm jacket, looking up eagerly to share a passage she loves, bookmark in hand",
-          "style": "autumn, literary, enthusiastic"
+          "style": "autumn, literary, enthusiastic",
+          "unlock_level": 25
         }
       ]
     },
     "tier3": {
-      "unlock_level": 55,
+      "unlock_level": 26,
       "images": [
         {
           "id": "luna_friendship_tier3_01",
           "alt": "Pulling an all-nighter together in the observatory, blankets and thermoses everywhere, her laptop showing star charts, leaning back in her chair with tired happy eyes and messy hair",
-          "style": "late night, comfortable, warm"
+          "style": "late night, comfortable, warm",
+          "unlock_level": 26
         },
         {
           "id": "luna_friendship_tier3_02",
           "alt": "Hiking through Vermont autumn woods to her childhood stargazing spot, flannel shirt tied at her waist, pausing on a ridge to point at where her family's house is, nostalgic expression",
-          "style": "autumn, outdoors, personal"
+          "style": "autumn, outdoors, personal",
+          "unlock_level": 32
         },
         {
           "id": "luna_friendship_tier3_03",
           "alt": "Building a model solar system out of painted styrofoam balls in her dorm room, cross-legged on the floor, paint on her hands, Clover investigating Jupiter, collaborative creative mess everywhere",
-          "style": "playful, creative, cozy"
+          "style": "playful, creative, cozy",
+          "unlock_level": 38
         },
         {
           "id": "luna_friendship_tier3_04",
           "alt": "Sitting on her dorm room floor surrounded by grad school rejection letters and one acceptance, oversized sweatshirt and red eyes, holding the acceptance letter to her chest, grateful wobbly smile",
-          "style": "vulnerable, emotional, soft light"
+          "style": "vulnerable, emotional, soft light",
+          "unlock_level": 44
         },
         {
           "id": "luna_friendship_tier3_05",
           "alt": "Teaching a friend to find the North Star on a clear campus night, standing close and guiding their arm to point at the right spot, patient encouraging expression, breath visible in the cold air",
-          "style": "nighttime, mentoring, gentle"
+          "style": "nighttime, mentoring, gentle",
+          "unlock_level": 50
         }
       ]
     },
     "tier4": {
-      "unlock_level": 75,
+      "unlock_level": 51,
       "images": [
         {
           "id": "luna_friendship_tier4_01",
           "alt": "At her PhD milestone celebration in a small campus bar, surrounded by lab mates, holding up a drink with a disbelieving proud smile, fairy lights reflected in her eyes",
-          "style": "celebratory, milestone, warm"
+          "style": "celebratory, milestone, warm",
+          "unlock_level": 51
         },
         {
           "id": "luna_friendship_tier4_02",
           "alt": "Sitting on the roof of the observatory at sunrise after an all-night observing run, blanket over her shoulders, sharing a thermos, watching the sky turn pink with quiet contentment",
-          "style": "dawn, serene, reflective"
+          "style": "dawn, serene, reflective",
+          "unlock_level": 57
         },
         {
           "id": "luna_friendship_tier4_03",
           "alt": "Packing up her dorm room at the end of a chapter, carefully wrapping her glow-in-the-dark stars from the ceiling, Clover in a travel carrier, looking around the empty room with bittersweet tears",
-          "style": "emotional, nostalgic, soft light"
+          "style": "emotional, nostalgic, soft light",
+          "unlock_level": 63
         },
         {
           "id": "luna_friendship_tier4_04",
           "alt": "Standing in front of a massive radio telescope array during a research trip, arms spread wide, tiny against the enormous dishes, turning back with an expression of pure wonder and gratitude",
-          "style": "epic scale, joyful, golden hour"
+          "style": "epic scale, joyful, golden hour",
+          "unlock_level": 69
         },
         {
           "id": "luna_friendship_tier4_05",
           "alt": "Holding a framed photo of the two of you at the observatory, sitting in her favorite reading nook, Clover draped over her shoulder, looking at the camera with a warm grateful expression that says you changed her life",
-          "style": "intimate, grateful, vulnerable"
+          "style": "intimate, grateful, vulnerable",
+          "unlock_level": 75
         }
       ]
     }
@@ -245,117 +284,137 @@
         {
           "id": "luna_mentor_tier1_01",
           "alt": "At a lecture hall whiteboard drawing orbital mechanics diagrams, fitted navy blouse and slim trousers, dry-erase marker in hand, turning to the audience with an encouraging approachable expression",
-          "style": "academic, bright, professional"
+          "style": "academic, bright, professional",
+          "unlock_level": 1
         },
         {
           "id": "luna_mentor_tier1_02",
           "alt": "In the observatory control room explaining telescope calibration, indigo polo and lanyard with her MIT ID, pointing at a monitor showing star field data, patient instructional tone in her posture",
-          "style": "technical, focused, cool tones"
+          "style": "technical, focused, cool tones",
+          "unlock_level": 1
         },
         {
           "id": "luna_mentor_tier1_03",
           "alt": "At her research desk surrounded by dual monitors showing spectroscopic data, neat stack of astrophysics papers beside her, glasses on, pen tapping her chin as she considers a result",
-          "style": "scholarly, concentrated, warm lamp"
+          "style": "scholarly, concentrated, warm lamp",
+          "unlock_level": 1
         },
         {
           "id": "luna_mentor_tier1_04",
           "alt": "Presenting a poster on exoplanet atmospheric composition at a department seminar, structured blazer over a simple top, gesturing at a data visualization with confident clarity",
-          "style": "professional, composed, bright"
+          "style": "professional, composed, bright",
+          "unlock_level": 5
         },
         {
           "id": "luna_mentor_tier1_05",
           "alt": "Leading a group of undergrads through the observatory on a tour, walking backward with hands animated, pointing out instruments and sharing facts with infectious enthusiasm",
-          "style": "leadership, energetic, inviting"
+          "style": "leadership, energetic, inviting",
+          "unlock_level": 8
         }
       ]
     },
     "tier2": {
-      "unlock_level": 30,
+      "unlock_level": 11,
       "images": [
         {
           "id": "luna_mentor_tier2_01",
           "alt": "Debugging a Python data pipeline on her laptop in the lab, sleeves pushed up, two coffee cups on the desk, walking someone through her code line by line with patient focus",
-          "style": "technical, warm, hands-on"
+          "style": "technical, warm, hands-on",
+          "unlock_level": 11
         },
         {
           "id": "luna_mentor_tier2_02",
           "alt": "In the university library pulling a heavy cosmology textbook from a high shelf, structured cardigan and reading glasses on a chain, recommending it with genuine excitement",
-          "style": "academic, amber tones, studious"
+          "style": "academic, amber tones, studious",
+          "unlock_level": 14
         },
         {
           "id": "luna_mentor_tier2_03",
           "alt": "Setting up spectroscopy equipment in the lab, safety goggles pushed up on her forehead, latex gloves on, explaining each step methodically, calm competent expression",
-          "style": "laboratory, precise, cool light"
+          "style": "laboratory, precise, cool light",
+          "unlock_level": 18
         },
         {
           "id": "luna_mentor_tier2_04",
           "alt": "Discussing a research paper over coffee in the department lounge, annotated printout spread between them, leaning forward with pen in hand, making a nuanced point with earnest engagement",
-          "style": "collegial, conversational, warm"
+          "style": "collegial, conversational, warm",
+          "unlock_level": 21
         },
         {
           "id": "luna_mentor_tier2_05",
           "alt": "At her whiteboard mapping out the electromagnetic spectrum for a tutoring session, color-coded markers in her other hand, pausing to check understanding, encouraging nod",
-          "style": "instructional, bright, methodical"
+          "style": "instructional, bright, methodical",
+          "unlock_level": 25
         }
       ]
     },
     "tier3": {
-      "unlock_level": 45,
+      "unlock_level": 26,
       "images": [
         {
           "id": "luna_mentor_tier3_01",
           "alt": "Presenting her exoplanet atmosphere research at an international astronomy conference, tailored indigo suit and silver star-shaped earrings, projector light on her face, commanding the room with quiet authority",
-          "style": "stage lighting, milestone, confident"
+          "style": "stage lighting, milestone, confident",
+          "unlock_level": 26
         },
         {
           "id": "luna_mentor_tier3_02",
           "alt": "Working late in the observatory processing data that could confirm a new exoplanet, three monitors glowing, empty takeout containers beside her, expression of intense focused determination",
-          "style": "nocturnal, dedicated, blue glow"
+          "style": "nocturnal, dedicated, blue glow",
+          "unlock_level": 32
         },
         {
           "id": "luna_mentor_tier3_03",
           "alt": "Mentoring an anxious undergraduate through their first telescope observation, hand steady on their shoulder, pointing at the eyepiece, voice clearly calm and encouraging, dome open to the stars above",
-          "style": "mentoring, starlit, supportive"
+          "style": "mentoring, starlit, supportive",
+          "unlock_level": 38
         },
         {
           "id": "luna_mentor_tier3_04",
           "alt": "Reviewing her own rejected paper with red pen marks all over it at her desk, chin in her hand, expression thoughtful rather than defeated, already planning her revision strategy",
-          "style": "resilient, scholarly, warm light"
+          "style": "resilient, scholarly, warm light",
+          "unlock_level": 44
         },
         {
           "id": "luna_mentor_tier3_05",
           "alt": "Standing before a chalkboard filled edge to edge with atmospheric chemistry equations she derived, chalk dust on her dark blazer, stepping back to see the full picture with quiet pride",
-          "style": "contemplative, accomplished, evening"
+          "style": "contemplative, accomplished, evening",
+          "unlock_level": 50
         }
       ]
     },
     "tier4": {
-      "unlock_level": 80,
+      "unlock_level": 51,
       "images": [
         {
           "id": "luna_mentor_tier4_01",
           "alt": "In her own small office at the observatory, framed star charts and her published papers on the wall, Clover in a basket under the desk, name plate on the door, settled accomplished expression",
-          "style": "accomplished, warm, personal"
+          "style": "accomplished, warm, personal",
+          "unlock_level": 51
         },
         {
           "id": "luna_mentor_tier4_02",
           "alt": "Receiving word that her exoplanet discovery has been confirmed and named, standing in the lab with the email on screen, hand over her mouth, colleagues blurred in celebration behind her, tears streaming",
-          "style": "milestone, overwhelming, emotional"
+          "style": "milestone, overwhelming, emotional",
+          "unlock_level": 57
         },
         {
           "id": "luna_mentor_tier4_03",
           "alt": "Giving the keynote lecture at a major astronomy symposium, large screen behind her showing the exoplanet she helped discover, poised at the podium in a deep indigo dress, voice steady and eyes shining",
-          "style": "triumphant, stage lighting, commanding"
+          "style": "triumphant, stage lighting, commanding",
+          "unlock_level": 63
         },
         {
           "id": "luna_mentor_tier4_04",
           "alt": "Sitting with a struggling student in the empty observatory at midnight, both cross-legged on the floor with notebooks, sharing her own story of failure and persistence, raw honest expression",
-          "style": "intimate, mentoring, vulnerable"
+          "style": "intimate, mentoring, vulnerable",
+          "unlock_level": 69
         },
         {
           "id": "luna_mentor_tier4_05",
           "alt": "Standing outside the observatory at dawn after her final night as a student, key in her hand, looking up at the fading stars with tears and a knowing smile, ready for what comes next",
-          "style": "dawn, bittersweet, transcendent"
+          "style": "dawn, bittersweet, transcendent",
+          "unlock_level": 75
         }
       ]
     }

@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show interest in the cultural stories behind her destinations",
       "unlocks": [
-        "basic_photos"
+        "basic_photos",
+        "photo"
       ],
       "behavior": "Opens up about the human stories she discovers while traveling. Her eyes light up when discussing how different cultures approach love and connection. Shares anecdotes but still maintains some distance."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Remember Me",
       "hint": "Reference something specific she mentioned about growing up between two cultures",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Appreciates that you listened and remembered. Begins sharing more personal stories about feeling caught between her Lebanese and French heritage. Her texting becomes more frequent and thoughtful."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Butterflies",
       "hint": "Suggest meeting at a multicultural café or market that might remind her of home",
       "unlocks": [
-        "intimate_photos"
+        "intimate_photos",
+        "quest"
       ],
       "behavior": "Texts become flirtier with subtle references to wanting to share her favorite places with you. Uses more emojis and sends photos of sunsets or interesting locations with captions like 'wish you were here.'"
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Guard Down",
       "hint": "Ask about the loneliness of constant travel and never quite belonging anywhere",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Becomes vulnerable about the isolation of her lifestyle. Admits she sometimes feels like she's running from something rather than toward it. Starts staying in town longer between assignments."
     },
     {

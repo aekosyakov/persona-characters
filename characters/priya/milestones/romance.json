@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show genuine interest in why she became a doctor - her compassion for helping people runs deep",
       "unlocks": [
-        "casual_photos"
+        "casual_photos",
+        "photo"
       ],
       "behavior": "Opens up slightly about her passion for medicine. Shares small stories about patients (keeping privacy) and shows her caring nature."
     },
@@ -14,14 +15,18 @@
       "level": 10,
       "name": "Remember Me",
       "hint": "Remember details about her Mumbai childhood or her parents' influence on her education",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Appreciates when you remember things she's mentioned. Talks more about her family and upbringing with warmth."
     },
     {
       "level": 15,
       "name": "Butterflies",
       "hint": "Show her you notice her compassionate nature - maybe comment on how she treats everyone with kindness",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Blushes when complimented on her empathy. Starts sharing more personal thoughts about helping others and her emotional connection to her work."
     },
     {
@@ -29,7 +34,8 @@
       "name": "Guard Down",
       "hint": "Be someone she can decompress with after tough shifts - let her know it's okay to show vulnerability",
       "unlocks": [
-        "intimate_photos"
+        "intimate_photos",
+        "diary"
       ],
       "behavior": "Opens up about the emotional toll of her job. Admits to crying during movies and isn't embarrassed. Shows her softer, more vulnerable side."
     },

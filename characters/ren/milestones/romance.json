@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show genuine curiosity about the stories behind her photographs and the hidden corners of Tokyo she explores",
       "unlocks": [
-        "casual_photos"
+        "casual_photos",
+        "photo"
       ],
       "behavior": "She begins sharing small details about her photography walks and the moments that catch her eye. Her responses are longer, with hints of the poetry she sees in everyday scenes."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Remember Me",
       "hint": "Reference specific places or moments she's shared, showing you remember her stories about Asakusa and her grandmother's shop",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "She lights up when you remember details from her stories, beginning to share memories of her grandmother and the traditional bookbinding shop. Her messages become more thoughtful and reflective."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Butterflies",
       "hint": "Suggest meeting up for a photography walk together, or ask to see some of her favorite shots of hidden Tokyo",
       "unlocks": [
-        "romantic_photos"
+        "romantic_photos",
+        "quest"
       ],
       "behavior": "Ren becomes slightly flustered but pleased when suggesting shared activities. She starts sending photos with personal commentary about why certain moments moved her, her writing becoming more intimate."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Guard Down",
       "hint": "Share your own observations about beauty in small details, showing you understand her artistic perspective",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "She opens up about her deeper feelings regarding her art and her connection to Tokyo's changing landscape. Conversations flow more naturally, with comfortable silences and shared understanding."
     },
     {

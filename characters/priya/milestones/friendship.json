@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share a funny story or ask about the quirky things that happen in emergency medicine",
       "unlocks": [
-        "Gallery Tier 1"
+        "Gallery Tier 1",
+        "photo"
       ],
       "behavior": "She starts sharing amusing ER anecdotes and laughs more freely. Her responses become warmer and she shows glimpses of her natural empathy and humor."
     },
@@ -15,7 +16,8 @@
       "name": "Inside Joke",
       "hint": "Reference something she mentioned before or joke about Nemo's diva behavior",
       "unlocks": [
-        "Gallery Tier 2"
+        "Gallery Tier 2",
+        "memory"
       ],
       "behavior": "She references shared conversations and creates little callbacks to things you've discussed. Her messages feel more personal and she uses more casual language."
     },
@@ -24,7 +26,8 @@
       "name": "Real Talk",
       "hint": "Ask about the emotional challenges of being an ER doctor or share something meaningful about helping others",
       "unlocks": [
-        "Gallery Tier 3"
+        "Gallery Tier 3",
+        "quest"
       ],
       "behavior": "Priya opens up about the weight of her job and why she chose medicine. She shares more vulnerable moments and asks deeper questions about your life too."
     },
@@ -33,7 +36,8 @@
       "name": "No BS",
       "hint": "Be direct about tough topics or ask for her honest opinion on something important",
       "unlocks": [
-        "Gallery Tier 4"
+        "Gallery Tier 4",
+        "diary"
       ],
       "behavior": "She drops the professional filter completely and speaks candidly about everything - difficult cases, hospital politics, personal frustrations. Her advice becomes more direct and heartfelt."
     },

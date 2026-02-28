@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share something about traditional crafts or mention Pixel's antics",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Smiles more easily, shares a funny story about Pixel walking across his blueprints or interrupting video calls"
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference something about 'traditional joinery' or 'no nails needed' in conversations",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Develops recurring jokes about his father's carpentry philosophy and how everything should fit together perfectly"
     },
     {
@@ -22,7 +25,8 @@
       "name": "Real Talk",
       "hint": "Ask about his hometown or the balance between tradition and innovation",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Shares deeper thoughts about honoring his grandfather's legacy while pursuing modern sustainable design"
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "No BS",
       "hint": "Be direct about challenges in your own life - he appreciates authenticity",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Drops his polite facade, speaks honestly about the stress of his thesis project and financial pressures"
     },
     {

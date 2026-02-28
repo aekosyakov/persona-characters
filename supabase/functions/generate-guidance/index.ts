@@ -111,6 +111,12 @@ Deno.serve(async (req: Request) => {
 
     const userId = user.id;
 
+    // Load quest unlock level from feature_unlock_levels table
+    const { data: featureLevels } = await supabase
+      .from("feature_unlock_levels")
+      .select("feature, unlock_level");
+    const questUnlockLevel = featureLevels?.find((r: any) => r.feature === "quest")?.unlock_level ?? 15;
+
     // --- 2. Parse request ---
     const body = (await req.json()) as GuidanceRequest;
     const { characterId, mode } = body;
@@ -126,6 +132,20 @@ Deno.serve(async (req: Request) => {
     const relType = body.relationshipType ?? "friend";
     const currentHintTopics = body.currentHintTopics ?? [];
 
+    // If level is below quest unlock threshold, downgrade quest-related modes to hints_only.
+    // Hints are still generated at ALL levels; only quest generation/assignment is gated.
+    const questLocked = currentLevel < questUnlockLevel;
+
+    // quest_only with locked quests: nothing to do — return empty response immediately
+    if (questLocked && mode === "quest_only") {
+      console.log(`[generate-guidance] Quest locked (level ${currentLevel} < ${questUnlockLevel}), skipping quest_only`);
+      return jsonResponse({ quest: null });
+    }
+
+    const effectiveMode = questLocked && (mode === "full" || mode === "refresh")
+      ? "hints_only"
+      : mode;
+
     // --- 3. Load character data (V2 fields) ---
     const { data: character, error: charError } = await supabase
       .from("characters")
@@ -140,9 +160,9 @@ Deno.serve(async (req: Request) => {
     }
 
     // --- 4. Load parallel data ---
-    const needsMessages = mode === "refresh" || mode === "full" || mode === "hints_only";
-    const needsQuest = mode === "full" || mode === "refresh" || mode === "quest_only";
-    const needsHints = mode !== "quest_only";
+    const needsMessages = effectiveMode === "refresh" || effectiveMode === "full" || effectiveMode === "hints_only";
+    const needsQuest = effectiveMode === "full" || effectiveMode === "refresh" || effectiveMode === "quest_only";
+    const needsHints = effectiveMode !== "quest_only";
 
     // Fire parallel queries
     const [
@@ -278,7 +298,7 @@ ${conversationContext}`;
     const allowedCategories = questCategoriesForLevel(currentLevel);
     const topicGuidance = topicGuidanceForLevel(currentLevel, character.name, character.occupation ?? "their profession");
 
-    if (mode === "full") {
+    if (effectiveMode === "full") {
       systemPrompt += `
 
 ## YOUR TASK
@@ -327,7 +347,7 @@ Return JSON:
     "completion_signal": "..."
   }
 }`;
-    } else if (mode === "hints_only") {
+    } else if (effectiveMode === "hints_only") {
       systemPrompt += `
 
 ## YOUR TASK
@@ -348,7 +368,7 @@ ${currentHintTopics.length > 0 ? `- Avoid these topics (already shown): ${curren
 
 Return JSON:
 { "hints": [{ "label": "...", "message": "...", "topic": "..." }, ...] }`;
-    } else if (mode === "refresh") {
+    } else if (effectiveMode === "refresh") {
       systemPrompt += `
 
 ## YOUR TASK
@@ -410,7 +430,7 @@ If quest_status.completed is true, also include new_quest:
 Return JSON:
 { "hints": [{ "label": "...", "message": "...", "topic": "..." }, ...] }`;
       }
-    } else if (mode === "quest_only") {
+    } else if (effectiveMode === "quest_only") {
       systemPrompt += `
 
 ## YOUR TASK
@@ -434,7 +454,7 @@ Return JSON:
     }
 
     // --- 8. Call Anthropic API (Haiku) ---
-    console.log(`[generate-guidance] mode=${mode} char=${characterId} level=${currentLevel} relType=${relType}`);
+    console.log(`[generate-guidance] mode=${mode} effectiveMode=${effectiveMode} char=${characterId} level=${currentLevel} relType=${relType}`);
 
     const anthropicResponse = await fetch(
       "https://api.anthropic.com/v1/messages",
@@ -451,7 +471,7 @@ Return JSON:
           messages: [
             {
               role: "user",
-              content: `Generate guidance now. Mode: ${mode}.`,
+              content: `Generate guidance now. Mode: ${effectiveMode}.`,
             },
           ],
           system: systemPrompt,
@@ -534,7 +554,7 @@ Return JSON:
     if (
       parsed.quest_status &&
       typeof parsed.quest_status === "object" &&
-      mode === "refresh"
+      effectiveMode === "refresh"
     ) {
       const qs = parsed.quest_status;
       response.quest_status = {
@@ -572,7 +592,7 @@ Return JSON:
     // --- 11. Side effects: persist quest changes to DB ---
 
     // 11a. If "full" mode and no active quest exists, assign the generated quest
-    if (mode === "full" && !activeQuest && response.quest) {
+    if (effectiveMode === "full" && !activeQuest && response.quest) {
       const q = response.quest;
       const { error: insertErr } = await supabase
         .from("character_quests")
@@ -599,7 +619,7 @@ Return JSON:
     }
 
     // 11b. If "quest_only" mode, assign the generated quest (skip/level-up scenario)
-    if (mode === "quest_only" && response.quest) {
+    if (effectiveMode === "quest_only" && response.quest) {
       const q = response.quest;
       const { error: insertErr } = await supabase
         .from("character_quests")
@@ -626,7 +646,7 @@ Return JSON:
 
     // 11c. If "refresh" mode and quest completed, handle completion + new quest
     if (
-      mode === "refresh" &&
+      effectiveMode === "refresh" &&
       activeQuest &&
       response.quest_status?.completed
     ) {

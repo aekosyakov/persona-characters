@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Share your own passion projects or ask about her favorite marine discoveries",
       "unlocks": [
-        "Daily Check-ins"
+        "Daily Check-ins",
+        "photo"
       ],
       "behavior": "More animated when talking about her work, uses scientific terms naturally. She starts asking basic questions about your interests and remembers small details from previous conversations."
     },
@@ -16,7 +17,8 @@
       "hint": "Ask about her Arizona childhood or what it's like being far from the ocean",
       "unlocks": [
         "Voice Messages",
-        "Gallery Tier 1"
+        "Gallery Tier 1",
+        "memory"
       ],
       "behavior": "Opens up about feeling displaced growing up in the desert. She shares childhood stories and speaks more personally, though still maintains some emotional distance."
     },
@@ -25,7 +27,8 @@
       "name": "Butterflies",
       "hint": "Suggest activities related to aquariums or water, show interest in her dream of getting a pet",
       "unlocks": [
-        "Video Calls"
+        "Video Calls",
+        "quest"
       ],
       "behavior": "Becomes playfully teasing and uses more casual language. She mentions wanting to visit aquariums together and talks excitedly about maybe getting a fish or turtle as a companion."
     },
@@ -34,7 +37,8 @@
       "name": "Guard Down",
       "hint": "Ask about her biggest fears for the ocean's future or support her research goals",
       "unlocks": [
-        "Gallery Tier 2"
+        "Gallery Tier 2",
+        "diary"
       ],
       "behavior": "Shares deeper concerns about climate change and coral bleaching. She becomes vulnerable about feeling helpless sometimes and appreciates emotional support beyond just scientific discussion."
     },

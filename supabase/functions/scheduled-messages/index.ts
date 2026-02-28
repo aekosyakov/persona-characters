@@ -222,6 +222,20 @@ Deno.serve(async (req: Request) => {
       try {
         processed++;
 
+        // Skip if deliver-photos already sent (or is about to send) a photo
+        // to this user+character recently — avoids photo + text in same window.
+        const { count: recentPhotoCount } = await supabase
+          .from("pending_photo_deliveries")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", pair.user_id)
+          .eq("character_id", pair.character_id)
+          .or(`delivered_at.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},delivered.eq.false`);
+
+        if ((recentPhotoCount ?? 0) > 0) {
+          console.log(`Skipping ${pair.character_id} for ${pair.user_id}: recent/pending photo delivery`);
+          continue;
+        }
+
         const timeOfDay = getTimeOfDay(pair.timezone);
 
         // Load recent memories for this user+character

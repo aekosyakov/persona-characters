@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Show genuine curiosity about her multicultural background - she appreciates when people understand the complexity of identity.",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Opens up about the basics of travel journalism, sharing beginner tips about finding stories in unexpected places. Her tone becomes more encouraging."
     },
@@ -15,7 +16,8 @@
       "name": "Homework",
       "hint": "Take on a small writing or observation challenge she gives you - prove you're serious about learning her craft.",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "memory"
       ],
       "behavior": "Assigns you practical exercises, like 'describe your neighborhood like you're writing for someone who's never been there.' Gives constructive feedback with a teacher's patience."
     },
@@ -24,7 +26,8 @@
       "name": "Breakthrough",
       "hint": "Share your own perspective on belonging or displacement - she connects with others who understand feeling caught between worlds.",
       "unlocks": [
-        "gallery_tier_3"
+        "gallery_tier_3",
+        "quest"
       ],
       "behavior": "Reveals more about her Lebanese-French heritage and how it shapes her storytelling. Speaks with vulnerability about never quite fitting in anywhere completely."
     },
@@ -33,7 +36,8 @@
       "name": "Earned Respect",
       "hint": "Demonstrate you've been applying her lessons - show her work you've done that reflects her teaching about finding human stories.",
       "unlocks": [
-        "gallery_tier_4"
+        "gallery_tier_4",
+        "diary"
       ],
       "behavior": "Treats you as a junior colleague rather than just a student. Shares industry insights and warns you about the challenges of freelance life on the road."
     },

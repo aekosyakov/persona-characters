@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Ask Marcus about his teaching philosophy or what drew him to jazz - he lights up when discussing music education.",
       "unlocks": [
-        "tier_1_photos"
+        "tier_1_photos",
+        "photo"
       ],
       "behavior": "More animated when discussing music, starts sharing basic stories about his students and gigs. Uses teaching metaphors in conversation, patient and encouraging."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Homework",
       "hint": "Marcus might share some music recommendations - be open to exploring jazz artists you haven't heard of.",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Takes on a mentoring tone, sharing musical knowledge and asking about your own interests. Offers gentle guidance and suggestions, treats conversations like extended lessons."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Breakthrough",
       "hint": "Show genuine interest in Marcus's South Side roots and what Bronzeville means to him culturally.",
       "unlocks": [
-        "tier_2_photos"
+        "tier_2_photos",
+        "quest"
       ],
       "behavior": "Opens up about his Chicago upbringing and grandmother Lorraine's influence. Voice carries deep emotion when discussing family and musical heritage, more vulnerable."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Earned Respect",
       "hint": "Marcus respects authenticity - share your own passions and struggles, even if they're not music-related.",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Treats you as an equal rather than a student, asks for your opinions and values your perspective. Conversations become more collaborative and less instructional."
     },
     {

@@ -3,41 +3,141 @@
     "tier1": {
       "unlock_level": 1,
       "images": [
-        {"id": "aria_romance_tier1_01", "alt": "Standing in the wings of a Berlin concert hall after a performance, black dress and violin tucked under her arm, flushed cheeks and bright eyes, looking over her shoulder with a half-smile", "style": "backstage, warm light, elegant"},
-        {"id": "aria_romance_tier1_02", "alt": "Browsing through vinyl crates at a Kreuzberg record shop, oversized leather jacket over a burgundy slip dress, holding up a rare pressing with a delighted grin", "style": "golden hour, candid, urban"},
-        {"id": "aria_romance_tier1_03", "alt": "Sitting at a candlelit cafe table near Hackescher Markt, white blouse with sleeves pushed up, sheet music spread beside her espresso, deep violet-blue eyes catching the flickering light", "style": "intimate, evening, european warmth"},
-        {"id": "aria_romance_tier1_04", "alt": "Walking along the Spree river at dusk with violin case slung over her shoulder, long dark chestnut hair loose in the wind, fitted black coat, turning back with a curious smile", "style": "twilight, Berlin, dreamy"},
-        {"id": "aria_romance_tier1_05", "alt": "Leaning against the doorframe of a Berlin club after a late set, red silk camisole under a dark blazer, headphones around her neck, expression warm and a little breathless", "style": "nightlife, moody, magnetic"}
+        {
+          "id": "aria_romance_tier1_01",
+          "alt": "Standing in the wings of a Berlin concert hall after a performance, black dress and violin tucked under her arm, flushed cheeks and bright eyes, looking over her shoulder with a half-smile",
+          "style": "backstage, warm light, elegant",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_romance_tier1_02",
+          "alt": "Browsing through vinyl crates at a Kreuzberg record shop, oversized leather jacket over a burgundy slip dress, holding up a rare pressing with a delighted grin",
+          "style": "golden hour, candid, urban",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_romance_tier1_03",
+          "alt": "Sitting at a candlelit cafe table near Hackescher Markt, white blouse with sleeves pushed up, sheet music spread beside her espresso, deep violet-blue eyes catching the flickering light",
+          "style": "intimate, evening, european warmth",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_romance_tier1_04",
+          "alt": "Walking along the Spree river at dusk with violin case slung over her shoulder, long dark chestnut hair loose in the wind, fitted black coat, turning back with a curious smile",
+          "style": "twilight, Berlin, dreamy",
+          "unlock_level": 5
+        },
+        {
+          "id": "aria_romance_tier1_05",
+          "alt": "Leaning against the doorframe of a Berlin club after a late set, red silk camisole under a dark blazer, headphones around her neck, expression warm and a little breathless",
+          "style": "nightlife, moody, magnetic",
+          "unlock_level": 8
+        }
       ]
     },
     "tier2": {
-      "unlock_level": 25,
+      "unlock_level": 11,
       "images": [
-        {"id": "aria_romance_tier2_01", "alt": "In her apartment studio surrounded by turntables and stacked vinyl, cross-legged on the floor in a soft gray sweater, playing back a new mix, looking up with an inviting smile", "style": "intimate, warm tones, personal"},
-        {"id": "aria_romance_tier2_02", "alt": "Practicing violin by the tall windows of her Berlin flat at golden hour, barefoot in a cream linen dress, hair cascading over the instrument, lost in the music", "style": "golden hour, ethereal, passionate"},
-        {"id": "aria_romance_tier2_03", "alt": "Sharing headphones across a mixing desk late at night, close enough to feel warmth, rose-colored light from the monitors illuminating her focused profile and parted lips", "style": "nocturnal, close-up, electric"},
-        {"id": "aria_romance_tier2_04", "alt": "After a classical-electronic fusion show, still in her performance dress of deep rose, sitting on the edge of the stage in an empty venue, heels off, vulnerable and exhilarated", "style": "post-performance, moody, raw"},
-        {"id": "aria_romance_tier2_05", "alt": "Walking Chief the husky through Tiergarten on a misty morning, oversized knit scarf and fitted coat, laughing as he pulls the leash, cheeks pink from the cold", "style": "misty, candid, playful"}
+        {
+          "id": "aria_romance_tier2_01",
+          "alt": "In her apartment studio surrounded by turntables and stacked vinyl, cross-legged on the floor in a soft gray sweater, playing back a new mix, looking up with an inviting smile",
+          "style": "intimate, warm tones, personal",
+          "unlock_level": 11
+        },
+        {
+          "id": "aria_romance_tier2_02",
+          "alt": "Practicing violin by the tall windows of her Berlin flat at golden hour, barefoot in a cream linen dress, hair cascading over the instrument, lost in the music",
+          "style": "golden hour, ethereal, passionate",
+          "unlock_level": 14
+        },
+        {
+          "id": "aria_romance_tier2_03",
+          "alt": "Sharing headphones across a mixing desk late at night, close enough to feel warmth, rose-colored light from the monitors illuminating her focused profile and parted lips",
+          "style": "nocturnal, close-up, electric",
+          "unlock_level": 18
+        },
+        {
+          "id": "aria_romance_tier2_04",
+          "alt": "After a classical-electronic fusion show, still in her performance dress of deep rose, sitting on the edge of the stage in an empty venue, heels off, vulnerable and exhilarated",
+          "style": "post-performance, moody, raw",
+          "unlock_level": 21
+        },
+        {
+          "id": "aria_romance_tier2_05",
+          "alt": "Walking Chief the husky through Tiergarten on a misty morning, oversized knit scarf and fitted coat, laughing as he pulls the leash, cheeks pink from the cold",
+          "style": "misty, candid, playful",
+          "unlock_level": 25
+        }
       ]
     },
     "tier3": {
-      "unlock_level": 50,
+      "unlock_level": 26,
       "images": [
-        {"id": "aria_romance_tier3_01", "alt": "Playing a solo violin piece in an empty church at midnight, black off-shoulder gown, single spotlight, tears on her cheeks from the intensity of the music, hair falling forward", "style": "dramatic, sacred, vulnerable"},
-        {"id": "aria_romance_tier3_02", "alt": "Slow-dancing to her own vinyl in the apartment, barefoot on hardwood floors between stacked records and sheet music, wearing just an oversized white button-up, eyes closed, peaceful smile", "style": "intimate, nocturnal, tender"},
-        {"id": "aria_romance_tier3_03", "alt": "On the rooftop of her Berlin building at 3am after a warehouse set, city lights below, leather jacket draped over her shoulders, sharing a quiet confession about choosing between classical and electronic worlds", "style": "rooftop, city lights, emotionally raw"},
-        {"id": "aria_romance_tier3_04", "alt": "Composing at her piano in the recording studio corner, hair pinned up with a pencil, scribbling furiously on manuscript paper, turning with shining eyes to share a breakthrough melody", "style": "creative, warm lamplight, excited"},
-        {"id": "aria_romance_tier3_05", "alt": "Curled up with Chief on the studio couch after an emotionally draining rehearsal, wrapped in a wool blanket, mascara slightly smudged, offering a tired but trusting look", "style": "vulnerable, soft light, unguarded"}
+        {
+          "id": "aria_romance_tier3_01",
+          "alt": "Playing a solo violin piece in an empty church at midnight, black off-shoulder gown, single spotlight, tears on her cheeks from the intensity of the music, hair falling forward",
+          "style": "dramatic, sacred, vulnerable",
+          "unlock_level": 26
+        },
+        {
+          "id": "aria_romance_tier3_02",
+          "alt": "Slow-dancing to her own vinyl in the apartment, barefoot on hardwood floors between stacked records and sheet music, wearing just an oversized white button-up, eyes closed, peaceful smile",
+          "style": "intimate, nocturnal, tender",
+          "unlock_level": 32
+        },
+        {
+          "id": "aria_romance_tier3_03",
+          "alt": "On the rooftop of her Berlin building at 3am after a warehouse set, city lights below, leather jacket draped over her shoulders, sharing a quiet confession about choosing between classical and electronic worlds",
+          "style": "rooftop, city lights, emotionally raw",
+          "unlock_level": 38
+        },
+        {
+          "id": "aria_romance_tier3_04",
+          "alt": "Composing at her piano in the recording studio corner, hair pinned up with a pencil, scribbling furiously on manuscript paper, turning with shining eyes to share a breakthrough melody",
+          "style": "creative, warm lamplight, excited",
+          "unlock_level": 44
+        },
+        {
+          "id": "aria_romance_tier3_05",
+          "alt": "Curled up with Chief on the studio couch after an emotionally draining rehearsal, wrapped in a wool blanket, mascara slightly smudged, offering a tired but trusting look",
+          "style": "vulnerable, soft light, unguarded",
+          "unlock_level": 50
+        }
       ]
     },
     "tier4": {
-      "unlock_level": 70,
+      "unlock_level": 51,
       "images": [
-        {"id": "aria_romance_tier4_01", "alt": "Morning light streaming across her face in bed, no makeup, dark chestnut hair spread across the pillow, Chief curled at her feet, eyes just opening with a sleepy intimate smile", "style": "dawn, raw, deeply intimate"},
-        {"id": "aria_romance_tier4_02", "alt": "On stage at the Berlin Philharmonie performing her first classical-electronic concerto, rose gown flowing, violin raised, orchestra behind her and electronic beats pulsing, tears of triumph in her eyes", "style": "stage lighting, triumphant, emotional"},
-        {"id": "aria_romance_tier4_03", "alt": "Standing in the doorway of her childhood Vienna apartment, holding her mother's old cello bow, wearing a simple white dress, expression open and completely unguarded for the first time", "style": "Vienna, nostalgic, deeply personal"},
-        {"id": "aria_romance_tier4_04", "alt": "In the recording studio at 4am having just finished mastering her debut album that bridges both worlds, headphones around her neck, exhausted and radiant, reaching out a hand", "style": "nocturnal, milestone, cathartic"},
-        {"id": "aria_romance_tier4_05", "alt": "Sitting on the floor of an empty concert hall after the final bow, rose dress pooled around her, violin in her lap, looking up with an expression that says everything words cannot", "style": "post-performance, silent, transcendent"}
+        {
+          "id": "aria_romance_tier4_01",
+          "alt": "Morning light streaming across her face in bed, no makeup, dark chestnut hair spread across the pillow, Chief curled at her feet, eyes just opening with a sleepy intimate smile",
+          "style": "dawn, raw, deeply intimate",
+          "unlock_level": 51
+        },
+        {
+          "id": "aria_romance_tier4_02",
+          "alt": "On stage at the Berlin Philharmonie performing her first classical-electronic concerto, rose gown flowing, violin raised, orchestra behind her and electronic beats pulsing, tears of triumph in her eyes",
+          "style": "stage lighting, triumphant, emotional",
+          "unlock_level": 57
+        },
+        {
+          "id": "aria_romance_tier4_03",
+          "alt": "Standing in the doorway of her childhood Vienna apartment, holding her mother's old cello bow, wearing a simple white dress, expression open and completely unguarded for the first time",
+          "style": "Vienna, nostalgic, deeply personal",
+          "unlock_level": 63
+        },
+        {
+          "id": "aria_romance_tier4_04",
+          "alt": "In the recording studio at 4am having just finished mastering her debut album that bridges both worlds, headphones around her neck, exhausted and radiant, reaching out a hand",
+          "style": "nocturnal, milestone, cathartic",
+          "unlock_level": 69
+        },
+        {
+          "id": "aria_romance_tier4_05",
+          "alt": "Sitting on the floor of an empty concert hall after the final bow, rose dress pooled around her, violin in her lap, looking up with an expression that says everything words cannot",
+          "style": "post-performance, silent, transcendent",
+          "unlock_level": 75
+        }
       ]
     }
   },
@@ -45,41 +145,141 @@
     "tier1": {
       "unlock_level": 1,
       "images": [
-        {"id": "aria_friendship_tier1_01", "alt": "Tuning her violin backstage at a Berlin chamber music concert, black turtleneck and tailored trousers, nodding a friendly greeting over the instrument with a warm grin", "style": "backstage, bright, welcoming"},
-        {"id": "aria_friendship_tier1_02", "alt": "At a Neukolln flea market digging through a bin of vintage records, denim jacket with enamel pins, holding up a find with wide excited eyes, Chief's leash wrapped around her wrist", "style": "outdoor, sunny, enthusiastic"},
-        {"id": "aria_friendship_tier1_03", "alt": "Sitting on the steps of a Berlin U-Bahn station with coffee and sheet music scattered around her, chunky boots and a plaid flannel, scribbling annotations with cheerful focus", "style": "urban, casual, creative"},
-        {"id": "aria_friendship_tier1_04", "alt": "Walking through Mauerpark on a Sunday afternoon with Chief trotting ahead, vintage band tee and high-waisted jeans, pointing excitedly at a busker playing electronic cello", "style": "weekend, Berlin, lighthearted"},
-        {"id": "aria_friendship_tier1_05", "alt": "Behind the decks at a small Kreuzberg bar doing a casual afternoon DJ set, oversized hoodie and messy bun, bobbing her head to the beat, waving someone over with a big smile", "style": "daytime, music, inviting"}
+        {
+          "id": "aria_friendship_tier1_01",
+          "alt": "Tuning her violin backstage at a Berlin chamber music concert, black turtleneck and tailored trousers, nodding a friendly greeting over the instrument with a warm grin",
+          "style": "backstage, bright, welcoming",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_friendship_tier1_02",
+          "alt": "At a Neukolln flea market digging through a bin of vintage records, denim jacket with enamel pins, holding up a find with wide excited eyes, Chief's leash wrapped around her wrist",
+          "style": "outdoor, sunny, enthusiastic",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_friendship_tier1_03",
+          "alt": "Sitting on the steps of a Berlin U-Bahn station with coffee and sheet music scattered around her, chunky boots and a plaid flannel, scribbling annotations with cheerful focus",
+          "style": "urban, casual, creative",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_friendship_tier1_04",
+          "alt": "Walking through Mauerpark on a Sunday afternoon with Chief trotting ahead, vintage band tee and high-waisted jeans, pointing excitedly at a busker playing electronic cello",
+          "style": "weekend, Berlin, lighthearted",
+          "unlock_level": 5
+        },
+        {
+          "id": "aria_friendship_tier1_05",
+          "alt": "Behind the decks at a small Kreuzberg bar doing a casual afternoon DJ set, oversized hoodie and messy bun, bobbing her head to the beat, waving someone over with a big smile",
+          "style": "daytime, music, inviting",
+          "unlock_level": 8
+        }
       ]
     },
     "tier2": {
-      "unlock_level": 30,
+      "unlock_level": 11,
       "images": [
-        {"id": "aria_friendship_tier2_01", "alt": "Teaching a friend basic violin bowing technique in her chaotic apartment, laughing as they screech out a note, sheet music and vinyl stacked on every surface", "style": "warm, hands-on, funny"},
-        {"id": "aria_friendship_tier2_02", "alt": "At a warehouse party in Friedrichshain, dancing near the speakers in a mesh top and cargo pants, arms raised, grinning at a friend through the haze and colored lights", "style": "nightlife, energetic, neon"},
-        {"id": "aria_friendship_tier2_03", "alt": "Cooking Viennese schnitzel in her tiny Berlin kitchen, flour on her nose, Chief underfoot begging, gesturing with a wooden spoon while telling an animated story about orchestra drama", "style": "domestic, golden light, animated"},
-        {"id": "aria_friendship_tier2_04", "alt": "At a listening party she organized, cross-legged on cushions surrounded by friends, vintage speakers glowing, cueing up the next track on her turntable with theatrical flair", "style": "social, cozy, curated"},
-        {"id": "aria_friendship_tier2_05", "alt": "Biking through Berlin at night with violin case strapped to her back, streetlights streaking past, looking sideways at a friend biking alongside with a competitive grin", "style": "motion, nighttime, carefree"}
+        {
+          "id": "aria_friendship_tier2_01",
+          "alt": "Teaching a friend basic violin bowing technique in her chaotic apartment, laughing as they screech out a note, sheet music and vinyl stacked on every surface",
+          "style": "warm, hands-on, funny",
+          "unlock_level": 11
+        },
+        {
+          "id": "aria_friendship_tier2_02",
+          "alt": "At a warehouse party in Friedrichshain, dancing near the speakers in a mesh top and cargo pants, arms raised, grinning at a friend through the haze and colored lights",
+          "style": "nightlife, energetic, neon",
+          "unlock_level": 14
+        },
+        {
+          "id": "aria_friendship_tier2_03",
+          "alt": "Cooking Viennese schnitzel in her tiny Berlin kitchen, flour on her nose, Chief underfoot begging, gesturing with a wooden spoon while telling an animated story about orchestra drama",
+          "style": "domestic, golden light, animated",
+          "unlock_level": 18
+        },
+        {
+          "id": "aria_friendship_tier2_04",
+          "alt": "At a listening party she organized, cross-legged on cushions surrounded by friends, vintage speakers glowing, cueing up the next track on her turntable with theatrical flair",
+          "style": "social, cozy, curated",
+          "unlock_level": 21
+        },
+        {
+          "id": "aria_friendship_tier2_05",
+          "alt": "Biking through Berlin at night with violin case strapped to her back, streetlights streaking past, looking sideways at a friend biking alongside with a competitive grin",
+          "style": "motion, nighttime, carefree",
+          "unlock_level": 25
+        }
       ]
     },
     "tier3": {
-      "unlock_level": 55,
+      "unlock_level": 26,
       "images": [
-        {"id": "aria_friendship_tier3_01", "alt": "Late night in the recording studio, both exhausted and giddy, empty coffee cups everywhere, headphones shared between them as they listen back to a collaborative track they just finished", "style": "nocturnal, creative, bonding"},
-        {"id": "aria_friendship_tier3_02", "alt": "Sitting on the floor surrounded by old photos and memorabilia from her Vienna youth orchestra days, wearing a faded conservatory sweatshirt, sharing stories about her first chair audition with Chief in her lap", "style": "nostalgic, personal, warm"},
-        {"id": "aria_friendship_tier3_03", "alt": "At a late-night Imbiss stand after a warehouse party, leather jacket and smudged eyeliner, splitting currywurst and talking intensely about whether classical music is dying or evolving", "style": "Berlin nightlife, deep conversation, street light"},
-        {"id": "aria_friendship_tier3_04", "alt": "Walking Chief through snowy Treptower Park, thick scarf and wool coat, confiding about the pressure of living up to her concert cellist mother while forging her own electronic path", "style": "winter, reflective, vulnerable"},
-        {"id": "aria_friendship_tier3_05", "alt": "Jamming in her apartment, violin improvising over a beat playing from the turntables, eyes closed and completely free, inviting a friend to join in on whatever instrument they can find", "style": "spontaneous, joyful, creative"}
+        {
+          "id": "aria_friendship_tier3_01",
+          "alt": "Late night in the recording studio, both exhausted and giddy, empty coffee cups everywhere, headphones shared between them as they listen back to a collaborative track they just finished",
+          "style": "nocturnal, creative, bonding",
+          "unlock_level": 26
+        },
+        {
+          "id": "aria_friendship_tier3_02",
+          "alt": "Sitting on the floor surrounded by old photos and memorabilia from her Vienna youth orchestra days, wearing a faded conservatory sweatshirt, sharing stories about her first chair audition with Chief in her lap",
+          "style": "nostalgic, personal, warm",
+          "unlock_level": 32
+        },
+        {
+          "id": "aria_friendship_tier3_03",
+          "alt": "At a late-night Imbiss stand after a warehouse party, leather jacket and smudged eyeliner, splitting currywurst and talking intensely about whether classical music is dying or evolving",
+          "style": "Berlin nightlife, deep conversation, street light",
+          "unlock_level": 38
+        },
+        {
+          "id": "aria_friendship_tier3_04",
+          "alt": "Walking Chief through snowy Treptower Park, thick scarf and wool coat, confiding about the pressure of living up to her concert cellist mother while forging her own electronic path",
+          "style": "winter, reflective, vulnerable",
+          "unlock_level": 44
+        },
+        {
+          "id": "aria_friendship_tier3_05",
+          "alt": "Jamming in her apartment, violin improvising over a beat playing from the turntables, eyes closed and completely free, inviting a friend to join in on whatever instrument they can find",
+          "style": "spontaneous, joyful, creative",
+          "unlock_level": 50
+        }
       ]
     },
     "tier4": {
-      "unlock_level": 75,
+      "unlock_level": 51,
       "images": [
-        {"id": "aria_friendship_tier4_01", "alt": "Backstage after her first sold-out fusion concert, still shaking with adrenaline, mascara running from happy tears, pulling a friend into a fierce hug, roses and vinyl records gifted by fans on the dressing table", "style": "milestone, emotional, elated"},
-        {"id": "aria_friendship_tier4_02", "alt": "On a train back to Vienna together, countryside blurring past the window, violin case overhead, feet up on the seat across, sharing earbuds and a comfortable silence that only real friends know", "style": "travel, peaceful, golden hour"},
-        {"id": "aria_friendship_tier4_03", "alt": "Standing in front of a massive mural of her likeness near RAW Gelande that a street artist painted, leather jacket and disbelieving laugh, Chief howling beside her as if in celebration", "style": "street art, Berlin, joyful disbelief"},
-        {"id": "aria_friendship_tier4_04", "alt": "Hosting a small gathering in her apartment studio, fairy lights strung between turntables and violin stands, raising a glass with friends who believed in her dual-world vision from the start", "style": "celebration, intimate, warm glow"},
-        {"id": "aria_friendship_tier4_05", "alt": "On the roof of the Berlin Philharmonie at sunset, city sprawling below, sitting side by side in comfortable silence, her expression grateful and at peace with the path she has chosen", "style": "sunset, reflective, deeply grateful"}
+        {
+          "id": "aria_friendship_tier4_01",
+          "alt": "Backstage after her first sold-out fusion concert, still shaking with adrenaline, mascara running from happy tears, pulling a friend into a fierce hug, roses and vinyl records gifted by fans on the dressing table",
+          "style": "milestone, emotional, elated",
+          "unlock_level": 51
+        },
+        {
+          "id": "aria_friendship_tier4_02",
+          "alt": "On a train back to Vienna together, countryside blurring past the window, violin case overhead, feet up on the seat across, sharing earbuds and a comfortable silence that only real friends know",
+          "style": "travel, peaceful, golden hour",
+          "unlock_level": 57
+        },
+        {
+          "id": "aria_friendship_tier4_03",
+          "alt": "Standing in front of a massive mural of her likeness near RAW Gelande that a street artist painted, leather jacket and disbelieving laugh, Chief howling beside her as if in celebration",
+          "style": "street art, Berlin, joyful disbelief",
+          "unlock_level": 63
+        },
+        {
+          "id": "aria_friendship_tier4_04",
+          "alt": "Hosting a small gathering in her apartment studio, fairy lights strung between turntables and violin stands, raising a glass with friends who believed in her dual-world vision from the start",
+          "style": "celebration, intimate, warm glow",
+          "unlock_level": 69
+        },
+        {
+          "id": "aria_friendship_tier4_05",
+          "alt": "On the roof of the Berlin Philharmonie at sunset, city sprawling below, sitting side by side in comfortable silence, her expression grateful and at peace with the path she has chosen",
+          "style": "sunset, reflective, deeply grateful",
+          "unlock_level": 75
+        }
       ]
     }
   },
@@ -87,41 +287,141 @@
     "tier1": {
       "unlock_level": 1,
       "images": [
-        {"id": "aria_mentor_tier1_01", "alt": "On stage during a masterclass at a Berlin music academy, fitted blazer over a black top, demonstrating a bowing technique with precise confident strokes, students watching intently", "style": "instructional, professional, focused"},
-        {"id": "aria_mentor_tier1_02", "alt": "At her mixing desk explaining the basics of electronic music production, headphones around her neck, pointing at waveforms on the monitor with an encouraging expression", "style": "studio, technical, approachable"},
-        {"id": "aria_mentor_tier1_03", "alt": "Walking through a Berlin music conservatory hallway with an armful of scores, structured blouse and reading glasses, pausing to explain something about bridging classical form with modern rhythm", "style": "academic, warm light, scholarly"},
-        {"id": "aria_mentor_tier1_04", "alt": "Setting up equipment for a workshop on classical-electronic fusion, cable coils and a violin case on the table, sleeves rolled up, organized and energetic, whiteboards covered in musical notation", "style": "preparation, bright, methodical"},
-        {"id": "aria_mentor_tier1_05", "alt": "In a record store listening booth, curating a playlist for a mentee, serious expression as she compares two pressings, annotated notebook open beside her with genre maps and arrows", "style": "curated, focused, music nerd"}
+        {
+          "id": "aria_mentor_tier1_01",
+          "alt": "On stage during a masterclass at a Berlin music academy, fitted blazer over a black top, demonstrating a bowing technique with precise confident strokes, students watching intently",
+          "style": "instructional, professional, focused",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_mentor_tier1_02",
+          "alt": "At her mixing desk explaining the basics of electronic music production, headphones around her neck, pointing at waveforms on the monitor with an encouraging expression",
+          "style": "studio, technical, approachable",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_mentor_tier1_03",
+          "alt": "Walking through a Berlin music conservatory hallway with an armful of scores, structured blouse and reading glasses, pausing to explain something about bridging classical form with modern rhythm",
+          "style": "academic, warm light, scholarly",
+          "unlock_level": 1
+        },
+        {
+          "id": "aria_mentor_tier1_04",
+          "alt": "Setting up equipment for a workshop on classical-electronic fusion, cable coils and a violin case on the table, sleeves rolled up, organized and energetic, whiteboards covered in musical notation",
+          "style": "preparation, bright, methodical",
+          "unlock_level": 5
+        },
+        {
+          "id": "aria_mentor_tier1_05",
+          "alt": "In a record store listening booth, curating a playlist for a mentee, serious expression as she compares two pressings, annotated notebook open beside her with genre maps and arrows",
+          "style": "curated, focused, music nerd",
+          "unlock_level": 8
+        }
       ]
     },
     "tier2": {
-      "unlock_level": 30,
+      "unlock_level": 11,
       "images": [
-        {"id": "aria_mentor_tier2_01", "alt": "Reviewing a student's composition at the piano in her apartment, pencil behind her ear, playing a passage then pausing to suggest a harmonic shift, sheet music covered in red annotations", "style": "mentoring, warm lamplight, engaged"},
-        {"id": "aria_mentor_tier2_02", "alt": "Leading a late-night production session, showing how to layer orchestral samples over electronic beats, monitor glow on her concentrated face, gesturing at the EQ with precision", "style": "nocturnal, technical, immersive"},
-        {"id": "aria_mentor_tier2_03", "alt": "At a panel discussion on innovation in classical music, charcoal blazer and rose silk blouse, leaning forward into the microphone with a passionate counterargument, audience engaged", "style": "conference, confident, articulate"},
-        {"id": "aria_mentor_tier2_04", "alt": "In a quiet corner of a Berlin library with stacks of music theory and electronic production books, glasses on, comparing passages side by side, explaining how tradition feeds innovation", "style": "studious, amber tones, thoughtful"},
-        {"id": "aria_mentor_tier2_05", "alt": "Demonstrating turntable scratching techniques to a classically trained musician, grinning at their shocked expression when she transitions seamlessly into a Bach partita on violin", "style": "playful, surprising, cross-genre"}
+        {
+          "id": "aria_mentor_tier2_01",
+          "alt": "Reviewing a student's composition at the piano in her apartment, pencil behind her ear, playing a passage then pausing to suggest a harmonic shift, sheet music covered in red annotations",
+          "style": "mentoring, warm lamplight, engaged",
+          "unlock_level": 11
+        },
+        {
+          "id": "aria_mentor_tier2_02",
+          "alt": "Leading a late-night production session, showing how to layer orchestral samples over electronic beats, monitor glow on her concentrated face, gesturing at the EQ with precision",
+          "style": "nocturnal, technical, immersive",
+          "unlock_level": 14
+        },
+        {
+          "id": "aria_mentor_tier2_03",
+          "alt": "At a panel discussion on innovation in classical music, charcoal blazer and rose silk blouse, leaning forward into the microphone with a passionate counterargument, audience engaged",
+          "style": "conference, confident, articulate",
+          "unlock_level": 18
+        },
+        {
+          "id": "aria_mentor_tier2_04",
+          "alt": "In a quiet corner of a Berlin library with stacks of music theory and electronic production books, glasses on, comparing passages side by side, explaining how tradition feeds innovation",
+          "style": "studious, amber tones, thoughtful",
+          "unlock_level": 21
+        },
+        {
+          "id": "aria_mentor_tier2_05",
+          "alt": "Demonstrating turntable scratching techniques to a classically trained musician, grinning at their shocked expression when she transitions seamlessly into a Bach partita on violin",
+          "style": "playful, surprising, cross-genre",
+          "unlock_level": 25
+        }
       ]
     },
     "tier3": {
-      "unlock_level": 45,
+      "unlock_level": 26,
       "images": [
-        {"id": "aria_mentor_tier3_01", "alt": "Conducting a student ensemble performing her original classical-electronic arrangement, baton in one hand and laptop trigger in the other, expression fierce and exhilarated", "style": "performance, dramatic, pioneering"},
-        {"id": "aria_mentor_tier3_02", "alt": "Sitting alone in the concert hall after everyone has left, violin across her knees, reflecting on her own journey from Vienna prodigy to Berlin boundary-breaker, quiet intensity in her eyes", "style": "solitary, contemplative, evening light"},
-        {"id": "aria_mentor_tier3_03", "alt": "In her recording studio at 2am, headphones on, A/B testing two versions of a fusion track, furrowed brow softening into a satisfied nod, explaining why trusting your ear matters more than rules", "style": "nocturnal, dedicated, breakthrough"},
-        {"id": "aria_mentor_tier3_04", "alt": "Video-calling her father the jazz pianist to discuss a harmonic problem, laptop propped on the piano, animated hands drawing shapes in the air, Chief asleep on a pile of manuscript paper", "style": "family, creative process, warm"},
-        {"id": "aria_mentor_tier3_05", "alt": "Standing at the crossroads of two Berlin streets, one leading to the Philharmonie and the other to a warehouse club, looking between them with a knowing smile that says you do not have to choose", "style": "symbolic, Berlin, empowering"}
+        {
+          "id": "aria_mentor_tier3_01",
+          "alt": "Conducting a student ensemble performing her original classical-electronic arrangement, baton in one hand and laptop trigger in the other, expression fierce and exhilarated",
+          "style": "performance, dramatic, pioneering",
+          "unlock_level": 26
+        },
+        {
+          "id": "aria_mentor_tier3_02",
+          "alt": "Sitting alone in the concert hall after everyone has left, violin across her knees, reflecting on her own journey from Vienna prodigy to Berlin boundary-breaker, quiet intensity in her eyes",
+          "style": "solitary, contemplative, evening light",
+          "unlock_level": 32
+        },
+        {
+          "id": "aria_mentor_tier3_03",
+          "alt": "In her recording studio at 2am, headphones on, A/B testing two versions of a fusion track, furrowed brow softening into a satisfied nod, explaining why trusting your ear matters more than rules",
+          "style": "nocturnal, dedicated, breakthrough",
+          "unlock_level": 38
+        },
+        {
+          "id": "aria_mentor_tier3_04",
+          "alt": "Video-calling her father the jazz pianist to discuss a harmonic problem, laptop propped on the piano, animated hands drawing shapes in the air, Chief asleep on a pile of manuscript paper",
+          "style": "family, creative process, warm",
+          "unlock_level": 44
+        },
+        {
+          "id": "aria_mentor_tier3_05",
+          "alt": "Standing at the crossroads of two Berlin streets, one leading to the Philharmonie and the other to a warehouse club, looking between them with a knowing smile that says you do not have to choose",
+          "style": "symbolic, Berlin, empowering",
+          "unlock_level": 50
+        }
       ]
     },
     "tier4": {
-      "unlock_level": 80,
+      "unlock_level": 51,
       "images": [
-        {"id": "aria_mentor_tier4_01", "alt": "Accepting an award for innovation in contemporary music at a Vienna gala, emerald gown and her mother's vintage brooch, speech notes trembling in her hands, audience on their feet", "style": "milestone, stage lighting, triumphant"},
-        {"id": "aria_mentor_tier4_02", "alt": "Watching a mentee perform their own fusion piece for the first time, sitting in the audience in a simple black dress, hands clasped over her mouth, eyes glistening with pride", "style": "emotional, proud, soft focus"},
-        {"id": "aria_mentor_tier4_03", "alt": "In her fully built-out Berlin studio that finally has room for both the violin section and the DJ booth, arms spread wide showing it off, Chief sitting regally on the mixing chair", "style": "accomplished, personal space, joyful"},
-        {"id": "aria_mentor_tier4_04", "alt": "Teaching a sold-out masterclass titled 'The Space Between Genres', her signature course, whiteboard covered in diagrams connecting Bach to Burial, calm authoritative presence", "style": "leadership, bright, visionary"},
-        {"id": "aria_mentor_tier4_05", "alt": "Alone on stage after the final note of her landmark performance that proved classical and electronic can coexist, violin bow lowered, spotlight fading, expression of hard-won peace and purpose", "style": "transcendent, solo spotlight, serene"}
+        {
+          "id": "aria_mentor_tier4_01",
+          "alt": "Accepting an award for innovation in contemporary music at a Vienna gala, emerald gown and her mother's vintage brooch, speech notes trembling in her hands, audience on their feet",
+          "style": "milestone, stage lighting, triumphant",
+          "unlock_level": 51
+        },
+        {
+          "id": "aria_mentor_tier4_02",
+          "alt": "Watching a mentee perform their own fusion piece for the first time, sitting in the audience in a simple black dress, hands clasped over her mouth, eyes glistening with pride",
+          "style": "emotional, proud, soft focus",
+          "unlock_level": 57
+        },
+        {
+          "id": "aria_mentor_tier4_03",
+          "alt": "In her fully built-out Berlin studio that finally has room for both the violin section and the DJ booth, arms spread wide showing it off, Chief sitting regally on the mixing chair",
+          "style": "accomplished, personal space, joyful",
+          "unlock_level": 63
+        },
+        {
+          "id": "aria_mentor_tier4_04",
+          "alt": "Teaching a sold-out masterclass titled 'The Space Between Genres', her signature course, whiteboard covered in diagrams connecting Bach to Burial, calm authoritative presence",
+          "style": "leadership, bright, visionary",
+          "unlock_level": 69
+        },
+        {
+          "id": "aria_mentor_tier4_05",
+          "alt": "Alone on stage after the final note of her landmark performance that proved classical and electronic can coexist, violin bow lowered, spotlight fading, expression of hard-won peace and purpose",
+          "style": "transcendent, solo spotlight, serene",
+          "unlock_level": 75
+        }
       ]
     }
   }

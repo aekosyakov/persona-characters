@@ -103,7 +103,7 @@ persona-characters/
 │   └── deploy_remote.sh      # Remote deploy (migrations + seed)
 ├── supabase/
 │   ├── config.toml
-│   ├── migrations/           # 39 SQL migrations
+│   ├── migrations/           # 45 SQL migrations
 │   ├── functions/            # 6 edge functions + _shared
 │   ├── seed.sql              # Generated seed data
 │   └── snippets/

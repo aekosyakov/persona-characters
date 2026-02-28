@@ -5,28 +5,36 @@
       "level": 5,
       "name": "First Laugh",
       "hint": "Make a joke about debugging or Finnish stereotypes",
-      "unlocks": [],
+      "unlocks": [
+        "photo"
+      ],
       "behavior": "Opens up with gaming references and self-deprecating humor about her coding mistakes. Shares funny stories about her competitive brothers and Finnish quirks."
     },
     {
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference her plant care routine or Berlin apartment life",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Creates running jokes about treating her plants like pets and gives them dramatic names. Makes competitive banter and teases about everyday situations."
     },
     {
       "level": 15,
       "name": "Real Talk",
       "hint": "Ask about the challenges of dropping out and going indie",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Gets honest about the pressure of proving herself after dropping out. Discusses the loneliness of solo development and missing Finland while loving Berlin's energy."
     },
     {
       "level": 25,
       "name": "No BS",
       "hint": "Talk about imposter syndrome in tech or sibling rivalry",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Admits to feeling like she needs to outcompete everyone because of her brothers. Opens up about the stress of being a young woman in indie gaming and financial worries."
     },
     {

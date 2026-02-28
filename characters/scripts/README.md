@@ -64,6 +64,7 @@ characters/
     ├── gallery_manager.py        # Local web UI for curating gallery images
     ├── batch_generate_gallery.py # Batch gallery across all characters
     ├── seed_gallery_photo_levels.py # Seed gallery photo level data
+    ├── update_milestone_unlocks.py # Add feature unlock tags to milestone JSONs
     ├── extract_existing_data.py  # Migration tool (legacy → JSON)
     └── fix_gallery_images.py     # JPG → PNG conversion utility
 ```

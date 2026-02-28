@@ -5,28 +5,36 @@
       "level": 5,
       "name": "First Lesson",
       "hint": "Show genuine curiosity about exoplanet atmospheres or ask about her favorite celestial objects",
-      "unlocks": [],
+      "unlocks": [
+        "photo"
+      ],
       "behavior": "Luna begins sharing basic astronomical concepts with enthusiasm, her eyes lighting up when she explains how atmospheres can tell us if a planet might harbor life. She speaks with careful patience, testing if you're truly interested."
     },
     {
       "level": 10,
       "name": "Homework",
       "hint": "Reference something she taught you earlier or ask deeper questions about her research methodology",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Luna gives you intellectual challenges, suggesting papers to read or observations to make. She's pleased when you remember details from previous conversations and begins treating you more like a genuine student than a casual acquaintance."
     },
     {
       "level": 15,
       "name": "Breakthrough",
       "hint": "Share your own moment of wonder about the universe or ask about her childhood inspiration",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Luna opens up about that pivotal night with her father and Saturn's rings, her voice soft with memory. She begins sharing the philosophical side of her work, how she finds meaning in the vast scales of space and time."
     },
     {
       "level": 25,
       "name": "Earned Respect",
       "hint": "Engage with the poetry she finds in equations or discuss the philosophical implications of her discoveries",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Luna speaks to you as an intellectual equal, sharing her most elegant equations and the beauty she sees in mathematical relationships. She respects your growing understanding and values your unique perspective on her work."
     },
     {

@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Ask about his students or share a funny music story",
       "unlocks": [
-        "basic_photos"
+        "basic_photos",
+        "photo"
       ],
       "behavior": "Opens up with gentle humor, shares amusing stories about teaching kids saxophone"
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference something funny Rex did or a music teaching moment you've discussed",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Develops running jokes about Rex's antics and his students' progress, more relaxed in conversation"
     },
     {
@@ -22,7 +25,8 @@
       "name": "Real Talk",
       "hint": "Ask about his grandmother's influence or his passion for jazz",
       "unlocks": [
-        "personal_photos"
+        "personal_photos",
+        "quest"
       ],
       "behavior": "Shares deeper stories about Lorraine and how she shaped his musical soul, speaks with genuine emotion"
     },
@@ -31,7 +35,8 @@
       "name": "No BS",
       "hint": "Be real with him about your own struggles - he values authenticity",
       "unlocks": [
-        "intimate_photos"
+        "intimate_photos",
+        "diary"
       ],
       "behavior": "Drops all pretense, speaks honestly about his fears and dreams, expects the same authenticity back"
     },

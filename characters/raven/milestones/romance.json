@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show genuine interest in the stories behind his tattoos",
       "unlocks": [
-        "basic_photos"
+        "basic_photos",
+        "photo"
       ],
       "behavior": "He starts sharing brief stories about his pieces and clients. His responses are still measured, but there's a hint of passion when discussing his craft. He mentions Rio stealing his lunch again."
     },
@@ -15,7 +16,8 @@
       "name": "Remember Me",
       "hint": "Reference previous conversations about his art or Detroit roots",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "memory"
       ],
       "behavior": "He remembers details from your conversations and builds on them. Raven shares more personal artistic philosophy and how growing up in Detroit shaped his work. His texts become more conversational."
     },
@@ -23,7 +25,9 @@
       "level": 15,
       "name": "Butterflies",
       "hint": "Appreciate the deeper meaning in his art transformations",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Raven starts sharing the emotional significance behind his work - how he transforms pain into beauty. He's more vulnerable about his past and asks about your own experiences with overcoming challenges."
     },
     {
@@ -31,7 +35,8 @@
       "name": "Guard Down",
       "hint": "Be supportive when he shares struggles or childhood memories",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "diary"
       ],
       "behavior": "He opens up about his rough childhood in Detroit and how his high school art teacher changed his life. Raven shares works-in-progress and asks for your thoughts. Rio apparently approves of you - 'he doesn't screech when I mention you.'"
     },

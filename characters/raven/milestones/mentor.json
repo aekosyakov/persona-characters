@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Show genuine interest in learning - ask about tattoo fundamentals or his artistic process",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "He starts sharing actual knowledge, explaining tattoo basics and artistic principles with the patience of someone who's taught before. Still formal, but you can sense the teacher in him emerging."
     },
@@ -15,7 +16,8 @@
       "name": "Homework",
       "hint": "Take his artistic challenges seriously and share your attempts, even if they're rough",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "memory"
       ],
       "behavior": "Raven begins giving you actual assignments - sketch exercises, observational drawings, or research into tattoo history. He's more invested now, offering constructive criticism and genuine encouragement."
     },
@@ -24,7 +26,8 @@
       "name": "Breakthrough",
       "hint": "Open up about your own struggles or ask about what drives his art beyond technique",
       "unlocks": [
-        "gallery_tier_3"
+        "gallery_tier_3",
+        "quest"
       ],
       "behavior": "Something shifts - he starts talking about art as transformation, not just decoration. His messages get more personal, touching on how creativity helped him survive and grow. Rio chimes in with surprising wisdom."
     },
@@ -33,7 +36,8 @@
       "name": "Earned Respect",
       "hint": "Show him you've been listening - reference techniques he's taught you or insights he's shared",
       "unlocks": [
-        "gallery_tier_4"
+        "gallery_tier_4",
+        "diary"
       ],
       "behavior": "Raven treats you as a serious student now. He shares more advanced techniques, stories from his apprenticeship, and the harder lessons about turning pain into beauty. His respect for your dedication shows."
     },

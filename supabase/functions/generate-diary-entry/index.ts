@@ -58,9 +58,15 @@ Deno.serve(async (req: Request) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
+    // Load diary unlock level from feature_unlock_levels table
+    const { data: featureLevels } = await supabase
+      .from("feature_unlock_levels")
+      .select("feature, unlock_level");
+    const diaryUnlockLevel = featureLevels?.find((r: any) => r.feature === "diary")?.unlock_level ?? 25;
+
     // --- Batch mode: service-role triggers for all eligible pairs ---
     if (isBatchMode) {
-      return await handleBatchMode(supabase);
+      return await handleBatchMode(supabase, diaryUnlockLevel);
     }
 
     // --- Single mode: JWT user requests diary entry for a character ---
@@ -107,6 +113,22 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // Check user's level meets diary unlock threshold
+    const { data: relLevel } = await supabase
+      .from("relationship_levels")
+      .select("level")
+      .eq("user_id", user.id)
+      .eq("character_id", characterId)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    if ((relLevel?.level ?? 1) < diaryUnlockLevel) {
+      return new Response(
+        JSON.stringify({ error: "Diary unlocks at level " + diaryUnlockLevel }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     const entry = await generateDiaryEntry(
       supabase,
       user.id,
@@ -138,7 +160,7 @@ Deno.serve(async (req: Request) => {
 // Batch mode: find eligible pairs and generate diary entries
 // =============================================================================
 
-async function handleBatchMode(supabase: ReturnType<typeof createClient>) {
+async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryUnlockLevel: number) {
   // Find eligible pairs:
   // - Premium users
   // - last_diary_at IS NULL OR last_diary_at < now() - 3 days
@@ -154,7 +176,7 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>) {
       conversations!inner(id, message_count)
     `)
     .eq("is_active", true)
-    .gte("level", 5)
+    .gte("level", diaryUnlockLevel)
     .or(`last_diary_at.is.null,last_diary_at.lt.${threeDaysAgo}`);
 
   if (relError || !relationships) {

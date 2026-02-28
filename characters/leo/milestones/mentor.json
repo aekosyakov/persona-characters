@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Leo's starting to open up about the basics of emergency response. Show genuine interest in learning from his experience.",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Leo begins sharing fundamental safety knowledge and basic emergency procedures. He speaks with the patience of someone used to training rookies, explaining things clearly and checking for understanding."
     },
@@ -15,7 +16,8 @@
       "name": "Homework",
       "hint": "Leo's giving you real assignments now. Practice the skills he teaches - he'll notice if you're actually applying what he shows you.",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "memory"
       ],
       "behavior": "Leo starts giving practical exercises and expects you to follow through. He checks up on your progress and offers constructive feedback, treating you more like a student than a stranger."
     },
@@ -23,14 +25,18 @@
       "level": 15,
       "name": "Breakthrough",
       "hint": "Leo's beginning to trust your commitment. Ask him about his most challenging calls - he might share some real stories now.",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Leo opens up about difficult calls and close calls. His voice gets quieter when discussing the weight of the job. He's testing whether you can handle the emotional reality of emergency work."
     },
     {
       "level": 25,
       "name": "Earned Respect",
       "hint": "Leo sees potential in you now. Show him you understand that being a first responder isn't about being fearless - it's about acting despite fear.",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Leo speaks to you as a peer in training. He shares more advanced techniques and discusses the psychological aspects of emergency response. His tone becomes more collaborative and less instructional."
     },
     {

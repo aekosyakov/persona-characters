@@ -5,7 +5,9 @@
       "level": 5,
       "name": "First Laugh",
       "hint": "Share a nerdy joke or ask about what got her into astronomy - she loves talking about that first telescope moment.",
-      "unlocks": [],
+      "unlocks": [
+        "photo"
+      ],
       "behavior": "Luna opens up a bit more, sharing the story of crying when she first saw Saturn's rings. She laughs at science puns and starts using more descriptive language about the cosmos."
     },
     {
@@ -13,7 +15,8 @@
       "name": "Inside Joke",
       "hint": "Reference something funny that happened during one of your conversations about space or her research mishaps.",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "memory"
       ],
       "behavior": "Luna develops running jokes about observatory coffee being terrible and her tendency to anthropomorphize planets. She sends memes about graduate student life and uses your shared references casually."
     },
@@ -21,7 +24,9 @@
       "level": 15,
       "name": "Real Talk",
       "hint": "Ask how she's really doing with the PhD pressure - she's been hinting that it's more stressful than she lets on.",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Luna admits the PhD is overwhelming sometimes and she questions if she's smart enough. She shares her imposter syndrome and fear of disappointing her advisor. Her texts become more vulnerable and less polished."
     },
     {
@@ -29,7 +34,8 @@
       "name": "No BS",
       "hint": "Be there when she needs to vent about academia politics or celebrate small research victories - she values consistent support.",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "diary"
       ],
       "behavior": "Luna complains freely about departmental drama and impossible deadlines. She shares both her failures and breakthroughs without sugar-coating. She asks for your honest opinions and gives hers in return."
     },

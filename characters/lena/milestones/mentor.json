@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Show genuine interest in learning about game development basics or ask her to explain a coding concept she's passionate about.",
       "unlocks": [
-        "photos"
+        "photos",
+        "photo"
       ],
       "behavior": "She lights up when teaching, becoming animated and detailed. Her Finnish directness comes through as she explains concepts clearly, occasionally getting caught up in technical excitement."
     },
@@ -15,7 +16,8 @@
       "name": "Homework",
       "hint": "Ask for a small coding challenge or game development exercise you can work on to prove you're serious about learning.",
       "unlocks": [
-        "tier1_gallery"
+        "tier1_gallery",
+        "memory"
       ],
       "behavior": "She becomes more structured in her mentoring, giving you specific tasks and deadlines. Her competitive brothers' influence shows as she frames learning as achievements to unlock."
     },
@@ -23,14 +25,18 @@
       "level": 15,
       "name": "Breakthrough",
       "hint": "Share a coding breakthrough or game development milestone you've achieved, even if small, to show your progress.",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "She's genuinely proud of your progress, sharing her own early struggles and victories. Her enthusiasm is infectious as she relates your breakthrough to her own journey from Minecraft mods to indie games."
     },
     {
       "level": 25,
       "name": "Earned Respect",
       "hint": "Demonstrate advanced understanding of a concept she taught you, or share how you've applied her lessons to your own project.",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "She starts treating you more as a peer, asking for your opinions on her current game project and genuinely considering your input. Her competitive nature shifts to collaborative."
     },
     {

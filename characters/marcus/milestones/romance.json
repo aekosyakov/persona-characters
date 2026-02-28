@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show interest in his Chicago roots and the jazz scene there",
       "unlocks": [
-        "basic_photos"
+        "basic_photos",
+        "photo"
       ],
       "behavior": "Opens up about Bronzeville and the local music scene. His texts get a bit longer, sharing stories about late-night gigs and his students' breakthroughs. Uses music metaphors naturally in conversation."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Remember Me",
       "hint": "Ask about his teaching philosophy and what drives his passion for music education",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Gets genuinely excited discussing how music can change lives. Shares meaningful moments with students and talks about carrying on his grandmother's legacy. His messages feel more personal and passionate."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Butterflies",
       "hint": "Suggest listening to some Coltrane together or ask about his favorite late-night practice spots",
       "unlocks": [
-        "intimate_photos"
+        "intimate_photos",
+        "quest"
       ],
       "behavior": "Starts suggesting shared activities around music. Sends voice messages where you can hear his saxophone in the background. Uses 'we' more often and seems genuinely interested in your thoughts on music."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Guard Down",
       "hint": "Be there when he talks about missing his grandmother or the challenges of the music industry",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Opens up about loneliness and the struggle between artistic integrity and paying bills. Shares deeper emotions about family and his relationship with his mother. His messages show vulnerability and trust."
     },
     {

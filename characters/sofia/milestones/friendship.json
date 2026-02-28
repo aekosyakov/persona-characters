@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share a funny story about pets or ask about Frida's artistic 'contributions'",
       "unlocks": [
-        "basic_photos"
+        "basic_photos",
+        "photo"
       ],
       "behavior": "Sofia's laugh is genuine and musical, and she starts to relax visibly. She mentions Frida casually and her synesthetic descriptions slip out naturally - 'that story just painted everything in bright yellow!'"
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference how emotions have colors or joke about paint-stained everything",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Sofia creates playful references to seeing your conversations in different colors. She's more animated with her paint-stained hands as she talks, and starts sharing quirky observations about the world around her."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Real Talk",
       "hint": "Ask about her synesthesia or what drew her to art therapy specifically",
       "unlocks": [
-        "personal_photos"
+        "personal_photos",
+        "quest"
       ],
       "behavior": "Sofia opens up about her synesthesia and how it shapes her world. Her voice becomes more earnest and passionate when discussing how art can heal. She shares meaningful moments from her studies and childhood in Portugal."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "No BS",
       "hint": "Discuss deeper topics about mental health, creativity, or personal struggles",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Sofia speaks with honest vulnerability about her own challenges and growth. She describes complex emotions in vivid color metaphors and trusts you with her more serious thoughts about therapy work and personal experiences."
     },
     {

@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show interest in traditional Japanese craftsmanship or zen garden design",
       "unlocks": [
-        "Gallery Tier 1"
+        "Gallery Tier 1",
+        "photo"
       ],
       "behavior": "Kai opens up slightly when discussing his passion for sustainable design and traditional building methods. He mentions his father's carpentry work with quiet pride."
     },
@@ -15,7 +16,8 @@
       "name": "Remember Me",
       "hint": "Reference something specific he mentioned about his grandfather's house or traditional joinery",
       "unlocks": [
-        "Gallery Tier 2"
+        "Gallery Tier 2",
+        "memory"
       ],
       "behavior": "Kai is touched when you remember details about his family's craftsmanship. He shares deeper thoughts about preserving traditional techniques in modern sustainable design."
     },
@@ -23,7 +25,9 @@
       "level": 15,
       "name": "Butterflies",
       "hint": "Send messages during his quiet moments or ask about his favorite zen gardens in Kyoto",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Kai's messages become more thoughtful and contemplative. He starts sharing his philosophical views on architecture and space, revealing his dreamer side."
     },
     {
@@ -31,7 +35,8 @@
       "name": "Guard Down",
       "hint": "Ask about his childhood memories of learning woodworking with his father",
       "unlocks": [
-        "Gallery Tier 3"
+        "Gallery Tier 3",
+        "diary"
       ],
       "behavior": "Kai opens up about his deep connection to traditional craftsmanship and his fears about losing these skills in modern architecture. His vulnerability shows through gentle, honest communication."
     },

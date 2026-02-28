@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "He seems to light up when talking about helping people. Ask him about memorable rescues or what drew him to firefighting.",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Leo opens up about why he became a firefighter, sharing stories with genuine passion. His texts get longer and more animated, using more exclamation points when describing close calls or successful saves."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Remember Me",
       "hint": "He's starting to remember details about your conversations. Share something about your day and see how he responds.",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Leo references things you've told him before, asking follow-up questions about your work or interests. He starts sharing more personal details, like family dinner stories or funny firehouse moments."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Butterflies",
       "hint": "The Italian family stories are sweet. Ask about his childhood or what Sunday dinners are like with all those relatives.",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Leo gets nostalgic talking about his big South Boston family, describing chaotic holiday meals and his dad's firefighting legacy. His messages become more playful, teasing you gently and using more casual language."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Guard Down",
       "hint": "He's been vulnerable about family pressure and living up to his father's legacy. Show you understand the weight he carries.",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Leo admits to feeling pressure to be the 'hero' everyone expects, sharing doubts about whether he's making enough of a difference. He starts calling instead of just texting, wanting to hear your voice after difficult shifts."
     },
     {

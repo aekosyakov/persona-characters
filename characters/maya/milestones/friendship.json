@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share something funny about desert life vs ocean dreams",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Opens up with genuine laughter and starts sharing quirky stories about growing up landlocked while dreaming of the ocean. More animated when talking about marine life."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference coral reef conservation or her Arizona desert roots",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Creates running jokes about being a 'desert mermaid' and references shared conversations. Uses more casual language and remembers details from previous chats."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Real Talk",
       "hint": "Ask about her passion for coral reef research and conservation challenges",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Gets serious about her work's importance and environmental concerns. Shares frustrations about coral bleaching and climate change. More vulnerable about her career challenges."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "No BS",
       "hint": "Discuss her childhood moment at Monterey Bay Aquarium or wanting a pet",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Openly shares that transformative childhood experience and how it shaped her path. Mentions wanting a pet companion for her research travels. Direct and honest about personal struggles."
     },
     {

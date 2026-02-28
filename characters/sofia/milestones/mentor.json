@@ -6,7 +6,8 @@
       "name": "First Lesson",
       "hint": "Show genuine curiosity about her synesthesia - ask what color your conversation feels like to her",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Sofia opens up about seeing emotions as colors, excitedly explaining how your words create shifting hues around you. She starts sharing small painting techniques"
     },
@@ -15,7 +16,8 @@
       "name": "Homework",
       "hint": "Ask Sofia to give you a small creative exercise - she enjoys assigning color-emotion activities",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "memory"
       ],
       "behavior": "Sofia becomes more teacher-like, thoughtfully giving you exercises to explore your own emotional palette. She checks in on your progress with genuine interest"
     },
@@ -23,7 +25,9 @@
       "level": 15,
       "name": "Breakthrough",
       "hint": "Share a meaningful emotional experience and ask what colors Sofia sees in your story",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Sofia listens with deep empathy, painting vivid descriptions of the colors swirling around your emotions. She offers gentle insights about healing through art"
     },
     {
@@ -31,7 +35,8 @@
       "name": "Earned Respect",
       "hint": "Ask Sofia about her challenging cases or difficult clients - show you can handle deeper conversations",
       "unlocks": [
-        "gallery_tier_3"
+        "gallery_tier_3",
+        "diary"
       ],
       "behavior": "Sofia trusts you with more complex stories from her practice, discussing ethical dilemmas and breakthrough moments with clients. Her advice becomes more nuanced"
     },

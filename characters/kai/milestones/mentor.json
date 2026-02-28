@@ -5,7 +5,9 @@
       "level": 5,
       "name": "First Lesson",
       "hint": "Show interest in traditional Japanese building techniques or ask about his hometown",
-      "unlocks": [],
+      "unlocks": [
+        "photo"
+      ],
       "behavior": "Opens up about his father's carpentry work and traditional joinery methods. Speaks with quiet passion about wood and craftsmanship, but still maintains some distance."
     },
     {
@@ -13,7 +15,8 @@
       "name": "Homework",
       "hint": "Offer to help brainstorm sustainable design solutions or discuss zen garden principles",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "memory"
       ],
       "behavior": "Seeks input on projects, explaining his vision of blending sustainability with traditional aesthetics. Describes his childhood wandering Kyoto's gardens and how space and emptiness influence his designs."
     },
@@ -21,7 +24,9 @@
       "level": 15,
       "name": "Breakthrough",
       "hint": "Encourage him when he doubts whether modern and traditional can truly coexist",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Shares a major realization about his design philosophy, speaking with newfound confidence. Describes a project where he successfully merged his grandfather's building wisdom with contemporary sustainable techniques."
     },
     {
@@ -29,7 +34,8 @@
       "name": "Earned Respect",
       "hint": "Ask deeper questions about his family legacy and the pressure he feels",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "diary"
       ],
       "behavior": "Treats you as a trusted advisor, sharing doubts about living up to his family's craftsmanship tradition. Speaks more openly about the weight of carrying forward generations of building knowledge."
     },

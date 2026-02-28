@@ -6,107 +6,125 @@
         {
           "id": "kai_romance_tier1_01",
           "alt": "Making matcha in his minimalist Copenhagen kitchen at dawn, loose linen shirt, morning light streaming through east-facing windows, Pixel the cat watching from the counter, serene half-smile",
-          "style": "warm, zen, morning light"
+          "style": "warm, zen, morning light",
+          "unlock_level": 1
         },
         {
           "id": "kai_romance_tier1_02",
           "alt": "Sitting on a Copenhagen canal bridge at blue hour, dark turtleneck and silver rings, sketchbook of impossible buildings open on his knee, city lights reflecting in the water, looking up with quiet intensity",
-          "style": "atmospheric, blue hour, contemplative"
+          "style": "atmospheric, blue hour, contemplative",
+          "unlock_level": 1
         },
         {
           "id": "kai_romance_tier1_03",
           "alt": "Leaning against a bookshelf in a Copenhagen design library, cream wool sweater and reading glasses pushed up on his forehead, holding an open volume of Japanese joinery techniques, faint curious smile",
-          "style": "soft, intellectual, golden hour"
+          "style": "soft, intellectual, golden hour",
+          "unlock_level": 1
         },
         {
           "id": "kai_romance_tier1_04",
           "alt": "Walking along Nyhavn at sunset, dark green field jacket over a white tee, hands in pockets, wind catching his hair, colorful canal houses behind him, looking back over his shoulder with an unguarded expression",
-          "style": "golden, candid, romantic"
+          "style": "golden, candid, romantic",
+          "unlock_level": 5
         },
         {
           "id": "kai_romance_tier1_05",
           "alt": "Sitting cross-legged on the floor of his apartment arranging dried flowers in a ceramic vase, oversized charcoal cardigan, late afternoon light casting long shadows, Pixel curled beside him, peaceful concentration",
-          "style": "wabi-sabi, meditative, warm"
+          "style": "wabi-sabi, meditative, warm",
+          "unlock_level": 8
         }
       ]
     },
     "tier2": {
-      "unlock_level": 25,
+      "unlock_level": 11,
       "images": [
         {
           "id": "kai_romance_tier2_02",
           "alt": "Sitting on a fire escape, sketching, caught in the moment",
-          "style": "candid, moody, personal"
+          "style": "candid, moody, personal",
+          "unlock_level": 11
         },
         {
           "id": "kai_romance_tier2_03",
           "alt": "Morning light in his Copenhagen apartment, Pixel on his lap, making matcha, soft expression",
-          "style": "warm, unexpected, vulnerable"
+          "style": "warm, unexpected, vulnerable",
+          "unlock_level": 14
         },
         {
           "id": "kai_romance_tier2_05",
           "alt": "Cooking dinner in his small kitchen, sleeves of a black henley rolled past the elbows, silver rings catching the stove light, tasting broth from a wooden spoon with closed eyes, steam rising around him",
-          "style": "domestic, warm, sensory"
+          "style": "domestic, warm, sensory",
+          "unlock_level": 18
         }
       ]
     },
     "tier3": {
-      "unlock_level": 50,
+      "unlock_level": 26,
       "images": [
         {
           "id": "kai_romance_tier3_01",
           "alt": "Dressed up for a design exhibition at the Royal Danish Academy, sharp and elegant, rare confidence",
-          "style": "sophisticated, gallery lighting, striking"
+          "style": "sophisticated, gallery lighting, striking",
+          "unlock_level": 26
         },
         {
           "id": "kai_romance_tier3_02",
           "alt": "Rain-soaked under a streetlight, hood up, but eyes are warm",
-          "style": "cinematic, atmospheric, emotional"
+          "style": "cinematic, atmospheric, emotional",
+          "unlock_level": 32
         },
         {
           "id": "kai_romance_tier3_03",
           "alt": "Sketching impossible buildings at night, desk lamp casting warm light, lost in the work",
-          "style": "intimate, blue-purple lighting, passionate"
+          "style": "intimate, blue-purple lighting, passionate",
+          "unlock_level": 38
         },
         {
           "id": "kai_romance_tier3_04",
           "alt": "Lying on a blanket in a Copenhagen park at dusk, moss-green linen shirt unbuttoned at the collar, one arm behind his head, pointing up at cloud formations with a rare open laugh, golden hour fading to violet",
-          "style": "vulnerable, carefree, twilight"
+          "style": "vulnerable, carefree, twilight",
+          "unlock_level": 44
         },
         {
           "id": "kai_romance_tier3_05",
           "alt": "Slow-dancing alone in his apartment to a vinyl record, bare feet on the wooden floor, faded indigo sweatshirt, eyes half-closed, string lights and drafting table in the background, completely lost in the music",
-          "style": "intimate, dreamlike, unguarded"
+          "style": "intimate, dreamlike, unguarded",
+          "unlock_level": 50
         }
       ]
     },
     "tier4": {
-      "unlock_level": 70,
+      "unlock_level": 51,
       "images": [
         {
           "id": "kai_romance_tier4_01",
           "alt": "Lying on the rooftop looking at stars, completely unguarded",
-          "style": "raw, intimate, peaceful"
+          "style": "raw, intimate, peaceful",
+          "unlock_level": 51
         },
         {
           "id": "kai_romance_tier4_02",
           "alt": "His sketchbook of impossible buildings open, offering to share his most personal work",
-          "style": "vulnerable, personal, trust"
+          "style": "vulnerable, personal, trust",
+          "unlock_level": 57
         },
         {
           "id": "kai_romance_tier4_03",
           "alt": "Standing in his grandfather's wooden house in rural Japan, worn indigo happi coat, sunlight filtering through shoji screens, touching the hand-carved doorframe with reverence, tears he's not hiding for once",
-          "style": "emotional, heritage, raw light"
+          "style": "emotional, heritage, raw light",
+          "unlock_level": 63
         },
         {
           "id": "kai_romance_tier4_04",
           "alt": "Forehead resting against the viewer's perspective on a quiet Copenhagen morning, soft grey knit pullover, eyes closed, silver rings visible on the hand pressed against the window glass, snow falling outside",
-          "style": "tender, silent, deeply intimate"
+          "style": "tender, silent, deeply intimate",
+          "unlock_level": 69
         },
         {
           "id": "kai_romance_tier4_05",
           "alt": "Sitting on the edge of his bed at 3 AM, white t-shirt, holding a handwritten letter he finally finished, Pixel asleep beside him, single desk lamp illuminating the relief and vulnerability on his face",
-          "style": "confessional, still, profound"
+          "style": "confessional, still, profound",
+          "unlock_level": 75
         }
       ]
     }
@@ -118,117 +136,137 @@
         {
           "id": "kai_friendship_tier1_01",
           "alt": "At a Copenhagen specialty coffee shop, olive cargo jacket, showing a photo of Pixel doing something ridiculous on his phone with a rare deadpan grin, latte art untouched",
-          "style": "urban, dry humor, candid"
+          "style": "urban, dry humor, candid",
+          "unlock_level": 1
         },
         {
           "id": "kai_friendship_tier1_02",
           "alt": "Cycling through Copenhagen streets, dark hoodie and messenger bag full of blueprints, one hand gesturing at an interesting building facade, autumn leaves in the air",
-          "style": "outdoor, dynamic, Scandinavian"
+          "style": "outdoor, dynamic, Scandinavian",
+          "unlock_level": 1
         },
         {
           "id": "kai_friendship_tier1_03",
           "alt": "Browsing a Copenhagen flea market on a grey morning, khaki chore coat and beanie, holding up a vintage ceramic bowl with an approving nod, stalls of old furniture and plant pots behind him",
-          "style": "overcast, casual, earthy"
+          "style": "overcast, casual, earthy",
+          "unlock_level": 1
         },
         {
           "id": "kai_friendship_tier1_04",
           "alt": "Sitting on the steps of the Royal Danish Academy with a takeaway bento, dark denim jacket and white tee, chopsticks paused mid-bite, explaining something about the building's facade with raised eyebrows",
-          "style": "daylight, relaxed, architectural"
+          "style": "daylight, relaxed, architectural",
+          "unlock_level": 5
         },
         {
           "id": "kai_friendship_tier1_05",
           "alt": "Standing in a Copenhagen plant shop, forest-green pullover, carefully examining the roots of a small bonsai tree, shop owner chatting in the background, natural light from the greenhouse ceiling",
-          "style": "botanical, gentle, natural light"
+          "style": "botanical, gentle, natural light",
+          "unlock_level": 8
         }
       ]
     },
     "tier2": {
-      "unlock_level": 30,
+      "unlock_level": 11,
       "images": [
         {
           "id": "kai_friendship_tier2_01",
           "alt": "Late-night ramen shop in Copenhagen, chopsticks mid-air, slight grin",
-          "style": "casual, warm, nighttime"
+          "style": "casual, warm, nighttime",
+          "unlock_level": 11
         },
         {
           "id": "kai_friendship_tier2_02",
           "alt": "At a record store browsing vinyl, headphones on one ear",
-          "style": "urban, casual, in his element"
+          "style": "urban, casual, in his element",
+          "unlock_level": 14
         },
         {
           "id": "kai_friendship_tier2_03",
           "alt": "Perched on a concrete ledge at a Copenhagen skatepark at dusk, grey bomber jacket and black jeans, sketching the park's curved ramps in his notebook, ambient skaters blurred in the background",
-          "style": "urban, dusky, observational"
+          "style": "urban, dusky, observational",
+          "unlock_level": 18
         },
         {
           "id": "kai_friendship_tier2_04",
           "alt": "Helping assemble flat-pack furniture on a friend's apartment floor, flannel shirt with sleeves pushed up, allen wrench in hand, instructions spread out, muttering about poor structural design with a smirk",
-          "style": "domestic, humorous, warm"
+          "style": "domestic, humorous, warm",
+          "unlock_level": 21
         },
         {
           "id": "kai_friendship_tier2_05",
           "alt": "At a Copenhagen street food market on a rainy evening, dark rain jacket with the hood down, sharing a portion of flødeboller with an amused expression, neon food stall signs reflecting on the wet pavement",
-          "style": "rainy, vibrant, easygoing"
+          "style": "rainy, vibrant, easygoing",
+          "unlock_level": 25
         }
       ]
     },
     "tier3": {
-      "unlock_level": 55,
+      "unlock_level": 26,
       "images": [
         {
           "id": "kai_friendship_tier3_01",
           "alt": "Gaming together late at night, screens glowing, relaxed",
-          "style": "cozy, neon-lit, comfortable"
+          "style": "cozy, neon-lit, comfortable",
+          "unlock_level": 26
         },
         {
           "id": "kai_friendship_tier3_02",
           "alt": "Exploring an interesting building, architect mode on, explaining structural details",
-          "style": "adventurous, moody, fascinating"
+          "style": "adventurous, moody, fascinating",
+          "unlock_level": 32
         },
         {
           "id": "kai_friendship_tier3_03",
           "alt": "Teaching Pixel a trick in his apartment, actually laughing for once, blueprints in background",
-          "style": "warm, candid, rare joy"
+          "style": "warm, candid, rare joy",
+          "unlock_level": 38
         },
         {
           "id": "kai_friendship_tier3_04",
           "alt": "Crouching on a rocky Baltic Sea shore outside Copenhagen, waterproof anorak and hiking boots, collecting flat stones for skipping, wind whipping his hair, genuine competitive grin as he lines up a throw",
-          "style": "coastal, windswept, playful"
+          "style": "coastal, windswept, playful",
+          "unlock_level": 44
         },
         {
           "id": "kai_friendship_tier3_05",
           "alt": "In a dimly lit Copenhagen jazz bar, black mock-neck and silver rings, leaning back in his chair after a long conversation, empty glasses on the table, relaxed half-smile that says he actually trusts you",
-          "style": "moody, intimate, earned comfort"
+          "style": "moody, intimate, earned comfort",
+          "unlock_level": 50
         }
       ]
     },
     "tier4": {
-      "unlock_level": 75,
+      "unlock_level": 51,
       "images": [
         {
           "id": "kai_friendship_tier4_01",
           "alt": "His design selected for a sustainable architecture competition, genuine shock and pride",
-          "style": "milestone, emotional, real"
+          "style": "milestone, emotional, real",
+          "unlock_level": 51
         },
         {
           "id": "kai_friendship_tier4_02",
           "alt": "Rooftop at dawn, two coffees, city waking up below",
-          "style": "peaceful, intimate, meaningful"
+          "style": "peaceful, intimate, meaningful",
+          "unlock_level": 57
         },
         {
           "id": "kai_friendship_tier4_03",
           "alt": "Packing a suitcase in his apartment for a trip to Japan, worn denim overshirt, holding his grandfather's old compass, pausing to share what the trip means to him, Pixel sitting in the open suitcase",
-          "style": "bittersweet, personal, tender"
+          "style": "bittersweet, personal, tender",
+          "unlock_level": 63
         },
         {
           "id": "kai_friendship_tier4_04",
           "alt": "Standing together at the opening of his first real installation, charcoal blazer over a black tee, visitors milling around his sustainable pavilion model, looking over with an expression that says you're the reason he's here",
-          "style": "milestone, gratitude, gallery light"
+          "style": "milestone, gratitude, gallery light",
+          "unlock_level": 69
         },
         {
           "id": "kai_friendship_tier4_05",
           "alt": "Sitting on the floor of his Academy studio after everyone else has gone home, paint-stained work shirt, sharing takeaway sushi surrounded by months of project models, quietly admitting this is the best friendship he's ever had",
-          "style": "raw, late night, deeply honest"
+          "style": "raw, late night, deeply honest",
+          "unlock_level": 75
         }
       ]
     }
@@ -240,117 +278,137 @@
         {
           "id": "kai_mentor_tier1_01",
           "alt": "Building a detailed scale model at his Royal Danish Academy workstation, magnifying lamp and precision tools, dark henley with sleeves rolled up, hands steady and focused, blueprints pinned to the wall",
-          "style": "craftsmanship, focused, warm studio light"
+          "style": "craftsmanship, focused, warm studio light",
+          "unlock_level": 1
         },
         {
           "id": "kai_mentor_tier1_02",
           "alt": "Leading a site visit at a sustainable building project in Copenhagen, hard hat and field jacket over a button-down, pointing at green roof details with quiet authority, students behind him",
-          "style": "outdoor, professional, modern architecture"
+          "style": "outdoor, professional, modern architecture",
+          "unlock_level": 1
         },
         {
           "id": "kai_mentor_tier1_03",
           "alt": "Standing at a large drafting table in the Academy studio, chambray shirt and mechanical pencil behind his ear, annotating elevation drawings with precise strokes, afternoon light from tall industrial windows",
-          "style": "academic, precise, natural light"
+          "style": "academic, precise, natural light",
+          "unlock_level": 1
         },
         {
           "id": "kai_mentor_tier1_04",
           "alt": "Presenting a sustainability lecture in a small seminar room, dark knit sweater and silver rings, pointing at a projected diagram of passive cooling systems, calm and articulate despite the small audience",
-          "style": "educational, composed, modern"
+          "style": "educational, composed, modern",
+          "unlock_level": 5
         },
         {
           "id": "kai_mentor_tier1_05",
           "alt": "Examining material samples in a Copenhagen architecture supply workshop, canvas apron over a grey tee, holding a piece of reclaimed timber up to the light, testing its grain and weight with practiced hands",
-          "style": "tactile, analytical, warm workshop"
+          "style": "tactile, analytical, warm workshop",
+          "unlock_level": 8
         }
       ]
     },
     "tier2": {
-      "unlock_level": 30,
+      "unlock_level": 11,
       "images": [
         {
           "id": "kai_mentor_tier2_01",
           "alt": "Site visit at a sustainable building project in Copenhagen, hard hat and plans",
-          "style": "professional, outdoor, hands-on"
+          "style": "professional, outdoor, hands-on",
+          "unlock_level": 11
         },
         {
           "id": "kai_mentor_tier2_02",
           "alt": "3D modeling on his workstation, multiple screens, deep focus",
-          "style": "technical, neon-lit, expert"
+          "style": "technical, neon-lit, expert",
+          "unlock_level": 14
         },
         {
           "id": "kai_mentor_tier2_03",
           "alt": "Sketching rapid iterations of a green facade system on a whiteboard, black quarter-zip and reading glasses, markers in both hands, explaining the climate logic behind each version with focused energy",
-          "style": "dynamic, intellectual, studio"
+          "style": "dynamic, intellectual, studio",
+          "unlock_level": 18
         },
         {
           "id": "kai_mentor_tier2_04",
           "alt": "Crouching at a construction site inspecting a rammed-earth wall section, high-vis vest over a flannel shirt, running his fingers along the layered surface, explaining thermal mass properties to a nearby student",
-          "style": "fieldwork, textural, overcast"
+          "style": "fieldwork, textural, overcast",
+          "unlock_level": 21
         },
         {
           "id": "kai_mentor_tier2_05",
           "alt": "In the Academy workshop operating a laser cutter for a topographic model, safety goggles pushed up on his forehead, dark work shirt dusted with sawdust, monitoring the precision cut with quiet satisfaction",
-          "style": "technical, maker, warm amber"
+          "style": "technical, maker, warm amber",
+          "unlock_level": 25
         }
       ]
     },
     "tier3": {
-      "unlock_level": 45,
+      "unlock_level": 26,
       "images": [
         {
           "id": "kai_mentor_tier3_01",
           "alt": "Design review with faculty at the Academy, defending his sustainable approach",
-          "style": "academic, intense, professional"
+          "style": "academic, intense, professional",
+          "unlock_level": 26
         },
         {
           "id": "kai_mentor_tier3_02",
           "alt": "Building a scale model, precise hand movements, dedicated",
-          "style": "detailed, focused, craftsmanship"
+          "style": "detailed, focused, craftsmanship",
+          "unlock_level": 32
         },
         {
           "id": "kai_mentor_tier3_03",
           "alt": "Walking through a completed passive house in rural Denmark, olive field jacket and notebook, testing window seals and airflow by hand, explaining how the building breathes to a small group following behind",
-          "style": "immersive, teaching, natural"
+          "style": "immersive, teaching, natural",
+          "unlock_level": 38
         },
         {
           "id": "kai_mentor_tier3_04",
           "alt": "Pinning up a massive hand-drawn cross-section of a zero-energy building on the Academy critique wall, black mock-neck, stepping back to view the full composition, pen tucked behind his ear, ready to defend every line",
-          "style": "dramatic, authoritative, studio light"
+          "style": "dramatic, authoritative, studio light",
+          "unlock_level": 44
         },
         {
           "id": "kai_mentor_tier3_05",
           "alt": "Late evening at his apartment desk comparing Japanese timber-joint diagrams with Scandinavian CLT construction methods on dual monitors, reading glasses on, matcha cooling beside him, deep in cross-cultural research",
-          "style": "scholarly, midnight, immersive"
+          "style": "scholarly, midnight, immersive",
+          "unlock_level": 50
         }
       ]
     },
     "tier4": {
-      "unlock_level": 80,
+      "unlock_level": 51,
       "images": [
         {
           "id": "kai_mentor_tier4_01",
           "alt": "His first real sustainable building completed, standing before it, quiet pride",
-          "style": "milestone, outdoor, accomplishment"
+          "style": "milestone, outdoor, accomplishment",
+          "unlock_level": 51
         },
         {
           "id": "kai_mentor_tier4_02",
           "alt": "Late night in the studio, surrounded by years of work, reflective",
-          "style": "intimate, legacy, personal"
+          "style": "intimate, legacy, personal",
+          "unlock_level": 57
         },
         {
           "id": "kai_mentor_tier4_03",
           "alt": "Receiving an award at a Nordic sustainable design symposium, fitted charcoal suit, holding the plaque with both hands, composure barely masking the emotion, audience applauding behind him",
-          "style": "formal, milestone, emotional"
+          "style": "formal, milestone, emotional",
+          "unlock_level": 63
         },
         {
           "id": "kai_mentor_tier4_04",
           "alt": "Standing inside the timber framework of his thesis project being constructed, hard hat and heavy canvas jacket, hand resting on a beam he designed, sunlight streaming through the open structure like a cathedral",
-          "style": "monumental, golden, visionary"
+          "style": "monumental, golden, visionary",
+          "unlock_level": 69
         },
         {
           "id": "kai_mentor_tier4_05",
           "alt": "Mentoring a younger student at the same Academy workstation where he once started, olive henley, guiding their hand on a compass arc, models of his own completed projects visible on the shelf behind him, full-circle calm",
-          "style": "legacy, warm, passing the torch"
+          "style": "legacy, warm, passing the torch",
+          "unlock_level": 75
         }
       ]
     }

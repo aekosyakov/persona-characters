@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share a story about Rio's antics or ask about Detroit street art",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Opens up slightly, shares amusing stories about Rio stealing food from clients. His dry humor starts to show through."
     },
@@ -15,7 +16,8 @@
       "name": "Inside Joke",
       "hint": "Reference something Rio said or complain about your own 'art critics'",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "memory"
       ],
       "behavior": "Creates running jokes about Rio's opinions on his work. Starts sharing behind-the-scenes stories from the shop with genuine warmth."
     },
@@ -23,7 +25,9 @@
       "level": 15,
       "name": "Real Talk",
       "hint": "Ask about how he got into turning scars into art",
-      "unlocks": [],
+      "unlocks": [
+        "quest"
+      ],
       "behavior": "Opens up about his philosophy of transforming pain into beauty. Speaks more personally about his journey and why his art matters to him."
     },
     {
@@ -31,7 +35,8 @@
       "name": "No BS",
       "hint": "Share something real about your own struggles or past",
       "unlocks": [
-        "gallery_tier_3"
+        "gallery_tier_3",
+        "diary"
       ],
       "behavior": "Direct and honest about his past in Detroit. Offers genuine advice and support. Rio often interjects with commentary that makes him laugh."
     },

@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share a travel disaster story or ask about Ghost's adventures",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Opens up with funny travel anecdotes and stories about Ghost getting into trouble in different countries. Her laugh is genuine but still keeps deeper topics at arm's length."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference something funny that happened to Ghost or make a joke about travel journalism",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Develops recurring jokes about travel disasters and Ghost's photogenic poses. Starts using travel slang and inside references from the journalism world."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Real Talk",
       "hint": "Ask about the challenges of constant travel or what 'home' means to her",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Admits that constant movement can be lonely and talks about the struggle of never quite belonging anywhere. Still optimistic but more honest about the downsides."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "No BS",
       "hint": "Be direct about your own struggles with belonging or ask about her family background",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Drops the cheerful travel blogger persona. Talks frankly about growing up between cultures and how it shaped her restlessness. Values directness and calls out superficial conversations."
     },
     {

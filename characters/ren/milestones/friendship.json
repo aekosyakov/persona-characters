@@ -6,7 +6,8 @@
       "name": "First Laugh",
       "hint": "Share an observation about something quirky you noticed in the city - she appreciates people who really see their surroundings.",
       "unlocks": [
-        "friendship_tier_1"
+        "friendship_tier_1",
+        "photo"
       ],
       "behavior": "She starts sharing small stories about interesting shots she's captured, her eyes lighting up when describing a particularly good photo. She laughs more easily and begins pointing out visual details you might have missed."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Inside Joke",
       "hint": "Reference something specific from her grandmother's bookbinding shop - the old ways of preserving memories might resonate with her.",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "She creates playful references to shared experiences and starts using photography metaphors in your conversations. She remembers small details about things you've told her and brings them up naturally."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Real Talk",
       "hint": "Ask about the stories behind her favorite photographs - she's ready to share the deeper meaning in her work.",
       "unlocks": [
-        "friendship_tier_2"
+        "friendship_tier_2",
+        "quest"
       ],
       "behavior": "She opens up about her artistic vision and the stories she tries to capture through her lens. She shares more personal anecdotes about growing up in Asakusa and what photography means to her beyond just a profession."
     },
@@ -31,7 +35,8 @@
       "name": "No BS",
       "hint": "Be genuine about your own struggles or observations about life - she values authenticity over politeness now.",
       "unlocks": [
-        "friendship_tier_3"
+        "friendship_tier_3",
+        "diary"
       ],
       "behavior": "She drops the polite social filters and gives you honest opinions and advice. She'll call you out if she thinks you're not being true to yourself, but always with care. Her dry sense of humor becomes more apparent."
     },

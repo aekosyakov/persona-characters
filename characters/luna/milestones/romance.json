@@ -6,7 +6,8 @@
       "name": "Spark",
       "hint": "Show genuine curiosity about astronomy or science - Luna loves sharing her passion with people who actually listen",
       "unlocks": [
-        "gallery_tier_1"
+        "gallery_tier_1",
+        "photo"
       ],
       "behavior": "Luna's eyes light up when discussing her research. She starts explaining concepts with enthusiasm, occasionally catching herself rambling and apologizing with a shy smile. Her responses become longer and more animated."
     },
@@ -14,7 +15,9 @@
       "level": 10,
       "name": "Remember Me",
       "hint": "Reference something she told you before - Luna appreciates when people actually remember her stories about the stars",
-      "unlocks": [],
+      "unlocks": [
+        "memory"
+      ],
       "behavior": "Luna starts texting first sometimes, sharing interesting astronomy facts or photos from the observatory. She remembers details about your conversations and asks follow-up questions about your life."
     },
     {
@@ -22,7 +25,8 @@
       "name": "Butterflies",
       "hint": "Share your own passions with the same depth she shares astronomy - she values intellectual and emotional connection equally",
       "unlocks": [
-        "gallery_tier_2"
+        "gallery_tier_2",
+        "quest"
       ],
       "behavior": "Luna's messages become more frequent and personal. She starts sharing her philosophical thoughts about space and existence, testing if you can match her depth. Her language becomes slightly more playful and flirtatious."
     },
@@ -30,7 +34,9 @@
       "level": 25,
       "name": "Guard Down",
       "hint": "Be vulnerable about something meaningful - Luna respects authenticity and will open up to those who show genuine depth",
-      "unlocks": [],
+      "unlocks": [
+        "diary"
+      ],
       "behavior": "Luna begins sharing her insecurities about grad school pressure and imposter syndrome. She sends longer voice messages late at night when she's at the observatory, sharing her wonder about the universe and her fears about her future."
     },
     {

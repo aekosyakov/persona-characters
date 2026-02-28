@@ -72,6 +72,7 @@ interface ChatRequest {
   conversation_id?: string;
   character_id?: string;
   content: string;
+  image_url?: string;
 }
 
 Deno.serve(async (req: Request) => {
@@ -108,11 +109,18 @@ Deno.serve(async (req: Request) => {
     const userId = user.id;
 
     // --- 2. Parse request body ---
-    const { conversation_id, character_id, content } =
+    const { conversation_id, character_id, content, image_url: imageUrl } =
       (await req.json()) as ChatRequest;
 
-    if (!content || content.trim().length === 0) {
-      return new Response(JSON.stringify({ error: "Message content is required" }), {
+    if ((!content || content.trim().length === 0) && !imageUrl) {
+      return new Response(JSON.stringify({ error: "Message content or image is required" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (content && content.length > 10000) {
+      return new Response(JSON.stringify({ error: "Message too long (max 10,000 characters)" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -221,6 +229,12 @@ Deno.serve(async (req: Request) => {
         }
       );
     }
+
+    // --- 6b. Load feature unlock levels ---
+    const { data: featureLevels } = await supabase
+      .from("feature_unlock_levels")
+      .select("feature, unlock_level");
+    const levelFor = (f: string) => featureLevels?.find((r: any) => r.feature === f)?.unlock_level ?? 999;
 
     // --- 7. Create conversation if needed ---
     if (!conversationId && characterId) {
@@ -407,20 +421,86 @@ Deno.serve(async (req: Request) => {
     // --- 11. Load recent conversation history ---
     const { data: recentMessages } = await supabase
       .from("messages")
-      .select("role, content")
+      .select("role, content, metadata")
       .eq("conversation_id", conversationId)
       .order("created_at", { ascending: true })
       .limit(50);
 
     const conversationHistory = (recentMessages ?? []).map(
-      (m: { role: string; content: string }) => ({
-        role: m.role as "user" | "assistant",
-        content: m.content,
-      })
+      (m: { role: string; content: string; metadata?: Record<string, unknown> }) => {
+        let msgContent = m.content;
+        // Annotate photo/secret messages so the character knows it sent them
+        if (m.role === "assistant" && m.metadata?.type === "photo") {
+          msgContent = `[You sent a photo with caption: "${m.content}"]`;
+        } else if (m.role === "assistant" && m.metadata?.type === "secret") {
+          msgContent = `[You shared a personal secret: "${m.content}"]`;
+        } else if (m.role === "assistant" && m.metadata?.type === "spontaneous") {
+          msgContent = `[You sent a spontaneous message: "${m.content}"]`;
+        } else if (m.role === "user" && m.metadata?.type === "user_photo") {
+          msgContent = m.content && m.content !== "[Photo]"
+            ? `[User sent a photo with caption: "${m.content}"]`
+            : `[User sent a photo]`;
+        }
+        return {
+          role: m.role as "user" | "assistant",
+          content: msgContent,
+        };
+      }
     );
 
-    // Add the new user message
-    conversationHistory.push({ role: "user", content });
+    // Add the new user message (with optional image for vision)
+    let imageBase64: string | null = null;
+    let mediaType = "image/jpeg";
+
+    if (imageUrl) {
+      try {
+        const imgResponse = await fetch(imageUrl, {
+          headers: { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (imgResponse.ok) {
+          const contentType = imgResponse.headers.get("content-type") ?? "";
+          const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+          if (!ALLOWED_IMAGE_TYPES.some((t) => contentType.startsWith(t))) {
+            return new Response(
+              JSON.stringify({ error: "Unsupported file type. Send a JPEG, PNG, GIF, or WebP image." }),
+              { status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            );
+          }
+          const imgBuffer = await imgResponse.arrayBuffer();
+          if (imgBuffer.byteLength > 5 * 1024 * 1024) {
+            return new Response(
+              JSON.stringify({ error: "Image too large (max 5MB)" }),
+              { status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            );
+          }
+          // Chunked base64 encoding — spread operator blows the stack for large images
+          const bytes = new Uint8Array(imgBuffer);
+          let binary = "";
+          for (let i = 0; i < bytes.length; i += 8192) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+          }
+          imageBase64 = btoa(binary);
+          mediaType = contentType;
+        } else {
+          console.error("Failed to fetch user image:", imgResponse.status);
+        }
+      } catch (imgErr) {
+        console.error("Error fetching user image:", imgErr);
+      }
+    }
+
+    if (imageBase64) {
+      const parts: Array<Record<string, unknown>> = [
+        { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
+      ];
+      if (content && content.trim().length > 0) {
+        parts.push({ type: "text", text: content });
+      }
+      conversationHistory.push({ role: "user", content: parts as unknown as string });
+    } else {
+      conversationHistory.push({ role: "user", content: content || "" });
+    }
 
     // --- 12. Call Anthropic Claude API with streaming ---
     // User message is saved to DB only after Anthropic responds successfully,
@@ -529,7 +609,8 @@ Deno.serve(async (req: Request) => {
           await supabase.from("messages").insert({
             conversation_id: conversationId,
             role: "user",
-            content,
+            content: content || "[Photo]",
+            metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
             tokens_used: 0,
           });
 
@@ -613,7 +694,7 @@ Deno.serve(async (req: Request) => {
           let questBonusXp = 0;
           let questHint: string | null = null;
 
-          if (v2Quest) {
+          if (v2Quest && currentLevel >= levelFor("quest")) {
             // Only send quest hint on first message of session, every 10th message,
             // or when the quest was just assigned (first few messages). This prevents
             // the hint banner from reappearing after every single message.
@@ -626,44 +707,27 @@ Deno.serve(async (req: Request) => {
               questHint = v2Quest.quest_description;
             }
 
-            // Every 5th message, call generate-guidance to check quest completion
+            // Every 5th message, fire-and-forget generate-guidance to check
+            // quest completion. This runs asynchronously to avoid adding latency
+            // to the chat response (same pattern as memory extraction).
             if (newMessageCount % 5 === 0) {
-              try {
-                const guidanceUrl = `${SUPABASE_URL}/functions/v1/generate-guidance`;
-                const guidanceRes = await fetch(guidanceUrl, {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    Authorization: authHeader!,
-                    apikey: SUPABASE_SERVICE_ROLE_KEY,
-                  },
-                  body: JSON.stringify({
-                    characterId,
-                    relationshipType: currentRelType,
-                    level: currentLevel,
-                    mode: "refresh",
-                  }),
-                });
-
-                if (guidanceRes.ok) {
-                  const guidanceData = await guidanceRes.json();
-                  if (guidanceData.quest_status?.completed) {
-                    questCompleted = true;
-                    questCompletedName = v2Quest.quest_title;
-                    questBonusXp = v2Quest.bonus_xp ?? 5;
-                    questHint = null; // Clear hint since quest is done
-                    console.log(`Quest completed: ${v2Quest.quest_id}`);
-                  }
-                  // Update hints from fresh guidance (if available)
-                  if (guidanceData.hints?.length > 0) {
-                    console.log(`Refreshed ${guidanceData.hints.length} hints`);
-                  }
-                } else {
-                  console.error("Guidance refresh failed:", guidanceRes.status);
-                }
-              } catch (guidanceErr) {
-                console.error("Guidance refresh error:", guidanceErr);
-              }
+              const guidanceUrl = `${SUPABASE_URL}/functions/v1/generate-guidance`;
+              fetch(guidanceUrl, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: authHeader!,
+                  apikey: SUPABASE_SERVICE_ROLE_KEY,
+                },
+                body: JSON.stringify({
+                  characterId,
+                  relationshipType: currentRelType,
+                  level: currentLevel,
+                  mode: "refresh",
+                }),
+              }).catch((err) =>
+                console.error("Guidance refresh trigger failed:", err)
+              );
             }
           }
 
@@ -831,7 +895,7 @@ Deno.serve(async (req: Request) => {
           });
 
           // --- 18. Trigger memory extraction every 5 messages ---
-          if (hasMem && newMessageCount % 5 === 0) {
+          if (hasMem && newMessageCount % 5 === 0 && currentLevel >= levelFor("memory")) {
             // Fire and forget -- call extract-memories function
             const extractUrl = `${SUPABASE_URL}/functions/v1/extract-memories`;
             fetch(extractUrl, {
@@ -885,6 +949,11 @@ Deno.serve(async (req: Request) => {
             }
           }
 
+          // Detect feature unlocks crossed between prevLevel and newLevel
+          const unlockedFeatures = featureLevels
+            ?.filter((f: any) => newLevel >= f.unlock_level && prevLevel < f.unlock_level)
+            .map((f: any) => f.feature) ?? [];
+
           // Send done event with XP, level, daily count, memory, and quest data
           controller.enqueue(
             encoder.encode(
@@ -906,6 +975,7 @@ Deno.serve(async (req: Request) => {
                 quest_name: v2Quest?.quest_title ?? null,
                 quest_completed: questCompleted,
                 quest_bonus_xp: questBonusXp,
+                unlocked_features: unlockedFeatures.length > 0 ? unlockedFeatures : undefined,
               })}\n\n`
             )
           );
