@@ -7,6 +7,7 @@ Subcommands:
   generate              Create a new character directory using Claude API
   randomize-pets        Assign random pets from the shared pool
   generate-milestones   Generate per-path milestones using Claude API
+  generate-level-hints  Generate per-path level hints for non-milestone levels 1-24
   generate-v2           Generate V2 structured data (personality, dna, etc.) using Claude API
 
 Usage:
@@ -15,6 +16,7 @@ Usage:
     python scripts/generate_text.py generate --name "Iris" --concept "forensic botanist"
     python scripts/generate_text.py randomize-pets --characters aria zara
     python scripts/generate_text.py generate-milestones --character sofia
+    python scripts/generate_text.py generate-level-hints --characters sofia maya
     python scripts/generate_text.py generate-v2 --character ren
 
 Requirements:
@@ -161,8 +163,8 @@ def validate_characters(character_ids: list[str], verbose: bool = False) -> list
                     try:
                         data = json.loads(mp.read_text())
                         milestones = data.get("milestones", [])
-                        if len(milestones) < 10:
-                            errors.append(f"[{char_id}] milestones/{path_name}.json has only {len(milestones)} milestones (expected 12+)")
+                        if len(milestones) < 8:
+                            errors.append(f"[{char_id}] milestones/{path_name}.json has only {len(milestones)} milestones (expected 8+)")
                         for i, m in enumerate(milestones):
                             for key in ["level", "name", "behavior"]:
                                 if key not in m:
@@ -863,21 +865,17 @@ def cmd_generate_milestones(args):
     for path_name in ["romance", "friendship", "mentor"]:
         print(f"\n  Generating {path_name} milestones for {profile['name']}...")
 
+        # 8 milestones per arc, matching the engagement spec
+        levels = [5, 10, 15, 25, 40, 60, 80, 100]
         if path_name == "romance":
-            levels = [1, 3, 5, 7, 8, 10, 15, 20, 25, 35, 50, 70, 85, 100]
-            names = ["Strangers", "First impression", "Curious", f"{pronoun.title()} world", "Getting warmer",
-                     "Flirting", "Butterflies", "Real talk", "Falling", "Vulnerable",
-                     "Deep connection", "In love", "Intimate", "Devotion"]
+            names = ["Spark", "Remember Me", "Butterflies", "Guard Down",
+                     "All In", "Soul Deep", "The Secret", "Always"]
         elif path_name == "friendship":
-            levels = [1, 3, 5, 7, 8, 10, 15, 20, 30, 40, 55, 75, 100]
-            names = ["Strangers", "Acquaintance", "Getting along", f"{pronoun.title()} world", "Comfortable",
-                     "Friendly", "Inside jokes", "Real friend", "Close", "Deep trust",
-                     "Ride or die", "Soulmate friend", "For life"]
+            names = ["First Laugh", "Inside Joke", "Real Talk", "No BS",
+                     "Ride or Die", "Family", "The Vault", "Legends"]
         else:  # mentor
-            levels = [1, 3, 5, 7, 8, 10, 15, 20, 30, 45, 60, 80, 100]
-            names = ["Student", "Listening", "Engaged", "Beyond the role", "Thinking",
-                     "Growing", "Trusted student", "Breakthrough", "Respected", "Challenged",
-                     "Equal", "Truth", "Legacy"]
+            names = ["First Lesson", "Homework", "Breakthrough", "Earned Respect",
+                     "Collaboration", "The Hard Truth", "Passing the Torch", "Legacy"]
 
         prompt = f"""Generate milestone data for a {path_name} relationship path with {profile['name']}.
 
@@ -937,6 +935,129 @@ Return ONLY valid JSON array, no markdown."""
         print(f"    Wrote {out_path.relative_to(PROJECT_ROOT)} ({len(milestones)} milestones)")
 
 
+def cmd_generate_level_hints(args):
+    """Generate per-path level hints for non-milestone levels 1-24 using Claude API."""
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    char_ids = _resolve_characters(args.characters)
+    client = anthropic.Anthropic(api_key=api_key)
+
+    for char_id in char_ids:
+        profile_path = CHARACTERS_DIR / char_id / "profile.json"
+        backstory_path = CHARACTERS_DIR / char_id / "backstory.txt"
+
+        if not profile_path.exists():
+            print(f"  Skipping {char_id}: no profile.json")
+            continue
+
+        profile = json.loads(profile_path.read_text())
+        backstory = backstory_path.read_text()[:500] if backstory_path.exists() else ""
+        pronoun = "her" if profile.get("gender") == "female" else "his"
+        name = profile["name"]
+
+        # Load existing milestones for context
+        milestones_dir = CHARACTERS_DIR / char_id / "milestones"
+        all_level_hints = {}
+
+        for path_name in ["romance", "friendship", "mentor"]:
+            milestone_file = milestones_dir / f"{path_name}.json"
+            if not milestone_file.exists():
+                print(f"  Skipping {char_id}/{path_name}: no milestone file")
+                continue
+
+            ms_data = json.loads(milestone_file.read_text())
+            milestones = ms_data.get("milestones", ms_data) if isinstance(ms_data, dict) else ms_data
+            milestone_levels = {m["level"] for m in milestones}
+
+            # Non-milestone levels in range 1-24
+            non_milestone_levels = sorted(lvl for lvl in range(1, 25) if lvl not in milestone_levels)
+            if not non_milestone_levels:
+                print(f"  Skipping {char_id}/{path_name}: no gaps to fill")
+                continue
+
+            # Build milestone context for the prompt
+            milestone_context = []
+            for m in milestones:
+                if m["level"] <= 25:
+                    milestone_context.append(f"  Level {m['level']}: \"{m['name']}\" — {m.get('hint', '')}")
+
+            print(f"  Generating {path_name} level hints for {name} (levels: {non_milestone_levels})...")
+
+            prompt = f"""Generate short conversation hints for non-milestone levels in a {path_name} relationship with {name}.
+
+Character: {name}, {profile['age']}, {profile['occupation']}
+Gender: {profile['gender']}
+Backstory: {backstory}
+
+These are the EXISTING milestones (already written — do NOT duplicate):
+{chr(10).join(milestone_context)}
+
+Generate a hint for each of these non-milestone levels: {non_milestone_levels}
+
+CRITICAL — Difficulty progression (milestones at 5, 10, 15, 25):
+- Levels 1-4: VERY EASY casual chat — "Say hi and ask how {pronoun} day is going", "Ask what {name} is up to today", "Ask about {pronoun} favorite thing to do on weekends". Think first text to a new friend — zero pressure, zero depth.
+- Levels 6-9: Still easy — light questions about {pronoun} work or daily life. "Ask what a typical day looks like for {name}", "Ask what {name} likes about {pronoun} job". No emotional depth yet.
+- Levels 11-14: Getting comfortable — showing genuine interest, mild personal questions. "Ask about a fun memory from work", "Share something about your own day".
+- Levels 16-19: Real conversations — opinions, experiences, light vulnerability. "Ask what {name} finds most rewarding about {pronoun} work".
+- Levels 20-24: Going deeper — meaningful exchanges, personal stories, real vulnerability.
+
+Rules:
+- Each hint is 5-12 words, simple language a teenager would understand
+- Levels 1-9: NO emotional questions, NO vulnerability, NO "share your feelings" — just casual small talk
+- Reference {name}'s specific world: occupation, interests, pet if applicable
+- Hints should flow naturally between the surrounding milestones
+- Vary the style: some questions, some suggestions
+- Match the {path_name} relationship tone
+- Use second person ("Ask about...", "Share your...", "Tell {pronoun} about...")
+- Keep it SHORT — these appear in a small popup
+
+Return ONLY a JSON object mapping level numbers (as strings) to hint strings:
+{{"1": "hint text", "2": "hint text", "3": "hint text", ...}}
+
+No markdown, no explanation — just the JSON object."""
+
+            response = client.messages.create(
+                model="claude-sonnet-4-5-20250929",
+                max_tokens=2000,
+                messages=[{"role": "user", "content": prompt}],
+            )
+
+            response_text = response.content[0].text
+            try:
+                if response_text.strip().startswith("{"):
+                    hints = json.loads(response_text)
+                else:
+                    import re
+                    json_match = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', response_text, re.DOTALL)
+                    if json_match:
+                        hints = json.loads(json_match.group(1))
+                    else:
+                        raise ValueError("Could not find JSON object")
+            except (json.JSONDecodeError, ValueError) as e:
+                print(f"    Error parsing response: {e}")
+                print(f"    Response: {response_text[:200]}")
+                continue
+
+            all_level_hints[path_name] = hints
+            print(f"    Generated {len(hints)} hints for {path_name}")
+
+        if all_level_hints:
+            text_dir = CHARACTERS_DIR / char_id / "text"
+            text_dir.mkdir(parents=True, exist_ok=True)
+            out_path = text_dir / "level_hints.json"
+            out_path.write_text(json.dumps(all_level_hints, indent=2, ensure_ascii=False) + "\n")
+            print(f"  Wrote {out_path.relative_to(PROJECT_ROOT)}")
+
+
 # =============================================================================
 # Helpers
 # =============================================================================
@@ -992,6 +1113,11 @@ def build_parser():
     v2.add_argument("--api-key", help="Anthropic API key")
     v2.add_argument("--force", action="store_true", help="Overwrite existing v2_data.json")
 
+    # generate-level-hints
+    lh = sub.add_parser("generate-level-hints", help="Generate per-path level hints for non-milestone levels")
+    lh.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
+    lh.add_argument("--api-key", help="Anthropic API key")
+
     return p
 
 
@@ -1009,6 +1135,8 @@ def main():
         cmd_generate_milestones(args)
     elif args.command == "generate-v2":
         cmd_generate_v2(args)
+    elif args.command == "generate-level-hints":
+        cmd_generate_level_hints(args)
 
 
 if __name__ == "__main__":

@@ -64,13 +64,15 @@ function questCategoriesForLevel(level: number): string[] {
   return ["discover", "share", "explore", "challenge", "emotional"];
 }
 
-/** Topic guidance by relationship level */
-function topicGuidanceForLevel(level: number): string {
-  if (level <= 15)
-    return "Simple everyday topics: hobbies, pets, food, music, weekend plans, favorites, daily life.";
-  if (level <= 30)
-    return "Moderate depth topics: dreams, travel experiences, opinions, personal experiences, aspirations.";
-  return "Deeper but natural topics: personal values, meaningful memories, hopes for the future, life philosophy.";
+/** Topic guidance by relationship level — uses character context to avoid generic suggestions */
+function topicGuidanceForLevel(level: number, characterName: string, occupation: string): string {
+  if (level <= 10)
+    return `Very casual get-to-know-you topics about ${characterName}'s daily life, their work as ${occupation}, simple questions about their day or routine. Keep it light and easy — like texting someone you just met.`;
+  if (level <= 20)
+    return `Moderate topics: ${characterName}'s experiences, opinions, what they enjoy about being ${occupation}, fun stories, personal preferences. Show genuine curiosity about their world.`;
+  if (level <= 35)
+    return `Deeper topics: ${characterName}'s personal values, meaningful memories, aspirations, what shaped them. Real conversations with mild vulnerability.`;
+  return `Deep personal topics: ${characterName}'s fears, dreams, life philosophy, emotional experiences. Authentic vulnerability and trust.`;
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -274,7 +276,7 @@ ${conversationContext}`;
 
     // --- 7. Mode-specific instructions ---
     const allowedCategories = questCategoriesForLevel(currentLevel);
-    const topicGuidance = topicGuidanceForLevel(currentLevel);
+    const topicGuidance = topicGuidanceForLevel(currentLevel, character.name, character.occupation ?? "their profession");
 
     if (mode === "full") {
       systemPrompt += `
@@ -285,8 +287,9 @@ Generate 3 conversation hints AND 1 quest.
 
 HINT RULES:
 - Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
-- Priority: conversation follow-ups > memory gaps > relationship-appropriate topics > character interests
+- Priority: conversation follow-ups > memory gaps > ${character.name}'s specific world (${character.occupation ?? "their life"}) > general small talk
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
+- Hints MUST be grounded in ${character.name}'s knowledge facts above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
 - Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
@@ -296,7 +299,9 @@ ${currentHintTopics.length > 0 ? `- Avoid these topics (already shown): ${curren
 
 QUEST RULES:
 - Quest has: "id" (q_snake_case), "title" (short), "description" (1-2 sentences), "xp_bonus" (easy=5, medium=10, deep=15), "difficulty" ("easy"/"medium"/"deep"), "category" (one of: ${allowedCategories.join(", ")}), "completion_signal" (concrete instruction for what "done" looks like)
-- Quest must reference specific character knowledge (not generic)
+- Quest MUST be about ${character.name}'s specific world — use their knowledge facts above, NOT generic topics
+- DO NOT make quests about generic themes like "music", "colors", "art" unless that is THIS character's actual specialty
+- The "description" must be a direct instruction to the USER: "Ask ${character.name} about X" or "Tell ${character.name} about Y" — NOT a meta-description of the quest itself
 - Quest must be achievable in a single conversation session
 ${completedQuestIds.length > 0 ? `- Avoid topics similar to these completed quests: ${completedQuestIds.join(", ")}` : ""}
 ${!activeQuest ? "" : "- There is already an active quest — generate a DIFFERENT one as backup."}
@@ -327,8 +332,9 @@ Generate 3 conversation hints only. No quest.
 
 HINT RULES:
 - Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
-- Priority: conversation follow-ups > memory gaps > relationship-appropriate topics > character interests
+- Priority: conversation follow-ups > memory gaps > ${character.name}'s specific world (${character.occupation ?? "their life"}) > general small talk
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
+- Hints MUST be grounded in ${character.name}'s knowledge facts above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
 - Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
@@ -348,8 +354,9 @@ ${activeQuest ? "Also check if the active quest has been completed." : ""}
 
 HINT RULES:
 - Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
-- Base hints on what was JUST discussed — follow-up angles, unexplored tangents
+- Base hints on what was JUST discussed — follow-up angles, unexplored tangents related to ${character.name}'s world
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
+- Hints MUST be grounded in ${character.name}'s knowledge facts above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
 - Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
@@ -408,7 +415,9 @@ Generate 1 new quest only. No hints needed.
 
 QUEST RULES:
 - Quest has: "id" (q_snake_case), "title" (short), "description" (1-2 sentences), "xp_bonus" (easy=5, medium=10, deep=15), "difficulty" ("easy"/"medium"/"deep"), "category" (one of: ${allowedCategories.join(", ")}), "completion_signal" (concrete instruction for what "done" looks like)
-- Quest must reference specific character knowledge (not generic)
+- Quest MUST be about ${character.name}'s specific world — use their knowledge facts above, NOT generic topics
+- DO NOT make quests about generic themes like "music", "colors", "art" unless that is THIS character's actual specialty
+- The "description" must be a direct instruction to the USER: "Ask ${character.name} about X" or "Tell ${character.name} about Y" — NOT a meta-description of the quest itself
 - Quest must be achievable in a single conversation session
 ${completedQuestIds.length > 0 ? `- Avoid topics similar to these completed quests: ${completedQuestIds.join(", ")}` : ""}
 
