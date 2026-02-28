@@ -264,25 +264,50 @@ Deno.serve(async (req: Request) => {
           .eq("image_id", row.image_id)
           .single();
 
-        // Load character name for notification
+        // Load character name + system_prompt for voice
         const { data: charInfo } = await supabase
           .from("characters")
-          .select("name")
+          .select("name, system_prompt")
           .eq("id", row.character_id)
           .single();
         const charName = charInfo?.name ?? row.character_id;
 
-        // Build a character-voice caption for the photo.
-        // gallery_photo_levels.delivery_message is a scene description — use
-        // a natural-sounding message instead.
-        const captions = [
-          `Look what I found! 📸`,
-          `Thought of you when I saw this 📸`,
-          `This reminded me of us 📸`,
-          `Had to share this with you 📸`,
-          `Check this out! 📸`,
-        ];
-        const caption = captions[Math.floor(Math.random() * captions.length)];
+        // LLM-wrap the photo caption using scene description from gallery_photo_levels
+        const sceneDesc = photoLevel?.delivery_message || "";
+        let caption = "📸";
+        try {
+          const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            headers: {
+              "x-api-key": ANTHROPIC_API_KEY,
+              "anthropic-version": "2023-06-01",
+              "content-type": "application/json",
+            },
+            body: JSON.stringify({
+              model: "claude-haiku-4-5-20251001",
+              max_tokens: 150,
+              system: `You are ${charName}. Write a short photo caption (1-2 sentences) in first person, in character voice. Include a 📸 emoji. Do not use quotes.`,
+              messages: [{
+                role: "user",
+                content: sceneDesc
+                  ? `Write a caption for a photo you're sending to a friend. The photo shows: "${sceneDesc}"`
+                  : `Write a short, fun caption for a photo you're sending to a friend.`,
+              }],
+            }),
+          });
+
+          if (anthropicResponse.ok) {
+            const aiData = await anthropicResponse.json();
+            const aiText = aiData?.content?.[0]?.text;
+            if (aiText) caption = aiText;
+          } else {
+            console.error(`Haiku photo caption failed: ${anthropicResponse.status}`);
+            caption = "📸";
+          }
+        } catch (aiErr) {
+          console.error("Haiku photo caption error:", aiErr);
+          caption = "📸";
+        }
 
         // --- 4c. Insert message ---
         const { data: insertedMsg, error: msgError } = await supabase
