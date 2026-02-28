@@ -289,7 +289,7 @@ HINT RULES:
 - Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
 - Priority: conversation follow-ups > memory gaps > ${character.name}'s specific world (${character.occupation ?? "their life"}) > general small talk
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
-- Hints MUST be grounded in ${character.name}'s knowledge facts above — not generic topics
+- Every hint MUST reference a specific fact from the character knowledge above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
 - Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
@@ -298,9 +298,13 @@ HINT RULES:
 ${currentHintTopics.length > 0 ? `- Avoid these topics (already shown): ${currentHintTopics.join(", ")}` : ""}
 
 QUEST RULES:
-- Quest has: "id" (q_snake_case), "title" (short), "description" (1-2 sentences), "xp_bonus" (easy=5, medium=10, deep=15), "difficulty" ("easy"/"medium"/"deep"), "category" (one of: ${allowedCategories.join(", ")}), "completion_signal" (concrete instruction for what "done" looks like)
+- Quest has: "id" (q_snake_case), "title" (short), "description" (one short sentence, max 12 words), "xp_bonus" (easy=5, medium=10, deep=15), "difficulty" ("easy"/"medium"/"deep"), "category" (one of: ${allowedCategories.join(", ")}), "completion_signal" (concrete instruction for what "done" looks like)
+- quest_description MUST be one short sentence, max 12 words, direct instruction like "Ask ${character.name} about X"
 - Quest MUST be about ${character.name}'s specific world — use their knowledge facts above, NOT generic topics
-- DO NOT make quests about generic themes like "music", "colors", "art" unless that is THIS character's actual specialty
+- Every quest MUST reference a specific fact from the character knowledge above
+- NEVER generic topics: favorite color, music taste, dream vacation, emotional state, favorite food, childhood memory, morning routine — unless that is THIS character's documented specialty (e.g. a musician CAN get music quests)
+- BAD examples: "Ask about their favorite song", "Share your dream vacation", "Discuss your emotions"
+- GOOD examples: "Ask ${character.name} about their latest [specific project from knowledge]", "Find out what ${character.name} thinks about [specific topic from their occupation]"
 - The "description" must be a direct instruction to the USER: "Ask ${character.name} about X" or "Tell ${character.name} about Y" — NOT a meta-description of the quest itself
 - Quest must be achievable in a single conversation session
 ${completedQuestIds.length > 0 ? `- Avoid topics similar to these completed quests: ${completedQuestIds.join(", ")}` : ""}
@@ -334,7 +338,7 @@ HINT RULES:
 - Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
 - Priority: conversation follow-ups > memory gaps > ${character.name}'s specific world (${character.occupation ?? "their life"}) > general small talk
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
-- Hints MUST be grounded in ${character.name}'s knowledge facts above — not generic topics
+- Every hint MUST reference a specific fact from the character knowledge above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
 - Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
@@ -356,7 +360,7 @@ HINT RULES:
 - Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
 - Base hints on what was JUST discussed — follow-up angles, unexplored tangents related to ${character.name}'s world
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
-- Hints MUST be grounded in ${character.name}'s knowledge facts above — not generic topics
+- Every hint MUST reference a specific fact from the character knowledge above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
 - Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
@@ -414,9 +418,13 @@ Return JSON:
 Generate 1 new quest only. No hints needed.
 
 QUEST RULES:
-- Quest has: "id" (q_snake_case), "title" (short), "description" (1-2 sentences), "xp_bonus" (easy=5, medium=10, deep=15), "difficulty" ("easy"/"medium"/"deep"), "category" (one of: ${allowedCategories.join(", ")}), "completion_signal" (concrete instruction for what "done" looks like)
+- Quest has: "id" (q_snake_case), "title" (short), "description" (one short sentence, max 12 words), "xp_bonus" (easy=5, medium=10, deep=15), "difficulty" ("easy"/"medium"/"deep"), "category" (one of: ${allowedCategories.join(", ")}), "completion_signal" (concrete instruction for what "done" looks like)
+- quest_description MUST be one short sentence, max 12 words, direct instruction like "Ask ${character.name} about X"
 - Quest MUST be about ${character.name}'s specific world — use their knowledge facts above, NOT generic topics
-- DO NOT make quests about generic themes like "music", "colors", "art" unless that is THIS character's actual specialty
+- Every quest MUST reference a specific fact from the character knowledge above
+- NEVER generic topics: favorite color, music taste, dream vacation, emotional state, favorite food, childhood memory, morning routine — unless that is THIS character's documented specialty
+- BAD examples: "Ask about their favorite song", "Share your dream vacation", "Discuss your emotions"
+- GOOD examples: "Ask ${character.name} about their latest [specific project from knowledge]", "Find out what ${character.name} thinks about [specific topic from their occupation]"
 - The "description" must be a direct instruction to the USER: "Ask ${character.name} about X" or "Tell ${character.name} about Y" — NOT a meta-description of the quest itself
 - Quest must be achievable in a single conversation session
 ${completedQuestIds.length > 0 ? `- Avoid topics similar to these completed quests: ${completedQuestIds.join(", ")}` : ""}

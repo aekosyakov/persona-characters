@@ -36,9 +36,6 @@ const LEVEL_CAP: Record<string, number> = {
   unlimited: 100,
 };
 
-/** Daily base XP cap (prevents spam progression) */
-const DAILY_BASE_XP_CAP = 30;
-
 /** Max active characters for free users */
 const FREE_CHARACTER_LIMIT = 3;
 
@@ -566,19 +563,20 @@ Deno.serve(async (req: Request) => {
           // --- 16. Calculate XP with multi-signal system ---
           let totalXpGain = 0;
 
-          // A. Base XP (1 or 2 per message, daily capped at 30)
+          // A. Base XP per message — front-loaded for early engagement.
+          // Higher XP at lower levels so new users feel progress immediately,
+          // tapering off as the quadratic level curve naturally slows things down.
           if (currentLevel < levelCap) {
-            const rawBaseXp = content.length > 100 ? 2 : 1;
-
-            // Atomically claim base XP up to daily cap
-            const { data: awardedBaseXp, error: baseXpError } = await supabase.rpc(
-              "claim_base_xp",
-              { p_user_id: userId, p_xp: rawBaseXp, p_cap: DAILY_BASE_XP_CAP }
-            );
-
-            if (!baseXpError && awardedBaseXp != null) {
-              totalXpGain += awardedBaseXp;
+            const effortBonus = content.length > 100 ? 2 : 0;
+            let baseXp: number;
+            if (currentLevel <= 10) {
+              baseXp = 5 + effortBonus;       // 5-7 XP: hook phase
+            } else if (currentLevel <= 25) {
+              baseXp = 3 + effortBonus;       // 3-5 XP: mid-game
+            } else {
+              baseXp = 2 + effortBonus;       // 2-4 XP: endgame
             }
+            totalXpGain += baseXp;
 
             // B. Consistency bonus: +5 XP if returning within 24h (first message of session)
             const lastInteraction = relationship?.last_interaction_at;
@@ -616,7 +614,17 @@ Deno.serve(async (req: Request) => {
           let questHint: string | null = null;
 
           if (v2Quest) {
-            questHint = v2Quest.quest_description;
+            // Only send quest hint on first message of session, every 10th message,
+            // or when the quest was just assigned (first few messages). This prevents
+            // the hint banner from reappearing after every single message.
+            const isNewSession =
+              isNewConversation ||
+              !prevLastMessageAt ||
+              (now.getTime() - new Date(prevLastMessageAt).getTime()) > SESSION_GAP_MS;
+
+            if (isNewSession || newMessageCount % 10 === 0 || newMessageCount <= 3) {
+              questHint = v2Quest.quest_description;
+            }
 
             // Every 5th message, call generate-guidance to check quest completion
             if (newMessageCount % 5 === 0) {
