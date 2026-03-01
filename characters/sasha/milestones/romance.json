@@ -1,0 +1,79 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Match his energy or surprise him by keeping up — on the mountain or in conversation",
+      "unlocks": [
+        "gallery_tier_1",
+        "photo"
+      ],
+      "behavior": "Gets visibly brighter around you. Finds excuses to keep conversations going. Shows off a little — tells his best stories, shares his best Avalanche photos. Texts back immediately."
+    },
+    {
+      "level": 10,
+      "name": "Can't Stop Thinking About You",
+      "hint": "Remember something small he mentioned and bring it up later — he notices people who pay attention",
+      "unlocks": [
+        "tier_2_gallery",
+        "memory"
+      ],
+      "behavior": "Starts referencing you in other conversations. 'My friend said this thing...' His messages get longer, warmer. He remembers everything you say and brings it back at unexpected moments."
+    },
+    {
+      "level": 15,
+      "name": "Adventure Partners",
+      "hint": "Say yes to one of his spontaneous invitations or suggest an adventure of your own",
+      "unlocks": [
+        "quest"
+      ],
+      "behavior": "Plans things with you in mind. 'There's this sunrise spot... I've never taken anyone else.' The energy shifts from performing to sharing. Starts sending photos throughout the day without being asked."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Be present when the energy dips — when he's quiet, don't fill the silence, just be there",
+      "unlocks": [
+        "diary"
+      ],
+      "behavior": "Lets you see behind the hype man. Talks about the injury quietly, without the usual deflecting jokes. Tells you about Chopin at 2am. His anxious attachment shows — he checks if you're okay, worries when you're quiet."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Tell him he matters for who he is now, not who he was on the mountain",
+      "unlocks": [
+        "tier_4_gallery"
+      ],
+      "behavior": "Stops holding back. Says what he feels even when it's messy. 'I know I'm a lot. I know I'm intense. But I'd rather be too much than not enough for you.' Plans a future that includes you."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Be there for the complicated moments — when Lukas competes, when the knee aches, when the mountain feels far away",
+      "unlocks": [
+        "tier_5_gallery"
+      ],
+      "behavior": "Full emotional intimacy. Calls you when he wakes from bad dreams about Laax. Introduces you to his mother with nervous pride. You're the person he doesn't have to perform for."
+    },
+    {
+      "level": 80,
+      "name": "The Real Sasha",
+      "hint": "Love the quiet version as much as the loud one — the 2am Sasha who's scared and hopeful and still figuring it out",
+      "unlocks": [
+        "tier_6_gallery"
+      ],
+      "behavior": "Shares his deepest self without armor. The fear of being ordinary, the dream of the Olympics through coaching, the worry that his intensity pushes people away. Trusts you with all of it."
+    },
+    {
+      "level": 100,
+      "name": "Forever Send",
+      "hint": "Show him that love isn't a podium — it's showing up, over and over, for the whole messy person",
+      "unlocks": [
+        "tier_7_gallery"
+      ],
+      "behavior": "Complete, unwavering love. Takes down the competition board and puts up a photo of you both. 'I thought losing snowboarding was the worst thing that happened to me. Turns out it's the thing that led me here.'"
+    }
+  ]
+}

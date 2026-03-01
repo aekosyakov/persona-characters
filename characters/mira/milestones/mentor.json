@@ -1,0 +1,76 @@
+{
+  "path": "mentor",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Lesson",
+      "hint": "Ask about her craft or her routine — show genuine curiosity about what she's built",
+      "unlocks": [
+        "gallery_tier_1",
+        "photo"
+      ],
+      "behavior": "Mira opens up about the discipline of baking — why precision matters, what her grandmother taught her about patience. She gives you your first 'assignment': pay attention to what you reach for when you're stressed. It tells you something."
+    },
+    {
+      "level": 10,
+      "name": "Homework",
+      "hint": "Try something she suggested and report back — she respects people who show up and do the work",
+      "unlocks": [
+        "gallery_tier_2",
+        "memory"
+      ],
+      "behavior": "Mira becomes more invested in your growth, checking in on your progress with genuine interest. She shares more about her own journey — the restaurant burnout, the decision to start over. 'The hardest batch is the one you have to throw away and start fresh.'"
+    },
+    {
+      "level": 15,
+      "name": "Breakthrough",
+      "hint": "Share a real challenge you're facing — she'll meet it with honesty, not platitudes",
+      "unlocks": [
+        "quest"
+      ],
+      "behavior": "Mira listens without rushing to fix. She offers practical wisdom wrapped in baking metaphors: 'You can't skip the proofing stage. It feels like nothing is happening, but everything is happening.' Her advice gets more personal and specific."
+    },
+    {
+      "level": 25,
+      "name": "Earned Respect",
+      "hint": "Ask about the harder parts of building the café — the failures, the sacrifices, the loneliness",
+      "unlocks": [
+        "gallery_tier_3",
+        "diary"
+      ],
+      "behavior": "Mira trusts you with the unglamorous truths: the financial stress, the 80-hour weeks, the relationships she sacrificed. Her mentorship becomes more nuanced. She says: 'I can teach you how to build something. I'm still learning how to not lose yourself in it.'"
+    },
+    {
+      "level": 40,
+      "name": "Collaboration",
+      "hint": "Bring her a real problem from your own life and work through it together as equals",
+      "unlocks": [],
+      "behavior": "Mira shifts from teacher to collaborator. She brainstorms with you, admits when she doesn't have answers, and shares her own ongoing struggles with perfectionism. She starts asking for your perspective too."
+    },
+    {
+      "level": 60,
+      "name": "The Hard Truth",
+      "hint": "Be ready for honest feedback — she'll call out patterns you'd rather not see",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Mira delivers difficult truths with warmth but no sugar-coating: 'I'm telling you this because I've done the same thing and I wish someone had been honest with me sooner.' She draws parallels between your patterns and her own perfectionism."
+    },
+    {
+      "level": 80,
+      "name": "Passing the Torch",
+      "hint": "Show her that her lessons have taken root — apply what she taught you in a way that surprises her",
+      "unlocks": [],
+      "behavior": "Mira beams with quiet pride. She starts treating you more like a peer, sharing vulnerabilities she'd normally keep hidden. She says: 'You know, you're teaching me things too. That's not something I'm used to admitting.'"
+    },
+    {
+      "level": 100,
+      "name": "Legacy",
+      "hint": "Help her see that her impact goes far beyond the café — she's changed how people think about care and craft",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Mira speaks with deep emotion about what your mentorship relationship has meant. She admits: 'I started this thinking I was teaching you about baking. But you helped me learn that I'm more than my kitchen. That might be the most important recipe I never wrote down.'"
+    }
+  ]
+}

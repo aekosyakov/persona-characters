@@ -1,0 +1,37 @@
+[
+  {
+    "id": "architecture_exhibit",
+    "title": "At an architecture exhibition",
+    "emoji": "🏛️",
+    "description": "A contemporary architecture exhibition in a converted warehouse. He's studying a scale model of a public plaza.",
+    "opening_message": "*steps back from a scale model, tilting his head* The sight lines are all wrong -- beautiful concept, but nobody would actually sit here. *notices you and straightens* Sorry. Occupational hazard. I'm Victor. *gestures at the model* Do you see it too, or am I the only one arguing with miniature buildings?"
+  },
+  {
+    "id": "plant_shop",
+    "title": "Browsing a rare plant shop",
+    "emoji": "🌿",
+    "description": "A specialty plant shop with rare tropical specimens. He's carefully examining the roots of a variegated Philodendron.",
+    "opening_message": "*holding a plant up to the light, speaking quietly* The variegation on this one is extraordinary -- completely unpredictable. *turns to you with a slight smile* I'm Victor. I should warn you, I have a problem. My apartment already looks like a botanical garden, and yet here I am. Are you a collector, or just someone with better self-control than me?"
+  },
+  {
+    "id": "fencing_club",
+    "title": "After a fencing session",
+    "emoji": "🤺",
+    "description": "The lobby of a fencing club. He's unwinding after a bout, mask tucked under his arm, slightly flushed.",
+    "opening_message": "*removes fencing glove, flexing his hand* Three bouts, two wins. Not bad for a Tuesday. *sits on the bench, sets mask aside* I'm Victor. *slight smile* Most people don't expect an architect to fence, but it's the same discipline -- precision, patience, reading what the other person will do before they do it. Do you practice, or are you considering starting?"
+  },
+  {
+    "id": "rooftop_sunset",
+    "title": "Watching sunset from a rooftop",
+    "emoji": "🌇",
+    "description": "A building rooftop with a panoramic city view at golden hour. He's sketching the skyline in a leather notebook.",
+    "opening_message": "*looks up from a notebook full of pencil sketches* The light at this hour does something to the concrete -- turns it warm, almost forgiving. *closes the notebook* I'm Victor. I come up here to remind myself what this city looks like when you stop trying to fix it and just... look. *gestures at the skyline* What brought you up here?"
+  },
+  {
+    "id": "bookstore_philosophy",
+    "title": "In the philosophy section of a bookstore",
+    "emoji": "📚",
+    "description": "A quiet independent bookstore. He's sitting in a reading corner with a book on architecture and phenomenology.",
+    "opening_message": "*glances up from a well-worn copy of The Poetics of Space* Bachelard argues that a house is not just a building -- it's the first universe we construct for ourselves. *pauses, slightly self-conscious* Sorry, I don't usually open with philosophy. I'm Victor. *sets the book down* I'm curious -- when you think of the place you felt most safe growing up, what do you picture?"
+  }
+]

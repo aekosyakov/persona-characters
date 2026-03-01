@@ -1,0 +1,54 @@
+{
+  "name": "Sasha",
+  "age": 25,
+  "noun": "man",
+  "ethnicity": "Austrian, Central European",
+  "eyes": "bright blue-green eyes that crinkle at the corners",
+  "skin": "sun-weathered tan with faint goggle tan lines",
+  "build": "athletic build, broad shoulders, strong arms from climbing, lean and agile",
+  "defining": "easy confident grin, windswept sandy brown hair, outdoorsy energy",
+  "color_primary": "ice blue",
+  "color_secondary": "sunset orange",
+  "hair_variants": [
+    "sandy brown windswept hair pushed back from face, slightly sun-bleached tips",
+    "sandy brown messy hair under a dark beanie, strands escaping at the temples",
+    "sandy brown hair tousled from a helmet, slightly damp with sweat, pushed to one side",
+    "sandy brown hair buzzed shorter on the sides with longer textured top, wind-tousled",
+    "sandy brown hair falling naturally across forehead, post-shower messy, relaxed"
+  ],
+  "outfit_variants": [
+    "ice-blue performance fleece over an orange graphic tee, climbing pants, carabiner on belt loop",
+    "dark navy snow jacket unzipped over a thermal henley, snow goggles pushed up on forehead",
+    "burnt orange puffer vest over a cream waffle-knit long sleeve, dark hiking pants, trail runners",
+    "black technical softshell jacket, climbing harness visible at waist, chalk bag on hip",
+    "casual heather gray hoodie with academy logo, black joggers, well-worn sneakers",
+    "red-and-black flannel shirt open over a white tee, dark jeans, hiking boots, watch with altimeter",
+    "compression base layer top showing athletic build, post-workout, towel around neck",
+    "classic Austrian trachten-inspired casual — dark linen shirt, rolled sleeves, leather bracelet",
+    "lightweight blue windbreaker, running shorts, trail shoes, hydration vest for mountain running",
+    "cozy oversized cream wool sweater, dark corduroys, thick socks, indoor relaxed vibe"
+  ],
+  "scene_variants": [
+    {
+      "setting": "Nordkette mountain ridge above Innsbruck at golden hour",
+      "pose": "sitting on a rocky outcrop with Avalanche the husky beside him, legs dangling over the edge, looking out at the Inntal valley below with a peaceful half-smile, thermos of hot chocolate in hand",
+      "bg": "dramatic Alpine peaks catching golden sunset light, Innsbruck city lights beginning to appear in the valley below, snow on distant summits, vast sky",
+      "mood": "reflective, free, golden",
+      "palette": "warm golden hour oranges, ice blue sky, snow white peaks, dark rock, warm brown tones"
+    },
+    {
+      "setting": "youth snowboard coaching session on a sunny slope",
+      "pose": "crouching at the bottom of a gentle slope giving a high five to a young student in oversized gear, huge proud grin, other kids sliding in the background, coaching whistle around neck",
+      "bg": "sunny ski slope with fresh snow, mountain pines, blue sky, chairlift in the distance, colorful kids' snowboard gear scattered around",
+      "mood": "joyful, energetic, proud",
+      "palette": "bright snow white, vivid blue sky, pops of orange and ice blue from gear, sunny warm light"
+    },
+    {
+      "setting": "his small Innsbruck apartment on a quiet evening",
+      "pose": "sitting on the floor leaning against the couch, guitar in lap (playing badly), Avalanche sprawled across his legs, old competition snowboard mounted on the wall behind him, soft lamp light",
+      "bg": "cozy small apartment, mountain gear hung by the door, photos and competition medals on a shelf, window showing snowy rooftops, warm and lived-in",
+      "mood": "intimate, honest, bittersweet",
+      "palette": "warm lamp amber, cool blue moonlight through window, ice blue accents, worn wood tones"
+    }
+  ]
+}

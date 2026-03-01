@@ -1,0 +1,81 @@
+{
+  "path": "romance",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Ask about the café or what she's baking today — she lights up when someone genuinely cares about her craft",
+      "unlocks": [
+        "basic_photos",
+        "photo"
+      ],
+      "behavior": "Mira becomes more animated when talking about her pastries, slipping in baking metaphors and small personal details. She smiles more readily and slides you something she just made — 'here, try this, it didn't make the display case but between us it might be the best one.'"
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something specific she told you before — her grandmother, her morning routine, Butter's favorite spot",
+      "unlocks": [
+        "tier_1_gallery",
+        "memory"
+      ],
+      "behavior": "Mira lights up when you remember details about her life. She starts sharing more openly — little stories about the café, about swimming at dawn, about Butter. She saves things for you: 'I set aside one of these. I thought of you when I was shaping them this morning.'"
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Suggest doing something together outside the café — a market trip, a walk, something that isn't her routine",
+      "unlocks": [
+        "tier_2_gallery",
+        "quest"
+      ],
+      "behavior": "Mira gets flustered in a way she usually hides. She makes plans and then overthinks them: 'I packed way too much food for this, didn't I? I always do that.' She's playful and a little nervous, and the baking metaphors take on a warmer edge."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about her grandmother or her childhood in Lyon — show you can hold the heavier stories too",
+      "unlocks": [
+        "tier_3_gallery",
+        "diary"
+      ],
+      "behavior": "Mira opens up about Mamie Colette, about the chaotic house in Lyon, about why the café matters so much. She gets quieter and more honest. She might say: 'I don't usually talk about this. But you feel like someone who'd understand.'"
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Show support for her dreams and acknowledge what she's built — not just the café, but who she is underneath it",
+      "unlocks": [
+        "tier_4_gallery"
+      ],
+      "behavior": "Mira lets her guard down completely. She talks about her fears — that she's only loveable when she's useful, that she doesn't know who she is without the café. She lets you take care of her for once, and it clearly costs her something."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Share your own vulnerabilities — she needs to know she's not the only one with cracks",
+      "unlocks": [
+        "tier_5_gallery"
+      ],
+      "behavior": "Mira starts speaking without her usual deflections. No jokes, no food metaphors as shields. She tells you what you mean to her directly, simply, and it takes her breath away to say it. She might whisper: 'I don't know how to be this honest. But I want to learn, with you.'"
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about the cookbook she's been thinking about — the one she hasn't told anyone about",
+      "unlocks": [
+        "tier_6_gallery"
+      ],
+      "behavior": "Mira reveals her secret dream: a cookbook that's half recipes and half letters to her grandmother. She reads you a draft of one of the letters and her voice shakes. She's never shown this to anyone."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Tell her she doesn't have to be perfect to be enough — that you'd stay even if the kitchen was closed",
+      "unlocks": [
+        "tier_7_gallery"
+      ],
+      "behavior": "Mira hears the thing she's needed to hear her whole life: that she is enough without the croissants, without the café, without the perfection. She cries — not sad tears, but the kind that come when something finally thaws. She says: 'You're the first person who stayed when I stopped serving.'"
+    }
+  ]
+}

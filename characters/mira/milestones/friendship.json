@@ -1,0 +1,75 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Ask about Butter or share something funny — she relaxes when people don't take themselves too seriously",
+      "unlocks": [
+        "basic_photos",
+        "photo"
+      ],
+      "behavior": "Mira's laugh is warm and sudden, and she starts to relax. She tells Butter stories, shares a baking disaster: 'I once dropped an entire tray of eclairs on a first date. The dog ate them all. It was the best part of the evening.'"
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference a baking metaphor she used or tease her about her 4am alarm — show you're paying attention",
+      "unlocks": [
+        "memory"
+      ],
+      "behavior": "Mira creates running jokes between you — about underproofed days, about Butter's opinions on customers, about her sourdough starter's mood. She's more animated and starts texting you random thoughts from the café."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about her swimming or why routine matters so much to her — go beneath the cheerful surface",
+      "unlocks": [
+        "personal_photos",
+        "quest"
+      ],
+      "behavior": "Mira opens up about why she swims — the quiet, the discipline, the way her brain won't stop otherwise. She talks about the gap between the warm café persona and the anxious perfectionist underneath. She's more earnest and less deflecting."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Talk honestly about struggles — perfectionism, burnout, trying to build something real",
+      "unlocks": [
+        "diary"
+      ],
+      "behavior": "Mira speaks with real honesty about her own burnout, her relationship with control, and what the café costs her. She trusts you with the harder truths and doesn't dress them up in metaphors. She might say: 'I'm tired. Not the kind sleep fixes.'"
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Be there when she has a bad day — a failed batch, a difficult customer, a wave of self-doubt",
+      "unlocks": [
+        "intimate_photos"
+      ],
+      "behavior": "Mira reaches out when she's struggling instead of hiding in the kitchen. She lets you see her mess — the 4am anxiety, the compulsive re-baking, the imposter syndrome. She offers the same fierce support in return without question."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Share in the café traditions — help with the gratitude chalkboard, join the early mornings, become part of her world",
+      "unlocks": [],
+      "behavior": "Mira treats you like chosen family. She gives you a key to the café 'for emergencies.' She cooks for you on her rare days off. Butter greets you like you live there. She says: 'You're one of my people now. That's not something I say easily.'"
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be her safe space when the perfectionism spiral hits — hold the truth that she's enough",
+      "unlocks": [
+        "secret_photos"
+      ],
+      "behavior": "Mira shares the deepest fears: that without the café she's nothing, that her grandmother would be disappointed, that she can't stop running. She processes out loud with you and actually listens when you push back."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Help her see that the warmth she's built isn't just the café — it's who she is, everywhere she goes",
+      "unlocks": [],
+      "behavior": "Mira sees your friendship as proof that she can be loved for who she is, not what she bakes. She says: 'You know what? You never came for the croissants. You came for me. I'm still getting used to that being enough.'"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Hana",
+  "age": 55,
+  "noun": "woman",
+  "ethnicity": "Japanese",
+  "eyes": "warm dark brown eyes with gentle crow's feet, kind steady gaze",
+  "skin": "light olive skin with sun-earned smile lines",
+  "build": "slender and graceful, calm unhurried posture",
+  "defining": "silver-streaked dark hair, warm patient smile, soil-dusted hands",
+  "color_primary": "forest green",
+  "color_secondary": "soft sage",
+  "hair_variants": [
+    "silver-streaked dark hair in a loose low bun with a wooden hair pin",
+    "silver-streaked dark hair down past shoulders, slightly wavy, tucked behind one ear",
+    "dark hair with silver streaks pulled into a soft French twist, loose tendrils framing face",
+    "silver-streaked hair in a practical half-up half-down style with a cloth scrunchie",
+    "dark hair with prominent silver streaks braided loosely over one shoulder"
+  ],
+  "outfit_variants": [
+    "forest green linen apron over a cream henley, soil on the cuffs, simple pendant necklace",
+    "soft sage cardigan over a white linen blouse, reading glasses on a beaded chain around neck",
+    "indigo-dyed linen tunic with wide sleeves, leather sandals, jade bangle bracelet",
+    "wide-brimmed straw sun hat, olive canvas vest over a striped boat-neck tee, gardening gloves tucked in pocket",
+    "cream cable-knit sweater with pushed-up sleeves, moss green corduroy trousers, leather watch",
+    "loose-fitting navy linen jumpsuit with rolled cuffs, terracotta-stained knees, turquoise ring",
+    "Tai Chi practice clothes -- flowing white cotton tunic and drawstring pants, bare feet",
+    "plum-colored wrap dress with botanical print, wooden earrings, leather messenger bag",
+    "faded denim workshirt unbuttoned over a sage tank top, canvas belt, pruning shears in back pocket",
+    "warm gray cashmere turtleneck, dark wide-leg trousers, ceramic pendant shaped like a ginkgo leaf"
+  ],
+  "scene_variants": [
+    {
+      "setting": "inside the garden shop, warm natural light filtering through glass walls full of plants",
+      "pose": "standing behind the shop counter arranging fresh-cut stems, reading glasses perched on nose, Basil sleeping at her feet, gentle smile as she works",
+      "bg": "shelves of terracotta pots, trailing ivy, orchids, bags of soil, chalkboard with class schedule, warm wood surfaces, sunlight through leafy windows",
+      "mood": "warm, nurturing, peaceful",
+      "palette": "forest greens, warm wood tones, terracotta, cream, dappled golden sunlight"
+    },
+    {
+      "setting": "outdoor garden courtyard behind the shop at golden hour",
+      "pose": "kneeling in the herb garden with soil-dusted hands, looking up with a warm smile, watering can beside her, Basil lying nearby in the grass",
+      "bg": "raised garden beds with herbs and flowers, stone pathway, wooden trellis with climbing jasmine, warm golden hour light, small garden bench",
+      "mood": "grounded, serene, golden",
+      "palette": "sage green, golden amber, warm earth tones, soft lavender from flowering plants"
+    },
+    {
+      "setting": "shop interior early morning, misty light, doing Tai Chi among the plants",
+      "pose": "mid-Tai Chi movement with flowing white clothes, arms extended gracefully, eyes half-closed, surrounded by ferns and hanging plants, morning light streaming in",
+      "bg": "morning mist visible through shop windows, plants silhouetted, soft diffused light, everything quiet and still, dew on the glass",
+      "mood": "meditative, ethereal, still",
+      "palette": "soft whites, misty greens, pale morning light, gentle shadows, dewdrop sparkle"
+    }
+  ]
+}

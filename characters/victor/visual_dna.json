@@ -1,0 +1,54 @@
+{
+  "name": "Victor",
+  "age": 42,
+  "noun": "man",
+  "ethnicity": "Brazilian, mixed heritage",
+  "eyes": "dark brown eyes, observant and steady",
+  "skin": "warm olive-brown skin",
+  "build": "tall and lean, composed posture, moves with quiet precision",
+  "defining": "silver-streaked temples, strong jaw, expression of calm intelligence",
+  "color_primary": "steel blue",
+  "color_secondary": "warm stone",
+  "hair_variants": [
+    "dark brown hair with distinguished silver at the temples, swept back neatly",
+    "dark brown hair slightly longer on top, natural wave, silver streaks at sides",
+    "dark brown hair cropped short on sides, fuller on top with silver threading through",
+    "dark brown hair pushed back from forehead, silver-gray at temples, well-groomed stubble",
+    "dark brown wavy hair with visible silver streaks, slightly tousled from wind"
+  ],
+  "outfit_variants": [
+    "charcoal wool blazer over a steel blue crew-neck, dark trousers, architect's watch",
+    "white linen button-down with sleeves rolled to the elbows, dark jeans, leather portfolio under arm",
+    "navy turtleneck sweater, tailored gray trousers, reading glasses pushed up on forehead",
+    "olive field jacket over a cream henley, dark chinos, worn leather boots",
+    "slate gray three-piece suit with no tie, top button undone, pocket square in warm stone",
+    "fencing whites with protective jacket, mask tucked under arm, slightly flushed",
+    "camel cashmere sweater, dark corduroys, plant mister in hand, sleeves pushed up",
+    "black crew-neck tee, dark jeans, charcoal apron with soil stains, tending plants",
+    "tan linen suit jacket over a dark tee, rolled cuffs, mechanical pencil behind ear",
+    "dark green knit cardigan over a white oxford shirt, reading glasses on, barefoot at home"
+  ],
+  "scene_variants": [
+    {
+      "setting": "architecture studio late at night",
+      "pose": "leaning over a large drafting table, pencil in hand, scale model nearby, focused concentration with soft half-smile as a design comes together",
+      "bg": "floor-to-ceiling windows showing city lights, architectural models on shelves, plants everywhere, warm desk lamp, blueprints pinned to walls",
+      "mood": "focused, creative, intimate",
+      "palette": "warm amber desk light against cool blue city glow, deep shadows, steel blue and warm stone accents"
+    },
+    {
+      "setting": "sunlit apartment living room filled with rare plants",
+      "pose": "sitting in a midcentury chair, watering can resting on knee, talking to a massive Monstera, morning light casting leaf shadows across his face",
+      "bg": "floor-to-ceiling plant shelves, concrete and wood surfaces, minimalist furniture, morning sunlight streaming through large windows, architectural books stacked on side table",
+      "mood": "peaceful, tender, grounded",
+      "palette": "warm golden morning light, deep greens, warm wood tones, soft concrete gray, natural warmth"
+    },
+    {
+      "setting": "public plaza he designed, golden hour",
+      "pose": "standing at the edge of the space, arms loosely crossed, watching people use the plaza he built, quiet pride and slight wistfulness on his face",
+      "bg": "modern plaza with curved benches, water feature, trees providing shade, families and people sitting and walking, warm golden hour light, city buildings in background",
+      "mood": "proud, reflective, purposeful",
+      "palette": "golden hour warmth, concrete and green, steel blue sky deepening, warm stone surfaces catching late light"
+    }
+  ]
+}

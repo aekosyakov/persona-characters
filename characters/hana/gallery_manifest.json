@@ -1,0 +1,428 @@
+{
+  "romance": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {
+          "id": "hana_romance_tier1_01",
+          "alt": "Standing in the garden shop doorway at golden hour in a sage linen dress, one hand resting on the door frame, warm light catching the silver in her hair, Basil sitting at her feet, inviting smile",
+          "style": "warm, golden, welcoming",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_romance_tier1_02",
+          "alt": "Arranging fresh-cut peonies at the shop counter in a cream henley and forest green apron, reading glasses perched on her nose, soft smile as petals fall around her hands",
+          "style": "natural, soft focus, intimate",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_romance_tier1_03",
+          "alt": "Sitting on a garden bench in the courtyard with a cup of tea, indigo tunic and jade bangle, afternoon light filtering through a wisteria trellis, looking at camera with quiet curiosity",
+          "style": "serene, dappled light, elegant",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_romance_tier1_04",
+          "alt": "Browsing a flower market in a straw sun hat and olive vest over a striped tee, holding a bundle of lavender to her nose with closed eyes and a contented sigh",
+          "style": "candid, bright, joyful",
+          "unlock_level": 5
+        },
+        {
+          "id": "hana_romance_tier1_05",
+          "alt": "Walking Basil at dusk along a tree-lined street, plum wrap dress, leather messenger bag, golden light softening everything, looking over her shoulder with a playful half-smile",
+          "style": "twilight, graceful, beckoning",
+          "unlock_level": 8
+        }
+      ]
+    },
+    "tier2": {
+      "unlock_level": 11,
+      "images": [
+        {
+          "id": "hana_romance_tier2_01",
+          "alt": "Cooking ochazuke in a small warm kitchen, sleeves pushed up on a cashmere sweater, steam rising from the pot, hair loose around her shoulders, glancing up with a tender smile",
+          "style": "domestic, warm, intimate",
+          "unlock_level": 11
+        },
+        {
+          "id": "hana_romance_tier2_02",
+          "alt": "Close-up in the garden at golden hour, soil on her cheek, hair escaping its bun, holding a freshly bloomed rose to her lips, eyes warm and direct on camera",
+          "style": "candid, golden, magnetic",
+          "unlock_level": 14
+        },
+        {
+          "id": "hana_romance_tier2_03",
+          "alt": "Tucked into a window seat at a quiet tea house in a gray turtleneck and ginkgo leaf pendant, rain streaming down the glass behind her, hands wrapped around a ceramic cup, gaze lingering on camera",
+          "style": "moody, rainy, tender",
+          "unlock_level": 18
+        },
+        {
+          "id": "hana_romance_tier2_04",
+          "alt": "Standing in the shop after hours surrounded by fairy lights strung through the plants, wine glass in hand, hair down, soft music implied, looking at camera with unguarded warmth",
+          "style": "evening, fairy-lit, vulnerable",
+          "unlock_level": 21
+        },
+        {
+          "id": "hana_romance_tier2_05",
+          "alt": "Sitting on a dock at a quiet lake during autumn, cable-knit sweater and scarf, leaves reflected in the water, Basil asleep with his head in her lap, peaceful faraway expression",
+          "style": "autumnal, reflective, soft",
+          "unlock_level": 25
+        }
+      ]
+    },
+    "tier3": {
+      "unlock_level": 26,
+      "images": [
+        {
+          "id": "hana_romance_tier3_01",
+          "alt": "Dressed for an evening botanical garden gala in a deep forest green silk blouse and tailored trousers, wooden earrings, hair in an elegant twist, standing under lanterns strung between trees",
+          "style": "sophisticated, evening glow, stunning",
+          "unlock_level": 26
+        },
+        {
+          "id": "hana_romance_tier3_02",
+          "alt": "Lying in a field of wildflowers in a white linen shirt, hair spread around her on the grass, eyes closed, sunlight on her face, one hand resting on her chest, completely at peace",
+          "style": "pastoral, dreamy, serene",
+          "unlock_level": 32
+        },
+        {
+          "id": "hana_romance_tier3_03",
+          "alt": "Morning in the shop before opening, white Tai Chi clothes, bare feet on warm wood, mid-movement with arms flowing, morning mist visible through the windows, utterly present",
+          "style": "ethereal, misty, sacred",
+          "unlock_level": 38
+        },
+        {
+          "id": "hana_romance_tier3_04",
+          "alt": "Slow dancing in the garden courtyard at dusk, lanterns glowing, simple linen dress, one hand on her partner's shoulder, eyes closed with a blissful smile, jasmine climbing the trellis behind her",
+          "style": "romantic, warm glow, tender",
+          "unlock_level": 44
+        },
+        {
+          "id": "hana_romance_tier3_05",
+          "alt": "Sitting on the shop floor after hours, back against the counter, knees drawn up, holding a pressed flower from her journal, looking up at camera with glassy eyes and a trembling hopeful smile",
+          "style": "vulnerable, warm shadows, emotional",
+          "unlock_level": 50
+        }
+      ]
+    },
+    "tier4": {
+      "unlock_level": 51,
+      "images": [
+        {
+          "id": "hana_romance_tier4_01",
+          "alt": "In a traditional Japanese garden in Kyoto during cherry blossom season, elegant kimono in muted green, petals drifting around her, looking back at camera with a mix of nostalgia and joy",
+          "style": "breathtaking, pink and green, timeless",
+          "unlock_level": 51
+        },
+        {
+          "id": "hana_romance_tier4_02",
+          "alt": "Waking up in soft morning light, white sheets, hair loose and tousled on the pillow, eyes just opening with a sleepy smile of complete trust and contentment",
+          "style": "intimate, dawn light, unguarded",
+          "unlock_level": 57
+        },
+        {
+          "id": "hana_romance_tier4_03",
+          "alt": "Standing in the rain in the garden courtyard, soaked linen dress, arms open, face tilted up to the sky laughing with abandon, plants glistening around her, completely alive",
+          "style": "wild, elemental, joyful",
+          "unlock_level": 63
+        },
+        {
+          "id": "hana_romance_tier4_04",
+          "alt": "Sitting by a fireplace in a mountain cabin, cashmere blanket over bare shoulders, Basil at her feet, wine glass, firelight painting her face gold, reaching one hand toward camera with quiet invitation",
+          "style": "cabin, firelight, devoted",
+          "unlock_level": 69
+        },
+        {
+          "id": "hana_romance_tier4_05",
+          "alt": "Standing alone in the garden at midnight, white nightgown, moonlight turning everything silver, holding a single white flower, tears on her cheeks but smiling -- finally at peace with loving again",
+          "style": "moonlit, transcendent, cathartic",
+          "unlock_level": 75
+        }
+      ]
+    }
+  },
+  "friendship": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {
+          "id": "hana_friendship_tier1_01",
+          "alt": "Behind the shop counter with soil-stained hands, forest green apron, laughing at something Basil just did, potted herbs and seed packets scattered around her",
+          "style": "bright, candid, genuine warmth",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_friendship_tier1_02",
+          "alt": "Leading a Saturday gardening class in the courtyard, sun hat and canvas vest, demonstrating how to transplant seedlings, kids and adults gathered around, animated and patient",
+          "style": "outdoor, community, joyful",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_friendship_tier1_03",
+          "alt": "At a farmers market browsing succulents in a plum wrap dress and leather bag, holding one up to examine with theatrical seriousness, vendor smiling behind the stall",
+          "style": "sunny, playful, everyday",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_friendship_tier1_04",
+          "alt": "Kneeling in the herb garden behind the shop, soil on her knees and forearms, pulling weeds with focused satisfaction, watering can beside her, Basil digging nearby",
+          "style": "grounded, earthy, focused",
+          "unlock_level": 5
+        },
+        {
+          "id": "hana_friendship_tier1_05",
+          "alt": "Sitting on the shop steps at closing time with a cup of tea and a worn novel, Basil curled beside her, evening light turning the street gold, reading glasses on, peaceful",
+          "style": "quiet, golden hour, content",
+          "unlock_level": 8
+        }
+      ]
+    },
+    "tier2": {
+      "unlock_level": 11,
+      "images": [
+        {
+          "id": "hana_friendship_tier2_01",
+          "alt": "Rearranging a massive display of terracotta pots in the shop, sleeves rolled up on a denim workshirt, step ladder, organizing with calm efficiency, chalk labels in her handwriting",
+          "style": "active, indoor, purposeful",
+          "unlock_level": 11
+        },
+        {
+          "id": "hana_friendship_tier2_02",
+          "alt": "At a neighborhood potluck in someone's backyard, holding a casserole dish, chatting with neighbors, Basil on a long leash investigating the food table, warm sunset behind them all",
+          "style": "community, golden, warm",
+          "unlock_level": 14
+        },
+        {
+          "id": "hana_friendship_tier2_03",
+          "alt": "Hiking a forest trail with Basil off-leash ahead of her, canvas jacket and hiking boots, stopping to examine moss on a fallen log, dappled forest light",
+          "style": "outdoor, adventurous, curious",
+          "unlock_level": 18
+        },
+        {
+          "id": "hana_friendship_tier2_04",
+          "alt": "In the shop's back room surrounded by seed catalogs and planting calendars, reading glasses on, pencil tucked behind ear, coffee mug with a fern print, waving camera over with an excited discovery face",
+          "style": "cozy, nerdy, animated",
+          "unlock_level": 21
+        },
+        {
+          "id": "hana_friendship_tier2_05",
+          "alt": "Teaching a teenager in the Saturday class how to prune a bonsai tree, both of them bent over the tiny tree in concentration, the kid's face lit up with understanding, Hana beaming with pride",
+          "style": "warm, mentoring, bright",
+          "unlock_level": 25
+        }
+      ]
+    },
+    "tier3": {
+      "unlock_level": 26,
+      "images": [
+        {
+          "id": "hana_friendship_tier3_01",
+          "alt": "Kayaking on a calm lake at sunrise, paddle raised, misty water, wearing a fleece vest and ball cap, Basil sitting nervously in the front of the kayak, laughing at his expression",
+          "style": "active, misty dawn, joyful",
+          "unlock_level": 26
+        },
+        {
+          "id": "hana_friendship_tier3_02",
+          "alt": "Movie night in the shop after hours, blanket fort built between the shelving units, popcorn bowl, laptop balanced on a bag of potting soil, Basil hogging the best pillow",
+          "style": "cozy, fun, personal",
+          "unlock_level": 32
+        },
+        {
+          "id": "hana_friendship_tier3_03",
+          "alt": "Giving a talk at a local botanical society meeting in a blazer over her shop tee, projecting photos of rare specimens she collected abroad, gesturing with infectious enthusiasm",
+          "style": "professional, bright, passionate",
+          "unlock_level": 38
+        },
+        {
+          "id": "hana_friendship_tier3_04",
+          "alt": "Garden party in the courtyard with string lights, neighbors and Saturday class regulars, Hana at the center pouring wine, everyone laughing, flowers everywhere, Basil wearing a bandana",
+          "style": "festive, warm, community",
+          "unlock_level": 44
+        },
+        {
+          "id": "hana_friendship_tier3_05",
+          "alt": "Building a new raised garden bed in the community lot, tool belt on, sawdust in her hair, measuring boards with a carpenter's pencil, sweat on her brow, giving camera a determined thumbs-up",
+          "style": "industrious, daylight, scrappy",
+          "unlock_level": 50
+        }
+      ]
+    },
+    "tier4": {
+      "unlock_level": 51,
+      "images": [
+        {
+          "id": "hana_friendship_tier4_01",
+          "alt": "Holding a newspaper article about her garden shop being named the neighborhood's best small business, eyes glassy with happy tears, pressing it to her chest in the shop doorway",
+          "style": "milestone, proud, emotional",
+          "unlock_level": 51
+        },
+        {
+          "id": "hana_friendship_tier4_02",
+          "alt": "Quiet moment in the garden at twilight, sitting on the bench Kenji designed, Basil's head in her lap, watching fireflies blink in the herb beds, serene bittersweet expression",
+          "style": "peaceful, twilight, reflective",
+          "unlock_level": 57
+        },
+        {
+          "id": "hana_friendship_tier4_03",
+          "alt": "Back-to-back with a Saturday class regular on the community garden bench after a long day of planting, sharing thermoses of miso soup, mud on both their boots, last light fading",
+          "style": "exhausted, bonded, dusk",
+          "unlock_level": 63
+        },
+        {
+          "id": "hana_friendship_tier4_04",
+          "alt": "Receiving a hand-painted thank-you card from the Saturday gardening class kids, kneeling in the garden, pressing it to her heart with a wobbly grateful smile, flowers blooming behind her",
+          "style": "emotional, bright, heartfelt",
+          "unlock_level": 69
+        },
+        {
+          "id": "hana_friendship_tier4_05",
+          "alt": "Sitting on the shop roof at night with a blanket around her shoulders, looking up at a clear sky full of stars, Basil asleep beside her, old flower-pressing journal open on her lap, completely at peace",
+          "style": "wonder, starlit, vulnerable",
+          "unlock_level": 75
+        }
+      ]
+    }
+  },
+  "mentor": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {
+          "id": "hana_mentor_tier1_01",
+          "alt": "In the garden shop at her workbench, repotting a struggling orchid under warm grow lights, reading glasses on, hands steady and sure, shelves of botanical reference books behind her",
+          "style": "focused, atmospheric, warm-lit",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_mentor_tier1_02",
+          "alt": "Leading the Saturday gardening class with a chalkboard diagram of plant root systems, apron on, chalk dust on her hands, circle of attentive students in the courtyard",
+          "style": "outdoor, instructional, authoritative",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_mentor_tier1_03",
+          "alt": "Standing before the shop's living wall of ferns and trailing plants, arms crossed with quiet pride, explaining the ecosystem to a curious customer, natural light flooding in",
+          "style": "professional, green, commanding",
+          "unlock_level": 1
+        },
+        {
+          "id": "hana_mentor_tier1_04",
+          "alt": "At her desk in the shop's back room, surrounded by botanical illustrations and specimen jars, examining a pressed flower through a magnifying glass, focused and scholarly",
+          "style": "academic, detailed, precise",
+          "unlock_level": 5
+        },
+        {
+          "id": "hana_mentor_tier1_05",
+          "alt": "Walking through the neighborhood community garden she helped establish, clipboard in hand, checking on plots with the calm authority of someone who understands growing things deeply",
+          "style": "outdoor, leadership, purposeful",
+          "unlock_level": 8
+        }
+      ]
+    },
+    "tier2": {
+      "unlock_level": 11,
+      "images": [
+        {
+          "id": "hana_mentor_tier2_01",
+          "alt": "Leading a plant propagation workshop, hands demonstrating stem cuttings with surgical precision, students watching closely, rooting hormone and clean shears laid out methodically",
+          "style": "instructional, focused, detailed",
+          "unlock_level": 11
+        },
+        {
+          "id": "hana_mentor_tier2_02",
+          "alt": "Deep in research at a library table, reading glasses on, surrounded by botanical journals and her own field notebooks from fifteen years of travel, making careful annotations",
+          "style": "studious, warm lighting, scholarly",
+          "unlock_level": 14
+        },
+        {
+          "id": "hana_mentor_tier2_03",
+          "alt": "Demonstrating proper bonsai wiring technique to a small group, patient hands guiding a student's fingers, everyone leaning in, afternoon light through the shop windows",
+          "style": "patient, close-up, instructional",
+          "unlock_level": 18
+        },
+        {
+          "id": "hana_mentor_tier2_04",
+          "alt": "Giving a presentation at a local horticultural society meeting in a tailored blazer, showing photos from her years of international field research, audience captivated",
+          "style": "professional, polished, inspiring",
+          "unlock_level": 21
+        },
+        {
+          "id": "hana_mentor_tier2_05",
+          "alt": "In the garden courtyard cataloging seed varieties in labeled envelopes, meticulous handwriting, surrounded by drying herbs and seed heads, golden afternoon light",
+          "style": "methodical, golden, dedicated",
+          "unlock_level": 25
+        }
+      ]
+    },
+    "tier3": {
+      "unlock_level": 26,
+      "images": [
+        {
+          "id": "hana_mentor_tier3_01",
+          "alt": "Speaking at a community sustainability conference, standing at a podium in a forest green blazer, projection of before-and-after garden restoration photos behind her, audience silhouettes in foreground",
+          "style": "professional, stage lighting, inspiring",
+          "unlock_level": 26
+        },
+        {
+          "id": "hana_mentor_tier3_02",
+          "alt": "Walking through a greenhouse she helped design, hands clasped behind her back, surveying rows of rare orchids with the quiet confidence of decades of expertise",
+          "style": "expert, green-lit, composed",
+          "unlock_level": 32
+        },
+        {
+          "id": "hana_mentor_tier3_03",
+          "alt": "In a school garden she volunteers at, kneeling beside elementary students transplanting tomato seedlings, rubber gloves and a patient smile, helping tiny hands pat down soil",
+          "style": "compassionate, bright, purposeful",
+          "unlock_level": 38
+        },
+        {
+          "id": "hana_mentor_tier3_04",
+          "alt": "Reviewing landscape plans at a drafting table in the shop's back room, Kenji's old architectural tools beside her own, reading glasses, three different colored pencils, intense focus",
+          "style": "technical, warm-lit, immersed",
+          "unlock_level": 44
+        },
+        {
+          "id": "hana_mentor_tier3_05",
+          "alt": "On a video call with a botanical research colleague in Japan, professional blouse, gesturing at dried specimen samples spread across the counter, engaged in animated scientific discussion",
+          "style": "connected, natural light, professional",
+          "unlock_level": 50
+        }
+      ]
+    },
+    "tier4": {
+      "unlock_level": 51,
+      "images": [
+        {
+          "id": "hana_mentor_tier4_01",
+          "alt": "In the shop surrounded by fifteen years of photos from her travels -- cloud forests, alpine meadows, mangrove swamps -- leaning back with a reflective, satisfied expression, tea in hand",
+          "style": "accomplished, warm, personal",
+          "unlock_level": 51
+        },
+        {
+          "id": "hana_mentor_tier4_02",
+          "alt": "Sitting knee-to-knee with a former Saturday class student who's now studying botany at university, sharing hard-won wisdom with earnest eye contact over tea in the garden courtyard",
+          "style": "intimate, purposeful, milestone",
+          "unlock_level": 57
+        },
+        {
+          "id": "hana_mentor_tier4_03",
+          "alt": "Standing in the community garden she built from an empty lot, surveying thriving plots tended by neighbors, arms crossed with quiet pride, green everywhere she looks",
+          "style": "triumphant, verdant, legacy",
+          "unlock_level": 63
+        },
+        {
+          "id": "hana_mentor_tier4_04",
+          "alt": "Receiving a community service award at a neighborhood ceremony, forest green dress and her ginkgo leaf pendant, holding the plaque with both hands, composure cracking into a tearful grateful smile",
+          "style": "formal, emotional, pinnacle",
+          "unlock_level": 69
+        },
+        {
+          "id": "hana_mentor_tier4_05",
+          "alt": "Alone in the shop at midnight, flower-pressing journal open, pen in hand, Basil at her feet, surrounded by sleeping plants, writing by the glow of a desk lamp -- working on her book at last",
+          "style": "solitary, contemplative, profound",
+          "unlock_level": 75
+        }
+      ]
+    }
+  }
+}

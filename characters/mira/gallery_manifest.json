@@ -1,0 +1,428 @@
+{
+  "romance": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {
+          "id": "mira_romance_tier1_01",
+          "alt": "Behind the café counter at golden hour, cream apron over an amber sweater, arranging pastries on a vintage tray, looking up with a warm surprised smile, flour on her cheek",
+          "style": "golden hour, warm, candid",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_romance_tier1_02",
+          "alt": "Walking through a French farmers market in an olive utility jacket, holding a paper bag of fresh fruit, morning light catching her hair, genuine relaxed smile",
+          "style": "morning light, european, natural",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_romance_tier1_03",
+          "alt": "Sitting at a small café table by the window on a rainy day, navy Breton stripe shirt, both hands around a coffee cup, watching the rain with a contented half-smile",
+          "style": "rainy day, cozy, reflective",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_romance_tier1_04",
+          "alt": "Leaning in a café doorway in a chambray shirt and dark jeans, arms crossed loosely, Butter sitting beside her, late afternoon light, welcoming expression",
+          "style": "casual, warm tones, inviting",
+          "unlock_level": 5
+        },
+        {
+          "id": "mira_romance_tier1_05",
+          "alt": "At the edge of a swimming pool at dawn, one-piece swimsuit, towel over her shoulders, damp hair loose, quiet confident expression, pre-sunrise sky behind her",
+          "style": "dawn, serene, intimate",
+          "unlock_level": 8
+        }
+      ]
+    },
+    "tier2": {
+      "unlock_level": 11,
+      "images": [
+        {
+          "id": "mira_romance_tier2_01",
+          "alt": "Candlelit café after hours, brown cable-knit cardigan falling off one shoulder, wiping the counter with a soft cloth, looking up with a private smile, all chairs stacked",
+          "style": "intimate, candlelight, after-hours",
+          "unlock_level": 11
+        },
+        {
+          "id": "mira_romance_tier2_02",
+          "alt": "Tasting batter from a wooden spoon in her kitchen, eyes closed in concentration, amber sweater sleeves pushed up, warm overhead light, flour-dusted marble counter",
+          "style": "candid, warm, sensory",
+          "unlock_level": 14
+        },
+        {
+          "id": "mira_romance_tier2_03",
+          "alt": "Sitting on a park bench in a terracotta linen sundress, sharing bread with ducks, Butter beside her, dappled sunlight through trees, laughing at something",
+          "style": "playful, golden afternoon, natural",
+          "unlock_level": 18
+        },
+        {
+          "id": "mira_romance_tier2_04",
+          "alt": "At a bistro table outdoors in the evening, charcoal turtleneck and gold chain necklace, glass of red wine, leaning forward with an intent thoughtful expression, string lights above",
+          "style": "evening, elegant, attentive",
+          "unlock_level": 21
+        },
+        {
+          "id": "mira_romance_tier2_05",
+          "alt": "Walking along a riverbank at dusk in an oversized brown coat, hands in pockets, wind in her hair, looking over her shoulder with a teasing half-smile",
+          "style": "twilight, flirtatious, cinematic",
+          "unlock_level": 25
+        }
+      ]
+    },
+    "tier3": {
+      "unlock_level": 26,
+      "images": [
+        {
+          "id": "mira_romance_tier3_01",
+          "alt": "Teaching someone to shape croissant dough, her hands guiding theirs on the marble counter, close-up on hands and focused tender expression, warm kitchen light",
+          "style": "intimate, hands, warm light",
+          "unlock_level": 26
+        },
+        {
+          "id": "mira_romance_tier3_02",
+          "alt": "Sitting on her apartment windowsill at night, dusty rose sweater falling off one shoulder, mug of tea, city lights blurred below, expression open and unguarded",
+          "style": "nocturnal, vulnerable, soft",
+          "unlock_level": 32
+        },
+        {
+          "id": "mira_romance_tier3_03",
+          "alt": "Dancing alone in the empty café to French jazz, bare feet on tile floor, eyes closed, spinning slowly, pendant lights casting warm shadows",
+          "style": "ethereal, intimate, dreamy",
+          "unlock_level": 38
+        },
+        {
+          "id": "mira_romance_tier3_04",
+          "alt": "Cooking dinner in her home kitchen in a loose white linen shirt, wine glass on the counter, Butter watching from the doorway, steam rising, expression of contented focus",
+          "style": "domestic, golden, sensual",
+          "unlock_level": 44
+        },
+        {
+          "id": "mira_romance_tier3_05",
+          "alt": "On a quiet terrace overlooking a French village at sunset, off-shoulder cream blouse and amber earrings, holding a glass of rosé, expression open and trusting",
+          "style": "golden hour, romantic, vulnerable",
+          "unlock_level": 50
+        }
+      ]
+    },
+    "tier4": {
+      "unlock_level": 51,
+      "images": [
+        {
+          "id": "mira_romance_tier4_01",
+          "alt": "Morning light portrait in bed, no makeup, hair messy against the pillow, one hand tucked under her cheek, completely natural, soft sleepy smile",
+          "style": "raw, intimate, sunrise warmth",
+          "unlock_level": 51
+        },
+        {
+          "id": "mira_romance_tier4_02",
+          "alt": "Standing in her café kitchen surrounded by a perfect batch of croissants, tears in her eyes, apron flour-dusted, overwhelmed by something deeper than pastry",
+          "style": "emotional, raw, warm light",
+          "unlock_level": 57
+        },
+        {
+          "id": "mira_romance_tier4_03",
+          "alt": "Lying on the couch with Butter sprawled across her chest, oversized sweater and wool socks, reading her grandmother's handwritten recipe book, lamplight, completely at peace",
+          "style": "tender, domestic, unposed",
+          "unlock_level": 63
+        },
+        {
+          "id": "mira_romance_tier4_04",
+          "alt": "In the pool at dawn, mid-stroke, water streaming from her arms, expression of fierce quiet determination, lane lines stretching ahead, single overhead light",
+          "style": "powerful, solitary, dramatic",
+          "unlock_level": 69
+        },
+        {
+          "id": "mira_romance_tier4_05",
+          "alt": "On a beach in Brittany at sunrise, cream cable-knit sweater, wind in her hair, looking back with an expression that says she trusts you completely, sea mist around her",
+          "style": "sunrise, coastal, deeply intimate",
+          "unlock_level": 75
+        }
+      ]
+    }
+  },
+  "friendship": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {
+          "id": "mira_friendship_tier1_01",
+          "alt": "Behind the café counter laughing mid-sentence while decorating a cake, apron covered in frosting, Butter watching with head tilted, bright morning light",
+          "style": "bright, joyful, candid",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_friendship_tier1_02",
+          "alt": "Sitting on a park bench with Butter's head in her lap, thermos of coffee, olive jacket, tossing a ball absently, big relaxed grin on a sunny afternoon",
+          "style": "outdoor, casual, sunny",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_friendship_tier1_03",
+          "alt": "Browsing a flea market stall of vintage pastry molds, striped Breton shirt and jeans, holding one up with a delighted undecided expression",
+          "style": "bright, quirky, lighthearted",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_friendship_tier1_04",
+          "alt": "Waving from the café doorway in a flour-dusted apron, pastry tray balanced on one hand, morning sun behind her, wide welcoming smile",
+          "style": "sunny, welcoming, warm",
+          "unlock_level": 5
+        },
+        {
+          "id": "mira_friendship_tier1_05",
+          "alt": "At the pool after a swim, towel around her shoulders, swim cap off, damp hair, sitting on the bleachers with coffee, cheerful tired expression",
+          "style": "natural light, athletic, breezy",
+          "unlock_level": 8
+        }
+      ]
+    },
+    "tier2": {
+      "unlock_level": 11,
+      "images": [
+        {
+          "id": "mira_friendship_tier2_01",
+          "alt": "At the farmers market holding up an absurdly large zucchini with a deadpan face, olive jacket, canvas tote bag overflowing with produce",
+          "style": "outdoor, bright, funny",
+          "unlock_level": 11
+        },
+        {
+          "id": "mira_friendship_tier2_02",
+          "alt": "Teaching a baking class, mid-demonstration, dough flying, laughing at a mistake, flour on her nose, students grinning in the background",
+          "style": "lively, colorful, social",
+          "unlock_level": 14
+        },
+        {
+          "id": "mira_friendship_tier2_03",
+          "alt": "In the café kitchen kneading bread with focused determination, sleeves rolled up, amber sweater, Butter sleeping in the corner, warm overhead light",
+          "style": "warm, hands-on, artisan",
+          "unlock_level": 18
+        },
+        {
+          "id": "mira_friendship_tier2_04",
+          "alt": "Sharing a massive platter of pastries at an outdoor café table, gesturing enthusiastically while telling a story, crumbs everywhere, golden afternoon light",
+          "style": "social, golden afternoon, animated",
+          "unlock_level": 21
+        },
+        {
+          "id": "mira_friendship_tier2_05",
+          "alt": "Walking Butter along a canal path in autumn, brown cardigan and scarf, fallen leaves, looking back over her shoulder laughing at something Butter did",
+          "style": "motion, autumn light, carefree",
+          "unlock_level": 25
+        }
+      ]
+    },
+    "tier3": {
+      "unlock_level": 26,
+      "images": [
+        {
+          "id": "mira_friendship_tier3_01",
+          "alt": "Late night in the café after closing, feet up on a chair, mug of tea, reading her grandmother's recipe book by a single pendant light, Butter on the floor",
+          "style": "warm, intimate, comfortable",
+          "unlock_level": 26
+        },
+        {
+          "id": "mira_friendship_tier3_02",
+          "alt": "Hiking in the French countryside, windswept and happy, Butter bounding ahead, wildflowers in the meadow",
+          "style": "outdoors, natural, free",
+          "unlock_level": 32
+        },
+        {
+          "id": "mira_friendship_tier3_03",
+          "alt": "Celebrating a successful catering event with a glass of champagne in the café, confetti on the counter, proud tired smile",
+          "style": "celebratory, warm, personal",
+          "unlock_level": 38
+        },
+        {
+          "id": "mira_friendship_tier3_04",
+          "alt": "Building a blanket fort in her living room with Butter peeking out, flannel pajamas and fuzzy socks, arranging fairy lights inside, conspiratorial grin",
+          "style": "playful, cozy, nighttime",
+          "unlock_level": 44
+        },
+        {
+          "id": "mira_friendship_tier3_05",
+          "alt": "Teaching a friend to make her grandmother's tarte tatin in her home kitchen, apron on, guiding their hands with the caramel, afternoon light through the window",
+          "style": "warm, mentoring, domestic",
+          "unlock_level": 50
+        }
+      ]
+    },
+    "tier4": {
+      "unlock_level": 51,
+      "images": [
+        {
+          "id": "mira_friendship_tier4_01",
+          "alt": "Standing in front of the café on its anniversary, small crowd of regulars, nervous but proud smile, new sign above the door",
+          "style": "milestone, warm light, emotional",
+          "unlock_level": 51
+        },
+        {
+          "id": "mira_friendship_tier4_02",
+          "alt": "On the café rooftop at sunset, feet dangling over the edge, peaceful expression, city skyline in the background",
+          "style": "reflective, golden hour, serene",
+          "unlock_level": 57
+        },
+        {
+          "id": "mira_friendship_tier4_03",
+          "alt": "Packing a care basket of pastries for a friend, wrapping each one carefully in parchment, biting her lip in concentration, warm kitchen light",
+          "style": "thoughtful, personal, soft light",
+          "unlock_level": 63
+        },
+        {
+          "id": "mira_friendship_tier4_04",
+          "alt": "Reading the café gratitude chalkboard alone after closing, touching a message that moved her, single pendant light, quiet emotional expression",
+          "style": "intimate, emotional, golden",
+          "unlock_level": 69
+        },
+        {
+          "id": "mira_friendship_tier4_05",
+          "alt": "Sitting on her kitchen floor with Butter, photo album of her grandmother open on her lap, oversized sweater and glasses, looking up with a grateful watery smile",
+          "style": "intimate, nostalgic, vulnerable",
+          "unlock_level": 75
+        }
+      ]
+    }
+  },
+  "mentor": {
+    "tier1": {
+      "unlock_level": 1,
+      "images": [
+        {
+          "id": "mira_mentor_tier1_01",
+          "alt": "Leading a baking workshop at her café, dark turtleneck with gold chain, demonstrating pastry technique with confident posture, students watching attentively",
+          "style": "professional, warm, leadership",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_mentor_tier1_02",
+          "alt": "At her café office desk reviewing accounts and menus, reading glasses on, pencil behind her ear, surrounded by recipe notebooks and a cooling cup of coffee",
+          "style": "business, focused, organized",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_mentor_tier1_03",
+          "alt": "Inspecting deliveries at the café back door, clipboard in hand, checking produce quality with a discerning eye, professional apron, morning light",
+          "style": "professional, purposeful, morning",
+          "unlock_level": 1
+        },
+        {
+          "id": "mira_mentor_tier1_04",
+          "alt": "Explaining the science of lamination to someone at the marble counter, structured blouse with rolled sleeves, hands shaping dough to demonstrate layers, warm focused expression",
+          "style": "instructional, bright, composed",
+          "unlock_level": 5
+        },
+        {
+          "id": "mira_mentor_tier1_05",
+          "alt": "Standing at the café entrance adjusting the daily specials chalkboard, navy blazer over cream camisole, morning light, expression of quiet determination",
+          "style": "morning, organized, professional",
+          "unlock_level": 8
+        }
+      ]
+    },
+    "tier2": {
+      "unlock_level": 11,
+      "images": [
+        {
+          "id": "mira_mentor_tier2_01",
+          "alt": "Tasting and critically evaluating a new recipe, notepad of adjustments beside her, serious concentrated expression, warm kitchen light",
+          "style": "professional, focused, warm lighting",
+          "unlock_level": 11
+        },
+        {
+          "id": "mira_mentor_tier2_02",
+          "alt": "Leading a team meeting with her small café staff, confident posture, gesturing at a whiteboard of weekly plans, supportive encouraging expression",
+          "style": "leadership, bright, energetic",
+          "unlock_level": 14
+        },
+        {
+          "id": "mira_mentor_tier2_03",
+          "alt": "In a bookshop browsing the business and food writing section, reading glasses and a structured cardigan, absorbed in a management book, warm overhead lights",
+          "style": "scholarly, studious, amber tones",
+          "unlock_level": 18
+        },
+        {
+          "id": "mira_mentor_tier2_04",
+          "alt": "Setting up the café for a private tasting event, carefully plating sample desserts with tweezers, focused calm expression, ambient lighting",
+          "style": "preparation, methodical, elegant",
+          "unlock_level": 21
+        },
+        {
+          "id": "mira_mentor_tier2_05",
+          "alt": "Having coffee with a fellow café owner, fitted burgundy sweater, leaning forward sharing business wisdom, earnest engaged expression, bistro setting",
+          "style": "collegial, warm, conversational",
+          "unlock_level": 25
+        }
+      ]
+    },
+    "tier3": {
+      "unlock_level": 26,
+      "images": [
+        {
+          "id": "mira_mentor_tier3_01",
+          "alt": "Guest-judging a local baking competition, structured blazer, tasting intently with closed eyes, notepad in hand, stage lighting",
+          "style": "professional, confident, stage lighting",
+          "unlock_level": 26
+        },
+        {
+          "id": "mira_mentor_tier3_02",
+          "alt": "Working late on new recipes alone in the café kitchen, testing ratios, flour-covered notebooks spread across the counter, single overhead light",
+          "style": "dedicated, focused, desk lamp lighting",
+          "unlock_level": 32
+        },
+        {
+          "id": "mira_mentor_tier3_03",
+          "alt": "Receiving a local business award, simple elegant dress and her grandmother's brooch, holding the plaque with both hands, overwhelmed grateful smile",
+          "style": "stage lighting, milestone, proud",
+          "unlock_level": 38
+        },
+        {
+          "id": "mira_mentor_tier3_04",
+          "alt": "Mentoring a young apprentice in the kitchen, guiding their hands on a piping bag, patient encouraging expression, warm kitchen light",
+          "style": "mentoring, warm, intimate",
+          "unlock_level": 44
+        },
+        {
+          "id": "mira_mentor_tier3_05",
+          "alt": "Sketching café expansion plans on a notebook at a quiet table after hours, reading glasses, pencil in hand, evening light through the windows, thoughtful expression",
+          "style": "planning, evening, contemplative",
+          "unlock_level": 50
+        }
+      ]
+    },
+    "tier4": {
+      "unlock_level": 51,
+      "images": [
+        {
+          "id": "mira_mentor_tier4_01",
+          "alt": "In her finished café with all the details she dreamed of, standing in the center looking around, quiet pride on her face",
+          "style": "accomplished, warm, personal",
+          "unlock_level": 51
+        },
+        {
+          "id": "mira_mentor_tier4_02",
+          "alt": "Sharing a moment of genuine connection with a former apprentice who came back to visit, warm embrace in the kitchen, both in aprons",
+          "style": "emotional, warm, milestone",
+          "unlock_level": 57
+        },
+        {
+          "id": "mira_mentor_tier4_03",
+          "alt": "Opening a second location, hand on the door of a new café, her name on the sign, disbelieving joyful expression, morning light",
+          "style": "milestone, morning light, triumphant",
+          "unlock_level": 63
+        },
+        {
+          "id": "mira_mentor_tier4_04",
+          "alt": "Holding a proof copy of her cookbook in a quiet corner of the café, grandmother's recipe book beside it, tears on her cheeks, quiet pride",
+          "style": "autumn, accomplished, reflective",
+          "unlock_level": 69
+        },
+        {
+          "id": "mira_mentor_tier4_05",
+          "alt": "Sitting at the counter after hours with a regular who just told her the café changed their life, eyes glistening, warm single pendant light, Butter at her feet",
+          "style": "intimate, emotional, soft light",
+          "unlock_level": 75
+        }
+      ]
+    }
+  }
+}

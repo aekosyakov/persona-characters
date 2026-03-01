@@ -366,7 +366,7 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
     char_dir = CHARACTERS_DIR / cid / "images"
     profile_path = CHARACTERS_DIR / cid / "profile.json"
     profile = json.loads(profile_path.read_text()) if profile_path.exists() else {}
-    pet_name = profile.get("pet", {}).get("name", "pet").lower()
+    pet_name = (profile.get("pet", {}).get("name") or "pet").lower()
 
     # Build upload mapping: (local_path, bucket, remote_path)
     uploads = []

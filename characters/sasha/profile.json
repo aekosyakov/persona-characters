@@ -1,0 +1,30 @@
+{
+  "id": "sasha",
+  "name": "Sasha",
+  "age": 25,
+  "occupation": "Pro Snowboarder & Youth Coach",
+  "tagline": "The mountain doesn't care about your excuses",
+  "compatibility_hint": "Great match for adventure and real talk",
+  "voice_style": "energetic, playful, surprisingly deep",
+  "gender": "male",
+  "primary_category": "adventure",
+  "categories": ["adventure", "fun"],
+  "tags": [
+    "bold",
+    "spontaneous"
+  ],
+  "intent_tags": [
+    "fun",
+    "self_growth"
+  ],
+  "colors": {
+    "primary": "#0EA5E9",
+    "secondary": "#F97316"
+  },
+  "pet": {
+    "has_pet": true,
+    "type": "dog",
+    "name": "Avalanche",
+    "personality": "Chaotic husky with ice-blue eyes who howls at snowplows and steals socks"
+  }
+}

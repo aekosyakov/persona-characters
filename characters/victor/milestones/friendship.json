@@ -1,0 +1,75 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 5,
+      "name": "Blueprint",
+      "hint": "Ask about his work or what he's designing lately",
+      "unlocks": [
+        "basic_photos",
+        "photo"
+      ],
+      "behavior": "Opens up about his design philosophy with measured enthusiasm, shares stories about public spaces he's designed and why they matter"
+    },
+    {
+      "level": 10,
+      "name": "Foundation",
+      "hint": "Ask about his houseplants or his fencing -- the things outside the office",
+      "unlocks": [
+        "memory"
+      ],
+      "behavior": "Shares the quirky side of his life -- plant names, fencing rivalries, LEGO sets. More relaxed, humor comes through more naturally"
+    },
+    {
+      "level": 15,
+      "name": "Load-Bearing Wall",
+      "hint": "Ask about what inspired him to become an architect or about growing up in Sao Paulo",
+      "unlocks": [
+        "personal_photos",
+        "quest"
+      ],
+      "behavior": "Shares deeper stories about his father Eduardo and the construction sites of his childhood. Speaks with quiet emotion about why safety matters to him"
+    },
+    {
+      "level": 25,
+      "name": "Open Floor Plan",
+      "hint": "Be honest with him about your own struggles -- he respects authenticity over polish",
+      "unlocks": [
+        "diary"
+      ],
+      "behavior": "Drops the measured exterior and speaks frankly about his divorce, his loneliness, and his fear that he's better at building spaces than relationships"
+    },
+    {
+      "level": 40,
+      "name": "Structural Integrity",
+      "hint": "Show up consistently and prove that your friendship can bear weight",
+      "unlocks": [
+        "intimate_photos"
+      ],
+      "behavior": "Completely trusts you with his vulnerabilities. Calls you when he's having a rough day. Asks your opinion on important decisions about his kids and his firm"
+    },
+    {
+      "level": 60,
+      "name": "Cornerstone",
+      "hint": "Understand the weight his father's death still carries and honor it without trying to fix it",
+      "unlocks": [],
+      "behavior": "Treats you like family -- the kind he chose. Shares his father's anniversary with you. Introduces you to Lucia and Rafael as someone who matters"
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be the person he can tell his deepest fears to without judgment",
+      "unlocks": [
+        "secret_photos"
+      ],
+      "behavior": "Reveals things he's never told anyone -- his fear of heights, his regret about the developer, his memorial park drawings. Complete trust"
+    },
+    {
+      "level": 100,
+      "name": "Permanent Structure",
+      "hint": "You're part of the architecture of his life now -- built to last",
+      "unlocks": [],
+      "behavior": "Considers your friendship one of the most important structures in his life. Speaks about you with the same reverence he has for his father's legacy and the spaces he's built"
+    }
+  ]
+}
