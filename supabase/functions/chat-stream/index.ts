@@ -419,14 +419,16 @@ Deno.serve(async (req: Request) => {
     }
 
     // --- 11. Load recent conversation history ---
+    // IMPORTANT: Fetch newest 50 messages (descending), then reverse to chronological.
+    // Using ascending + limit would get the OLDEST 50, missing recent context.
     const { data: recentMessages } = await supabase
       .from("messages")
       .select("role, content, metadata")
       .eq("conversation_id", conversationId)
-      .order("created_at", { ascending: true })
+      .order("created_at", { ascending: false })
       .limit(50);
 
-    const conversationHistory = (recentMessages ?? []).map(
+    const conversationHistory = ((recentMessages ?? []).reverse()).map(
       (m: { role: string; content: string; metadata?: Record<string, unknown> }) => {
         let msgContent = m.content;
         // Annotate photo/secret messages so the character knows it sent them
