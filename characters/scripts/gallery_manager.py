@@ -20,14 +20,17 @@ import json
 import os
 import shutil
 import socketserver
+import subprocess
 import sys
 import threading
+import time
 import urllib.parse
 import webbrowser
 from io import BytesIO
 from pathlib import Path
 
 CHARACTERS_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = CHARACTERS_DIR.parent
 PORT = 8090
 
 SPECIAL_ROLES = [
@@ -37,6 +40,75 @@ SPECIAL_ROLES = [
     "event_memory_unlock",
     "event_anniversary",
 ]
+
+# --- Deploy infrastructure ---
+_deploy_lock = threading.Lock()
+_deploy_state = {
+    "status": "idle",       # idle | running | done | error
+    "action": "",
+    "lines": [],
+    "started_at": 0,
+}
+
+
+def _start_deploy(action, target_fn, args=()):
+    """Try to start a deploy. Returns (ok, message)."""
+    if not _deploy_lock.acquire(blocking=False):
+        return False, "A deploy is already running"
+    _deploy_state["status"] = "running"
+    _deploy_state["action"] = action
+    _deploy_state["lines"] = []
+    _deploy_state["started_at"] = time.time()
+    t = threading.Thread(target=_deploy_thread, args=(target_fn, args), daemon=True)
+    t.start()
+    return True, "Deploy started"
+
+
+def _deploy_thread(target_fn, args):
+    try:
+        target_fn(*args)
+        _deploy_state["status"] = "done"
+    except Exception as exc:
+        _deploy_state["lines"].append(f"\n[ERROR] {exc}")
+        _deploy_state["status"] = "error"
+    finally:
+        _deploy_lock.release()
+
+
+def _deploy_emit(line):
+    _deploy_state["lines"].append(line)
+
+
+def _run_subprocess(cmd, cwd=None):
+    """Run a command, streaming stdout/stderr line-by-line into deploy state."""
+    _deploy_emit(f"$ {' '.join(cmd)}\n")
+    proc = subprocess.Popen(
+        cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        cwd=cwd or str(PROJECT_ROOT), text=True,
+    )
+    for line in proc.stdout:
+        _deploy_emit(line)
+    proc.wait()
+    if proc.returncode != 0:
+        _deploy_emit(f"\n[exit code {proc.returncode}]")
+        raise RuntimeError(f"Command failed with exit code {proc.returncode}")
+    _deploy_emit("\n[done]")
+
+
+def _run_deploy_data():
+    _run_subprocess(["./scripts/deploy_remote.sh", "--seed-only"])
+
+
+def _run_deploy_images(char_id):
+    _run_subprocess([
+        sys.executable, "-c",
+        f"import sys; sys.path.insert(0, 'characters/scripts'); "
+        f"from pipeline import _upload_images; _upload_images('{char_id}')",
+    ])
+
+
+def _run_deploy_edge_function(func_name):
+    _run_subprocess(["supabase", "functions", "deploy", func_name, "--no-verify-jwt"])
 
 
 def discover_characters():
@@ -236,7 +308,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .image-card .label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: #aaa; font-size: 10px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .image-card .missing { width: 150px; height: 200px; background: #1a1a2e; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
 
-  .special-section { margin-top: 32px; padding: 16px; background: #111118; border-radius: 12px; border: 1px solid #2a2a3e; }
+  .special-section { position: sticky; top: 0; z-index: 30; padding: 16px; background: #111118; border-radius: 0 0 12px 12px; border: 1px solid #2a2a3e; border-top: none; }
   .special-header { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
   .special-grid { display: flex; gap: 16px; flex-wrap: wrap; }
   .special-card { width: 150px; border-radius: 8px; overflow: hidden; border: 2px solid #2a2a3e; }
@@ -245,6 +317,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .special-card .empty { width: 150px; height: 150px; background: #0d0d14; display: flex; align-items: center; justify-content: center; color: #444; font-size: 11px; }
   .special-card .btn-clear { width: 100%; padding: 4px; border: none; background: rgba(239,68,68,0.3); color: #ef4444; font-size: 11px; cursor: pointer; }
   .special-card .btn-clear:hover { background: rgba(239,68,68,0.5); }
+  .special-card.drag-over { border-color: #A78BFA; box-shadow: 0 0 12px rgba(167,139,250,0.4); }
 
   .toast { position: fixed; bottom: 24px; right: 24px; background: #22c55e; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; }
   .toast.show { opacity: 1; }
@@ -314,6 +387,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="nav-links">
     <a class="nav-link active" href="/">Gallery</a>
     <a class="nav-link" href="/texts">Texts</a>
+    <a class="nav-link" href="/deploy">Deploy</a>
   </div>
 </div>
 
@@ -435,7 +509,7 @@ function renderGallery() {
   for (const role of roles) {
     const hasImg = char.specials[role];
     const label = role.replace(/_/g, ' ');
-    html += `<div class="special-card">`;
+    html += `<div class="special-card" ondragover="onSpecialDragOver(event)" ondragleave="onSpecialDragLeave(event)" ondrop="onSpecialDrop(event, '${role}')">`;
     if (hasImg) {
       const spSrc = `/special/${currentChar}/${role}.jpg?t=${Date.now()}`;
       html += `<img src="${spSrc}" onerror="this.replaceWith(createEmpty())" style="cursor:pointer" onclick="openLightboxSrc('${spSrc}', '${role}')">`;
@@ -447,7 +521,48 @@ function renderGallery() {
   }
   html += `</div></div>`;
 
-  // Avatars section
+  // Path tabs
+  const paths = Object.keys(manifest);
+  const charColor = char.color;
+  html += `<div class="path-tabs" style="--char-color: ${charColor}">`;
+  for (const path of paths) {
+    const pathData = manifest[path];
+    const totalImages = Object.values(pathData).reduce((sum, t) => sum + (t.images || []).length, 0);
+    const isActive = path === currentPath;
+    html += `<button class="path-tab ${isActive ? 'active' : ''}" style="--char-color: ${charColor}" onclick="selectPath('${path}')">${path}<span class="tab-count">${totalImages}</span></button>`;
+  }
+  html += `</div>`;
+
+  // Current path tiers
+  if (currentPath && manifest[currentPath]) {
+    const pathData = manifest[currentPath];
+    for (const [tier, tierData] of Object.entries(pathData)) {
+      const images = tierData.images || [];
+      const level = tierData.unlock_level || '?';
+      html += `<div class="tier-section">`;
+      html += `<div class="tier-header">${tier} <span class="level">Level ${level}</span> <span class="badge">${images.length} images</span> <button class="btn-add" onclick="addImages('${currentPath}', '${tier}')">+ Add</button></div>`;
+      html += `<div class="image-grid" data-path="${currentPath}" data-tier="${tier}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">`;
+      images.forEach((img, idx) => {
+        const src = `/gallery/${currentChar}/${img.id}.jpg`;
+        html += `
+          <div class="image-card" draggable="true" data-path="${currentPath}" data-tier="${tier}" data-idx="${idx}"
+               ondragstart="onDragStart(event, '${currentPath}', '${tier}', ${idx})" ondragend="onDragEnd(event)">
+            <img src="${src}" onerror="this.outerHTML='<div class=\\'missing\\'>No image</div>'" loading="lazy" onclick="openLightbox('${currentPath}', '${tier}', ${idx})">
+            <div class="overlay">
+              <span class="idx">#${idx + 1}</span>
+              <div class="actions">
+                <button class="btn btn-special" onclick="openAssignModal('${currentPath}', '${tier}', ${idx})" title="Assign as special">&#9733;</button>
+                <button class="btn btn-delete" onclick="deleteImage('${currentPath}', '${tier}', ${idx})" title="Delete">&times;</button>
+              </div>
+            </div>
+            <div class="label">${img.id}</div>
+          </div>`;
+      });
+      html += `</div></div>`;
+    }
+  }
+
+  // Avatars section (below gallery)
   html += `<div class="avatars-section"><div class="avatars-header">Avatars</div>`;
 
   // Reference image
@@ -501,46 +616,6 @@ function renderGallery() {
 
   html += `</div>`;
 
-  // Path tabs
-  const paths = Object.keys(manifest);
-  const charColor = char.color;
-  html += `<div class="path-tabs" style="--char-color: ${charColor}">`;
-  for (const path of paths) {
-    const pathData = manifest[path];
-    const totalImages = Object.values(pathData).reduce((sum, t) => sum + (t.images || []).length, 0);
-    const isActive = path === currentPath;
-    html += `<button class="path-tab ${isActive ? 'active' : ''}" style="--char-color: ${charColor}" onclick="selectPath('${path}')">${path}<span class="tab-count">${totalImages}</span></button>`;
-  }
-  html += `</div>`;
-
-  // Current path tiers
-  if (currentPath && manifest[currentPath]) {
-    const pathData = manifest[currentPath];
-    for (const [tier, tierData] of Object.entries(pathData)) {
-      const images = tierData.images || [];
-      const level = tierData.unlock_level || '?';
-      html += `<div class="tier-section">`;
-      html += `<div class="tier-header">${tier} <span class="level">Level ${level}</span> <span class="badge">${images.length} images</span> <button class="btn-add" onclick="addImages('${currentPath}', '${tier}')">+ Add</button></div>`;
-      html += `<div class="image-grid" data-path="${currentPath}" data-tier="${tier}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">`;
-      images.forEach((img, idx) => {
-        const src = `/gallery/${currentChar}/${img.id}.jpg`;
-        html += `
-          <div class="image-card" draggable="true" data-path="${currentPath}" data-tier="${tier}" data-idx="${idx}"
-               ondragstart="onDragStart(event, '${currentPath}', '${tier}', ${idx})" ondragend="onDragEnd(event)">
-            <img src="${src}" onerror="this.outerHTML='<div class=\\'missing\\'>No image</div>'" loading="lazy" onclick="openLightbox('${currentPath}', '${tier}', ${idx})">
-            <div class="overlay">
-              <span class="idx">#${idx + 1}</span>
-              <div class="actions">
-                <button class="btn btn-special" onclick="openAssignModal('${currentPath}', '${tier}', ${idx})" title="Assign as special">&#9733;</button>
-                <button class="btn btn-delete" onclick="deleteImage('${currentPath}', '${tier}', ${idx})" title="Delete">&times;</button>
-              </div>
-            </div>
-            <div class="label">${img.id}</div>
-          </div>`;
-      });
-      html += `</div></div>`;
-    }
-  }
   main.innerHTML = html;
 }
 
@@ -586,6 +661,37 @@ function onDrop(e) {
   images.splice(targetIdx > dragData.idx ? targetIdx - 1 : targetIdx, 0, moved);
   markDirty();
   renderGallery();
+}
+
+// Drag & drop onto special images
+function onSpecialDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  e.currentTarget.classList.add('drag-over');
+}
+function onSpecialDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+async function onSpecialDrop(e, role) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!dragData) return;
+  const manifest = manifests[currentChar];
+  const img = manifest[dragData.path][dragData.tier].images[dragData.idx];
+  const resp = await fetch('/api/assign-special', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar, image_id: img.id, role }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast(`Assigned ${img.id} as ${role.replace(/_/g, ' ')}`);
+    const char = characters.find(c => c.id === currentChar);
+    char.specials[role] = true;
+    renderGallery();
+  } else {
+    toast(result.error || 'Failed', true);
+  }
 }
 
 function deleteImage(path, tier, idx) {
@@ -894,6 +1000,7 @@ HTML_TEXTS_PAGE = r"""<!DOCTYPE html>
   <div class="nav-links">
     <a class="nav-link" href="/">Gallery</a>
     <a class="nav-link active" href="/texts">Texts</a>
+    <a class="nav-link" href="/deploy">Deploy</a>
   </div>
 </div>
 
@@ -1131,6 +1238,230 @@ init();
 """
 
 
+HTML_DEPLOY_PAGE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deploy — Gallery Manager</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0f; color: #e0e0e0; }
+  .header { padding: 16px 24px; background: #111118; border-bottom: 1px solid #2a2a3e; display: flex; align-items: center; gap: 16px; }
+  .header h1 { font-size: 20px; font-weight: 600; }
+  .header .subtitle { color: #888; font-size: 13px; }
+  .nav-links { margin-left: auto; display: flex; gap: 4px; }
+  .nav-link { padding: 6px 16px; border-radius: 6px; color: #888; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+  .nav-link:hover { color: #ccc; background: #1a1a2e; }
+  .nav-link.active { color: #fff; background: #7C3AED; }
+
+  .main { padding: 24px; max-width: 1000px; margin: 0 auto; }
+
+  .deploy-section { background: #111118; border: 1px solid #2a2a3e; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .deploy-section h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .deploy-section .desc { font-size: 13px; color: #888; margin-bottom: 12px; }
+  .deploy-section .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .btn-deploy { padding: 8px 20px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-deploy:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-deploy.primary { background: #22c55e; color: #fff; }
+  .btn-deploy.primary:hover:not(:disabled) { background: #16a34a; }
+  .btn-deploy.secondary { background: #1a1a2e; color: #A78BFA; border: 1px solid #A78BFA; }
+  .btn-deploy.secondary:hover:not(:disabled) { background: rgba(167,139,250,0.15); }
+
+  select.deploy-select { padding: 8px 12px; border-radius: 8px; border: 1px solid #333; background: #1a1a2e; color: #e0e0e0; font-size: 13px; cursor: pointer; }
+  select.deploy-select:focus { outline: none; border-color: #A78BFA; }
+
+  .edge-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .console-section { background: #111118; border: 1px solid #2a2a3e; border-radius: 12px; padding: 20px; }
+  .console-section h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .console-status { font-size: 12px; padding: 2px 10px; border-radius: 10px; font-weight: 500; }
+  .console-status.idle { background: #1a1a2e; color: #666; }
+  .console-status.running { background: rgba(59,130,246,0.2); color: #60a5fa; }
+  .console-status.done { background: rgba(34,197,94,0.2); color: #22c55e; }
+  .console-status.error { background: rgba(239,68,68,0.2); color: #ef4444; }
+
+  .console-output { background: #0a0a0f; border: 1px solid #1a1a2e; border-radius: 8px; padding: 16px; font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; font-size: 12px; line-height: 1.6; color: #aaa; min-height: 200px; max-height: 500px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; }
+  .console-output::-webkit-scrollbar { width: 6px; }
+  .console-output::-webkit-scrollbar-track { background: transparent; }
+  .console-output::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  .console-output .cmd { color: #60a5fa; }
+  .console-output .err { color: #ef4444; }
+  .console-output .ok { color: #22c55e; }
+
+  .toast { position: fixed; bottom: 24px; right: 24px; background: #22c55e; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; }
+  .toast.show { opacity: 1; }
+  .toast.error { background: #ef4444; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Deploy</h1>
+  <span class="subtitle">Push character data, images, and edge functions to production</span>
+  <div class="nav-links">
+    <a class="nav-link" href="/">Gallery</a>
+    <a class="nav-link" href="/texts">Texts</a>
+    <a class="nav-link active" href="/deploy">Deploy</a>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="deploy-section">
+    <h2>Character Data</h2>
+    <div class="desc">Regenerates seed.sql and pushes all character data to the remote Supabase database.</div>
+    <div class="controls">
+      <button class="btn-deploy primary" id="btnData" onclick="deployData()">Deploy All Character Data</button>
+    </div>
+  </div>
+
+  <div class="deploy-section">
+    <h2>Character Images</h2>
+    <div class="desc">Uploads images for a selected character to Supabase Storage.</div>
+    <div class="controls">
+      <select class="deploy-select" id="charSelect"></select>
+      <button class="btn-deploy primary" id="btnImages" onclick="deployImages()">Deploy Images</button>
+    </div>
+  </div>
+
+  <div class="deploy-section">
+    <h2>Edge Functions</h2>
+    <div class="desc">Deploy individual edge functions with --no-verify-jwt.</div>
+    <div class="edge-btns" id="edgeBtns"></div>
+  </div>
+
+  <div class="console-section">
+    <h2>Output <span class="console-status idle" id="statusBadge">idle</span></h2>
+    <div class="console-output" id="consoleOutput">Ready. Click a deploy button to start.</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let polling = null;
+let lineCursor = 0;
+
+async function init() {
+  // Populate character dropdown
+  const chars = await (await fetch('/api/text-characters')).json();
+  const sel = document.getElementById('charSelect');
+  sel.innerHTML = chars.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+  // Populate edge function buttons
+  const fns = await (await fetch('/api/edge-functions')).json();
+  const container = document.getElementById('edgeBtns');
+  container.innerHTML = fns.map(f =>
+    `<button class="btn-deploy secondary edge-fn-btn" onclick="deployEdgeFunction('${f}')">${f}</button>`
+  ).join('');
+
+  // Check if a deploy is already running
+  const st = await (await fetch('/api/deploy/status?since=0')).json();
+  if (st.status === 'running') {
+    setButtonsDisabled(true);
+    startPolling();
+  }
+}
+
+function setButtonsDisabled(disabled) {
+  document.getElementById('btnData').disabled = disabled;
+  document.getElementById('btnImages').disabled = disabled;
+  document.querySelectorAll('.edge-fn-btn').forEach(b => b.disabled = disabled);
+}
+
+async function deployData() {
+  await startDeploy('/api/deploy/data', {});
+}
+
+async function deployImages() {
+  const charId = document.getElementById('charSelect').value;
+  if (!charId) { toast('Select a character first', true); return; }
+  await startDeploy('/api/deploy/images', { character: charId });
+}
+
+async function deployEdgeFunction(name) {
+  await startDeploy('/api/deploy/edge-function', { function: name });
+}
+
+async function startDeploy(url, body) {
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const result = await resp.json();
+    if (!result.ok) {
+      toast(result.error || 'Deploy failed to start', true);
+      return;
+    }
+    lineCursor = 0;
+    document.getElementById('consoleOutput').textContent = '';
+    setButtonsDisabled(true);
+    startPolling();
+  } catch (err) {
+    toast('Failed: ' + err.message, true);
+  }
+}
+
+function startPolling() {
+  if (polling) clearInterval(polling);
+  polling = setInterval(pollStatus, 500);
+  pollStatus();
+}
+
+async function pollStatus() {
+  try {
+    const resp = await fetch(`/api/deploy/status?since=${lineCursor}`);
+    const data = await resp.json();
+
+    // Update status badge
+    const badge = document.getElementById('statusBadge');
+    badge.textContent = data.status;
+    badge.className = 'console-status ' + data.status;
+
+    // Append new lines
+    if (data.lines && data.lines.length > 0) {
+      const out = document.getElementById('consoleOutput');
+      for (const line of data.lines) {
+        const span = document.createElement('span');
+        if (line.startsWith('$ ')) span.className = 'cmd';
+        else if (line.includes('[ERROR]') || line.includes('[exit code')) span.className = 'err';
+        else if (line.includes('[done]')) span.className = 'ok';
+        span.textContent = line;
+        out.appendChild(span);
+      }
+      lineCursor = data.cursor;
+      out.scrollTop = out.scrollHeight;
+    }
+
+    // Stop polling when done
+    if (data.status !== 'running') {
+      clearInterval(polling);
+      polling = null;
+      setButtonsDisabled(false);
+    }
+  } catch (err) {
+    // Network error — keep trying
+  }
+}
+
+function toast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => el.className = 'toast', 2500);
+}
+
+init();
+</script>
+</body>
+</html>
+"""
+
+
 class GalleryHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         """Suppress default request logging for cleaner output."""
@@ -1144,6 +1475,12 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._serve_html()
         elif path == "/texts":
             self._serve_texts_html()
+        elif path == "/deploy":
+            self._serve_deploy_html()
+        elif path == "/api/deploy/status":
+            self._handle_deploy_status(parsed)
+        elif path == "/api/edge-functions":
+            self._handle_list_edge_functions()
         elif path == "/api/characters":
             self._json_response(discover_characters())
         elif path == "/api/text-characters":
@@ -1199,6 +1536,20 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._handle_assign_special(body)
         elif path == "/api/clear-special":
             self._handle_clear_special(body)
+        elif path == "/api/deploy/data":
+            self._handle_deploy_start("Character Data", _run_deploy_data)
+        elif path == "/api/deploy/images":
+            char_id = body.get("character", "")
+            if not char_id:
+                self._json_response({"ok": False, "error": "No character selected"}, 400)
+            else:
+                self._handle_deploy_start(f"Images ({char_id})", _run_deploy_images, (char_id,))
+        elif path == "/api/deploy/edge-function":
+            func_name = body.get("function", "")
+            if not func_name:
+                self._json_response({"ok": False, "error": "No function specified"}, 400)
+            else:
+                self._handle_deploy_start(f"Edge Function ({func_name})", _run_deploy_edge_function, (func_name,))
         else:
             self._not_found()
 
@@ -1213,6 +1564,39 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
         self.wfile.write(HTML_TEXTS_PAGE.encode())
+
+    def _serve_deploy_html(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(HTML_DEPLOY_PAGE.encode())
+
+    def _handle_deploy_status(self, parsed):
+        qs = urllib.parse.parse_qs(parsed.query)
+        since = int(qs.get("since", [0])[0])
+        new_lines = _deploy_state["lines"][since:]
+        self._json_response({
+            "status": _deploy_state["status"],
+            "action": _deploy_state["action"],
+            "lines": new_lines,
+            "cursor": since + len(new_lines),
+        })
+
+    def _handle_list_edge_functions(self):
+        funcs_dir = PROJECT_ROOT / "supabase" / "functions"
+        funcs = sorted(
+            d.name for d in funcs_dir.iterdir()
+            if d.is_dir() and not d.name.startswith("_")
+        ) if funcs_dir.exists() else []
+        self._json_response(funcs)
+
+    def _handle_deploy_start(self, action, target_fn, args=()):
+        ok, msg = _start_deploy(action, target_fn, args)
+        if ok:
+            print(f"  Deploy started: {action}")
+            self._json_response({"ok": True})
+        else:
+            self._json_response({"ok": False, "error": msg}, 409)
 
     def _json_response(self, data, status=200):
         self.send_response(status)
