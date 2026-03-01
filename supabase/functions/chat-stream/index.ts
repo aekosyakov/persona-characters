@@ -897,7 +897,10 @@ Deno.serve(async (req: Request) => {
           });
 
           // --- 18. Trigger memory extraction every 5 messages ---
-          if (hasMem && newMessageCount % 5 === 0 && currentLevel >= levelFor("memory")) {
+          // Always extract memories regardless of level — good context improves
+          // conversation quality from day 1. The Memory UI section is still gated
+          // by feature_unlock_levels (level 10) so the "unlock" reward is preserved.
+          if (hasMem && newMessageCount % 5 === 0) {
             // Fire and forget -- call extract-memories function
             const extractUrl = `${SUPABASE_URL}/functions/v1/extract-memories`;
             fetch(extractUrl, {
