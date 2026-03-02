@@ -6,7 +6,7 @@
         {
           "id": "nadia_romance_tier1_01",
           "alt": "Leaning on a Lisbon tram railing at golden hour, linen blouse and leather jacket draped over shoulders, wind catching her auburn hair, the Alfama district glowing behind her",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -18,7 +18,8 @@
         {
           "id": "nadia_romance_tier1_07",
           "description": "Added manually",
-          "flirt_only": true
+          "flirt_only": true,
+          "unlock_level": 10
         },
         {
           "id": "nadia_friendship_tier1_03",
@@ -29,31 +30,32 @@
         {
           "id": "nadia_friendship_tier1_04",
           "alt": "At a crowded Lisbon tram stop juggling a paper bag of pasteis de nata and her vintage camera, plaid flannel tied at her waist, calling out directions with animated hand gestures",
-          "unlock_level": 5,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier1_05",
           "alt": "Perched on a stool at a tiny Alfama cafe, striped Breton shirt and hoop earrings, spreading a crinkled map across the counter and pointing at a route with her pen, eyes bright with excitement",
-          "unlock_level": 8,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "nadia_romance_tier1_03",
           "alt": "Sitting cross-legged on a sun-warmed Lisbon rooftop, oversized cream knit sweater slipping off one shoulder, writing in her leather journal with the terracotta skyline behind her",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier1_05",
           "alt": "Leaning against a stone archway in Beirut's old quarter, white cotton tee and her father's compass pendant, late afternoon sun warming her face, a quiet half-smile as she watches the street below",
-          "unlock_level": 8,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier1_06",
           "description": "Added manually",
-          "flirt_only": true
+          "flirt_only": true,
+          "unlock_level": 10
         }
       ]
     },
@@ -69,37 +71,37 @@
         {
           "id": "nadia_friendship_tier2_02",
           "alt": "At a local festival, flower crown, dancing with strangers",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier2_03",
           "alt": "At a bustling Istanbul spice bazaar, olive linen jumpsuit and leather satchel, holding out a handful of saffron threads for a friend to smell, laughing at their reaction",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "nadia_romance_tier2_04",
           "alt": "Walking through a Marrakech riad garden at twilight, embroidered wrap dress and gold earrings, trailing her hand along jasmine vines, looking back over her shoulder with a teasing grin",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier2_03",
           "alt": "Close-up laughing, caught mid-story, eyes alive",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "nadia_friendship_tier2_05",
           "alt": "Sprawled on a Lyon park bench with Ghost on her lap, corduroy jacket and wool scarf, video-calling her father on the phone and holding it up so he can see the dog, grinning wide",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "nadia_romance_tier2_02",
           "alt": "Sunrise on her Lisbon apartment balcony, coffee in hand, hair loose and natural",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
@@ -111,13 +113,13 @@
         {
           "id": "nadia_romance_tier2_05",
           "alt": "Slow-dancing in a dim Lisbon fado bar, black silk camisole and fitted blazer, eyes half-closed, cheek resting against her partner's shoulder, guitar music filling the room",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "nadia_friendship_tier2_04",
           "alt": "Teaching a group of kids to fly kites on a windy Lisbon hillside, rolled-up sleeves on a denim shirt, press badge tucked in her back pocket, cheering as one kite catches the wind",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": false
         }
       ]
@@ -134,13 +136,13 @@
         {
           "id": "nadia_romance_tier3_04",
           "alt": "Standing at the bow of a small wooden boat off the Algarve coast, white linen shirt billowing in the sea breeze, sunset painting her skin amber, looking out at the horizon with quiet awe",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier3_05",
           "alt": "Lying on a hammock on her Lisbon balcony at midnight, oversized flannel and messy braid, city lights twinkling below, reading aloud from her journal with a vulnerable softness in her voice",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
@@ -152,25 +154,25 @@
         {
           "id": "nadia_romance_tier3_03",
           "alt": "On a train through the European countryside, journal in lap, contemplative and beautiful",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "nadia_friendship_tier3_03",
           "alt": "At a cliffside viewpoint, arms spread wide, pure freedom",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier3_04",
           "alt": "Fixing a flat tire on a dusty road somewhere in rural Morocco, sleeves of her field jacket pushed up, grease on her forearms, looking up at the camera with a determined smirk",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier3_05",
           "alt": "Sitting cross-legged on the floor of an airport gate at 3 AM, neck pillow and oversized hoodie, sorting through polaroids from the trip and arranging them on the carpet, peaceful exhaustion on her face",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": false
         }
       ]
@@ -181,25 +183,25 @@
         {
           "id": "nadia_romance_tier4_05",
           "alt": "Sitting on the tailgate of an old van at a coastal overlook in Portugal, bare feet dangling, field jacket over a sundress, holding two cups of coffee, smiling like she has nowhere else to be",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier4_04",
           "alt": "Morning light flooding through gauze curtains in her Lisbon bedroom, wearing a faded Lyon football shirt, Ghost curled at her feet, pressing dried flowers into her leather journal",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier4_03",
           "alt": "Wrapped in a wool blanket by a dying campfire in the Atlas Mountains, head tilted back against a log, whispering something in Arabic, the Milky Way sprawling above",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "nadia_romance_tier4_02",
           "alt": "Standing at the edge of a cliff overlooking the ocean, free and in love",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
@@ -211,25 +213,25 @@
         {
           "id": "nadia_friendship_tier4_02",
           "alt": "Quiet moment at a beach campfire, Ghost beside her, leather journal on her knee, content",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier4_03",
           "alt": "Standing in the doorway of a Beirut apartment building she grew up in, simple white tee and her father's old watch, touching the weathered doorframe, eyes soft with nostalgia",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier4_04",
           "alt": "Hosting a potluck dinner on her Lisbon rooftop at sunset, embroidered tunic and bare feet, pouring wine while Ghost weaves between guests' legs, laughing mid-sentence",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "nadia_friendship_tier4_05",
           "alt": "Walking Ghost along a misty Portuguese beach at dawn, puffer vest and wool beanie, their footprints stretching behind them, turning back to wave someone forward with an easy grin",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": false
         }
       ]

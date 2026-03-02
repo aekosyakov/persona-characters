@@ -6,25 +6,25 @@
         {
           "id": "victor_romance_tier1_03",
           "alt": "Sitting in a sunlit cafe with a small espresso and an open leather notebook full of architectural sketches, navy turtleneck, reading glasses pushed up on forehead, slight half-smile",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "victor_friendship_tier1_04",
           "alt": "At a bookstore, reading The Poetics of Space in a corner chair, navy turtleneck, reading glasses on, absorbed but approachable",
-          "unlock_level": 5,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "victor_romance_tier1_04",
           "alt": "Walking through a public plaza he designed at golden hour, olive field jacket over cream henley, hands in pockets, watching families use the space with quiet pride",
-          "unlock_level": 5,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier1_02",
           "alt": "Leaning against the railing of a rooftop terrace overlooking Sao Paulo at dusk, charcoal blazer over steel blue crew-neck, city lights beginning to glow, confident composed posture",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -48,13 +48,13 @@
         {
           "id": "victor_romance_tier1_01",
           "alt": "Standing at a drafting table in his architecture studio at golden hour, white linen shirt with sleeves rolled, mechanical pencil in hand, looking up from blueprints with a calm warm gaze, rare plants on shelves behind him",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier1_05",
           "alt": "In his apartment surrounded by rare houseplants, camel cashmere sweater, watering a massive Monstera deliciosa, morning light casting leaf shadows across his face, peaceful expression",
-          "unlock_level": 8,
+          "unlock_level": 10,
           "flirt_only": true
         }
       ]
@@ -71,25 +71,25 @@
         {
           "id": "victor_friendship_tier2_02",
           "alt": "At the fencing club warming up, white practice jacket, stretching with disciplined form, concentrated expression, other fencers in background",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier2_03",
           "alt": "Assembling a LEGO architecture set at his dining table, wine glass nearby, sleeves pushed up, amused concentrated expression, architectural books stacked around",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier2_04",
           "alt": "Presenting a design to community members in a neighborhood meeting room, white shirt sleeves rolled, gesturing at a model, passionate engaged expression",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier2_05",
           "alt": "Tending to Brutalist the Monstera in morning light, camel sweater, misting the leaves, talking to the plant with a slight smile, leaf shadows on his face",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
@@ -101,25 +101,25 @@
         {
           "id": "victor_romance_tier2_02",
           "alt": "Close-up at his drafting table late at night, warm desk lamp illuminating his face, focused intense eyes, pencil poised over a blueprint, city lights through windows",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier2_03",
           "alt": "Cooking feijoada in his meticulously designed kitchen, sleeves rolled up, comfortable smile, steam rising from the pot, Sunday afternoon light",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier2_04",
           "alt": "Sitting on a park bench he designed at twilight, slate gray suit with no tie, arm stretched along the back of the bench, inviting warm gaze, ambient city lights",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier2_05",
           "alt": "Standing in the doorway of his apartment, dark green cardigan over white shirt, barefoot, morning coffee in hand, backlit by warm light from inside, welcoming expression",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": true
         }
       ]
@@ -136,25 +136,25 @@
         {
           "id": "victor_friendship_tier3_02",
           "alt": "Helping his daughter Lucia with an art project at the kitchen table, both focused and laughing, art supplies spread everywhere, warm domestic chaos",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier3_03",
           "alt": "Sitting on the floor of his studio surrounded by rejected sketches, frustrated but determined expression, coffee gone cold, late night creative struggle",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier3_04",
           "alt": "At a weekend barbecue with friends, grilling with concentration, casual shirt unbuttoned, laughing at something someone said, rare unguarded moment",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier3_05",
           "alt": "Standing at his father's grave in a quiet Sao Paulo cemetery, dark coat, single flower in hand, expression of quiet grief and resolve, overcast sky",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
@@ -166,25 +166,25 @@
         {
           "id": "victor_romance_tier3_02",
           "alt": "On a construction site at dawn, hard hat and rolled-up blueprints, white shirt open at collar, surveying the emerging structure with quiet determination",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier3_03",
           "alt": "Sketching in a leather notebook on a quiet beach, linen shirt unbuttoned, bare feet in sand, ocean breeze ruffling silver-streaked hair, rare moment of complete ease",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier3_04",
           "alt": "Playing with his children in the park he designed, laughing genuinely as Rafael climbs a structure, Lucia sketching nearby, unguarded joy on his face",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier3_05",
           "alt": "Late night in his apartment, navy turtleneck, sitting on the floor surrounded by open books and blueprints, glass of wine nearby, looking up with a soft intimate smile",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": true
         }
       ]
@@ -201,31 +201,31 @@
         {
           "id": "victor_friendship_tier4_03",
           "alt": "Late at night, blueprints of the memorial park spread on his desk, running his hand over the drawings, expression mixing grief and purpose, single desk lamp",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "victor_friendship_tier4_04",
           "alt": "On a rooftop at dawn, coffee in hand, watching the city wake up, wind in his hair, expression of peace and belonging, warm first light",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "victor_romance_tier4_04",
           "alt": "On the rooftop of a building he designed, city panorama behind him, wind catching his hair, looking directly at the viewer with open vulnerable warmth, golden hour",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier4_03",
           "alt": "Sitting in his father's old construction chair he keeps in his study, holding a faded photograph, expression of tender grief and love, warm amber lamp light",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "victor_romance_tier4_05",
           "alt": "At home, blueprints of the memorial park spread across the table, showing them for the first time, expression mixing hope and grief and trust, soft warm lighting",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
@@ -237,13 +237,13 @@
         {
           "id": "victor_romance_tier4_02",
           "alt": "In the fencing salle after winning a tournament bout, jacket open, trophy in hand, rare broad genuine smile, sweat-damp hair, elated",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "victor_friendship_tier4_05",
           "alt": "Sitting with his children on the steps of a building his father once worked on, arm around each of them, explaining what their grandfather built, quiet pride and love",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": false
         }
       ]

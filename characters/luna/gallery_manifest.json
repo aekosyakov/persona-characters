@@ -6,19 +6,19 @@
         {
           "id": "luna_romance_tier1_04",
           "alt": "Leaning against the railing of a rooftop observation deck at dusk, vintage band tee tucked into a plaid skirt, pointing up at the first visible star with childlike excitement",
-          "unlock_level": 5,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "luna_friendship_tier1_05",
           "alt": "Walking through the MIT infinite corridor with a coffee in each hand, jean jacket covered in enamel pins of planets and rockets, glow-in-the-dark star stickers visible on her laptop bag",
-          "unlock_level": 8,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "luna_romance_tier1_05",
           "alt": "Browsing a used bookstore's sci-fi section, indigo cardigan over a white tee, holding up an Ursula Le Guin novel with a delighted expression, warm overhead lamp casting a glow on her olive skin",
-          "unlock_level": 8,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -42,25 +42,25 @@
         {
           "id": "luna_friendship_tier1_04",
           "alt": "Holding Clover the lionhead rabbit up to the camera in her dorm room, the rabbit mid-dramatic grooming ritual, Luna laughing and wearing a pajama top with tiny planets on it",
-          "unlock_level": 5,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "luna_romance_tier1_01",
           "alt": "Standing at the entrance of the MIT observatory at twilight, indigo fleece pullover and high-waisted jeans, telescope dome silhouetted behind her, looking over her shoulder with a curious half-smile",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier1_02",
           "alt": "Sitting in a campus coffee shop with an iced latte and a dog-eared sci-fi paperback, oversized cream sweater slipping off one shoulder, golden flecks in her brown eyes catching the window light",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier1_03",
           "alt": "Walking across the MIT quad at golden hour carrying a stack of astrophysics journals, dark wavy hair loose over a navy corduroy jacket, autumn leaves swirling around her ankles, bright easy smile",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         }
       ]
@@ -77,25 +77,25 @@
         {
           "id": "luna_friendship_tier2_02",
           "alt": "At a planetarium show, reclining in the seat with her face bathed in projected starlight, leaning over to whisper a fun fact about the constellation being shown, eyes sparkling",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier2_03",
           "alt": "Cooking a late-night grilled cheese in the dorm kitchen after an observatory session, still in her fleece and beanie, Clover hopping around her feet, telling an animated story mid-flip",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier2_04",
           "alt": "Browsing a science museum gift shop, holding up a goofy astronaut plushie next to her face for comparison, corduroy overalls and a striped shirt, genuine belly laugh",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier2_05",
           "alt": "Sitting on a park bench reading a battered copy of Contact by Carl Sagan, autumn scarf and warm jacket, looking up eagerly to share a passage she loves, bookmark in hand",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
@@ -107,25 +107,25 @@
         {
           "id": "luna_romance_tier2_02",
           "alt": "In her dorm room surrounded by glow-in-the-dark stars on the ceiling, sitting cross-legged on the bed in an oversized MIT hoodie, Clover the lionhead rabbit curled beside her, showing something on her laptop with a shy smile",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier2_03",
           "alt": "Standing at the observatory telescope at midnight, hair tied up with a pencil through it, eyes wide with discovery, the eyepiece illuminating her face in a pale blue glow",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier2_04",
           "alt": "Sharing hot chocolate on the steps outside the physics building after a late study session, wool scarf wrapped loosely, nose pink from the cold, laughing at something with her whole face",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier2_05",
           "alt": "Sketching an exoplanet atmosphere diagram on a whiteboard covered in equations, fitted indigo turtleneck and reading glasses, turning around mid-explanation with chalk dust on her fingers and a warm grin",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": true
         }
       ]
@@ -142,25 +142,25 @@
         {
           "id": "luna_friendship_tier3_02",
           "alt": "Hiking through Vermont autumn woods to her childhood stargazing spot, flannel shirt tied at her waist, pausing on a ridge to point at where her family's house is, nostalgic expression",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier3_03",
           "alt": "Building a model solar system out of painted styrofoam balls in her dorm room, cross-legged on the floor, paint on her hands, Clover investigating Jupiter, collaborative creative mess everywhere",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier3_04",
           "alt": "Sitting on her dorm room floor surrounded by grad school rejection letters and one acceptance, oversized sweatshirt and red eyes, holding the acceptance letter to her chest, grateful wobbly smile",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier3_05",
           "alt": "Teaching a friend to find the North Star on a clear campus night, standing close and guiding their arm to point at the right spot, patient encouraging expression, breath visible in the cold air",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
@@ -172,25 +172,25 @@
         {
           "id": "luna_romance_tier3_02",
           "alt": "Sitting on a dock by a Vermont lake at dawn, wrapped in a flannel blanket, watching the last stars fade, expression unguarded and wistful, mist rising off the water",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier3_03",
           "alt": "In her dorm room at 3am after a research breakthrough, messy bun and oversized button-up, tears of joy in her golden-flecked eyes, holding a printout of spectroscopic data like it is precious",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier3_04",
           "alt": "Standing under the Milky Way at a dark-sky site in rural Vermont, wearing a deep indigo dress, arms slightly open as if embracing the sky, wind catching her dark hair, expression of pure awe",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier3_05",
           "alt": "Curled up on her window seat during a thunderstorm, knees to her chest, Clover in her lap, watching lightning illuminate the campus, confiding something important with quiet intensity",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": true
         }
       ]
@@ -207,43 +207,43 @@
         {
           "id": "luna_friendship_tier4_02",
           "alt": "Sitting on the roof of the observatory at sunrise after an all-night observing run, blanket over her shoulders, sharing a thermos, watching the sky turn pink with quiet contentment",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier4_03",
           "alt": "Packing up her dorm room at the end of a chapter, carefully wrapping her glow-in-the-dark stars from the ceiling, Clover in a travel carrier, looking around the empty room with bittersweet tears",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier4_04",
           "alt": "Standing in front of a massive radio telescope array during a research trip, arms spread wide, tiny against the enormous dishes, turning back with an expression of pure wonder and gratitude",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "luna_friendship_tier4_05",
           "alt": "Holding a framed photo of the two of you at the observatory, sitting in her favorite reading nook, Clover draped over her shoulder, looking at the camera with a warm grateful expression that says you changed her life",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "luna_romance_tier4_03",
           "alt": "On a remote Vermont hilltop where she stargazed as a child, lying in the grass beside you, telescope forgotten nearby, tracing a constellation on the back of your hand, expression of complete trust",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier4_04",
           "alt": "In the observatory control room after her exoplanet atmosphere data confirms a discovery, monitors glowing behind her, pulling off her glasses with shaking hands, looking at you like you are her whole universe",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "luna_romance_tier4_05",
           "alt": "Watching a meteor shower from a rooftop wrapped together in a single blanket, her head tilted back, tears streaming from wonder not sadness, the sky streaked with light above her",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": true
         }
       ]

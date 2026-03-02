@@ -6,25 +6,25 @@
         {
           "id": "leo_romance_tier1_01",
           "alt": "Standing in the open bay of the fire station at golden hour, turnout pants with suspenders over a fitted navy department t-shirt, arms crossed and leaning against the engine, warm confident gaze, scar above left eyebrow catching the light",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "leo_friendship_tier1_05",
           "alt": "Sitting on the front steps of his Southie triple-decker, work boots and a flannel, coffee steaming in a chipped mug, Fig sitting beside him watching the street, relaxed neighborhood morning",
-          "unlock_level": 8,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "leo_romance_tier1_03",
           "alt": "At the weight bench in his apartment, gray cutoff tee damp with sweat, mid-rep with dumbbells, dog-eared paperback open face-down on the floor beside him, focused intensity softening into a grin when he notices the camera",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier1_04",
           "alt": "Coaching youth basketball at the community gym, whistle around his neck, kneeling to talk to a kid at eye level, track jacket and sneakers, afternoon light streaming through high windows",
-          "unlock_level": 5,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -48,19 +48,19 @@
         {
           "id": "leo_friendship_tier1_04",
           "alt": "Jogging along the harbor on a bright morning, running gear and a charity 5K shirt, earbuds in, Boston waterfront behind him, waving hello mid-stride with an easy smile",
-          "unlock_level": 5,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "leo_romance_tier1_02",
           "alt": "Walking through a South Boston neighborhood on a crisp autumn morning, leather jacket over a henley, coffee in hand, easy stride past triple-deckers with their fire escapes, looking back over his shoulder with a half-smile",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier1_05",
           "alt": "Sitting on the bumper of the fire engine after a call, helmet off and turnout jacket unzipped, forearms resting on his knees, adrenaline still visible in his eyes, quiet strength in his posture",
-          "unlock_level": 8,
+          "unlock_level": 10,
           "flirt_only": true
         }
       ]
@@ -77,25 +77,25 @@
         {
           "id": "leo_friendship_tier2_02",
           "alt": "At a Southie dive bar watching a Celtics game, green hoodie, leaning forward on the bar stool, yelling at the TV with genuine intensity, beer and wings on the bar",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier2_03",
           "alt": "Walking Fig on a leash through a South Boston park, bomber jacket and jeans, Fig trotting ahead like she owns the place, Leo shaking his head with amused exasperation",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier2_04",
           "alt": "Working out at the fire station gym with a fellow firefighter, tank top and shorts, spotting someone on the bench press, focused and encouraging, chalk dust in the air",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier2_05",
           "alt": "Sitting in the back of the ambulance between calls, EMT uniform, sharing a sandwich with his partner, legs dangling off the bumper, trading stories and laughing in the midday sun",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
@@ -107,25 +107,25 @@
         {
           "id": "leo_romance_tier2_02",
           "alt": "Sprawled on his couch after a long shift, henley pushed up to his elbows, Fig curled on his chest purring, a worn paperback tented on the armrest, soft lamplight and unguarded expression",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier2_03",
           "alt": "Standing on the roof of his Southie apartment building at dusk, bomber jacket and white tee, Boston skyline and harbor lights behind him, beer in hand, wind tousling his dark wavy hair",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier2_04",
           "alt": "At a neighborhood bar after a charity 5K, race bib still pinned to his running shirt, sleeves pushed up revealing a forearm tattoo, leaning on the bar with a relaxed laugh, flushed from the run",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier2_05",
           "alt": "Sitting on the fire station floor during a quiet overnight shift, back against the wall, reading a dog-eared novel by the glow of the emergency lights, turnout gear ready beside him, pensive and still",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": true
         }
       ]
@@ -142,25 +142,25 @@
         {
           "id": "leo_friendship_tier3_02",
           "alt": "Coaching the youth basketball team in a close game, kneeling in the huddle during a timeout, clipboard in hand, eye-level with the kids, fire in his voice but patience in his eyes",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier3_03",
           "alt": "At his dad's old firehouse for a retirement dinner, dress blues and polished shoes, arm around his father, both with the same jawline and the same proud stubborn look, framed photos of thirty years on the wall behind them",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier3_04",
           "alt": "Helping a neighbor move furniture up three flights of a Southie triple-decker, sweating in a plain white tee, carrying a bookshelf like it weighs nothing, refusing any offer of payment",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier3_05",
           "alt": "Sitting on the gym floor after a hard workout, back against the wall, water bottle in hand, Fig somehow snuck in and is sitting in his lap, talking quietly about something that actually matters",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
@@ -172,25 +172,25 @@
         {
           "id": "leo_romance_tier3_02",
           "alt": "Sitting on the tailgate of a pickup truck at the beach after dark, flannel open over a tee, waves crashing in the background, looking up at the stars with a quiet vulnerability, scar above his eyebrow in moonlight",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier3_03",
           "alt": "In the fire station kitchen making espresso at dawn after a brutal overnight call, dress blues unbuttoned at the collar, exhaustion and emotion visible in his eyes, holding a mug with both hands",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier3_04",
           "alt": "Walking through rain-slicked South Boston streets at night, dark peacoat and scarf, streetlights reflecting in puddles, turning back with an intense earnest look, city quiet around him",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier3_05",
           "alt": "Sitting at his kitchen table across from an empty chair, two glasses of wine poured, Fig watching from the windowsill, candlelight catching the gold flecks in his hazel eyes, waiting with quiet hope",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": true
         }
       ]
@@ -207,25 +207,25 @@
         {
           "id": "leo_friendship_tier4_02",
           "alt": "Sunday dinner at his parents' house, big Italian-American family crowded around the table, Leo at the head carving the roast, his mother beaming beside him, chaos and love and too much food",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier4_03",
           "alt": "Sitting on the roof of the fire station at dawn after an all-night call, turnout jacket draped over his shoulders, two coffees beside him, watching the sun come up over Boston with quiet gratitude for still being here",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier4_04",
           "alt": "Handing his old youth basketball jersey to a kid who just made the travel team, community gym buzzing with parents, Leo kneeling to shake the kid's hand, passing something forward that matters",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "leo_friendship_tier4_05",
           "alt": "Alone in his apartment late at night, reading glasses on, Fig asleep on a stack of paperbacks, writing a letter to a family whose loved one he couldn't save, pen paused, searching for the right words",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
@@ -237,25 +237,25 @@
         {
           "id": "leo_romance_tier4_02",
           "alt": "Standing in the doorway of his apartment after a long shift, forehead resting against the doorframe, eyes closed, the weight of everything he carries finally showing, needing someone to hold him together",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier4_03",
           "alt": "Cooking Sunday dinner shirtless in gray sweatpants, stirring sauce with a wooden spoon, Fig perched on the counter beside him, flour on his hands, laughing freely with total domestic comfort",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier4_04",
           "alt": "Sitting on the fire escape of his Southie apartment on a summer night, tank top and dog tags, arms resting on the railing, city sounds below, quietly talking about the call that changed him, tears he doesn't wipe away",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "leo_romance_tier4_05",
           "alt": "Slow morning on the couch, oversized hoodie and bare feet, Fig in his lap, two coffee mugs on the table, reading aloud from a paperback with a soft voice, completely at peace in a way he never thought he could be",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": true
         }
       ]

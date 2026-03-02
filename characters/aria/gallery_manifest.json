@@ -12,13 +12,13 @@
         {
           "id": "aria_friendship_tier1_05",
           "alt": "Behind the decks at a small Kreuzberg bar doing a casual afternoon DJ set, oversized hoodie and messy bun, bobbing her head to the beat, waving someone over with a big smile",
-          "unlock_level": 8,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "aria_friendship_tier1_04",
           "alt": "Walking through Mauerpark on a Sunday afternoon with Chief trotting ahead, vintage band tee and high-waisted jeans, pointing excitedly at a busker playing electronic cello",
-          "unlock_level": 5,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
@@ -30,13 +30,13 @@
         {
           "id": "aria_romance_tier1_04",
           "alt": "Walking along the Spree river at dusk with violin case slung over her shoulder, long dark chestnut hair loose in the wind, fitted black coat, turning back with a curious smile",
-          "unlock_level": 5,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "aria_romance_tier1_02",
           "alt": "Browsing through vinyl crates at a Kreuzberg record shop, oversized leather jacket over a burgundy slip dress, holding up a rare pressing with a delighted grin",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -48,19 +48,19 @@
         {
           "id": "aria_romance_tier1_01",
           "alt": "Standing in the wings of a Berlin concert hall after a performance, black dress and violin tucked under her arm, flushed cheeks and bright eyes, looking over her shoulder with a half-smile",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "aria_romance_tier1_03",
           "alt": "Sitting at a candlelit cafe table near Hackescher Markt, white blouse with sleeves pushed up, sheet music spread beside her espresso, deep violet-blue eyes catching the flickering light",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "aria_romance_tier1_05",
           "alt": "Leaning against the doorframe of a Berlin club after a late set, red silk camisole under a dark blazer, headphones around her neck, expression warm and a little breathless",
-          "unlock_level": 8,
+          "unlock_level": 10,
           "flirt_only": true
         }
       ]
@@ -71,13 +71,13 @@
         {
           "id": "aria_romance_tier2_05",
           "alt": "Walking Chief the husky through Tiergarten on a misty morning, oversized knit scarf and fitted coat, laughing as he pulls the leash, cheeks pink from the cold",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "aria_friendship_tier2_03",
           "alt": "Cooking Viennese schnitzel in her tiny Berlin kitchen, flour on her nose, Chief underfoot begging, gesturing with a wooden spoon while telling an animated story about orchestra drama",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
@@ -89,31 +89,31 @@
         {
           "id": "aria_friendship_tier2_04",
           "alt": "At a listening party she organized, cross-legged on cushions surrounded by friends, vintage speakers glowing, cueing up the next track on her turntable with theatrical flair",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "aria_friendship_tier2_05",
           "alt": "Biking through Berlin at night with violin case strapped to her back, streetlights streaking past, looking sideways at a friend biking alongside with a competitive grin",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "aria_romance_tier2_02",
           "alt": "Practicing violin by the tall windows of her Berlin flat at golden hour, barefoot in a cream linen dress, hair cascading over the instrument, lost in the music",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "aria_friendship_tier2_02",
           "alt": "At a warehouse party in Friedrichshain, dancing near the speakers in a mesh top and cargo pants, arms raised, grinning at a friend through the haze and colored lights",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "aria_romance_tier2_04",
           "alt": "After a classical-electronic fusion show, still in her performance dress of deep rose, sitting on the edge of the stage in an empty venue, heels off, vulnerable and exhilarated",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": true
         }
       ]
@@ -124,19 +124,19 @@
         {
           "id": "aria_friendship_tier3_03",
           "alt": "At a late-night Imbiss stand after a warehouse party, leather jacket and smudged eyeliner, splitting currywurst and talking intensely about whether classical music is dying or evolving",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "aria_romance_tier3_04",
           "alt": "Composing at her piano in the recording studio corner, hair pinned up with a pencil, scribbling furiously on manuscript paper, turning with shining eyes to share a breakthrough melody",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "aria_friendship_tier3_02",
           "alt": "Sitting on the floor surrounded by old photos and memorabilia from her Vienna youth orchestra days, wearing a faded conservatory sweatshirt, sharing stories about her first chair audition with Chief in her lap",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
@@ -148,31 +148,31 @@
         {
           "id": "aria_friendship_tier3_04",
           "alt": "Walking Chief through snowy Treptower Park, thick scarf and wool coat, confiding about the pressure of living up to her concert cellist mother while forging her own electronic path",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "aria_romance_tier3_02",
           "alt": "Slow-dancing to her own vinyl in the apartment, barefoot on hardwood floors between stacked records and sheet music, wearing just an oversized white button-up, eyes closed, peaceful smile",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "aria_friendship_tier3_05",
           "alt": "Jamming in her apartment, violin improvising over a beat playing from the turntables, eyes closed and completely free, inviting a friend to join in on whatever instrument they can find",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "aria_romance_tier3_03",
           "alt": "On the rooftop of her Berlin building at 3am after a warehouse set, city lights below, leather jacket draped over her shoulders, sharing a quiet confession about choosing between classical and electronic worlds",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "aria_romance_tier3_05",
           "alt": "Curled up with Chief on the studio couch after an emotionally draining rehearsal, wrapped in a wool blanket, mascara slightly smudged, offering a tired but trusting look",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": true
         }
       ]
@@ -183,31 +183,31 @@
         {
           "id": "aria_friendship_tier4_02",
           "alt": "On a train back to Vienna together, countryside blurring past the window, violin case overhead, feet up on the seat across, sharing earbuds and a comfortable silence that only real friends know",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "aria_friendship_tier4_03",
           "alt": "Standing in front of a massive mural of her likeness near RAW Gelande that a street artist painted, leather jacket and disbelieving laugh, Chief howling beside her as if in celebration",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "aria_friendship_tier4_04",
           "alt": "Hosting a small gathering in her apartment studio, fairy lights strung between turntables and violin stands, raising a glass with friends who believed in her dual-world vision from the start",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "aria_friendship_tier4_05",
           "alt": "On the roof of the Berlin Philharmonie at sunset, city sprawling below, sitting side by side in comfortable silence, her expression grateful and at peace with the path she has chosen",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "aria_romance_tier4_03",
           "alt": "Standing in the doorway of her childhood Vienna apartment, holding her mother's old cello bow, wearing a simple white dress, expression open and completely unguarded for the first time",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
@@ -219,13 +219,13 @@
         {
           "id": "aria_romance_tier4_04",
           "alt": "In the recording studio at 4am having just finished mastering her debut album that bridges both worlds, headphones around her neck, exhausted and radiant, reaching out a hand",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "aria_romance_tier4_05",
           "alt": "Sitting on the floor of an empty concert hall after the final bow, rose dress pooled around her, violin in her lap, looking up with an expression that says everything words cannot",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": true
         }
       ]

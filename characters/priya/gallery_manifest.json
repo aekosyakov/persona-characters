@@ -6,7 +6,7 @@
         {
           "id": "priya_romance_tier1_04",
           "alt": "Walking through her Chicago neighborhood at sunset in a fitted leather jacket and dark jeans, hair blowing in the lake breeze, looking over her shoulder with a surprised half-smile as if someone just called her name",
-          "unlock_level": 5,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -18,7 +18,7 @@
         {
           "id": "priya_friendship_tier1_04",
           "alt": "Stretching after a 5AM yoga session on her apartment balcony, athletic leggings and a tank top, Chicago sunrise painting the sky orange behind her, water bottle in hand, relaxed satisfied grin",
-          "unlock_level": 5,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
@@ -30,13 +30,13 @@
         {
           "id": "priya_romance_tier1_01",
           "alt": "Leaning against the nurses' station counter in teal scrubs and a stethoscope around her neck, end of a long shift, looking up from a chart with a tired but warm smile, fluorescent hospital light softened by dawn through the corridor windows",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier1_02",
           "alt": "Sitting on a bench outside the hospital entrance in a fitted olive jacket over her scrubs, takeaway chai in both hands, steam curling in the cold Chicago morning air, hair loose over one shoulder, quiet relieved smile",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
@@ -48,19 +48,19 @@
         {
           "id": "priya_friendship_tier1_05",
           "alt": "Waving from behind the reception desk during a hospital charity event, fitted teal blouse matching her stethoscope case, name badge visible, welcoming wide smile, colorful fundraiser banners behind her",
-          "unlock_level": 8,
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
           "id": "priya_romance_tier1_03",
           "alt": "Browsing the poetry section at a small independent bookstore after a night shift, oversized cream cardigan and reading glasses, flipping through a Rumi collection with a soft absorbed expression, warm lamplight on the shelves",
-          "unlock_level": 1,
+          "unlock_level": 10,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier1_05",
           "alt": "Standing at the hospital rooftop during a break, scrubs with a draped shawl over her shoulders, Chicago skyline behind her, holding a paper cup of chai, gazing out with a calm thoughtful expression",
-          "unlock_level": 8,
+          "unlock_level": 10,
           "flirt_only": true
         }
       ]
@@ -77,25 +77,25 @@
         {
           "id": "priya_friendship_tier2_02",
           "alt": "Sitting cross-legged on the floor surrounded by medical textbooks and color-coded flashcards, helping a pre-med student study, oversized Hopkins hoodie, patient encouraging expression, Nemo watching from his tank",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier2_03",
           "alt": "At a weekend cooking session attempting her mother's biryani recipe, hair tied back with a silk scarf, tasting from a wooden spoon with a hopeful uncertain expression, spices scattered across the counter",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier2_04",
           "alt": "Walking through Millennium Park with a friend on a crisp autumn day, camel peacoat and a knit beanie, sharing roasted chestnuts from a paper bag, animated storytelling gestures, leaves swirling around them",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier2_05",
           "alt": "Showing off Nemo the betta fish to a visitor in her apartment, crouched by the tank in a casual flannel and jeans, tapping the glass while Nemo flares dramatically, laughing at his attitude",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": false
         },
         {
@@ -107,25 +107,25 @@
         {
           "id": "priya_romance_tier2_02",
           "alt": "Curled up on her apartment couch with a worn poetry book open on her knees, Nemo the betta fish flaring dramatically in his tank on the side table, soft throw blanket, candlelight, looking up mid-verse with bright eyes",
-          "unlock_level": 14,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier2_03",
           "alt": "Video-calling her parents in Mumbai late at night, sitting cross-legged on her bed in an oversized Hopkins sweatshirt, laughing at something her father said, laptop screen casting warm light on her face",
-          "unlock_level": 18,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier2_04",
           "alt": "At a quiet jazz bar after work, simple black blouse and gold earrings her mother gave her, sitting at the bar with a glass of wine, listening to the music with closed eyes and a peaceful expression",
-          "unlock_level": 21,
+          "unlock_level": 11,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier2_05",
           "alt": "Walking along the Chicago lakefront at dusk in a long camel coat and burgundy scarf, wind pulling at her hair, hands in her pockets, looking sideways with a teasing knowing grin",
-          "unlock_level": 25,
+          "unlock_level": 11,
           "flirt_only": true
         }
       ]
@@ -142,25 +142,25 @@
         {
           "id": "priya_friendship_tier3_02",
           "alt": "Teaching a friend her grandmother's chai recipe step by step at the stove, guiding their hand on the copper pot, soft afternoon light through the kitchen window, patient tender expression",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier3_03",
           "alt": "Sitting in a quiet corner of a library reading poetry aloud from a worn Tagore collection, knit cardigan wrapped tight, voice low and moved, sharing something that clearly means everything to her",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier3_04",
           "alt": "On the phone with her mother in Mumbai at midnight, sitting on her kitchen counter in pajamas, crying and laughing at the same time, Nemo's tank the only light in the dark apartment",
-          "unlock_level": 44,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier3_05",
           "alt": "Debriefing after a brutal ER shift on a bench outside the hospital at dawn, coat over her scrubs, hands wrapped around a thermos, speaking quietly about why she chose this and whether it's enough",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": false
         },
         {
@@ -172,19 +172,19 @@
         {
           "id": "priya_romance_tier3_02",
           "alt": "Dressed for a rare evening out in a deep teal sari with gold embroidery, hair swept into a low bun with jasmine flowers, standing in her apartment doorway, vulnerable hopeful expression as if asking how she looks",
-          "unlock_level": 32,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier3_03",
           "alt": "On her yoga mat at 5AM in the dim apartment living room, mid-pose silhouetted against the first blue light of dawn coming through the window, Nemo's tank glowing softly in the corner, expression utterly still and centered",
-          "unlock_level": 38,
+          "unlock_level": 26,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier3_05",
           "alt": "Slow-dancing in her living room to old Bollywood songs, barefoot on the wooden floor in a loose silk blouse and pajama pants, eyes closed, arms around herself, moonlight and the city glow through the window",
-          "unlock_level": 50,
+          "unlock_level": 26,
           "flirt_only": true
         }
       ]
@@ -201,25 +201,25 @@
         {
           "id": "priya_friendship_tier4_02",
           "alt": "Hosting Diwali in her tiny apartment, string lights everywhere, rangoli on the floor she made herself, wearing a bright embroidered kurta, welcoming friends with diyas in her hands and the biggest smile",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier4_03",
           "alt": "Unpacking a care package from her parents in Mumbai at the kitchen table, pulling out spices and a handwritten recipe and a photo of the family, expression shifting between homesick tears and deep gratitude",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier4_04",
           "alt": "On the hospital rooftop with a friend after a year of residency together, both still in scrubs, watching the Chicago sunrise, her arm around their shoulder, quiet exhausted pride on both their faces",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
           "id": "priya_friendship_tier4_05",
           "alt": "Sitting on her apartment floor with photos spread around her, old pictures from Mumbai, Johns Hopkins, and Chicago, Nemo drifting in his tank nearby, looking up with a grateful watery smile and open arms",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": false
         },
         {
@@ -231,25 +231,25 @@
         {
           "id": "priya_romance_tier4_02",
           "alt": "Standing in the ER after successfully leading a massive trauma case, scrubs blood-flecked, surgical cap still on, pulling her mask down to reveal a fierce exhausted triumphant smile, team visible behind her",
-          "unlock_level": 57,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier4_03",
           "alt": "On her grandmother's balcony in Mumbai during a visit home, cotton kurta and bare feet, monsoon rain pouring behind her, holding out her hand to feel the drops, face tilted up with pure childlike joy",
-          "unlock_level": 63,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier4_04",
           "alt": "Sitting on the apartment fire escape at midnight wrapped in a blanket, Chicago lights below, holding a cup of chai, tears drying on her face after finally telling someone the real cost of what she carries every day",
-          "unlock_level": 69,
+          "unlock_level": 51,
           "flirt_only": true
         },
         {
           "id": "priya_romance_tier4_05",
           "alt": "Forehead resting against yours in the quiet of her apartment, eyes closed, hands cupping your face, the faintest smile, everything still and safe, warm lamplight and Nemo drifting peacefully in his tank behind her",
-          "unlock_level": 75,
+          "unlock_level": 51,
           "flirt_only": true
         }
       ]

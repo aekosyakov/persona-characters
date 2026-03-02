@@ -330,7 +330,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .btn-delete:hover { background: #ef4444; }
   .btn-special { background: rgba(167,139,250,0.8); color: #fff; }
   .btn-special:hover { background: #A78BFA; }
-  .image-card .flirt-badge { position: absolute; top: 4px; right: 4px; background: rgba(236,72,153,0.85); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; pointer-events: none; z-index: 5; }
+  .image-card .flirt-badge { position: absolute; top: 4px; right: 4px; background: rgba(236,72,153,0.85); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; cursor: pointer; z-index: 5; transition: all 0.15s; }
+  .image-card .flirt-badge:hover { transform: scale(1.15); }
+  .image-card .flirt-badge.flirt-off { background: rgba(100,100,100,0.5); color: #999; }
   .image-card .label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: #aaa; font-size: 10px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .image-card .missing { width: 150px; height: 200px; background: #1a1a2e; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
 
@@ -606,12 +608,13 @@ function renderGallery() {
       html += `<div class="image-grid" data-path="${currentPath}" data-tier="${tier}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">`;
       images.forEach((img, idx) => {
         const src = `/gallery/${currentChar}/${img.id}.jpg`;
-        const flirtBadge = img.flirt_only ? '<div class="flirt-badge">flirt</div>' : '';
+        const flirtClass = img.flirt_only ? 'flirt-badge' : 'flirt-badge flirt-off';
+        const flirtLabel = img.flirt_only ? '&#x2665; flirt' : '&#x2661;';
         html += `
           <div class="image-card" draggable="true" data-path="${currentPath}" data-tier="${tier}" data-idx="${idx}"
                ondragstart="onDragStart(event, '${currentPath}', '${tier}', ${idx})" ondragend="onDragEnd(event)">
             <img src="${src}" onerror="this.outerHTML='<div class=\\'missing\\'>No image</div>'" loading="lazy" onclick="openLightbox('${currentPath}', '${tier}', ${idx})">
-            ${flirtBadge}
+            <div class="${flirtClass}" onclick="toggleFlirt('${currentPath}', '${tier}', ${idx})" title="Toggle flirt">${flirtLabel}</div>
             <div class="overlay">
               <span class="idx">#${idx + 1}</span>
               <div class="actions">
@@ -819,6 +822,19 @@ function deleteImage(path, tier, idx) {
   });
   markDirty();
   renderGallery();
+}
+
+async function toggleFlirt(path, tier, idx) {
+  const resp = await fetch('/api/toggle-flirt', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar, path, tier, idx }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    manifests[currentChar][path][tier].images[idx].flirt_only = result.flirt_only;
+    renderGallery();
+  }
 }
 
 function openAssignModal(path, tier, idx) {
@@ -1652,6 +1668,8 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._handle_assign_special(body)
         elif path == "/api/clear-special":
             self._handle_clear_special(body)
+        elif path == "/api/toggle-flirt":
+            self._handle_toggle_flirt(body)
         elif path == "/api/assign-category-image":
             self._handle_assign_category_image(body)
         elif path == "/api/clear-category-image":
@@ -1761,6 +1779,24 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         save_manifest(char_id, manifest)
         print(f"  Saved manifest for {char_id}")
         self._json_response({"ok": True})
+
+    def _handle_toggle_flirt(self, body):
+        char_id = body.get("character")
+        path = body.get("path")
+        tier = body.get("tier")
+        idx = body.get("idx")
+        if not all([char_id, path, tier]) or idx is None:
+            self._json_response({"error": "missing params"}, 400)
+            return
+        manifest = load_manifest(char_id)
+        try:
+            img = manifest[path][tier]["images"][idx]
+            img["flirt_only"] = not img.get("flirt_only", False)
+            save_manifest(char_id, manifest)
+            print(f"  Toggled flirt_only={img['flirt_only']} for {img['id']}")
+            self._json_response({"ok": True, "flirt_only": img["flirt_only"], "image_id": img["id"]})
+        except (KeyError, IndexError) as e:
+            self._json_response({"error": str(e)}, 400)
 
     def _handle_delete_image(self, body):
         char_id = body.get("character")
