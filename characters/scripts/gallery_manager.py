@@ -330,6 +330,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .btn-delete:hover { background: #ef4444; }
   .btn-special { background: rgba(167,139,250,0.8); color: #fff; }
   .btn-special:hover { background: #A78BFA; }
+  .image-card .flirt-badge { position: absolute; top: 4px; right: 4px; background: rgba(236,72,153,0.85); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; pointer-events: none; z-index: 5; }
   .image-card .label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: #aaa; font-size: 10px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .image-card .missing { width: 150px; height: 200px; background: #1a1a2e; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
 
@@ -605,10 +606,12 @@ function renderGallery() {
       html += `<div class="image-grid" data-path="${currentPath}" data-tier="${tier}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">`;
       images.forEach((img, idx) => {
         const src = `/gallery/${currentChar}/${img.id}.jpg`;
+        const flirtBadge = img.flirt_only ? '<div class="flirt-badge">flirt</div>' : '';
         html += `
           <div class="image-card" draggable="true" data-path="${currentPath}" data-tier="${tier}" data-idx="${idx}"
                ondragstart="onDragStart(event, '${currentPath}', '${tier}', ${idx})" ondragend="onDragEnd(event)">
             <img src="${src}" onerror="this.outerHTML='<div class=\\'missing\\'>No image</div>'" loading="lazy" onclick="openLightbox('${currentPath}', '${tier}', ${idx})">
+            ${flirtBadge}
             <div class="overlay">
               <span class="idx">#${idx + 1}</span>
               <div class="actions">
