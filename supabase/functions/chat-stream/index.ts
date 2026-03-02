@@ -292,20 +292,23 @@ Deno.serve(async (req: Request) => {
     // --- 8. Load relationship level for milestone instructions ---
     const { data: relationship } = await supabase
       .from("relationship_levels")
-      .select("level, xp, relationship_type, last_interaction_at")
+      .select("level, xp, mode, last_interaction_at")
       .eq("user_id", userId)
       .eq("character_id", characterId)
       .eq("is_active", true)
       .maybeSingle();
 
     const currentLevel = relationship?.level ?? 1;
-    const currentRelType = relationship?.relationship_type ?? "friend";
+    const currentMode = (relationship?.mode as string) ?? "friend";
     const levelCap = LEVEL_CAP[tier] ?? 25;
+
+    // Map mode to milestone key: 'flirt' -> 'romantic', 'friend' -> 'friend'
+    const milestoneBranch = currentMode === "flirt" ? "romantic" : "friend";
 
     // Find applicable milestones for current level and relationship type
     // milestones is stored as { "friend": [...], "romantic": [...], "mentor": [...] }
     const allMilestones = (character.milestones ?? {}) as Record<string, Array<{ level: number; name: string; hint?: string; behavior?: string }>>;
-    const milestones = allMilestones[currentRelType] ?? allMilestones["friend"] ?? [];
+    const milestones = allMilestones[milestoneBranch] ?? allMilestones["friend"] ?? [];
     const activeMilestones = milestones.filter(
       (m: { level: number }) => m.level <= currentLevel
     );
@@ -382,8 +385,10 @@ Deno.serve(async (req: Request) => {
       }
 
       // 4. Relationship Context
-      const relBlock = fragments.relationship_blocks?.[currentRelType] ?? "";
-      systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship type: ${currentRelType}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
+      // Map mode to relationship_block key: 'flirt' -> 'romantic', 'friend' -> 'friend'
+      const relBlockKey = currentMode === "flirt" ? "romantic" : "friend";
+      const relBlock = fragments.relationship_blocks?.[relBlockKey] ?? "";
+      systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship mode: ${currentMode}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
 
       // 5. Active Milestones (cumulative behaviors)
       if (activeMilestones.length > 0) {
@@ -811,7 +816,7 @@ Deno.serve(async (req: Request) => {
                 },
                 body: JSON.stringify({
                   characterId,
-                  relationshipType: currentRelType,
+                  relationshipType: currentMode,
                   level: currentLevel,
                   mode: "refresh",
                 }),
@@ -829,7 +834,7 @@ Deno.serve(async (req: Request) => {
               p_user_id: userId,
               p_character_id: characterId,
               p_xp: totalXpGain,
-              p_relationship_type: currentRelType,
+              p_relationship_type: currentMode,
             });
             if (xpError) {
               console.error("XP increment failed:", xpError);
@@ -879,13 +884,13 @@ Deno.serve(async (req: Request) => {
               // Gallery is now unified — use flirt_only flag instead of relationship_type filter.
               const photoQuery = supabase
                 .from("gallery_photo_levels")
-                .select("image_id, relationship_type, unlock_level, flirt_only")
+                .select("image_id, unlock_level, flirt_only")
                 .eq("character_id", characterId)
                 .gt("unlock_level", Math.max(prevLevel, 1))
                 .lte("unlock_level", newLevel);
 
-              // If on friend path, exclude flirt-only photos
-              if (currentRelType === "friend") {
+              // If on friend mode, exclude flirt-only photos
+              if (currentMode === "friend") {
                 photoQuery.eq("flirt_only", false);
               }
 
@@ -907,10 +912,9 @@ Deno.serve(async (req: Request) => {
 
                 if (trulyNew.length > 0) {
                   // Insert into gallery_unlocks (permanent record)
-                  const unlockRows = trulyNew.map((p: { image_id: string; relationship_type: string }) => ({
+                  const unlockRows = trulyNew.map((p: { image_id: string }) => ({
                     user_id: userId,
                     character_id: characterId,
-                    relationship_type: p.relationship_type,
                     image_id: p.image_id,
                   }));
                   await supabase
@@ -918,11 +922,10 @@ Deno.serve(async (req: Request) => {
                     .upsert(unlockRows, { onConflict: "user_id,character_id,image_id" });
 
                   // Queue for between-session delivery
-                  const deliveryRows = trulyNew.map((p: { image_id: string; relationship_type: string }) => ({
+                  const deliveryRows = trulyNew.map((p: { image_id: string }) => ({
                     user_id: userId,
                     character_id: characterId,
                     image_id: p.image_id,
-                    relationship_type: p.relationship_type,
                   }));
                   await supabase
                     .from("pending_photo_deliveries")

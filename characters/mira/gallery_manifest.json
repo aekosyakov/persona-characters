@@ -38,30 +38,6 @@
           "alt": "Behind the café counter at golden hour, cream apron over an amber sweater, arranging pastries on a vintage tray, looking up with a warm surprised smile, flour on her cheek",
           "unlock_level": 1,
           "flirt_only": true
-        },
-        {
-          "id": "mira_romance_tier1_02",
-          "alt": "Walking through a French farmers market in an olive utility jacket, holding a paper bag of fresh fruit, morning light catching her hair, genuine relaxed smile",
-          "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
-          "id": "mira_romance_tier1_03",
-          "alt": "Sitting at a small café table by the window on a rainy day, navy Breton stripe shirt, both hands around a coffee cup, watching the rain with a contented half-smile",
-          "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
-          "id": "mira_romance_tier1_04",
-          "alt": "Leaning in a café doorway in a chambray shirt and dark jeans, arms crossed loosely, Butter sitting beside her, late afternoon light, welcoming expression",
-          "unlock_level": 5,
-          "flirt_only": true
-        },
-        {
-          "id": "mira_romance_tier1_05",
-          "alt": "At the edge of a swimming pool at dawn, one-piece swimsuit, towel over her shoulders, damp hair loose, quiet confident expression, pre-sunrise sky behind her",
-          "unlock_level": 8,
-          "flirt_only": true
         }
       ]
     },

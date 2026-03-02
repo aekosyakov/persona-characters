@@ -4,6 +4,17 @@
       "unlock_level": 1,
       "images": [
         {
+          "id": "sofia_romance_tier1_06",
+          "description": "Added manually",
+          "flirt_only": true
+        },
+        {
+          "id": "sofia_romance_tier1_04",
+          "alt": "Browsing a used bookstore, oversized denim jacket with enamel pins, flipping through an art history book with a delighted expression, dusty shelves stacked behind her",
+          "unlock_level": 5,
+          "flirt_only": true
+        },
+        {
           "id": "sofia_friendship_tier1_01",
           "alt": "At a community art class she's teaching, laughing mid-demonstration with paint splattered on her brown cardigan, kids' artwork drying on clotheslines behind her",
           "unlock_level": 1,
@@ -52,20 +63,9 @@
           "flirt_only": true
         },
         {
-          "id": "sofia_romance_tier1_04",
-          "alt": "Browsing a used bookstore, oversized denim jacket with enamel pins, flipping through an art history book with a delighted expression, dusty shelves stacked behind her",
-          "unlock_level": 5,
-          "flirt_only": true
-        },
-        {
           "id": "sofia_romance_tier1_05",
           "alt": "Sitting on stone steps outside a Portuguese-tiled building at dusk, white linen blouse and long floral skirt, color journal balanced on her knee, looking out with a contemplative smile",
           "unlock_level": 8,
-          "flirt_only": true
-        },
-        {
-          "id": "sofia_romance_tier1_06",
-          "description": "Added manually",
           "flirt_only": true
         },
         {
@@ -155,12 +155,6 @@
           "flirt_only": false
         },
         {
-          "id": "sofia_friendship_tier3_02",
-          "alt": "Hiking in the countryside, windswept and happy",
-          "unlock_level": 32,
-          "flirt_only": false
-        },
-        {
           "id": "sofia_friendship_tier3_03",
           "alt": "Celebrating a finished painting with herbal tea and fairy lights in her studio",
           "unlock_level": 38,
@@ -194,12 +188,6 @@
           "id": "sofia_romance_tier3_03",
           "alt": "Painting at night in her studio, illuminated by fairy lights, Frida watching from the windowsill",
           "unlock_level": 38,
-          "flirt_only": true
-        },
-        {
-          "id": "sofia_romance_tier3_04",
-          "alt": "Slow-dancing alone in her studio in a vintage slip dress, bare feet on paint-flecked floorboards, eyes closed, warm string lights blurred in the background",
-          "unlock_level": 44,
           "flirt_only": true
         },
         {

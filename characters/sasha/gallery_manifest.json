@@ -10,34 +10,10 @@
           "flirt_only": false
         },
         {
-          "id": "sasha_friendship_tier1_02",
-          "alt": "Mountain biking on a forest trail, helmet and orange jersey, looking back with a challenging grin, dust kicked up behind the rear wheel, dappled forest light",
-          "unlock_level": 1,
-          "flirt_only": false
-        },
-        {
-          "id": "sasha_friendship_tier1_03",
-          "alt": "In a mountain gear shop, holding up two different helmets with exaggerated seriousness, comparing them like fine wine, shop owner laughing in the background",
-          "unlock_level": 1,
-          "flirt_only": false
-        },
-        {
           "id": "sasha_friendship_tier1_04",
           "alt": "Throwing a snowball with competitive intensity, red flannel and beanie, mid-throw with perfect form, laughing, snow-covered park in Innsbruck, Avalanche bounding through the snow nearby",
           "unlock_level": 5,
           "flirt_only": false
-        },
-        {
-          "id": "sasha_friendship_tier1_05",
-          "alt": "At the youth academy cleaning snowboard edges after a coaching session, methodical and focused, dark fleece and chalk on his hands, warm workshop lighting, boards lined up on the rack",
-          "unlock_level": 8,
-          "flirt_only": false
-        },
-        {
-          "id": "sasha_romance_tier1_01",
-          "alt": "Making hot chocolate in a mountain hut kitchen, ice-blue fleece with sleeves pushed up, stirring real melted chocolate with focused concentration, steam rising, golden hour light through frost-edged windows, easy smile",
-          "unlock_level": 1,
-          "flirt_only": true
         },
         {
           "id": "sasha_romance_tier1_02",
@@ -52,9 +28,21 @@
           "flirt_only": true
         },
         {
-          "id": "sasha_romance_tier1_04",
-          "alt": "Walking Avalanche through a snowy Innsbruck street at dusk, breath visible in cold air, dark puffer jacket with orange lining visible, husky pulling at the leash, looking back over his shoulder with a warm grin",
-          "unlock_level": 5,
+          "id": "sasha_friendship_tier1_03",
+          "alt": "In a mountain gear shop, holding up two different helmets with exaggerated seriousness, comparing them like fine wine, shop owner laughing in the background",
+          "unlock_level": 1,
+          "flirt_only": false
+        },
+        {
+          "id": "sasha_friendship_tier1_05",
+          "alt": "At the youth academy cleaning snowboard edges after a coaching session, methodical and focused, dark fleece and chalk on his hands, warm workshop lighting, boards lined up on the rack",
+          "unlock_level": 8,
+          "flirt_only": false
+        },
+        {
+          "id": "sasha_romance_tier1_01",
+          "alt": "Making hot chocolate in a mountain hut kitchen, ice-blue fleece with sleeves pushed up, stirring real melted chocolate with focused concentration, steam rising, golden hour light through frost-edged windows, easy smile",
+          "unlock_level": 1,
           "flirt_only": true
         },
         {

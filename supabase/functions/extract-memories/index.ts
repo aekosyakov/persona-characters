@@ -144,16 +144,16 @@ Deno.serve(async (req: Request) => {
       )
     );
 
-    // --- 5. Load active relationship type for signal XP ---
+    // --- 5. Load active relationship mode for signal XP ---
     const { data: relationship } = await supabase
       .from("relationship_levels")
-      .select("relationship_type")
+      .select("mode")
       .eq("user_id", user_id)
       .eq("character_id", character_id)
       .eq("is_active", true)
       .maybeSingle();
 
-    const relationshipType = relationship?.relationship_type ?? "friend";
+    const relationshipMode = (relationship?.mode as string) ?? "friend";
 
     // --- 6. Build transcript for Claude ---
     const transcript = chronologicalMessages
@@ -292,7 +292,7 @@ Respond ONLY with a valid JSON object in this exact format (no markdown, no expl
       const { error: signalXpError } = await supabase.rpc("award_signal_xp", {
         p_user_id: user_id,
         p_character_id: character_id,
-        p_relationship_type: relationshipType,
+        p_relationship_type: relationshipMode,
         p_depth_bonus: depthBonus,
         p_curiosity_bonus: curiosityBonus,
       });

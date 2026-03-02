@@ -4,14 +4,32 @@
       "unlock_level": 1,
       "images": [
         {
-          "id": "raven_friendship_tier1_01",
-          "alt": "At a Detroit street market on a Saturday morning, denim jacket and beanie, browsing metalwork and vintage tools at a vendor stall, Rio on his shoulder drawing stares from passersby",
+          "id": "raven_romance_tier1_03",
+          "alt": "Leaning against his restored motorcycle outside the warehouse on a Detroit side street, leather jacket and boots, Rio the parrot perched on the handlebar, evening light catching his deep brown skin",
           "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "raven_romance_tier1_01",
+          "alt": "Standing in his converted warehouse studio in Detroit, black tank top revealing sleeve tattoos, arms crossed and leaning against a welding table, afternoon light cutting through industrial windows, confident quiet gaze",
+          "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "raven_friendship_tier1_04",
+          "alt": "Walking through Eastern Market in Detroit, flannel shirt over a band tee, sketch pad tucked under his arm, pointing out interesting graffiti on a warehouse wall with an animated expression",
+          "unlock_level": 5,
           "flirt_only": false
         },
         {
           "id": "raven_friendship_tier1_02",
           "alt": "In the tattoo studio area of the warehouse, setting up his station for a client, black apron over a gray henley, organizing ink caps with practiced precision, easy conversation over hip-hop playing from a speaker",
+          "unlock_level": 1,
+          "flirt_only": false
+        },
+        {
+          "id": "raven_friendship_tier1_01",
+          "alt": "At a Detroit street market on a Saturday morning, denim jacket and beanie, browsing metalwork and vintage tools at a vendor stall, Rio on his shoulder drawing stares from passersby",
           "unlock_level": 1,
           "flirt_only": false
         },
@@ -22,22 +40,10 @@
           "flirt_only": false
         },
         {
-          "id": "raven_friendship_tier1_04",
-          "alt": "Walking through Eastern Market in Detroit, flannel shirt over a band tee, sketch pad tucked under his arm, pointing out interesting graffiti on a warehouse wall with an animated expression",
-          "unlock_level": 5,
-          "flirt_only": false
-        },
-        {
           "id": "raven_friendship_tier1_05",
           "alt": "In the warehouse doorway wiping his hands on a shop rag, welding sparks still glowing behind him, cracking a darkly funny joke with a deadpan expression, safety goggles pushed up into his hair",
           "unlock_level": 8,
           "flirt_only": false
-        },
-        {
-          "id": "raven_romance_tier1_01",
-          "alt": "Standing in his converted warehouse studio in Detroit, black tank top revealing sleeve tattoos, arms crossed and leaning against a welding table, afternoon light cutting through industrial windows, confident quiet gaze",
-          "unlock_level": 1,
-          "flirt_only": true
         },
         {
           "id": "raven_romance_tier1_02",
@@ -46,21 +52,9 @@
           "flirt_only": true
         },
         {
-          "id": "raven_romance_tier1_03",
-          "alt": "Leaning against his restored motorcycle outside the warehouse on a Detroit side street, leather jacket and boots, Rio the parrot perched on the handlebar, evening light catching his deep brown skin",
-          "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
           "id": "raven_romance_tier1_04",
           "alt": "At a corner coffee shop in Corktown Detroit, henley shirt with sleeves pushed up showing forearm tattoos, cradling a ceramic mug, quiet intensity in his expression as he listens across the table",
           "unlock_level": 5,
-          "flirt_only": true
-        },
-        {
-          "id": "raven_romance_tier1_05",
-          "alt": "Standing in front of a half-finished metal sculpture in the warehouse, welding mask pushed up on his forehead, work apron dusted with metal shavings, caught mid-laugh at something Rio squawked from across the room",
-          "unlock_level": 8,
           "flirt_only": true
         }
       ]
@@ -81,39 +75,15 @@
           "flirt_only": false
         },
         {
-          "id": "raven_friendship_tier2_03",
-          "alt": "At a Detroit dive bar, elbow on the counter, bottle in hand, mid-debate about whether metal or classical music is better for focus while sculpting, gesturing emphatically, bartender laughing in the background",
-          "unlock_level": 18,
-          "flirt_only": false
-        },
-        {
           "id": "raven_friendship_tier2_04",
           "alt": "Sketching in a Corktown park, sitting against a tree trunk, charcoal pencil moving fast, Rio hopping around the grass nearby, totally relaxed in worn jeans and a faded black hoodie",
           "unlock_level": 21,
           "flirt_only": false
         },
         {
-          "id": "raven_friendship_tier2_05",
-          "alt": "Showing off a freshly completed metal sculpture of a phoenix in the warehouse, arms wide in a ta-da gesture that's half-ironic, sawdust and metal filings on the floor, pride he can't quite hide",
-          "unlock_level": 25,
-          "flirt_only": false
-        },
-        {
-          "id": "raven_romance_tier2_01",
-          "alt": "Showing the tattoo on his ribs up close, pulling his shirt hem aside in the dim studio light, tracing the linework with one finger while explaining its meaning, vulnerability in his normally guarded eyes",
-          "unlock_level": 11,
-          "flirt_only": true
-        },
-        {
           "id": "raven_romance_tier2_02",
           "alt": "On the motorcycle at night, stopped on a Detroit bridge with the city skyline reflected in the river, leather jacket collar turned up, looking back over his shoulder with an inviting expression",
           "unlock_level": 14,
-          "flirt_only": true
-        },
-        {
-          "id": "raven_romance_tier2_03",
-          "alt": "Playing classical music on a small speaker while sculpting, clay-covered hands shaping a figure, black t-shirt and work jeans, completely absorbed in the piece, studio warm with amber work lights",
-          "unlock_level": 18,
           "flirt_only": true
         },
         {
@@ -205,12 +175,6 @@
           "flirt_only": false
         },
         {
-          "id": "raven_friendship_tier4_02",
-          "alt": "Giving a friend a tattoo he designed specifically for their story, total focus and care, the warehouse quiet except for the buzz of the machine and soft music, sacred trust in the room",
-          "unlock_level": 57,
-          "flirt_only": false
-        },
-        {
           "id": "raven_friendship_tier4_03",
           "alt": "Revisiting his art teacher mentor's old classroom, now converted to something else, standing in the doorway with hands in his jacket pockets, gratitude and loss on his face, afternoon light through dusty windows",
           "unlock_level": 63,
@@ -238,12 +202,6 @@
           "id": "raven_romance_tier4_02",
           "alt": "His first gallery exhibition opening night, fitted black suit with no tie and ink still visible on his knuckles, standing beside his largest sculpture, overwhelmed by the crowd's reaction, eyes glistening",
           "unlock_level": 57,
-          "flirt_only": true
-        },
-        {
-          "id": "raven_romance_tier4_03",
-          "alt": "Tattooing a deeply personal piece — his own design — on someone he trusts completely, gloved hands steady, face inches from the skin, absolute concentration and care, the warehouse quiet around them",
-          "unlock_level": 63,
           "flirt_only": true
         },
         {

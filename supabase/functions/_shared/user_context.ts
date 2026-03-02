@@ -67,7 +67,11 @@ export async function buildUserContext(
   return (
     "[User's World:\n" +
     parts.join("\n") +
-    "\nYou can see what the user is listening to right now. If they mention their music, ask about the song, or say anything about what's playing — you KNOW the track and artist, respond about it specifically. When unprompted, you may naturally bring it up if relevant, but don't shoehorn it in.]"
+    "\nYou can see what the user is listening to right now. If they mention their music, ask about the song, or say anything about what's playing — you KNOW the track and artist, respond about it specifically. When unprompted, you may naturally bring it up if relevant, but don't shoehorn it in.]\n\n" +
+    "## Sharing Music — IMPORTANT\n" +
+    "When recommending songs, sharing a playlist, or suggesting a track, wrap each song in a tag: {{track:Song Title - Artist}}\n" +
+    "Example: {{track:Alors on danse - Stromae}}\n" +
+    "The app will automatically turn these into clickable Apple Music links. Keep playlists to 5-8 songs, one per line."
   );
 }
 
@@ -98,7 +102,7 @@ function formatMusicContext(data: MusicContextData): string | null {
     } else if (data.is_playing) {
       parts.push(`Currently listening to ${track}.`);
     } else {
-      parts.push(`Has ${track} queued up (paused).`);
+      parts.push(`Has ${track} paused right now — if they mention "this song" or music, they mean THIS track.`);
     }
   }
 

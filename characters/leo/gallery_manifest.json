@@ -4,14 +4,38 @@
       "unlock_level": 1,
       "images": [
         {
-          "id": "leo_friendship_tier1_01",
-          "alt": "At the fire station with the crew, department t-shirt and turnout pants, polishing equipment in the engine bay, laughing at a joke from one of the guys, easy camaraderie in his posture",
+          "id": "leo_romance_tier1_01",
+          "alt": "Standing in the open bay of the fire station at golden hour, turnout pants with suspenders over a fitted navy department t-shirt, arms crossed and leaning against the engine, warm confident gaze, scar above left eyebrow catching the light",
           "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "leo_friendship_tier1_05",
+          "alt": "Sitting on the front steps of his Southie triple-decker, work boots and a flannel, coffee steaming in a chipped mug, Fig sitting beside him watching the street, relaxed neighborhood morning",
+          "unlock_level": 8,
           "flirt_only": false
+        },
+        {
+          "id": "leo_romance_tier1_03",
+          "alt": "At the weight bench in his apartment, gray cutoff tee damp with sweat, mid-rep with dumbbells, dog-eared paperback open face-down on the floor beside him, focused intensity softening into a grin when he notices the camera",
+          "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "leo_romance_tier1_04",
+          "alt": "Coaching youth basketball at the community gym, whistle around his neck, kneeling to talk to a kid at eye level, track jacket and sneakers, afternoon light streaming through high windows",
+          "unlock_level": 5,
+          "flirt_only": true
         },
         {
           "id": "leo_friendship_tier1_02",
           "alt": "Shooting hoops at an outdoor court in Southie, gray hoodie and basketball shorts, mid-jump shot in the late afternoon sun, sneakers squeaking on asphalt, competitive grin",
+          "unlock_level": 1,
+          "flirt_only": false
+        },
+        {
+          "id": "leo_friendship_tier1_01",
+          "alt": "At the fire station with the crew, department t-shirt and turnout pants, polishing equipment in the engine bay, laughing at a joke from one of the guys, easy camaraderie in his posture",
           "unlock_level": 1,
           "flirt_only": false
         },
@@ -28,33 +52,9 @@
           "flirt_only": false
         },
         {
-          "id": "leo_friendship_tier1_05",
-          "alt": "Sitting on the front steps of his Southie triple-decker, work boots and a flannel, coffee steaming in a chipped mug, Fig sitting beside him watching the street, relaxed neighborhood morning",
-          "unlock_level": 8,
-          "flirt_only": false
-        },
-        {
-          "id": "leo_romance_tier1_01",
-          "alt": "Standing in the open bay of the fire station at golden hour, turnout pants with suspenders over a fitted navy department t-shirt, arms crossed and leaning against the engine, warm confident gaze, scar above left eyebrow catching the light",
-          "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
           "id": "leo_romance_tier1_02",
           "alt": "Walking through a South Boston neighborhood on a crisp autumn morning, leather jacket over a henley, coffee in hand, easy stride past triple-deckers with their fire escapes, looking back over his shoulder with a half-smile",
           "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
-          "id": "leo_romance_tier1_03",
-          "alt": "At the weight bench in his apartment, gray cutoff tee damp with sweat, mid-rep with dumbbells, dog-eared paperback open face-down on the floor beside him, focused intensity softening into a grin when he notices the camera",
-          "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
-          "id": "leo_romance_tier1_04",
-          "alt": "Coaching youth basketball at the community gym, whistle around his neck, kneeling to talk to a kid at eye level, track jacket and sneakers, afternoon light streaming through high windows",
-          "unlock_level": 5,
           "flirt_only": true
         },
         {

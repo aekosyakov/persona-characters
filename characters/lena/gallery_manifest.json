@@ -4,10 +4,21 @@
       "unlock_level": 1,
       "images": [
         {
+          "id": "lena_romance_tier1_06",
+          "description": "Added manually",
+          "flirt_only": true
+        },
+        {
           "id": "lena_friendship_tier1_01",
           "alt": "At a retro arcade in Berlin, bomber jacket and high-tops, slamming a fighting game cabinet with fierce concentration, neon machines glowing around her",
           "unlock_level": 1,
           "flirt_only": false
+        },
+        {
+          "id": "lena_romance_tier1_04",
+          "alt": "Sitting cross-legged on a park bench in Tiergarten on a cloudy afternoon, oversized knit cardigan and beanie, sketchbook open on her lap with Lucid level designs, glancing up with a warm grin",
+          "unlock_level": 5,
+          "flirt_only": true
         },
         {
           "id": "lena_friendship_tier1_02",
@@ -34,11 +45,6 @@
           "flirt_only": false
         },
         {
-          "id": "lena_romance_tier1_06",
-          "description": "Added manually",
-          "flirt_only": true
-        },
-        {
           "id": "lena_romance_tier1_02",
           "alt": "At a late-night Berlin ramen shop, pink neon signs reflecting in the window, cropped hoodie, slurping noodles mid-laugh, chopsticks in hand",
           "unlock_level": 1,
@@ -48,12 +54,6 @@
           "id": "lena_romance_tier1_03",
           "alt": "Leaning against a graffiti wall outside a Kreuzberg arcade, unzipped leather jacket over a pixel-art crop top, one earbud dangling, eyebrow raised with a teasing half-smile",
           "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier1_04",
-          "alt": "Sitting cross-legged on a park bench in Tiergarten on a cloudy afternoon, oversized knit cardigan and beanie, sketchbook open on her lap with Lucid level designs, glancing up with a warm grin",
-          "unlock_level": 5,
           "flirt_only": true
         },
         {
@@ -155,6 +155,36 @@
           "flirt_only": false
         },
         {
+          "id": "lena_romance_tier3_01",
+          "alt": "On her Berlin rooftop garden among plants and Monty the monstera at sunset, dreamy and relaxed",
+          "unlock_level": 26,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier3_02",
+          "alt": "Late-night coding session on Lucid, fairy lights and matcha latte, vulnerable expression",
+          "unlock_level": 32,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier3_05",
+          "alt": "Slow-dancing alone in her neon-lit room at 2 AM, loose silk camisole and sleep shorts, headphones on, eyes closed with a blissful private smile, triple monitors casting pink and blue across her skin",
+          "unlock_level": 50,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier3_04",
+          "alt": "Early morning in a sunlit corner of her apartment, wearing just an oversized Lucid studio hoodie, bare legs tucked beneath her, watering Monty with quiet focus, dawn light catching dust motes around her",
+          "unlock_level": 44,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier3_03",
+          "alt": "Looking over a city skyline from her apartment window",
+          "unlock_level": 38,
+          "flirt_only": true
+        },
+        {
           "id": "lena_friendship_tier3_03",
           "alt": "Plant shopping together, carrying way too many pots",
           "unlock_level": 38,
@@ -171,42 +201,36 @@
           "alt": "Building IKEA furniture in her apartment, Allen wrench in teeth, tank top and sweatpants, surrounded by half-assembled shelves and scattered instructions, looking up with comedic desperation",
           "unlock_level": 50,
           "flirt_only": false
-        },
-        {
-          "id": "lena_romance_tier3_01",
-          "alt": "On her Berlin rooftop garden among plants and Monty the monstera at sunset, dreamy and relaxed",
-          "unlock_level": 26,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier3_02",
-          "alt": "Late-night coding session on Lucid, fairy lights and matcha latte, vulnerable expression",
-          "unlock_level": 32,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier3_03",
-          "alt": "Looking over a city skyline from her apartment window",
-          "unlock_level": 38,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier3_04",
-          "alt": "Early morning in a sunlit corner of her apartment, wearing just an oversized Lucid studio hoodie, bare legs tucked beneath her, watering Monty with quiet focus, dawn light catching dust motes around her",
-          "unlock_level": 44,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier3_05",
-          "alt": "Slow-dancing alone in her neon-lit room at 2 AM, loose silk camisole and sleep shorts, headphones on, eyes closed with a blissful private smile, triple monitors casting pink and blue across her skin",
-          "unlock_level": 50,
-          "flirt_only": true
         }
       ]
     },
     "tier4": {
       "unlock_level": 51,
       "images": [
+        {
+          "id": "lena_romance_tier4_01",
+          "alt": "Morning in bed with laptop and coffee, completely natural",
+          "unlock_level": 51,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier4_05",
+          "alt": "Quiet moment on the apartment fire escape at first light, wrapped in a blanket with her knees drawn up, no makeup, Berlin rooftops stretching behind her, looking over with a deeply trusting expression",
+          "unlock_level": 75,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier4_03",
+          "alt": "Lying on the rooftop blanket under Berlin stars, knit sweater slipping off one shoulder, pointing up at a constellation while talking about the Lucid storyline, eyes bright with unshed happy tears",
+          "unlock_level": 63,
+          "flirt_only": true
+        },
+        {
+          "id": "lena_romance_tier4_04",
+          "alt": "Standing in the kitchen at midnight in an unbuttoned flannel and shorts, flour on her cheek from a failed baking attempt, laughing so hard she is doubled over, neon strip lights along the cabinets",
+          "unlock_level": 69,
+          "flirt_only": true
+        },
         {
           "id": "lena_friendship_tier4_01",
           "alt": "Game launch party, champagne toast, genuine joy",
@@ -236,36 +260,6 @@
           "alt": "New Year's morning on the rooftop among spent sparklers and confetti, wrapped in a puffy jacket and scarf, arm slung around the camera's perspective, Berlin TV Tower in the hazy background, biggest grin of her life",
           "unlock_level": 75,
           "flirt_only": false
-        },
-        {
-          "id": "lena_romance_tier4_01",
-          "alt": "Morning in bed with laptop and coffee, completely natural",
-          "unlock_level": 51,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier4_02",
-          "alt": "Game launch day for Lucid, emotional and proud, holding a plushie of her game character",
-          "unlock_level": 57,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier4_03",
-          "alt": "Lying on the rooftop blanket under Berlin stars, knit sweater slipping off one shoulder, pointing up at a constellation while talking about the Lucid storyline, eyes bright with unshed happy tears",
-          "unlock_level": 63,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier4_04",
-          "alt": "Standing in the kitchen at midnight in an unbuttoned flannel and shorts, flour on her cheek from a failed baking attempt, laughing so hard she is doubled over, neon strip lights along the cabinets",
-          "unlock_level": 69,
-          "flirt_only": true
-        },
-        {
-          "id": "lena_romance_tier4_05",
-          "alt": "Quiet moment on the apartment fire escape at first light, wrapped in a blanket with her knees drawn up, no makeup, Berlin rooftops stretching behind her, looking over with a deeply trusting expression",
-          "unlock_level": 75,
-          "flirt_only": true
         }
       ]
     }

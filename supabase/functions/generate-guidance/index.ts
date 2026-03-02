@@ -23,7 +23,7 @@ const corsHeaders = {
 
 interface GuidanceRequest {
   characterId: string;
-  relationshipType?: string;
+  relationshipType?: string; // Now receives mode value ('friend'|'flirt') from client
   level?: number;
   mode: "full" | "hints_only" | "refresh" | "quest_only";
   currentHintTopics?: string[];
@@ -675,6 +675,7 @@ Return JSON:
           p_user_id: userId,
           p_character_id: characterId,
           p_xp: bonusXp,
+          p_relationship_type: relType,
         }
       );
 

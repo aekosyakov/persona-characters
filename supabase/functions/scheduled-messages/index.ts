@@ -44,7 +44,7 @@ interface EligiblePair {
   user_id: string;
   character_id: string;
   level: number;
-  relationship_type: string;
+  mode: string;
   subscription_tier: string;
   fcm_token: string | null;
   notification_preferences: Record<string, unknown> | null;
@@ -142,7 +142,7 @@ Deno.serve(async (req: Request) => {
       const { data: rawPairs, error: rawError } = await supabase
         .from("relationship_levels")
         .select(`
-          user_id, character_id, level, relationship_type,
+          user_id, character_id, level, mode,
           profiles!inner(subscription_tier, fcm_token, notification_preferences, timezone, display_name),
           conversations!inner(id, last_message_at, last_spontaneous_at, message_count)
         `)
@@ -194,7 +194,7 @@ Deno.serve(async (req: Request) => {
           user_id: row.user_id,
           character_id: row.character_id,
           level: row.level,
-          relationship_type: row.relationship_type ?? "friend",
+          mode: (row.mode as string) ?? "friend",
           subscription_tier: (profile.subscription_tier as string) ?? "free",
           fcm_token: (profile.fcm_token as string) ?? null,
           notification_preferences: (profile.notification_preferences as Record<string, unknown>) ?? null,
@@ -362,13 +362,16 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
           );
 
           // Query matching templates
+          // Map mode to relationship_type for template matching:
+          // message_templates.relationship_types still uses 'friend'/'romantic' keys
+          const templateRelType = pair.mode === "flirt" ? "romantic" : "friend";
           let query = supabase
             .from("message_templates")
             .select("id, content, photo_tag")
             .eq("character_id", pair.character_id)
             .lte("min_level", pair.level)
             .gte("max_level", pair.level)
-            .contains("relationship_types", [pair.relationship_type]);
+            .contains("relationship_types", [templateRelType]);
 
           // Filter by time_of_day: match specific or 'any'
           query = query.or(`time_of_day.eq.${timeOfDay},time_of_day.eq.any`);
@@ -377,7 +380,7 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
 
           if (tmplError || !templates || templates.length === 0) {
             console.log(
-              `No templates found for ${pair.character_id} (time=${timeOfDay}, level=${pair.level}, rel=${pair.relationship_type})`
+              `No templates found for ${pair.character_id} (time=${timeOfDay}, level=${pair.level}, mode=${pair.mode})`
             );
             // Skip this pair -- no template available and not eligible for Haiku
             continue;
@@ -518,7 +521,7 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
         // Verify relationship is active
         const { data: rel } = await supabase
           .from("relationship_levels")
-          .select("level, relationship_type")
+          .select("level, mode")
           .eq("user_id", reminder.user_id)
           .eq("character_id", reminder.character_id)
           .eq("is_active", true)

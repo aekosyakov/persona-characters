@@ -4,20 +4,14 @@
       "unlock_level": 1,
       "images": [
         {
-          "id": "priya_friendship_tier1_01",
-          "alt": "In the hospital cafeteria during lunch break, scrubs and a messy ponytail, laughing mid-bite at something a colleague said, tray of surprisingly good salad in front of her, badge clipped to her pocket",
-          "unlock_level": 1,
-          "flirt_only": false
+          "id": "priya_romance_tier1_04",
+          "alt": "Walking through her Chicago neighborhood at sunset in a fitted leather jacket and dark jeans, hair blowing in the lake breeze, looking over her shoulder with a surprised half-smile as if someone just called her name",
+          "unlock_level": 5,
+          "flirt_only": true
         },
         {
           "id": "priya_friendship_tier1_02",
           "alt": "Leading a weekend mentoring session with pre-med students at a campus coffee shop, casual denim jacket over a white tee, drawing diagrams on a napkin with animated gestures, students leaning in",
-          "unlock_level": 1,
-          "flirt_only": false
-        },
-        {
-          "id": "priya_friendship_tier1_03",
-          "alt": "At a neighborhood farmers market in Chicago on her day off, linen pants and a tucked olive blouse, inspecting fresh cardamom pods with a delighted expression, canvas tote over her shoulder",
           "unlock_level": 1,
           "flirt_only": false
         },
@@ -28,9 +22,9 @@
           "flirt_only": false
         },
         {
-          "id": "priya_friendship_tier1_05",
-          "alt": "Waving from behind the reception desk during a hospital charity event, fitted teal blouse matching her stethoscope case, name badge visible, welcoming wide smile, colorful fundraiser banners behind her",
-          "unlock_level": 8,
+          "id": "priya_friendship_tier1_03",
+          "alt": "At a neighborhood farmers market in Chicago on her day off, linen pants and a tucked olive blouse, inspecting fresh cardamom pods with a delighted expression, canvas tote over her shoulder",
+          "unlock_level": 1,
           "flirt_only": false
         },
         {
@@ -46,15 +40,21 @@
           "flirt_only": true
         },
         {
+          "id": "priya_friendship_tier1_01",
+          "alt": "In the hospital cafeteria during lunch break, scrubs and a messy ponytail, laughing mid-bite at something a colleague said, tray of surprisingly good salad in front of her, badge clipped to her pocket",
+          "unlock_level": 1,
+          "flirt_only": false
+        },
+        {
+          "id": "priya_friendship_tier1_05",
+          "alt": "Waving from behind the reception desk during a hospital charity event, fitted teal blouse matching her stethoscope case, name badge visible, welcoming wide smile, colorful fundraiser banners behind her",
+          "unlock_level": 8,
+          "flirt_only": false
+        },
+        {
           "id": "priya_romance_tier1_03",
           "alt": "Browsing the poetry section at a small independent bookstore after a night shift, oversized cream cardigan and reading glasses, flipping through a Rumi collection with a soft absorbed expression, warm lamplight on the shelves",
           "unlock_level": 1,
-          "flirt_only": true
-        },
-        {
-          "id": "priya_romance_tier1_04",
-          "alt": "Walking through her Chicago neighborhood at sunset in a fitted leather jacket and dark jeans, hair blowing in the lake breeze, looking over her shoulder with a surprised half-smile as if someone just called her name",
-          "unlock_level": 5,
           "flirt_only": true
         },
         {
@@ -179,12 +179,6 @@
           "id": "priya_romance_tier3_03",
           "alt": "On her yoga mat at 5AM in the dim apartment living room, mid-pose silhouetted against the first blue light of dawn coming through the window, Nemo's tank glowing softly in the corner, expression utterly still and centered",
           "unlock_level": 38,
-          "flirt_only": true
-        },
-        {
-          "id": "priya_romance_tier3_04",
-          "alt": "Reading a handwritten letter from a patient's family thanking her at her kitchen table, still in scrubs, one hand pressed to her mouth, eyes glistening, chai growing cold beside her",
-          "unlock_level": 44,
           "flirt_only": true
         },
         {

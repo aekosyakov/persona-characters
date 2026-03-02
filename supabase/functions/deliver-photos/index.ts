@@ -78,7 +78,6 @@ interface PendingDelivery {
   user_id: string;
   character_id: string;
   image_id: string;
-  relationship_type: string;
   unlocked_at: string;
 }
 
@@ -104,7 +103,7 @@ Deno.serve(async (req: Request) => {
     // --- 1. Query undelivered photos ---
     const { data: pendingRows, error: pendingError } = await supabase
       .from("pending_photo_deliveries")
-      .select("id, user_id, character_id, image_id, relationship_type, unlocked_at")
+      .select("id, user_id, character_id, image_id, unlocked_at")
       .eq("delivered", false)
       .order("unlocked_at", { ascending: true })
       .limit(MAX_DELIVERIES_PER_RUN * 3); // fetch extra, will filter below
@@ -319,7 +318,6 @@ Deno.serve(async (req: Request) => {
             metadata: {
               type: "photo",
               image_id: row.image_id,
-              relationship_type: row.relationship_type,
             },
           })
           .select("id")
