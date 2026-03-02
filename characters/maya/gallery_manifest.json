@@ -1,173 +1,82 @@
 {
-  "romance": {
-    "tier1": {
-      "unlock_level": 1,
-      "images": [
-        {
-          "id": "maya_romance_tier1_01",
-          "alt": "Standing at the bow of a research vessel at sunset off Monterey, windbreaker unzipped over a tank top, salt-crusted hair blowing, looking back at camera with a daring smile",
-          "style": "adventurous, golden hour, windswept",
-          "unlock_level": 1
-        },
-        {
-          "id": "maya_romance_tier1_02",
-          "alt": "Perched on coastal rocks at a Monterey tide pool, sundress and dive watch, pointing at something underwater with childlike excitement, waves crashing behind her",
-          "style": "natural, bright, enchanting",
-          "unlock_level": 1
-        },
-        {
-          "id": "maya_romance_tier1_03",
-          "alt": "Leaning against the railing of the Monterey Bay Aquarium observation deck in a fitted denim jacket and white blouse, blue-streaked hair tucked behind her ear, soft smile as jellyfish tanks glow behind her",
-          "style": "dreamy, aquamarine glow, gentle",
-          "unlock_level": 1
-        },
-        {
-          "id": "maya_romance_tier1_04",
-          "alt": "Sitting cross-legged on a sun-bleached lifeguard tower at Santa Cruz beach in an oversized linen shirt and bikini top, golden afternoon light catching her dive watch, laughing mid-sentence",
-          "style": "carefree, warm, sunlit",
-          "unlock_level": 5
-        },
-        {
-          "id": "maya_romance_tier1_05",
-          "alt": "Walking barefoot along the wet sand at dusk in a coral-print wrap skirt and cropped hoodie, holding sandals in one hand, looking over her shoulder with a playful grin as tide foam swirls around her ankles",
-          "style": "twilight, breezy, inviting",
-          "unlock_level": 8
-        }
-      ]
-    },
-    "tier2": {
-      "unlock_level": 11,
-      "images": [
-        {
-          "id": "maya_romance_tier2_02",
-          "alt": "Cozy evening by a beach bonfire, wrapped in a Pendleton blanket over a tank top, firelight dancing across her face, marshmallow stick in hand, eyes soft and content",
-          "style": "intimate, firelight, warm",
-          "unlock_level": 11
-        },
-        {
-          "id": "maya_romance_tier2_03",
-          "alt": "Close-up after a dive off Monterey, wet hair plastered to her forehead, wetsuit half-unzipped to a rash guard, exhilarated grin with water droplets on her skin",
-          "style": "candid, natural, alive",
-          "unlock_level": 14
-        },
-        {
-          "id": "maya_romance_tier2_04",
-          "alt": "Tucked into a window booth at a foggy harborside cafe in a chunky turtleneck and silver pendant, hands wrapped around a steaming mug, rain streaking the glass behind her, gaze lingering on camera",
-          "style": "moody, rainy, tender",
-          "unlock_level": 18
-        },
-        {
-          "id": "maya_romance_tier2_05",
-          "alt": "Standing on the research vessel's upper deck under a canopy of stars, navy field jacket draped over her shoulders, leaning on the rail with the Milky Way reflected in calm Pacific waters, quiet half-smile",
-          "style": "ethereal, starlit, magnetic",
-          "unlock_level": 21
-        }
-      ]
-    },
-    "tier3": {
-      "unlock_level": 26,
-      "images": [
-        {
-          "id": "maya_romance_tier3_01",
-          "alt": "Dressed up for a marine conservation gala in an emerald silk slip dress and delicate gold earrings, hair pinned up with loose strands framing her face, standing under string lights on a rooftop terrace overlooking the harbor",
-          "style": "sophisticated, evening lighting, stunning",
-          "unlock_level": 26
-        },
-        {
-          "id": "maya_romance_tier3_02",
-          "alt": "Stargazing on the research vessel's bow, lying on a blanket in a soft henley and joggers, face lit by pale moonlight reflecting off the water, expression lost in wonder",
-          "style": "magical, intimate, serene",
-          "unlock_level": 32
-        },
-        {
-          "id": "maya_romance_tier3_03",
-          "alt": "Morning on the research vessel in an unbuttoned flannel over a camisole, bare feet on the teak deck, coffee mug in both hands, watching a Pacific sunrise paint the sky peach and gold",
-          "style": "peaceful, intimate, golden",
-          "unlock_level": 38
-        },
-        {
-          "id": "maya_romance_tier3_04",
-          "alt": "Slow-dancing at a dockside seafood restaurant in a backless navy blouse and high-waisted trousers, fairy lights strung overhead, one hand on her partner's shoulder, eyes closed with a blissful smile",
-          "style": "romantic, warm glow, enchanting",
-          "unlock_level": 44
-        },
-        {
-          "id": "maya_romance_tier3_05",
-          "alt": "Sitting on the edge of a private dock at twilight in a lavender sundress, feet dangling above the water, dive watch glinting, looking up from a handwritten letter with glassy eyes and a trembling smile",
-          "style": "vulnerable, dusky blue, emotional",
-          "unlock_level": 50
-        }
-      ]
-    },
-    "tier4": {
-      "unlock_level": 51,
-      "images": [
-        {
-          "id": "maya_romance_tier4_01",
-          "alt": "Underwater portrait through the diving mask, coral reef behind her in vivid color, wetsuit unzipped to a rash guard, eyes wide with wonder as a sea turtle glides past",
-          "style": "unique, blue tones, magical",
-          "unlock_level": 51
-        },
-        {
-          "id": "maya_romance_tier4_02",
-          "alt": "Sitting on the beach at dawn in a boyfriend shirt and nothing else, knees pulled to her chest, hair loose and tangled from sleep, looking at camera with complete unguarded trust",
-          "style": "raw, natural, intimate",
-          "unlock_level": 57
-        },
-        {
-          "id": "maya_romance_tier4_03",
-          "alt": "Wrapped in a towel on the stern of the research vessel after a night dive, wet blue-streaked hair slicked back, bioluminescent plankton glowing in the wake behind her, breathless and radiant",
-          "style": "otherworldly, luminous, transcendent",
-          "unlock_level": 63
-        },
-        {
-          "id": "maya_romance_tier4_04",
-          "alt": "Lying in a hammock strung between palm trees on a remote research island, oversized linen shirt and shell anklet, golden hour filtering through the fronds, reaching one hand lazily toward camera",
-          "style": "paradise, languid, devoted",
-          "unlock_level": 69
-        },
-        {
-          "id": "maya_romance_tier4_05",
-          "alt": "Standing in ankle-deep water at a secluded cove during a rainstorm, soaked white sundress clinging to her frame, arms spread wide, head tilted back laughing with pure abandon as lightning flickers on the horizon",
-          "style": "wild, elemental, uninhibited",
-          "unlock_level": 75
-        }
-      ]
-    }
-  },
-  "friendship": {
+  "gallery": {
     "tier1": {
       "unlock_level": 1,
       "images": [
         {
           "id": "maya_friendship_tier1_01",
           "alt": "At a beachside fish taco stand in Santa Cruz, oversized flannel shirt and cutoffs, sauce on her chin, laughing so hard her eyes are squeezed shut",
-          "style": "bright, messy, genuine fun",
-          "unlock_level": 1
+          "unlock_level": 1,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier1_02",
           "alt": "Waist-deep in a tide pool wearing rubber boots and a UC Santa Cruz hoodie, holding up a sea star with a triumphant grin, binoculars around her neck",
-          "style": "adventurous, outdoor, enthusiastic",
-          "unlock_level": 1
+          "unlock_level": 1,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier1_03",
           "alt": "Browsing a crowded Santa Cruz farmers market in a striped boat-neck tee and canvas tote bag, squeezing an avocado with mock seriousness, vendor laughing behind her",
-          "style": "sunny, playful, everyday",
-          "unlock_level": 1
+          "unlock_level": 1,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier1_04",
           "alt": "Sitting on the tailgate of a beat-up Tacoma in the university parking lot, wetsuit peeled to the waist over a sports bra, surfboard leaning beside her, chugging water with post-surf hair",
-          "style": "casual, energetic, outdoorsy",
-          "unlock_level": 5
+          "unlock_level": 5,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier1_05",
           "alt": "Crouched on the Monterey wharf in a rain slicker and beanie, sketching a sea otter in a field notebook, tongue poking out in concentration as harbor seals bark behind her",
-          "style": "overcast, charming, focused",
-          "unlock_level": 8
+          "unlock_level": 8,
+          "flirt_only": false
+        },
+        {
+          "id": "maya_friendship_tier1_06",
+          "description": "Added manually",
+          "flirt_only": false
+        },
+        {
+          "id": "maya_friendship_tier1_07",
+          "description": "Added manually",
+          "flirt_only": false
+        },
+        {
+          "id": "maya_friendship_tier1_08",
+          "description": "Added manually",
+          "flirt_only": false
+        },
+        {
+          "id": "maya_romance_tier1_01",
+          "alt": "Standing at the bow of a research vessel at sunset off Monterey, windbreaker unzipped over a tank top, salt-crusted hair blowing, looking back at camera with a daring smile",
+          "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier1_02",
+          "alt": "Perched on coastal rocks at a Monterey tide pool, sundress and dive watch, pointing at something underwater with childlike excitement, waves crashing behind her",
+          "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier1_03",
+          "alt": "Leaning against the railing of the Monterey Bay Aquarium observation deck in a fitted denim jacket and white blouse, blue-streaked hair tucked behind her ear, soft smile as jellyfish tanks glow behind her",
+          "unlock_level": 1,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier1_04",
+          "alt": "Sitting cross-legged on a sun-bleached lifeguard tower at Santa Cruz beach in an oversized linen shirt and bikini top, golden afternoon light catching her dive watch, laughing mid-sentence",
+          "unlock_level": 5,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier1_05",
+          "alt": "Walking barefoot along the wet sand at dusk in a coral-print wrap skirt and cropped hoodie, holding sandals in one hand, looking over her shoulder with a playful grin as tide foam swirls around her ankles",
+          "unlock_level": 8,
+          "flirt_only": true
         }
       ]
     },
@@ -177,32 +86,56 @@
         {
           "id": "maya_friendship_tier2_01",
           "alt": "Leading a beach cleanup crew on a foggy Santa Cruz morning, mud-streaked cargo pants and a volunteer tee, holding a trash bag triumphantly overhead with a proud thumbs-up",
-          "style": "active, outdoor, purposeful",
-          "unlock_level": 11
+          "unlock_level": 11,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier2_02",
           "alt": "At Monterey's fisherman's wharf seafood market in a puffer vest and beanie, pointing wide-eyed at an enormous Dungeness crab and cackling, shoppers grinning around her",
-          "style": "fun, adventurous, bright",
-          "unlock_level": 14
+          "unlock_level": 14,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier2_03",
           "alt": "Perched on a boulder overlooking the Pacific on a coastal hike, trail-worn boots and a tied-off plaid shirt, sharing granola from a ziplock bag with a windblown grin",
-          "style": "rugged, golden afternoon, easy",
-          "unlock_level": 18
+          "unlock_level": 18,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier2_04",
           "alt": "In a cluttered campus coffee shop wearing reading glasses and a vintage marine biology tee, laptop surrounded by color-coded sticky notes, waving camera over with an excited discovery face",
-          "style": "cozy, nerdy, animated",
-          "unlock_level": 21
+          "unlock_level": 21,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier2_05",
           "alt": "Standing at an arcade on the Santa Cruz boardwalk in a cropped bomber jacket and high-waisted jeans, mid-celebration after winning a giant stuffed octopus, neon lights painting her face pink and blue",
-          "style": "vibrant, neon-lit, victorious",
-          "unlock_level": 25
+          "unlock_level": 25,
+          "flirt_only": false
+        },
+        {
+          "id": "maya_romance_tier2_02",
+          "alt": "Cozy evening by a beach bonfire, wrapped in a Pendleton blanket over a tank top, firelight dancing across her face, marshmallow stick in hand, eyes soft and content",
+          "unlock_level": 11,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier2_03",
+          "alt": "Close-up after a dive off Monterey, wet hair plastered to her forehead, wetsuit half-unzipped to a rash guard, exhilarated grin with water droplets on her skin",
+          "unlock_level": 14,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier2_04",
+          "alt": "Tucked into a window booth at a foggy harborside cafe in a chunky turtleneck and silver pendant, hands wrapped around a steaming mug, rain streaking the glass behind her, gaze lingering on camera",
+          "unlock_level": 18,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier2_05",
+          "alt": "Standing on the research vessel's upper deck under a canopy of stars, navy field jacket draped over her shoulders, leaning on the rail with the Milky Way reflected in calm Pacific waters, quiet half-smile",
+          "unlock_level": 21,
+          "flirt_only": true
         }
       ]
     },
@@ -212,32 +145,62 @@
         {
           "id": "maya_friendship_tier3_01",
           "alt": "Kayaking through a kelp forest at sunset in a spray jacket and life vest, paddle raised in the air, shouting joyfully as golden light floods Monterey Bay behind her",
-          "style": "active, golden hour, free",
-          "unlock_level": 26
+          "unlock_level": 26,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier3_02",
           "alt": "Movie night on the research vessel mess hall, buried in blankets in a oversized sleep shirt, popcorn bowl balanced on her knees, mid-laugh at whatever's on the laptop screen",
-          "style": "cozy, fun, personal",
-          "unlock_level": 32
+          "unlock_level": 32,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier3_03",
           "alt": "Kneeling beside a tide pool with a circle of kids at a coastal education event, rain jacket and cargo shorts, holding up a hermit crab with theatrical wonder as tiny faces lean in",
-          "style": "warm, bright, purpose-driven",
-          "unlock_level": 38
+          "unlock_level": 38,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier3_04",
           "alt": "Dancing barefoot at a beach bonfire party in a crochet top and sarong, ukulele player behind her, sand kicked up mid-spin, head thrown back in laughter under a purple twilight sky",
-          "style": "festive, dusky, carefree",
-          "unlock_level": 44
+          "unlock_level": 44,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier3_05",
           "alt": "Assembling a coral transplant frame on the research vessel deck in a grease-smudged tank top and work gloves, tools scattered everywhere, flashing a proud thumbs-up at camera with a streak of epoxy on her cheek",
-          "style": "industrious, daylight, scrappy",
-          "unlock_level": 50
+          "unlock_level": 50,
+          "flirt_only": false
+        },
+        {
+          "id": "maya_romance_tier3_01",
+          "alt": "Dressed up for a marine conservation gala in an emerald silk slip dress and delicate gold earrings, hair pinned up with loose strands framing her face, standing under string lights on a rooftop terrace overlooking the harbor",
+          "unlock_level": 26,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier3_02",
+          "alt": "Stargazing on the research vessel's bow, lying on a blanket in a soft henley and joggers, face lit by pale moonlight reflecting off the water, expression lost in wonder",
+          "unlock_level": 32,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier3_03",
+          "alt": "Morning on the research vessel in an unbuttoned flannel over a camisole, bare feet on the teak deck, coffee mug in both hands, watching a Pacific sunrise paint the sky peach and gold",
+          "unlock_level": 38,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier3_04",
+          "alt": "Slow-dancing at a dockside seafood restaurant in a backless navy blouse and high-waisted trousers, fairy lights strung overhead, one hand on her partner's shoulder, eyes closed with a blissful smile",
+          "unlock_level": 44,
+          "flirt_only": true
+        },
+        {
+          "id": "maya_romance_tier3_05",
+          "alt": "Sitting on the edge of a private dock at twilight in a lavender sundress, feet dangling above the water, dive watch glinting, looking up from a handwritten letter with glassy eyes and a trembling smile",
+          "unlock_level": 50,
+          "flirt_only": true
         }
       ]
     },
@@ -247,174 +210,62 @@
         {
           "id": "maya_friendship_tier4_01",
           "alt": "In the UC Santa Cruz marine sciences building after publishing her coral research, eyes glassy with happy tears, holding a printed journal copy to her chest in a blazer over her favorite ocean-print tee",
-          "style": "milestone, happy, proud",
-          "unlock_level": 51
+          "unlock_level": 51,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier4_02",
           "alt": "Quiet moment on the research vessel bridge watching dolphins off the California coast, field jacket and messy bun, chin on her arms against the rail, serene smile as dorsal fins arc through golden water",
-          "style": "peaceful, golden, reflective",
-          "unlock_level": 57
+          "unlock_level": 57,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier4_03",
           "alt": "Sitting back-to-back with a fellow researcher on the beach after a grueling 12-hour field day, muddy wetsuit peeled down, sharing a thermos of soup as the last light fades over the Pacific",
-          "style": "exhausted, bonded, twilight",
-          "unlock_level": 63
+          "unlock_level": 63,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier4_04",
           "alt": "Receiving a handmade thank-you card from the kids she mentored at the Monterey Bay aquarium, kneeling in her staff polo, pressing it to her heart with a wobbly grateful smile",
-          "style": "emotional, bright, heartfelt",
-          "unlock_level": 69
+          "unlock_level": 69,
+          "flirt_only": false
         },
         {
           "id": "maya_friendship_tier4_05",
           "alt": "On the roof of the marine lab at midnight in a sleeping bag and beanie, pointing up at a meteor shower with pure childlike awe, binoculars and hot chocolate beside her",
-          "style": "wonder, starlit, vulnerable",
-          "unlock_level": 75
-        }
-      ]
-    }
-  },
-  "mentor": {
-    "tier1": {
-      "unlock_level": 1,
-      "images": [
-        {
-          "id": "maya_mentor_tier1_01",
-          "alt": "In the UC Santa Cruz marine lab at night, lab coat over a casual tee, pipetting coral samples under dramatic blue UV light, aquariums glowing behind her",
-          "style": "scientific, atmospheric, blue-lit",
-          "unlock_level": 1
+          "unlock_level": 75,
+          "flirt_only": false
         },
         {
-          "id": "maya_mentor_tier1_02",
-          "alt": "On the deck of the research vessel in a wetsuit and field vest, showing dive students her coral restoration grid on a waterproof tablet, ocean stretching behind",
-          "style": "outdoor, professional, commanding",
-          "unlock_level": 1
+          "id": "maya_romance_tier4_01",
+          "alt": "Underwater portrait through the diving mask, coral reef behind her in vivid color, wetsuit unzipped to a rash guard, eyes wide with wonder as a sea turtle glides past",
+          "unlock_level": 51,
+          "flirt_only": true
         },
         {
-          "id": "maya_mentor_tier1_03",
-          "alt": "Standing before a lecture hall whiteboard at UC Santa Cruz in a button-down tucked into chinos, dry-erase marker mid-gesture, diagram of coral bleaching stages behind her, students' raised hands blurred in foreground",
-          "style": "academic, bright, authoritative",
-          "unlock_level": 1
+          "id": "maya_romance_tier4_02",
+          "alt": "Sitting on the beach at dawn in a boyfriend shirt and nothing else, knees pulled to her chest, hair loose and tangled from sleep, looking at camera with complete unguarded trust",
+          "unlock_level": 57,
+          "flirt_only": true
         },
         {
-          "id": "maya_mentor_tier1_04",
-          "alt": "Sitting at a microscope station in the wet lab, safety goggles pushed up on her forehead over a navy polo, adjusting a coral polyp slide with steady hands, water samples lined up beside her",
-          "style": "precise, clinical, focused",
-          "unlock_level": 5
+          "id": "maya_romance_tier4_03",
+          "alt": "Wrapped in a towel on the stern of the research vessel after a night dive, wet blue-streaked hair slicked back, bioluminescent plankton glowing in the wake behind her, breathless and radiant",
+          "unlock_level": 63,
+          "flirt_only": true
         },
         {
-          "id": "maya_mentor_tier1_05",
-          "alt": "Walking along the research vessel gangway in steel-toe boots and a hard hat over her blue-streaked hair, clipboard in hand, briefing two new interns with calm authority as cranes load equipment behind them",
-          "style": "industrial, overcast, leadership",
-          "unlock_level": 8
-        }
-      ]
-    },
-    "tier2": {
-      "unlock_level": 11,
-      "images": [
-        {
-          "id": "maya_mentor_tier2_01",
-          "alt": "Leading a coastal field expedition through rocky terrain in hiking boots and a khaki field shirt, clipboard tucked under one arm and binoculars around her neck, waving her team forward with energetic purpose",
-          "style": "outdoor, professional, energetic",
-          "unlock_level": 11
+          "id": "maya_romance_tier4_04",
+          "alt": "Lying in a hammock strung between palm trees on a remote research island, oversized linen shirt and shell anklet, golden hour filtering through the fronds, reaching one hand lazily toward camera",
+          "unlock_level": 69,
+          "flirt_only": true
         },
         {
-          "id": "maya_mentor_tier2_02",
-          "alt": "Deep in research papers at her university desk, reading glasses on and hair in a messy clip, coral restoration data glowing on dual monitors, empty coffee cups and sticky notes crowding the surface",
-          "style": "studious, focused, warm lighting",
-          "unlock_level": 14
-        },
-        {
-          "id": "maya_mentor_tier2_03",
-          "alt": "Demonstrating proper regulator technique poolside at a dive training facility in a full wetsuit, one hand steadying a nervous student's shoulder, encouraging nod, palm trees reflecting in the still water",
-          "style": "patient, instructional, bright",
-          "unlock_level": 18
-        },
-        {
-          "id": "maya_mentor_tier2_04",
-          "alt": "Presenting a research poster at a university symposium in a crisp blazer and slacks, laser pointer in hand, gesturing at coral growth charts with passionate conviction, faculty members nodding in the audience",
-          "style": "academic, polished, driven",
-          "unlock_level": 21
-        },
-        {
-          "id": "maya_mentor_tier2_05",
-          "alt": "Hunched over a waterproof field desk on the research vessel stern in a sun hat and UV-protective long-sleeve, cataloging specimen jars with meticulous handwriting, Pacific swell rolling in the background",
-          "style": "methodical, golden afternoon, dedicated",
-          "unlock_level": 25
-        }
-      ]
-    },
-    "tier3": {
-      "unlock_level": 26,
-      "images": [
-        {
-          "id": "maya_mentor_tier3_01",
-          "alt": "Speaking at a marine conservation conference podium in a tailored charcoal suit, hands spread wide mid-point, coral reef projection filling the screen behind her, audience silhouettes rapt in the foreground",
-          "style": "professional, stage lighting, inspiring",
-          "unlock_level": 26
-        },
-        {
-          "id": "maya_mentor_tier3_02",
-          "alt": "On the research vessel bridge at dawn in a captain's windbreaker and polarized sunglasses, one hand on the helm, scanning the horizon with the quiet confidence of 200 logged dives",
-          "style": "expert, outdoor, confident",
-          "unlock_level": 32
-        },
-        {
-          "id": "maya_mentor_tier3_03",
-          "alt": "In a Monterey Bay Aquarium back-of-house corridor in scrubs and rubber gloves, carefully transferring a juvenile sea turtle into a rehabilitation tank, brow furrowed in gentle concentration",
-          "style": "compassionate, clinical, purposeful",
-          "unlock_level": 38
-        },
-        {
-          "id": "maya_mentor_tier3_04",
-          "alt": "Reviewing underwater drone footage in the vessel's cramped data room, headphones around her neck over a fleece pullover, three screens showing reef mapping data, scribbling annotations with fierce intensity",
-          "style": "technical, blue-lit, immersed",
-          "unlock_level": 44
-        },
-        {
-          "id": "maya_mentor_tier3_05",
-          "alt": "Conducting a live video call with a marine policy committee from the field station, professional blouse visible above frame, gesturing at printed satellite imagery of reef decline spread across a weathered table",
-          "style": "advocacy, natural light, urgent",
-          "unlock_level": 50
-        }
-      ]
-    },
-    "tier4": {
-      "unlock_level": 51,
-      "images": [
-        {
-          "id": "maya_mentor_tier4_01",
-          "alt": "In her research office at UC Santa Cruz, published papers framed on the wall behind her, coral specimens in glass cases, leaning back in her chair in a soft cardigan with a satisfied, reflective expression",
-          "style": "accomplished, warm, personal",
-          "unlock_level": 51
-        },
-        {
-          "id": "maya_mentor_tier4_02",
-          "alt": "On a dive boat off the Channel Islands, towel over her shoulders and wetsuit half-down, sitting knee-to-knee with a young researcher, sharing hard-won wisdom with earnest eye contact as waves lap the hull",
-          "style": "intimate, purposeful, milestone",
-          "unlock_level": 57
-        },
-        {
-          "id": "maya_mentor_tier4_03",
-          "alt": "Standing ankle-deep in a restored coral nursery she built, mask on her forehead and snorkel dangling, surveying thriving staghorn colonies with quiet pride, turquoise shallows glittering around her",
-          "style": "triumphant, crystalline, legacy",
-          "unlock_level": 63
-        },
-        {
-          "id": "maya_mentor_tier4_04",
-          "alt": "Accepting an early-career research award at a black-tie oceanography banquet, emerald cocktail dress and her ever-present dive watch, gripping the plaque with both hands, composure cracking into a tearful grin",
-          "style": "formal, emotional, pinnacle",
-          "unlock_level": 69
-        },
-        {
-          "id": "maya_mentor_tier4_05",
-          "alt": "Alone on the research vessel at midnight, field journal open on her lap, pen behind her ear, feet up on the rail in wool socks and a weathered hoodie, Pacific dark and vast, writing by the glow of a headlamp",
-          "style": "solitary, contemplative, profound",
-          "unlock_level": 75
+          "id": "maya_romance_tier4_05",
+          "alt": "Standing in ankle-deep water at a secluded cove during a rainstorm, soaked white sundress clinging to her frame, arms spread wide, head tilted back laughing with pure abandon as lightning flickers on the horizon",
+          "unlock_level": 75,
+          "flirt_only": true
         }
       ]
     }

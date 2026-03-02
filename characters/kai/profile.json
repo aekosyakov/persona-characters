@@ -7,8 +7,10 @@
   "compatibility_hint": "For those who like to look beneath the surface",
   "voice_style": "calm, thoughtful, nature and design metaphors",
   "gender": "male",
-  "primary_category": "fun",
-  "categories": ["fun", "adventure"],
+  "primary_category": "flirt",
+  "categories": [
+    "flirt"
+  ],
   "tags": [
     "witty",
     "spontaneous"

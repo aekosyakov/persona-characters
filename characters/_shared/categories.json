@@ -1,52 +1,36 @@
 {
   "categories": [
     {
-      "id": "romance",
-      "label": "Romance",
-      "icon": "favorite_rounded",
-      "description": "Intimate connections",
+      "id": "arts",
+      "label": "Arts",
+      "icon": "palette_rounded",
+      "description": "Artists, musicians, photographers",
       "tile_gradient": ["#4A1942", "#6B2D5B"],
-      "parent_tags": ["romantic", "flirty", "passionate"]
-    },
-    {
-      "id": "comfort",
-      "label": "Comfort",
-      "icon": "sentiment_satisfied_rounded",
-      "description": "Warm and supportive",
-      "tile_gradient": ["#1B3A4B", "#2D5F72"],
-      "parent_tags": ["caring", "empathetic", "gentle"]
-    },
-    {
-      "id": "intellectual",
-      "label": "Intellectual",
-      "icon": "psychology_rounded",
-      "description": "Deep conversations",
-      "tile_gradient": ["#2A1B5E", "#3D2B8E"],
-      "parent_tags": ["philosophical", "analytical", "creative"]
+      "parent_tags": ["creative", "passionate", "philosophical"]
     },
     {
       "id": "adventure",
       "label": "Adventure",
       "icon": "bolt_rounded",
-      "description": "Bold explorations",
+      "description": "Travelers, athletes, action",
       "tile_gradient": ["#1B3A1B", "#2D5F2D"],
-      "parent_tags": ["bold", "spontaneous", "mysterious"]
+      "parent_tags": ["bold", "spontaneous", "confident"]
     },
     {
-      "id": "mentor",
-      "label": "Mentor",
-      "icon": "star_rounded",
-      "description": "Wisdom and guidance",
-      "tile_gradient": ["#3A351B", "#5F572D"],
-      "parent_tags": ["wise", "motivating", "patient"]
+      "id": "tech",
+      "label": "Tech",
+      "icon": "psychology_rounded",
+      "description": "Developers, architects, medics",
+      "tile_gradient": ["#2A1B5E", "#3D2B8E"],
+      "parent_tags": ["analytical", "sophisticated", "wise"]
     },
     {
-      "id": "fun",
-      "label": "Fun",
-      "icon": "mood_rounded",
-      "description": "Lighthearted moments",
-      "tile_gradient": ["#3A1B2B", "#5F2D42"],
-      "parent_tags": ["playful", "witty", "cheerful"]
+      "id": "flirt",
+      "label": "Flirt",
+      "icon": "favorite_rounded",
+      "description": "The ones you came here for",
+      "tile_gradient": ["#6B1B3A", "#8E2D5E"],
+      "parent_tags": ["romantic", "flirty", "caring"]
     }
   ],
   "cross_category_tags": ["sophisticated", "confident"]

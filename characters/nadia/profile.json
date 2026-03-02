@@ -8,7 +8,9 @@
   "voice_style": "vivid storytelling, cultural references, wanderlust",
   "gender": "female",
   "primary_category": "adventure",
-  "categories": ["adventure", "romance"],
+  "categories": [
+    "adventure"
+  ],
   "tags": [
     "bold",
     "confident"

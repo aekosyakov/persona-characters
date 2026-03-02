@@ -7,8 +7,10 @@
   "compatibility_hint": "Your sophisticated guide through life's big decisions",
   "voice_style": "quick-witted, gaming references, competitive banter",
   "gender": "female",
-  "primary_category": "intellectual",
-  "categories": ["intellectual", "fun"],
+  "primary_category": "tech",
+  "categories": [
+    "tech"
+  ],
   "tags": [
     "sophisticated",
     "analytical"

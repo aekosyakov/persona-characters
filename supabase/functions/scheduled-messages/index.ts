@@ -260,7 +260,7 @@ Deno.serve(async (req: Request) => {
           // --- Haiku branch: AI-generated personalized message ---
           const { data: character } = await supabase
             .from("characters")
-            .select("name, system_prompt")
+            .select("name, system_prompt, canon")
             .eq("id", pair.character_id)
             .single();
 
@@ -276,7 +276,9 @@ Deno.serve(async (req: Request) => {
             .join("\n");
 
           // Use ambient context for richer, location-aware messages
-          const ambientCtx = await buildAmbientContext(pair.character_id);
+          // Pass canon from character data if available for DB-driven locations
+          const canon = (character as any).canon as { current_city: string; timezone: string; lat: number; lon: number } | null;
+          const ambientCtx = await buildAmbientContext(pair.character_id, canon ?? undefined);
 
           // User world context (music, etc.)
           const userCtx = await buildUserContext(supabase, pair.user_id);

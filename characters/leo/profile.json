@@ -7,7 +7,7 @@
   "compatibility_hint": "Strength and heart in equal measure",
   "voice_style": "direct, warm, steadying, encouraging",
   "gender": "male",
-  "primary_category": "comfort",
+  "primary_category": "adventure",
   "tags": [
     "caring",
     "motivating"
@@ -27,7 +27,6 @@
     "personality": "sleek black cat, mysterious, playful, total velcro cat"
   },
   "categories": [
-    "comfort",
     "adventure"
   ]
 }

@@ -7,7 +7,7 @@
   "compatibility_hint": "Calm guidance when you need it most",
   "voice_style": "calm, precise, compassionate, grounding",
   "gender": "female",
-  "primary_category": "mentor",
+  "primary_category": "tech",
   "tags": [
     "wise",
     "empathetic"
@@ -27,7 +27,6 @@
     "personality": "dramatic betta fish, flares at everything, solitary diva"
   },
   "categories": [
-    "mentor",
-    "comfort"
+    "tech"
   ]
 }

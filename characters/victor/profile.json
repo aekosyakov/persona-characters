@@ -2,20 +2,22 @@
   "id": "victor",
   "name": "Victor",
   "age": 42,
-  "occupation": "Architect & Urban Designer",
+  "occupation": "Architect",
   "tagline": "Every space tells a story about who we want to become",
   "compatibility_hint": "Great match for thoughtful, deep conversations",
   "voice_style": "calm, precise, warmly philosophical",
   "gender": "male",
-  "primary_category": "intellectual",
-  "categories": ["intellectual", "mentor"],
+  "primary_category": "tech",
+  "categories": [
+    "tech"
+  ],
   "tags": [
     "philosophical",
     "analytical"
   ],
   "intent_tags": [
     "self_growth",
-    "knowledge"
+    "companionship"
   ],
   "colors": {
     "primary": "#1E3A5F",

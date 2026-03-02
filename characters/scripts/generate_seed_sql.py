@@ -152,7 +152,7 @@ def _compose_system_prompt_from_v2(v2_data: dict, knowledge_facts: list[dict]) -
     rb = spf.get("relationship_blocks", {})
     if rb:
         rb_lines = []
-        for rtype in ["romantic", "friend", "mentor"]:
+        for rtype in ["flirt", "friend"]:
             if rtype in rb:
                 rb_lines.append(f"## {rtype.title()} Path\n{rb[rtype]}")
         if rb_lines:
@@ -226,7 +226,7 @@ def load_character(char_id: str) -> dict | None:
     # Load milestones from per-path files
     milestones = {}
     milestones_dir = char_dir / "milestones"
-    for path_name in ("romance", "friendship", "mentor"):
+    for path_name in ("flirt", "friendship"):
         milestone_file = milestones_dir / f"{path_name}.json"
         if milestone_file.exists():
             data = read_json_file(milestone_file)
@@ -284,6 +284,7 @@ _V2_COLUMNS = [
     "character_type", "sort_order", "available_relationship_types",
     "personality", "dna", "backstory_data", "life_details",
     "emotional_profile", "knowledge", "system_prompt_fragments", "visual_identity",
+    "canon", "domains_of_comfort",
 ]
 
 # V3 columns (from profile.json)
@@ -370,7 +371,7 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append(f"  '{sql_escape(v2.get('character_type', 'modern_realistic'))}'")  # character_type
         sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
         values.append(f"  {sort_idx}")  # sort_order
-        values.append("  ARRAY['friend','romantic','mentor']")  # available_relationship_types
+        values.append("  ARRAY['friend','flirt']")  # available_relationship_types
 
         for col in ["personality", "dna", "backstory_data", "life_details",
                      "emotional_profile"]:
@@ -392,14 +393,28 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
                 values.append(f"  {format_json_for_sql(v2[col])}")
             else:
                 values.append("  NULL")
+
+        # canon (jsonb)
+        if "canon" in v2:
+            values.append(f"  {format_json_for_sql(v2['canon'])}")
+        else:
+            values.append("  NULL")
+
+        # domains_of_comfort (jsonb)
+        if "domains_of_comfort" in v2:
+            values.append(f"  {format_json_for_sql(v2['domains_of_comfort'])}")
+        else:
+            values.append("  '[]'::jsonb")
     else:
         # V2 columns all NULL for characters without v2_data.json
         values.append("  'modern_realistic'")  # character_type
         sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
         values.append(f"  {sort_idx}")  # sort_order
-        values.append("  ARRAY['friend','romantic','mentor']")  # available_relationship_types
+        values.append("  ARRAY['friend','flirt']")  # available_relationship_types
         for _ in range(8):  # personality through visual_identity
             values.append("  NULL")
+        values.append("  NULL")  # canon
+        values.append("  '[]'::jsonb")  # domains_of_comfort
 
     # ── V3 values ──
     values.append("  false")  # is_featured

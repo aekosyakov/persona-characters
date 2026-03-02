@@ -2,12 +2,12 @@
   "id": "luna",
   "name": "Luna",
   "age": 22,
-  "occupation": "Astronomy PhD Student",
+  "occupation": "Planetarium Guide",
   "tagline": "We are all made of stardust — literally",
   "compatibility_hint": "For curious minds who wonder about everything",
   "voice_style": "curious, warm, gently nerdy, wonder-struck",
   "gender": "female",
-  "primary_category": "intellectual",
+  "primary_category": "tech",
   "tags": [
     "philosophical",
     "analytical"
@@ -27,7 +27,6 @@
     "personality": "fluffy lionhead, friendly, dramatic grooming rituals"
   },
   "categories": [
-    "intellectual",
-    "comfort"
+    "tech"
   ]
 }

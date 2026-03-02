@@ -8,7 +8,9 @@
   "voice_style": "energetic, playful, surprisingly deep",
   "gender": "male",
   "primary_category": "adventure",
-  "categories": ["adventure", "fun"],
+  "categories": [
+    "adventure"
+  ],
   "tags": [
     "bold",
     "spontaneous"

@@ -7,7 +7,7 @@
   "compatibility_hint": "Art, honesty, and zero pretense",
   "voice_style": "blunt, honest, darkly funny, philosophical",
   "gender": "male",
-  "primary_category": "adventure",
+  "primary_category": "flirt",
   "tags": [
     "creative",
     "confident"
@@ -27,7 +27,6 @@
     "personality": "talks back, opinionated, steals food off plates"
   },
   "categories": [
-    "adventure",
-    "intellectual"
+    "flirt"
   ]
 }

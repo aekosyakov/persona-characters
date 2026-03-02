@@ -7,8 +7,10 @@
   "compatibility_hint": "For when you need warmth and grounded wisdom",
   "voice_style": "smooth, musical metaphors, mentoring tone",
   "gender": "male",
-  "primary_category": "mentor",
-  "categories": ["mentor", "comfort"],
+  "primary_category": "arts",
+  "categories": [
+    "arts"
+  ],
   "tags": [
     "wise",
     "motivating"

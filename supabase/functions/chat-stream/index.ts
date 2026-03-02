@@ -3,6 +3,8 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildAmbientContext } from "../_shared/ambient_context.ts";
+import { buildUserContext } from "../_shared/user_context.ts";
+import { resolveTrackTags } from "../_shared/music_links.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -73,6 +75,8 @@ interface ChatRequest {
   character_id?: string;
   content: string;
   image_url?: string;
+  trigger?: string;
+  trigger_context?: Record<string, string>;
 }
 
 Deno.serve(async (req: Request) => {
@@ -109,10 +113,10 @@ Deno.serve(async (req: Request) => {
     const userId = user.id;
 
     // --- 2. Parse request body ---
-    const { conversation_id, character_id, content, image_url: imageUrl } =
+    const { conversation_id, character_id, content, image_url: imageUrl, trigger, trigger_context: triggerContext } =
       (await req.json()) as ChatRequest;
 
-    if ((!content || content.trim().length === 0) && !imageUrl) {
+    if ((!content || content.trim().length === 0) && !imageUrl && !trigger) {
       return new Response(JSON.stringify({ error: "Message content or image is required" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -136,6 +140,17 @@ Deno.serve(async (req: Request) => {
     const tier = profile?.subscription_tier ?? "free";
     const displayName = profile?.display_name ?? null;
     const dailyLimit = MESSAGE_LIMITS[tier] ?? 30;
+
+    // Load user's preferred music service for link resolution
+    const { data: musicIntegration } = await supabase
+      .from("user_integrations")
+      .select("integration_type")
+      .eq("user_id", userId)
+      .eq("enabled", true)
+      .in("integration_type", ["apple_music", "spotify", "youtube_music", "yandex_music"])
+      .limit(1)
+      .maybeSingle();
+    const preferredMusicService = musicIntegration?.integration_type ?? "apple_music";
 
     // --- 4. Resolve character_id early (needed for character limit check) ---
     let conversationId = conversation_id;
@@ -341,6 +356,12 @@ Deno.serve(async (req: Request) => {
       systemPrompt += "\n\n## How You Talk\n\n" + (fragments.communication_block ?? "");
       systemPrompt += "\n\n## Your Emotional World\n\n" + (fragments.emotional_block ?? "");
 
+      // Canon facts (grounding)
+      const canon = character.canon as { current_city: string; timezone: string; lat: number; lon: number; origin_city?: string; languages?: string[]; profession?: string } | null;
+      if (canon) {
+        systemPrompt += `\n\n## Canon Facts (NEVER contradict these)\n- You live in: ${canon.current_city}\n- Originally from: ${canon.origin_city ?? ""}\n- Languages: ${(canon.languages ?? []).join(", ")}\n- Profession: ${canon.profession ?? character.occupation}`;
+      }
+
       // 3. Knowledge Facts
       const knowledge = (character.knowledge ?? []) as Array<{ fact: string; category: string }>;
       if (knowledge.length > 0) {
@@ -348,6 +369,16 @@ Deno.serve(async (req: Request) => {
         for (const k of knowledge) {
           systemPrompt += `- ${k.fact}\n`;
         }
+      }
+
+      // Domains of comfort
+      const domains = (character.domains_of_comfort ?? []) as Array<{ title: string; keywords: string[] }>;
+      if (domains.length > 0) {
+        systemPrompt += "\n\n## Topics Where You Speak With Special Depth\n";
+        for (const d of domains) {
+          systemPrompt += `- ${d.title} (triggers: ${d.keywords.join(", ")})\n`;
+        }
+        systemPrompt += "When these topics come up, speak with vivid passion and detail.";
       }
 
       // 4. Relationship Context
@@ -378,9 +409,21 @@ Deno.serve(async (req: Request) => {
       systemPrompt += "\n\n## Language\n\nAlways reply in the same language the user writes in. Match their language seamlessly without commenting on it.";
 
       // Ambient world context (weather, time, season)
-      const ambientCtx = await buildAmbientContext(characterId!);
+      const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
       if (ambientCtx) {
         systemPrompt += "\n\n" + ambientCtx;
+      }
+
+      // User world context (music, etc.)
+      const userCtx = await buildUserContext(supabase, userId);
+      if (userCtx) {
+        systemPrompt += "\n\n" + userCtx;
+      }
+
+      // Track change trigger — inject brief reaction instruction
+      if (trigger === "track_changed" && triggerContext) {
+        const album = triggerContext.album ? ` (album: ${triggerContext.album})` : "";
+        systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${triggerContext.title}" by ${triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions — sometimes excited, sometimes curious, sometimes chill. Keep it SHORT. Do NOT ask follow-up questions every time.]`;
       }
 
     } else {
@@ -412,9 +455,22 @@ Deno.serve(async (req: Request) => {
         }
       }
 
-      const ambientCtx = await buildAmbientContext(characterId!);
+      const canonV1 = character.canon as { current_city: string; timezone: string; lat: number; lon: number } | null;
+      const ambientCtx = await buildAmbientContext(characterId!, canonV1 ?? undefined);
       if (ambientCtx) {
         systemPrompt += "\n\n" + ambientCtx;
+      }
+
+      // User world context (music, etc.)
+      const userCtxV1 = await buildUserContext(supabase, userId);
+      if (userCtxV1) {
+        systemPrompt += "\n\n" + userCtxV1;
+      }
+
+      // Track change trigger (V1 path)
+      if (trigger === "track_changed" && triggerContext) {
+        const album = triggerContext.album ? ` (album: ${triggerContext.album})` : "";
+        systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${triggerContext.title}" by ${triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions. Keep it SHORT.]`;
       }
     }
 
@@ -451,57 +507,71 @@ Deno.serve(async (req: Request) => {
     );
 
     // Add the new user message (with optional image for vision)
+    // For trigger messages (e.g. track_changed), skip adding a user message —
+    // the assistant reacts proactively without user input.
     let imageBase64: string | null = null;
     let mediaType = "image/jpeg";
 
-    if (imageUrl) {
-      try {
-        const imgResponse = await fetch(imageUrl, {
-          headers: { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
-          signal: AbortSignal.timeout(10000),
-        });
-        if (imgResponse.ok) {
-          const contentType = imgResponse.headers.get("content-type") ?? "";
-          const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
-          if (!ALLOWED_IMAGE_TYPES.some((t) => contentType.startsWith(t))) {
-            return new Response(
-              JSON.stringify({ error: "Unsupported file type. Send a JPEG, PNG, GIF, or WebP image." }),
-              { status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-            );
+    if (!trigger) {
+      if (imageUrl) {
+        try {
+          const imgResponse = await fetch(imageUrl, {
+            headers: { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+            signal: AbortSignal.timeout(10000),
+          });
+          if (imgResponse.ok) {
+            const contentType = imgResponse.headers.get("content-type") ?? "";
+            const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+            if (!ALLOWED_IMAGE_TYPES.some((t) => contentType.startsWith(t))) {
+              return new Response(
+                JSON.stringify({ error: "Unsupported file type. Send a JPEG, PNG, GIF, or WebP image." }),
+                { status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+              );
+            }
+            const imgBuffer = await imgResponse.arrayBuffer();
+            if (imgBuffer.byteLength > 5 * 1024 * 1024) {
+              return new Response(
+                JSON.stringify({ error: "Image too large (max 5MB)" }),
+                { status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+              );
+            }
+            // Chunked base64 encoding — spread operator blows the stack for large images
+            const bytes = new Uint8Array(imgBuffer);
+            let binary = "";
+            for (let i = 0; i < bytes.length; i += 8192) {
+              binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+            }
+            imageBase64 = btoa(binary);
+            mediaType = contentType;
+          } else {
+            console.error("Failed to fetch user image:", imgResponse.status);
           }
-          const imgBuffer = await imgResponse.arrayBuffer();
-          if (imgBuffer.byteLength > 5 * 1024 * 1024) {
-            return new Response(
-              JSON.stringify({ error: "Image too large (max 5MB)" }),
-              { status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-            );
-          }
-          // Chunked base64 encoding — spread operator blows the stack for large images
-          const bytes = new Uint8Array(imgBuffer);
-          let binary = "";
-          for (let i = 0; i < bytes.length; i += 8192) {
-            binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-          }
-          imageBase64 = btoa(binary);
-          mediaType = contentType;
-        } else {
-          console.error("Failed to fetch user image:", imgResponse.status);
+        } catch (imgErr) {
+          console.error("Error fetching user image:", imgErr);
         }
-      } catch (imgErr) {
-        console.error("Error fetching user image:", imgErr);
       }
-    }
 
-    if (imageBase64) {
-      const parts: Array<Record<string, unknown>> = [
-        { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
-      ];
-      if (content && content.trim().length > 0) {
-        parts.push({ type: "text", text: content });
+      if (imageBase64) {
+        const parts: Array<Record<string, unknown>> = [
+          { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
+        ];
+        if (content && content.trim().length > 0) {
+          parts.push({ type: "text", text: content });
+        }
+        conversationHistory.push({ role: "user", content: parts as unknown as string });
+      } else {
+        conversationHistory.push({ role: "user", content: content || "" });
       }
-      conversationHistory.push({ role: "user", content: parts as unknown as string });
-    } else {
-      conversationHistory.push({ role: "user", content: content || "" });
+    } else if (trigger === "track_changed" && triggerContext) {
+      // Trigger message — add a synthetic user message so Anthropic's
+      // alternation requirement (last message must be role:user) is satisfied.
+      // Include the track info directly so the model can't miss it.
+      // This message is NOT saved to DB.
+      const album = triggerContext.album ? ` (${triggerContext.album})` : "";
+      conversationHistory.push({
+        role: "user",
+        content: `[Now playing: "${triggerContext.title}" by ${triggerContext.artist}${album}]`,
+      });
     }
 
     // --- 12. Call Anthropic Claude API with streaming ---
@@ -605,22 +675,33 @@ Deno.serve(async (req: Request) => {
             }
           }
 
-          // --- 15. Save user + assistant messages to DB ---
-          // User message is persisted here (after successful Anthropic streaming)
-          // to prevent duplicates when the client retries after transient failures.
-          await supabase.from("messages").insert({
-            conversation_id: conversationId,
-            role: "user",
-            content: content || "[Photo]",
-            metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
-            tokens_used: 0,
-          });
+          // --- 14b. Post-process {{track:...}} tags into markdown links ---
+          // Uses Spotify search + Odesli for cross-platform links when available,
+          // falls back to Apple Music search URLs otherwise.
+          fullAssistantMessage = await resolveTrackTags(
+            fullAssistantMessage,
+            preferredMusicService
+          );
+
+          // --- 15. Save messages to DB ---
+          // For trigger messages, only save the assistant response (no user message).
+          // For normal messages, save both user + assistant.
+          if (!trigger) {
+            await supabase.from("messages").insert({
+              conversation_id: conversationId,
+              role: "user",
+              content: content || "[Photo]",
+              metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
+              tokens_used: 0,
+            });
+          }
 
           await supabase.from("messages").insert({
             conversation_id: conversationId,
             role: "assistant",
             content: fullAssistantMessage,
             tokens_used: tokensUsed,
+            metadata: trigger ? { type: "trigger", trigger } : null,
           });
 
           // Update conversation metadata
@@ -630,7 +711,7 @@ Deno.serve(async (req: Request) => {
             .eq("id", conversationId)
             .single();
 
-          const newMessageCount = (convData?.message_count ?? 0) + 2; // user + assistant
+          const newMessageCount = (convData?.message_count ?? 0) + (trigger ? 1 : 2); // trigger: assistant only; normal: user + assistant
           const prevLastMessageAt = convData?.last_message_at;
           const now = new Date();
 
@@ -646,10 +727,17 @@ Deno.serve(async (req: Request) => {
           // --- 16. Calculate XP with multi-signal system ---
           let totalXpGain = 0;
 
+          // Trigger messages get minimal XP (1 point) — no effort bonus or streaks
+          if (trigger) {
+            if (currentLevel < levelCap) {
+              totalXpGain = 1;
+            }
+          }
+
           // A. Base XP per message — front-loaded for early engagement.
           // Higher XP at lower levels so new users feel progress immediately,
           // tapering off as the quadratic level curve naturally slows things down.
-          if (currentLevel < levelCap) {
+          else if (currentLevel < levelCap) {
             const effortBonus = content.length > 100 ? 2 : 0;
             let baseXp: number;
             if (currentLevel <= 10) {
@@ -785,19 +873,21 @@ Deno.serve(async (req: Request) => {
 
             // --- Queue gallery photos unlocked at this new level ---
             if (newLevel > prevLevel) {
-              // Map DB relationship type to gallery manifest key
-              const galleryRelType = currentRelType === "friend" ? "friendship" : currentRelType;
-
               // Find images that unlock between prevLevel and newLevel.
               // Tier1 images (unlock_level=1) are always available from the
               // start — never queue them for delivery or mark as "new".
+              // Gallery is now unified — use flirt_only flag instead of relationship_type filter.
               const photoQuery = supabase
                 .from("gallery_photo_levels")
-                .select("image_id, relationship_type, unlock_level")
+                .select("image_id, relationship_type, unlock_level, flirt_only")
                 .eq("character_id", characterId)
-                .eq("relationship_type", galleryRelType)
                 .gt("unlock_level", Math.max(prevLevel, 1))
                 .lte("unlock_level", newLevel);
+
+              // If on friend path, exclude flirt-only photos
+              if (currentRelType === "friend") {
+                photoQuery.eq("flirt_only", false);
+              }
 
               const { data: newPhotos } = await photoQuery;
 
@@ -959,7 +1049,9 @@ Deno.serve(async (req: Request) => {
             ?.filter((f: any) => newLevel >= f.unlock_level && prevLevel < f.unlock_level)
             .map((f: any) => f.feature) ?? [];
 
-          // Send done event with XP, level, daily count, memory, and quest data
+          // Send done event with XP, level, daily count, memory, and quest data.
+          // Include processed_text so the client can display server-resolved
+          // music links (direct Apple Music URLs) instead of raw {{track:}} tags.
           controller.enqueue(
             encoder.encode(
               `data: ${JSON.stringify({
@@ -981,6 +1073,7 @@ Deno.serve(async (req: Request) => {
                 quest_completed: questCompleted,
                 quest_bonus_xp: questBonusXp,
                 unlocked_features: unlockedFeatures.length > 0 ? unlockedFeatures : undefined,
+                processed_text: fullAssistantMessage,
               })}\n\n`
             )
           );

@@ -7,15 +7,17 @@
   "compatibility_hint": "Great match for warm, cozy conversations",
   "voice_style": "warm, nurturing, gently self-deprecating",
   "gender": "female",
-  "primary_category": "comfort",
-  "categories": ["comfort", "romance"],
+  "primary_category": "arts",
+  "categories": [
+    "arts"
+  ],
   "tags": [
     "caring",
     "creative"
   ],
   "intent_tags": [
     "companionship",
-    "comfort"
+    "fun"
   ],
   "colors": {
     "primary": "#D97706",

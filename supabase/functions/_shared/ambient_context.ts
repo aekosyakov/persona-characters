@@ -22,10 +22,35 @@ export const CHARACTER_LOCATIONS: Record<string, CharacterLocation> = {
   sofia:  { city: "Lisbon",      country: "Portugal",  timezone: "Europe/Lisbon",    lat: 38.72, lon: -9.14 },
   maya:   { city: "Kyoto",       country: "Japan",     timezone: "Asia/Tokyo",       lat: 35.01, lon: 135.77 },
   lena:   { city: "Berlin",      country: "Germany",   timezone: "Europe/Berlin",    lat: 52.52, lon: 13.41 },
-  nadia:  { city: "Marrakech",   country: "Morocco",   timezone: "Africa/Casablanca", lat: 31.63, lon: -8.00 },
+  nadia:  { city: "Amsterdam",   country: "Netherlands", timezone: "Europe/Amsterdam", lat: 52.37, lon: 4.90 },
   marcus: { city: "New Orleans", country: "USA",       timezone: "America/Chicago",  lat: 29.95, lon: -90.07 },
   kai:    { city: "Vancouver",   country: "Canada",    timezone: "America/Vancouver", lat: 49.28, lon: -123.12 },
 };
+
+/** Optional canon data from DB — overrides CHARACTER_LOCATIONS when provided. */
+export interface CanonLocation {
+  current_city: string;
+  timezone: string;
+  lat: number;
+  lon: number;
+}
+
+/** Resolve a CharacterLocation from canon data or hardcoded fallback. */
+function resolveLocation(
+  characterId: string,
+  canon?: CanonLocation,
+): CharacterLocation | undefined {
+  if (canon) {
+    return {
+      city: canon.current_city,
+      country: "",
+      timezone: canon.timezone,
+      lat: canon.lat,
+      lon: canon.lon,
+    };
+  }
+  return CHARACTER_LOCATIONS[characterId];
+}
 
 // ---------------------------------------------------------------------------
 // 1b. Weather fetching (OpenWeather API) with in-memory cache (1h TTL)
@@ -45,21 +70,26 @@ interface CacheEntry {
 const weatherCache = new Map<string, CacheEntry>();
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
-export async function getWeather(characterId: string): Promise<WeatherData | null> {
-  const location = CHARACTER_LOCATIONS[characterId];
-  if (!location) return null;
+export async function getWeather(
+  characterId: string,
+  coords?: { lat: number; lon: number },
+): Promise<WeatherData | null> {
+  const lat = coords?.lat ?? CHARACTER_LOCATIONS[characterId]?.lat;
+  const lon = coords?.lon ?? CHARACTER_LOCATIONS[characterId]?.lon;
+  if (lat == null || lon == null) return null;
 
   const apiKey = Deno.env.get("OPENWEATHER_API_KEY");
   if (!apiKey) return null;
 
-  // Check cache
-  const cached = weatherCache.get(characterId);
+  // Cache key includes coords so canon-overridden locations get their own entry
+  const cacheKey = `${characterId}:${lat},${lon}`;
+  const cached = weatherCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
     return cached.data;
   }
 
   try {
-    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${location.lat}&lon=${location.lon}&appid=${apiKey}&units=metric`;
+    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
     const response = await fetch(url);
     if (!response.ok) {
       console.error(`OpenWeather API error for ${characterId}: ${response.status}`);
@@ -73,7 +103,7 @@ export async function getWeather(characterId: string): Promise<WeatherData | nul
       icon: json.weather?.[0]?.icon ?? "",
     };
 
-    weatherCache.set(characterId, { data, expiresAt: Date.now() + CACHE_TTL_MS });
+    weatherCache.set(cacheKey, { data, expiresAt: Date.now() + CACHE_TTL_MS });
     return data;
   } catch (err) {
     console.error(`Weather fetch failed for ${characterId}:`, err);
@@ -226,9 +256,12 @@ function getNearestHoliday(characterId: string, month: number, day: number): str
   return `${nearest.name} (${shortMonth} ${nearest.day})`;
 }
 
-export function getCalendarContext(characterId: string): CalendarContext {
-  const location = CHARACTER_LOCATIONS[characterId];
-  if (!location) {
+export function getCalendarContext(
+  characterId: string,
+  timezone?: string,
+): CalendarContext {
+  const tz = timezone ?? CHARACTER_LOCATIONS[characterId]?.timezone;
+  if (!tz) {
     // Fallback to UTC
     const now = new Date();
     return {
@@ -240,7 +273,7 @@ export function getCalendarContext(characterId: string): CalendarContext {
     };
   }
 
-  const { year: _year, month, day, hour, weekday } = getLocalParts(location.timezone);
+  const { year: _year, month, day, hour, weekday } = getLocalParts(tz);
 
   return {
     dayOfWeek: DAY_NAMES[weekday],
@@ -255,12 +288,15 @@ export function getCalendarContext(characterId: string): CalendarContext {
 // 1d. Build ambient context string (for system prompt injection)
 // ---------------------------------------------------------------------------
 
-export async function buildAmbientContext(characterId: string): Promise<string> {
-  const location = CHARACTER_LOCATIONS[characterId];
+export async function buildAmbientContext(
+  characterId: string,
+  canon?: CanonLocation,
+): Promise<string> {
+  const location = resolveLocation(characterId, canon);
   if (!location) return "";
 
-  const calendar = getCalendarContext(characterId);
-  const weather = await getWeather(characterId);
+  const calendar = getCalendarContext(characterId, location.timezone);
+  const weather = await getWeather(characterId, { lat: location.lat, lon: location.lon });
 
   let ctx = `[Context: It's ${calendar.dayOfWeek} ${calendar.timeOfDay} in ${location.city}.`;
 
@@ -283,12 +319,15 @@ export async function buildAmbientContext(characterId: string): Promise<string> 
 // 1e. Build character status line (for character cards on home/browse screens)
 // ---------------------------------------------------------------------------
 
-export async function buildCharacterStatus(characterId: string): Promise<string> {
-  const location = CHARACTER_LOCATIONS[characterId];
+export async function buildCharacterStatus(
+  characterId: string,
+  canon?: CanonLocation,
+): Promise<string> {
+  const location = resolveLocation(characterId, canon);
   if (!location) return "";
 
-  const calendar = getCalendarContext(characterId);
-  const weather = await getWeather(characterId);
+  const calendar = getCalendarContext(characterId, location.timezone);
+  const weather = await getWeather(characterId, { lat: location.lat, lon: location.lon });
 
   if (weather) {
     // "Rainy evening in Lisbon" / "Sunny morning in Kyoto"

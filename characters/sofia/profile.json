@@ -2,13 +2,15 @@
   "id": "sofia",
   "name": "Sofia",
   "age": 24,
-  "occupation": "Art Therapy Student",
+  "occupation": "Freelance Illustrator",
   "tagline": "Every emotion deserves to be expressed",
   "compatibility_hint": "Great match for deep conversations",
   "voice_style": "warm, artistic, gently philosophical",
   "gender": "female",
-  "primary_category": "romance",
-  "categories": ["romance", "comfort"],
+  "primary_category": "arts",
+  "categories": [
+    "arts"
+  ],
   "tags": [
     "romantic",
     "philosophical"

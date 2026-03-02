@@ -47,7 +47,7 @@ PROFILE_REQUIRED_KEYS = {
 }
 
 PROFILE_VALID_GENDERS = {"female", "male"}
-PROFILE_VALID_CATEGORIES = {"romance", "comfort", "intellectual", "adventure", "fun", "mentor"}
+PROFILE_VALID_CATEGORIES = {"arts", "adventure", "tech", "flirt"}
 PROFILE_VALID_TAGS = {
     "romantic", "flirty", "passionate", "caring", "empathetic", "gentle",
     "philosophical", "analytical", "creative", "bold", "spontaneous", "mysterious",
@@ -56,7 +56,7 @@ PROFILE_VALID_TAGS = {
 }
 PROFILE_VALID_INTENTS = {"self_growth", "companionship", "romance", "fun"}
 
-MILESTONE_PATHS = {"romance", "friendship", "mentor"}
+MILESTONE_PATHS = {"flirt", "friendship"}
 
 
 def validate_characters(character_ids: list[str], verbose: bool = False) -> list[str]:
@@ -211,7 +211,7 @@ def validate_characters(character_ids: list[str], verbose: bool = False) -> list
                         if key not in spf:
                             errors.append(f"[{char_id}] v2_data.json system_prompt_fragments missing: {key}")
                     if "relationship_blocks" in spf:
-                        for rtype in ["romantic", "friend", "mentor"]:
+                        for rtype in ["flirt", "friend"]:
                             if rtype not in spf["relationship_blocks"]:
                                 errors.append(f"[{char_id}] v2_data.json relationship_blocks missing: {rtype}")
 
@@ -221,6 +221,13 @@ def validate_characters(character_ids: list[str], verbose: bool = False) -> list
                     for key in ["paywall_sad", "level_up_happy", "event_memory_unlock", "event_diary_unlock", "event_anniversary"]:
                         if key not in ip:
                             errors.append(f"[{char_id}] v2_data.json visual_identity.image_prompts missing: {key}")
+
+                # Validate canon
+                if "canon" in v2:
+                    canon = v2["canon"]
+                    for key in ["origin_city", "current_city", "timezone", "lat", "lon", "languages", "profession"]:
+                        if key not in canon:
+                            errors.append(f"[{char_id}] v2_data.json canon missing: {key}")
 
             except json.JSONDecodeError as e:
                 errors.append(f"[{char_id}] v2_data.json invalid JSON: {e}")
@@ -316,7 +323,7 @@ def compose_system_prompt(v2_data: dict, knowledge_facts: list[dict]) -> str:
     rb = spf.get("relationship_blocks", {})
     if rb:
         rb_lines = []
-        for rtype in ["romantic", "friend", "mentor"]:
+        for rtype in ["flirt", "friend"]:
             if rtype in rb:
                 rb_lines.append(f"## {rtype.title()} Path\n{rb[rtype]}")
         if rb_lines:
