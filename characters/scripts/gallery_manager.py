@@ -39,6 +39,8 @@ SPECIAL_ROLES = [
     "event_diary_unlock",
     "event_memory_unlock",
     "event_anniversary",
+    "event_secret_unlock",
+    "event_music_access",
 ]
 
 # --- Deploy infrastructure ---
@@ -257,6 +259,29 @@ def discover_all_characters():
     return chars
 
 
+CATEGORIES_JSON = CHARACTERS_DIR / "_shared" / "categories.json"
+CATEGORY_IMAGES_DIR = CHARACTERS_DIR / "_shared" / "images" / "categories"
+
+
+def discover_categories():
+    """Load categories from _shared/categories.json and check which images exist."""
+    if not CATEGORIES_JSON.exists():
+        return []
+    data = json.loads(CATEGORIES_JSON.read_text())
+    cats = data.get("categories", [])
+    result = []
+    for cat in cats:
+        cat_id = cat["id"]
+        img_path = CATEGORY_IMAGES_DIR / f"{cat_id}.jpg"
+        result.append({
+            "id": cat_id,
+            "label": cat.get("label", cat_id.title()),
+            "tile_gradient": cat.get("tile_gradient", ["#333", "#555"]),
+            "has_image": img_path.exists(),
+        })
+    return result
+
+
 HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -318,6 +343,19 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .special-card .btn-clear { width: 100%; padding: 4px; border: none; background: rgba(239,68,68,0.3); color: #ef4444; font-size: 11px; cursor: pointer; }
   .special-card .btn-clear:hover { background: rgba(239,68,68,0.5); }
   .special-card.drag-over { border-color: #A78BFA; box-shadow: 0 0 12px rgba(167,139,250,0.4); }
+
+  .category-section { margin-bottom: 24px; padding: 16px; background: #111118; border-radius: 12px; border: 1px solid #2a2a3e; }
+  .category-header { font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .category-header .badge { font-size: 11px; background: #333; padding: 2px 8px; border-radius: 10px; color: #888; }
+  .category-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .category-card { width: 150px; border-radius: 8px; overflow: hidden; border: 2px solid #2a2a3e; transition: all 0.2s; }
+  .category-card:hover { border-color: #555; }
+  .category-card .cat-preview { width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 13px; font-weight: 600; }
+  .category-card img { width: 150px; height: 150px; object-fit: cover; display: block; }
+  .category-card .cat-label { padding: 6px 8px; font-size: 11px; color: #888; background: #1a1a2e; text-align: center; }
+  .category-card .btn-clear { width: 100%; padding: 4px; border: none; background: rgba(239,68,68,0.3); color: #ef4444; font-size: 11px; cursor: pointer; }
+  .category-card .btn-clear:hover { background: rgba(239,68,68,0.5); }
+  .category-card.drag-over { border-color: #A78BFA; box-shadow: 0 0 12px rgba(167,139,250,0.4); }
 
   .toast { position: fixed; bottom: 24px; right: 24px; background: #22c55e; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; }
   .toast.show { opacity: 1; }
@@ -430,6 +468,7 @@ let currentPath = null;
 let dirty = {};
 let dragData = null;
 let assignTarget = null;
+let categories = [];
 
 async function autoSaveIfDirty() {
   if (Object.keys(dirty).length > 0) {
@@ -448,8 +487,12 @@ async function autoSaveIfDirty() {
 }
 
 async function init() {
-  const resp = await fetch('/api/characters');
-  characters = await resp.json();
+  const [charResp, catResp] = await Promise.all([
+    fetch('/api/characters'),
+    fetch('/api/categories'),
+  ]);
+  characters = await charResp.json();
+  categories = await catResp.json();
   renderCharBar();
   if (characters.length > 0) {
     const withImages = characters.find(c => c.image_count > 0);
@@ -505,7 +548,7 @@ function renderGallery() {
 
   // Special images section
   html += `<div class="special-section"><div class="special-header">Special Images</div><div class="special-grid">`;
-  const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary'];
+  const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary', 'event_secret_unlock', 'event_music_access'];
   for (const role of roles) {
     const hasImg = char.specials[role];
     const label = role.replace(/_/g, ' ');
@@ -520,6 +563,24 @@ function renderGallery() {
     html += `<div class="role-name">${label}</div></div>`;
   }
   html += `</div></div>`;
+
+  // Category images section (global)
+  if (categories.length > 0) {
+    html += `<div class="category-section"><div class="category-header">Category Images <span class="badge">Global</span></div><div class="category-grid">`;
+    for (const cat of categories) {
+      const grad = cat.tile_gradient || ['#333', '#555'];
+      html += `<div class="category-card" ondragover="onCategoryDragOver(event)" ondragleave="onCategoryDragLeave(event)" ondrop="onCategoryDrop(event, '${cat.id}')">`;
+      if (cat.has_image) {
+        const catSrc = `/category-image/${cat.id}.jpg?t=${Date.now()}`;
+        html += `<img src="${catSrc}" style="cursor:pointer" onclick="openLightboxSrc('${catSrc}', '${cat.label}')">`;
+        html += `<button class="btn-clear" onclick="clearCategoryImage('${cat.id}')">Remove</button>`;
+      } else {
+        html += `<div class="cat-preview" style="background: linear-gradient(135deg, ${grad[0]}, ${grad[1]})">${cat.label}</div>`;
+      }
+      html += `<div class="cat-label">${cat.label}</div></div>`;
+    }
+    html += `</div></div>`;
+  }
 
   // Path tabs
   const paths = Object.keys(manifest);
@@ -694,6 +755,54 @@ async function onSpecialDrop(e, role) {
   }
 }
 
+// Drag & drop onto category images
+function onCategoryDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  e.currentTarget.classList.add('drag-over');
+}
+function onCategoryDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+async function onCategoryDrop(e, categoryId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!dragData) return;
+  const manifest = manifests[currentChar];
+  const img = manifest[dragData.path][dragData.tier].images[dragData.idx];
+  const src = `/gallery/${currentChar}/${img.id}.jpg`;
+  const resp = await fetch('/api/assign-category-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ category_id: categoryId, source: `${currentChar}/images/gallery/${img.id}.jpg` }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast(`Assigned ${img.id} as ${categoryId} category image`);
+    const cat = categories.find(c => c.id === categoryId);
+    if (cat) cat.has_image = true;
+    renderGallery();
+  } else {
+    toast(result.error || 'Failed', true);
+  }
+}
+
+async function clearCategoryImage(categoryId) {
+  if (!confirm(`Remove ${categoryId} category image?`)) return;
+  const resp = await fetch('/api/clear-category-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ category_id: categoryId }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast(`Removed ${categoryId} category image`);
+    const cat = categories.find(c => c.id === categoryId);
+    if (cat) cat.has_image = false;
+    renderGallery();
+  }
+}
+
 function deleteImage(path, tier, idx) {
   const manifest = manifests[currentChar];
   const img = manifest[path][tier].images[idx];
@@ -713,7 +822,7 @@ function openAssignModal(path, tier, idx) {
   assignTarget = { path, tier, idx };
   const modal = document.getElementById('modal');
   const list = document.getElementById('roleList');
-  const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary'];
+  const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary', 'event_secret_unlock', 'event_music_access'];
   list.innerHTML = roles.map(r => `
     <div class="role-option" onclick="assignSpecial('${r}')">${r.replace(/_/g, ' ')}</div>
   `).join('');
@@ -1483,6 +1592,10 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._handle_list_edge_functions()
         elif path == "/api/characters":
             self._json_response(discover_characters())
+        elif path == "/api/categories":
+            self._json_response(discover_categories())
+        elif path.startswith("/category-image/"):
+            self._serve_category_image(path)
         elif path == "/api/text-characters":
             self._json_response(discover_all_characters())
         elif path.startswith("/api/text-data/"):
@@ -1536,6 +1649,10 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._handle_assign_special(body)
         elif path == "/api/clear-special":
             self._handle_clear_special(body)
+        elif path == "/api/assign-category-image":
+            self._handle_assign_category_image(body)
+        elif path == "/api/clear-category-image":
+            self._handle_clear_category_image(body)
         elif path == "/api/deploy/data":
             self._handle_deploy_start("Character Data", _run_deploy_data)
         elif path == "/api/deploy/images":
@@ -1691,6 +1808,56 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         if path.exists():
             path.unlink()
         print(f"  Cleared {role} for {char_id}")
+        self._json_response({"ok": True})
+
+    def _serve_category_image(self, url_path):
+        """Serve category image from _shared/images/categories/{id}.jpg."""
+        parts = url_path.strip("/").split("/")
+        if len(parts) < 2:
+            self._not_found()
+            return
+        filename = parts[1].split("?")[0]  # strip query params
+        file_path = CATEGORY_IMAGES_DIR / filename
+        if not file_path.exists():
+            self._not_found()
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "image/jpeg")
+        self.send_header("Cache-Control", "max-age=3600")
+        self.end_headers()
+        self.wfile.write(file_path.read_bytes())
+
+    def _handle_assign_category_image(self, body):
+        category_id = body.get("category_id")
+        source = body.get("source")
+        if not category_id or not source:
+            self._json_response({"error": "missing category_id or source"}, 400)
+            return
+        # Validate category_id exists
+        cats = discover_categories()
+        valid_ids = [c["id"] for c in cats]
+        if category_id not in valid_ids:
+            self._json_response({"error": f"invalid category: {category_id}"}, 400)
+            return
+        src_path = CHARACTERS_DIR / source
+        if not src_path.exists():
+            self._json_response({"error": f"source image not found: {source}"}, 404)
+            return
+        CATEGORY_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+        dest = CATEGORY_IMAGES_DIR / f"{category_id}.jpg"
+        shutil.copy2(src_path, dest)
+        print(f"  Assigned category image for {category_id} from {source}")
+        self._json_response({"ok": True})
+
+    def _handle_clear_category_image(self, body):
+        category_id = body.get("category_id")
+        if not category_id:
+            self._json_response({"error": "missing category_id"}, 400)
+            return
+        path = CATEGORY_IMAGES_DIR / f"{category_id}.jpg"
+        if path.exists():
+            path.unlink()
+        print(f"  Cleared category image for {category_id}")
         self._json_response({"ok": True})
 
     def _handle_add_images(self):

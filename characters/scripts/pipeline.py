@@ -381,6 +381,8 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
         "event_diary_unlock.jpg": f"{cid}/event_diary_unlock.jpg",
         "event_memory_unlock.jpg": f"{cid}/event_memory_unlock.jpg",
         "event_anniversary.jpg": f"{cid}/event_anniversary.jpg",
+        "event_secret_unlock.jpg": f"{cid}/event_secret_unlock.jpg",
+        "event_music_access.jpg": f"{cid}/event_music_access.jpg",
     }
     for local_name, remote_path in public_images.items():
         local_path = special_dir / local_name

@@ -60,6 +60,8 @@ EVENT_IMAGE_TYPES = [
     "event_diary_unlock",
     "event_memory_unlock",
     "event_anniversary",
+    "event_secret_unlock",
+    "event_music_access",
 ]
 
 # Scene context appended to v2_data prompts to ensure distinct, expressive results
@@ -90,6 +92,16 @@ EVENT_SCENE_CONTEXT = {
         "In a warmly decorated setting with soft fairy lights and sparkles. "
         "Holding or presenting a small meaningful gift, genuine warm smile. "
         "Celebratory but intimate mood, rich warm tones, golden hour lighting."
+    ),
+    "event_secret_unlock": (
+        "Intimate mysterious scene, leaning in close as if sharing a secret. "
+        "Mischievous smile, playful knowing eyes, one finger near lips. "
+        "Moody dramatic lighting, deep shadows, warm amber and purple tones."
+    ),
+    "event_music_access": (
+        "Wearing stylish headphones or earbuds, vibing to music with eyes half-closed. "
+        "Colorful sound waves and musical notes flowing around them. "
+        "Neon lighting, vibrant pink and blue glow, energetic rhythm feel."
     ),
 }
 
