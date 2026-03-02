@@ -5,33 +5,64 @@
       "label": "Arts",
       "icon": "palette_rounded",
       "description": "Artists, musicians, photographers",
-      "tile_gradient": ["#4A1942", "#6B2D5B"],
-      "parent_tags": ["creative", "passionate", "philosophical"]
+      "tile_gradient": [
+        "#4A1942",
+        "#6B2D5B"
+      ],
+      "parent_tags": [
+        "creative",
+        "passionate",
+        "philosophical"
+      ]
     },
     {
       "id": "adventure",
       "label": "Adventure",
       "icon": "bolt_rounded",
       "description": "Travelers, athletes, action",
-      "tile_gradient": ["#1B3A1B", "#2D5F2D"],
-      "parent_tags": ["bold", "spontaneous", "confident"]
+      "tile_gradient": [
+        "#1B3A1B",
+        "#2D5F2D"
+      ],
+      "parent_tags": [
+        "bold",
+        "spontaneous",
+        "confident"
+      ]
     },
     {
       "id": "tech",
       "label": "Tech",
       "icon": "psychology_rounded",
       "description": "Developers, architects, medics",
-      "tile_gradient": ["#2A1B5E", "#3D2B8E"],
-      "parent_tags": ["analytical", "sophisticated", "wise"]
+      "tile_gradient": [
+        "#2A1B5E",
+        "#3D2B8E"
+      ],
+      "parent_tags": [
+        "analytical",
+        "sophisticated",
+        "wise"
+      ]
     },
     {
       "id": "flirt",
       "label": "Flirt",
       "icon": "favorite_rounded",
       "description": "The ones you came here for",
-      "tile_gradient": ["#6B1B3A", "#8E2D5E"],
-      "parent_tags": ["romantic", "flirty", "caring"]
+      "tile_gradient": [
+        "#6B1B3A",
+        "#8E2D5E"
+      ],
+      "parent_tags": [
+        "romantic",
+        "flirty",
+        "caring"
+      ]
     }
   ],
-  "cross_category_tags": ["sophisticated", "confident"]
+  "cross_category_tags": [
+    "sophisticated",
+    "confident"
+  ]
 }
