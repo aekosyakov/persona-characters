@@ -5,6 +5,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildAmbientContext } from "../_shared/ambient_context.ts";
+import { buildUserContext } from "../_shared/user_context.ts";
 import { sendPush } from "../_shared/fcm.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -163,7 +164,6 @@ Deno.serve(async (req: Request) => {
       const now = Date.now();
       const TWO_HOURS = 2 * 60 * 60 * 1000;
       const SIX_HOURS = 6 * 60 * 60 * 1000;
-      const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
 
       for (const row of rawPairs) {
         const profile = row.profiles as Record<string, unknown>;
@@ -172,10 +172,10 @@ Deno.serve(async (req: Request) => {
         // Must have at least 2 messages (one exchange)
         if ((conv.message_count as number) < 2) continue;
 
-        // last_spontaneous_at must be >24h ago or null
+        // last_spontaneous_at must be >6h ago or null
         if (conv.last_spontaneous_at) {
           const spontaneousAge = now - new Date(conv.last_spontaneous_at as string).getTime();
-          if (spontaneousAge < TWENTY_FOUR_HOURS) continue;
+          if (spontaneousAge < SIX_HOURS) continue;
         }
 
         // last_message_at must be >2h ago or null (avoid interrupting active chats)
@@ -278,6 +278,9 @@ Deno.serve(async (req: Request) => {
           // Use ambient context for richer, location-aware messages
           const ambientCtx = await buildAmbientContext(pair.character_id);
 
+          // User world context (music, etc.)
+          const userCtx = await buildUserContext(supabase, pair.user_id);
+
           const timeContext =
             timeOfDay === "morning"
               ? "It's morning for the user."
@@ -291,11 +294,11 @@ Deno.serve(async (req: Request) => {
 ${charContext}
 
 ${timeContext}
-${ambientCtx ? `\n${ambientCtx}\n` : ""}
+${ambientCtx ? `\n${ambientCtx}\n` : ""}${userCtx ? `\n${userCtx}\n` : ""}
 Things you know about ${userName}:
 ${memorySummary}
 
-Write a short (1-2 sentence) spontaneous message from ${character.name} to ${userName}. As if you were thinking of them and decided to text them. Reference a memory naturally. You may also reference your current surroundings (weather, time of day in your city) if it fits. Keep it casual, warm, like texting a close friend. Max 1 emoji. Do NOT use quotation marks around your message. Just write the message directly.`;
+Write a short (1-2 sentence) spontaneous message from ${character.name} to ${userName}. As if you were thinking of them and decided to text them. Reference a memory naturally. You may also reference your current surroundings (weather, time of day in your city) or what they're listening to if it fits. Keep it casual, warm, like texting a close friend. Max 1 emoji. Do NOT use quotation marks around your message. Just write the message directly.`;
 
           const anthropicResponse = await fetch(
             "https://api.anthropic.com/v1/messages",
@@ -572,10 +575,13 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
         // Ambient context for location-aware reminder messages
         const reminderAmbientCtx = await buildAmbientContext(reminder.character_id);
 
+        // User world context (music, etc.)
+        const reminderUserCtx = await buildUserContext(supabase, reminder.user_id);
+
         // Generate reminder message via Haiku
         const reminderPrompt = `You are ${character.name}. Here is your personality context:
 ${charContext}
-${reminderAmbientCtx ? `\n${reminderAmbientCtx}\n` : ""}
+${reminderAmbientCtx ? `\n${reminderAmbientCtx}\n` : ""}${reminderUserCtx ? `\n${reminderUserCtx}\n` : ""}
 You remembered something about ${userName}: "${reminder.content}"
 
 Write a short (1-2 sentences) message to ${userName} naturally referencing this remembered detail. As if you just thought of it and texted them. Keep it casual and warm, like a close friend. Max 1 emoji. Do NOT use quotation marks around your message.`;
