@@ -391,6 +391,9 @@ verify_jwt = false
 [functions.deliver-photos]
 verify_jwt = false
 
+[functions.get-music-opinion]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 

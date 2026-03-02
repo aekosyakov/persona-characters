@@ -1,0 +1,191 @@
+// supabase/functions/get-music-opinion/index.ts
+// Returns a character's opinion about the user's current track + similar track suggestions.
+// Single Haiku call, structured JSON output.
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+interface OpinionRequest {
+  characterId: string;
+  trackTitle: string;
+  trackArtist: string;
+  trackAlbum?: string;
+}
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
+function errorResponse(error: string, status: number): Response {
+  return jsonResponse({ error }, status);
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    // --- 1. JWT verification ---
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return errorResponse("Missing authorization header", 401);
+    }
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const token = authHeader.replace("Bearer ", "");
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser(token);
+
+    if (authError || !user) {
+      return errorResponse("Invalid or expired token", 401);
+    }
+
+    // --- 2. Parse request ---
+    const body = (await req.json()) as OpinionRequest;
+    const { characterId, trackTitle, trackArtist, trackAlbum } = body;
+
+    if (!characterId || !trackTitle || !trackArtist) {
+      return errorResponse(
+        "characterId, trackTitle, and trackArtist are required",
+        400
+      );
+    }
+
+    // --- 3. Load character data ---
+    const { data: character, error: charError } = await supabase
+      .from("characters")
+      .select("name, occupation, voice_style, personality")
+      .eq("id", characterId)
+      .single();
+
+    if (charError || !character) {
+      return errorResponse("Character not found", 404);
+    }
+
+    const personalityTraits =
+      (character.personality as { core_traits?: string[] } | null)
+        ?.core_traits ?? [];
+
+    // --- 4. Call Haiku ---
+    const trackDesc = trackAlbum
+      ? `"${trackTitle}" by ${trackArtist} (album: ${trackAlbum})`
+      : `"${trackTitle}" by ${trackArtist}`;
+
+    const systemPrompt = `You are ${character.name}, a ${character.occupation ?? "creative person"}.
+Voice: ${character.voice_style ?? "casual and warm"}. Traits: ${personalityTraits.join(", ") || "friendly"}.
+
+Track: ${trackDesc}
+
+Return valid JSON only. No markdown.
+
+{
+  "opinion": "Your take on this track — 1 sentence max, ~15 words. Talk about the artist, their era/genre/vibe, or what makes them stand out. Be specific, not generic. No filler like 'oh nice choice'. Stay in character. No emojis.",
+  "similar": [
+    {"title": "...", "artist": "..."},
+    {"title": "...", "artist": "..."},
+    {"title": "...", "artist": "..."},
+    {"title": "...", "artist": "..."},
+    {"title": "...", "artist": "..."}
+  ]
+}
+
+"similar" = 5 tracks the user would like based on this track. Same vibe/genre/era, different artists preferred. Real tracks only.`;
+
+    console.log(
+      `[get-music-opinion] char=${characterId} track="${trackTitle}" by "${trackArtist}"`
+    );
+
+    const anthropicResponse = await fetch(
+      "https://api.anthropic.com/v1/messages",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: "claude-haiku-4-5-20251001",
+          max_tokens: 400,
+          messages: [
+            {
+              role: "user",
+              content: "React to this track and suggest similar ones.",
+            },
+          ],
+          system: systemPrompt,
+        }),
+      }
+    );
+
+    if (!anthropicResponse.ok) {
+      const errBody = await anthropicResponse.text();
+      console.error("[get-music-opinion] Anthropic API error:", errBody);
+      return errorResponse("AI service error", 502);
+    }
+
+    const anthropicData = await anthropicResponse.json();
+    const rawText = anthropicData.content?.[0]?.text?.trim() ?? "{}";
+
+    // --- 5. Parse JSON response ---
+    let parsed: { opinion?: string; similar?: { title: string; artist: string }[] };
+    try {
+      const cleaned = rawText
+        .replace(/```json?\n?/g, "")
+        .replace(/```\n?/g, "")
+        .trim();
+      parsed = JSON.parse(cleaned);
+    } catch (parseError) {
+      console.error("[get-music-opinion] JSON parse failed:", parseError, "Raw:", rawText);
+      // Fallback: treat entire response as opinion text
+      parsed = { opinion: rawText.slice(0, 100), similar: [] };
+    }
+
+    const opinion = typeof parsed.opinion === "string"
+      ? parsed.opinion.slice(0, 150)
+      : "";
+
+    const similar = Array.isArray(parsed.similar)
+      ? parsed.similar
+          .filter((s) => s && typeof s.title === "string" && typeof s.artist === "string")
+          .slice(0, 5)
+          .map((s) => ({
+            title: String(s.title).slice(0, 100),
+            artist: String(s.artist).slice(0, 100),
+          }))
+      : [];
+
+    if (!opinion) {
+      return errorResponse("Empty AI response", 502);
+    }
+
+    console.log(
+      `[get-music-opinion] Success: opinion=${opinion.length}ch, similar=${similar.length}`
+    );
+
+    return jsonResponse({
+      opinion,
+      similar,
+      characterName: character.name,
+    });
+  } catch (err) {
+    console.error("[get-music-opinion] Unhandled error:", err);
+    return errorResponse("Internal server error", 500);
+  }
+});
