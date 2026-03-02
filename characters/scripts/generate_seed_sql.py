@@ -224,16 +224,19 @@ def load_character(char_id: str) -> dict | None:
         scenarios.append({k: v for k, v in s.items() if k != "emoji"})
 
     # Load milestones from per-path files
+    # Map file names to DB relationship_type keys (app uses "friend"/"romantic")
+    _MILESTONE_FILE_TO_DB_KEY = {"flirt": "romantic", "friendship": "friend"}
     milestones = {}
     milestones_dir = char_dir / "milestones"
     for path_name in ("flirt", "friendship"):
         milestone_file = milestones_dir / f"{path_name}.json"
         if milestone_file.exists():
             data = read_json_file(milestone_file)
+            db_key = _MILESTONE_FILE_TO_DB_KEY[path_name]
             if isinstance(data, dict) and "milestones" in data:
-                milestones[path_name] = data["milestones"]
+                milestones[db_key] = data["milestones"]
             elif isinstance(data, list):
-                milestones[path_name] = data
+                milestones[db_key] = data
             else:
                 print(f"Warning: unexpected milestones format in {milestone_file}", file=sys.stderr)
 
@@ -262,6 +265,47 @@ def load_character(char_id: str) -> dict | None:
         "secrets": secrets,
         "v2_data": v2_data,
     }
+
+
+def _split_gallery_manifest(manifest):
+    """Convert unified {"gallery": {tier: {images}}} to split {"friendship": ..., "flirt": ...} for DB.
+
+    The Flutter app expects relationship-type keys at the top level, not "gallery".
+    Split images by flirt_only flag into separate paths.
+    """
+    if "gallery" not in manifest:
+        return manifest  # Already in old format or unknown format
+
+    gallery = manifest["gallery"]
+    friendship = {}
+    flirt = {}
+
+    for tier_key, tier_data in gallery.items():
+        images = tier_data.get("images", [])
+        unlock_level = tier_data.get("unlock_level", 1)
+
+        friend_images = []
+        flirt_images = []
+        for img in images:
+            # Strip flirt_only from the image object for DB (app doesn't expect it)
+            img_clean = {k: v for k, v in img.items() if k != "flirt_only"}
+            if img.get("flirt_only", False):
+                flirt_images.append(img_clean)
+            else:
+                friend_images.append(img_clean)
+
+        if friend_images:
+            friendship[tier_key] = {"unlock_level": unlock_level, "images": friend_images}
+        if flirt_images:
+            flirt[tier_key] = {"unlock_level": unlock_level, "images": flirt_images}
+
+    result = {}
+    if friendship:
+        result["friendship"] = friendship
+    if flirt:
+        # Use "romance" key for app compatibility (Flutter app expects "romance", not "flirt")
+        result["romance"] = flirt
+    return result
 
 
 def _load_character_order():
@@ -359,9 +403,10 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
     # Knowledge facts (jsonb)
     values.append(f"  {format_json_for_sql(char_data['knowledge_facts'])}")
 
-    # Gallery manifest (jsonb)
+    # Gallery manifest (jsonb) — convert unified "gallery" format to split format for app
     gallery_manifest = char_data.get("gallery_manifest")
     if gallery_manifest:
+        gallery_manifest = _split_gallery_manifest(gallery_manifest)
         values.append(f"  {format_json_for_sql(gallery_manifest)}")
     else:
         values.append("  NULL")
@@ -371,7 +416,7 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append(f"  '{sql_escape(v2.get('character_type', 'modern_realistic'))}'")  # character_type
         sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
         values.append(f"  {sort_idx}")  # sort_order
-        values.append("  ARRAY['friend','flirt']")  # available_relationship_types
+        values.append("  ARRAY['friend','romantic']")  # available_relationship_types
 
         for col in ["personality", "dna", "backstory_data", "life_details",
                      "emotional_profile"]:
@@ -388,11 +433,20 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         else:
             values.append("  '[]'::jsonb")
 
-        for col in ["system_prompt_fragments", "visual_identity"]:
-            if col in v2:
-                values.append(f"  {format_json_for_sql(v2[col])}")
-            else:
-                values.append("  NULL")
+        # system_prompt_fragments — remap relationship_blocks "flirt" → "romantic" for app
+        if "system_prompt_fragments" in v2:
+            spf = json.loads(json.dumps(v2["system_prompt_fragments"]))  # deep copy
+            rb = spf.get("relationship_blocks", {})
+            if "flirt" in rb:
+                rb["romantic"] = rb.pop("flirt")
+            values.append(f"  {format_json_for_sql(spf)}")
+        else:
+            values.append("  NULL")
+
+        if "visual_identity" in v2:
+            values.append(f"  {format_json_for_sql(v2['visual_identity'])}")
+        else:
+            values.append("  NULL")
 
         # canon (jsonb)
         if "canon" in v2:
@@ -410,7 +464,7 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append("  'modern_realistic'")  # character_type
         sort_idx = char_order.index(char_id) + 1 if char_id in char_order else 0
         values.append(f"  {sort_idx}")  # sort_order
-        values.append("  ARRAY['friend','flirt']")  # available_relationship_types
+        values.append("  ARRAY['friend','romantic']")  # available_relationship_types
         for _ in range(8):  # personality through visual_identity
             values.append("  NULL")
         values.append("  NULL")  # canon

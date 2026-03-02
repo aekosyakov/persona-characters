@@ -35,8 +35,9 @@ def main():
                     image_id = img["id"]
                     alt = img.get("alt", "").replace("'", "''")
                     flirt_only = img.get("flirt_only", False)
-                    # Use "flirt" for flirt_only images, "friendship" for others
-                    rel_type = "flirt" if flirt_only else "friendship"
+                    # Use "romance" for flirt_only images, "friendship" for others
+                    # (matches Flutter app expectations)
+                    rel_type = "romance" if flirt_only else "friendship"
                     rows.append(
                         f"  ('{character_id}', '{image_id}', '{rel_type}', "
                         f"{unlock_level}, '{alt}', {str(flirt_only).lower()})"
