@@ -8,24 +8,21 @@ BEGIN;
 -- 1. Convert mentor relationships → friend (handle duplicates)
 -- ============================================================================
 
--- For users who already have a friend relationship with the same character,
--- merge mentor XP/level into friend (keep the higher one), then delete mentor.
-UPDATE public.relationship_levels rl_mentor
-SET is_active = false
+-- Delete mentor rows where ANY friend row exists (active or inactive),
+-- since the unique constraint is on (user_id, character_id, relationship_type).
+DELETE FROM public.relationship_levels rl_mentor
 WHERE rl_mentor.relationship_type = 'mentor'
   AND EXISTS (
     SELECT 1 FROM public.relationship_levels rl_friend
     WHERE rl_friend.user_id = rl_mentor.user_id
       AND rl_friend.character_id = rl_mentor.character_id
       AND rl_friend.relationship_type = 'friend'
-      AND rl_friend.is_active = true
   );
 
--- For mentor relationships without a friend counterpart, just rename to friend
+-- For remaining mentor relationships (no friend counterpart at all), rename to friend
 UPDATE public.relationship_levels
 SET relationship_type = 'friend'
-WHERE relationship_type = 'mentor'
-  AND is_active = true;
+WHERE relationship_type = 'mentor';
 
 -- ============================================================================
 -- 2. Rename romantic → flirt across ALL tables

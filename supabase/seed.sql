@@ -1,6 +1,9 @@
-Generating seed.sql for: sofia, maya, lena, nadia, marcus, kai, aria, luna, priya, leo, raven, ren, mira, victor, hana, sasha
-Written to /Users/alexk/Developer/persona-characters/supabase/seed.sql
-nce Illustrator
+-- seed.sql
+-- Persona AI character seed data
+-- Idempotent: uses ON CONFLICT (id) DO UPDATE SET
+
+-- =============================================================================
+-- SOFIA -- Freelance Illustrator
 -- =============================================================================
 INSERT INTO public.characters (
   id,
