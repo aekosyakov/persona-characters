@@ -93,10 +93,12 @@ function formatMusicContext(data: MusicContextData): string | null {
   // Now playing
   if (data.now_playing?.title && data.now_playing?.artist) {
     const track = `"${data.now_playing.title}" by ${data.now_playing.artist}`;
-    if (data.is_playing && !isStale) {
+    if (isStale) {
+      parts.push(`Was recently listening to ${track}.`);
+    } else if (data.is_playing) {
       parts.push(`Currently listening to ${track}.`);
     } else {
-      parts.push(`Was recently listening to ${track}.`);
+      parts.push(`Has ${track} queued up (paused).`);
     }
   }
 
