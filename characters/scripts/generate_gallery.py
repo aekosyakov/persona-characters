@@ -10,7 +10,7 @@ Output structure (flat, one folder per character):
 Usage:
     python scripts/generate_gallery.py                                    # all characters, all paths, tier1
     python scripts/generate_gallery.py --characters sofia kai             # specific characters
-    python scripts/generate_gallery.py --paths romance friendship        # specific paths
+    python scripts/generate_gallery.py --paths flirt friendship           # specific paths
     python scripts/generate_gallery.py --tiers tier1 tier2               # specific tiers
     python scripts/generate_gallery.py --limit 3                         # max N images per character
     python scripts/generate_gallery.py --dry-run                         # preview prompts only
@@ -45,11 +45,11 @@ try:
 except ImportError:
     pass
 
-PATHS = ["romance", "friendship", "mentor"]
+PATHS = ["flirt", "friendship"]
 TIERS = ["tier1", "tier2", "tier3", "tier4"]
 
 # Map gallery path keys to relationship type IDs
-_PATH_TO_REL_TYPE = {"romance": "romantic", "friendship": "friend", "mentor": "mentor"}
+_PATH_TO_REL_TYPE = {"flirt": "flirt", "friendship": "friend"}
 
 
 def load_json(path):
@@ -155,7 +155,7 @@ def generate_image(client, prompt, avatar_img, types_mod):
 def main():
     parser = argparse.ArgumentParser(description="Gallery generator with avatar reference")
     parser.add_argument("--characters", nargs="+", default=None)
-    parser.add_argument("--paths", nargs="+", default=["romance"], choices=PATHS)
+    parser.add_argument("--paths", nargs="+", default=["flirt"], choices=PATHS)
     parser.add_argument("--tiers", nargs="+", default=["tier1"], choices=TIERS)
     parser.add_argument("--limit", type=int, default=0, help="Max images per character (0=all)")
     parser.add_argument("--delay", type=float, default=5.0)

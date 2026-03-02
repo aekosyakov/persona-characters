@@ -281,13 +281,13 @@ def cmd_post_reference(args):
 
     results = {}
 
-    # 1. Path avatars (romantic, friend, mentor)
+    # 1. Path avatars (flirt, friend)
     avatar_args = [cid]
     results["path-avatars"] = run_script("generate_avatars.py", avatar_args,
                                           f"Generating path avatars for {cid}")
 
     # 2. Gallery images (all paths, all tiers)
-    gallery_args = ["--characters", cid, "--paths", "romance", "friendship", "mentor",
+    gallery_args = ["--characters", cid, "--paths", "flirt", "friendship",
                      "--tiers", "tier1", "tier2", "tier3", "tier4"]
     if args.dry_run:
         gallery_args.append("--dry-run")
@@ -391,7 +391,7 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
 
     # Path avatars
     avatars_dir = char_dir / "avatars"
-    for rtype in ["romantic", "friend", "mentor"]:
+    for rtype in ["flirt", "friend"]:
         local_path = avatars_dir / f"{rtype}.jpg"
         if local_path.exists():
             uploads.append((local_path, "character-images", f"{cid}/avatars/{rtype}.jpg"))

@@ -25,7 +25,7 @@ Usage:
     python generate_images.py --characters sofia --output ./my-images
 
     # Generate gallery images for a specific relationship path
-    python generate_images.py --characters sofia --types gallery --gallery-path romance
+    python generate_images.py --characters sofia --types gallery --gallery-path flirt
 """
 
 import argparse
@@ -181,7 +181,7 @@ def _style():
 
 
 # Map gallery path keys to relationship type IDs
-_PATH_TO_REL_TYPE = {"romance": "romantic", "friendship": "friend", "mentor": "mentor"}
+_PATH_TO_REL_TYPE = {"flirt": "flirt", "friendship": "friend"}
 _REL_TINT_CACHE = None
 
 
@@ -429,7 +429,7 @@ def build_prompt_level_up_happy(c, var_idx):
 
 # ── Gallery: scene-based with relationship path mood ─────────────────────────
 
-def build_prompt_gallery(c, var_idx, gallery_path="romance"):
+def build_prompt_gallery(c, var_idx, gallery_path="flirt"):
     hair = _pick(c["hair_variants"], var_idx)
     outfit = _pick(c["outfit_variants"], var_idx)
     scene = _pick(c["scene_variants"], var_idx)
@@ -437,7 +437,7 @@ def build_prompt_gallery(c, var_idx, gallery_path="romance"):
     palette = scene.get("palette", f"{c['color_primary']} tones")
 
     path_moods = {
-        "romance": {
+        "flirt": {
             "tone": "intimate, warm, romantic",
             "expression": "soft affectionate gaze toward viewer, gentle smile, slightly blushing",
             "lighting": "warm golden hour glow, soft bokeh background",
@@ -447,13 +447,8 @@ def build_prompt_gallery(c, var_idx, gallery_path="romance"):
             "expression": "wide genuine grin, relaxed and happy, playful energy",
             "lighting": "bright natural daylight, lively atmosphere",
         },
-        "mentor": {
-            "tone": "professional, wise, encouraging",
-            "expression": "calm confident smile, thoughtful knowing expression",
-            "lighting": "clean even lighting, professional but warm",
-        },
     }
-    mood = path_moods.get(gallery_path, path_moods["romance"])
+    mood = path_moods.get(gallery_path, path_moods["flirt"])
 
     return (
         f"{scene['pose']}. A {c['age']}-year-old {c['noun']} in {scene['setting']}. "
@@ -466,7 +461,7 @@ def build_prompt_gallery(c, var_idx, gallery_path="romance"):
 
 # ── Gallery (manifest-driven): uses gallery_manifest.json descriptions ───────
 
-def build_prompt_gallery_manifest(c, var_idx, char_id=None, gallery_path="romance", gallery_tier="tier1", gallery_image_idx=0):
+def build_prompt_gallery_manifest(c, var_idx, char_id=None, gallery_path="flirt", gallery_tier="tier1", gallery_image_idx=0):
     """Build prompt from gallery_manifest.json — character-focused, soft background."""
     if not char_id:
         return build_prompt_gallery(c, var_idx, gallery_path=gallery_path)
@@ -808,7 +803,7 @@ Examples:
   %(prog)s --characters sofia maya --types avatar_default paywall_sad
   %(prog)s --characters all --variations 3 --quality high
   %(prog)s --characters kai --output ./kai-images
-  %(prog)s --characters sofia --types gallery --gallery-path romance
+  %(prog)s --characters sofia --types gallery --gallery-path flirt
         """,
     )
     p.add_argument(
@@ -869,9 +864,9 @@ Examples:
     )
     p.add_argument(
         "--gallery-path",
-        choices=["romance", "friendship", "mentor"],
-        default="romance",
-        help="Relationship path for gallery images (default: romance)",
+        choices=["flirt", "friendship"],
+        default="flirt",
+        help="Relationship path for gallery images (default: flirt)",
     )
     p.add_argument(
         "--gallery-tier",

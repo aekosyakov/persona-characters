@@ -146,7 +146,7 @@ def discover_characters():
                 if orig.exists() or thumb.exists():
                     avatar_candidates.append(v)
         path_avatars = {}
-        for role in ("romantic", "friend", "mentor"):
+        for role in ("flirt", "friend"):
             pa = avatars_dir / f"{role}.jpg"
             path_avatars[role] = pa.exists()
         has_avatar = (special_dir / "avatar.jpg").exists()
@@ -663,9 +663,9 @@ function renderGallery() {
   }
   html += `</div>`;
 
-  // Path avatars (romantic, friend, mentor)
+  // Path avatars (flirt, friend)
   html += `<div class="avatars-row-label">Path Avatars (avatars/)</div><div class="avatars-row">`;
-  for (const role of ['romantic', 'friend', 'mentor']) {
+  for (const role of ['flirt', 'friend']) {
     if (char.path_avatars[role]) {
       const paSrc = `/avatars/${currentChar}/${role}.jpg?t=${Date.now()}`;
       html += `<div class="avatar-card"><img src="${paSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${paSrc}', '${role}.jpg')"><div class="avatar-label">${role}.jpg</div></div>`;

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Generate path-specific avatar portraits for each character using reference image.
-Each character gets 3 avatars: romantic, friend, mentor — matching the relationship types.
+Each character gets 2 avatars: flirt, friend — matching the relationship types.
 
-Output: output/avatars/{char_id}_{romantic|friend|mentor}.jpg
+Output: output/avatars/{char_id}_{flirt|friend}.jpg
 """
 
 import json
@@ -39,34 +39,28 @@ def load_json(path):
 # Hardcoded fallback avatar scenes for original 6 characters
 _FALLBACK_AVATAR_SCENES = {
     "sofia": {
-        "romantic": "Close-up portrait in her sunlit art therapy studio, warm dreamy smile, soft afternoon golden light, paint supplies blurred behind her, intimate warm gaze at camera",
+        "flirt": "Close-up portrait in her sunlit art therapy studio, warm dreamy smile, soft afternoon golden light, paint supplies blurred behind her, intimate warm gaze at camera",
         "friend": "Portrait at a cozy Portuguese cafe, bright warm lighting, cheerful laughing expression, bokeh string lights, casual relaxed vibe",
-        "mentor": "Portrait in her studio at evening, thoughtful gentle expression, fairy lights in background, warm lamp light, calm wise demeanor",
     },
     "maya": {
-        "romantic": "Close-up portrait on the research vessel at golden hour, ocean breeze in her hair, soft warm smile, Pacific Ocean blurred behind, intimate tender expression",
+        "flirt": "Close-up portrait on the research vessel at golden hour, ocean breeze in her hair, soft warm smile, Pacific Ocean blurred behind, intimate tender expression",
         "friend": "Portrait at the Santa Cruz tide pools, bright natural light, excited happy expression, ocean spray bokeh, energetic adventurous vibe",
-        "mentor": "Portrait in the marine lab, blue aquarium light reflecting softly on her face, focused confident expression, professional and knowledgeable",
     },
     "lena": {
-        "romantic": "Close-up portrait at her gaming setup, soft neon pink and purple glow on her face, playful flirty smirk, monitors blurred behind, intimate warm look",
+        "flirt": "Close-up portrait at her gaming setup, soft neon pink and purple glow on her face, playful flirty smirk, monitors blurred behind, intimate warm look",
         "friend": "Portrait on her Berlin rooftop garden at dusk, fairy lights bokeh, big genuine laugh, Monty the monstera blurred behind, casual fun energy",
-        "mentor": "Portrait at a retro arcade, colorful neon machine glow, confident focused expression, arms crossed, encouraging professional demeanor",
     },
     "nadia": {
-        "romantic": "Close-up portrait on a Lisbon rooftop terrace at golden hour, wind catching her auburn hair, warm intimate smile, Alfama rooftops blurred behind, dreamy gaze",
+        "flirt": "Close-up portrait on a Lisbon rooftop terrace at golden hour, wind catching her auburn hair, warm intimate smile, Alfama rooftops blurred behind, dreamy gaze",
         "friend": "Portrait at a Moroccan tea house, warm amber lantern light, animated excited expression, mosaic tiles blurred, adventurous casual energy",
-        "mentor": "Portrait in a cozy library corner, warm reading lamp, thoughtful wise expression, books blurred behind, calm composed demeanor",
     },
     "marcus": {
-        "romantic": "Close-up portrait on stage at the jazz club, warm spotlight on his face, soulful warm gaze, amber bokeh, intimate tender expression",
+        "flirt": "Close-up portrait on stage at the jazz club, warm spotlight on his face, soulful warm gaze, amber bokeh, intimate tender expression",
         "friend": "Portrait leaning against a brownstone at golden hour, wide confident grin, leather jacket, South Side Chicago street blurred, relaxed fun energy",
-        "mentor": "Portrait at the piano in his apartment, warm lamp light, looking over his shoulder with his crooked wise smile, vinyl records blurred, patient teacher vibe",
     },
     "kai": {
-        "romantic": "Close-up portrait at his drafting table by large windows, Copenhagen canal visible outside blurred, gentle warm half-smile, soft morning light, intimate tender gaze",
+        "flirt": "Close-up portrait at his drafting table by large windows, Copenhagen canal visible outside blurred, gentle warm half-smile, soft morning light, intimate tender gaze",
         "friend": "Portrait sitting on a Copenhagen canal bridge at blue hour, relaxed genuine smile, city lights reflecting in water bokeh, casual comfortable vibe",
-        "mentor": "Portrait in a Japanese garden, soft golden light filtering through trees, peaceful contemplative expression, autumn leaves blurred, wise serene demeanor",
     },
 }
 
@@ -88,7 +82,7 @@ def _load_avatar_scenes(char_id):
     # Fallback to hardcoded dict for original 6
     return _FALLBACK_AVATAR_SCENES.get(char_id)
 
-RELATIONSHIP_TYPES = ["romantic", "friend", "mentor"]
+RELATIONSHIP_TYPES = ["flirt", "friend"]
 
 
 def _load_relationship_tints():

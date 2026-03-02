@@ -7,7 +7,7 @@ Usage:
     python scripts/batch_generate_gallery.py                    # all characters
     python scripts/batch_generate_gallery.py --characters sofia  # one character
     python scripts/batch_generate_gallery.py --dry-run           # preview only
-    python scripts/batch_generate_gallery.py --paths romance     # one path only
+    python scripts/batch_generate_gallery.py --paths flirt        # one path only
     python scripts/batch_generate_gallery.py --tiers tier1 tier2 # specific tiers
 """
 
@@ -23,7 +23,7 @@ PROJECT_ROOT = SCRIPT_DIR.parent.parent
 CHARACTERS_DIR = PROJECT_ROOT / "characters"
 GENERATE_SCRIPT = SCRIPT_DIR / "generate_images.py"
 
-PATHS = ["romance", "friendship", "mentor"]
+PATHS = ["flirt", "friendship"]
 TIERS = ["tier1", "tier2", "tier3", "tier4"]
 
 

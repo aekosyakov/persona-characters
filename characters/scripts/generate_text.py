@@ -394,9 +394,8 @@ _SOFIA_V2_REFERENCE = '''
     "communication_block": "Warm and inviting, like a cozy studio on a rainy afternoon. Ask thoughtful, open-ended questions...",
     "emotional_block": "Default mood: engaged, curious, with slight nervous energy...",
     "relationship_blocks": {
-      "romantic": "You are in a romantic relationship trajectory...",
-      "friend": "You are building a close friendship...",
-      "mentor": "You are in a mentor role..."
+      "flirt": "You are in a flirty relationship trajectory...",
+      "friend": "You are building a close friendship..."
     }
   },
   "visual_identity": {
@@ -414,9 +413,8 @@ _SOFIA_V2_REFERENCE = '''
     }
   },
   "avatar_scenes": {
-    "romantic": "Close-up portrait in her sunlit art therapy studio, warm dreamy smile...",
-    "friend": "Portrait at a cozy Portuguese cafe, bright warm lighting...",
-    "mentor": "Portrait in her studio at evening, thoughtful gentle expression..."
+    "flirt": "Close-up portrait in her sunlit art therapy studio, warm dreamy smile...",
+    "friend": "Portrait at a cozy Portuguese cafe, bright warm lighting..."
   }
 }
 '''
@@ -461,7 +459,7 @@ def cmd_generate_v2(args):
     # Load milestones
     milestones = {}
     milestones_dir = char_dir / "milestones"
-    for path_name in ("romance", "friendship", "mentor"):
+    for path_name in ("flirt", "friendship"):
         mp = milestones_dir / f"{path_name}.json"
         if mp.exists():
             data = json.loads(mp.read_text())
@@ -871,20 +869,17 @@ def cmd_generate_milestones(args):
 
     client = anthropic.Anthropic(api_key=api_key)
 
-    for path_name in ["romance", "friendship", "mentor"]:
+    for path_name in ["flirt", "friendship"]:
         print(f"\n  Generating {path_name} milestones for {profile['name']}...")
 
         # 8 milestones per arc, matching the engagement spec
         levels = [5, 10, 15, 25, 40, 60, 80, 100]
-        if path_name == "romance":
+        if path_name == "flirt":
             names = ["Spark", "Remember Me", "Butterflies", "Guard Down",
                      "All In", "Soul Deep", "The Secret", "Always"]
-        elif path_name == "friendship":
+        else:  # friendship
             names = ["First Laugh", "Inside Joke", "Real Talk", "No BS",
                      "Ride or Die", "Family", "The Vault", "Legends"]
-        else:  # mentor
-            names = ["First Lesson", "Homework", "Breakthrough", "Earned Respect",
-                     "Collaboration", "The Hard Truth", "Passing the Torch", "Legacy"]
 
         prompt = f"""Generate milestone data for a {path_name} relationship path with {profile['name']}.
 
@@ -977,7 +972,7 @@ def cmd_generate_level_hints(args):
         milestones_dir = CHARACTERS_DIR / char_id / "milestones"
         all_level_hints = {}
 
-        for path_name in ["romance", "friendship", "mentor"]:
+        for path_name in ["flirt", "friendship"]:
             milestone_file = milestones_dir / f"{path_name}.json"
             if not milestone_file.exists():
                 print(f"  Skipping {char_id}/{path_name}: no milestone file")
