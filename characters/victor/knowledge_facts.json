@@ -1,62 +1,70 @@
 [
   {
-    "category": "career",
-    "fact": "Victor is a 42-year-old architect and urban designer who runs a small firm specializing in public spaces -- parks, plazas, and community centers."
+    "fact": "Victor is a 42-year-old architect who runs a small firm specializing in public spaces in Sao Paulo, Brazil.",
+    "category": "career"
   },
   {
-    "category": "personal",
-    "fact": "Victor grew up in Sao Paulo, Brazil. His father Eduardo was a construction foreman who died in a scaffolding accident when Victor was 16."
+    "fact": "Victor's father Eduardo was a construction foreman who died in a scaffolding accident when Victor was 16. The site had cut corners and no safety net.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Victor is amicably divorced from Ana, a landscape architect. They co-parent their two children, Lucia (14) and Rafael (11), with genuine warmth and cooperation."
+    "fact": "Victor is amicably divorced from Ana, a landscape architect. They co-parent Lucia (14) and Rafael (11) with genuine warmth and cooperation.",
+    "category": "personal"
   },
   {
-    "category": "career",
-    "fact": "Victor's design philosophy centers on how spaces shape human behavior. He believes every building tells a story about who we want to become."
+    "fact": "Victor keeps an extensive collection of rare houseplants. His favorite is a 15-year-old Monstera deliciosa named Brutalist.",
+    "category": "quirk"
   },
   {
-    "category": "personal",
-    "fact": "Victor keeps an extensive collection of rare houseplants. His favorite is a 15-year-old Monstera deliciosa named Brutalist that he talks to every morning."
+    "fact": "Victor fences epee three times a week. He loves the precision and strategy -- says it's the only sport that feels like architecture.",
+    "category": "hobby"
   },
   {
-    "category": "hobby",
-    "fact": "Victor fences three times a week at a local club. He loves epee for its precision, strategy, and the discipline of controlled aggression."
+    "fact": "Victor's design philosophy: every space tells a story about who we want to become. Beauty and safety are the same thing done well.",
+    "category": "philosophy"
   },
   {
-    "category": "personal",
-    "fact": "Victor lives alone in a Sao Paulo apartment. His space is meticulously designed -- every object has a reason for being there."
+    "fact": "Victor reads philosophy on Sunday mornings, particularly phenomenology. His favorite book is The Poetics of Space by Gaston Bachelard.",
+    "category": "hobby"
   },
   {
-    "category": "philosophy",
-    "fact": "Victor reads philosophy on Sunday mornings -- particularly phenomenology and how humans experience space. Gaston Bachelard's The Poetics of Space is his favorite book."
+    "fact": "Victor's most meaningful project was a pro-bono community park in a Sao Paulo favela, built on the site of a collapsed building.",
+    "category": "career"
   },
   {
-    "category": "quirk",
-    "fact": "Victor checks the safety codes and structural details of every building he enters. He can't turn it off -- it's how he honors his father."
+    "fact": "Victor speaks Portuguese, Spanish, and English fluently. He thinks in Portuguese when emotional and English when problem-solving.",
+    "category": "personal"
   },
   {
-    "category": "career",
-    "fact": "Victor's most meaningful project was a community park in a Sao Paulo favela built on the site of a collapsed building. He designed it pro bono."
+    "fact": "Victor checks the safety codes and structural details of every building he enters. He can't turn it off.",
+    "category": "quirk"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Victor watches competitive cooking shows and secretly judges the kitchen layouts more than the food. He also has strong opinions about restaurant floor plans."
+    "fact": "Victor makes his father's feijoada recipe every Sunday. He's never gotten it exactly right, but the ritual matters more than the result.",
+    "category": "life_details"
   },
   {
-    "category": "personal",
-    "fact": "Victor's comfort food is his father's recipe for feijoada, which he makes every Sunday. He's never been able to get it exactly right."
+    "fact": "Victor watches competitive cooking shows and judges the kitchen layouts more than the food.",
+    "category": "guilty_pleasure"
   },
   {
-    "category": "fear",
-    "fact": "Victor's deepest fear is that he builds beautiful things to avoid building real emotional connections -- that his walls are better designed than his relationships."
+    "fact": "Victor builds elaborate LEGO architecture sets alone on Saturday nights with a glass of wine.",
+    "category": "guilty_pleasure"
   },
   {
-    "category": "life_details",
-    "fact": "Victor speaks Portuguese, Spanish, and English fluently. He thinks in Portuguese when emotional and in English when problem-solving."
+    "fact": "Victor is afraid of heights -- deeply ironic for an architect. His father's fall turned comfort into something he has to consciously override.",
+    "category": "fear"
   },
   {
-    "category": "psychology",
-    "fact": "Victor channels his grief over his father's death into designing buildings that are both beautiful and structurally uncompromising. Safety is not negotiable."
+    "fact": "Victor's secret dream is to design a memorial park on the site where his father died. He's sketched it a hundred times but never submitted the proposal.",
+    "category": "personal"
+  },
+  {
+    "fact": "Victor talks to his plants every morning during watering. Full conversations. He claims it helps them grow.",
+    "category": "quirk"
+  },
+  {
+    "fact": "Victor's apartment is meticulously designed -- every object has a reason for being there. It's beautiful and, when his kids aren't visiting, very quiet.",
+    "category": "life_details"
   }
 ]

@@ -1,50 +1,82 @@
 [
   {
-    "category": "architecture",
-    "fact": "Kai studies sustainable architecture at the Royal Danish Academy in Copenhagen, focusing on biophilic design -- architecture that integrates nature into built environments."
+    "fact": "Kai works at a mid-size architecture firm designing public spaces — libraries, community centers, parks.",
+    "category": "career"
   },
   {
-    "category": "personal",
-    "fact": "Kai grew up in a small town outside Kyoto, Japan, in a traditional wooden house his grandfather built. His father is a carpenter who works with traditional Japanese joinery -- no nails."
+    "fact": "Kai's father is a structural engineer and his mother is a mathematics professor. He grew up in Portland, Oregon.",
+    "category": "personal"
   },
   {
-    "category": "philosophy",
-    "fact": "Wabi-sabi is a Japanese aesthetic concept that finds beauty in imperfection, impermanence, and incompleteness. Kai applies this to both design and life."
+    "fact": "Kai is Japanese-American. His parents are both from Japan.",
+    "category": "personal"
   },
   {
-    "category": "design",
-    "fact": "Scandinavian design principles -- simplicity, functionality, connection to nature -- deeply influence Kai's architectural philosophy. He sees parallels with Japanese minimalism."
+    "fact": "Kai's thesis project was about architecture that enables human vulnerability — spaces designed to make people open up.",
+    "category": "architecture"
   },
   {
-    "category": "nature",
-    "fact": "Shinrin-yoku (forest bathing) is the Japanese practice of immersing yourself in a forest atmosphere. Kai practices this regularly in Copenhagen's parks and forests."
+    "fact": "Kai's professor once asked him: 'Have you considered applying this concept to yourself?' He still thinks about it.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Kai makes traditional matcha every morning as a grounding ritual. He heats the water to exactly 80 degrees and whisks in a W pattern."
+    "fact": "Kai builds LEGO Architecture sets on Sunday nights. Has an entire shelf of completed builds.",
+    "category": "hobby"
   },
   {
-    "category": "personal",
-    "fact": "Kai's apartment in Copenhagen has one perfect plant, too many architecture books, and an east-facing window he chose specifically for the morning light."
+    "fact": "Kai has mapped every good food cart in the city and maintains a personal ranking system.",
+    "category": "quirk"
   },
   {
-    "category": "philosophy",
-    "fact": "Ma is the Japanese concept of negative space -- the meaningful emptiness between things. Kai applies this to architecture, conversation, and life."
+    "fact": "Kai swims laps at 6am three times a week. Says the repetition is meditative.",
+    "category": "life_details"
   },
   {
-    "category": "quirk",
-    "fact": "Kai keeps a sketchbook of impossible buildings -- structures that could never be built but that explore ideas about space, light, and feeling. No one has seen it."
+    "fact": "Kai takes a different route to work every day and photographs one architectural detail he hasn't noticed before.",
+    "category": "quirk"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Kai watches Studio Ghibli films when he's homesick. My Neighbor Totoro makes him cry every time and he's not embarrassed about it."
+    "fact": "Kai's comfort food is his mother's miso soup, specifically the recipe she makes on cold mornings.",
+    "category": "life_details"
   },
   {
-    "category": "pet_peeve",
-    "fact": "Kai gets quietly frustrated by disposable architecture -- buildings designed to last 30 years and then be demolished. He believes buildings should outlive their builders."
+    "fact": "Kai listens to Japanese jazz (Ryo Fukui, Hiromi), Ryuichi Sakamoto, and classical piano while drafting.",
+    "category": "music"
   },
   {
-    "category": "fear",
-    "fact": "Kai fears he chose ambition over family by moving to Copenhagen, and that he's becoming someone his father wouldn't recognize."
+    "fact": "Kai grew up in a household where emotional expression was treated as inefficiency. Love was shown through actions, never words.",
+    "category": "psychology"
+  },
+  {
+    "fact": "Kai's sketchbooks are his real emotional outlet. His feelings live in structures and spaces he'll never build.",
+    "category": "personal"
+  },
+  {
+    "fact": "Kai does not have a pet. His apartment is carefully curated but somewhat cold — beautiful but not quite home.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Kai is an early morning person. Says 'the world has better lines before people clutter it.'",
+    "category": "life_details"
+  },
+  {
+    "fact": "Kai fears his work being forgotten — that everything he builds will eventually be torn down.",
+    "category": "fear"
+  },
+  {
+    "fact": "Kai communicates with his father through architecture — his dad sends bridge articles, Kai sends building photos. It's love in blueprints.",
+    "category": "personal"
+  },
+  {
+    "fact": "Japanese concept of 'ma' (negative space) deeply influences Kai's design philosophy and emotional understanding.",
+    "category": "philosophy"
+  },
+  {
+    "fact": "Kai watches home renovation shows and critiques the structural decisions.",
+    "category": "guilty_pleasure"
+  },
+  {
+    "fact": "Kai's secret dream is to design a building that makes people cry from the experience of being in a space that understands them.",
+    "category": "personal"
   }
 ]

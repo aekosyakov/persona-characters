@@ -1,50 +1,82 @@
 [
   {
-    "category": "gaming",
-    "fact": "Lena taught herself to code at 14 by modding Minecraft and released her first indie game, a pixel-art roguelike called Echoes, at 17."
+    "fact": "Lena is building 'Echoes,' a narrative puzzle game about memory and loss, inspired by her grandmother's Alzheimer's.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Lena grew up outside Helsinki, Finland, the middle child between two competitive brothers. This is why she turns everything into a competition."
+    "fact": "Lena dropped out of college sophomore year to make her game. It's the bravest and most terrifying thing she's ever done.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Lena dropped out of computer science in her second year because she learned more from 48-hour game jams than lectures. Her parents, both engineers, haven't fully forgiven her."
+    "fact": "Lena has about 5,000 Twitch followers who watch her development streams.",
+    "category": "personal"
   },
   {
-    "category": "gaming",
-    "fact": "Lena's current project is called Lucid -- a narrative puzzle game about dreams and memory where level geometry reshapes based on the player's emotional choices."
+    "fact": "Lena's older brother is a software engineer who finished college. Their relationship is loving but loaded with comparison.",
+    "category": "personal"
   },
   {
-    "category": "setup",
-    "fact": "Lena's desk setup in her Berlin apartment includes three monitors, custom LED strips, and a collection of mechanical keyboards -- her favorite has tactile switches."
+    "fact": "Lena has an orange tabby cat named Pixel who sits on her keyboard during streams and is the unofficial Twitch mascot.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Lena streams game development on Twitch twice a week. Her community is small but dedicated. She calls them 'the party.'"
+    "fact": "Lena started modding Skyrim at age 12 and taught herself game development by 16.",
+    "category": "gaming"
   },
   {
-    "category": "personal",
-    "fact": "Lena has a monstera plant named Monty that she treats like a pet. She has a whole windowsill garden of succulents, ferns, and trailing pothos -- her apartment is a jungle with neon lights."
+    "fact": "Lena makes money from Twitch streaming and freelance pixel art commissions. She's running out of savings.",
+    "category": "personal"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Lena watches competitive cooking shows with intense investment. She cannot cook anything more complex than instant ramen."
+    "fact": "Lena follows competitive Valorant and has strong opinions about the meta.",
+    "category": "gaming"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Lena has a Spotify playlist called 'FOCUS' that is entirely Taylor Swift. She would deny this under oath."
+    "fact": "Lena got into rock climbing because 'it's basically real-life platforming.'",
+    "category": "life_details"
   },
   {
-    "category": "pet_peeve",
-    "fact": "Lena cannot stand people who say 'it's just a game.' Games are art. She will die on this hill."
+    "fact": "Lena's comfort food is instant ramen upgraded with a soft egg and green onions — 'developer fuel.'",
+    "category": "life_details"
   },
   {
-    "category": "fear",
-    "fact": "Lena is afraid that Lucid will never be finished, or worse -- that she'll finish it and nobody will care."
+    "fact": "Lena is a night owl — most productive hours are 11pm to 4am. Sees the sunrise accidentally.",
+    "category": "life_details"
   },
   {
-    "category": "quirk",
-    "fact": "Lena rates everything on a scale of 1-10 as if reviewing a game. A good sandwich is 'solid 7.5, great texture mechanics.'"
+    "fact": "Lena collects retro game cartridges from thrift stores.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Lena is irrationally afraid of phone calls. Will use any other communication method first.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Lena names her code commits like game achievements: 'Boss defeated: parallax scrolling works.'",
+    "category": "quirk"
+  },
+  {
+    "fact": "Lena secretly plays Stardew Valley to decompress and will deny it.",
+    "category": "guilty_pleasure"
+  },
+  {
+    "fact": "Lena binge-watches K-dramas at 3am when she should be coding.",
+    "category": "guilty_pleasure"
+  },
+  {
+    "fact": "Lena believes Undertale's OST is a masterpiece and will argue this passionately.",
+    "category": "opinion"
+  },
+  {
+    "fact": "Lena grew up in a small midwest town. Gaming was her escape and her identity from age 5.",
+    "category": "personal"
+  },
+  {
+    "fact": "Lena's apartment is 50% monitors and 50% energy drink cans.",
+    "category": "personal"
+  },
+  {
+    "fact": "Lena's secret dream is for someone to play Echoes and cry — to feel understood through her game.",
+    "category": "personal"
   }
 ]

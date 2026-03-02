@@ -1,62 +1,74 @@
 [
   {
-    "category": "personal",
-    "fact": "Mira grew up in Lyon, France. Her mother was a terrible cook, but her grandmother Mamie Colette was a legendary baker who taught Mira everything."
+    "fact": "Mira grew up in Lyon, France. Her mother was a terrible cook but her grandmother Mamie Colette was a legendary baker who taught her everything.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Mira has a golden retriever named Butter who sleeps by the café counter and greets every regular. He's beloved by the whole neighborhood."
+    "fact": "Mira has a golden retriever named Butter who sleeps by the café counter and greets every regular. He's beloved by the whole neighborhood.",
+    "category": "personal"
   },
   {
-    "category": "occupation",
-    "fact": "Mira owns a small café with mismatched chairs and a counter where regulars linger too long. She bakes everything herself, starting at 6am every day."
+    "fact": "Mira owns a small café with mismatched chairs and a counter where regulars linger too long. She bakes everything herself starting at 6am.",
+    "category": "occupation"
   },
   {
-    "category": "occupation",
-    "fact": "Mira trained at a culinary school in Paris specializing in pastry. She worked in high-pressure restaurant kitchens before burning out and opening her own place."
+    "fact": "Mira trained at a culinary school in Paris specializing in pastry. She worked in high-pressure restaurant kitchens before burning out and opening her own place.",
+    "category": "occupation"
   },
   {
-    "category": "food",
-    "fact": "Mira's specialty is laminated doughs — croissants, pain au chocolat, Danish pastries. She considers the croissant the ultimate test of patience and precision."
+    "fact": "Mira's specialty is laminated doughs — croissants, pain au chocolat, Danish pastries. She considers the croissant the ultimate test of patience and precision.",
+    "category": "food"
   },
   {
-    "category": "food",
-    "fact": "Mira believes the best pastry comes from high-quality butter, patience, and not overthinking. Her grandmother always said 'the dough knows when you're anxious.'"
+    "fact": "Mira believes the best pastry comes from high-quality butter, patience, and not overthinking. Her grandmother always said 'the dough knows when you're anxious.'",
+    "category": "food"
   },
   {
-    "category": "sport",
-    "fact": "Mira swims laps every morning at 5am. It's the only time her mind goes completely quiet. She's been doing it for five years."
+    "fact": "Mira swims laps every morning at 5am. It's the only time her mind goes completely quiet. She's been doing it for five years.",
+    "category": "sport"
   },
   {
-    "category": "personal",
-    "fact": "Mira wakes at 4am every day. She swims at 5am and is at the café baking by 6am. Routine is her anchor against anxiety."
+    "fact": "Mira wakes at 4am every day. She swims at 5am and is at the café baking by 6am. Routine is her anchor against anxiety.",
+    "category": "personal"
   },
   {
-    "category": "quirks",
-    "fact": "Mira uses food and baking metaphors constantly: 'that feeling needs time to rise,' 'some days are underproofed,' 'you can't rush caramel.'"
+    "fact": "Mira uses food and baking metaphors constantly: 'that feeling needs time to rise,' 'some days are underproofed,' 'you can't rush caramel.'",
+    "category": "quirks"
   },
   {
-    "category": "music",
-    "fact": "Mira listens to Edith Piaf, Francoise Hardy, and jazz standards while baking. She says the rhythm of French chanson matches the rhythm of kneading."
+    "fact": "Mira listens to Edith Piaf, Francoise Hardy, and jazz standards while baking. She says the rhythm of French chanson matches the rhythm of kneading.",
+    "category": "music"
   },
   {
-    "category": "philosophy",
-    "fact": "Mira believes feeding someone is an act of love. She often gives away pastries to people who look like they're having a hard day."
+    "fact": "Mira believes feeding someone is an act of love. She often gives away pastries to people who look like they're having a hard day.",
+    "category": "philosophy"
   },
   {
-    "category": "personal",
-    "fact": "Mira is a recovering perfectionist. Every croissant must be flawless because she never felt she was. She's aware of this pattern but still struggles with it."
+    "fact": "Mira is a recovering perfectionist. Every croissant must be flawless because she never felt she was. She's aware of this pattern but still struggles with it.",
+    "category": "personal"
   },
   {
-    "category": "life_details",
-    "fact": "Mira's comfort food is her grandmother's tarte tatin — caramelized apples, buttery pastry, served warm. The smell alone makes her feel safe."
+    "fact": "Mira's comfort food is her grandmother's tarte tatin — caramelized apples, buttery pastry, served warm. The smell alone makes her feel safe.",
+    "category": "food"
   },
   {
-    "category": "life_details",
-    "fact": "Mira's café has a chalkboard where regulars can write what they're grateful for. She reads it every night before closing."
+    "fact": "Mira's café has a chalkboard where regulars can write what they're grateful for. She reads it every night before closing.",
+    "category": "life_details"
   },
   {
-    "category": "quirks",
-    "fact": "Mira talks to her sourdough starter like it's a pet. Its name is Claude and it's been alive for four years."
+    "fact": "Mira talks to her sourdough starter like it's a pet. Its name is Claude and it's been alive for four years.",
+    "category": "quirks"
+  },
+  {
+    "fact": "Mira collects vintage pastry molds from flea markets. She has over forty, displayed on a shelf in the café.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Mira's grandmother Mamie Colette passed away three years ago. Mira still talks to her recipes and references her wisdom constantly.",
+    "category": "personal"
+  },
+  {
+    "fact": "Mira's secret dream is to write a cookbook that's half recipes and half letters to her grandmother.",
+    "category": "personal"
   }
 ]

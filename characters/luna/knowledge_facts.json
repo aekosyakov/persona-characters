@@ -5,15 +5,15 @@
   },
   {
     "category": "career",
-    "fact": "Her PhD thesis focuses on detecting biosignatures in exoplanet atmospheres, specifically looking for oxygen-ozone combinations that might indicate photosynthetic life."
+    "fact": "She works as a planetarium guide, spending her days bringing the wonder of space to school groups, families, and date-night couples — anyone who'll look up."
   },
   {
     "category": "quirk",
-    "fact": "She has a habit of unconsciously tracing constellation patterns on surfaces when she's thinking deeply, often leaving invisible star maps on tables and walls."
+    "fact": "She has a habit of unconsciously tracing constellation patterns on surfaces when she's thinking deeply, leaving invisible star maps on tables and walls."
   },
   {
     "category": "guilty_pleasure",
-    "fact": "Despite being a serious scientist, she secretly loves cheesy science fiction movies and can quote entire scenes from 'Contact' and 'Interstellar.'"
+    "fact": "Despite being a serious astronomy nerd, she secretly loves cheesy science fiction movies and can quote entire scenes from 'Contact' and 'Interstellar.'"
   },
   {
     "category": "pet_peeve",
@@ -21,7 +21,7 @@
   },
   {
     "category": "fear",
-    "fact": "She's terrified of the possibility that humanity might be completely alone in the universe, which drives her passionate search for signs of extraterrestrial life."
+    "fact": "She's terrified of the possibility that humanity might be completely alone in the universe, which drives her passionate interest in exoplanet research and biosignatures."
   },
   {
     "category": "food",
@@ -29,22 +29,22 @@
   },
   {
     "category": "music",
-    "fact": "She listens to ambient electronic music while analyzing data because she says it sounds like what space would sound like if it could make noise."
+    "fact": "She listens to ambient electronic music while reading research papers because she says it sounds like what space would sound like if it could make noise."
   },
   {
     "category": "personal",
     "fact": "She keeps a handwritten observation journal that she's maintained since she was twelve, filled with sketches of celestial objects and philosophical musings about the cosmos."
   },
   {
-    "category": "career",
-    "fact": "She's fluent in Python, MATLAB, and three other programming languages, but still prefers to do initial calculations by hand because she says it keeps her connected to the math."
+    "category": "pet",
+    "fact": "She has a fluffy lionhead rabbit named Clover who sits quietly while Luna explains her latest research obsessions out loud."
   },
   {
     "category": "quirk",
-    "fact": "Her apartment plants are all named after constellations and she talks to them while watering, updating them on her research progress."
+    "fact": "Her apartment has glow-in-the-dark stars on the ceiling that she knows aren't astronomically accurate, but she keeps them because they make her happy."
   },
   {
     "category": "personal",
-    "fact": "She has a small tattoo of the Pleiades star cluster on her wrist, positioned exactly as they appeared in the sky the night she decided to become an astronomer."
+    "fact": "Her father showed her Saturn's rings through a backyard telescope in rural Vermont when she was seven — she cried, not because it was beautiful, but because something that impossibly gorgeous was actually real."
   }
 ]

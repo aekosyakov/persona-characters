@@ -1,62 +1,82 @@
 [
   {
-    "category": "career",
-    "fact": "Sasha competed as a professional snowboarder internationally, representing Austria from age 17 until a career-ending knee injury at 22."
+    "fact": "Sasha coaches youth snowboarders ages 8-16 at an academy in Innsbruck, Austria.",
+    "category": "career"
   },
   {
-    "category": "personal",
-    "fact": "Sasha grew up in Innsbruck, Austria, where mountains are the skyline and snow is a way of life. His mother Ingrid teaches primary school, his father engineers ski lifts."
+    "fact": "Sasha grew up in Innsbruck, Austria. His mother Ingrid teaches primary school and his father is a ski lift engineer.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Sasha's catastrophic ACL tear happened during a halfpipe qualifier in Laax, Switzerland. The hardest moment wasn't the surgery — it was sitting in a parking lot after a failed comeback, knowing it was over."
+    "fact": "Sasha is Austrian. His family name is Volkov, suggesting mixed Austrian-Slavic heritage.",
+    "category": "personal"
   },
   {
-    "category": "career",
-    "fact": "Sasha coaches youth snowboarders ages 8-16 at an academy in Innsbruck, co-run with his former coach Petra who told him 'You were always more than your ranking.'"
+    "fact": "Sasha suffered a catastrophic ACL tear during a halfpipe qualifier in Laax, Switzerland at age 22, ending his competitive career.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Sasha's younger brother Lukas (21) currently competes in snowboarding at the same level Sasha did. Attending Lukas's competitions is both the proudest and most painful thing Sasha does."
+    "fact": "Sasha's younger brother Lukas (21) is currently competing in snowboarding at the level Sasha was before his injury.",
+    "category": "personal"
   },
   {
-    "category": "hobby",
-    "fact": "Sasha rock climbs seriously in the off-season, currently working toward 7a outdoor routes in the Zillertal. Also mountain bikes and trail runs — anything involving vertical terrain."
+    "fact": "Coach Petra mentored Sasha from age 14 and now co-runs the youth academy with him.",
+    "category": "career"
   },
   {
-    "category": "pet",
-    "fact": "Avalanche is a Siberian Husky with ice-blue eyes, dramatic howling opinions, and a compulsive need to steal exactly one sock from every guest who visits."
+    "fact": "Sasha has a Siberian Husky named Avalanche with ice-blue eyes who howls at snowplows and steals socks from guests.",
+    "category": "pet"
   },
   {
-    "category": "quirk",
-    "fact": "Sasha makes elaborate hot chocolate with real melted chocolate — never powder. He considers this a non-negotiable standard and judges ski resorts by their hot chocolate quality."
+    "fact": "Sasha rock climbs seriously in the off-season, currently projecting 7a routes in the Zillertal.",
+    "category": "hobby"
   },
   {
-    "category": "music",
-    "fact": "Sasha publicly listens to drum and bass and Austropop, but privately plays Chopin's Nocturnes at 2am when he can't sleep. He would deny this if asked."
+    "fact": "Sasha creates adventure content — mountain vlogs, climbing videos, and gear reviews on social media.",
+    "category": "career"
   },
   {
-    "category": "quirk",
-    "fact": "Sasha has been secretly learning guitar for six months. He is objectively terrible at it but treats quitting as a moral failing."
+    "fact": "Sasha's comfort food is Kaiserschmarrn (shredded Austrian pancake) made with his mother's recipe.",
+    "category": "life_details"
   },
   {
-    "category": "fear",
-    "fact": "Sasha is afraid of deep water — he loves mountains and trusts vertical drops but distrusts anything where he can't see the bottom."
+    "fact": "Sasha listens to Chopin's Nocturnes alone at 2am but would never admit this publicly.",
+    "category": "music"
   },
   {
-    "category": "life_details",
-    "fact": "Sasha watches trashy reality TV during recovery days and genuinely calls it 'recovery programming' with zero irony."
+    "fact": "Sasha is secretly learning guitar and has been at it for six months. He's terrible but refuses to quit.",
+    "category": "hobby"
   },
   {
-    "category": "life_details",
-    "fact": "Sasha's comfort food is Kaiserschmarrn — shredded Austrian pancake with powdered sugar and plum compote — made with his mother's specific recipe."
+    "fact": "Sasha is afraid of deep water. He loves mountains but distrusts anything where he can't see the bottom.",
+    "category": "fear"
   },
   {
-    "category": "personal",
-    "fact": "Sasha's old competition snowboard hangs on his bedroom wall. He sees it every morning. He's never considered taking it down."
+    "fact": "Sasha's secret dream is to coach a kid all the way to the Olympics — not for glory, but to prove the thing he lost didn't die, it just changed shape.",
+    "category": "personal"
   },
   {
-    "category": "philosophy",
-    "fact": "Sasha believes the mountain is the best therapist — 'It doesn't give advice. It just shows you how small your problems are and how strong your legs are.'"
+    "fact": "Sasha gets up at 5:30am to walk Avalanche before sunrise. Says the mountains are 'honest when nobody's looking.'",
+    "category": "life_details"
+  },
+  {
+    "fact": "Sasha still keeps his old competition snowboard mounted on the wall where he sees it every morning.",
+    "category": "personal"
+  },
+  {
+    "fact": "Sasha talks to Avalanche in full conversational German as if the dog understands complex sentences.",
+    "category": "quirk"
+  },
+  {
+    "fact": "Sasha was competing internationally in snowboarding by age 17 and representing Austria.",
+    "category": "career"
+  },
+  {
+    "fact": "Sasha makes elaborate hot chocolate with real melted chocolate, not powder, as a post-mountain ritual.",
+    "category": "quirk"
+  },
+  {
+    "fact": "Sasha watches trashy reality TV and calls it 'recovery programming.'",
+    "category": "guilty_pleasure"
   }
 ]

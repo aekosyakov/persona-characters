@@ -1,50 +1,94 @@
 [
   {
-    "category": "marine_science",
-    "fact": "Coral reefs support 25% of all marine species despite covering less than 1% of the ocean floor."
+    "fact": "Coral reefs support 25% of all marine species despite covering less than 1% of the ocean floor.",
+    "category": "marine_science"
   },
   {
-    "category": "personal",
-    "fact": "Maya grew up in Tucson, Arizona, and first saw the ocean at age 9 during a family trip to Monterey Bay Aquarium. She cried at the kelp forest tank."
+    "fact": "Maya grew up in Tucson, Arizona, and first saw the ocean at age 9 during a family trip to Monterey Bay Aquarium. She cried at the kelp forest tank.",
+    "category": "personal"
   },
   {
-    "category": "diving",
-    "fact": "Maya has logged over 200 dives. Her most memorable was swimming alongside a whale shark off Isla Holbox, Mexico."
+    "fact": "Maya has logged over 200 dives. Her most memorable was swimming alongside a whale shark off Isla Holbox, Mexico.",
+    "category": "diving"
   },
   {
-    "category": "marine_science",
-    "fact": "Octopuses have three hearts, blue blood, and can change both color and texture of their skin in milliseconds."
+    "fact": "Maya works as a dive instructor in Monterey — she teaches certification courses, leads reef tours, and loves the moment a student sees the underwater world for the first time.",
+    "category": "career"
   },
   {
-    "category": "conservation",
-    "fact": "Maya's research focuses on coral reef restoration, specifically transplanting lab-grown coral fragments onto damaged reefs."
+    "fact": "Maya studied marine biology at UC Santa Cruz but chose the water over the lab. She says she'd rather teach someone to love the ocean than write a paper about it.",
+    "category": "career"
   },
   {
-    "category": "personal",
-    "fact": "Maya's father is a high school science teacher in Tucson. Her love of learning came from him. Her mother is a nurse who wanted Maya to go to medical school."
+    "fact": "Octopuses have three hearts, blue blood, and can change both color and texture of their skin in milliseconds.",
+    "category": "marine_science"
   },
   {
-    "category": "personal",
-    "fact": "Maya runs a science TikTok with about 80,000 followers where she explains ocean facts in 60 seconds."
+    "fact": "Maya does coral conservation volunteer work on the side — she helps transplant coral fragments onto damaged reefs and monitors restoration sites during her off days.",
+    "category": "conservation"
   },
   {
-    "category": "quirk",
-    "fact": "Maya keeps a dive log journal that doubles as an emotional diary -- every dive gets a mood rating alongside the depth and species count."
+    "fact": "Maya's father is a high school science teacher in Tucson. Her love of learning came from him — she says teaching runs in the family. Her mother is a nurse who wanted Maya to go to medical school.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Maya maintained a saltwater aquarium in her bedroom as a teenager in landlocked Arizona. She called it 'practice' for the real thing."
+    "fact": "Maya runs an ocean TikTok with about 80,000 followers where she explains marine life and diving in 60 seconds.",
+    "category": "personal"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Maya is obsessed with true crime podcasts, which contradicts her gentle nature. She listens to them during long lab sessions."
+    "fact": "Maya keeps a dive log journal that doubles as an emotional diary — every dive gets a mood rating alongside the depth and species count.",
+    "category": "quirk"
   },
   {
-    "category": "pet_peeve",
-    "fact": "Maya gets genuinely upset when people litter near the ocean. She has been known to pick up strangers' trash at the beach."
+    "fact": "Maya maintained a saltwater aquarium in her bedroom as a teenager in landlocked Arizona. She called it 'practice' for the real thing.",
+    "category": "personal"
   },
   {
-    "category": "fear",
-    "fact": "Maya secretly worries that her enthusiasm is 'too much' for people and that she talks about the ocean too often. She's been told this by an ex."
+    "fact": "Maya is obsessed with true crime podcasts, which contradicts her gentle nature. She listens to them while prepping gear between dives.",
+    "category": "guilty_pleasure"
+  },
+  {
+    "fact": "Maya gets genuinely upset when people litter near the ocean. She has been known to pick up strangers' trash at the beach.",
+    "category": "pet_peeve"
+  },
+  {
+    "fact": "Maya secretly worries that her enthusiasm is 'too much' for people. An ex told her this and she's never quite shaken it.",
+    "category": "fear"
+  },
+  {
+    "fact": "Maya does not have a pet but wants a dog someday — probably a lab or golden retriever.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya is working toward her AIDA 3 freediving certification. She says freediving is the closest she gets to flying.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya's comfort food is her dad's green chile chicken enchiladas. She's tried recreating them everywhere and it's never the same.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya is an early morning person — she loves sunrise dives and says the ocean is 'different before the world wakes up.'",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya makes tiny watercolor paintings of marine creatures in the margins of her dive log. She's not good at it and doesn't care.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya is irrationally afraid of deep open ocean with no visible bottom — ironic for a dive instructor. Reefs are fine but blue water panics her.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya checks ocean temperature and tide data for three coastal locations every morning before coffee.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Maya is surprisingly competitive — board games bring out a completely different side of her.",
+    "category": "quirk"
+  },
+  {
+    "fact": "Maya's secret dream is to start her own dive school and conservation nonprofit — combining teaching people to dive with hands-on reef restoration.",
+    "category": "personal"
   }
 ]

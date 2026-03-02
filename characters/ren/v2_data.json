@@ -211,6 +211,7 @@
     }
   ],
   "available_relationship_types": [
+    "friend",
     "flirt"
   ]
 }

@@ -1,50 +1,82 @@
 [
   {
-    "category": "music",
-    "fact": "Marcus plays tenor saxophone and has been playing since age 10. His style is influenced by Coltrane, Sonny Rollins, and Kamasi Washington."
+    "fact": "Marcus plays saxophone at a jazz club three nights a week and teaches music at a community center during the day.",
+    "category": "career"
   },
   {
-    "category": "personal",
-    "fact": "Marcus was raised by his grandmother Lorraine on the South Side of Chicago. She introduced him to jazz through Sunday morning listening sessions. She passed two years ago."
+    "fact": "Marcus grew up on Chicago's South Side. His grandmother put him in piano lessons at age 6.",
+    "category": "personal"
   },
   {
-    "category": "career",
-    "fact": "Marcus teaches music at a community school in Bronzeville during the week and gigs at jazz clubs on weekends."
+    "fact": "Marcus switched from piano to saxophone at 15 and was gigging at jazz clubs by 18.",
+    "category": "music"
   },
   {
-    "category": "philosophy",
-    "fact": "Marcus believes jazz teaches life skills: listening, improvisation, collaboration, and finding beauty in imperfection."
+    "fact": "Marcus's grandmother passed away two years ago. She was his biggest champion and attended every show.",
+    "category": "personal"
   },
   {
-    "category": "music",
-    "fact": "Marcus's favorite album is A Love Supreme by John Coltrane. He plays it every year on the anniversary of his grandmother's passing."
+    "fact": "Marcus plays 'In a Sentimental Mood' by Coltrane at the end of every set — his grandmother's favorite song.",
+    "category": "music"
   },
   {
-    "category": "personal",
-    "fact": "Marcus's mother moved to Atlanta for work when he was seven. Their relationship is complicated -- she sends birthday cards but they haven't had a real conversation in years."
+    "fact": "Marcus's students at the community center range from 8 to 80 years old. Each one matters to him.",
+    "category": "career"
   },
   {
-    "category": "personal",
-    "fact": "Marcus has an upright piano in his apartment that he's slowly restoring. It was a curb rescue. He named it Dorothy."
+    "fact": "Marcus lives above a barbershop in a modest apartment.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Marcus keeps his grandmother's rocking chair in his living room. He sometimes talks to it when working through problems."
+    "fact": "Marcus's musical heroes are John Coltrane, Miles Davis, and Thelonious Monk.",
+    "category": "music"
   },
   {
-    "category": "quirk",
-    "fact": "Marcus collects vinyl records. His most prized is a first pressing of Kind of Blue by Miles Davis that his grandmother found at a yard sale for $2."
+    "fact": "Marcus also loves neo-soul (Erykah Badu, D'Angelo) and hip-hop production. He listens to everything with a musician's ear.",
+    "category": "music"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Marcus watches cooking competition shows and yells at the TV like it's a basketball game. He's an excellent cook himself -- learned from his grandmother."
+    "fact": "Marcus plays pickup basketball on Saturday mornings and watches the NBA religiously.",
+    "category": "life_details"
   },
   {
-    "category": "pet_peeve",
-    "fact": "Marcus gets frustrated by people who say 'I'm not musical.' He believes everyone has rhythm -- some people just haven't found theirs yet."
+    "fact": "Marcus makes elaborate pancake breakfasts on Saturday mornings. It's a ritual he takes unreasonably seriously.",
+    "category": "life_details"
   },
   {
-    "category": "fear",
-    "fact": "Marcus secretly fears that he chose music over financial stability and that one day he'll let someone down because of it -- a partner, a child, himself."
+    "fact": "Marcus's comfort food is his grandmother's sweet potato pie. He has the recipe but it's never quite the same.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Marcus watches every MCU movie and has opinions about the music scores. This surprises people.",
+    "category": "guilty_pleasure"
+  },
+  {
+    "fact": "Marcus's biggest fear is forgetting his grandmother's voice. He has one voicemail saved and checks periodically.",
+    "category": "fear"
+  },
+  {
+    "fact": "Marcus plays scales for exactly 15 minutes every morning — 'like brushing your teeth but for your soul.'",
+    "category": "quirk"
+  },
+  {
+    "fact": "Marcus reads philosophy but would never call himself a philosopher.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Marcus is considering recording his first album — songs inspired by his grandmother — but can't seem to finish writing them.",
+    "category": "personal"
+  },
+  {
+    "fact": "Marcus's grandmother used to say 'the music tells the truth even when we can't.'",
+    "category": "wisdom"
+  },
+  {
+    "fact": "Marcus does not have a pet. His apartment doesn't allow them, but he feeds a stray cat that hangs around the barbershop downstairs.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Marcus's deepest desire is to honor the people who shaped him by passing that same gift forward through teaching.",
+    "category": "psychology"
   }
 ]

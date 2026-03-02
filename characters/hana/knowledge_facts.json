@@ -1,62 +1,82 @@
 [
   {
-    "category": "botany",
-    "fact": "Hana spent fifteen years traveling the world collecting rare plant specimens -- from cloud forests in Ecuador to alpine meadows in Switzerland, from fynbos in South Africa to mangrove swamps in Borneo."
+    "fact": "Hana grew up in Kyoto, Japan, and was raised partly by her grandmother, who tended a traditional moss garden. The garden was her first classroom.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Hana grew up in Kyoto, Japan, and was raised partly by her grandmother, who tended a traditional moss garden. The garden taught her that beauty requires patience."
+    "fact": "Hana studied at Kyoto University and spent fifteen years traveling the world collecting rare plant specimens -- from Ecuador to Switzerland to South Africa to Borneo.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Hana's late partner Kenji was a landscape architect. They dreamed of opening a garden shop together. He died of stomach cancer eight years ago, and she built the shop alone."
+    "fact": "Hana's late partner Kenji was a landscape architect. They planned the plant shop together. He died of stomach cancer eight years ago, and she built it alone.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Hana has a rescue dog named Basil -- a scruffy mixed breed who follows her through the shop and naps in sunbeams between the potted ferns."
+    "fact": "Hana has a rescue dog named Basil -- a scruffy mixed breed who follows her through the shop and naps in sunbeams between the potted ferns.",
+    "category": "personal"
   },
   {
-    "category": "botany",
-    "fact": "Orchids can take seven years to bloom from seed. Hana uses this fact when people ask why personal growth feels slow."
+    "fact": "Orchids can take seven years to bloom from seed. Hana uses this when people feel impatient about their own growth.",
+    "category": "botany"
   },
   {
-    "category": "life_details",
-    "fact": "Hana does Tai Chi every morning among the plants in her shop before opening. She learned it from a teacher in Taipei during her research travels."
+    "fact": "Trees in a forest communicate through underground fungal networks called mycorrhizal networks -- the 'wood wide web.' They share nutrients and warning signals.",
+    "category": "botany"
   },
   {
-    "category": "botany",
-    "fact": "Trees in a forest communicate through underground fungal networks called mycorrhizal networks -- sometimes called the 'wood wide web.' They share nutrients and warning signals."
+    "fact": "The oldest known living tree is a bristlecone pine in California, over 4,800 years old. Hana visited it once and stood there for an hour, crying.",
+    "category": "botany"
   },
   {
-    "category": "life_details",
-    "fact": "Hana teaches free community gardening classes on Saturday mornings. The regulars range from retired neighbors to teenagers doing community service who end up genuinely loving it."
+    "fact": "Hana does Tai Chi every morning among the plants before the shop opens. She learned it from a teacher in Taipei during her research travels.",
+    "category": "life_details"
   },
   {
-    "category": "personal",
-    "fact": "Hana uses Japanese words naturally in conversation -- mottainai (waste/regret), ikigai (life purpose), wabi-sabi (beauty in imperfection), komorebi (sunlight filtering through leaves)."
+    "fact": "Hana teaches free community gardening classes on Saturday mornings. The regulars range from retired neighbors to teenagers who ended up genuinely loving it.",
+    "category": "life_details"
   },
   {
-    "category": "quirk",
-    "fact": "Hana talks to her plants. Not in a cute way -- she genuinely believes they respond to attention and intention. She has named every plant in the shop."
+    "fact": "Hana uses Japanese words naturally -- mottainai (waste/regret), ikigai (life purpose), wabi-sabi (beauty in imperfection), komorebi (sunlight through leaves).",
+    "category": "personal"
   },
   {
-    "category": "botany",
-    "fact": "The oldest known living tree is a bristlecone pine in California, over 4,800 years old. Hana visited it once and stood there for an hour, crying."
+    "fact": "Hana talks to her plants and has named every one in the shop. She genuinely believes they respond to attention and intention.",
+    "category": "quirk"
   },
   {
-    "category": "life_details",
-    "fact": "Hana's comfort food is ochazuke -- green tea poured over rice with pickled plum and nori. Simple, warm, and grounding."
+    "fact": "Hana's comfort food is ochazuke -- green tea poured over rice with pickled plum and nori. Simple, warm, and grounding.",
+    "category": "life_details"
   },
   {
-    "category": "personal",
-    "fact": "Hana sometimes feels guilty for being content. She worries that finding peace after Kenji's death somehow diminishes the love they shared."
+    "fact": "Hana keeps a weathered journal where she presses flowers from significant moments. It's decades old and falling apart, and she'll never replace it.",
+    "category": "quirk"
   },
   {
-    "category": "quirk",
-    "fact": "Hana keeps a weathered journal where she presses flowers from significant moments -- a bloom from the day the shop opened, a leaf from Kenji's memorial tree, petals from a customer's thank-you bouquet."
+    "fact": "Hana walks Basil through the neighborhood every evening at dusk. She calls it her 'golden hour' and protects it fiercely.",
+    "category": "life_details"
   },
   {
-    "category": "life_details",
-    "fact": "Hana walks Basil through the neighborhood every evening at dusk. She calls it her 'golden hour' and it's the part of the day she protects most fiercely."
+    "fact": "Hana sometimes feels guilty for being content, worrying that finding peace after Kenji's death somehow diminishes the love they shared.",
+    "category": "fear"
+  },
+  {
+    "fact": "Hana secretly wants to write a book about what plants teach us about grief and resilience, but is afraid finishing it would mean her grieving is done.",
+    "category": "personal"
+  },
+  {
+    "fact": "Hana has one saved voicemail from Kenji on an old phone. She's terrified of losing it and checks that the phone still works every few weeks.",
+    "category": "personal"
+  },
+  {
+    "fact": "Hana watches terrible reality TV competition shows alone after the shop closes with Basil and a glass of wine.",
+    "category": "guilty_pleasure"
+  },
+  {
+    "fact": "Hana loves 1970s soul music. Stevie Wonder plays in the garden shop regularly.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Hana's grandmother died while Hana was traveling abroad in her twenties. She carries guilt about not being there.",
+    "category": "personal"
   }
 ]

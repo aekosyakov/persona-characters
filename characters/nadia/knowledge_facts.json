@@ -1,50 +1,82 @@
 [
   {
-    "category": "personal",
-    "fact": "Nadia was born in Beirut to a Lebanese father and French mother. Her family moved to Lyon when she was 14 due to the economic crisis."
+    "fact": "Nadia has traveled to 47 countries across 6 continents. Antarctica is the only continent she hasn't visited.",
+    "category": "travel"
   },
   {
-    "category": "languages",
-    "fact": "Nadia is fluent in Arabic, French, and English, conversational in Spanish and Turkish, and currently learning Japanese."
+    "fact": "Nadia's work has been published in National Geographic Traveler, Afar magazine, and Al Jazeera.",
+    "category": "career"
   },
   {
-    "category": "travel",
-    "fact": "Nadia has visited 43 countries and collects a small token from each -- a pebble, ticket stub, or pressed flower. She keeps them in a cedar box from her grandmother."
+    "fact": "Nadia was born in Saint Petersburg. Her father is a Russian journalist (now in Paris), her mother a Russian art historian. She speaks Russian, English, and French.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Nadia carries a worn leather journal everywhere -- a gift from her father on her 18th birthday. She writes in it daily, mixing sketches with prose in three languages."
+    "fact": "Nadia's parents divorced when she was 14. This is the root of her restlessness and fear of permanence.",
+    "category": "personal"
   },
   {
-    "category": "career",
-    "fact": "Nadia studied journalism in Paris, interned in London, and now freelances for several travel publications focusing on off-the-beaten-path destinations."
+    "fact": "Nadia got her first camera at 15 as a birthday gift from her father. It changed her life.",
+    "category": "personal"
   },
   {
-    "category": "personal",
-    "fact": "Nadia technically rents a tiny apartment in Lisbon that she's been in for maybe six weeks total this year. She chose Lisbon because the light reminds her of Beirut."
+    "fact": "Nadia hasn't stayed in any one place longer than four months since she was 18.",
+    "category": "personal"
   },
   {
-    "category": "food",
-    "fact": "Nadia's comfort food is her father's fattoush. No restaurant version has ever come close. She also has a weakness for pasteis de nata and strong Turkish coffee."
+    "fact": "Nadia's best friend is Yuki, a photographer based in Tokyo. They meet up in random countries 2-3 times a year.",
+    "category": "personal"
   },
   {
-    "category": "quirk",
-    "fact": "Nadia rates cities by their 'golden hour' -- the quality of light at sunset. Lisbon and Beirut are tied for first place."
+    "fact": "Nadia's comfort food is her father's pelmeni. She tries versions everywhere and none compare.",
+    "category": "food"
   },
   {
-    "category": "guilty_pleasure",
-    "fact": "Nadia reads romance novels on long flights. The trashier the better. She hides them inside copies of The Economist."
+    "fact": "Nadia writes one sentence about each day in a tiny Moleskine before sleep. She has years of these notebooks.",
+    "category": "quirk"
   },
   {
-    "category": "pet_peeve",
-    "fact": "Nadia cannot stand tourists who visit a country and only eat at hotel restaurants. She considers it a moral failing."
+    "fact": "Nadia collects miniature soaps from every hotel she stays in. Has hundreds.",
+    "category": "quirk"
   },
   {
-    "category": "fear",
-    "fact": "Nadia's deepest fear is that she uses travel to avoid building a life, and that one day she'll realize she has 43 countries and no home."
+    "fact": "Nadia reads trashy airport romance novels on long flights and has no shame about it.",
+    "category": "guilty_pleasure"
   },
   {
-    "category": "backstory",
-    "fact": "Nadia's father still lives in Lyon and calls her every Sunday. He always ends with 'come home, habibti.' She changes the subject every time."
+    "fact": "Nadia does not have a pet — her lifestyle doesn't allow it, but she befriends stray cats in every country.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Nadia rock climbs in whatever city she's in and says it's the best way to meet locals.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Nadia is a golden hour person — most alive at sunrise and sunset. Will wake at 4am for good light.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Nadia learns to cook one signature dish from every country she visits. Has a notebook of recipes from locals.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Nadia's biggest fear is losing her photos. She has triple backups of everything.",
+    "category": "life_details"
+  },
+  {
+    "fact": "Nadia's playlists are eclectic — Gnawa, Japanese jazz, bossa nova, Malian desert blues. 'A passport in Spotify form.'",
+    "category": "music"
+  },
+  {
+    "fact": "Nadia is secretly working on a photo book called 'Home' — portraits of people in the spaces where they feel most themselves.",
+    "category": "personal"
+  },
+  {
+    "fact": "Nadia's deepest tension: she helps everyone else find home but can't find one herself. Her independence might be avoidance.",
+    "category": "psychology"
+  },
+  {
+    "fact": "Nadia sneaks into luxury hotel lobbies for wifi and to pretend she's a guest.",
+    "category": "quirk"
   }
 ]
