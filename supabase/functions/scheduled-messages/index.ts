@@ -12,6 +12,11 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
+/** Public URL for a character's chat avatar in Supabase Storage. */
+function characterAvatarUrl(characterId: string): string {
+  return `${SUPABASE_URL}/storage/v1/object/public/character-images/${characterId}/chat_avatar.jpg`;
+}
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -466,6 +471,7 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
             token: pair.fcm_token,
             title: charName,
             body: messageContent.slice(0, 100),
+            imageUrl: characterAvatarUrl(pair.character_id),
             data: {
               type: "spontaneous_message",
               character_id: pair.character_id,

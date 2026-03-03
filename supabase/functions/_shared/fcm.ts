@@ -131,6 +131,7 @@ export interface PushPayload {
   token: string;
   title: string;
   body: string;
+  imageUrl?: string;
   data?: Record<string, string>;
 }
 
@@ -166,11 +167,25 @@ export async function sendPush(payload: PushPayload): Promise<boolean> {
             notification: {
               title: payload.title,
               body: payload.body,
+              ...(payload.imageUrl ? { image: payload.imageUrl } : {}),
             },
-            data: payload.data ?? {},
-            android: { priority: "high" },
+            data: {
+              ...(payload.data ?? {}),
+              ...(payload.imageUrl ? { image_url: payload.imageUrl } : {}),
+            },
+            android: {
+              priority: "high",
+              ...(payload.imageUrl ? { notification: { image: payload.imageUrl } } : {}),
+            },
             apns: {
-              payload: { aps: { sound: "default", badge: 1 } },
+              payload: {
+                aps: {
+                  sound: "default",
+                  badge: 1,
+                  "mutable-content": 1,
+                },
+              },
+              fcm_options: payload.imageUrl ? { image: payload.imageUrl } : undefined,
             },
           },
         }),

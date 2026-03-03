@@ -10,6 +10,11 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
+/** Public URL for a character's chat avatar in Supabase Storage. */
+function characterAvatarUrl(characterId: string): string {
+  return `${SUPABASE_URL}/storage/v1/object/public/character-images/${characterId}/chat_avatar.jpg`;
+}
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -362,6 +367,7 @@ Deno.serve(async (req: Request) => {
             token: profile.fcm_token,
             title: charName,
             body: `📸 ${charName} sent you a photo`,
+            imageUrl: characterAvatarUrl(row.character_id),
             data: {
               type: "gallery_photo",
               character_id: row.character_id,
@@ -594,6 +600,7 @@ Deno.serve(async (req: Request) => {
             token: secretProfile.fcm_token,
             title: charName,
             body: `${charName} shared something personal with you`,
+            imageUrl: characterAvatarUrl(row.character_id),
             data: {
               type: "secret",
               character_id: row.character_id,
