@@ -146,7 +146,6 @@ Deno.serve(async (req: Request) => {
           profiles!inner(subscription_tier, fcm_token, notification_preferences, timezone, display_name),
           conversations!inner(id, last_message_at, last_spontaneous_at, message_count)
         `)
-        .eq("is_active", true)
         .gte("level", 1);
 
       if (rawError || !rawPairs) {
@@ -524,7 +523,6 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
           .select("level, mode")
           .eq("user_id", reminder.user_id)
           .eq("character_id", reminder.character_id)
-          .eq("is_active", true)
           .maybeSingle();
 
         if (!rel) {
@@ -681,7 +679,7 @@ Write a short (1-2 sentences) message to ${userName} naturally referencing this 
       }
     }
 
-    // --- 9. Return summary ---
+    // --- 9. Return summary & log health ---
     const summary = {
       processed,
       sent,
@@ -692,6 +690,18 @@ Write a short (1-2 sentences) message to ${userName} naturally referencing this 
 
     console.log("Scheduled messages summary:", JSON.stringify(summary));
 
+    // Log success to cron_job_log for monitoring
+    await supabase.from("cron_job_log").insert({
+      function_name: "scheduled-messages",
+      status: "success",
+      status_code: 200,
+      result: summary,
+      execution_time_ms: Math.round(performance.now()),
+    });
+
+    // Cleanup old logs (keep 7 days)
+    try { await supabase.rpc("cleanup_cron_job_log"); } catch { /* ignore */ }
+
     return new Response(JSON.stringify(summary), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -699,6 +709,19 @@ Write a short (1-2 sentences) message to ${userName} naturally referencing this 
   } catch (err) {
     console.error("Unhandled error:", err);
     console.error("Error stack:", err instanceof Error ? err.stack : String(err));
+
+    // Log error to cron_job_log for monitoring
+    try {
+      const errSupabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      await errSupabase.from("cron_job_log").insert({
+        function_name: "scheduled-messages",
+        status: "error",
+        status_code: 500,
+        error_message: err instanceof Error ? err.message : String(err),
+        execution_time_ms: Math.round(performance.now()),
+      });
+    } catch { /* don't fail on logging failure */ }
+
     return new Response(
       JSON.stringify({ error: "Internal server error", message: err instanceof Error ? err.message : String(err) }),
       {

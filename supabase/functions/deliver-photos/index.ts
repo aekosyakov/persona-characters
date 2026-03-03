@@ -612,15 +612,26 @@ Deno.serve(async (req: Request) => {
 
     console.log(`deliver-photos complete: ${delivered} photos, ${secretsDelivered} secrets delivered`);
 
+    const summary = {
+      delivered,
+      skipped,
+      errors,
+      secrets_delivered: secretsDelivered,
+      secrets_skipped: secretsSkipped,
+      secrets_errors: secretsErrors,
+    };
+
+    // Log success to cron_job_log for monitoring
+    await supabase.from("cron_job_log").insert({
+      function_name: "deliver-photos",
+      status: "success",
+      status_code: 200,
+      result: summary,
+      execution_time_ms: Math.round(performance.now()),
+    });
+
     return new Response(
-      JSON.stringify({
-        delivered,
-        skipped,
-        errors,
-        secrets_delivered: secretsDelivered,
-        secrets_skipped: secretsSkipped,
-        secrets_errors: secretsErrors,
-      }),
+      JSON.stringify(summary),
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -628,6 +639,19 @@ Deno.serve(async (req: Request) => {
     );
   } catch (err) {
     console.error("deliver-photos fatal error:", err);
+
+    // Log error to cron_job_log for monitoring
+    try {
+      const errSupabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      await errSupabase.from("cron_job_log").insert({
+        function_name: "deliver-photos",
+        status: "error",
+        status_code: 500,
+        error_message: err instanceof Error ? err.message : String(err),
+        execution_time_ms: Math.round(performance.now()),
+      });
+    } catch { /* don't fail on logging failure */ }
+
     return new Response(
       JSON.stringify({ error: "Internal error", details: String(err) }),
       {
