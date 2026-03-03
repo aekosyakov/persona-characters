@@ -2,7 +2,7 @@
 
 Character creation pipeline and Supabase backend for the Persona AI app. This repo manages:
 
-- **21 AI characters** — profiles, backstories, scenarios, milestones, gallery manifests
+- **14 AI characters** — profiles, backstories, scenarios, milestones, gallery manifests
 - **Image generation** — avatars, gallery images, special images (via Gemini/OpenAI APIs)
 - **Code generation** — SQL seed for Supabase
 - **Supabase backend** — migrations, edge functions, seed data
@@ -73,6 +73,20 @@ python characters/scripts/pipeline.py deploy --character zara
 
 The script auto-derives `DATABASE_URL` from `SUPABASE_URL` + `SUPABASE_DATABASE_PASSWORD` in `.env`.
 
+## Gallery Management
+
+```bash
+# Fix gallery unlock levels (per-image sequential progression)
+python characters/scripts/fix_gallery_levels.py
+
+# Regenerate gallery_photo_levels SQL
+python characters/scripts/seed_gallery_photo_levels.py > supabase/seed_gallery_photo_levels.sql
+
+# Web UI for curating gallery images (drag-to-assign, flirt toggle)
+python characters/scripts/gallery_manager.py
+# Opens at http://localhost:8765
+```
+
 ## Supabase Operations
 
 ```bash
@@ -88,6 +102,7 @@ supabase functions deploy deliver-photos --no-verify-jwt
 supabase functions deploy extract-memories --no-verify-jwt
 supabase functions deploy generate-diary-entry --no-verify-jwt
 supabase functions deploy generate-guidance --no-verify-jwt
+supabase functions deploy get-music-opinion --no-verify-jwt
 supabase functions deploy scheduled-messages --no-verify-jwt
 ```
 
@@ -98,14 +113,15 @@ persona-characters/
 ├── characters/
 │   ├── _shared/              # Shared config (categories, styles, level curve)
 │   ├── scripts/              # Python pipeline scripts
-│   └── sofia/, maya/, ...    # 21 character directories
+│   └── aria/, kai/, ...      # 14 character directories
 ├── scripts/
 │   └── deploy_remote.sh      # Remote deploy (migrations + seed)
 ├── supabase/
 │   ├── config.toml
-│   ├── migrations/           # 45 SQL migrations
-│   ├── functions/            # 6 edge functions + _shared
+│   ├── migrations/           # 52 SQL migrations
+│   ├── functions/            # 7 edge functions + _shared
 │   ├── seed.sql              # Generated seed data
+│   ├── seed_gallery_photo_levels.sql  # Generated gallery levels
 │   └── snippets/
 ├── docs/                     # Design docs & references
 ├── requirements.txt
@@ -113,11 +129,22 @@ persona-characters/
 └── README.md
 ```
 
+## Gallery System
+
+Each character has a unified gallery (`gallery_manifest.json`) with images organized by tier but each having an individual unlock level:
+
+- **First 3 images** unlock at level 1 (free)
+- **Remaining images** unlock sequentially: Lv 5, 8, 11, 14, 17, 20, ...
+- **No flirt/friend filtering** — all images shown in one gallery regardless of mode
+- Tiers (tier1–tier4) exist for backend content_tier gating only
+
 ## Generated Output
 
 | Script | Output |
 |--------|--------|
 | `generate_seed_sql.py` | `supabase/seed.sql` |
+| `seed_gallery_photo_levels.py` | `supabase/seed_gallery_photo_levels.sql` |
+| `fix_gallery_levels.py` | Updates `gallery_manifest.json` in-place |
 | `generate_images.py` | `characters/<id>/images/` |
 | `generate_gallery.py` | `characters/<id>/images/gallery/` |
 | `generate_avatars.py` | `characters/<id>/images/avatars/` |

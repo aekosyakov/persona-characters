@@ -23,8 +23,9 @@ The script auto-derives DATABASE_URL from SUPABASE_URL + SUPABASE_DATABASE_PASSW
 | What changed | Command |
 |---|---|
 | Character JSON (profiles, milestones, scenarios) | `./scripts/deploy_remote.sh --seed-only` |
+| Gallery images added/removed | `python characters/scripts/fix_gallery_levels.py` then `./scripts/deploy_remote.sh --seed-only` + re-seed gallery_photo_levels |
 | New migration files | `./scripts/deploy_remote.sh` (full) |
-| Edge functions | `supabase functions deploy <name>` |
+| Edge functions | `supabase functions deploy <name> --no-verify-jwt` |
 | Character images | `python characters/scripts/pipeline.py deploy --character <id>` |
 
 ### Alternative: MCP workflow
@@ -41,9 +42,27 @@ Things that drift: character count, migration count, edge function names, script
 
 ## Project Structure
 
-- `characters/{id}/` — Character data (profile.json, milestones/, v2_data.json, etc.)
-- `characters/scripts/` — Python pipeline (pipeline.py, generate_seed_sql.py, generate_images.py)
+- `characters/{id}/` — 14 character directories (profile.json, milestones/, v2_data.json, gallery_manifest.json, etc.)
+- `characters/_shared/` — Shared config (categories.json with 4 categories, level_curve.json, etc.)
+- `characters/scripts/` — Python pipeline (pipeline.py, generate_seed_sql.py, seed_gallery_photo_levels.py, fix_gallery_levels.py, gallery_manager.py, etc.)
 - `scripts/deploy_remote.sh` — Remote deploy script
 - `supabase/seed.sql` — Generated SQL (idempotent upserts)
-- `supabase/migrations/` — Schema migrations
-- `supabase/functions/` — Edge functions (chat-stream, deliver-photos)
+- `supabase/seed_gallery_photo_levels.sql` — Generated gallery unlock levels
+- `supabase/migrations/` — 52 SQL migrations
+- `supabase/functions/` — 7 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, scheduled-messages)
+
+## Gallery System
+
+- Unified gallery per character — all images (friendship + romance) in one list
+- Per-image unlock levels: first 3 free (Lv 1), then Lv 5, 8, 11, 14, ... (step 3)
+- No flirt_only filtering — all images shown regardless of mode
+- Tiers (tier1–tier4) exist for backend content_tier gating only
+- Run `fix_gallery_levels.py` after adding/removing images to reassign levels
+
+## Relationship System
+
+- Mode-based: `friend` | `flirt` — client-side toggle, not separate DB relationships
+- One relationship row per user×character with `mode` column
+- Level never resets on mode switch, shared memory
+- Milestones: `flirt.json` + `friendship.json` per character (no mentor)
+- Categories: arts, adventure, tech, flirt (4 categories)
