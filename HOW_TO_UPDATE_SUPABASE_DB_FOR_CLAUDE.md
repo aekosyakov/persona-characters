@@ -61,6 +61,8 @@ supabase functions deploy extract-memories --no-verify-jwt
 supabase functions deploy generate-diary-entry --no-verify-jwt
 supabase functions deploy generate-guidance --no-verify-jwt
 supabase functions deploy scheduled-messages --no-verify-jwt
+supabase functions deploy get-music-opinion --no-verify-jwt
+supabase functions deploy health-check --no-verify-jwt
 
 # Step LAST: TEST THE APP — open chat, send a message, verify it works
 ```
@@ -119,12 +121,23 @@ supabase functions deploy chat-stream --no-verify-jwt
 **Fix:** `supabase functions deploy <name> --no-verify-jwt`
 **Prevention:** ALWAYS use `--no-verify-jwt` on every deploy
 
-### 2. Migration added column/table that function references but migration not pushed
+### 2. Migration renamed/dropped columns but RPC functions not updated
+**Symptoms:** 500 errors on cron jobs (scheduled-messages, deliver-photos), silent failures
+**Fix:** Check ALL RPC functions that reference changed columns. Update them in a new migration.
+**Prevention:** After ANY migration that renames/drops columns, search ALL RPC functions:
+```sql
+SELECT routine_name, prosrc FROM pg_proc
+JOIN pg_namespace ON pronamespace = pg_namespace.oid
+WHERE nspname = 'public' AND prosrc ILIKE '%old_column_name%';
+```
+**Real example:** Migration 00052 dropped `relationship_type` and `is_active` but forgot to update `get_eligible_scheduled_pairs()`. Result: scheduled-messages returned 500 for 24+ hours silently.
+
+### 3. Migration added column/table that function references but migration not pushed
 **Symptoms:** 500 errors, postgres logs show "relation does not exist"
 **Fix:** `supabase db push` then redeploy affected functions with `--no-verify-jwt`
 **Prevention:** Push migrations BEFORE deploying functions that reference new schema
 
-### 3. Anthropic API error (key expired, model deprecated, prompt too large)
+### 4. Anthropic API error (key expired, model deprecated, prompt too large)
 **Symptoms:** 502 errors, ~1-2s response time, only chat-stream affected
 **Fix:** Check API key, model IDs, prompt size. Redeploy: `supabase functions deploy chat-stream --no-verify-jwt`
 **Prevention:** Monitor Anthropic API status, keep model IDs current

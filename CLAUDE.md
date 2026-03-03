@@ -49,7 +49,7 @@ Things that drift: character count, migration count, edge function names, script
 - `supabase/seed.sql` — Generated SQL (idempotent upserts)
 - `supabase/seed_gallery_photo_levels.sql` — Generated gallery unlock levels
 - `supabase/migrations/` — 52 SQL migrations
-- `supabase/functions/` — 7 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, scheduled-messages)
+- `supabase/functions/` — 8 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, health-check, scheduled-messages)
 
 ## Gallery System
 

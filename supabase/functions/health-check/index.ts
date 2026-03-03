@@ -1,6 +1,7 @@
 // supabase/functions/health-check/index.ts
-// Cron-triggered Edge Function that monitors other cron jobs for failures.
-// Called every hour via external cron. Sends Telegram + FCM alerts if jobs are failing.
+// Cron-triggered Edge Function that monitors cron jobs and sends hourly status.
+// Called every hour via external cron. Always sends Telegram status report.
+// Sends extra FCM push alert only when jobs are failing.
 // Auth: Service-role key ONLY.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -14,11 +15,14 @@ const TG_CHAT_ID = Deno.env.get("TG_CHAT_ID");
 // Admin users who receive FCM push alerts (by email)
 const ADMIN_EMAILS = ["macstudiotester@gmail.com"];
 
-// Alert if a function has this many consecutive failures
+// FCM alert if a function has this many consecutive failures
 const FAILURE_THRESHOLD = 3;
 
-// Don't re-alert more often than this
-const ALERT_COOLDOWN_HOURS = 4;
+// Don't re-send FCM alert more often than this
+const FCM_ALERT_COOLDOWN_HOURS = 4;
+
+// Monitored functions
+const MONITORED_FUNCTIONS = ["scheduled-messages", "deliver-photos"];
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -61,6 +65,7 @@ async function sendTelegram(text: string): Promise<boolean> {
           text,
           parse_mode: "HTML",
           disable_web_page_preview: true,
+          disable_notification: true, // silent for status, overridden for alerts
         }),
       }
     );
@@ -78,6 +83,47 @@ async function sendTelegram(text: string): Promise<boolean> {
   }
 }
 
+/** Send Telegram with notification sound (for alerts) */
+async function sendTelegramAlert(text: string): Promise<boolean> {
+  if (!TG_TOKEN || !TG_CHAT_ID) return false;
+
+  try {
+    const res = await fetch(
+      `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TG_CHAT_ID,
+          text,
+          parse_mode: "HTML",
+          disable_web_page_preview: true,
+          disable_notification: false, // alert with sound
+        }),
+      }
+    );
+
+    if (!res.ok) {
+      const err = await res.text();
+      console.error("Telegram alert failed:", err);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("Telegram alert error:", err);
+    return false;
+  }
+}
+
+interface JobStats {
+  function_name: string;
+  total: number;
+  successes: number;
+  errors: number;
+  last_run: string | null;
+  last_error: string | null;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -92,121 +138,162 @@ Deno.serve(async (req: Request) => {
     }
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const lookbackHours = 1;
+    const since = new Date(Date.now() - lookbackHours * 60 * 60 * 1000).toISOString();
 
-    // --- 1. Check for unhealthy cron jobs ---
-    const { data: unhealthy, error: rpcError } = await supabase.rpc(
+    // --- 1. Gather stats per monitored function ---
+    const stats: JobStats[] = [];
+
+    for (const fn of MONITORED_FUNCTIONS) {
+      const { data: logs } = await supabase
+        .from("cron_job_log")
+        .select("status, error_message, created_at")
+        .eq("function_name", fn)
+        .gte("created_at", since)
+        .order("created_at", { ascending: false });
+
+      const entries = logs ?? [];
+      const successes = entries.filter((l: { status: string }) => l.status === "success").length;
+      const errors = entries.filter((l: { status: string }) => l.status === "error").length;
+      const lastError = entries.find((l: { status: string }) => l.status === "error");
+
+      stats.push({
+        function_name: fn,
+        total: entries.length,
+        successes,
+        errors,
+        last_run: entries.length > 0 ? entries[0].created_at : null,
+        last_error: lastError?.error_message ?? null,
+      });
+    }
+
+    // --- 2. Check for consecutive failures (for FCM alert) ---
+    const { data: unhealthy } = await supabase.rpc(
       "get_unhealthy_cron_jobs",
       { lookback_hours: 2 }
     );
-
-    if (rpcError) {
-      console.error("Failed to check health:", rpcError);
-      return new Response(
-        JSON.stringify({ error: "Health check query failed", details: rpcError }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
 
     const failingJobs = (unhealthy ?? []).filter(
       (j: { consecutive_failures: number }) => j.consecutive_failures >= FAILURE_THRESHOLD
     );
 
-    if (failingJobs.length === 0) {
-      console.log("All cron jobs healthy");
-      return new Response(
-        JSON.stringify({ status: "healthy", checked_at: new Date().toISOString() }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    const isHealthy = failingJobs.length === 0;
 
-    // --- 2. Check if we already alerted recently (avoid spam) ---
-    const { data: recentAlerts } = await supabase
-      .from("cron_job_log")
-      .select("created_at")
-      .eq("function_name", "health-check-alert")
-      .gte("created_at", new Date(Date.now() - ALERT_COOLDOWN_HOURS * 60 * 60 * 1000).toISOString())
-      .limit(1);
+    // --- 3. Build Telegram status message (always sent) ---
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString("en-US", {
+      timeZone: "Europe/Moscow",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
 
-    if (recentAlerts && recentAlerts.length > 0) {
-      console.log("Alert already sent recently, skipping");
-      return new Response(
-        JSON.stringify({
-          status: "unhealthy",
-          alert_suppressed: true,
-          failing_jobs: failingJobs.map((j: { function_name: string }) => j.function_name),
-        }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    const statusIcon = isHealthy ? "✅" : "🚨";
+    const statusText = isHealthy ? "All systems OK" : "FAILURES DETECTED";
 
-    // --- 3. Build alert message ---
-    const jobLines = failingJobs.map(
-      (j: { function_name: string; consecutive_failures: number; last_error: string | null }) =>
-        `• <b>${j.function_name}</b>: ${j.consecutive_failures} failures\n  ${j.last_error ? j.last_error.slice(0, 100) : "no error message"}`
-    );
+    const statLines = stats.map((s) => {
+      const icon = s.errors > 0 ? "❌" : s.total === 0 ? "⚪" : "✅";
+      const runInfo = s.total > 0
+        ? `${s.successes}/${s.total} OK`
+        : "no runs";
+      return `${icon} <b>${s.function_name}</b>: ${runInfo}${s.errors > 0 && s.last_error ? `\n   └ ${s.last_error.slice(0, 80)}` : ""}`;
+    });
 
-    const tgMessage =
-      `🚨 <b>Persona AI — Cron Alert</b>\n\n` +
-      `Failing cron jobs:\n${jobLines.join("\n\n")}\n\n` +
-      `Check: <code>SELECT * FROM cron_job_log WHERE status = 'error' ORDER BY created_at DESC LIMIT 10;</code>`;
+    // Get latest spontaneous message stats
+    const { data: recentSpontaneous } = await supabase
+      .from("scheduled_message_log")
+      .select("character_id, sent_at")
+      .gte("sent_at", new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString())
+      .order("sent_at", { ascending: false })
+      .limit(20);
 
-    const shortBody = failingJobs
-      .map((j: { function_name: string; consecutive_failures: number }) => `${j.function_name}: ${j.consecutive_failures}x`)
-      .join(", ");
+    const spontaneousCount = recentSpontaneous?.length ?? 0;
 
-    // --- 4. Send alerts ---
-    let tgSent = false;
-    let pushesSent = 0;
+    const tgStatus =
+      `${statusIcon} <b>Persona AI Status</b> — ${timeStr} MSK\n\n` +
+      `${statusText}\n\n` +
+      `<b>Cron Jobs (last hour):</b>\n${statLines.join("\n")}\n\n` +
+      `<b>Spontaneous msgs (2h):</b> ${spontaneousCount} sent`;
 
-    // Telegram (primary)
-    tgSent = await sendTelegram(tgMessage);
+    // Always send status to Telegram (silent notification)
+    await sendTelegram(tgStatus);
 
-    // FCM push to admin users (backup)
-    for (const email of ADMIN_EMAILS) {
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("fcm_token")
-        .eq("email", email)
-        .single();
+    // --- 4. Send FCM alert only if failing (with cooldown) ---
+    let fcmSent = 0;
 
-      if (profile?.fcm_token) {
-        const sent = await sendPush({
-          token: profile.fcm_token,
-          title: "Cron Job Alert",
-          body: shortBody.slice(0, 200),
-          data: {
-            type: "admin_alert",
-            failing_jobs: failingJobs.map((j: { function_name: string }) => j.function_name).join(","),
-          },
+    if (!isHealthy) {
+      // Check cooldown for FCM
+      const { data: recentAlerts } = await supabase
+        .from("cron_job_log")
+        .select("created_at")
+        .eq("function_name", "health-check-alert")
+        .gte("created_at", new Date(Date.now() - FCM_ALERT_COOLDOWN_HOURS * 60 * 60 * 1000).toISOString())
+        .limit(1);
+
+      const shouldSendFcm = !recentAlerts || recentAlerts.length === 0;
+
+      if (shouldSendFcm) {
+        // Send loud Telegram alert too
+        const alertLines = failingJobs.map(
+          (j: { function_name: string; consecutive_failures: number; last_error: string | null }) =>
+            `• <b>${j.function_name}</b>: ${j.consecutive_failures} consecutive failures`
+        );
+        const tgAlert =
+          `🚨🚨🚨 <b>CRON JOB FAILURE</b> 🚨🚨🚨\n\n` +
+          `${alertLines.join("\n")}\n\n` +
+          `Check immediately!`;
+        await sendTelegramAlert(tgAlert);
+
+        // FCM push to admin
+        const shortBody = failingJobs
+          .map((j: { function_name: string; consecutive_failures: number }) => `${j.function_name}: ${j.consecutive_failures}x`)
+          .join(", ");
+
+        for (const email of ADMIN_EMAILS) {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("fcm_token")
+            .eq("email", email)
+            .single();
+
+          if (profile?.fcm_token) {
+            const sent = await sendPush({
+              token: profile.fcm_token,
+              title: "Cron Job Alert",
+              body: shortBody.slice(0, 200),
+              data: {
+                type: "admin_alert",
+                failing_jobs: failingJobs.map((j: { function_name: string }) => j.function_name).join(","),
+              },
+            });
+            if (sent) fcmSent++;
+          }
+        }
+
+        // Log alert to prevent spam
+        await supabase.from("cron_job_log").insert({
+          function_name: "health-check-alert",
+          status: "success",
+          status_code: 200,
+          result: { failing_jobs: failingJobs.length, fcm_sent: fcmSent },
         });
-        if (sent) pushesSent++;
       }
     }
 
-    console.log(`Alert sent: telegram=${tgSent}, fcm_pushes=${pushesSent}`);
-
-    // --- 5. Log alert to prevent spam ---
+    // --- 5. Log health check run ---
     await supabase.from("cron_job_log").insert({
-      function_name: "health-check-alert",
+      function_name: "health-check",
       status: "success",
       status_code: 200,
-      result: {
-        failing_jobs: failingJobs.map((j: { function_name: string; consecutive_failures: number }) => ({
-          name: j.function_name,
-          failures: j.consecutive_failures,
-        })),
-        telegram_sent: tgSent,
-        pushes_sent: pushesSent,
-      },
+      result: { healthy: isHealthy, stats, spontaneous_2h: spontaneousCount },
     });
 
     return new Response(
       JSON.stringify({
-        status: "unhealthy",
-        alert_sent: true,
-        telegram_sent: tgSent,
-        pushes_sent: pushesSent,
+        status: isHealthy ? "healthy" : "unhealthy",
+        stats,
         failing_jobs: failingJobs,
+        fcm_alerts_sent: fcmSent,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
