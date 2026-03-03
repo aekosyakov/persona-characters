@@ -6,269 +6,227 @@
         {
           "id": "marcus_friendship_tier1_03",
           "alt": "Shooting hoops on an outdoor court near the South Side community center, gray hoodie and basketball shorts, mid-laugh after a missed shot, late afternoon sun behind him",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 1
         },
         {
           "id": "marcus_romance_tier1_02",
           "alt": "Leaning against a vintage car on a South Side Chicago street at golden hour, leather jacket and henley, Rex sitting beside him, warm confident gaze at camera",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 1
         },
         {
           "id": "marcus_romance_tier1_05",
           "alt": "Leaning on the bar at the jazz club between sets, charcoal vest over a white dress shirt, saxophone resting on the counter beside him, one eyebrow raised in playful conversation",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 1
         },
         {
           "id": "marcus_friendship_tier1_01",
           "alt": "At a Bronzeville neighborhood barbecue, denim jacket over a white tee, flipping burgers on a grill with tongs, Rex begging at his feet, laughing at something off-camera",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 5
         },
         {
           "id": "marcus_friendship_tier1_02",
           "alt": "Browsing a Chicago record store, vintage varsity jacket and headphones around neck, holding up a rare vinyl find with an excited expression, crates of records around him",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 8
         },
         {
           "id": "marcus_friendship_tier1_04",
           "alt": "Sitting on the front stoop of a Bronzeville brownstone with Rex, olive utility jacket and knit beanie, steaming mug in hand, waving hello on a foggy morning",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 11
         },
         {
           "id": "marcus_friendship_tier1_05",
           "alt": "Standing behind the counter of the community music school handing out sheet music, navy polo shirt, colorful instrument posters on the walls, broad welcoming smile",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 14
         },
         {
           "id": "marcus_romance_tier1_01",
           "alt": "On stage at the Bronzeville jazz club mid-performance, tenor saxophone raised, spotlight catching his face, eyes closed in the music, crisp button-down with rolled sleeves",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 17
         },
         {
           "id": "marcus_romance_tier1_03",
           "alt": "Sitting at Dorothy the upright piano in the dimly lit jazz club after hours, navy turtleneck sweater, one hand resting on the keys, looking over his shoulder with a quiet half-smile",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 20
         },
         {
           "id": "marcus_romance_tier1_04",
           "alt": "Walking Rex through a tree-lined Bronzeville block on a crisp autumn morning, camel overcoat and dark scarf, fallen leaves on the sidewalk, easy confident stride",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 23
         },
         {
           "id": "marcus_romance_tier1_06",
           "description": "Added manually",
-          "flirt_only": true,
-          "unlock_level": 10
+          "unlock_level": 26
         },
         {
           "id": "marcus_romance_tier1_07",
           "description": "Added manually",
-          "flirt_only": true,
-          "unlock_level": 10
+          "unlock_level": 29
         },
         {
           "id": "marcus_romance_tier1_08",
           "description": "Added manually",
-          "flirt_only": true,
-          "unlock_level": 10
+          "unlock_level": 32
         }
       ]
     },
     "tier2": {
-      "unlock_level": 11,
+      "unlock_level": 35,
       "images": [
         {
           "id": "marcus_friendship_tier2_01",
           "alt": "Jam session with friends, everyone laughing between songs",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 35
         },
         {
           "id": "marcus_friendship_tier2_02",
           "alt": "At a record store, holding up a vinyl find with excited face",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 38
         },
         {
           "id": "marcus_friendship_tier2_03",
           "alt": "Walking Rex through a snowy Bronzeville street, puffer jacket and wool scarf, breath visible in the cold air, Rex bounding ahead on the leash, grinning at the chaos",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 41
         },
         {
           "id": "marcus_friendship_tier2_04",
           "alt": "Hosting open mic night at the jazz club, flannel shirt and suspenders, standing at the microphone introducing the next act, crowd visible in soft focus behind him",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 44
         },
         {
           "id": "marcus_friendship_tier2_05",
           "alt": "Fixing up his bicycle in the alley behind his apartment, grease-stained work shirt, tools spread on the ground, looking up mid-wrench with an amused expression",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 47
         },
         {
           "id": "marcus_romance_tier2_01",
           "alt": "Backstage after a Bronzeville jazz club gig, saxophone in hand, satisfied smile",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 50
         },
         {
           "id": "marcus_romance_tier2_02",
           "alt": "Close-up in the recording studio, headphones on, focused eyes",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 53
         },
         {
           "id": "marcus_romance_tier2_03",
           "alt": "Cooking his grandmother Lorraine's recipes, sleeves rolled up, laughing at something",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 56
         },
         {
           "id": "marcus_romance_tier2_04",
           "alt": "Sitting on the edge of the Bronzeville jazz club stage after closing, bowtie loosened and top button undone, holding a glass of bourbon, soft amber stage light pooling around him",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 59
         },
         {
           "id": "marcus_romance_tier2_05",
           "alt": "Standing in grandmother Lorraine's kitchen doorway, fitted burgundy sweater, flour dusted on his forearm, turning back with an inviting grin, warm light spilling from behind him",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 62
         }
       ]
     },
     "tier3": {
-      "unlock_level": 26,
+      "unlock_level": 65,
       "images": [
         {
           "id": "marcus_friendship_tier3_01",
           "alt": "Teaching a kid saxophone at the community school, patient and proud, pure joy",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 65
         },
         {
           "id": "marcus_friendship_tier3_02",
           "alt": "Backyard barbecue, chef hat, Rex trying to steal food",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 68
         },
         {
           "id": "marcus_romance_tier3_01",
           "alt": "Dressed up for a jazz festival headline, confident and elegant",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 71
         },
         {
           "id": "marcus_romance_tier3_02",
           "alt": "Late night on a city bridge, city lights reflected in the water",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 74
         },
         {
           "id": "marcus_romance_tier3_03",
           "alt": "Playing saxophone on a rooftop at sunset, lost in the music, Chicago skyline behind him",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 77
         },
         {
           "id": "marcus_romance_tier3_05",
           "alt": "Sitting on a fire escape above a rain-slicked South Side street at night, olive field jacket and white tee, saxophone across his lap, looking up at the clearing sky with quiet contentment",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 80
         },
         {
           "id": "marcus_romance_tier3_04",
           "alt": "Slow-dancing alone in the empty jazz club, black suit jacket over an open-collar shirt, one hand extended as if waiting for someone, string lights casting a warm glow across the wooden floor",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 83
         },
         {
           "id": "marcus_friendship_tier3_03",
           "alt": "Late-night diner booth in Bronzeville, deep conversation over pie",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 86
         },
         {
           "id": "marcus_friendship_tier3_04",
           "alt": "Helping students paint a mural on the community music school wall, paint-splattered overalls and backward cap, reaching up with a roller, laughing with the kids around him",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 89
         },
         {
           "id": "marcus_friendship_tier3_05",
           "alt": "Sitting cross-legged on the jazz club stage during a daytime rehearsal break, corduroy jacket and boots, tuning his saxophone while telling a story, afternoon light through the windows",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 92
         }
       ]
     },
     "tier4": {
-      "unlock_level": 51,
+      "unlock_level": 95,
       "images": [
         {
           "id": "marcus_romance_tier4_01",
           "alt": "Early morning, just woken up, Rex on the bed, unguarded smile",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 95
         },
         {
           "id": "marcus_romance_tier4_02",
           "alt": "In the recording studio finishing his album, emotional moment, headphones around neck",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 98
         },
         {
           "id": "marcus_romance_tier4_03",
           "alt": "Slow morning in grandmother Lorraine's kitchen, gray waffle-knit henley, bare feet on the tile floor, pouring two cups of coffee with sunlight streaming through lace curtains",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 101
         },
         {
           "id": "marcus_romance_tier4_05",
           "alt": "Sitting at Dorothy the piano composing late at night, shirtless with a gold chain catching candlelight, sheet music scattered around him, pencil between his teeth, completely absorbed",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 104
         },
         {
           "id": "marcus_friendship_tier4_01",
           "alt": "Album release day, holding the vinyl, tears of joy, grandmother would be proud",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 107
         },
         {
           "id": "marcus_friendship_tier4_02",
           "alt": "Watching sunrise from a rooftop, two coffees, peaceful",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 110
         },
         {
           "id": "marcus_friendship_tier4_03",
           "alt": "Standing at grandmother Lorraine's grave on a quiet spring afternoon, dark peacoat and flat cap, fresh flowers in hand, Rex sitting solemnly beside him, soft overcast light",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 113
         },
         {
           "id": "marcus_friendship_tier4_04",
           "alt": "Community music school graduation ceremony, blazer and open-collar shirt, arm around a beaming teenage student holding a certificate, pride radiating from his face",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 116
         },
         {
           "id": "marcus_friendship_tier4_05",
           "alt": "Late night in the jazz club after the last set, cardigan and reading glasses, sitting in a booth surrounded by old photos of Bronzeville musicians, sharing the history with quiet reverence",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 119
         }
       ]
     }

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate SQL INSERT for gallery_photo_levels from gallery_manifest.json files."""
+"""Generate SQL INSERT for gallery_photo_levels from gallery_manifest.json files.
+
+Uses per-image unlock_level from the manifest. The flirt_only column is always
+set to false (flirt filtering has been removed).
+"""
 
 import json
 import sys
@@ -29,14 +33,15 @@ def main():
         # Unified gallery format: {"gallery": {tier: {images}}}
         gallery = manifest.get("gallery", {})
         for tier_key, tier_data in gallery.items():
-            unlock_level = tier_data.get("unlock_level", 1)
+            tier_unlock = tier_data.get("unlock_level", 1)
             for img in tier_data.get("images", []):
                 image_id = img["id"]
                 alt = img.get("alt", "").replace("'", "''")
-                flirt_only = img.get("flirt_only", False)
+                # Use per-image unlock_level, fall back to tier level
+                unlock_level = img.get("unlock_level", tier_unlock)
                 rows.append(
                     f"  ('{character_id}', '{image_id}', "
-                    f"{unlock_level}, '{alt}', {str(flirt_only).lower()})"
+                    f"{unlock_level}, '{alt}', false)"
                 )
 
     print("-- Auto-generated from gallery_manifest.json files")

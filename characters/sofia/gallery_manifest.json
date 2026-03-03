@@ -6,263 +6,222 @@
         {
           "id": "sofia_romance_tier1_06",
           "description": "Added manually",
-          "flirt_only": true,
-          "unlock_level": 10
+          "unlock_level": 1
         },
         {
           "id": "sofia_romance_tier1_04",
           "alt": "Browsing a used bookstore, oversized denim jacket with enamel pins, flipping through an art history book with a delighted expression, dusty shelves stacked behind her",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 1
         },
         {
           "id": "sofia_friendship_tier1_01",
           "alt": "At a community art class she's teaching, laughing mid-demonstration with paint splattered on her brown cardigan, kids' artwork drying on clotheslines behind her",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 1
         },
         {
           "id": "sofia_friendship_tier1_02",
           "alt": "Sitting cross-legged on a park blanket with Frida in her lap, sketchbook open, snacks scattered around, lavender hoodie, big relaxed grin",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 5
         },
         {
           "id": "sofia_friendship_tier1_03",
           "alt": "Sorting through a box of oil pastels at a cluttered art supply store, striped long-sleeve tee and messy bun, holding up two colors with a playful undecided face",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 8
         },
         {
           "id": "sofia_friendship_tier1_04",
           "alt": "Waving from a campus courtyard bench in a graphic tee and corduroy overalls, color journal beside her, iced coffee sweating in the sun, wide friendly smile",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 11
         },
         {
           "id": "sofia_friendship_tier1_05",
           "alt": "Standing at an easel during an outdoor plein-air session, olive utility jacket rolled at the sleeves, palette in hand, squinting at the landscape with cheerful concentration",
-          "unlock_level": 1,
-          "flirt_only": false
+          "unlock_level": 14
         },
         {
           "id": "sofia_romance_tier1_01",
           "alt": "Tucked into a window seat at a rainy Portuguese cafe, cream blouse and purple scarf, sketching in her color journal, looking up with a warm surprised smile",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 17
         },
         {
           "id": "sofia_romance_tier1_02",
           "alt": "Walking through an outdoor art market at golden hour, sundress with paint stains on her fingers, holding a canvas she just bought, wind catching her hair",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 20
         },
         {
           "id": "sofia_romance_tier1_03",
           "alt": "Leaning against a campus brick wall in a lilac knit sweater and tortoiseshell glasses, sketchbook tucked under her arm, soft afternoon light catching a shy half-smile",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 23
         },
         {
           "id": "sofia_romance_tier1_05",
           "alt": "Sitting on stone steps outside a Portuguese-tiled building at dusk, white linen blouse and long floral skirt, color journal balanced on her knee, looking out with a contemplative smile",
-          "unlock_level": 10,
-          "flirt_only": true
+          "unlock_level": 26
         },
         {
           "id": "sofia_romance_tier1_07",
           "description": "Added manually",
-          "flirt_only": true,
-          "unlock_level": 10
+          "unlock_level": 29
         },
         {
           "id": "sofia_romance_tier1_08",
           "description": "Added manually",
-          "flirt_only": true,
-          "unlock_level": 10
+          "unlock_level": 32
         }
       ]
     },
     "tier2": {
-      "unlock_level": 11,
+      "unlock_level": 35,
       "images": [
         {
           "id": "sofia_friendship_tier2_01",
           "alt": "At a farmers market, holding up a weird fruit and grinning",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 35
         },
         {
           "id": "sofia_friendship_tier2_02",
           "alt": "Group painting session, mid-laugh, paint everywhere",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 38
         },
         {
           "id": "sofia_friendship_tier2_03",
           "alt": "Perched on a stool at a ceramics workshop, denim apron over a mustard henley, shaping clay on a wheel with focused delight, shelves of glazed pots behind her",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 41
         },
         {
           "id": "sofia_friendship_tier2_04",
           "alt": "Sharing a massive pasteis de nata platter at an outdoor cafe table, chunky knit cardigan, gesturing enthusiastically while telling a story, crumbs on the table",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 44
         },
         {
           "id": "sofia_friendship_tier2_05",
           "alt": "Biking along a tree-lined campus path in a vintage band tee and high-waisted jeans, basket full of art supplies, looking back over her shoulder laughing",
-          "unlock_level": 11,
-          "flirt_only": false
+          "unlock_level": 47
         },
         {
           "id": "sofia_romance_tier2_01",
           "alt": "Reading by candlelight, glasses off, hair down",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 50
         },
         {
           "id": "sofia_romance_tier2_02",
           "alt": "At a Portuguese-style cafe near campus, color journal open, pasteis de nata on the plate",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 53
         },
         {
           "id": "sofia_romance_tier2_03",
           "alt": "Close-up with paint on her cheek, genuine laugh",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 56
         },
         {
           "id": "sofia_romance_tier2_04",
           "alt": "Standing in a quiet museum gallery after hours, fitted black turtleneck and delicate gold earrings, gazing at a painting with a moved expression, gallery spotlights casting long shadows",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 59
         },
         {
           "id": "sofia_romance_tier2_05",
           "alt": "Wrapped in a plum wool coat on a foggy campus bridge at morning, coffee in both hands, nose pink from the cold, looking over her shoulder with a teasing grin",
-          "unlock_level": 11,
-          "flirt_only": true
+          "unlock_level": 62
         }
       ]
     },
     "tier3": {
-      "unlock_level": 26,
+      "unlock_level": 65,
       "images": [
         {
           "id": "sofia_friendship_tier3_01",
           "alt": "Late-night art session with Frida on her lap, cozy studio",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 65
         },
         {
           "id": "sofia_friendship_tier3_03",
           "alt": "Celebrating a finished painting with herbal tea and fairy lights in her studio",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 68
         },
         {
           "id": "sofia_friendship_tier3_04",
           "alt": "Building a blanket fort in her living room with Frida peeking out, oversized flannel shirt and fuzzy socks, arranging string lights inside, conspiratorial grin",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 71
         },
         {
           "id": "sofia_friendship_tier3_05",
           "alt": "Teaching a friend to mix watercolors at her kitchen table, paint-stained apron over a gray sweatshirt, leaning in to guide their brush, afternoon light through the window",
-          "unlock_level": 26,
-          "flirt_only": false
+          "unlock_level": 74
         },
         {
           "id": "sofia_romance_tier3_01",
           "alt": "Dressed up for a gallery opening, confident smile",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 77
         },
         {
           "id": "sofia_romance_tier3_02",
           "alt": "Rainy window reflection, contemplative and beautiful",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 80
         },
         {
           "id": "sofia_romance_tier3_03",
           "alt": "Painting at night in her studio, illuminated by fairy lights, Frida watching from the windowsill",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 83
         },
         {
           "id": "sofia_romance_tier3_05",
           "alt": "Sitting on a rooftop terrace overlooking Lisbon at sunset, off-shoulder lavender blouse and silver bracelets, holding a glass of vinho verde, expression open and unguarded",
-          "unlock_level": 26,
-          "flirt_only": true
+          "unlock_level": 86
         }
       ]
     },
     "tier4": {
-      "unlock_level": 51,
+      "unlock_level": 89,
       "images": [
         {
           "id": "sofia_friendship_tier4_01",
           "alt": "At her art therapy thesis defense, nervous but proud smile",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 89
         },
         {
           "id": "sofia_friendship_tier4_02",
           "alt": "Rooftop view of the city at sunset, peaceful expression",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 92
         },
         {
           "id": "sofia_friendship_tier4_03",
           "alt": "Unpacking a care package she made for a friend at her studio table, hand-knit scarf and pressed wildflowers laid out, wearing her favorite purple cardigan, biting her lip in anticipation",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 95
         },
         {
           "id": "sofia_friendship_tier4_04",
           "alt": "Standing in front of a community mural she organized, paint-flecked denim jacket and proud tears, neighborhood kids' signatures visible on the wall behind her",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 98
         },
         {
           "id": "sofia_friendship_tier4_05",
           "alt": "Sitting on her apartment floor surrounded by photo prints of shared memories, oversized hoodie and glasses on, Frida batting at a loose photo, looking up with a grateful watery smile",
-          "unlock_level": 51,
-          "flirt_only": false
+          "unlock_level": 101
         },
         {
           "id": "sofia_romance_tier4_01",
           "alt": "Morning light portrait, no makeup, completely natural",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 104
         },
         {
           "id": "sofia_romance_tier4_02",
           "alt": "Surrounded by her finished art therapy paintings, proud and vulnerable, studio full of color",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 107
         },
         {
           "id": "sofia_romance_tier4_03",
           "alt": "Curled on a studio daybed in an oversized paint-stained button-up, Frida asleep on her chest, first light spilling through linen curtains, peaceful unguarded expression",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 110
         },
         {
           "id": "sofia_romance_tier4_04",
           "alt": "Standing in front of a massive canvas she just finished, white tank top streaked with every color, tears in her eyes from the emotion of it, studio silent around her",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 113
         },
         {
           "id": "sofia_romance_tier4_05",
           "alt": "On a quiet Algarve beach at sunrise, cream cable-knit sweater hanging off one shoulder, wind in her hair, looking back with an expression that says she trusts you completely",
-          "unlock_level": 51,
-          "flirt_only": true
+          "unlock_level": 116
         }
       ]
     }

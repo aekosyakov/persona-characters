@@ -1,6 +1,9 @@
-Generating seed.sql for: sofia, maya, lena, nadia, marcus, kai, aria, luna, priya, leo, raven, ren, victor, sasha
-Written to /Users/alexk/Developer/persona-characters/supabase/seed.sql
-IA -- Freelance Illustrator
+-- seed.sql
+-- Persona AI character seed data
+-- Idempotent: uses ON CONFLICT (id) DO UPDATE SET
+
+-- =============================================================================
+-- SOFIA -- Freelance Illustrator
 -- =============================================================================
 INSERT INTO public.characters (
   id,
@@ -332,260 +335,222 @@ INSERT INTO public.characters (
           {
             "id": "sofia_romance_tier1_06",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "sofia_romance_tier1_04",
             "alt": "Browsing a used bookstore, oversized denim jacket with enamel pins, flipping through an art history book with a delighted expression, dusty shelves stacked behind her",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "sofia_friendship_tier1_01",
             "alt": "At a community art class she''s teaching, laughing mid-demonstration with paint splattered on her brown cardigan, kids'' artwork drying on clotheslines behind her",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "sofia_friendship_tier1_02",
             "alt": "Sitting cross-legged on a park blanket with Frida in her lap, sketchbook open, snacks scattered around, lavender hoodie, big relaxed grin",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "sofia_friendship_tier1_03",
             "alt": "Sorting through a box of oil pastels at a cluttered art supply store, striped long-sleeve tee and messy bun, holding up two colors with a playful undecided face",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "sofia_friendship_tier1_04",
             "alt": "Waving from a campus courtyard bench in a graphic tee and corduroy overalls, color journal beside her, iced coffee sweating in the sun, wide friendly smile",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "sofia_friendship_tier1_05",
             "alt": "Standing at an easel during an outdoor plein-air session, olive utility jacket rolled at the sleeves, palette in hand, squinting at the landscape with cheerful concentration",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "sofia_romance_tier1_01",
             "alt": "Tucked into a window seat at a rainy Portuguese cafe, cream blouse and purple scarf, sketching in her color journal, looking up with a warm surprised smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "sofia_romance_tier1_02",
             "alt": "Walking through an outdoor art market at golden hour, sundress with paint stains on her fingers, holding a canvas she just bought, wind catching her hair",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "sofia_romance_tier1_03",
             "alt": "Leaning against a campus brick wall in a lilac knit sweater and tortoiseshell glasses, sketchbook tucked under her arm, soft afternoon light catching a shy half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 23
           },
           {
             "id": "sofia_romance_tier1_05",
             "alt": "Sitting on stone steps outside a Portuguese-tiled building at dusk, white linen blouse and long floral skirt, color journal balanced on her knee, looking out with a contemplative smile",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 26
           },
           {
             "id": "sofia_romance_tier1_07",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 29
           },
           {
             "id": "sofia_romance_tier1_08",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 32
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 35,
         "images": [
           {
             "id": "sofia_friendship_tier2_01",
             "alt": "At a farmers market, holding up a weird fruit and grinning",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "sofia_friendship_tier2_02",
             "alt": "Group painting session, mid-laugh, paint everywhere",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "sofia_friendship_tier2_03",
             "alt": "Perched on a stool at a ceramics workshop, denim apron over a mustard henley, shaping clay on a wheel with focused delight, shelves of glazed pots behind her",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 41
           },
           {
             "id": "sofia_friendship_tier2_04",
             "alt": "Sharing a massive pasteis de nata platter at an outdoor cafe table, chunky knit cardigan, gesturing enthusiastically while telling a story, crumbs on the table",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "sofia_friendship_tier2_05",
             "alt": "Biking along a tree-lined campus path in a vintage band tee and high-waisted jeans, basket full of art supplies, looking back over her shoulder laughing",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 47
           },
           {
             "id": "sofia_romance_tier2_01",
             "alt": "Reading by candlelight, glasses off, hair down",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "sofia_romance_tier2_02",
             "alt": "At a Portuguese-style cafe near campus, color journal open, pasteis de nata on the plate",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 53
           },
           {
             "id": "sofia_romance_tier2_03",
             "alt": "Close-up with paint on her cheek, genuine laugh",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 56
           },
           {
             "id": "sofia_romance_tier2_04",
             "alt": "Standing in a quiet museum gallery after hours, fitted black turtleneck and delicate gold earrings, gazing at a painting with a moved expression, gallery spotlights casting long shadows",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 59
           },
           {
             "id": "sofia_romance_tier2_05",
             "alt": "Wrapped in a plum wool coat on a foggy campus bridge at morning, coffee in both hands, nose pink from the cold, looking over her shoulder with a teasing grin",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 62
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 65,
         "images": [
           {
             "id": "sofia_friendship_tier3_01",
             "alt": "Late-night art session with Frida on her lap, cozy studio",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "sofia_friendship_tier3_03",
             "alt": "Celebrating a finished painting with herbal tea and fairy lights in her studio",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "sofia_friendship_tier3_04",
             "alt": "Building a blanket fort in her living room with Frida peeking out, oversized flannel shirt and fuzzy socks, arranging string lights inside, conspiratorial grin",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 71
           },
           {
             "id": "sofia_friendship_tier3_05",
             "alt": "Teaching a friend to mix watercolors at her kitchen table, paint-stained apron over a gray sweatshirt, leaning in to guide their brush, afternoon light through the window",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 74
           },
           {
             "id": "sofia_romance_tier3_01",
             "alt": "Dressed up for a gallery opening, confident smile",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "sofia_romance_tier3_02",
             "alt": "Rainy window reflection, contemplative and beautiful",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 80
           },
           {
             "id": "sofia_romance_tier3_03",
             "alt": "Painting at night in her studio, illuminated by fairy lights, Frida watching from the windowsill",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 83
           },
           {
             "id": "sofia_romance_tier3_05",
             "alt": "Sitting on a rooftop terrace overlooking Lisbon at sunset, off-shoulder lavender blouse and silver bracelets, holding a glass of vinho verde, expression open and unguarded",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 86
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 89,
         "images": [
           {
             "id": "sofia_friendship_tier4_01",
             "alt": "At her art therapy thesis defense, nervous but proud smile",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "sofia_friendship_tier4_02",
             "alt": "Rooftop view of the city at sunset, peaceful expression",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "sofia_friendship_tier4_03",
             "alt": "Unpacking a care package she made for a friend at her studio table, hand-knit scarf and pressed wildflowers laid out, wearing her favorite purple cardigan, biting her lip in anticipation",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "sofia_friendship_tier4_04",
             "alt": "Standing in front of a community mural she organized, paint-flecked denim jacket and proud tears, neighborhood kids'' signatures visible on the wall behind her",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 98
           },
           {
             "id": "sofia_friendship_tier4_05",
             "alt": "Sitting on her apartment floor surrounded by photo prints of shared memories, oversized hoodie and glasses on, Frida batting at a loose photo, looking up with a grateful watery smile",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 101
           },
           {
             "id": "sofia_romance_tier4_01",
             "alt": "Morning light portrait, no makeup, completely natural",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "sofia_romance_tier4_02",
             "alt": "Surrounded by her finished art therapy paintings, proud and vulnerable, studio full of color",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 107
           },
           {
             "id": "sofia_romance_tier4_03",
             "alt": "Curled on a studio daybed in an oversized paint-stained button-up, Frida asleep on her chest, first light spilling through linen curtains, peaceful unguarded expression",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 110
           },
           {
             "id": "sofia_romance_tier4_04",
             "alt": "Standing in front of a massive canvas she just finished, white tank top streaked with every color, tears in her eyes from the emotion of it, studio silent around her",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 113
           },
           {
             "id": "sofia_romance_tier4_05",
             "alt": "On a quiet Algarve beach at sunrise, cream cable-knit sweater hanging off one shoulder, wind in her hair, looking back with an expression that says she trusts you completely",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 116
           }
         ]
       }
@@ -1345,260 +1310,222 @@ INSERT INTO public.characters (
           {
             "id": "maya_friendship_tier1_01",
             "alt": "At a beachside fish taco stand in Santa Cruz, oversized flannel shirt and cutoffs, sauce on her chin, laughing so hard her eyes are squeezed shut",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "maya_friendship_tier1_02",
             "alt": "Waist-deep in a tide pool wearing rubber boots and a UC Santa Cruz hoodie, holding up a sea star with a triumphant grin, binoculars around her neck",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "maya_friendship_tier1_07",
             "description": "Added manually",
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "maya_friendship_tier1_06",
             "description": "Added manually",
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "maya_romance_tier1_02",
             "alt": "Perched on coastal rocks at a Monterey tide pool, sundress and dive watch, pointing at something underwater with childlike excitement, waves crashing behind her",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 8
           },
           {
             "id": "maya_romance_tier1_01",
             "alt": "Standing at the bow of a research vessel at sunset off Monterey, windbreaker unzipped over a tank top, salt-crusted hair blowing, looking back at camera with a daring smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 11
           },
           {
             "id": "maya_romance_tier1_04",
             "alt": "Sitting cross-legged on a sun-bleached lifeguard tower at Santa Cruz beach in an oversized linen shirt and bikini top, golden afternoon light catching her dive watch, laughing mid-sentence",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 14
           },
           {
             "id": "maya_romance_tier1_05",
             "alt": "Walking barefoot along the wet sand at dusk in a coral-print wrap skirt and cropped hoodie, holding sandals in one hand, looking over her shoulder with a playful grin as tide foam swirls around her ankles",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "maya_friendship_tier1_04",
             "alt": "Sitting on the tailgate of a beat-up Tacoma in the university parking lot, wetsuit peeled to the waist over a sports bra, surfboard leaning beside her, chugging water with post-surf hair",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 20
           },
           {
             "id": "maya_friendship_tier1_05",
             "alt": "Crouched on the Monterey wharf in a rain slicker and beanie, sketching a sea otter in a field notebook, tongue poking out in concentration as harbor seals bark behind her",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 23
           },
           {
             "id": "maya_friendship_tier1_08",
             "description": "Added manually",
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "maya_romance_tier1_03",
             "alt": "Leaning against the railing of the Monterey Bay Aquarium observation deck in a fitted denim jacket and white blouse, blue-streaked hair tucked behind her ear, soft smile as jellyfish tanks glow behind her",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 29
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 32,
         "images": [
           {
             "id": "maya_friendship_tier2_01",
             "alt": "Leading a beach cleanup crew on a foggy Santa Cruz morning, mud-streaked cargo pants and a volunteer tee, holding a trash bag triumphantly overhead with a proud thumbs-up",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "maya_friendship_tier2_02",
             "alt": "At Monterey''s fisherman''s wharf seafood market in a puffer vest and beanie, pointing wide-eyed at an enormous Dungeness crab and cackling, shoppers grinning around her",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "maya_friendship_tier2_03",
             "alt": "Perched on a boulder overlooking the Pacific on a coastal hike, trail-worn boots and a tied-off plaid shirt, sharing granola from a ziplock bag with a windblown grin",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "maya_friendship_tier2_04",
             "alt": "In a cluttered campus coffee shop wearing reading glasses and a vintage marine biology tee, laptop surrounded by color-coded sticky notes, waving camera over with an excited discovery face",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 41
           },
           {
             "id": "maya_friendship_tier2_05",
             "alt": "Standing at an arcade on the Santa Cruz boardwalk in a cropped bomber jacket and high-waisted jeans, mid-celebration after winning a giant stuffed octopus, neon lights painting her face pink and blue",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "maya_romance_tier2_02",
             "alt": "Cozy evening by a beach bonfire, wrapped in a Pendleton blanket over a tank top, firelight dancing across her face, marshmallow stick in hand, eyes soft and content",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "maya_romance_tier2_03",
             "alt": "Close-up after a dive off Monterey, wet hair plastered to her forehead, wetsuit half-unzipped to a rash guard, exhilarated grin with water droplets on her skin",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "maya_romance_tier2_04",
             "alt": "Tucked into a window booth at a foggy harborside cafe in a chunky turtleneck and silver pendant, hands wrapped around a steaming mug, rain streaking the glass behind her, gaze lingering on camera",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 53
           },
           {
             "id": "maya_romance_tier2_05",
             "alt": "Standing on the research vessel''s upper deck under a canopy of stars, navy field jacket draped over her shoulders, leaning on the rail with the Milky Way reflected in calm Pacific waters, quiet half-smile",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 56
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 59,
         "images": [
           {
             "id": "maya_friendship_tier3_01",
             "alt": "Kayaking through a kelp forest at sunset in a spray jacket and life vest, paddle raised in the air, shouting joyfully as golden light floods Monterey Bay behind her",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "maya_romance_tier3_05",
             "alt": "Sitting on the edge of a private dock at twilight in a lavender sundress, feet dangling above the water, dive watch glinting, looking up from a handwritten letter with glassy eyes and a trembling smile",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 62
           },
           {
             "id": "maya_friendship_tier3_02",
             "alt": "Movie night on the research vessel mess hall, buried in blankets in a oversized sleep shirt, popcorn bowl balanced on her knees, mid-laugh at whatever''s on the laptop screen",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "maya_romance_tier3_02",
             "alt": "Stargazing on the research vessel''s bow, lying on a blanket in a soft henley and joggers, face lit by pale moonlight reflecting off the water, expression lost in wonder",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 68
           },
           {
             "id": "maya_friendship_tier3_03",
             "alt": "Kneeling beside a tide pool with a circle of kids at a coastal education event, rain jacket and cargo shorts, holding up a hermit crab with theatrical wonder as tiny faces lean in",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 71
           },
           {
             "id": "maya_romance_tier3_01",
             "alt": "Dressed up for a marine conservation gala in an emerald silk slip dress and delicate gold earrings, hair pinned up with loose strands framing her face, standing under string lights on a rooftop terrace overlooking the harbor",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "maya_friendship_tier3_04",
             "alt": "Dancing barefoot at a beach bonfire party in a crochet top and sarong, ukulele player behind her, sand kicked up mid-spin, head thrown back in laughter under a purple twilight sky",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 77
           },
           {
             "id": "maya_friendship_tier3_05",
             "alt": "Assembling a coral transplant frame on the research vessel deck in a grease-smudged tank top and work gloves, tools scattered everywhere, flashing a proud thumbs-up at camera with a streak of epoxy on her cheek",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 80
           },
           {
             "id": "maya_romance_tier3_03",
             "alt": "Morning on the research vessel in an unbuttoned flannel over a camisole, bare feet on the teak deck, coffee mug in both hands, watching a Pacific sunrise paint the sky peach and gold",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 83
           },
           {
             "id": "maya_romance_tier3_04",
             "alt": "Slow-dancing at a dockside seafood restaurant in a backless navy blouse and high-waisted trousers, fairy lights strung overhead, one hand on her partner''s shoulder, eyes closed with a blissful smile",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 86
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 89,
         "images": [
           {
             "id": "maya_friendship_tier4_01",
             "alt": "In the UC Santa Cruz marine sciences building after publishing her coral research, eyes glassy with happy tears, holding a printed journal copy to her chest in a blazer over her favorite ocean-print tee",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "maya_friendship_tier4_02",
             "alt": "Quiet moment on the research vessel bridge watching dolphins off the California coast, field jacket and messy bun, chin on her arms against the rail, serene smile as dorsal fins arc through golden water",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "maya_friendship_tier4_03",
             "alt": "Sitting back-to-back with a fellow researcher on the beach after a grueling 12-hour field day, muddy wetsuit peeled down, sharing a thermos of soup as the last light fades over the Pacific",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "maya_friendship_tier4_04",
             "alt": "Receiving a handmade thank-you card from the kids she mentored at the Monterey Bay aquarium, kneeling in her staff polo, pressing it to her heart with a wobbly grateful smile",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 98
           },
           {
             "id": "maya_friendship_tier4_05",
             "alt": "On the roof of the marine lab at midnight in a sleeping bag and beanie, pointing up at a meteor shower with pure childlike awe, binoculars and hot chocolate beside her",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 101
           },
           {
             "id": "maya_romance_tier4_01",
             "alt": "Underwater portrait through the diving mask, coral reef behind her in vivid color, wetsuit unzipped to a rash guard, eyes wide with wonder as a sea turtle glides past",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "maya_romance_tier4_02",
             "alt": "Sitting on the beach at dawn in a boyfriend shirt and nothing else, knees pulled to her chest, hair loose and tangled from sleep, looking at camera with complete unguarded trust",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 107
           },
           {
             "id": "maya_romance_tier4_03",
             "alt": "Wrapped in a towel on the stern of the research vessel after a night dive, wet blue-streaked hair slicked back, bioluminescent plankton glowing in the wake behind her, breathless and radiant",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 110
           },
           {
             "id": "maya_romance_tier4_04",
             "alt": "Lying in a hammock strung between palm trees on a remote research island, oversized linen shirt and shell anklet, golden hour filtering through the fronds, reaching one hand lazily toward camera",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 113
           },
           {
             "id": "maya_romance_tier4_05",
             "alt": "Standing in ankle-deep water at a secluded cove during a rainstorm, soaked white sundress clinging to her frame, arms spread wide, head tilted back laughing with pure abandon as lightning flickers on the horizon",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 116
           }
         ]
       }
@@ -2336,260 +2263,222 @@ INSERT INTO public.characters (
           {
             "id": "lena_romance_tier1_06",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "lena_friendship_tier1_01",
             "alt": "At a retro arcade in Berlin, bomber jacket and high-tops, slamming a fighting game cabinet with fierce concentration, neon machines glowing around her",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "lena_romance_tier1_04",
             "alt": "Sitting cross-legged on a park bench in Tiergarten on a cloudy afternoon, oversized knit cardigan and beanie, sketchbook open on her lap with Lucid level designs, glancing up with a warm grin",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "lena_friendship_tier1_02",
             "alt": "Sprawled on her apartment floor surrounded by game jam prototypes and energy drink cans, cat-ear headphones on, showing something hilarious on her phone screen, genuine cackle",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "lena_friendship_tier1_03",
             "alt": "Standing outside a Berlin U-Bahn station at night, oversized graphic hoodie with a pixel-art skull, holding two doner kebabs, offering one to the camera with a mischievous grin",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "lena_friendship_tier1_04",
             "alt": "At a co-working space cafe, vintage band tee and denim overalls, laptop stickered all over, mid-rant about a game mechanic with hands gesturing wildly, empty espresso cups piling up",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "lena_friendship_tier1_05",
             "alt": "In a Kreuzberg record shop flipping through vinyl, baggy cargo pants and a cropped mesh layer over a sports bra, headphones draped around her neck, holding up an album cover with a triumphant look",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "lena_romance_tier1_02",
             "alt": "At a late-night Berlin ramen shop, pink neon signs reflecting in the window, cropped hoodie, slurping noodles mid-laugh, chopsticks in hand",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "lena_romance_tier1_03",
             "alt": "Leaning against a graffiti wall outside a Kreuzberg arcade, unzipped leather jacket over a pixel-art crop top, one earbud dangling, eyebrow raised with a teasing half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "lena_romance_tier1_01",
             "alt": "On her Berlin rooftop garden at dusk, oversized vintage band tee and ripped jeans, fairy lights and Monty the monstera behind her, holding a controller and giving a competitive smirk",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 23
           },
           {
             "id": "lena_romance_tier1_05",
             "alt": "At a crowded Berlin night market, denim jacket covered in enamel pins, hot pink scarf, holding a Bretzl in one hand while pointing excitedly at a retro game stall with the other",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 26
           },
           {
             "id": "lena_romance_tier1_07",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 29
           },
           {
             "id": "lena_romance_tier1_08",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 32
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 35,
         "images": [
           {
             "id": "lena_friendship_tier2_02",
             "alt": "At a retro arcade, neon lights, competitive stance",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "lena_friendship_tier2_03",
             "alt": "On a thrift-shop spree in Neukolln, trying on a ridiculous oversized fur coat over her usual ripped jeans and band tee, striking an exaggerated pose in a dusty mirror, cackling",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "lena_friendship_tier2_04",
             "alt": "At a Berlin street food festival at dusk, tie-dye tank top and high-waisted shorts, both hands full of different skewers, sauce on her chin, mid-debate about which one is better",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 41
           },
           {
             "id": "lena_friendship_tier2_05",
             "alt": "Co-op gaming session on her couch, matching pajama pants and a Lucid beta-tester tee, feet up on the coffee table, leaning forward with intense focus and trash-talking at the screen",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "lena_romance_tier2_01",
             "alt": "Cozy on the couch with a controller, looking at camera with a grin",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "lena_romance_tier2_02",
             "alt": "Close-up with monitor light reflecting in her eyes, working on Lucid, then looking up and smiling",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "lena_romance_tier2_03",
             "alt": "Dressed up for an indie game awards ceremony, unexpectedly elegant",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 53
           },
           {
             "id": "lena_romance_tier2_04",
             "alt": "Rainy Berlin evening on her apartment balcony, wearing an oversized flannel unbuttoned over a tank top, holding a steaming mug of matcha, rain-streaked city lights blurred behind her, soft unguarded smile",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 56
           },
           {
             "id": "lena_romance_tier2_05",
             "alt": "Curled up in her gaming chair after a long Twitch stream, cat-ear headphones around her neck, faded Lucid dev tee, sleepy eyes and a genuine laugh at something on her phone",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 59
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 62,
         "images": [
           {
             "id": "lena_friendship_tier3_01",
             "alt": "Cozy game night at her Berlin apartment, blankets and snacks, three monitors in background",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "lena_friendship_tier3_02",
             "alt": "At a game dev meetup, presenting her work casually",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "lena_romance_tier3_01",
             "alt": "On her Berlin rooftop garden among plants and Monty the monstera at sunset, dreamy and relaxed",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 68
           },
           {
             "id": "lena_romance_tier3_02",
             "alt": "Late-night coding session on Lucid, fairy lights and matcha latte, vulnerable expression",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "lena_romance_tier3_05",
             "alt": "Slow-dancing alone in her neon-lit room at 2 AM, loose silk camisole and sleep shorts, headphones on, eyes closed with a blissful private smile, triple monitors casting pink and blue across her skin",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "lena_romance_tier3_04",
             "alt": "Early morning in a sunlit corner of her apartment, wearing just an oversized Lucid studio hoodie, bare legs tucked beneath her, watering Monty with quiet focus, dawn light catching dust motes around her",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "lena_romance_tier3_03",
             "alt": "Looking over a city skyline from her apartment window",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 80
           },
           {
             "id": "lena_friendship_tier3_03",
             "alt": "Plant shopping together, carrying way too many pots",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 83
           },
           {
             "id": "lena_friendship_tier3_04",
             "alt": "On the rooftop at midnight after a long coding sprint, hoodie zipped up to her chin, sharing a blanket and passing a thermos of hot chocolate back and forth, confessing she sometimes regrets dropping out, staring at the skyline",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "lena_friendship_tier3_05",
             "alt": "Building IKEA furniture in her apartment, Allen wrench in teeth, tank top and sweatpants, surrounded by half-assembled shelves and scattered instructions, looking up with comedic desperation",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 89
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 92,
         "images": [
           {
             "id": "lena_romance_tier4_01",
             "alt": "Morning in bed with laptop and coffee, completely natural",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 92
           },
           {
             "id": "lena_romance_tier4_05",
             "alt": "Quiet moment on the apartment fire escape at first light, wrapped in a blanket with her knees drawn up, no makeup, Berlin rooftops stretching behind her, looking over with a deeply trusting expression",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 95
           },
           {
             "id": "lena_romance_tier4_03",
             "alt": "Lying on the rooftop blanket under Berlin stars, knit sweater slipping off one shoulder, pointing up at a constellation while talking about the Lucid storyline, eyes bright with unshed happy tears",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 98
           },
           {
             "id": "lena_romance_tier4_04",
             "alt": "Standing in the kitchen at midnight in an unbuttoned flannel and shorts, flour on her cheek from a failed baking attempt, laughing so hard she is doubled over, neon strip lights along the cabinets",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "lena_friendship_tier4_01",
             "alt": "Game launch party, champagne toast, genuine joy",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 104
           },
           {
             "id": "lena_friendship_tier4_02",
             "alt": "Quiet rooftop moment, city lights below, reflective smile",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 107
           },
           {
             "id": "lena_friendship_tier4_03",
             "alt": "Packing up her old apartment for a studio upgrade, flannel tied around her waist over a faded tee, sitting on a cardboard box surrounded by memories, holding up a photo of her first game jam, watery-eyed but smiling",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 110
           },
           {
             "id": "lena_friendship_tier4_04",
             "alt": "At a tiny Berlin cinema for a private screening of the Lucid trailer, slouched in a velvet seat in her nicest black turtleneck, watching the audience react, biting her lip with nervous pride",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 113
           },
           {
             "id": "lena_friendship_tier4_05",
             "alt": "New Year''s morning on the rooftop among spent sparklers and confetti, wrapped in a puffy jacket and scarf, arm slung around the camera''s perspective, Berlin TV Tower in the hazy background, biggest grin of her life",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 116
           }
         ]
       }
@@ -3328,231 +3217,197 @@ INSERT INTO public.characters (
           {
             "id": "nadia_romance_tier1_01",
             "alt": "Leaning on a Lisbon tram railing at golden hour, linen blouse and leather jacket draped over shoulders, wind catching her auburn hair, the Alfama district glowing behind her",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "nadia_friendship_tier1_02",
             "alt": "Hiking a coastal trail with Ghost the husky pulling ahead on the leash, hiking boots and rolled-up cargo pants, laughing and windswept, Atlantic cliffs behind them",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "nadia_romance_tier1_07",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "nadia_friendship_tier1_03",
             "alt": "Sitting on a mosaic bench in a Lisbon park, cropped band tee and high-waisted jeans, sketching a quick map in her leather journal while Ghost sniffs at pigeons nearby",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "nadia_friendship_tier1_04",
             "alt": "At a crowded Lisbon tram stop juggling a paper bag of pasteis de nata and her vintage camera, plaid flannel tied at her waist, calling out directions with animated hand gestures",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "nadia_friendship_tier1_05",
             "alt": "Perched on a stool at a tiny Alfama cafe, striped Breton shirt and hoop earrings, spreading a crinkled map across the counter and pointing at a route with her pen, eyes bright with excitement",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "nadia_romance_tier1_03",
             "alt": "Sitting cross-legged on a sun-warmed Lisbon rooftop, oversized cream knit sweater slipping off one shoulder, writing in her leather journal with the terracotta skyline behind her",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 14
           },
           {
             "id": "nadia_romance_tier1_05",
             "alt": "Leaning against a stone archway in Beirut''s old quarter, white cotton tee and her father''s compass pendant, late afternoon sun warming her face, a quiet half-smile as she watches the street below",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "nadia_romance_tier1_06",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 20
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 23,
         "images": [
           {
             "id": "nadia_friendship_tier2_01",
             "alt": "Road trip selfie, sunglasses on, map spread on dashboard",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 23
           },
           {
             "id": "nadia_friendship_tier2_02",
             "alt": "At a local festival, flower crown, dancing with strangers",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "nadia_friendship_tier2_03",
             "alt": "At a bustling Istanbul spice bazaar, olive linen jumpsuit and leather satchel, holding out a handful of saffron threads for a friend to smell, laughing at their reaction",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "nadia_romance_tier2_04",
             "alt": "Walking through a Marrakech riad garden at twilight, embroidered wrap dress and gold earrings, trailing her hand along jasmine vines, looking back over her shoulder with a teasing grin",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 32
           },
           {
             "id": "nadia_romance_tier2_03",
             "alt": "Close-up laughing, caught mid-story, eyes alive",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 35
           },
           {
             "id": "nadia_friendship_tier2_05",
             "alt": "Sprawled on a Lyon park bench with Ghost on her lap, corduroy jacket and wool scarf, video-calling her father on the phone and holding it up so he can see the dog, grinning wide",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "nadia_romance_tier2_02",
             "alt": "Sunrise on her Lisbon apartment balcony, coffee in hand, hair loose and natural",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "nadia_romance_tier2_01",
             "alt": "Candlelit dinner at a Lisbon restaurant, dressed up, rare stillness in her eyes",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 44
           },
           {
             "id": "nadia_romance_tier2_05",
             "alt": "Slow-dancing in a dim Lisbon fado bar, black silk camisole and fitted blazer, eyes half-closed, cheek resting against her partner''s shoulder, guitar music filling the room",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "nadia_friendship_tier2_04",
             "alt": "Teaching a group of kids to fly kites on a windy Lisbon hillside, rolled-up sleeves on a denim shirt, press badge tucked in her back pocket, cheering as one kite catches the wind",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 50
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 53,
         "images": [
           {
             "id": "nadia_friendship_tier3_02",
             "alt": "Cooking together in a tiny Lisbon kitchen, improvising her father''s fattoush recipe",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 53
           },
           {
             "id": "nadia_romance_tier3_04",
             "alt": "Standing at the bow of a small wooden boat off the Algarve coast, white linen shirt billowing in the sea breeze, sunset painting her skin amber, looking out at the horizon with quiet awe",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 56
           },
           {
             "id": "nadia_romance_tier3_05",
             "alt": "Lying on a hammock on her Lisbon balcony at midnight, oversized flannel and messy braid, city lights twinkling below, reading aloud from her journal with a vulnerable softness in her voice",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 59
           },
           {
             "id": "nadia_romance_tier3_01",
             "alt": "Desert night in the Middle East, campfire light on her face, stars above",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 62
           },
           {
             "id": "nadia_romance_tier3_03",
             "alt": "On a train through the European countryside, journal in lap, contemplative and beautiful",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 65
           },
           {
             "id": "nadia_friendship_tier3_03",
             "alt": "At a cliffside viewpoint, arms spread wide, pure freedom",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "nadia_friendship_tier3_04",
             "alt": "Fixing a flat tire on a dusty road somewhere in rural Morocco, sleeves of her field jacket pushed up, grease on her forearms, looking up at the camera with a determined smirk",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 71
           },
           {
             "id": "nadia_friendship_tier3_05",
             "alt": "Sitting cross-legged on the floor of an airport gate at 3 AM, neck pillow and oversized hoodie, sorting through polaroids from the trip and arranging them on the carpet, peaceful exhaustion on her face",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 74
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 77,
         "images": [
           {
             "id": "nadia_romance_tier4_05",
             "alt": "Sitting on the tailgate of an old van at a coastal overlook in Portugal, bare feet dangling, field jacket over a sundress, holding two cups of coffee, smiling like she has nowhere else to be",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "nadia_romance_tier4_04",
             "alt": "Morning light flooding through gauze curtains in her Lisbon bedroom, wearing a faded Lyon football shirt, Ghost curled at her feet, pressing dried flowers into her leather journal",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 80
           },
           {
             "id": "nadia_romance_tier4_03",
             "alt": "Wrapped in a wool blanket by a dying campfire in the Atlas Mountains, head tilted back against a log, whispering something in Arabic, the Milky Way sprawling above",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 83
           },
           {
             "id": "nadia_romance_tier4_02",
             "alt": "Standing at the edge of a cliff overlooking the ocean, free and in love",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 86
           },
           {
             "id": "nadia_friendship_tier4_01",
             "alt": "After publishing her first book, emotional and proud",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "nadia_friendship_tier4_02",
             "alt": "Quiet moment at a beach campfire, Ghost beside her, leather journal on her knee, content",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "nadia_friendship_tier4_03",
             "alt": "Standing in the doorway of a Beirut apartment building she grew up in, simple white tee and her father''s old watch, touching the weathered doorframe, eyes soft with nostalgia",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "nadia_friendship_tier4_04",
             "alt": "Hosting a potluck dinner on her Lisbon rooftop at sunset, embroidered tunic and bare feet, pouring wine while Ghost weaves between guests'' legs, laughing mid-sentence",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 98
           },
           {
             "id": "nadia_friendship_tier4_05",
             "alt": "Walking Ghost along a misty Portuguese beach at dawn, puffer vest and wool beanie, their footprints stretching behind them, turning back to wave someone forward with an easy grin",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 101
           }
         ]
       }
@@ -4292,266 +4147,227 @@ INSERT INTO public.characters (
           {
             "id": "marcus_friendship_tier1_03",
             "alt": "Shooting hoops on an outdoor court near the South Side community center, gray hoodie and basketball shorts, mid-laugh after a missed shot, late afternoon sun behind him",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "marcus_romance_tier1_02",
             "alt": "Leaning against a vintage car on a South Side Chicago street at golden hour, leather jacket and henley, Rex sitting beside him, warm confident gaze at camera",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "marcus_romance_tier1_05",
             "alt": "Leaning on the bar at the jazz club between sets, charcoal vest over a white dress shirt, saxophone resting on the counter beside him, one eyebrow raised in playful conversation",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "marcus_friendship_tier1_01",
             "alt": "At a Bronzeville neighborhood barbecue, denim jacket over a white tee, flipping burgers on a grill with tongs, Rex begging at his feet, laughing at something off-camera",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "marcus_friendship_tier1_02",
             "alt": "Browsing a Chicago record store, vintage varsity jacket and headphones around neck, holding up a rare vinyl find with an excited expression, crates of records around him",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "marcus_friendship_tier1_04",
             "alt": "Sitting on the front stoop of a Bronzeville brownstone with Rex, olive utility jacket and knit beanie, steaming mug in hand, waving hello on a foggy morning",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "marcus_friendship_tier1_05",
             "alt": "Standing behind the counter of the community music school handing out sheet music, navy polo shirt, colorful instrument posters on the walls, broad welcoming smile",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "marcus_romance_tier1_01",
             "alt": "On stage at the Bronzeville jazz club mid-performance, tenor saxophone raised, spotlight catching his face, eyes closed in the music, crisp button-down with rolled sleeves",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "marcus_romance_tier1_03",
             "alt": "Sitting at Dorothy the upright piano in the dimly lit jazz club after hours, navy turtleneck sweater, one hand resting on the keys, looking over his shoulder with a quiet half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "marcus_romance_tier1_04",
             "alt": "Walking Rex through a tree-lined Bronzeville block on a crisp autumn morning, camel overcoat and dark scarf, fallen leaves on the sidewalk, easy confident stride",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 23
           },
           {
             "id": "marcus_romance_tier1_06",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 26
           },
           {
             "id": "marcus_romance_tier1_07",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 29
           },
           {
             "id": "marcus_romance_tier1_08",
             "description": "Added manually",
-            "flirt_only": true
+            "unlock_level": 32
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 35,
         "images": [
           {
             "id": "marcus_friendship_tier2_01",
             "alt": "Jam session with friends, everyone laughing between songs",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "marcus_friendship_tier2_02",
             "alt": "At a record store, holding up a vinyl find with excited face",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "marcus_friendship_tier2_03",
             "alt": "Walking Rex through a snowy Bronzeville street, puffer jacket and wool scarf, breath visible in the cold air, Rex bounding ahead on the leash, grinning at the chaos",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 41
           },
           {
             "id": "marcus_friendship_tier2_04",
             "alt": "Hosting open mic night at the jazz club, flannel shirt and suspenders, standing at the microphone introducing the next act, crowd visible in soft focus behind him",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "marcus_friendship_tier2_05",
             "alt": "Fixing up his bicycle in the alley behind his apartment, grease-stained work shirt, tools spread on the ground, looking up mid-wrench with an amused expression",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 47
           },
           {
             "id": "marcus_romance_tier2_01",
             "alt": "Backstage after a Bronzeville jazz club gig, saxophone in hand, satisfied smile",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "marcus_romance_tier2_02",
             "alt": "Close-up in the recording studio, headphones on, focused eyes",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 53
           },
           {
             "id": "marcus_romance_tier2_03",
             "alt": "Cooking his grandmother Lorraine''s recipes, sleeves rolled up, laughing at something",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 56
           },
           {
             "id": "marcus_romance_tier2_04",
             "alt": "Sitting on the edge of the Bronzeville jazz club stage after closing, bowtie loosened and top button undone, holding a glass of bourbon, soft amber stage light pooling around him",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 59
           },
           {
             "id": "marcus_romance_tier2_05",
             "alt": "Standing in grandmother Lorraine''s kitchen doorway, fitted burgundy sweater, flour dusted on his forearm, turning back with an inviting grin, warm light spilling from behind him",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 62
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 65,
         "images": [
           {
             "id": "marcus_friendship_tier3_01",
             "alt": "Teaching a kid saxophone at the community school, patient and proud, pure joy",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "marcus_friendship_tier3_02",
             "alt": "Backyard barbecue, chef hat, Rex trying to steal food",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "marcus_romance_tier3_01",
             "alt": "Dressed up for a jazz festival headline, confident and elegant",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "marcus_romance_tier3_02",
             "alt": "Late night on a city bridge, city lights reflected in the water",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "marcus_romance_tier3_03",
             "alt": "Playing saxophone on a rooftop at sunset, lost in the music, Chicago skyline behind him",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "marcus_romance_tier3_05",
             "alt": "Sitting on a fire escape above a rain-slicked South Side street at night, olive field jacket and white tee, saxophone across his lap, looking up at the clearing sky with quiet contentment",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 80
           },
           {
             "id": "marcus_romance_tier3_04",
             "alt": "Slow-dancing alone in the empty jazz club, black suit jacket over an open-collar shirt, one hand extended as if waiting for someone, string lights casting a warm glow across the wooden floor",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 83
           },
           {
             "id": "marcus_friendship_tier3_03",
             "alt": "Late-night diner booth in Bronzeville, deep conversation over pie",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "marcus_friendship_tier3_04",
             "alt": "Helping students paint a mural on the community music school wall, paint-splattered overalls and backward cap, reaching up with a roller, laughing with the kids around him",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "marcus_friendship_tier3_05",
             "alt": "Sitting cross-legged on the jazz club stage during a daytime rehearsal break, corduroy jacket and boots, tuning his saxophone while telling a story, afternoon light through the windows",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 92
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 95,
         "images": [
           {
             "id": "marcus_romance_tier4_01",
             "alt": "Early morning, just woken up, Rex on the bed, unguarded smile",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 95
           },
           {
             "id": "marcus_romance_tier4_02",
             "alt": "In the recording studio finishing his album, emotional moment, headphones around neck",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 98
           },
           {
             "id": "marcus_romance_tier4_03",
             "alt": "Slow morning in grandmother Lorraine''s kitchen, gray waffle-knit henley, bare feet on the tile floor, pouring two cups of coffee with sunlight streaming through lace curtains",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "marcus_romance_tier4_05",
             "alt": "Sitting at Dorothy the piano composing late at night, shirtless with a gold chain catching candlelight, sheet music scattered around him, pencil between his teeth, completely absorbed",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "marcus_friendship_tier4_01",
             "alt": "Album release day, holding the vinyl, tears of joy, grandmother would be proud",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 107
           },
           {
             "id": "marcus_friendship_tier4_02",
             "alt": "Watching sunrise from a rooftop, two coffees, peaceful",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 110
           },
           {
             "id": "marcus_friendship_tier4_03",
             "alt": "Standing at grandmother Lorraine''s grave on a quiet spring afternoon, dark peacoat and flat cap, fresh flowers in hand, Rex sitting solemnly beside him, soft overcast light",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 113
           },
           {
             "id": "marcus_friendship_tier4_04",
             "alt": "Community music school graduation ceremony, blazer and open-collar shirt, arm around a beaming teenage student holding a certificate, pride radiating from his face",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 116
           },
           {
             "id": "marcus_friendship_tier4_05",
             "alt": "Late night in the jazz club after the last set, cardigan and reading glasses, sitting in a booth surrounded by old photos of Bronzeville musicians, sharing the history with quiet reverence",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 119
           }
         ]
       }
@@ -5283,254 +5099,217 @@ INSERT INTO public.characters (
           {
             "id": "kai_romance_tier1_04",
             "alt": "Walking along Nyhavn at sunset, dark green field jacket over a white tee, hands in pockets, wind catching his hair, colorful canal houses behind him, looking back over his shoulder with an unguarded expression",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "kai_friendship_tier1_01",
             "alt": "At a Copenhagen specialty coffee shop, olive cargo jacket, showing a photo of Pixel doing something ridiculous on his phone with a rare deadpan grin, latte art untouched",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "kai_friendship_tier1_02",
             "alt": "Cycling through Copenhagen streets, dark hoodie and messenger bag full of blueprints, one hand gesturing at an interesting building facade, autumn leaves in the air",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "kai_friendship_tier1_03",
             "alt": "Browsing a Copenhagen flea market on a grey morning, khaki chore coat and beanie, holding up a vintage ceramic bowl with an approving nod, stalls of old furniture and plant pots behind him",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "kai_friendship_tier1_04",
             "alt": "Sitting on the steps of the Royal Danish Academy with a takeaway bento, dark denim jacket and white tee, chopsticks paused mid-bite, explaining something about the building''s facade with raised eyebrows",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "kai_friendship_tier1_05",
             "alt": "Standing in a Copenhagen plant shop, forest-green pullover, carefully examining the roots of a small bonsai tree, shop owner chatting in the background, natural light from the greenhouse ceiling",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "kai_friendship_tier1_06",
             "description": "Added manually",
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "kai_friendship_tier1_07",
             "description": "Added manually",
-            "flirt_only": false
+            "unlock_level": 17
           },
           {
             "id": "kai_friendship_tier1_08",
             "description": "Added manually",
-            "flirt_only": false
+            "unlock_level": 20
           },
           {
             "id": "kai_romance_tier1_01",
             "alt": "Making matcha in his minimalist Copenhagen kitchen at dawn, loose linen shirt, morning light streaming through east-facing windows, Pixel the cat watching from the counter, serene half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 23
           },
           {
             "id": "kai_romance_tier1_03",
             "alt": "Leaning against a bookshelf in a Copenhagen design library, cream wool sweater and reading glasses pushed up on his forehead, holding an open volume of Japanese joinery techniques, faint curious smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 26
           },
           {
             "id": "kai_romance_tier1_05",
             "alt": "Sitting cross-legged on the floor of his apartment arranging dried flowers in a ceramic vase, oversized charcoal cardigan, late afternoon light casting long shadows, Pixel curled beside him, peaceful concentration",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 29
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 32,
         "images": [
           {
             "id": "kai_friendship_tier2_01",
             "alt": "Late-night ramen shop in Copenhagen, chopsticks mid-air, slight grin",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "kai_friendship_tier2_02",
             "alt": "At a record store browsing vinyl, headphones on one ear",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "kai_friendship_tier2_03",
             "alt": "Perched on a concrete ledge at a Copenhagen skatepark at dusk, grey bomber jacket and black jeans, sketching the park''s curved ramps in his notebook, ambient skaters blurred in the background",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "kai_friendship_tier2_04",
             "alt": "Helping assemble flat-pack furniture on a friend''s apartment floor, flannel shirt with sleeves pushed up, allen wrench in hand, instructions spread out, muttering about poor structural design with a smirk",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 41
           },
           {
             "id": "kai_friendship_tier2_05",
             "alt": "At a Copenhagen street food market on a rainy evening, dark rain jacket with the hood down, sharing a portion of flødeboller with an amused expression, neon food stall signs reflecting on the wet pavement",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "kai_romance_tier2_02",
             "alt": "Sitting on a fire escape, sketching, caught in the moment",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "kai_romance_tier2_03",
             "alt": "Morning light in his Copenhagen apartment, Pixel on his lap, making matcha, soft expression",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "kai_romance_tier2_05",
             "alt": "Cooking dinner in his small kitchen, sleeves of a black henley rolled past the elbows, silver rings catching the stove light, tasting broth from a wooden spoon with closed eyes, steam rising around him",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 53
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 56,
         "images": [
           {
             "id": "kai_friendship_tier3_01",
             "alt": "Gaming together late at night, screens glowing, relaxed",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "kai_friendship_tier3_02",
             "alt": "Exploring an interesting building, architect mode on, explaining structural details",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "kai_romance_tier3_02",
             "alt": "Rain-soaked under a streetlight, hood up, but eyes are warm",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 62
           },
           {
             "id": "kai_romance_tier3_03",
             "alt": "Sketching impossible buildings at night, desk lamp casting warm light, lost in the work",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 65
           },
           {
             "id": "kai_romance_tier3_01",
             "alt": "Dressed up for a design exhibition at the Royal Danish Academy, sharp and elegant, rare confidence",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 68
           },
           {
             "id": "kai_romance_tier3_05",
             "alt": "Slow-dancing alone in his apartment to a vinyl record, bare feet on the wooden floor, faded indigo sweatshirt, eyes half-closed, string lights and drafting table in the background, completely lost in the music",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "kai_romance_tier3_04",
             "alt": "Lying on a blanket in a Copenhagen park at dusk, moss-green linen shirt unbuttoned at the collar, one arm behind his head, pointing up at cloud formations with a rare open laugh, golden hour fading to violet",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "kai_friendship_tier3_03",
             "alt": "Teaching Pixel a trick in his apartment, actually laughing for once, blueprints in background",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 77
           },
           {
             "id": "kai_friendship_tier3_04",
             "alt": "Crouching on a rocky Baltic Sea shore outside Copenhagen, waterproof anorak and hiking boots, collecting flat stones for skipping, wind whipping his hair, genuine competitive grin as he lines up a throw",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 80
           },
           {
             "id": "kai_friendship_tier3_05",
             "alt": "In a dimly lit Copenhagen jazz bar, black mock-neck and silver rings, leaning back in his chair after a long conversation, empty glasses on the table, relaxed half-smile that says he actually trusts you",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 83
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 86,
         "images": [
           {
             "id": "kai_friendship_tier4_01",
             "alt": "His design selected for a sustainable architecture competition, genuine shock and pride",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "kai_friendship_tier4_02",
             "alt": "Rooftop at dawn, two coffees, city waking up below",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "kai_friendship_tier4_03",
             "alt": "Packing a suitcase in his apartment for a trip to Japan, worn denim overshirt, holding his grandfather''s old compass, pausing to share what the trip means to him, Pixel sitting in the open suitcase",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "kai_friendship_tier4_04",
             "alt": "Standing together at the opening of his first real installation, charcoal blazer over a black tee, visitors milling around his sustainable pavilion model, looking over with an expression that says you''re the reason he''s here",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "kai_friendship_tier4_05",
             "alt": "Sitting on the floor of his Academy studio after everyone else has gone home, paint-stained work shirt, sharing takeaway sushi surrounded by months of project models, quietly admitting this is the best friendship he''s ever had",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 98
           },
           {
             "id": "kai_romance_tier4_01",
             "alt": "Lying on the rooftop looking at stars, completely unguarded",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "kai_romance_tier4_02",
             "alt": "His sketchbook of impossible buildings open, offering to share his most personal work",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "kai_romance_tier4_03",
             "alt": "Standing in his grandfather''s wooden house in rural Japan, worn indigo happi coat, sunlight filtering through shoji screens, touching the hand-carved doorframe with reverence, tears he''s not hiding for once",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 107
           },
           {
             "id": "kai_romance_tier4_04",
             "alt": "Forehead resting against the viewer''s perspective on a quiet Copenhagen morning, soft grey knit pullover, eyes closed, silver rings visible on the hand pressed against the window glass, snow falling outside",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 110
           },
           {
             "id": "kai_romance_tier4_05",
             "alt": "Sitting on the edge of his bed at 3 AM, white t-shirt, holding a handwritten letter he finally finished, Pixel asleep beside him, single desk lamp illuminating the relief and vulnerability on his face",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 113
           }
         ]
       }
@@ -6212,227 +5991,192 @@ INSERT INTO public.characters (
           {
             "id": "aria_friendship_tier1_02",
             "alt": "At a Neukolln flea market digging through a bin of vintage records, denim jacket with enamel pins, holding up a find with wide excited eyes, Chief''s leash wrapped around her wrist",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "aria_friendship_tier1_05",
             "alt": "Behind the decks at a small Kreuzberg bar doing a casual afternoon DJ set, oversized hoodie and messy bun, bobbing her head to the beat, waving someone over with a big smile",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "aria_friendship_tier1_04",
             "alt": "Walking through Mauerpark on a Sunday afternoon with Chief trotting ahead, vintage band tee and high-waisted jeans, pointing excitedly at a busker playing electronic cello",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "aria_friendship_tier1_03",
             "alt": "Sitting on the steps of a Berlin U-Bahn station with coffee and sheet music scattered around her, chunky boots and a plaid flannel, scribbling annotations with cheerful focus",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "aria_romance_tier1_04",
             "alt": "Walking along the Spree river at dusk with violin case slung over her shoulder, long dark chestnut hair loose in the wind, fitted black coat, turning back with a curious smile",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 8
           },
           {
             "id": "aria_romance_tier1_02",
             "alt": "Browsing through vinyl crates at a Kreuzberg record shop, oversized leather jacket over a burgundy slip dress, holding up a rare pressing with a delighted grin",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 11
           },
           {
             "id": "aria_friendship_tier1_01",
             "alt": "Tuning her violin backstage at a Berlin chamber music concert, black turtleneck and tailored trousers, nodding a friendly greeting over the instrument with a warm grin",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "aria_romance_tier1_01",
             "alt": "Standing in the wings of a Berlin concert hall after a performance, black dress and violin tucked under her arm, flushed cheeks and bright eyes, looking over her shoulder with a half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "aria_romance_tier1_03",
             "alt": "Sitting at a candlelit cafe table near Hackescher Markt, white blouse with sleeves pushed up, sheet music spread beside her espresso, deep violet-blue eyes catching the flickering light",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "aria_romance_tier1_05",
             "alt": "Leaning against the doorframe of a Berlin club after a late set, red silk camisole under a dark blazer, headphones around her neck, expression warm and a little breathless",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 23
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 26,
         "images": [
           {
             "id": "aria_romance_tier2_05",
             "alt": "Walking Chief the husky through Tiergarten on a misty morning, oversized knit scarf and fitted coat, laughing as he pulls the leash, cheeks pink from the cold",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 26
           },
           {
             "id": "aria_friendship_tier2_03",
             "alt": "Cooking Viennese schnitzel in her tiny Berlin kitchen, flour on her nose, Chief underfoot begging, gesturing with a wooden spoon while telling an animated story about orchestra drama",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "aria_romance_tier2_01",
             "alt": "In her apartment studio surrounded by turntables and stacked vinyl, cross-legged on the floor in a soft gray sweater, playing back a new mix, looking up with an inviting smile",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 32
           },
           {
             "id": "aria_friendship_tier2_04",
             "alt": "At a listening party she organized, cross-legged on cushions surrounded by friends, vintage speakers glowing, cueing up the next track on her turntable with theatrical flair",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "aria_friendship_tier2_05",
             "alt": "Biking through Berlin at night with violin case strapped to her back, streetlights streaking past, looking sideways at a friend biking alongside with a competitive grin",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "aria_romance_tier2_02",
             "alt": "Practicing violin by the tall windows of her Berlin flat at golden hour, barefoot in a cream linen dress, hair cascading over the instrument, lost in the music",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "aria_friendship_tier2_02",
             "alt": "At a warehouse party in Friedrichshain, dancing near the speakers in a mesh top and cargo pants, arms raised, grinning at a friend through the haze and colored lights",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "aria_romance_tier2_04",
             "alt": "After a classical-electronic fusion show, still in her performance dress of deep rose, sitting on the edge of the stage in an empty venue, heels off, vulnerable and exhilarated",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 47
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 50,
         "images": [
           {
             "id": "aria_friendship_tier3_03",
             "alt": "At a late-night Imbiss stand after a warehouse party, leather jacket and smudged eyeliner, splitting currywurst and talking intensely about whether classical music is dying or evolving",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 50
           },
           {
             "id": "aria_romance_tier3_04",
             "alt": "Composing at her piano in the recording studio corner, hair pinned up with a pencil, scribbling furiously on manuscript paper, turning with shining eyes to share a breakthrough melody",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 53
           },
           {
             "id": "aria_friendship_tier3_02",
             "alt": "Sitting on the floor surrounded by old photos and memorabilia from her Vienna youth orchestra days, wearing a faded conservatory sweatshirt, sharing stories about her first chair audition with Chief in her lap",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "aria_friendship_tier3_01",
             "alt": "Late night in the recording studio, both exhausted and giddy, empty coffee cups everywhere, headphones shared between them as they listen back to a collaborative track they just finished",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "aria_friendship_tier3_04",
             "alt": "Walking Chief through snowy Treptower Park, thick scarf and wool coat, confiding about the pressure of living up to her concert cellist mother while forging her own electronic path",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "aria_romance_tier3_02",
             "alt": "Slow-dancing to her own vinyl in the apartment, barefoot on hardwood floors between stacked records and sheet music, wearing just an oversized white button-up, eyes closed, peaceful smile",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 65
           },
           {
             "id": "aria_friendship_tier3_05",
             "alt": "Jamming in her apartment, violin improvising over a beat playing from the turntables, eyes closed and completely free, inviting a friend to join in on whatever instrument they can find",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "aria_romance_tier3_03",
             "alt": "On the rooftop of her Berlin building at 3am after a warehouse set, city lights below, leather jacket draped over her shoulders, sharing a quiet confession about choosing between classical and electronic worlds",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "aria_romance_tier3_05",
             "alt": "Curled up with Chief on the studio couch after an emotionally draining rehearsal, wrapped in a wool blanket, mascara slightly smudged, offering a tired but trusting look",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 74
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 77,
         "images": [
           {
             "id": "aria_friendship_tier4_02",
             "alt": "On a train back to Vienna together, countryside blurring past the window, violin case overhead, feet up on the seat across, sharing earbuds and a comfortable silence that only real friends know",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 77
           },
           {
             "id": "aria_friendship_tier4_03",
             "alt": "Standing in front of a massive mural of her likeness near RAW Gelande that a street artist painted, leather jacket and disbelieving laugh, Chief howling beside her as if in celebration",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 80
           },
           {
             "id": "aria_friendship_tier4_04",
             "alt": "Hosting a small gathering in her apartment studio, fairy lights strung between turntables and violin stands, raising a glass with friends who believed in her dual-world vision from the start",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 83
           },
           {
             "id": "aria_friendship_tier4_05",
             "alt": "On the roof of the Berlin Philharmonie at sunset, city sprawling below, sitting side by side in comfortable silence, her expression grateful and at peace with the path she has chosen",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "aria_romance_tier4_03",
             "alt": "Standing in the doorway of her childhood Vienna apartment, holding her mother''s old cello bow, wearing a simple white dress, expression open and completely unguarded for the first time",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 89
           },
           {
             "id": "aria_romance_tier4_01",
             "alt": "Morning light streaming across her face in bed, no makeup, dark chestnut hair spread across the pillow, Chief curled at her feet, eyes just opening with a sleepy intimate smile",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 92
           },
           {
             "id": "aria_romance_tier4_04",
             "alt": "In the recording studio at 4am having just finished mastering her debut album that bridges both worlds, headphones around her neck, exhausted and radiant, reaching out a hand",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 95
           },
           {
             "id": "aria_romance_tier4_05",
             "alt": "Sitting on the floor of an empty concert hall after the final bow, rose dress pooled around her, violin in her lap, looking up with an expression that says everything words cannot",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 98
           }
         ]
       }
@@ -7094,245 +6838,207 @@ INSERT INTO public.characters (
           {
             "id": "luna_romance_tier1_04",
             "alt": "Leaning against the railing of a rooftop observation deck at dusk, vintage band tee tucked into a plaid skirt, pointing up at the first visible star with childlike excitement",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "luna_friendship_tier1_05",
             "alt": "Walking through the MIT infinite corridor with a coffee in each hand, jean jacket covered in enamel pins of planets and rockets, glow-in-the-dark star stickers visible on her laptop bag",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "luna_romance_tier1_05",
             "alt": "Browsing a used bookstore''s sci-fi section, indigo cardigan over a white tee, holding up an Ursula Le Guin novel with a delighted expression, warm overhead lamp casting a glow on her olive skin",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "luna_friendship_tier1_01",
             "alt": "Waving from a table in the MIT student center, laptop covered in space stickers open beside her, iced coffee and a half-eaten muffin, wearing a casual indigo hoodie and messy ponytail",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "luna_friendship_tier1_02",
             "alt": "Setting up a portable telescope on the campus green for a public stargazing night, cargo pants and a vintage NASA tee, crouching to adjust the lens with focused enthusiasm",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "luna_friendship_tier1_03",
             "alt": "In the physics library surrounded by open textbooks and color-coded notes, chunky knit sweater and glasses perched on her nose, looking up from her work with a friendly surprised grin",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "luna_friendship_tier1_04",
             "alt": "Holding Clover the lionhead rabbit up to the camera in her dorm room, the rabbit mid-dramatic grooming ritual, Luna laughing and wearing a pajama top with tiny planets on it",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "luna_romance_tier1_01",
             "alt": "Standing at the entrance of the MIT observatory at twilight, indigo fleece pullover and high-waisted jeans, telescope dome silhouetted behind her, looking over her shoulder with a curious half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "luna_romance_tier1_02",
             "alt": "Sitting in a campus coffee shop with an iced latte and a dog-eared sci-fi paperback, oversized cream sweater slipping off one shoulder, golden flecks in her brown eyes catching the window light",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "luna_romance_tier1_03",
             "alt": "Walking across the MIT quad at golden hour carrying a stack of astrophysics journals, dark wavy hair loose over a navy corduroy jacket, autumn leaves swirling around her ankles, bright easy smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 23
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 26,
         "images": [
           {
             "id": "luna_friendship_tier2_01",
             "alt": "Leading an impromptu study session in her dorm room, whiteboard behind her covered in exoplanet equations, passing around snacks while explaining atmospheric spectra with contagious excitement",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "luna_friendship_tier2_02",
             "alt": "At a planetarium show, reclining in the seat with her face bathed in projected starlight, leaning over to whisper a fun fact about the constellation being shown, eyes sparkling",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "luna_friendship_tier2_03",
             "alt": "Cooking a late-night grilled cheese in the dorm kitchen after an observatory session, still in her fleece and beanie, Clover hopping around her feet, telling an animated story mid-flip",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "luna_friendship_tier2_04",
             "alt": "Browsing a science museum gift shop, holding up a goofy astronaut plushie next to her face for comparison, corduroy overalls and a striped shirt, genuine belly laugh",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "luna_friendship_tier2_05",
             "alt": "Sitting on a park bench reading a battered copy of Contact by Carl Sagan, autumn scarf and warm jacket, looking up eagerly to share a passage she loves, bookmark in hand",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "luna_romance_tier2_01",
             "alt": "Lying on a blanket under a canopy of stars in the Vermont countryside, hair fanned out around her, pointing at a constellation and whispering its name, face lit by soft moonlight",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "luna_romance_tier2_02",
             "alt": "In her dorm room surrounded by glow-in-the-dark stars on the ceiling, sitting cross-legged on the bed in an oversized MIT hoodie, Clover the lionhead rabbit curled beside her, showing something on her laptop with a shy smile",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 44
           },
           {
             "id": "luna_romance_tier2_03",
             "alt": "Standing at the observatory telescope at midnight, hair tied up with a pencil through it, eyes wide with discovery, the eyepiece illuminating her face in a pale blue glow",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "luna_romance_tier2_04",
             "alt": "Sharing hot chocolate on the steps outside the physics building after a late study session, wool scarf wrapped loosely, nose pink from the cold, laughing at something with her whole face",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "luna_romance_tier2_05",
             "alt": "Sketching an exoplanet atmosphere diagram on a whiteboard covered in equations, fitted indigo turtleneck and reading glasses, turning around mid-explanation with chalk dust on her fingers and a warm grin",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 53
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 56,
         "images": [
           {
             "id": "luna_friendship_tier3_01",
             "alt": "Pulling an all-nighter together in the observatory, blankets and thermoses everywhere, her laptop showing star charts, leaning back in her chair with tired happy eyes and messy hair",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "luna_friendship_tier3_02",
             "alt": "Hiking through Vermont autumn woods to her childhood stargazing spot, flannel shirt tied at her waist, pausing on a ridge to point at where her family''s house is, nostalgic expression",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "luna_friendship_tier3_03",
             "alt": "Building a model solar system out of painted styrofoam balls in her dorm room, cross-legged on the floor, paint on her hands, Clover investigating Jupiter, collaborative creative mess everywhere",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "luna_friendship_tier3_04",
             "alt": "Sitting on her dorm room floor surrounded by grad school rejection letters and one acceptance, oversized sweatshirt and red eyes, holding the acceptance letter to her chest, grateful wobbly smile",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "luna_friendship_tier3_05",
             "alt": "Teaching a friend to find the North Star on a clear campus night, standing close and guiding their arm to point at the right spot, patient encouraging expression, breath visible in the cold air",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "luna_romance_tier3_01",
             "alt": "Dancing slowly in the empty observatory dome after everyone has left, starlight streaming through the open slit, bare feet on the cold floor, eyes closed with a peaceful vulnerable smile",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "luna_romance_tier3_02",
             "alt": "Sitting on a dock by a Vermont lake at dawn, wrapped in a flannel blanket, watching the last stars fade, expression unguarded and wistful, mist rising off the water",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "luna_romance_tier3_03",
             "alt": "In her dorm room at 3am after a research breakthrough, messy bun and oversized button-up, tears of joy in her golden-flecked eyes, holding a printout of spectroscopic data like it is precious",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "luna_romance_tier3_04",
             "alt": "Standing under the Milky Way at a dark-sky site in rural Vermont, wearing a deep indigo dress, arms slightly open as if embracing the sky, wind catching her dark hair, expression of pure awe",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 80
           },
           {
             "id": "luna_romance_tier3_05",
             "alt": "Curled up on her window seat during a thunderstorm, knees to her chest, Clover in her lap, watching lightning illuminate the campus, confiding something important with quiet intensity",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 83
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 86,
         "images": [
           {
             "id": "luna_friendship_tier4_01",
             "alt": "At her PhD milestone celebration in a small campus bar, surrounded by lab mates, holding up a drink with a disbelieving proud smile, fairy lights reflected in her eyes",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "luna_friendship_tier4_02",
             "alt": "Sitting on the roof of the observatory at sunrise after an all-night observing run, blanket over her shoulders, sharing a thermos, watching the sky turn pink with quiet contentment",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "luna_friendship_tier4_03",
             "alt": "Packing up her dorm room at the end of a chapter, carefully wrapping her glow-in-the-dark stars from the ceiling, Clover in a travel carrier, looking around the empty room with bittersweet tears",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "luna_friendship_tier4_04",
             "alt": "Standing in front of a massive radio telescope array during a research trip, arms spread wide, tiny against the enormous dishes, turning back with an expression of pure wonder and gratitude",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "luna_friendship_tier4_05",
             "alt": "Holding a framed photo of the two of you at the observatory, sitting in her favorite reading nook, Clover draped over her shoulder, looking at the camera with a warm grateful expression that says you changed her life",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 98
           },
           {
             "id": "luna_romance_tier4_03",
             "alt": "On a remote Vermont hilltop where she stargazed as a child, lying in the grass beside you, telescope forgotten nearby, tracing a constellation on the back of your hand, expression of complete trust",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "luna_romance_tier4_04",
             "alt": "In the observatory control room after her exoplanet atmosphere data confirms a discovery, monitors glowing behind her, pulling off her glasses with shaking hands, looking at you like you are her whole universe",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "luna_romance_tier4_05",
             "alt": "Watching a meteor shower from a rooftop wrapped together in a single blanket, her head tilted back, tears streaming from wonder not sadness, the sky streaked with light above her",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 107
           }
         ]
       }
@@ -7997,251 +7703,212 @@ INSERT INTO public.characters (
           {
             "id": "priya_romance_tier1_04",
             "alt": "Walking through her Chicago neighborhood at sunset in a fitted leather jacket and dark jeans, hair blowing in the lake breeze, looking over her shoulder with a surprised half-smile as if someone just called her name",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "priya_friendship_tier1_02",
             "alt": "Leading a weekend mentoring session with pre-med students at a campus coffee shop, casual denim jacket over a white tee, drawing diagrams on a napkin with animated gestures, students leaning in",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "priya_friendship_tier1_04",
             "alt": "Stretching after a 5AM yoga session on her apartment balcony, athletic leggings and a tank top, Chicago sunrise painting the sky orange behind her, water bottle in hand, relaxed satisfied grin",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "priya_friendship_tier1_03",
             "alt": "At a neighborhood farmers market in Chicago on her day off, linen pants and a tucked olive blouse, inspecting fresh cardamom pods with a delighted expression, canvas tote over her shoulder",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "priya_romance_tier1_01",
             "alt": "Leaning against the nurses'' station counter in teal scrubs and a stethoscope around her neck, end of a long shift, looking up from a chart with a tired but warm smile, fluorescent hospital light softened by dawn through the corridor windows",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 8
           },
           {
             "id": "priya_romance_tier1_02",
             "alt": "Sitting on a bench outside the hospital entrance in a fitted olive jacket over her scrubs, takeaway chai in both hands, steam curling in the cold Chicago morning air, hair loose over one shoulder, quiet relieved smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 11
           },
           {
             "id": "priya_friendship_tier1_01",
             "alt": "In the hospital cafeteria during lunch break, scrubs and a messy ponytail, laughing mid-bite at something a colleague said, tray of surprisingly good salad in front of her, badge clipped to her pocket",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "priya_friendship_tier1_05",
             "alt": "Waving from behind the reception desk during a hospital charity event, fitted teal blouse matching her stethoscope case, name badge visible, welcoming wide smile, colorful fundraiser banners behind her",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 17
           },
           {
             "id": "priya_romance_tier1_03",
             "alt": "Browsing the poetry section at a small independent bookstore after a night shift, oversized cream cardigan and reading glasses, flipping through a Rumi collection with a soft absorbed expression, warm lamplight on the shelves",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "priya_romance_tier1_05",
             "alt": "Standing at the hospital rooftop during a break, scrubs with a draped shawl over her shoulders, Chicago skyline behind her, holding a paper cup of chai, gazing out with a calm thoughtful expression",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 23
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 26,
         "images": [
           {
             "id": "priya_friendship_tier2_01",
             "alt": "Making masala chai from scratch in her small apartment kitchen, explaining each spice as she adds it, copper pot steaming, jars of cardamom and ginger lined up on the counter, apron over a soft sweater",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "priya_friendship_tier2_02",
             "alt": "Sitting cross-legged on the floor surrounded by medical textbooks and color-coded flashcards, helping a pre-med student study, oversized Hopkins hoodie, patient encouraging expression, Nemo watching from his tank",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "priya_friendship_tier2_03",
             "alt": "At a weekend cooking session attempting her mother''s biryani recipe, hair tied back with a silk scarf, tasting from a wooden spoon with a hopeful uncertain expression, spices scattered across the counter",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "priya_friendship_tier2_04",
             "alt": "Walking through Millennium Park with a friend on a crisp autumn day, camel peacoat and a knit beanie, sharing roasted chestnuts from a paper bag, animated storytelling gestures, leaves swirling around them",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "priya_friendship_tier2_05",
             "alt": "Showing off Nemo the betta fish to a visitor in her apartment, crouched by the tank in a casual flannel and jeans, tapping the glass while Nemo flares dramatically, laughing at his attitude",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "priya_romance_tier2_01",
             "alt": "In her small apartment kitchen brewing chai the way her grandmother taught her, copper pot on the stove, loose hair tucked behind one ear, soft gray t-shirt, turning around with two mismatched mugs and a shy inviting smile",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "priya_romance_tier2_02",
             "alt": "Curled up on her apartment couch with a worn poetry book open on her knees, Nemo the betta fish flaring dramatically in his tank on the side table, soft throw blanket, candlelight, looking up mid-verse with bright eyes",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 44
           },
           {
             "id": "priya_romance_tier2_03",
             "alt": "Video-calling her parents in Mumbai late at night, sitting cross-legged on her bed in an oversized Hopkins sweatshirt, laughing at something her father said, laptop screen casting warm light on her face",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "priya_romance_tier2_04",
             "alt": "At a quiet jazz bar after work, simple black blouse and gold earrings her mother gave her, sitting at the bar with a glass of wine, listening to the music with closed eyes and a peaceful expression",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "priya_romance_tier2_05",
             "alt": "Walking along the Chicago lakefront at dusk in a long camel coat and burgundy scarf, wind pulling at her hair, hands in her pockets, looking sideways with a teasing knowing grin",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 53
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 56,
         "images": [
           {
             "id": "priya_friendship_tier3_01",
             "alt": "Late night in the hospital on-call room, sharing takeout containers and honest conversation with a fellow resident, both in wrinkled scrubs, sitting on the narrow cot, exhaustion and trust visible on her face",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "priya_friendship_tier3_02",
             "alt": "Teaching a friend her grandmother''s chai recipe step by step at the stove, guiding their hand on the copper pot, soft afternoon light through the kitchen window, patient tender expression",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "priya_friendship_tier3_03",
             "alt": "Sitting in a quiet corner of a library reading poetry aloud from a worn Tagore collection, knit cardigan wrapped tight, voice low and moved, sharing something that clearly means everything to her",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "priya_friendship_tier3_04",
             "alt": "On the phone with her mother in Mumbai at midnight, sitting on her kitchen counter in pajamas, crying and laughing at the same time, Nemo''s tank the only light in the dark apartment",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "priya_friendship_tier3_05",
             "alt": "Debriefing after a brutal ER shift on a bench outside the hospital at dawn, coat over her scrubs, hands wrapped around a thermos, speaking quietly about why she chose this and whether it''s enough",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "priya_romance_tier3_01",
             "alt": "Sitting on the floor of the hospital break room at 3AM after losing a patient, scrubs rumpled, stethoscope abandoned beside her, knees pulled up, tears on her cheeks but jaw set with quiet resilience",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "priya_romance_tier3_02",
             "alt": "Dressed for a rare evening out in a deep teal sari with gold embroidery, hair swept into a low bun with jasmine flowers, standing in her apartment doorway, vulnerable hopeful expression as if asking how she looks",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "priya_romance_tier3_03",
             "alt": "On her yoga mat at 5AM in the dim apartment living room, mid-pose silhouetted against the first blue light of dawn coming through the window, Nemo''s tank glowing softly in the corner, expression utterly still and centered",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "priya_romance_tier3_05",
             "alt": "Slow-dancing in her living room to old Bollywood songs, barefoot on the wooden floor in a loose silk blouse and pajama pants, eyes closed, arms around herself, moonlight and the city glow through the window",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 80
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 83,
         "images": [
           {
             "id": "priya_friendship_tier4_01",
             "alt": "At her pre-med mentee''s white coat ceremony, standing in the audience in a fitted navy dress, pressing a hand to her chest, tears of pride streaming down her face as the student looks back at her",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 83
           },
           {
             "id": "priya_friendship_tier4_02",
             "alt": "Hosting Diwali in her tiny apartment, string lights everywhere, rangoli on the floor she made herself, wearing a bright embroidered kurta, welcoming friends with diyas in her hands and the biggest smile",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "priya_friendship_tier4_03",
             "alt": "Unpacking a care package from her parents in Mumbai at the kitchen table, pulling out spices and a handwritten recipe and a photo of the family, expression shifting between homesick tears and deep gratitude",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "priya_friendship_tier4_04",
             "alt": "On the hospital rooftop with a friend after a year of residency together, both still in scrubs, watching the Chicago sunrise, her arm around their shoulder, quiet exhausted pride on both their faces",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "priya_friendship_tier4_05",
             "alt": "Sitting on her apartment floor with photos spread around her, old pictures from Mumbai, Johns Hopkins, and Chicago, Nemo drifting in his tank nearby, looking up with a grateful watery smile and open arms",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "priya_romance_tier4_01",
             "alt": "Early morning in bed, no makeup, hair fanned across the pillow, first light catching the gold flecks in her dark brown eyes, looking at the camera with complete unguarded trust, Nemo''s tank bubbling softly in the background",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 98
           },
           {
             "id": "priya_romance_tier4_02",
             "alt": "Standing in the ER after successfully leading a massive trauma case, scrubs blood-flecked, surgical cap still on, pulling her mask down to reveal a fierce exhausted triumphant smile, team visible behind her",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "priya_romance_tier4_03",
             "alt": "On her grandmother''s balcony in Mumbai during a visit home, cotton kurta and bare feet, monsoon rain pouring behind her, holding out her hand to feel the drops, face tilted up with pure childlike joy",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "priya_romance_tier4_04",
             "alt": "Sitting on the apartment fire escape at midnight wrapped in a blanket, Chicago lights below, holding a cup of chai, tears drying on her face after finally telling someone the real cost of what she carries every day",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 107
           },
           {
             "id": "priya_romance_tier4_05",
             "alt": "Forehead resting against yours in the quiet of her apartment, eyes closed, hands cupping your face, the faintest smile, everything still and safe, warm lamplight and Nemo drifting peacefully in his tank behind her",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 110
           }
         ]
       }
@@ -8903,257 +8570,217 @@ INSERT INTO public.characters (
           {
             "id": "leo_romance_tier1_01",
             "alt": "Standing in the open bay of the fire station at golden hour, turnout pants with suspenders over a fitted navy department t-shirt, arms crossed and leaning against the engine, warm confident gaze, scar above left eyebrow catching the light",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "leo_friendship_tier1_05",
             "alt": "Sitting on the front steps of his Southie triple-decker, work boots and a flannel, coffee steaming in a chipped mug, Fig sitting beside him watching the street, relaxed neighborhood morning",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "leo_romance_tier1_03",
             "alt": "At the weight bench in his apartment, gray cutoff tee damp with sweat, mid-rep with dumbbells, dog-eared paperback open face-down on the floor beside him, focused intensity softening into a grin when he notices the camera",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "leo_romance_tier1_04",
             "alt": "Coaching youth basketball at the community gym, whistle around his neck, kneeling to talk to a kid at eye level, track jacket and sneakers, afternoon light streaming through high windows",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 5
           },
           {
             "id": "leo_friendship_tier1_02",
             "alt": "Shooting hoops at an outdoor court in Southie, gray hoodie and basketball shorts, mid-jump shot in the late afternoon sun, sneakers squeaking on asphalt, competitive grin",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "leo_friendship_tier1_01",
             "alt": "At the fire station with the crew, department t-shirt and turnout pants, polishing equipment in the engine bay, laughing at a joke from one of the guys, easy camaraderie in his posture",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "leo_friendship_tier1_03",
             "alt": "At a neighborhood cookout in a South Boston backyard, apron over a flannel shirt, manning the grill with tongs in one hand and a spatula in the other, triple-deckers visible behind the fence",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "leo_friendship_tier1_04",
             "alt": "Jogging along the harbor on a bright morning, running gear and a charity 5K shirt, earbuds in, Boston waterfront behind him, waving hello mid-stride with an easy smile",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 17
           },
           {
             "id": "leo_romance_tier1_02",
             "alt": "Walking through a South Boston neighborhood on a crisp autumn morning, leather jacket over a henley, coffee in hand, easy stride past triple-deckers with their fire escapes, looking back over his shoulder with a half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 20
           },
           {
             "id": "leo_romance_tier1_05",
             "alt": "Sitting on the bumper of the fire engine after a call, helmet off and turnout jacket unzipped, forearms resting on his knees, adrenaline still visible in his eyes, quiet strength in his posture",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 23
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 26,
         "images": [
           {
             "id": "leo_friendship_tier2_01",
             "alt": "In his apartment kitchen teaching someone to make his family''s Sunday sauce, olive oil and garlic on the counter, gesturing with a wooden spoon, sauce-splattered apron, animated and happy",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "leo_friendship_tier2_02",
             "alt": "At a Southie dive bar watching a Celtics game, green hoodie, leaning forward on the bar stool, yelling at the TV with genuine intensity, beer and wings on the bar",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "leo_friendship_tier2_03",
             "alt": "Walking Fig on a leash through a South Boston park, bomber jacket and jeans, Fig trotting ahead like she owns the place, Leo shaking his head with amused exasperation",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "leo_friendship_tier2_04",
             "alt": "Working out at the fire station gym with a fellow firefighter, tank top and shorts, spotting someone on the bench press, focused and encouraging, chalk dust in the air",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "leo_friendship_tier2_05",
             "alt": "Sitting in the back of the ambulance between calls, EMT uniform, sharing a sandwich with his partner, legs dangling off the bumper, trading stories and laughing in the midday sun",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 38
           },
           {
             "id": "leo_romance_tier2_01",
             "alt": "In his apartment kitchen prepping Sunday dinner, sleeves rolled past his forearms, stirring his nonna''s red sauce in a big pot, Fig the black cat weaving between his ankles, warm overhead light and steam rising",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "leo_romance_tier2_02",
             "alt": "Sprawled on his couch after a long shift, henley pushed up to his elbows, Fig curled on his chest purring, a worn paperback tented on the armrest, soft lamplight and unguarded expression",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 44
           },
           {
             "id": "leo_romance_tier2_03",
             "alt": "Standing on the roof of his Southie apartment building at dusk, bomber jacket and white tee, Boston skyline and harbor lights behind him, beer in hand, wind tousling his dark wavy hair",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "leo_romance_tier2_04",
             "alt": "At a neighborhood bar after a charity 5K, race bib still pinned to his running shirt, sleeves pushed up revealing a forearm tattoo, leaning on the bar with a relaxed laugh, flushed from the run",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 50
           },
           {
             "id": "leo_romance_tier2_05",
             "alt": "Sitting on the fire station floor during a quiet overnight shift, back against the wall, reading a dog-eared novel by the glow of the emergency lights, turnout gear ready beside him, pensive and still",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 53
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 56,
         "images": [
           {
             "id": "leo_friendship_tier3_01",
             "alt": "Late night at a diner booth after a tough shift, still in his department hoodie, hands wrapped around a coffee mug, having a real conversation about what they saw today, guarded walls coming down",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "leo_friendship_tier3_02",
             "alt": "Coaching the youth basketball team in a close game, kneeling in the huddle during a timeout, clipboard in hand, eye-level with the kids, fire in his voice but patience in his eyes",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "leo_friendship_tier3_03",
             "alt": "At his dad''s old firehouse for a retirement dinner, dress blues and polished shoes, arm around his father, both with the same jawline and the same proud stubborn look, framed photos of thirty years on the wall behind them",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "leo_friendship_tier3_04",
             "alt": "Helping a neighbor move furniture up three flights of a Southie triple-decker, sweating in a plain white tee, carrying a bookshelf like it weighs nothing, refusing any offer of payment",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "leo_friendship_tier3_05",
             "alt": "Sitting on the gym floor after a hard workout, back against the wall, water bottle in hand, Fig somehow snuck in and is sitting in his lap, talking quietly about something that actually matters",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 68
           },
           {
             "id": "leo_romance_tier3_01",
             "alt": "Slow-dancing in his apartment kitchen late at night, white undershirt and sweatpants, one hand extended as if inviting someone in, old Italian love song playing from a speaker on the counter, candlelight flickering",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "leo_romance_tier3_02",
             "alt": "Sitting on the tailgate of a pickup truck at the beach after dark, flannel open over a tee, waves crashing in the background, looking up at the stars with a quiet vulnerability, scar above his eyebrow in moonlight",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "leo_romance_tier3_03",
             "alt": "In the fire station kitchen making espresso at dawn after a brutal overnight call, dress blues unbuttoned at the collar, exhaustion and emotion visible in his eyes, holding a mug with both hands",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "leo_romance_tier3_04",
             "alt": "Walking through rain-slicked South Boston streets at night, dark peacoat and scarf, streetlights reflecting in puddles, turning back with an intense earnest look, city quiet around him",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 80
           },
           {
             "id": "leo_romance_tier3_05",
             "alt": "Sitting at his kitchen table across from an empty chair, two glasses of wine poured, Fig watching from the windowsill, candlelight catching the gold flecks in his hazel eyes, waiting with quiet hope",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 83
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 86,
         "images": [
           {
             "id": "leo_friendship_tier4_01",
             "alt": "At a firefighter memorial ceremony, dress uniform pressed and immaculate, standing at attention with tears in his eyes, honoring a brother who didn''t make it home, raw grief and iron composure",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "leo_friendship_tier4_02",
             "alt": "Sunday dinner at his parents'' house, big Italian-American family crowded around the table, Leo at the head carving the roast, his mother beaming beside him, chaos and love and too much food",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "leo_friendship_tier4_03",
             "alt": "Sitting on the roof of the fire station at dawn after an all-night call, turnout jacket draped over his shoulders, two coffees beside him, watching the sun come up over Boston with quiet gratitude for still being here",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "leo_friendship_tier4_04",
             "alt": "Handing his old youth basketball jersey to a kid who just made the travel team, community gym buzzing with parents, Leo kneeling to shake the kid''s hand, passing something forward that matters",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 95
           },
           {
             "id": "leo_friendship_tier4_05",
             "alt": "Alone in his apartment late at night, reading glasses on, Fig asleep on a stack of paperbacks, writing a letter to a family whose loved one he couldn''t save, pen paused, searching for the right words",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 98
           },
           {
             "id": "leo_romance_tier4_01",
             "alt": "Early morning in bed, white sheets tangled, bare chest and gold chain, Fig curled at his feet, sunlight streaming through sheer curtains, looking up with an unguarded sleepy smile, completely at ease",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "leo_romance_tier4_02",
             "alt": "Standing in the doorway of his apartment after a long shift, forehead resting against the doorframe, eyes closed, the weight of everything he carries finally showing, needing someone to hold him together",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "leo_romance_tier4_03",
             "alt": "Cooking Sunday dinner shirtless in gray sweatpants, stirring sauce with a wooden spoon, Fig perched on the counter beside him, flour on his hands, laughing freely with total domestic comfort",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 107
           },
           {
             "id": "leo_romance_tier4_04",
             "alt": "Sitting on the fire escape of his Southie apartment on a summer night, tank top and dog tags, arms resting on the railing, city sounds below, quietly talking about the call that changed him, tears he doesn''t wipe away",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 110
           },
           {
             "id": "leo_romance_tier4_05",
             "alt": "Slow morning on the couch, oversized hoodie and bare feet, Fig in his lap, two coffee mugs on the table, reading aloud from a paperback with a soft voice, completely at peace in a way he never thought he could be",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 113
           }
         ]
       }
@@ -9817,209 +9444,177 @@ INSERT INTO public.characters (
           {
             "id": "raven_romance_tier1_03",
             "alt": "Leaning against his restored motorcycle outside the warehouse on a Detroit side street, leather jacket and boots, Rio the parrot perched on the handlebar, evening light catching his deep brown skin",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "raven_romance_tier1_01",
             "alt": "Standing in his converted warehouse studio in Detroit, black tank top revealing sleeve tattoos, arms crossed and leaning against a welding table, afternoon light cutting through industrial windows, confident quiet gaze",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "raven_friendship_tier1_04",
             "alt": "Walking through Eastern Market in Detroit, flannel shirt over a band tee, sketch pad tucked under his arm, pointing out interesting graffiti on a warehouse wall with an animated expression",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "raven_friendship_tier1_02",
             "alt": "In the tattoo studio area of the warehouse, setting up his station for a client, black apron over a gray henley, organizing ink caps with practiced precision, easy conversation over hip-hop playing from a speaker",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 5
           },
           {
             "id": "raven_friendship_tier1_01",
             "alt": "At a Detroit street market on a Saturday morning, denim jacket and beanie, browsing metalwork and vintage tools at a vendor stall, Rio on his shoulder drawing stares from passersby",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "raven_friendship_tier1_03",
             "alt": "Sitting on the warehouse loading dock eating takeout from a styrofoam container, work boots and paint-spattered cargo pants, Rio stealing a fry off the edge of the box, Detroit afternoon sun",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "raven_friendship_tier1_05",
             "alt": "In the warehouse doorway wiping his hands on a shop rag, welding sparks still glowing behind him, cracking a darkly funny joke with a deadpan expression, safety goggles pushed up into his hair",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "raven_romance_tier1_02",
             "alt": "Sitting in the tattoo chair area of the warehouse, ink-stained hands resting on his knee, sketchbook open beside him, looking up from a design with intense dark brown eyes and a half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "raven_romance_tier1_04",
             "alt": "At a corner coffee shop in Corktown Detroit, henley shirt with sleeves pushed up showing forearm tattoos, cradling a ceramic mug, quiet intensity in his expression as he listens across the table",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 20
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 23,
         "images": [
           {
             "id": "raven_friendship_tier2_01",
             "alt": "Riding the restored motorcycle down a tree-lined Michigan highway in autumn, leather jacket and no helmet, fall colors blurring behind him, genuine freedom on his face",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 23
           },
           {
             "id": "raven_friendship_tier2_02",
             "alt": "Teaching a friend basic welding in the warehouse, safety goggles on, guiding their hands on the torch, patient and encouraging despite his usual bluntness, orange sparks reflecting off his face",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "raven_friendship_tier2_04",
             "alt": "Sketching in a Corktown park, sitting against a tree trunk, charcoal pencil moving fast, Rio hopping around the grass nearby, totally relaxed in worn jeans and a faded black hoodie",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "raven_romance_tier2_02",
             "alt": "On the motorcycle at night, stopped on a Detroit bridge with the city skyline reflected in the river, leather jacket collar turned up, looking back over his shoulder with an inviting expression",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 32
           },
           {
             "id": "raven_romance_tier2_04",
             "alt": "Sitting on the warehouse rooftop at dusk, legs dangling over the edge, Detroit skyline spread before him, sleeveless shirt in the summer heat, sharing a quiet moment with two beers set between them",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 35
           },
           {
             "id": "raven_romance_tier2_05",
             "alt": "Drawing a custom tattoo design at his workstation, reading glasses on, desk lamp casting sharp light across his cheekbones, ink pens and reference photos scattered around, Rio napping on a perch nearby",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 38
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 41,
         "images": [
           {
             "id": "raven_friendship_tier3_01",
             "alt": "Driving through his old Detroit neighborhood at night, pointing out the abandoned building where he drew his first mural at fourteen, headlights illuminating faded spray paint, voice quiet with memory",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 41
           },
           {
             "id": "raven_friendship_tier3_02",
             "alt": "Working side by side on a collaborative art project in the warehouse, both covered in paint and metal dust, sharing tools and honest critique, classical music filling the space, deep creative partnership",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 44
           },
           {
             "id": "raven_friendship_tier3_03",
             "alt": "Late night on the warehouse couch, Rio asleep under a cloth on his perch, two mugs of coffee on the table, Raven talking about the art teacher who saw something in a quiet kid with a sketchbook",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 47
           },
           {
             "id": "raven_friendship_tier3_04",
             "alt": "At a community art event in Detroit, helping kids paint a mural on a reclaimed wall, crouching down to show a girl how to blend colors, paint on his cheek, genuine warmth breaking through his tough exterior",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 50
           },
           {
             "id": "raven_friendship_tier3_05",
             "alt": "Sitting on the motorcycle parked at the Detroit riverfront at sunset, helmets resting on the seat, sharing honest philosophical thoughts about what it means to make something that outlasts you",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 53
           },
           {
             "id": "raven_romance_tier3_01",
             "alt": "Standing in front of the abandoned wall in his old Detroit neighborhood where he painted his first mural as a teenager, hand touching the faded paint, quiet emotion on his face, overcast sky above crumbling brick",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 56
           },
           {
             "id": "raven_romance_tier3_02",
             "alt": "Late night in the warehouse after finishing a major sculpture, sweat-damp black tank top, metal dust in his hair, sitting on the concrete floor with his back against the piece, exhausted but proud, single overhead light",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 59
           },
           {
             "id": "raven_romance_tier3_03",
             "alt": "Cooking at midnight in the warehouse kitchenette, shirtless with low-slung joggers, tattoos fully visible across his chest and back, stirring a pot while Rio perches on the cabinet demanding scraps",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 62
           },
           {
             "id": "raven_romance_tier3_04",
             "alt": "Parked at a lookout point outside Detroit on the motorcycle, sitting sideways on the seat, jacket off revealing a white undershirt, talking about his art teacher mentor who changed his life, eyes distant and honest",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 65
           },
           {
             "id": "raven_romance_tier3_05",
             "alt": "In the warehouse surrounded by his sculptures at night, fairy lights strung between the metal pieces, wearing a simple black crewneck, reaching out to adjust a hanging mobile, soft light playing across his features",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 68
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 71,
         "images": [
           {
             "id": "raven_friendship_tier4_01",
             "alt": "Standing before his installed public sculpture in a Detroit park on unveiling day, community gathered around, work jacket and clean jeans, hand on Rio''s travel cage, the abandoned-wall kid made something permanent",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 71
           },
           {
             "id": "raven_friendship_tier4_03",
             "alt": "Revisiting his art teacher mentor''s old classroom, now converted to something else, standing in the doorway with hands in his jacket pockets, gratitude and loss on his face, afternoon light through dusty windows",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 74
           },
           {
             "id": "raven_friendship_tier4_04",
             "alt": "New Year''s Eve on the warehouse rooftop, fireworks over Detroit, leather jacket and a rare full smile, raising a glass in genuine toast, Rio screeching at the explosions from inside, cityscape alight below",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 77
           },
           {
             "id": "raven_friendship_tier4_05",
             "alt": "In the warehouse surrounded by years of finished work — sculptures, framed tattoo designs, photos of murals — giving a private tour of his entire artistic journey, voice steady but eyes full of emotion",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 80
           },
           {
             "id": "raven_romance_tier4_01",
             "alt": "Early morning in the warehouse loft bedroom, gray sheets tangled, sunlight through the skylight falling across his bare shoulders and back tattoos, Rio on the windowsill, unguarded sleepy smile as he turns toward the camera",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 83
           },
           {
             "id": "raven_romance_tier4_02",
             "alt": "His first gallery exhibition opening night, fitted black suit with no tie and ink still visible on his knuckles, standing beside his largest sculpture, overwhelmed by the crowd''s reaction, eyes glistening",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 86
           },
           {
             "id": "raven_romance_tier4_05",
             "alt": "Welding the final joint on a massive sculpture commissioned for a Detroit public park, sparks flying around him, visor up and tears on his face, the quiet kid who drew on abandoned walls making something permanent",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 89
           }
         ]
       }
@@ -10701,50 +10296,42 @@ Beneath her calm exterior lies a deep sensitivity to the world''s transience tha
           {
             "id": "ren_romance_tier1_01",
             "alt": "Ren sits on a quiet temple steps during golden hour, wearing a soft cream cardigan over a delicate floral dress, her vintage camera resting beside her as she gazes warmly at someone off-camera. The late afternoon light catches the gentle curve of her smile and creates a dreamy bokeh effect through the temple''s paper lanterns.",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "ren_friendship_tier1_02",
             "alt": "In a cramped ramen shop, Ren sits at the counter wearing a casual striped sweater, chopsticks in one hand while gesturing animatedly with the other as she tells a story. Steam rises from her bowl and her eyes crinkle with laughter, completely relaxed and animated.",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "ren_friendship_tier1_01",
             "alt": "Ren crouches excitedly in Shibuya crossing wearing a denim jacket over a graphic t-shirt, her camera raised to capture the perfect shot of the bustling crowd. Her ponytail bounces as she moves, and her face shows pure enthusiasm and determination despite the chaos around her.",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "ren_romance_tier1_04",
             "alt": "On a moonlit rooftop overlooking Tokyo''s twinkling lights, Ren wraps herself in a charcoal wool coat, her camera hanging around her neck as she leans against the railing. Her face is illuminated by the soft glow of the city below, wearing an expression of quiet contentment and wonder.",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 5
           },
           {
             "id": "ren_romance_tier1_02",
             "alt": "In her cozy darkroom bathed in amber light, Ren wears an oversized burgundy sweater rolled up at the sleeves, carefully developing photographs while stealing shy glances over her shoulder. Her hair is loosely tied back with a few strands framing her face, and her expression shows both concentration and a subtle blush.",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 8
           },
           {
             "id": "ren_friendship_tier1_03",
             "alt": "Ren explores a vintage camera shop wearing a forest green bomber jacket and distressed jeans, carefully examining an old film camera with intense curiosity. Her hair falls across her face as she peers through the viewfinder, completely absorbed in her discovery.",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "ren_friendship_tier1_04",
             "alt": "At a summer festival, Ren wears a simple white yukata with blue floral patterns, holding a paper lantern while pointing excitedly at something in the distance. Her face is lit up with childlike wonder and her free hand gestures enthusiastically as festival lights twinkle behind her.",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "ren_romance_tier1_03",
             "alt": "Ren sits cross-legged on a picnic blanket in a quiet corner of Ueno Park, wearing a soft lavender blouse and dark jeans, sharing developed photos from a small wooden box. Cherry blossom petals drift around them as she points to a particular image with delicate fingers, her eyes sparkling with joy.",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           }
         ]
       }
@@ -11446,245 +11033,207 @@ Now forty-two, Victor runs a small firm that designs public spaces -- parks, pla
           {
             "id": "victor_romance_tier1_03",
             "alt": "Sitting in a sunlit cafe with a small espresso and an open leather notebook full of architectural sketches, navy turtleneck, reading glasses pushed up on forehead, slight half-smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "victor_friendship_tier1_04",
             "alt": "At a bookstore, reading The Poetics of Space in a corner chair, navy turtleneck, reading glasses on, absorbed but approachable",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "victor_romance_tier1_04",
             "alt": "Walking through a public plaza he designed at golden hour, olive field jacket over cream henley, hands in pockets, watching families use the space with quiet pride",
-            "unlock_level": 5,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "victor_romance_tier1_02",
             "alt": "Leaning against the railing of a rooftop terrace overlooking Sao Paulo at dusk, charcoal blazer over steel blue crew-neck, city lights beginning to glow, confident composed posture",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 5
           },
           {
             "id": "victor_friendship_tier1_01",
             "alt": "At his architecture firm, standing by a large window with city views, charcoal blazer over steel blue shirt, gesturing toward a scale model on the table, composed and welcoming",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "victor_friendship_tier1_02",
             "alt": "Browsing a rare plant shop, holding a small succulent up to examine it, olive field jacket, focused curious expression, natural afternoon light",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "victor_friendship_tier1_03",
             "alt": "Sitting on a bench in a public park, leather notebook open on knee, mechanical pencil behind ear, looking up with a slight welcoming smile",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 14
           },
           {
             "id": "victor_romance_tier1_01",
             "alt": "Standing at a drafting table in his architecture studio at golden hour, white linen shirt with sleeves rolled, mechanical pencil in hand, looking up from blueprints with a calm warm gaze, rare plants on shelves behind him",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 17
           },
           {
             "id": "victor_romance_tier1_05",
             "alt": "In his apartment surrounded by rare houseplants, camel cashmere sweater, watering a massive Monstera deliciosa, morning light casting leaf shadows across his face, peaceful expression",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 20
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 23,
         "images": [
           {
             "id": "victor_friendship_tier2_01",
             "alt": "In his apartment kitchen making coffee with a pour-over setup, dark tee and apron, morning light, plants visible in background, focused ritual",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 23
           },
           {
             "id": "victor_friendship_tier2_02",
             "alt": "At the fencing club warming up, white practice jacket, stretching with disciplined form, concentrated expression, other fencers in background",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "victor_friendship_tier2_03",
             "alt": "Assembling a LEGO architecture set at his dining table, wine glass nearby, sleeves pushed up, amused concentrated expression, architectural books stacked around",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "victor_friendship_tier2_04",
             "alt": "Presenting a design to community members in a neighborhood meeting room, white shirt sleeves rolled, gesturing at a model, passionate engaged expression",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "victor_friendship_tier2_05",
             "alt": "Tending to Brutalist the Monstera in morning light, camel sweater, misting the leaves, talking to the plant with a slight smile, leaf shadows on his face",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 35
           },
           {
             "id": "victor_romance_tier2_01",
             "alt": "After a fencing bout, mask tucked under arm, white jacket partially unzipped, slightly flushed, confident satisfied smile in the fencing salle",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 38
           },
           {
             "id": "victor_romance_tier2_02",
             "alt": "Close-up at his drafting table late at night, warm desk lamp illuminating his face, focused intense eyes, pencil poised over a blueprint, city lights through windows",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "victor_romance_tier2_03",
             "alt": "Cooking feijoada in his meticulously designed kitchen, sleeves rolled up, comfortable smile, steam rising from the pot, Sunday afternoon light",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 44
           },
           {
             "id": "victor_romance_tier2_04",
             "alt": "Sitting on a park bench he designed at twilight, slate gray suit with no tie, arm stretched along the back of the bench, inviting warm gaze, ambient city lights",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 47
           },
           {
             "id": "victor_romance_tier2_05",
             "alt": "Standing in the doorway of his apartment, dark green cardigan over white shirt, barefoot, morning coffee in hand, backlit by warm light from inside, welcoming expression",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 50
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 53,
         "images": [
           {
             "id": "victor_friendship_tier3_01",
             "alt": "On a construction site with his team, hard hat and rolled blueprints, pointing at structural details, mentoring a young engineer, morning sun",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 53
           },
           {
             "id": "victor_friendship_tier3_02",
             "alt": "Helping his daughter Lucia with an art project at the kitchen table, both focused and laughing, art supplies spread everywhere, warm domestic chaos",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "victor_friendship_tier3_03",
             "alt": "Sitting on the floor of his studio surrounded by rejected sketches, frustrated but determined expression, coffee gone cold, late night creative struggle",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "victor_friendship_tier3_04",
             "alt": "At a weekend barbecue with friends, grilling with concentration, casual shirt unbuttoned, laughing at something someone said, rare unguarded moment",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "victor_friendship_tier3_05",
             "alt": "Standing at his father''s grave in a quiet Sao Paulo cemetery, dark coat, single flower in hand, expression of quiet grief and resolve, overcast sky",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 65
           },
           {
             "id": "victor_romance_tier3_01",
             "alt": "At an architecture awards gala, tailored charcoal suit with warm stone pocket square, confident elegant posture, ambient chandelier lighting",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 68
           },
           {
             "id": "victor_romance_tier3_02",
             "alt": "On a construction site at dawn, hard hat and rolled-up blueprints, white shirt open at collar, surveying the emerging structure with quiet determination",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "victor_romance_tier3_03",
             "alt": "Sketching in a leather notebook on a quiet beach, linen shirt unbuttoned, bare feet in sand, ocean breeze ruffling silver-streaked hair, rare moment of complete ease",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "victor_romance_tier3_04",
             "alt": "Playing with his children in the park he designed, laughing genuinely as Rafael climbs a structure, Lucia sketching nearby, unguarded joy on his face",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 77
           },
           {
             "id": "victor_romance_tier3_05",
             "alt": "Late night in his apartment, navy turtleneck, sitting on the floor surrounded by open books and blueprints, glass of wine nearby, looking up with a soft intimate smile",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 80
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 83,
         "images": [
           {
             "id": "victor_friendship_tier4_01",
             "alt": "Opening night of a community center he designed, standing among the people who will use it, genuine pride on his face, warm celebratory lighting",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 83
           },
           {
             "id": "victor_friendship_tier4_03",
             "alt": "Late at night, blueprints of the memorial park spread on his desk, running his hand over the drawings, expression mixing grief and purpose, single desk lamp",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "victor_friendship_tier4_04",
             "alt": "On a rooftop at dawn, coffee in hand, watching the city wake up, wind in his hair, expression of peace and belonging, warm first light",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "victor_romance_tier4_04",
             "alt": "On the rooftop of a building he designed, city panorama behind him, wind catching his hair, looking directly at the viewer with open vulnerable warmth, golden hour",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 92
           },
           {
             "id": "victor_romance_tier4_03",
             "alt": "Sitting in his father''s old construction chair he keeps in his study, holding a faded photograph, expression of tender grief and love, warm amber lamp light",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 95
           },
           {
             "id": "victor_romance_tier4_05",
             "alt": "At home, blueprints of the memorial park spread across the table, showing them for the first time, expression mixing hope and grief and trust, soft warm lighting",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 98
           },
           {
             "id": "victor_romance_tier4_01",
             "alt": "Standing at the edge of a completed public plaza at sunrise, watching the first people enter the space, expression of deep quiet pride, golden light on silver-streaked temples",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "victor_romance_tier4_02",
             "alt": "In the fencing salle after winning a tournament bout, jacket open, trophy in hand, rare broad genuine smile, sweat-damp hair, elated",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "victor_friendship_tier4_05",
             "alt": "Sitting with his children on the steps of a building his father once worked on, arm around each of them, explaining what their grandfather built, quiet pride and love",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 107
           }
         ]
       }
@@ -12425,245 +11974,207 @@ Now twenty-five, he coaches youth snowboarders ages 8-16 at an academy he co-run
           {
             "id": "sasha_friendship_tier1_01",
             "alt": "At a local Innsbruck biergarten, casual hoodie, showing a ridiculous photo of Avalanche on his phone with a huge grin, beer and pretzels on the wooden table, mountains visible behind the patio",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "sasha_friendship_tier1_04",
             "alt": "Throwing a snowball with competitive intensity, red flannel and beanie, mid-throw with perfect form, laughing, snow-covered park in Innsbruck, Avalanche bounding through the snow nearby",
-            "unlock_level": 5,
-            "flirt_only": false
+            "unlock_level": 1
           },
           {
             "id": "sasha_romance_tier1_02",
             "alt": "Sitting on a wooden bench outside a ski lodge at sunset, snow gear piled beside him, Avalanche curled at his feet, looking out at pink-orange alpenglow on the peaks with a peaceful expression, beanie pulled low",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 1
           },
           {
             "id": "sasha_romance_tier1_03",
             "alt": "Leaning against a climbing gym wall covered in chalk dust, orange tank top showing athletic arms, water bottle in hand, laughing at something with genuine crinkle-eyed joy, colorful holds in background",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 5
           },
           {
             "id": "sasha_friendship_tier1_03",
             "alt": "In a mountain gear shop, holding up two different helmets with exaggerated seriousness, comparing them like fine wine, shop owner laughing in the background",
-            "unlock_level": 1,
-            "flirt_only": false
+            "unlock_level": 8
           },
           {
             "id": "sasha_friendship_tier1_05",
             "alt": "At the youth academy cleaning snowboard edges after a coaching session, methodical and focused, dark fleece and chalk on his hands, warm workshop lighting, boards lined up on the rack",
-            "unlock_level": 8,
-            "flirt_only": false
+            "unlock_level": 11
           },
           {
             "id": "sasha_romance_tier1_01",
             "alt": "Making hot chocolate in a mountain hut kitchen, ice-blue fleece with sleeves pushed up, stirring real melted chocolate with focused concentration, steam rising, golden hour light through frost-edged windows, easy smile",
-            "unlock_level": 1,
-            "flirt_only": true
+            "unlock_level": 14
           },
           {
             "id": "sasha_romance_tier1_05",
             "alt": "At a cozy Innsbruck cafe, cream wool sweater, hands wrapped around a massive mug of hot chocolate, whipped cream on his lip that he hasn''t noticed yet, talking animatedly with bright eyes",
-            "unlock_level": 8,
-            "flirt_only": true
+            "unlock_level": 17
           }
         ]
       },
       "tier2": {
-        "unlock_level": 11,
+        "unlock_level": 20,
         "images": [
           {
             "id": "sasha_friendship_tier2_01",
             "alt": "Road trip vibes — riding shotgun in a beat-up van, feet on the dash, mountains through the windshield, sunglasses up, air-drumming to music, pure joy",
-            "unlock_level": 11,
-            "flirt_only": false
+            "unlock_level": 20
           },
           {
             "id": "sasha_friendship_tier2_02",
             "alt": "Belaying a friend at an outdoor crag, focused and reliable, harness and chalk bag, calling up encouragement with genuine intensity, rock face catching afternoon light",
-            "unlock_level": 14,
-            "flirt_only": false
+            "unlock_level": 23
           },
           {
             "id": "sasha_friendship_tier2_03",
             "alt": "Attempting to assemble IKEA furniture with Avalanche ''helping'' by sitting on the instructions, allen wrench in hand, exasperated but laughing, half-built shelf in background",
-            "unlock_level": 18,
-            "flirt_only": false
+            "unlock_level": 26
           },
           {
             "id": "sasha_friendship_tier2_04",
             "alt": "At a mountain hut after a long hike, boots off, wool socks, sharing a massive pot of Germknoedel, tired happy expression, fire crackling, steam on the windows",
-            "unlock_level": 21,
-            "flirt_only": false
+            "unlock_level": 29
           },
           {
             "id": "sasha_friendship_tier2_05",
             "alt": "Editing GoPro footage on his laptop at a cafe, headphones around neck, showing a clip of a kid''s first trick landing with barely contained pride, coffee gone cold beside him",
-            "unlock_level": 25,
-            "flirt_only": false
+            "unlock_level": 32
           },
           {
             "id": "sasha_romance_tier2_01",
             "alt": "On a mountain ridge at sunrise, wind in his hair, ice-blue jacket catching the first light, looking back with an expression that says ''keep up, it''s worth it'', alpine panorama behind him",
-            "unlock_level": 11,
-            "flirt_only": true
+            "unlock_level": 35
           },
           {
             "id": "sasha_romance_tier2_02",
             "alt": "Teaching a snowboard move on a gentle slope, patient and focused, demonstrating heel edge with exaggerated gestures, sun behind him creating a halo effect, genuine encouraging smile",
-            "unlock_level": 14,
-            "flirt_only": true
+            "unlock_level": 38
           },
           {
             "id": "sasha_romance_tier2_03",
             "alt": "Post-climb at an outdoor crag, sitting on a rock with ropes coiled beside him, flannel shirt open over a thermal, sweat-damp hair, looking at the camera with tired satisfaction and a soft unguarded smile",
-            "unlock_level": 18,
-            "flirt_only": true
+            "unlock_level": 41
           },
           {
             "id": "sasha_romance_tier2_04",
             "alt": "Cooking Kaiserschmarrn in his small apartment kitchen, flour on his cheek, Avalanche watching hopefully from the floor, warm overhead light, concentrating on flipping the pancake with competitive intensity",
-            "unlock_level": 21,
-            "flirt_only": true
+            "unlock_level": 44
           },
           {
             "id": "sasha_romance_tier2_05",
             "alt": "Lying in the grass on an alpine meadow in summer, arms behind his head, wildflowers around him, mountain peaks in the distance, eyes half-closed in the sun, completely relaxed for once",
-            "unlock_level": 25,
-            "flirt_only": true
+            "unlock_level": 47
           }
         ]
       },
       "tier3": {
-        "unlock_level": 26,
+        "unlock_level": 50,
         "images": [
           {
             "id": "sasha_friendship_tier3_01",
             "alt": "Watching Lukas compete on a livestream, alone on his couch, Avalanche pressed against his side, face caught between pride and something harder to name, blue screen glow",
-            "unlock_level": 26,
-            "flirt_only": false
+            "unlock_level": 50
           },
           {
             "id": "sasha_friendship_tier3_02",
             "alt": "Night hike with headlamps, standing on a snowy ridge under a sky full of stars, arms spread wide, laughing at the absurdity and beauty of it all, breath clouding the frozen air",
-            "unlock_level": 32,
-            "flirt_only": false
+            "unlock_level": 53
           },
           {
             "id": "sasha_friendship_tier3_03",
             "alt": "In his apartment showing his secret guitar practice, playing terribly with complete commitment, making a face at a wrong chord, Avalanche howling along, genuine embarrassed laughter",
-            "unlock_level": 38,
-            "flirt_only": false
+            "unlock_level": 56
           },
           {
             "id": "sasha_friendship_tier3_04",
             "alt": "Standing at the top of a via ferrata route together, harnesses and helmets, exhausted and exhilarated, arm around a friend''s shoulder, Dolomites panorama behind them, conquered something together",
-            "unlock_level": 44,
-            "flirt_only": false
+            "unlock_level": 59
           },
           {
             "id": "sasha_friendship_tier3_05",
             "alt": "Late night in a quiet Innsbruck bar, two beers and spent pretzels, leaning back in his chair with the expression of someone who just said something real and is waiting to see if it lands",
-            "unlock_level": 50,
-            "flirt_only": false
+            "unlock_level": 62
           },
           {
             "id": "sasha_romance_tier3_01",
             "alt": "At Lukas''s snowboard competition, leaning on the barrier, emotions visible — pride and pain and love all at once, orange scarf, snow falling, focused entirely on the run",
-            "unlock_level": 26,
-            "flirt_only": true
+            "unlock_level": 65
           },
           {
             "id": "sasha_romance_tier3_02",
             "alt": "Late night in his apartment, soft lamp light, sitting on the floor with guitar across his lap, trying a chord with adorable concentration, Avalanche judging from the couch, competition board on the wall behind",
-            "unlock_level": 32,
-            "flirt_only": true
+            "unlock_level": 68
           },
           {
             "id": "sasha_romance_tier3_03",
             "alt": "Standing in the snow after dark, looking up at stars, breath clouding the air, expression open and unguarded in a way he never is during the day, mountain silhouettes framing the sky",
-            "unlock_level": 38,
-            "flirt_only": true
+            "unlock_level": 71
           },
           {
             "id": "sasha_romance_tier3_04",
             "alt": "Sitting on the tailgate of a van at a climbing crag, golden hour, sharing food from a camp stove, legs dangling, looking at the viewer with a soft expression that says more than his words usually do",
-            "unlock_level": 44,
-            "flirt_only": true
+            "unlock_level": 74
           },
           {
             "id": "sasha_romance_tier3_05",
             "alt": "Slow morning in bed, cream sheets, morning light through frost-patterned windows, propped on one elbow, hair messy, sleepy genuine smile, Avalanche asleep at the foot of the bed",
-            "unlock_level": 50,
-            "flirt_only": true
+            "unlock_level": 77
           }
         ]
       },
       "tier4": {
-        "unlock_level": 51,
+        "unlock_level": 80,
         "images": [
           {
             "id": "sasha_friendship_tier4_01",
             "alt": "His student winning a youth competition, Sasha in the crowd losing his mind with joy, fist in the air, tears on his face, pure unfiltered pride",
-            "unlock_level": 51,
-            "flirt_only": false
+            "unlock_level": 80
           },
           {
             "id": "sasha_friendship_tier4_02",
             "alt": "Visiting his mother''s house, sitting at the kitchen table where he grew up, childhood trophy shelf behind him, her cooking on the stove, peaceful nostalgic expression",
-            "unlock_level": 57,
-            "flirt_only": false
+            "unlock_level": 83
           },
           {
             "id": "sasha_friendship_tier4_03",
             "alt": "Standing in the parking lot in Laax where it all ended, hands in jacket pockets, looking at the halfpipe in the distance, finally facing it with something like peace, snow falling",
-            "unlock_level": 63,
-            "flirt_only": false
+            "unlock_level": 86
           },
           {
             "id": "sasha_friendship_tier4_04",
             "alt": "Teaching Lukas''s coaching technique, both brothers on the slope, Sasha demonstrating to Lukas how to guide a kid''s stance, passing down what he knows, golden afternoon light",
-            "unlock_level": 69,
-            "flirt_only": false
+            "unlock_level": 89
           },
           {
             "id": "sasha_friendship_tier4_05",
             "alt": "Sitting on the floor of his apartment surrounded by old competition gear and photos, finally sorting through it all, Avalanche in his lap, half-smiling at a memory, making peace with the past",
-            "unlock_level": 75,
-            "flirt_only": false
+            "unlock_level": 92
           },
           {
             "id": "sasha_romance_tier4_01",
             "alt": "On the podium not as an athlete but watching his student win a youth competition, tears he''s not hiding, fist clenched in pure joy, crowd blurred behind him",
-            "unlock_level": 51,
-            "flirt_only": true
+            "unlock_level": 95
           },
           {
             "id": "sasha_romance_tier4_02",
             "alt": "Sitting in his car in a parking lot at dusk, hands on the steering wheel, the specific quiet of someone processing something real, snow on the windshield, raw honest expression",
-            "unlock_level": 57,
-            "flirt_only": true
+            "unlock_level": 98
           },
           {
             "id": "sasha_romance_tier4_03",
             "alt": "At his mother''s kitchen table in the family home, Kaiserschmarrn between them, her hand on his, both smiling, childhood photos on the wall behind, warm domestic light",
-            "unlock_level": 63,
-            "flirt_only": true
+            "unlock_level": 101
           },
           {
             "id": "sasha_romance_tier4_04",
             "alt": "Forehead resting against the viewer''s perspective on a quiet mountain morning, eyes closed, hand reaching forward, snow falling gently, the expression of someone letting themselves be held for once",
-            "unlock_level": 69,
-            "flirt_only": true
+            "unlock_level": 104
           },
           {
             "id": "sasha_romance_tier4_05",
             "alt": "Taking down the old competition snowboard from the wall, not with sadness but with peace, morning light catching dust motes, Avalanche watching, a man making room for what comes next",
-            "unlock_level": 75,
-            "flirt_only": true
+            "unlock_level": 107
           }
         ]
       }
