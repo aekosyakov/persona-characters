@@ -61,12 +61,6 @@ interface EligiblePair {
   message_count: number;
 }
 
-interface TemplateRow {
-  id: string;
-  content: string;
-  photo_tag: string | null;
-}
-
 interface MemoryRow {
   memory_type: string;
   content: string;
@@ -254,159 +248,109 @@ Deno.serve(async (req: Request) => {
         const recentMemories = (memories ?? []) as MemoryRow[];
 
         let messageContent: string;
-        let messageType: "template" | "haiku";
-        let templateId: string | null = null;
+        const messageType: "haiku" = "haiku";
 
-        // --- 3. Hybrid decision: Haiku vs Template ---
-        const useHaiku = recentMemories.length > 0 && pair.message_count > 10;
+        // --- 3. Always generate via Haiku for context + correct language ---
+        const { data: character } = await supabase
+          .from("characters")
+          .select("name, system_prompt, canon")
+          .eq("id", pair.character_id)
+          .single();
 
-        if (useHaiku) {
-          // --- Haiku branch: AI-generated personalized message ---
-          const { data: character } = await supabase
-            .from("characters")
-            .select("name, system_prompt, canon")
-            .eq("id", pair.character_id)
-            .single();
+        if (!character) {
+          console.error(`Character not found: ${pair.character_id}`);
+          errors++;
+          continue;
+        }
 
-          if (!character) {
-            console.error(`Character not found: ${pair.character_id}`);
-            errors++;
-            continue;
-          }
+        // Detect user's language from their recent messages
+        const { data: recentUserMsgs } = await supabase
+          .from("messages")
+          .select("content")
+          .eq("conversation_id", pair.conversation_id)
+          .eq("role", "user")
+          .order("created_at", { ascending: false })
+          .limit(3);
 
-          const charContext = (character.system_prompt ?? "").slice(0, 500);
-          const memorySummary = recentMemories
-            .map((m) => `- ${m.content}`)
-            .join("\n");
+        const recentUserText = (recentUserMsgs ?? [])
+          .map((m: { content: string }) => m.content)
+          .join(" ")
+          .slice(0, 200);
 
-          // Use ambient context for richer, location-aware messages
-          // Pass canon from character data if available for DB-driven locations
-          const canon = (character as any).canon as { current_city: string; timezone: string; lat: number; lon: number } | null;
-          const ambientCtx = await buildAmbientContext(pair.character_id, canon ?? undefined);
+        // Simple heuristic: if recent text has Cyrillic, user speaks Russian
+        const hasCyrillic = /[\u0400-\u04FF]/.test(recentUserText);
+        const languageHint = hasCyrillic
+          ? "IMPORTANT: Write in Russian. The user communicates in Russian."
+          : recentUserText
+            ? "Write in the same language as the user's recent messages."
+            : "";
 
-          // User world context (music, etc.)
-          const userCtx = await buildUserContext(supabase, pair.user_id);
+        const charContext = (character.system_prompt ?? "").slice(0, 500);
+        const memorySummary = recentMemories.length > 0
+          ? "Things you know about them:\n" + recentMemories.map((m) => `- ${m.content}`).join("\n")
+          : "";
 
-          const timeContext =
-            timeOfDay === "morning"
-              ? "It's morning for the user."
-              : timeOfDay === "afternoon"
-                ? "It's afternoon for the user."
-                : "It's evening for the user.";
+        const canon = (character as any).canon as { current_city: string; timezone: string; lat: number; lon: number } | null;
+        const ambientCtx = await buildAmbientContext(pair.character_id, canon ?? undefined);
+        const userCtx = await buildUserContext(supabase, pair.user_id);
+        const userName = pair.display_name ?? "friend";
 
-          const userName = pair.display_name ?? "the user";
-
-          const prompt = `You are ${character.name}. Here is your personality context:
+        const prompt = `You are ${character.name}. Personality:
 ${charContext}
 
-${timeContext}
-${ambientCtx ? `\n${ambientCtx}\n` : ""}${userCtx ? `\n${userCtx}\n` : ""}
-Things you know about ${userName}:
-${memorySummary}
+It's ${timeOfDay} for ${userName}.
+${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}
+Write ONE short spontaneous text message to ${userName}. Like you just thought of them and texted.
+Rules:
+- Maximum 15 words. Be brief like a real text message.
+- Sound natural, casual, warm. Like texting a close friend.
+- If you know something about them, reference it naturally.
+- You may reference your surroundings (weather, time) if it fits.
+- Max 1 emoji (optional). No quotation marks.
+- Do NOT start with "Hey" or greetings every time — vary your openings.
+${languageHint}
 
-Write a short (1-2 sentence) spontaneous message from ${character.name} to ${userName}. As if you were thinking of them and decided to text them. Reference a memory naturally. You may also reference your current surroundings (weather, time of day in your city) or what they're listening to if it fits. Keep it casual, warm, like texting a close friend. Max 1 emoji. Do NOT use quotation marks around your message. Just write the message directly.`;
+Message:`;
 
-          const anthropicResponse = await fetch(
-            "https://api.anthropic.com/v1/messages",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-api-key": ANTHROPIC_API_KEY,
-                "anthropic-version": "2023-06-01",
-              },
-              body: JSON.stringify({
-                model: "claude-haiku-4-5-20251001",
-                max_tokens: 256,
-                messages: [{ role: "user", content: prompt }],
-              }),
-            }
-          );
-
-          if (!anthropicResponse.ok) {
-            const errText = await anthropicResponse.text();
-            console.error(`Haiku API error for ${pair.user_id}/${pair.character_id}:`, errText);
-            errors++;
-            continue;
+        const anthropicResponse = await fetch(
+          "https://api.anthropic.com/v1/messages",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": ANTHROPIC_API_KEY,
+              "anthropic-version": "2023-06-01",
+            },
+            body: JSON.stringify({
+              model: "claude-haiku-4-5-20251001",
+              max_tokens: 100,
+              messages: [{ role: "user", content: prompt }],
+            }),
           }
+        );
 
-          const result = await anthropicResponse.json();
-          messageContent = (result.content?.[0]?.text ?? "").trim();
+        if (!anthropicResponse.ok) {
+          const errText = await anthropicResponse.text();
+          console.error(`Haiku API error for ${pair.user_id}/${pair.character_id}:`, errText);
+          errors++;
+          continue;
+        }
 
-          if (!messageContent) {
-            console.error(`Empty Haiku response for ${pair.user_id}/${pair.character_id}`);
-            errors++;
-            continue;
-          }
+        const result = await anthropicResponse.json();
+        messageContent = (result.content?.[0]?.text ?? "").trim();
 
-          // Strip surrounding quotes if Claude added them
-          if (
-            (messageContent.startsWith('"') && messageContent.endsWith('"')) ||
-            (messageContent.startsWith("'") && messageContent.endsWith("'"))
-          ) {
-            messageContent = messageContent.slice(1, -1);
-          }
+        if (!messageContent) {
+          console.error(`Empty Haiku response for ${pair.user_id}/${pair.character_id}`);
+          errors++;
+          continue;
+        }
 
-          messageType = "haiku";
-        } else {
-          // --- Template branch: pick a random matching template ---
-
-          // Get recently used template IDs (last 7 days) to avoid repeats
-          const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-          const { data: recentLogs } = await supabase
-            .from("scheduled_message_log")
-            .select("template_id")
-            .eq("user_id", pair.user_id)
-            .eq("character_id", pair.character_id)
-            .gte("sent_at", sevenDaysAgo)
-            .not("template_id", "is", null);
-
-          const recentTemplateIds = new Set(
-            (recentLogs ?? []).map((l: { template_id: string }) => l.template_id)
-          );
-
-          // Query matching templates
-          // Map mode to relationship_type for template matching:
-          // message_templates.relationship_types still uses 'friend'/'romantic' keys
-          const templateRelType = pair.mode === "flirt" ? "romantic" : "friend";
-          let query = supabase
-            .from("message_templates")
-            .select("id, content, photo_tag")
-            .eq("character_id", pair.character_id)
-            .lte("min_level", pair.level)
-            .gte("max_level", pair.level)
-            .contains("relationship_types", [templateRelType]);
-
-          // Filter by time_of_day: match specific or 'any'
-          query = query.or(`time_of_day.eq.${timeOfDay},time_of_day.eq.any`);
-
-          const { data: templates, error: tmplError } = await query;
-
-          if (tmplError || !templates || templates.length === 0) {
-            console.log(
-              `No templates found for ${pair.character_id} (time=${timeOfDay}, level=${pair.level}, mode=${pair.mode})`
-            );
-            // Skip this pair -- no template available and not eligible for Haiku
-            continue;
-          }
-
-          // Filter out recently used
-          const available = (templates as TemplateRow[]).filter(
-            (t) => !recentTemplateIds.has(t.id)
-          );
-
-          if (available.length === 0) {
-            // All templates used recently; just pick any to avoid sending nothing
-            const fallback = templates[Math.floor(Math.random() * templates.length)] as TemplateRow;
-            messageContent = fallback.content;
-            templateId = fallback.id;
-          } else {
-            const chosen = available[Math.floor(Math.random() * available.length)];
-            messageContent = chosen.content;
-            templateId = chosen.id;
-          }
-
-          messageType = "template";
+        // Strip surrounding quotes if Claude added them
+        if (
+          (messageContent.startsWith('"') && messageContent.endsWith('"')) ||
+          (messageContent.startsWith("'") && messageContent.endsWith("'"))
+        ) {
+          messageContent = messageContent.slice(1, -1);
         }
 
         // --- 4. Insert message into messages table ---
@@ -417,7 +361,6 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
           metadata: {
             type: "spontaneous",
             source: messageType,
-            template_id: templateId,
           },
         });
 
@@ -447,7 +390,7 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
           user_id: pair.user_id,
           character_id: pair.character_id,
           message_type: messageType,
-          template_id: templateId,
+          template_id: null,
           content: messageContent,
           photo_id: null,
           push_sent: false,
@@ -581,19 +524,37 @@ Write a short (1-2 sentence) spontaneous message from ${character.name} to ${use
         const userName = profile?.display_name ?? "friend";
         const charContext = (character.system_prompt ?? "").slice(0, 500);
 
-        // Ambient context for location-aware reminder messages
-        const reminderAmbientCtx = await buildAmbientContext(reminder.character_id);
+        // Detect user language from their recent messages in this conversation
+        const { data: reminderUserMsgs } = await supabase
+          .from("messages")
+          .select("content")
+          .eq("conversation_id", conv.id)
+          .eq("role", "user")
+          .order("created_at", { ascending: false })
+          .limit(3);
 
-        // User world context (music, etc.)
-        const reminderUserCtx = await buildUserContext(supabase, reminder.user_id);
+        const reminderUserText = (reminderUserMsgs ?? [])
+          .map((m: { content: string }) => m.content)
+          .join(" ")
+          .slice(0, 200);
+        const reminderHasCyrillic = /[\u0400-\u04FF]/.test(reminderUserText);
+        const reminderLangHint = reminderHasCyrillic
+          ? "IMPORTANT: Write in Russian."
+          : reminderUserText ? "Write in the same language as the user." : "";
 
-        // Generate reminder message via Haiku
-        const reminderPrompt = `You are ${character.name}. Here is your personality context:
+        const reminderPrompt = `You are ${character.name}. Personality:
 ${charContext}
-${reminderAmbientCtx ? `\n${reminderAmbientCtx}\n` : ""}${reminderUserCtx ? `\n${reminderUserCtx}\n` : ""}
+
 You remembered something about ${userName}: "${reminder.content}"
 
-Write a short (1-2 sentences) message to ${userName} naturally referencing this remembered detail. As if you just thought of it and texted them. Keep it casual and warm, like a close friend. Max 1 emoji. Do NOT use quotation marks around your message.`;
+Write ONE short text message to ${userName} naturally referencing this.
+Rules:
+- Maximum 15 words. Brief like a real text.
+- Casual, warm, like a close friend who just remembered something.
+- Max 1 emoji (optional). No quotation marks.
+${reminderLangHint}
+
+Message:`;
 
         const anthropicResponse = await fetch(
           "https://api.anthropic.com/v1/messages",
@@ -606,7 +567,7 @@ Write a short (1-2 sentences) message to ${userName} naturally referencing this 
             },
             body: JSON.stringify({
               model: "claude-haiku-4-5-20251001",
-              max_tokens: 256,
+              max_tokens: 100,
               messages: [{ role: "user", content: reminderPrompt }],
             }),
           }
