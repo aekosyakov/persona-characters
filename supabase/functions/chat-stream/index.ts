@@ -54,7 +54,7 @@ const MEMORY_NUDGE_COOLDOWN_DAYS = 3;
 /** Session gap threshold in milliseconds (30 minutes) */
 const SESSION_GAP_MS = 30 * 60 * 1000;
 
-/** Universal response style rules — same for every character (V2 system prompt) */
+/** Universal response style rules — same for every character */
 const RESPONSE_STYLE_RULES = `## How You Respond — CRITICAL RULES
 
 You are texting on a chat app. Not writing essays. Not being a poet. Texting.
@@ -69,6 +69,27 @@ Rules:
 - No greeting + topic + question + sign-off pattern. Just talk naturally.
 - You can occasionally send just a reaction or a short thought. Not every message needs a question.
 - Never use bullet points, numbered lists, or formatted text. You're texting.`;
+
+const SUGGESTION_INSTRUCTION = `
+
+## Reply Suggestions
+
+After your message, add exactly 4 short reply suggestions on separate lines. Format:
+
+<<SUGGESTIONS>>
+suggestion 1
+suggestion 2
+suggestion 3
+suggestion 4
+
+Rules for suggestions:
+- Max 6 words each, ideally 3-4
+- MUST be in the same language as your response
+- Context-aware: relate to your message or conversation
+- Mix: 1-2 reactions, 1-2 questions, 1 playful/unexpected
+- No generic filler ("Tell me more", "That's cool", "Interesting")
+- Never repeat suggestions from recent messages
+- ALWAYS include this block, even for short replies`;
 
 interface ChatRequest {
   conversation_id?: string;
@@ -196,7 +217,6 @@ Deno.serve(async (req: Request) => {
         .select("id")
         .eq("user_id", userId)
         .eq("character_id", characterId)
-        .eq("is_active", true)
         .maybeSingle();
 
       if (!existingRel) {
@@ -204,8 +224,7 @@ Deno.serve(async (req: Request) => {
         const { count } = await supabase
           .from("relationship_levels")
           .select("character_id", { count: "exact", head: true })
-          .eq("user_id", userId)
-          .eq("is_active", true);
+          .eq("user_id", userId);
 
         if ((count ?? 0) >= FREE_CHARACTER_LIMIT) {
           return new Response(
@@ -295,7 +314,6 @@ Deno.serve(async (req: Request) => {
       .select("level, xp, mode, last_interaction_at")
       .eq("user_id", userId)
       .eq("character_id", characterId)
-      .eq("is_active", true)
       .maybeSingle();
 
     const currentLevel = relationship?.level ?? 1;
@@ -313,8 +331,8 @@ Deno.serve(async (req: Request) => {
       (m: { level: number }) => m.level <= currentLevel
     );
 
-    // --- 8b. Check V2 quest system (character_quests table) ---
-    const { data: v2QuestData } = await supabase
+    // --- 8b. Check active quest (character_quests table) ---
+    const { data: activeQuestData } = await supabase
       .from("character_quests")
       .select("id, quest_title, quest_description, bonus_xp, quest_category")
       .eq("user_id", userId)
@@ -322,7 +340,7 @@ Deno.serve(async (req: Request) => {
       .eq("status", "active")
       .maybeSingle();
 
-    const v2Quest = v2QuestData ?? null;
+    const activeQuest = activeQuestData ?? null;
 
     // --- 9. Load recent memories (all tiers — free gets up to 15) ---
     const hasMem = true;
@@ -338,146 +356,98 @@ Deno.serve(async (req: Request) => {
         ).data
       : null;
 
-    // --- 10. Build system prompt (V2: from fragments, V1: monolithic fallback) ---
+    // --- 10. Build system prompt from structured fragments ---
     const fragments = character.system_prompt_fragments as {
       identity_block?: string;
       communication_block?: string;
       emotional_block?: string;
       relationship_blocks?: Record<string, string>;
-    } | null;
+    };
 
     let systemPrompt = "";
 
-    if (fragments?.identity_block) {
-      // ===== V2: Compose from structured fragments =====
+    // 1. Response Style Rules (universal)
+    systemPrompt = RESPONSE_STYLE_RULES;
 
-      // 1. Response Style Rules (universal)
-      systemPrompt = RESPONSE_STYLE_RULES;
+    // 2. Character Identity & Personality
+    systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
+    systemPrompt += "\n\n## How You Talk\n\n" + (fragments.communication_block ?? "");
+    systemPrompt += "\n\n## Your Emotional World\n\n" + (fragments.emotional_block ?? "");
 
-      // 2. Character Identity & Personality
-      systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
-      systemPrompt += "\n\n## How You Talk\n\n" + (fragments.communication_block ?? "");
-      systemPrompt += "\n\n## Your Emotional World\n\n" + (fragments.emotional_block ?? "");
+    // Canon facts (grounding)
+    const canon = character.canon as { current_city: string; timezone: string; lat: number; lon: number; origin_city?: string; languages?: string[]; profession?: string } | null;
+    if (canon) {
+      systemPrompt += `\n\n## Canon Facts (NEVER contradict these)\n- You live in: ${canon.current_city}\n- Originally from: ${canon.origin_city ?? ""}\n- Languages: ${(canon.languages ?? []).join(", ")}\n- Profession: ${canon.profession ?? character.occupation}`;
+    }
 
-      // Canon facts (grounding)
-      const canon = character.canon as { current_city: string; timezone: string; lat: number; lon: number; origin_city?: string; languages?: string[]; profession?: string } | null;
-      if (canon) {
-        systemPrompt += `\n\n## Canon Facts (NEVER contradict these)\n- You live in: ${canon.current_city}\n- Originally from: ${canon.origin_city ?? ""}\n- Languages: ${(canon.languages ?? []).join(", ")}\n- Profession: ${canon.profession ?? character.occupation}`;
-      }
-
-      // 3. Knowledge Facts
-      const knowledge = (character.knowledge ?? []) as Array<{ fact: string; category: string }>;
-      if (knowledge.length > 0) {
-        systemPrompt += "\n\n## Things You Know About Yourself\n\n";
-        for (const k of knowledge) {
-          systemPrompt += `- ${k.fact}\n`;
-        }
-      }
-
-      // Domains of comfort
-      const domains = (character.domains_of_comfort ?? []) as Array<{ title: string; keywords: string[] }>;
-      if (domains.length > 0) {
-        systemPrompt += "\n\n## Topics Where You Speak With Special Depth\n";
-        for (const d of domains) {
-          systemPrompt += `- ${d.title} (triggers: ${d.keywords.join(", ")})\n`;
-        }
-        systemPrompt += "When these topics come up, speak with vivid passion and detail.";
-      }
-
-      // 4. Relationship Context
-      // Map mode to relationship_block key: 'flirt' -> 'romantic', 'friend' -> 'friend'
-      const relBlockKey = currentMode === "flirt" ? "romantic" : "friend";
-      const relBlock = fragments.relationship_blocks?.[relBlockKey] ?? "";
-      systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship mode: ${currentMode}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
-
-      // 5. Active Milestones (cumulative behaviors)
-      if (activeMilestones.length > 0) {
-        systemPrompt += "\n\n## Behavior at Current Level\n\n";
-        for (const m of activeMilestones) {
-          systemPrompt += `- Level ${m.level}: ${m.behavior ?? m.name}\n`;
-        }
-      }
-
-      // 6. User Info + Memories
-      if (displayName) {
-        systemPrompt += `\n\n## The User\n\nThe user's name is ${displayName}. Use it naturally — not every message, but when it feels right.\n`;
-      }
-      if (memories && memories.length > 0) {
-        systemPrompt += "\n## What You Remember About This User\n\n";
-        for (const mem of memories) {
-          systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
-        }
-        systemPrompt += "\nOnly reference memories naturally. Let them surface when relevant, like a real person's memory.\n";
-      }
-
-      // 7. Language Instruction
-      systemPrompt += "\n\n## Language\n\nAlways reply in the same language the user writes in. Match their language seamlessly without commenting on it.";
-
-      // Ambient world context (weather, time, season)
-      const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
-      if (ambientCtx) {
-        systemPrompt += "\n\n" + ambientCtx;
-      }
-
-      // User world context (music, etc.)
-      const userCtx = await buildUserContext(supabase, userId);
-      if (userCtx) {
-        systemPrompt += "\n\n" + userCtx;
-      }
-
-      // Track change trigger — inject brief reaction instruction
-      if (trigger === "track_changed" && triggerContext) {
-        const album = triggerContext.album ? ` (album: ${triggerContext.album})` : "";
-        systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${triggerContext.title}" by ${triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions — sometimes excited, sometimes curious, sometimes chill. Keep it SHORT. Do NOT ask follow-up questions every time.]`;
-      }
-
-    } else {
-      // ===== V1 Fallback: old monolithic system_prompt =====
-      systemPrompt = character.system_prompt || "";
-
-      if (displayName) {
-        systemPrompt += `\n\n## User Info\nThe user's name is ${displayName}. Use it naturally when appropriate.`;
-      }
-
-      systemPrompt += `\n\n## Language\nAlways reply in the same language the user writes in. If they write in Russian, reply in Russian. If they write in English, reply in English. Match their language seamlessly without commenting on it.`;
-
-      if (activeMilestones.length > 0) {
-        systemPrompt += "\n\n## Current Relationship Level: " + currentLevel;
-        systemPrompt += "\nUnlocked milestones:\n";
-        for (const m of activeMilestones) {
-          systemPrompt += `- Level ${m.level}: ${m.name}`;
-          if (m.behavior) {
-            systemPrompt += ` | Behavior: ${m.behavior}`;
-          }
-          systemPrompt += "\n";
-        }
-      }
-
-      if (memories && memories.length > 0) {
-        systemPrompt += "\n\n## Things you remember about this user:\n";
-        for (const mem of memories) {
-          systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
-        }
-      }
-
-      const canonV1 = character.canon as { current_city: string; timezone: string; lat: number; lon: number } | null;
-      const ambientCtx = await buildAmbientContext(characterId!, canonV1 ?? undefined);
-      if (ambientCtx) {
-        systemPrompt += "\n\n" + ambientCtx;
-      }
-
-      // User world context (music, etc.)
-      const userCtxV1 = await buildUserContext(supabase, userId);
-      if (userCtxV1) {
-        systemPrompt += "\n\n" + userCtxV1;
-      }
-
-      // Track change trigger (V1 path)
-      if (trigger === "track_changed" && triggerContext) {
-        const album = triggerContext.album ? ` (album: ${triggerContext.album})` : "";
-        systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${triggerContext.title}" by ${triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions. Keep it SHORT.]`;
+    // 3. Knowledge Facts
+    const knowledge = (character.knowledge ?? []) as Array<{ fact: string; category: string }>;
+    if (knowledge.length > 0) {
+      systemPrompt += "\n\n## Things You Know About Yourself\n\n";
+      for (const k of knowledge) {
+        systemPrompt += `- ${k.fact}\n`;
       }
     }
+
+    // Domains of comfort
+    const domains = (character.domains_of_comfort ?? []) as Array<{ title: string; keywords: string[] }>;
+    if (domains.length > 0) {
+      systemPrompt += "\n\n## Topics Where You Speak With Special Depth\n";
+      for (const d of domains) {
+        systemPrompt += `- ${d.title} (triggers: ${d.keywords.join(", ")})\n`;
+      }
+      systemPrompt += "When these topics come up, speak with vivid passion and detail.";
+    }
+
+    // 4. Relationship Context
+    // Map mode to relationship_block key: 'flirt' -> 'romantic', 'friend' -> 'friend'
+    const relBlockKey = currentMode === "flirt" ? "romantic" : "friend";
+    const relBlock = fragments.relationship_blocks?.[relBlockKey] ?? "";
+    systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship mode: ${currentMode}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
+
+    // 5. Active Milestones (cumulative behaviors)
+    if (activeMilestones.length > 0) {
+      systemPrompt += "\n\n## Behavior at Current Level\n\n";
+      for (const m of activeMilestones) {
+        systemPrompt += `- Level ${m.level}: ${m.behavior ?? m.name}\n`;
+      }
+    }
+
+    // 6. User Info + Memories
+    if (displayName) {
+      systemPrompt += `\n\n## The User\n\nThe user's name is ${displayName}. Use it naturally — not every message, but when it feels right.\n`;
+    }
+    if (memories && memories.length > 0) {
+      systemPrompt += "\n## What You Remember About This User\n\n";
+      for (const mem of memories) {
+        systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
+      }
+      systemPrompt += "\nOnly reference memories naturally. Let them surface when relevant, like a real person's memory.\n";
+    }
+
+    // 7. Language Instruction
+    systemPrompt += "\n\n## Language\n\nAlways reply in the same language the user writes in. Match their language seamlessly without commenting on it.";
+
+    // Ambient world context (weather, time, season)
+    const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
+    if (ambientCtx) {
+      systemPrompt += "\n\n" + ambientCtx;
+    }
+
+    // User world context (music, etc.)
+    const userCtx = await buildUserContext(supabase, userId);
+    if (userCtx) {
+      systemPrompt += "\n\n" + userCtx;
+    }
+
+    // Track change trigger — inject brief reaction instruction
+    if (trigger === "track_changed" && triggerContext) {
+      const album = triggerContext.album ? ` (album: ${triggerContext.album})` : "";
+      systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${triggerContext.title}" by ${triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions — sometimes excited, sometimes curious, sometimes chill. Keep it SHORT. Do NOT ask follow-up questions every time.]`;
+    }
+
+    // Reply suggestions (appended last so model sees it as final instruction)
+    systemPrompt += SUGGESTION_INSTRUCTION;
 
     // --- 11. Load recent conversation history ---
     // IMPORTANT: Fetch newest 50 messages (descending), then reverse to chronological.
@@ -688,6 +658,19 @@ Deno.serve(async (req: Request) => {
             preferredMusicService
           );
 
+          // --- 14c. Extract reply suggestions from response ---
+          let suggestions: string[] = [];
+          const sugIdx = fullAssistantMessage.indexOf("<<SUGGESTIONS>>");
+          if (sugIdx !== -1) {
+            const sugBlock = fullAssistantMessage.slice(sugIdx + "<<SUGGESTIONS>>".length).trim();
+            suggestions = sugBlock
+              .split("\n")
+              .map((s: string) => s.replace(/^\d+[\.\)]\s*/, "").trim())
+              .filter((s: string) => s.length > 0 && s.length <= 60)
+              .slice(0, 6);
+            fullAssistantMessage = fullAssistantMessage.slice(0, sugIdx).trim();
+          }
+
           // --- 15. Save messages to DB ---
           // For trigger messages, only save the assistant response (no user message).
           // For normal messages, save both user + assistant.
@@ -789,7 +772,7 @@ Deno.serve(async (req: Request) => {
           let questBonusXp = 0;
           let questHint: string | null = null;
 
-          if (v2Quest && currentLevel >= levelFor("quest")) {
+          if (activeQuest && currentLevel >= levelFor("quest")) {
             // Only send quest hint on first message of session, every 10th message,
             // or when the quest was just assigned (first few messages). This prevents
             // the hint banner from reappearing after every single message.
@@ -799,7 +782,7 @@ Deno.serve(async (req: Request) => {
               (now.getTime() - new Date(prevLastMessageAt).getTime()) > SESSION_GAP_MS;
 
             if (isNewSession || newMessageCount % 10 === 0 || newMessageCount <= 3) {
-              questHint = v2Quest.quest_description;
+              questHint = activeQuest.quest_description;
             }
 
             // Every 5th message, fire-and-forget generate-guidance to check
@@ -847,7 +830,6 @@ Deno.serve(async (req: Request) => {
             .select("level, xp")
             .eq("user_id", userId)
             .eq("character_id", characterId)
-            .eq("is_active", true)
             .maybeSingle();
 
           // Enforce level cap: clamp level if somehow exceeding cap
@@ -860,8 +842,7 @@ Deno.serve(async (req: Request) => {
               .from("relationship_levels")
               .update({ level: levelCap })
               .eq("user_id", userId)
-              .eq("character_id", characterId)
-              .eq("is_active", true);
+              .eq("character_id", characterId);
           }
 
           // Determine if a level change occurred (up or down) and if it hit a milestone
@@ -1031,7 +1012,6 @@ Deno.serve(async (req: Request) => {
               .select("last_memory_nudge_at")
               .eq("user_id", userId)
               .eq("character_id", characterId)
-              .eq("is_active", true)
               .maybeSingle();
 
             const lastNudge = relForNudge?.last_memory_nudge_at;
@@ -1042,8 +1022,7 @@ Deno.serve(async (req: Request) => {
                 .from("relationship_levels")
                 .update({ last_memory_nudge_at: new Date().toISOString() })
                 .eq("user_id", userId)
-                .eq("character_id", characterId)
-                .eq("is_active", true);
+                .eq("character_id", characterId);
             }
           }
 
@@ -1072,11 +1051,12 @@ Deno.serve(async (req: Request) => {
                 memory_cap: memoryCap,
                 memory_nudge: memoryNudge,
                 quest_hint: questHint,
-                quest_name: v2Quest?.quest_title ?? null,
+                quest_name: activeQuest?.quest_title ?? null,
                 quest_completed: questCompleted,
                 quest_bonus_xp: questBonusXp,
                 unlocked_features: unlockedFeatures.length > 0 ? unlockedFeatures : undefined,
                 processed_text: fullAssistantMessage,
+                suggestions: suggestions.length > 0 ? suggestions : undefined,
               })}\n\n`
             )
           );
