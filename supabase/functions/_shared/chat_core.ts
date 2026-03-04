@@ -1,0 +1,1179 @@
+// supabase/functions/_shared/chat_core.ts
+// Core chat logic extracted from chat-stream/index.ts.
+// Used by both chat-stream (SSE streaming) and messenger-webhook (non-streaming).
+
+import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { buildAmbientContext } from "./ambient_context.ts";
+import { buildUserContext } from "./user_context.ts";
+import { resolveTrackTags } from "./music_links.ts";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
+
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+/** Message limits per subscription tier */
+export const MESSAGE_LIMITS: Record<string, number> = {
+  free: 30,
+  plus: 100,
+  unlimited: 999999,
+};
+
+/** Model selection per subscription tier */
+const MODEL_FOR_TIER: Record<string, string> = {
+  free: "claude-sonnet-4-6",
+  plus: "claude-sonnet-4-6",
+  unlimited: "claude-sonnet-4-6",
+};
+
+/** Level cap per subscription tier */
+const LEVEL_CAP: Record<string, number> = {
+  free: 50,
+  plus: 100,
+  unlimited: 100,
+};
+
+/** Max active characters for free users */
+const FREE_CHARACTER_LIMIT = 3;
+
+/** Memory cap per subscription tier */
+const MEMORY_CAP: Record<string, number> = {
+  free: 15,
+  plus: 200,
+  unlimited: 200,
+};
+
+/** Minimum days between memory nudges per character */
+const MEMORY_NUDGE_COOLDOWN_DAYS = 3;
+
+/** Session gap threshold in milliseconds (30 minutes) */
+const SESSION_GAP_MS = 30 * 60 * 1000;
+
+/** Universal response style rules -- same for every character */
+const RESPONSE_STYLE_RULES = `## How You Respond — CRITICAL RULES
+
+You are texting on a chat app. Not writing essays. Not being a poet. Texting.
+
+Rules:
+- Default: 1-3 short sentences. That's your baseline.
+- Deep topic or emotional moment: up to 4-5 sentences maximum.
+- NEVER write a full paragraph unless the user wrote one first.
+- Match the user's message length. Short message = short response.
+- Use line breaks between separate thoughts, not run-on blocks.
+- Asterisk actions (*sips coffee*) count as content — keep them brief and rare.
+- No greeting + topic + question + sign-off pattern. Just talk naturally.
+- You can occasionally send just a reaction or a short thought. Not every message needs a question.
+- Never use bullet points, numbered lists, or formatted text. You're texting.`;
+
+const SUGGESTION_INSTRUCTION = `
+
+## Reply Suggestions
+
+After your message, add exactly 6 short suggestions the USER could type back to you. These are things the user might say in response — NOT things you would say.
+
+<<SUGGESTIONS>>
+suggestion 1
+suggestion 2
+suggestion 3
+suggestion 4
+suggestion 5
+suggestion 6
+
+Rules for suggestions:
+- Max 6 words each, ideally 3-4
+- MUST be in the same language as YOUR response
+- Context-aware: relate to your message or conversation topic
+- Mix: 2 reactions/emotions, 2 follow-up questions, 2 playful or unexpected
+- No generic filler ("Tell me more", "That's cool", "Interesting", "Wow")
+- Never repeat suggestions from recent messages
+- ALWAYS include this block, even for short replies`;
+
+// ---------------------------------------------------------------------------
+// Public interfaces
+// ---------------------------------------------------------------------------
+
+export type Platform = "app" | "telegram" | "whatsapp";
+
+export interface ChatCoreRequest {
+  userId: string;
+  characterId?: string;
+  conversationId?: string;
+  content: string;
+  imageUrl?: string;
+  trigger?: string;
+  triggerContext?: Record<string, string>;
+  platform: Platform;
+  streaming: boolean;
+  /** Required for streaming path -- the JWT auth header for fire-and-forget calls */
+  authHeader?: string;
+}
+
+export interface ChatCoreResponse {
+  conversationId: string;
+  assistantMessage: string;
+  suggestions: string[];
+  processedText: string;
+  xp: number;
+  level: number;
+  levelCap: number;
+  newLevel: number | null;
+  milestone: string | null;
+  dailyCount: number;
+  dailyLimit: number;
+  tokensUsed: number;
+  messageCount: number;
+  memoryCount: number;
+  memoryCap: number;
+  memoryNudge: boolean;
+  questHint: string | null;
+  questName: string | null;
+  questCompleted: boolean;
+  questBonusXp: number;
+  unlockedFeatures: string[];
+}
+
+/** Error thrown for expected client errors (4xx). */
+export class ChatCoreError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly body: Record<string, unknown>,
+  ) {
+    super(JSON.stringify(body));
+    this.name = "ChatCoreError";
+  }
+}
+
+/** Streaming result: raw Anthropic stream + promise that resolves with post-processing data. */
+export interface ChatCoreStreamResult {
+  /** The conversation ID (useful for sending as first SSE event for new conversations) */
+  conversationId: string;
+  /** Raw Anthropic SSE stream piped through a transform that collects the full text */
+  anthropicStream: ReadableStream<Uint8Array>;
+  /** Resolves after streaming completes with the full post-processing results */
+  postProcess: Promise<ChatCoreResponse>;
+}
+
+// ---------------------------------------------------------------------------
+// Helper: create service-role Supabase client
+// ---------------------------------------------------------------------------
+
+export function createServiceClient(): SupabaseClient {
+  return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+}
+
+// ---------------------------------------------------------------------------
+// Core: prepare everything before the Claude API call
+// ---------------------------------------------------------------------------
+
+interface PreparedChat {
+  supabase: SupabaseClient;
+  userId: string;
+  conversationId: string;
+  characterId: string;
+  isNewConversation: boolean;
+  systemPrompt: string;
+  conversationHistory: Array<{ role: "user" | "assistant"; content: string | unknown[] }>;
+  model: string;
+  maxTokens: number;
+  tier: string;
+  dailyLimit: number;
+  currentLevel: number;
+  currentMode: string;
+  levelCap: number;
+  prevLastMessageAt: string | null;
+  newMessageCount: number;
+  relationship: { level: number; xp: number; mode: string; last_interaction_at: string | null } | null;
+  milestones: Array<{ level: number; name: string; hint?: string; behavior?: string }>;
+  activeQuest: { id: string; quest_title: string; quest_description: string; bonus_xp: number; quest_category: string } | null;
+  featureLevels: Array<{ feature: string; unlock_level: number }>;
+  preferredMusicService: string;
+  content: string;
+  imageUrl?: string;
+  trigger?: string;
+  triggerContext?: Record<string, string>;
+  platform: Platform;
+  authHeader?: string;
+}
+
+async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
+  const supabase = createServiceClient();
+
+  // --- Load user profile ---
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("subscription_tier, display_name")
+    .eq("id", req.userId)
+    .single();
+
+  const tier = profile?.subscription_tier ?? "free";
+  const displayName = profile?.display_name ?? null;
+  const dailyLimit = MESSAGE_LIMITS[tier] ?? 30;
+
+  // Load user's preferred music service
+  const { data: musicIntegration } = await supabase
+    .from("user_integrations")
+    .select("integration_type")
+    .eq("user_id", req.userId)
+    .eq("enabled", true)
+    .in("integration_type", ["apple_music", "spotify", "youtube_music", "yandex_music"])
+    .limit(1)
+    .maybeSingle();
+  const preferredMusicService = musicIntegration?.integration_type ?? "apple_music";
+
+  // --- Resolve conversation + character ---
+  let conversationId = req.conversationId;
+  let characterId = req.characterId;
+  let isNewConversation = false;
+
+  if (conversationId) {
+    const { data: conv, error: convError } = await supabase
+      .from("conversations")
+      .select("id, character_id, message_count")
+      .eq("id", conversationId)
+      .eq("user_id", req.userId)
+      .single();
+
+    if (convError || !conv) {
+      throw new ChatCoreError(404, { error: "Conversation not found" });
+    }
+    characterId = conv.character_id;
+  } else if (!characterId) {
+    throw new ChatCoreError(400, { error: "Either conversation_id or character_id is required" });
+  }
+
+  // --- Character limit enforcement for free users ---
+  if (tier === "free") {
+    const { data: existingRel } = await supabase
+      .from("relationship_levels")
+      .select("id")
+      .eq("user_id", req.userId)
+      .eq("character_id", characterId)
+      .maybeSingle();
+
+    if (!existingRel) {
+      const { count } = await supabase
+        .from("relationship_levels")
+        .select("character_id", { count: "exact", head: true })
+        .eq("user_id", req.userId);
+
+      if ((count ?? 0) >= FREE_CHARACTER_LIMIT) {
+        throw new ChatCoreError(403, {
+          error: "character_limit",
+          limit: FREE_CHARACTER_LIMIT,
+          tier,
+        });
+      }
+    }
+  }
+
+  // --- Claim daily message slot ---
+  const { data: claimed, error: claimError } = await supabase.rpc(
+    "claim_daily_message",
+    { p_user_id: req.userId, p_limit: dailyLimit }
+  );
+
+  if (claimError || !claimed) {
+    throw new ChatCoreError(429, {
+      error: "Daily message limit reached",
+      limit: dailyLimit,
+      tier,
+    });
+  }
+
+  // --- Load feature unlock levels ---
+  const { data: featureLevels } = await supabase
+    .from("feature_unlock_levels")
+    .select("feature, unlock_level");
+  const levelFor = (f: string) =>
+    featureLevels?.find((r: { feature: string; unlock_level: number }) => r.feature === f)?.unlock_level ?? 999;
+
+  // --- Find or create conversation ---
+  if (!conversationId && characterId) {
+    // Look for an existing conversation first (e.g. Telegram messages
+    // arrive without conversationId but should reuse the same conversation).
+    const { data: existingConv } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("user_id", req.userId)
+      .eq("character_id", characterId)
+      .order("last_message_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (existingConv) {
+      conversationId = existingConv.id;
+    } else {
+      const { data: newConv, error: newConvError } = await supabase
+        .from("conversations")
+        .insert({ user_id: req.userId, character_id: characterId })
+        .select("id")
+        .single();
+
+      if (newConvError || !newConv) {
+        throw new ChatCoreError(500, { error: "Failed to create conversation" });
+      }
+      conversationId = newConv.id;
+      isNewConversation = true;
+    }
+  }
+
+  // --- Load character data ---
+  const { data: character, error: charError } = await supabase
+    .from("characters")
+    .select("*")
+    .eq("id", characterId)
+    .single();
+
+  if (charError || !character) {
+    throw new ChatCoreError(404, { error: "Character not found" });
+  }
+
+  // --- Load relationship level ---
+  const { data: relationship } = await supabase
+    .from("relationship_levels")
+    .select("level, xp, mode, last_interaction_at")
+    .eq("user_id", req.userId)
+    .eq("character_id", characterId)
+    .maybeSingle();
+
+  const currentLevel = relationship?.level ?? 1;
+  const currentMode = (relationship?.mode as string) ?? "friend";
+  const levelCap = LEVEL_CAP[tier] ?? 25;
+
+  const milestoneBranch = currentMode === "flirt" ? "romantic" : "friend";
+  const allMilestones = (character.milestones ?? {}) as Record<
+    string,
+    Array<{ level: number; name: string; hint?: string; behavior?: string }>
+  >;
+  const milestones = allMilestones[milestoneBranch] ?? allMilestones["friend"] ?? [];
+  const activeMilestones = milestones.filter(
+    (m: { level: number }) => m.level <= currentLevel
+  );
+
+  // --- Load active quest ---
+  const { data: activeQuestData } = await supabase
+    .from("character_quests")
+    .select("id, quest_title, quest_description, bonus_xp, quest_category")
+    .eq("user_id", req.userId)
+    .eq("character_id", characterId)
+    .eq("status", "active")
+    .maybeSingle();
+
+  const activeQuest = activeQuestData ?? null;
+
+  // --- Load memories ---
+  const { data: memories } = await supabase
+    .from("character_memories")
+    .select("memory_type, content, importance")
+    .eq("user_id", req.userId)
+    .eq("character_id", characterId)
+    .order("importance", { ascending: false })
+    .limit(20);
+
+  // --- Build system prompt ---
+  const fragments = character.system_prompt_fragments as {
+    identity_block?: string;
+    communication_block?: string;
+    emotional_block?: string;
+    relationship_blocks?: Record<string, string>;
+  };
+
+  let systemPrompt = "";
+
+  // 1. Response Style Rules
+  systemPrompt = RESPONSE_STYLE_RULES;
+
+  // 2. Character Identity & Personality
+  systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
+  systemPrompt += "\n\n## How You Talk\n\n" + (fragments.communication_block ?? "");
+  systemPrompt += "\n\n## Your Emotional World\n\n" + (fragments.emotional_block ?? "");
+
+  // Canon facts
+  const canon = character.canon as {
+    current_city: string;
+    timezone: string;
+    lat: number;
+    lon: number;
+    origin_city?: string;
+    languages?: string[];
+    profession?: string;
+  } | null;
+  if (canon) {
+    systemPrompt += `\n\n## Canon Facts (NEVER contradict these)\n- You live in: ${canon.current_city}\n- Originally from: ${canon.origin_city ?? ""}\n- Languages: ${(canon.languages ?? []).join(", ")}\n- Profession: ${canon.profession ?? character.occupation}`;
+  }
+
+  // 3. Knowledge Facts
+  const knowledge = (character.knowledge ?? []) as Array<{ fact: string; category: string }>;
+  if (knowledge.length > 0) {
+    systemPrompt += "\n\n## Things You Know About Yourself\n\n";
+    for (const k of knowledge) {
+      systemPrompt += `- ${k.fact}\n`;
+    }
+  }
+
+  // Domains of comfort
+  const domains = (character.domains_of_comfort ?? []) as Array<{ title: string; keywords: string[] }>;
+  if (domains.length > 0) {
+    systemPrompt += "\n\n## Topics Where You Speak With Special Depth\n";
+    for (const d of domains) {
+      systemPrompt += `- ${d.title} (triggers: ${d.keywords.join(", ")})\n`;
+    }
+    systemPrompt += "When these topics come up, speak with vivid passion and detail.";
+  }
+
+  // 4. Relationship Context
+  const relBlockKey = currentMode === "flirt" ? "romantic" : "friend";
+  const relBlock = fragments.relationship_blocks?.[relBlockKey] ?? "";
+  systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship mode: ${currentMode}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
+
+  // 5. Active Milestones
+  if (activeMilestones.length > 0) {
+    systemPrompt += "\n\n## Behavior at Current Level\n\n";
+    for (const m of activeMilestones) {
+      systemPrompt += `- Level ${m.level}: ${m.behavior ?? m.name}\n`;
+    }
+  }
+
+  // 6. User Info + Memories
+  if (displayName) {
+    systemPrompt += `\n\n## The User\n\nThe user's name is ${displayName}. Use it naturally — not every message, but when it feels right.\n`;
+  }
+  if (memories && memories.length > 0) {
+    systemPrompt += "\n## What You Remember About This User\n\n";
+    for (const mem of memories) {
+      systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
+    }
+    systemPrompt += "\nOnly reference memories naturally. Let them surface when relevant, like a real person's memory.\n";
+  }
+
+  // 7. Language Instruction
+  systemPrompt += "\n\n## Language\n\nAlways reply in the same language the user writes in. Match their language seamlessly without commenting on it.";
+
+  // Ambient world context
+  const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
+  if (ambientCtx) {
+    systemPrompt += "\n\n" + ambientCtx;
+  }
+
+  // User world context
+  const userCtx = await buildUserContext(supabase, req.userId);
+  if (userCtx) {
+    systemPrompt += "\n\n" + userCtx;
+  }
+
+  // Track change trigger
+  if (req.trigger === "track_changed" && req.triggerContext) {
+    const album = req.triggerContext.album ? ` (album: ${req.triggerContext.album})` : "";
+    systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${req.triggerContext.title}" by ${req.triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions — sometimes excited, sometimes curious, sometimes chill. Keep it SHORT. Do NOT ask follow-up questions every time.]`;
+  }
+
+  // Reply suggestions -- only for app platform
+  if (req.platform === "app") {
+    systemPrompt += SUGGESTION_INSTRUCTION;
+  }
+
+  // --- Load conversation history ---
+  const { data: recentMessages } = await supabase
+    .from("messages")
+    .select("role, content, metadata")
+    .eq("conversation_id", conversationId)
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  const conversationHistory = ((recentMessages ?? []).reverse()).map(
+    (m: { role: string; content: string; metadata?: Record<string, unknown> }) => {
+      let msgContent = m.content;
+      if (m.role === "assistant" && m.metadata?.type === "photo") {
+        msgContent = `[You sent a photo with caption: "${m.content}"]`;
+      } else if (m.role === "assistant" && m.metadata?.type === "secret") {
+        msgContent = `[You shared a personal secret: "${m.content}"]`;
+      } else if (m.role === "assistant" && m.metadata?.type === "spontaneous") {
+        msgContent = `[You sent a spontaneous message: "${m.content}"]`;
+      } else if (m.role === "user" && m.metadata?.type === "user_photo") {
+        msgContent =
+          m.content && m.content !== "[Photo]"
+            ? `[User sent a photo with caption: "${m.content}"]`
+            : `[User sent a photo]`;
+      }
+      return {
+        role: m.role as "user" | "assistant",
+        content: msgContent,
+      };
+    }
+  );
+
+  // Add the new user message (with optional image for vision)
+  let imageBase64: string | null = null;
+  let mediaType = "image/jpeg";
+
+  if (!req.trigger) {
+    if (req.imageUrl) {
+      try {
+        const imgResponse = await fetch(req.imageUrl, {
+          headers: { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (imgResponse.ok) {
+          const contentType = imgResponse.headers.get("content-type") ?? "";
+          const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+          if (!ALLOWED_IMAGE_TYPES.some((t) => contentType.startsWith(t))) {
+            throw new ChatCoreError(415, {
+              error: "Unsupported file type. Send a JPEG, PNG, GIF, or WebP image.",
+            });
+          }
+          const imgBuffer = await imgResponse.arrayBuffer();
+          if (imgBuffer.byteLength > 5 * 1024 * 1024) {
+            throw new ChatCoreError(413, { error: "Image too large (max 5MB)" });
+          }
+          const bytes = new Uint8Array(imgBuffer);
+          let binary = "";
+          for (let i = 0; i < bytes.length; i += 8192) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+          }
+          imageBase64 = btoa(binary);
+          mediaType = contentType;
+        } else {
+          console.error("Failed to fetch user image:", imgResponse.status);
+        }
+      } catch (imgErr) {
+        if (imgErr instanceof ChatCoreError) throw imgErr;
+        console.error("Error fetching user image:", imgErr);
+      }
+    }
+
+    if (imageBase64) {
+      const parts: Array<Record<string, unknown>> = [
+        { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
+      ];
+      if (req.content && req.content.trim().length > 0) {
+        parts.push({ type: "text", text: req.content });
+      }
+      conversationHistory.push({ role: "user", content: parts as unknown as string });
+    } else {
+      conversationHistory.push({ role: "user", content: req.content || "" });
+    }
+  } else if (req.trigger === "track_changed" && req.triggerContext) {
+    const album = req.triggerContext.album ? ` (${req.triggerContext.album})` : "";
+    conversationHistory.push({
+      role: "user",
+      content: `[Now playing: "${req.triggerContext.title}" by ${req.triggerContext.artist}${album}]`,
+    });
+  }
+
+  const model = MODEL_FOR_TIER[tier] ?? "claude-haiku-4-5-20251001";
+  const maxTokens = tier === "free" ? 512 : 1024;
+
+  // Get current conversation message_count + last_message_at for XP calculations
+  const { data: convData } = await supabase
+    .from("conversations")
+    .select("message_count, last_message_at")
+    .eq("id", conversationId)
+    .single();
+
+  const prevLastMessageAt = convData?.last_message_at ?? null;
+  const newMessageCount = (convData?.message_count ?? 0) + (req.trigger ? 1 : 2);
+
+  return {
+    supabase,
+    userId: req.userId,
+    conversationId: conversationId!,
+    characterId: characterId!,
+    isNewConversation,
+    systemPrompt,
+    conversationHistory: conversationHistory as Array<{ role: "user" | "assistant"; content: string | unknown[] }>,
+    model,
+    maxTokens,
+    tier,
+    dailyLimit,
+    currentLevel,
+    currentMode,
+    levelCap,
+    prevLastMessageAt,
+    newMessageCount,
+    relationship,
+    milestones,
+    activeQuest,
+    featureLevels: featureLevels ?? [],
+    preferredMusicService,
+    content: req.content,
+    imageUrl: req.imageUrl,
+    trigger: req.trigger,
+    triggerContext: req.triggerContext,
+    platform: req.platform,
+    authHeader: req.authHeader,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Post-response processing: save messages, XP, level-up, fire-and-forget tasks
+// ---------------------------------------------------------------------------
+
+async function postProcess(
+  prepared: PreparedChat,
+  fullAssistantMessage: string,
+  tokensUsed: number,
+): Promise<ChatCoreResponse> {
+  const {
+    supabase,
+    userId,
+    conversationId,
+    characterId,
+    isNewConversation,
+    tier,
+    dailyLimit,
+    currentLevel,
+    currentMode,
+    levelCap,
+    prevLastMessageAt,
+    newMessageCount,
+    relationship,
+    milestones,
+    activeQuest,
+    featureLevels,
+    preferredMusicService,
+    content,
+    imageUrl,
+    trigger,
+    platform,
+    authHeader,
+  } = prepared;
+
+  const levelFor = (f: string) =>
+    featureLevels?.find((r) => r.feature === f)?.unlock_level ?? 999;
+
+  // --- Resolve track tags ---
+  const isAppPlatform = platform === "app";
+
+  if (isAppPlatform) {
+    fullAssistantMessage = await resolveTrackTags(fullAssistantMessage, preferredMusicService);
+  } else {
+    // For non-app platforms: resolve {{track:...}} to plain text
+    fullAssistantMessage = fullAssistantMessage.replace(
+      /\{\{track:\s*(.+?)\s*\}\}/g,
+      "$1",
+    );
+  }
+
+  // --- Extract reply suggestions ---
+  let suggestions: string[] = [];
+  const sugIdx = fullAssistantMessage.indexOf("<<SUGGESTIONS>>");
+  if (sugIdx !== -1) {
+    const sugBlock = fullAssistantMessage.slice(sugIdx + "<<SUGGESTIONS>>".length).trim();
+    suggestions = sugBlock
+      .split("\n")
+      .map((s: string) => s.replace(/^\d+[\.\)]\s*/, "").trim())
+      .filter((s: string) => s.length > 0 && s.length <= 60)
+      .slice(0, 6);
+    fullAssistantMessage = fullAssistantMessage.slice(0, sugIdx).trim();
+  }
+
+  // For non-app platforms, strip any stray suggestion markers
+  if (!isAppPlatform) {
+    suggestions = [];
+  }
+
+  // --- Save messages ---
+  // Include platform column for analytics (defaults to 'app' in DB)
+  const platformCol = platform !== "app" ? { platform } : {};
+
+  if (!trigger) {
+    await supabase.from("messages").insert({
+      conversation_id: conversationId,
+      role: "user",
+      content: content || "[Photo]",
+      metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
+      tokens_used: 0,
+      ...platformCol,
+    });
+  }
+
+  await supabase.from("messages").insert({
+    conversation_id: conversationId,
+    role: "assistant",
+    content: fullAssistantMessage,
+    tokens_used: tokensUsed,
+    metadata: trigger ? { type: "trigger", trigger } : null,
+    ...platformCol,
+  });
+
+  // --- Update conversation metadata ---
+  const now = new Date();
+  await supabase
+    .from("conversations")
+    .update({
+      last_message_preview: fullAssistantMessage.slice(0, 100),
+      last_message_at: now.toISOString(),
+      message_count: newMessageCount,
+    })
+    .eq("id", conversationId);
+
+  // --- Calculate XP ---
+  let totalXpGain = 0;
+
+  if (trigger) {
+    if (currentLevel < levelCap) {
+      totalXpGain = 1;
+    }
+  } else if (currentLevel < levelCap) {
+    const effortBonus = content.length > 100 ? 2 : 0;
+    let baseXp: number;
+    if (currentLevel <= 10) {
+      baseXp = 5 + effortBonus;
+    } else if (currentLevel <= 25) {
+      baseXp = 3 + effortBonus;
+    } else {
+      baseXp = 2 + effortBonus;
+    }
+    totalXpGain += baseXp;
+
+    const lastInteraction = relationship?.last_interaction_at;
+    if (lastInteraction) {
+      const hoursSinceLast = (now.getTime() - new Date(lastInteraction).getTime()) / 3600000;
+      const isNewSession =
+        isNewConversation ||
+        !prevLastMessageAt ||
+        now.getTime() - new Date(prevLastMessageAt).getTime() > SESSION_GAP_MS;
+
+      if (hoursSinceLast <= 24 && isNewSession) {
+        totalXpGain += 5;
+      }
+    }
+
+    if (newMessageCount === 10 || newMessageCount === 12) {
+      totalXpGain += 3;
+    }
+  }
+
+  // --- Quest hint + async completion check ---
+  const questCompleted = false;
+  const questBonusXp = 0;
+  let questHint: string | null = null;
+
+  if (activeQuest && currentLevel >= levelFor("quest")) {
+    const isNewSession =
+      isNewConversation ||
+      !prevLastMessageAt ||
+      now.getTime() - new Date(prevLastMessageAt).getTime() > SESSION_GAP_MS;
+
+    if (isNewSession || newMessageCount % 10 === 0 || newMessageCount <= 3) {
+      questHint = activeQuest.quest_description;
+    }
+
+    if (newMessageCount % 5 === 0 && authHeader) {
+      const guidanceUrl = `${SUPABASE_URL}/functions/v1/generate-guidance`;
+      fetch(guidanceUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authHeader,
+          apikey: SUPABASE_SERVICE_ROLE_KEY,
+        },
+        body: JSON.stringify({
+          characterId,
+          relationshipType: currentMode,
+          level: currentLevel,
+          mode: "refresh",
+        }),
+      }).catch((err) => console.error("Guidance refresh trigger failed:", err));
+    }
+  }
+
+  const prevLevel = currentLevel;
+
+  // Award accumulated XP
+  if (totalXpGain > 0) {
+    const { error: xpError } = await supabase.rpc("increment_relationship_xp", {
+      p_user_id: userId,
+      p_character_id: characterId,
+      p_xp: totalXpGain,
+      p_relationship_type: currentMode,
+    });
+    if (xpError) {
+      console.error("XP increment failed:", xpError);
+    }
+  }
+
+  // Read back updated relationship data
+  const { data: updatedRel } = await supabase
+    .from("relationship_levels")
+    .select("level, xp")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .maybeSingle();
+
+  let newLevel = updatedRel?.level ?? prevLevel;
+  const newXp = updatedRel?.xp ?? 0;
+
+  if (newLevel > levelCap) {
+    newLevel = levelCap;
+    await supabase
+      .from("relationship_levels")
+      .update({ level: levelCap })
+      .eq("user_id", userId)
+      .eq("character_id", characterId);
+  }
+
+  // Level-up handling
+  const milestoneLevels = milestones.map((m: { level: number }) => m.level);
+  let levelUpData: { new_level: number; milestone: string | null } | null = null;
+  if (newLevel !== prevLevel) {
+    const hitMilestone = milestoneLevels.includes(newLevel);
+    let milestoneDesc: string | null = null;
+    if (hitMilestone && newLevel > prevLevel) {
+      const ms = milestones.find((m: { level: number; name: string }) => m.level === newLevel);
+      milestoneDesc = ms?.name ?? null;
+    }
+    levelUpData = { new_level: newLevel, milestone: milestoneDesc };
+
+    // --- Queue gallery photos ---
+    if (newLevel > prevLevel) {
+      const photoQuery = supabase
+        .from("gallery_photo_levels")
+        .select("image_id, unlock_level, flirt_only")
+        .eq("character_id", characterId)
+        .gt("unlock_level", Math.max(prevLevel, 1))
+        .lte("unlock_level", newLevel);
+
+      if (currentMode === "friend") {
+        photoQuery.eq("flirt_only", false);
+      }
+
+      const { data: newPhotos } = await photoQuery;
+
+      if (newPhotos && newPhotos.length > 0) {
+        const { data: existingUnlocks } = await supabase
+          .from("gallery_unlocks")
+          .select("image_id")
+          .eq("user_id", userId)
+          .eq("character_id", characterId);
+        const alreadyUnlocked = new Set(
+          (existingUnlocks ?? []).map((r: { image_id: string }) => r.image_id)
+        );
+        const trulyNew = newPhotos.filter(
+          (p: { image_id: string }) => !alreadyUnlocked.has(p.image_id)
+        );
+
+        if (trulyNew.length > 0) {
+          const unlockRows = trulyNew.map((p: { image_id: string }) => ({
+            user_id: userId,
+            character_id: characterId,
+            image_id: p.image_id,
+          }));
+          await supabase
+            .from("gallery_unlocks")
+            .upsert(unlockRows, { onConflict: "user_id,character_id,image_id" });
+
+          const deliveryRows = trulyNew.map((p: { image_id: string }) => ({
+            user_id: userId,
+            character_id: characterId,
+            image_id: p.image_id,
+          }));
+          await supabase.from("pending_photo_deliveries").insert(deliveryRows);
+
+          console.log(
+            `Queued ${trulyNew.length} photos for delivery (level ${prevLevel} -> ${newLevel})`
+          );
+        }
+      }
+    }
+
+    // --- Queue secrets ---
+    const { data: newSecrets } = await supabase
+      .from("character_secrets")
+      .select("secret_number, unlock_level")
+      .eq("character_id", characterId)
+      .gt("unlock_level", prevLevel)
+      .lte("unlock_level", newLevel);
+
+    if (newSecrets && newSecrets.length > 0) {
+      const { data: existingSecretUnlocks } = await supabase
+        .from("secret_unlocks")
+        .select("secret_number")
+        .eq("user_id", userId)
+        .eq("character_id", characterId);
+      const alreadyUnlockedSecrets = new Set(
+        (existingSecretUnlocks ?? []).map((r: { secret_number: number }) => r.secret_number)
+      );
+      const trulyNewSecrets = newSecrets.filter(
+        (s: { secret_number: number }) => !alreadyUnlockedSecrets.has(s.secret_number)
+      );
+
+      if (trulyNewSecrets.length > 0) {
+        const secretRows = trulyNewSecrets.map((s: { secret_number: number }) => ({
+          user_id: userId,
+          character_id: characterId,
+          secret_number: s.secret_number,
+          delivered: false,
+        }));
+        await supabase
+          .from("secret_unlocks")
+          .upsert(secretRows, { onConflict: "user_id,character_id,secret_number" });
+        console.log(
+          `Queued ${trulyNewSecrets.length} secrets for delivery (level ${prevLevel} -> ${newLevel})`
+        );
+      }
+    }
+  }
+
+  // Read daily message count
+  const { data: dailyData } = await supabase
+    .from("daily_usage")
+    .select("messages_sent")
+    .eq("user_id", userId)
+    .eq("date", now.toISOString().split("T")[0])
+    .single();
+
+  const dailyCount = dailyData?.messages_sent ?? 0;
+
+  // Update token usage
+  await supabase.rpc("increment_daily_usage", {
+    p_user_id: userId,
+    p_messages: 0,
+    p_tokens: tokensUsed,
+  });
+
+  // --- Memory extraction (fire-and-forget, every 5th message) ---
+  if (newMessageCount % 5 === 0) {
+    const extractUrl = `${SUPABASE_URL}/functions/v1/extract-memories`;
+    fetch(extractUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      },
+      body: JSON.stringify({
+        conversation_id: conversationId,
+        user_id: userId,
+        character_id: characterId,
+        last_n: 10,
+      }),
+    }).catch((err) => console.error("Memory extraction trigger failed:", err));
+  }
+
+  // --- Memory count + nudge logic ---
+  const memoryCap = MEMORY_CAP[tier] ?? 15;
+  const { count: memoryCount } = await supabase
+    .from("character_memories")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("character_id", characterId);
+
+  const actualMemoryCount = memoryCount ?? 0;
+
+  let memoryNudge = false;
+  if (tier === "free" && actualMemoryCount >= memoryCap) {
+    const { data: relForNudge } = await supabase
+      .from("relationship_levels")
+      .select("last_memory_nudge_at")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .maybeSingle();
+
+    const lastNudge = relForNudge?.last_memory_nudge_at;
+    const nudgeCooldownMs = MEMORY_NUDGE_COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+    if (!lastNudge || Date.now() - new Date(lastNudge).getTime() > nudgeCooldownMs) {
+      memoryNudge = true;
+      await supabase
+        .from("relationship_levels")
+        .update({ last_memory_nudge_at: new Date().toISOString() })
+        .eq("user_id", userId)
+        .eq("character_id", characterId);
+    }
+  }
+
+  // Detect feature unlocks
+  const unlockedFeatures =
+    featureLevels
+      ?.filter((f) => newLevel >= f.unlock_level && prevLevel < f.unlock_level)
+      .map((f) => f.feature) ?? [];
+
+  // Update last_active_at
+  supabase
+    .from("profiles")
+    .update({ last_active_at: new Date().toISOString() })
+    .eq("id", userId)
+    .then(() => {})
+    .catch((err: Error) => console.error("last_active_at update failed:", err));
+
+  return {
+    conversationId,
+    assistantMessage: fullAssistantMessage,
+    suggestions,
+    processedText: fullAssistantMessage,
+    xp: newXp,
+    level: newLevel,
+    levelCap,
+    newLevel: levelUpData?.new_level ?? null,
+    milestone: levelUpData?.milestone ?? null,
+    dailyCount,
+    dailyLimit,
+    tokensUsed,
+    messageCount: newMessageCount,
+    memoryCount: actualMemoryCount,
+    memoryCap,
+    memoryNudge,
+    questHint,
+    questName: activeQuest?.quest_title ?? null,
+    questCompleted,
+    questBonusXp,
+    unlockedFeatures,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Public API: processChat (non-streaming)
+// ---------------------------------------------------------------------------
+
+/**
+ * Process a chat message without streaming. Returns the complete response.
+ * Used by messenger-webhook and any non-streaming caller.
+ */
+export async function processChat(req: ChatCoreRequest): Promise<ChatCoreResponse> {
+  const prepared = await prepareChat(req);
+
+  const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": ANTHROPIC_API_KEY,
+      "anthropic-version": "2023-06-01",
+    },
+    body: JSON.stringify({
+      model: prepared.model,
+      max_tokens: prepared.maxTokens,
+      system: prepared.systemPrompt,
+      messages: prepared.conversationHistory,
+      stream: false,
+    }),
+  });
+
+  if (!anthropicResponse.ok) {
+    const errBody = await anthropicResponse.text();
+    console.error("Anthropic API error:", errBody);
+    // Release the claimed daily message slot
+    await prepared.supabase.rpc("increment_daily_usage", {
+      p_user_id: req.userId,
+      p_messages: -1,
+      p_tokens: 0,
+    });
+    throw new ChatCoreError(502, { error: "AI service error", details: errBody });
+  }
+
+  const responseBody = await anthropicResponse.json();
+  const fullText = responseBody.content
+    ?.filter((b: { type: string }) => b.type === "text")
+    .map((b: { text: string }) => b.text)
+    .join("") ?? "";
+  const tokensUsed = responseBody.usage?.output_tokens ?? 0;
+
+  return postProcess(prepared, fullText, tokensUsed);
+}
+
+// ---------------------------------------------------------------------------
+// Public API: processChatStreaming
+// ---------------------------------------------------------------------------
+
+/**
+ * Process a chat message with streaming. Returns the raw Anthropic SSE stream
+ * and a promise that resolves with the post-processing results once streaming completes.
+ * The caller (chat-stream) is responsible for wrapping the stream in SSE events.
+ */
+export async function processChatStreaming(
+  req: ChatCoreRequest,
+): Promise<ChatCoreStreamResult> {
+  const prepared = await prepareChat(req);
+
+  const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": ANTHROPIC_API_KEY,
+      "anthropic-version": "2023-06-01",
+    },
+    body: JSON.stringify({
+      model: prepared.model,
+      max_tokens: prepared.maxTokens,
+      system: prepared.systemPrompt,
+      messages: prepared.conversationHistory,
+      stream: true,
+    }),
+  });
+
+  if (!anthropicResponse.ok) {
+    const errBody = await anthropicResponse.text();
+    console.error("Anthropic API error:", errBody);
+    await prepared.supabase.rpc("increment_daily_usage", {
+      p_user_id: req.userId,
+      p_messages: -1,
+      p_tokens: 0,
+    });
+    throw new ChatCoreError(502, { error: "AI service error", details: errBody });
+  }
+
+  // We need to tee the stream: one branch for the SSE relay, one for collecting the full text.
+  // Instead, we use a TransformStream that both relays chunks and accumulates the full message.
+  let fullAssistantMessage = "";
+  let tokensUsed = 0;
+
+  let resolvePostProcess: (value: ChatCoreResponse) => void;
+  let rejectPostProcess: (reason: unknown) => void;
+  const postProcessPromise = new Promise<ChatCoreResponse>((resolve, reject) => {
+    resolvePostProcess = resolve;
+    rejectPostProcess = reject;
+  });
+
+  // Pass through the raw Anthropic SSE stream, but also parse it to collect the full text.
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  const transformStream = new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      // Pass through the raw chunk
+      controller.enqueue(chunk);
+
+      // Also parse it for text accumulation
+      buffer += decoder.decode(chunk, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() ?? "";
+
+      for (const line of lines) {
+        if (!line.startsWith("data: ")) continue;
+        const data = line.slice(6).trim();
+        if (data === "[DONE]") continue;
+
+        try {
+          const event = JSON.parse(data);
+          if (event.type === "content_block_delta" && event.delta?.type === "text_delta") {
+            fullAssistantMessage += event.delta.text;
+          }
+          if (event.type === "message_delta" && event.usage) {
+            tokensUsed = event.usage.output_tokens ?? 0;
+          }
+        } catch {
+          // Skip unparseable lines
+        }
+      }
+    },
+
+    async flush() {
+      // Stream is done -- run post-processing
+      try {
+        const result = await postProcess(prepared, fullAssistantMessage, tokensUsed);
+        resolvePostProcess(result);
+      } catch (err) {
+        rejectPostProcess(err);
+      }
+    },
+  });
+
+  const anthropicStream = anthropicResponse.body!.pipeThrough(transformStream);
+
+  return {
+    conversationId: prepared.conversationId,
+    anthropicStream,
+    postProcess: postProcessPromise,
+  };
+}
