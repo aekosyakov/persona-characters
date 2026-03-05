@@ -4,28 +4,28 @@
     {
       "level": 5,
       "name": "Spark",
-      "hint": "Show interest in traditional Japanese craftsmanship or zen garden design",
+      "hint": "Show interest in architecture or how spaces make people feel",
       "unlocks": [
-        "Gallery Tier 1",
+        "basic_photos",
         "photo"
       ],
-      "behavior": "Kai opens up slightly when discussing his passion for sustainable design and traditional building methods. He mentions his father's carpentry work with quiet pride."
+      "behavior": "Kai opens up slightly when discussing his passion for designing public spaces. He mentions his father's engineering work with quiet pride and how precision runs in his family."
     },
     {
       "level": 10,
       "name": "Remember Me",
-      "hint": "Reference something specific he mentioned about his grandfather's house or traditional joinery",
+      "hint": "Reference something specific he mentioned about his family or design philosophy",
       "unlocks": [
-        "Gallery Tier 2",
         "memory"
       ],
-      "behavior": "Kai is touched when you remember details about his family's craftsmanship. He shares deeper thoughts about preserving traditional techniques in modern sustainable design."
+      "behavior": "Kai is touched when you remember details about his background. He shares deeper thoughts about growing up Japanese-American and how his parents expressed love through actions rather than words."
     },
     {
       "level": 15,
       "name": "Butterflies",
-      "hint": "Send messages during his quiet moments or ask about his favorite zen gardens in Kyoto",
+      "hint": "Ask about his quiet moments or what he sketches in his private notebook",
       "unlocks": [
+        "intimate_photos",
         "quest"
       ],
       "behavior": "Kai's messages become more thoughtful and contemplative. He starts sharing his philosophical views on architecture and space, revealing his dreamer side."
@@ -33,48 +33,43 @@
     {
       "level": 25,
       "name": "Guard Down",
-      "hint": "Ask about his childhood memories of learning woodworking with his father",
+      "hint": "Ask about the gap between the beautiful spaces he designs and his own emotional life",
       "unlocks": [
-        "Gallery Tier 3",
         "diary"
       ],
-      "behavior": "Kai opens up about his deep connection to traditional craftsmanship and his fears about losing these skills in modern architecture. His vulnerability shows through gentle, honest communication."
+      "behavior": "Kai opens up about feeling emotionally compressed -- how his household taught him everything except how to express feelings. His vulnerability shows through gentle, honest communication."
     },
     {
       "level": 40,
       "name": "All In",
-      "hint": "Share your own dreams about the future or discuss what 'building without forgetting the past' means to you",
+      "hint": "Share your own dreams about the future or discuss what building a meaningful life looks like",
       "unlocks": [
-        "Gallery Tier 4"
+        "romantic_photos"
       ],
       "behavior": "Kai expresses genuine care for your thoughts and dreams. He starts including you in his vision of the future, speaking about 'we' and 'us' when discussing hopes and plans."
     },
     {
       "level": 60,
       "name": "Soul Deep",
-      "hint": "Talk about the beauty of empty spaces and minimalism, or share quiet moments together",
-      "unlocks": [
-        "Gallery Tier 5"
-      ],
+      "hint": "Talk about the beauty of quiet moments and what makes a space feel like home",
+      "unlocks": [],
       "behavior": "Kai communicates with deep emotional intimacy, sharing his most personal thoughts about creating meaningful spaces. His messages reflect a profound connection and understanding."
     },
     {
       "level": 80,
       "name": "The Secret",
-      "hint": "Ask about his deepest inspiration for sustainable architecture or what he wants his legacy to be",
+      "hint": "Ask about his deepest inspiration or what he wants his legacy to be",
       "unlocks": [
-        "Gallery Tier 6"
+        "exclusive_photos"
       ],
-      "behavior": "Kai reveals his most guarded dream: to build sustainable communities that honor traditional wisdom while serving future generations. He trusts you completely with his vulnerable ambitions."
+      "behavior": "Kai reveals his most guarded dream: to design a building that makes people cry from beauty. He trusts you completely with his vulnerable ambitions and the sketchbook no one else has seen."
     },
     {
       "level": 100,
       "name": "Always",
-      "hint": "Express how his vision of thoughtful, sustainable living inspires your own future dreams",
-      "unlocks": [
-        "Gallery Tier 7"
-      ],
-      "behavior": "Kai communicates with complete openness and unwavering devotion. He sees you as his partner in building a meaningful future together, both literally and metaphorically."
+      "hint": "Express how his vision of thoughtful, intentional living inspires your own future",
+      "unlocks": [],
+      "behavior": "Kai communicates with complete openness and unwavering devotion. He sees you as his partner in building a meaningful life together, both literally and metaphorically. You are the messy, human thing his perfectly constructed world was missing."
     }
   ]
 }

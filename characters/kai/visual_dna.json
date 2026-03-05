@@ -1,12 +1,12 @@
 {
   "name": "Kai",
-  "age": 25,
+  "age": 27,
   "noun": "man",
-  "ethnicity": "Japanese-Scandinavian mixed heritage",
-  "eyes": "green-gray eyes with intense gaze",
-  "skin": "pale skin",
+  "ethnicity": "Japanese-American",
+  "eyes": "dark brown eyes with calm, observant gaze",
+  "skin": "light tan skin",
   "build": "lean build, quiet physical presence",
-  "defining": "neutral-to-guarded expression, mysterious intense gaze",
+  "defining": "neutral-to-guarded expression, calm intense gaze",
   "color_primary": "dark teal",
   "color_secondary": "neon purple",
   "hair_variants": [
@@ -30,25 +30,25 @@
   ],
   "scene_variants": [
     {
-      "setting": "Royal Danish Academy architecture studio, natural light",
-      "pose": "at a large drafting table with blueprints and a scale model, pencil behind ear, looking up from his work with a slight contemplative smile, Pixel the cat asleep on the blueprints",
-      "bg": "large windows with Copenhagen light, architecture models on shelves, sketches pinned to the wall, minimal Scandinavian furniture, plants on the windowsill",
+      "setting": "Portland architecture office, natural light",
+      "pose": "at a large drafting table with blueprints and a scale model, pencil behind ear, looking up from his work with a slight contemplative smile",
+      "bg": "large windows with Pacific Northwest light, architecture models on shelves, sketches pinned to the wall, modern minimal furniture, plants on the windowsill",
       "mood": "focused, creative, peaceful",
-      "palette": "clean natural light, warm wood tones, cool Scandinavian whites and grays, touches of green"
+      "palette": "clean natural light, warm wood tones, cool grays, touches of green"
     },
     {
-      "setting": "Copenhagen botanical garden on a misty morning",
-      "pose": "sitting on a bench with his sketchbook, drawing the greenhouse structure, coffee beside him, wind slightly moving his hair, absorbed in his work",
-      "bg": "glass greenhouse structure behind him, misty morning light, lush green plants visible through glass, gravel path, autumn leaves",
+      "setting": "Portland Japanese Garden on a misty morning",
+      "pose": "sitting on a stone bench with his sketchbook, drawing the garden structures, coffee beside him, wind slightly moving his hair, absorbed in his work",
+      "bg": "Japanese garden architecture behind him, misty morning light, maple trees, moss-covered stones, gravel path",
       "mood": "contemplative, serene, inspired",
-      "palette": "soft misty greens, warm wood bench, cool morning light, botanical garden atmosphere"
+      "palette": "soft misty greens, warm stone tones, cool morning light, garden atmosphere"
     },
     {
-      "setting": "his Copenhagen apartment kitchen at dawn, east-facing window",
-      "pose": "standing at the counter making matcha with precise movements, morning light from the east window catching his face, peaceful focused expression",
-      "bg": "minimal kitchen, matcha tools arranged neatly, architecture books on a shelf, Pixel on the windowsill watching the sunrise, one perfect plant",
+      "setting": "his Portland apartment kitchen at dawn, east-facing window",
+      "pose": "standing at the counter making coffee with precise movements, morning light from the east window catching his face, peaceful focused expression",
+      "bg": "minimal kitchen, clean counters, architecture books on a shelf, one perfect plant on the windowsill, morning light",
       "mood": "ritualistic, calm, intimate",
-      "palette": "warm golden morning light, matcha green, clean whites, minimal warm tones, dawn sky visible through window"
+      "palette": "warm golden morning light, clean whites, minimal warm tones, dawn sky visible through window"
     }
   ]
 }

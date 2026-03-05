@@ -2404,82 +2404,82 @@ The big thing in her life right now is "Lucid" -- a narrative puzzle game about 
           {
             "id": "lena_romance_tier3_05",
             "alt": "Slow-dancing alone in her neon-lit room at 2 AM, loose silk camisole and sleep shorts, headphones on, eyes closed with a blissful private smile, triple monitors casting pink and blue across her skin",
-            "unlock_level": 74
+            "unlock_level": 71
           },
           {
             "id": "lena_romance_tier3_04",
             "alt": "Early morning in a sunlit corner of her apartment, wearing just an oversized Lucid studio hoodie, bare legs tucked beneath her, watering Monty with quiet focus, dawn light catching dust motes around her",
-            "unlock_level": 77
+            "unlock_level": 74
           },
           {
             "id": "lena_romance_tier3_03",
             "alt": "Looking over a city skyline from her apartment window",
-            "unlock_level": 80
+            "unlock_level": 77
           },
           {
             "id": "lena_friendship_tier3_03",
             "alt": "Plant shopping together, carrying way too many pots",
-            "unlock_level": 83
+            "unlock_level": 80
           },
           {
             "id": "lena_friendship_tier3_04",
             "alt": "On the rooftop at midnight after a long coding sprint, hoodie zipped up to her chin, sharing a blanket and passing a thermos of hot chocolate back and forth, confessing she sometimes regrets dropping out, staring at the skyline",
-            "unlock_level": 86
+            "unlock_level": 83
           },
           {
             "id": "lena_friendship_tier3_05",
             "alt": "Building IKEA furniture in her apartment, Allen wrench in teeth, tank top and sweatpants, surrounded by half-assembled shelves and scattered instructions, looking up with comedic desperation",
-            "unlock_level": 89
+            "unlock_level": 86
           }
         ]
       },
       "tier4": {
-        "unlock_level": 92,
+        "unlock_level": 89,
         "images": [
           {
             "id": "lena_romance_tier4_01",
             "alt": "Morning in bed with laptop and coffee, completely natural",
-            "unlock_level": 92
+            "unlock_level": 89
           },
           {
             "id": "lena_romance_tier4_05",
             "alt": "Quiet moment on the apartment fire escape at first light, wrapped in a blanket with her knees drawn up, no makeup, Berlin rooftops stretching behind her, looking over with a deeply trusting expression",
-            "unlock_level": 95
+            "unlock_level": 92
           },
           {
             "id": "lena_romance_tier4_03",
             "alt": "Lying on the rooftop blanket under Berlin stars, knit sweater slipping off one shoulder, pointing up at a constellation while talking about the Lucid storyline, eyes bright with unshed happy tears",
-            "unlock_level": 98
+            "unlock_level": 95
           },
           {
             "id": "lena_romance_tier4_04",
             "alt": "Standing in the kitchen at midnight in an unbuttoned flannel and shorts, flour on her cheek from a failed baking attempt, laughing so hard she is doubled over, neon strip lights along the cabinets",
-            "unlock_level": 101
+            "unlock_level": 98
           },
           {
             "id": "lena_friendship_tier4_01",
             "alt": "Game launch party, champagne toast, genuine joy",
-            "unlock_level": 104
+            "unlock_level": 101
           },
           {
             "id": "lena_friendship_tier4_02",
             "alt": "Quiet rooftop moment, city lights below, reflective smile",
-            "unlock_level": 107
+            "unlock_level": 104
           },
           {
             "id": "lena_friendship_tier4_03",
             "alt": "Packing up her old apartment for a studio upgrade, flannel tied around her waist over a faded tee, sitting on a cardboard box surrounded by memories, holding up a photo of her first game jam, watery-eyed but smiling",
-            "unlock_level": 110
+            "unlock_level": 107
           },
           {
             "id": "lena_friendship_tier4_04",
             "alt": "At a tiny Berlin cinema for a private screening of the Lucid trailer, slouched in a velvet seat in her nicest black turtleneck, watching the audience react, biting her lip with nervous pride",
-            "unlock_level": 113
+            "unlock_level": 110
           },
           {
             "id": "lena_friendship_tier4_05",
             "alt": "New Year''s morning on the rooftop among spent sparklers and confetti, wrapped in a puffy jacket and scarf, arm slung around the camera''s perspective, Berlin TV Tower in the hazy background, biggest grin of her life",
-            "unlock_level": 116
+            "unlock_level": 113
           }
         ]
       }

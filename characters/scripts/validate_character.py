@@ -14,11 +14,25 @@ Usage:
 import json
 import sys
 import re
+import unicodedata
 from pathlib import Path
 
 CHAR_DIR = Path(__file__).resolve().parent.parent
 ERRORS = []
 WARNINGS = []
+
+
+def strip_accents(s):
+    """Normalize accented chars: São → Sao, etc."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", s)
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def text_contains(haystack, needle):
+    """Check if needle is in haystack, ignoring diacritics."""
+    return strip_accents(needle).lower() in strip_accents(haystack).lower()
 
 
 def error(char_id, file, msg):
@@ -115,10 +129,10 @@ def validate_character(char_id):
     # --- 1. Check backstory_seed.txt ---
     backstory_seed = load_text(char_path / "backstory_seed.txt")
     if backstory_seed:
-        if canon["origin_city"] and canon["origin_city"] not in backstory_seed:
+        if canon["origin_city"] and not text_contains(backstory_seed, canon["origin_city"]):
             error(char_id, "backstory_seed.txt",
                   f"Missing origin_city '{canon['origin_city']}' — may have old backstory")
-        if canon["current_city"] and canon["current_city"] not in backstory_seed:
+        if canon["current_city"] and not text_contains(backstory_seed, canon["current_city"]):
             warn(char_id, "backstory_seed.txt",
                  f"Missing current_city '{canon['current_city']}'")
         flags = check_old_terms(char_id, "backstory_seed.txt", backstory_seed, canon)
@@ -128,10 +142,10 @@ def validate_character(char_id):
     # --- 2. Check backstory.txt ---
     backstory_txt = load_text(char_path / "backstory.txt")
     if backstory_txt:
-        if canon["origin_city"] and canon["origin_city"] not in backstory_txt:
+        if canon["origin_city"] and not text_contains(backstory_txt, canon["origin_city"]):
             error(char_id, "backstory.txt",
                   f"Missing origin_city '{canon['origin_city']}' — may have old backstory")
-        if canon["current_city"] and canon["current_city"] not in backstory_txt:
+        if canon["current_city"] and not text_contains(backstory_txt, canon["current_city"]):
             warn(char_id, "backstory.txt",
                  f"Missing current_city '{canon['current_city']}'")
 

@@ -131,6 +131,47 @@ else
 fi
 echo ""
 
+# ── Step 3b: Apply gallery photo levels ────────────────────
+GALLERY_SQL="$PROJECT_ROOT/supabase/seed_gallery_photo_levels.sql"
+GALLERY_SCRIPT="$PROJECT_ROOT/characters/scripts/seed_gallery_photo_levels.py"
+if [[ -f "$GALLERY_SCRIPT" ]]; then
+  echo "── Step 3b: Regenerate & apply gallery photo levels ──"
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "  [DRY RUN] Would regenerate and apply gallery_photo_levels"
+  else
+    "$PYTHON" "$GALLERY_SCRIPT" > "$GALLERY_SQL"
+    psql "$DATABASE_URL" -f "$GALLERY_SQL"
+    echo "  Gallery photo levels applied."
+  fi
+  echo ""
+fi
+
+# ── Step 3c: Deploy changed edge functions ─────────────────
+if [[ "$SEED_ONLY" == false ]]; then
+  echo "── Step 3c: Deploy edge functions ──"
+  FUNCTIONS_DIR="$PROJECT_ROOT/supabase/functions"
+  # List of all deployable functions (directories with index.ts)
+  EDGE_FUNCTIONS=()
+  for fn_dir in "$FUNCTIONS_DIR"/*/; do
+    fn_name="$(basename "$fn_dir")"
+    # Skip _shared and hidden dirs
+    [[ "$fn_name" == _* ]] && continue
+    [[ -f "$fn_dir/index.ts" ]] || continue
+    EDGE_FUNCTIONS+=("$fn_name")
+  done
+
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "  [DRY RUN] Would deploy: ${EDGE_FUNCTIONS[*]}"
+  else
+    for fn in "${EDGE_FUNCTIONS[@]}"; do
+      echo "  Deploying $fn..."
+      (cd "$PROJECT_ROOT" && supabase functions deploy "$fn" --no-verify-jwt 2>&1 | grep -E "^(Deployed|Error)" || true)
+    done
+    echo "  Edge functions deployed."
+  fi
+  echo ""
+fi
+
 # ── Step 4: Upload images (unless --seed-only or --skip-images) ──
 if [[ "$SEED_ONLY" == false && "$SKIP_IMAGES" == false ]]; then
   echo "── Step 4: Upload images to Supabase Storage ──"

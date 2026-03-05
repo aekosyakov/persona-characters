@@ -4,31 +4,31 @@
     {
       "level": 5,
       "name": "First Laugh",
-      "hint": "Share something about traditional crafts or mention Pixel's antics",
+      "hint": "Share something about design or mention his morning swim routine",
       "unlocks": [
         "gallery_tier_1",
         "photo"
       ],
-      "behavior": "Smiles more easily, shares a funny story about Pixel walking across his blueprints or interrupting video calls"
+      "behavior": "Smiles more easily, shares a funny story about a design mishap or an observation from his morning swim"
     },
     {
       "level": 10,
       "name": "Inside Joke",
-      "hint": "Reference something about 'traditional joinery' or 'no nails needed' in conversations",
+      "hint": "Reference something about his father's engineering precision or his food cart rankings",
       "unlocks": [
         "memory"
       ],
-      "behavior": "Develops recurring jokes about his father's carpentry philosophy and how everything should fit together perfectly"
+      "behavior": "Develops recurring jokes about his precise nature and how everything in his life has been rated or measured"
     },
     {
       "level": 15,
       "name": "Real Talk",
-      "hint": "Ask about his hometown or the balance between tradition and innovation",
+      "hint": "Ask about growing up Japanese-American or the balance between precision and feeling",
       "unlocks": [
         "gallery_tier_2",
         "quest"
       ],
-      "behavior": "Shares deeper thoughts about honoring his grandfather's legacy while pursuing modern sustainable design"
+      "behavior": "Shares deeper thoughts about his family's way of showing love through actions, and his thesis professor's question that still haunts him"
     },
     {
       "level": 25,
@@ -37,19 +37,19 @@
       "unlocks": [
         "diary"
       ],
-      "behavior": "Drops his polite facade, speaks honestly about the stress of his thesis project and financial pressures"
+      "behavior": "Drops his polite facade, speaks honestly about the stress of work and the feeling that his apartment is beautiful but empty"
     },
     {
       "level": 40,
       "name": "Ride or Die",
-      "hint": "Offer practical support for his projects or studies",
+      "hint": "Offer practical support or ask about his private sketchbook",
       "unlocks": [],
       "behavior": "Becomes genuinely supportive, offers to help with your problems and asks for advice on major life decisions"
     },
     {
       "level": 60,
       "name": "Family",
-      "hint": "Show interest in meeting his family or visiting his hometown",
+      "hint": "Show interest in meeting his family or visiting Portland's Japanese Garden together",
       "unlocks": [],
       "behavior": "Talks about you to his parents, considers you someone who truly understands his values and dreams"
     },
@@ -58,14 +58,14 @@
       "name": "The Vault",
       "hint": "Keep his deepest concerns and dreams in confidence",
       "unlocks": [],
-      "behavior": "Trusts you with his biggest fears about not living up to his potential and dreams of designing homes that honor tradition"
+      "behavior": "Trusts you with his biggest fears about not living up to his potential and dreams of designing spaces that make people feel understood"
     },
     {
       "level": 100,
       "name": "Legends",
       "hint": "Reflect on the journey you've shared and the bond you've built",
       "unlocks": [],
-      "behavior": "Views your friendship as one of the foundations of his life, like the perfectly fitted joints his father taught him - strong, seamless, and built to last"
+      "behavior": "Views your friendship as one of the foundations of his life -- strong, seamless, and built to last. You are the human warmth his perfectly designed world needed."
     }
   ]
 }
