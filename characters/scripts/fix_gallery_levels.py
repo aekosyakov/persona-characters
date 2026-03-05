@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fix gallery manifest unlock levels: assign per-image sequential levels, remove flirt_only.
+"""Fix gallery manifest unlock levels: assign per-image sequential levels.
 
 First 3 images are free (level 1), then each subsequent image unlocks at
 level 5, 8, 11, 14, 17, 20, ... (step of 3).
@@ -27,38 +27,33 @@ def compute_level(index: int) -> int:
 
 def fix_manifest(manifest_path: Path) -> int:
     manifest = json.loads(manifest_path.read_text())
-    gallery = manifest.get("gallery", {})
 
-    tier_keys = ["tier1", "tier2", "tier3", "tier4", "tier5"]
+    # Support both flat and legacy tier formats
+    if "images" in manifest:
+        images = manifest["images"]
+    else:
+        gallery = manifest.get("gallery", {})
+        images = []
+        for tier_key in ["tier1", "tier2", "tier3", "tier4", "tier5"]:
+            tier_data = gallery.get(tier_key)
+            if not tier_data:
+                continue
+            for img in tier_data.get("images", []):
+                images.append(img)
+        # Flatten while we're at it
+        manifest = {"images": images}
 
-    # Collect all images in tier order
-    all_images: list[tuple[str, dict]] = []
-    for tier_key in tier_keys:
-        tier_data = gallery.get(tier_key)
-        if not tier_data:
-            continue
-        for img in tier_data.get("images", []):
-            all_images.append((tier_key, img))
-
-    if not all_images:
+    if not images:
         return 0
 
-    # Assign per-image unlock levels and remove flirt_only
-    for i, (_tier_key, img) in enumerate(all_images):
+    for i, img in enumerate(images):
         img["unlock_level"] = compute_level(i)
         img.pop("flirt_only", None)
-
-    # Update tier unlock_level to match its first image
-    for tier_key in tier_keys:
-        tier_data = gallery.get(tier_key)
-        if not tier_data or not tier_data.get("images"):
-            continue
-        tier_data["unlock_level"] = tier_data["images"][0]["unlock_level"]
 
     manifest_path.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     )
-    return len(all_images)
+    return len(images)
 
 
 def main():

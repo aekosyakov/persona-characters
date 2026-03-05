@@ -1,204 +1,209 @@
 {
-  "gallery": {
-    "tier1": {
-      "unlock_level": 1,
-      "images": [
-        {
-          "id": "nadia_romance_tier1_01",
-          "alt": "Leaning on an Amsterdam canal bridge railing at golden hour, linen blouse and leather jacket draped over shoulders, wind catching her dark wavy hair, the canal houses glowing behind her",
-          "unlock_level": 1
-        },
-        {
-          "id": "nadia_friendship_tier1_02",
-          "alt": "Hiking a coastal trail with Ghost the husky pulling ahead on the leash, hiking boots and rolled-up cargo pants, laughing and windswept, Atlantic cliffs behind them",
-          "unlock_level": 1
-        },
-        {
-          "id": "nadia_romance_tier1_07",
-          "description": "Added manually",
-          "unlock_level": 1
-        },
-        {
-          "id": "nadia_friendship_tier1_03",
-          "alt": "Sitting on a bench in Vondelpark, cropped band tee and high-waisted jeans, sketching a quick map in her leather journal while Ghost sniffs at pigeons nearby",
-          "unlock_level": 5
-        },
-        {
-          "id": "nadia_friendship_tier1_04",
-          "alt": "At a crowded Amsterdam tram stop juggling a paper bag of stroopwafels and her vintage camera, plaid flannel tied at her waist, calling out directions with animated hand gestures",
-          "unlock_level": 8
-        },
-        {
-          "id": "nadia_friendship_tier1_05",
-          "alt": "Perched on a stool at a tiny Jordaan cafe, striped Breton shirt and hoop earrings, spreading a crinkled map across the counter and pointing at a route with her pen, eyes bright with excitement",
-          "unlock_level": 11
-        },
-        {
-          "id": "nadia_romance_tier1_03",
-          "alt": "Sitting cross-legged on a sun-warmed Amsterdam rooftop, oversized cream knit sweater slipping off one shoulder, writing in her leather journal with the canal house rooftops behind her",
-          "unlock_level": 14
-        },
-        {
-          "id": "nadia_romance_tier1_05",
-          "alt": "Leaning against a stone archway in Saint Petersburg's old quarter, white cotton tee and her father's compass pendant, late afternoon sun warming her face, a quiet half-smile as she watches the canal below",
-          "unlock_level": 17
-        },
-        {
-          "id": "nadia_romance_tier1_06",
-          "description": "Added manually",
-          "unlock_level": 20
-        }
-      ]
+  "images": [
+    {
+      "id": "nadia_romance_tier1_01",
+      "alt": "Leaning on an Amsterdam canal bridge railing at golden hour, linen blouse and leather jacket draped over shoulders, wind catching her dark wavy hair, the canal houses glowing behind her",
+      "unlock_level": 1
     },
-    "tier2": {
-      "unlock_level": 23,
-      "images": [
-        {
-          "id": "nadia_friendship_tier2_01",
-          "alt": "Road trip selfie, sunglasses on, map spread on dashboard",
-          "unlock_level": 23
-        },
-        {
-          "id": "nadia_friendship_tier2_02",
-          "alt": "At a local festival, flower crown, dancing with strangers",
-          "unlock_level": 26
-        },
-        {
-          "id": "nadia_friendship_tier2_03",
-          "alt": "At a bustling Istanbul spice bazaar, olive linen jumpsuit and leather satchel, holding out a handful of saffron threads for a friend to smell, laughing at their reaction",
-          "unlock_level": 29
-        },
-        {
-          "id": "nadia_romance_tier2_04",
-          "alt": "Walking through a Marrakech riad garden at twilight, embroidered wrap dress and gold earrings, trailing her hand along jasmine vines, looking back over her shoulder with a teasing grin",
-          "unlock_level": 32
-        },
-        {
-          "id": "nadia_romance_tier2_03",
-          "alt": "Close-up laughing, caught mid-story, eyes alive",
-          "unlock_level": 35
-        },
-        {
-          "id": "nadia_friendship_tier2_05",
-          "alt": "Sprawled on a Paris park bench with Ghost on her lap, corduroy jacket and wool scarf, video-calling her father on the phone and holding it up so he can see the dog, grinning wide",
-          "unlock_level": 38
-        },
-        {
-          "id": "nadia_romance_tier2_02",
-          "alt": "Sunrise on her Amsterdam apartment balcony, coffee in hand, hair loose and natural",
-          "unlock_level": 41
-        },
-        {
-          "id": "nadia_romance_tier2_01",
-          "alt": "Candlelit dinner at an Amsterdam restaurant, dressed up, rare stillness in her eyes",
-          "unlock_level": 44
-        },
-        {
-          "id": "nadia_romance_tier2_05",
-          "alt": "Slow-dancing in a dim Amsterdam jazz bar, black silk camisole and fitted blazer, eyes half-closed, cheek resting against her partner's shoulder, music filling the room",
-          "unlock_level": 47
-        },
-        {
-          "id": "nadia_friendship_tier2_04",
-          "alt": "Teaching a group of kids to fly kites in a windy Amsterdam park, rolled-up sleeves on a denim shirt, press badge tucked in her back pocket, cheering as one kite catches the wind",
-          "unlock_level": 50
-        }
-      ]
+    {
+      "id": "nadia_friendship_tier1_02",
+      "alt": "Hiking a coastal trail with Ghost the husky pulling ahead on the leash, hiking boots and rolled-up cargo pants, laughing and windswept, Atlantic cliffs behind them",
+      "unlock_level": 1
     },
-    "tier3": {
-      "unlock_level": 53,
-      "images": [
-        {
-          "id": "nadia_friendship_tier3_02",
-          "alt": "Cooking together in a tiny Amsterdam kitchen, improvising her father's pelmeni recipe",
-          "unlock_level": 53
-        },
-        {
-          "id": "nadia_romance_tier3_04",
-          "alt": "Standing at the bow of a small wooden boat off the Algarve coast, white linen shirt billowing in the sea breeze, sunset painting her skin amber, looking out at the horizon with quiet awe",
-          "unlock_level": 56
-        },
-        {
-          "id": "nadia_romance_tier3_05",
-          "alt": "Lying on a hammock on her Amsterdam balcony at midnight, oversized flannel and messy braid, city lights twinkling below, reading aloud from her journal with a vulnerable softness in her voice",
-          "unlock_level": 59
-        },
-        {
-          "id": "nadia_romance_tier3_01",
-          "alt": "Desert night in the Middle East, campfire light on her face, stars above",
-          "unlock_level": 62
-        },
-        {
-          "id": "nadia_romance_tier3_03",
-          "alt": "On a train through the European countryside, journal in lap, contemplative and beautiful",
-          "unlock_level": 65
-        },
-        {
-          "id": "nadia_friendship_tier3_03",
-          "alt": "At a cliffside viewpoint, arms spread wide, pure freedom",
-          "unlock_level": 68
-        },
-        {
-          "id": "nadia_friendship_tier3_04",
-          "alt": "Fixing a flat tire on a dusty road somewhere in rural Morocco, sleeves of her field jacket pushed up, grease on her forearms, looking up at the camera with a determined smirk",
-          "unlock_level": 71
-        },
-        {
-          "id": "nadia_friendship_tier3_05",
-          "alt": "Sitting cross-legged on the floor of an airport gate at 3 AM, neck pillow and oversized hoodie, sorting through polaroids from the trip and arranging them on the carpet, peaceful exhaustion on her face",
-          "unlock_level": 74
-        }
-      ]
+    {
+      "id": "nadia_romance_tier1_07",
+      "description": "Added manually",
+      "unlock_level": 1
     },
-    "tier4": {
-      "unlock_level": 77,
-      "images": [
-        {
-          "id": "nadia_romance_tier4_05",
-          "alt": "Sitting on the tailgate of an old van at a coastal overlook in Portugal, bare feet dangling, field jacket over a sundress, holding two cups of coffee, smiling like she has nowhere else to be",
-          "unlock_level": 77
-        },
-        {
-          "id": "nadia_romance_tier4_04",
-          "alt": "Morning light flooding through gauze curtains in her Amsterdam bedroom, wearing a faded oversized shirt, Ghost curled at her feet, pressing dried flowers into her leather journal",
-          "unlock_level": 80
-        },
-        {
-          "id": "nadia_romance_tier4_03",
-          "alt": "Wrapped in a wool blanket by a dying campfire in the Atlas Mountains, head tilted back against a log, whispering something in Russian, the Milky Way sprawling above",
-          "unlock_level": 83
-        },
-        {
-          "id": "nadia_romance_tier4_02",
-          "alt": "Standing at the edge of a cliff overlooking the ocean, free and in love",
-          "unlock_level": 86
-        },
-        {
-          "id": "nadia_friendship_tier4_01",
-          "alt": "After publishing her first book, emotional and proud",
-          "unlock_level": 89
-        },
-        {
-          "id": "nadia_friendship_tier4_02",
-          "alt": "Quiet moment at a beach campfire, Ghost beside her, leather journal on her knee, content",
-          "unlock_level": 92
-        },
-        {
-          "id": "nadia_friendship_tier4_03",
-          "alt": "Standing in the doorway of a Saint Petersburg apartment building she grew up in, simple white tee and her father's old watch, touching the weathered doorframe, eyes soft with nostalgia",
-          "unlock_level": 95
-        },
-        {
-          "id": "nadia_friendship_tier4_04",
-          "alt": "Hosting a potluck dinner on her Amsterdam rooftop at sunset, embroidered tunic and bare feet, pouring wine while Ghost weaves between guests' legs, laughing mid-sentence",
-          "unlock_level": 98
-        },
-        {
-          "id": "nadia_friendship_tier4_05",
-          "alt": "Walking Ghost along a misty Dutch beach at dawn, puffer vest and wool beanie, their footprints stretching behind them, turning back to wave someone forward with an easy grin",
-          "unlock_level": 101
-        }
-      ]
+    {
+      "id": "nadia_friendship_tier1_03",
+      "alt": "Sitting on a bench in Vondelpark, cropped band tee and high-waisted jeans, sketching a quick map in her leather journal while Ghost sniffs at pigeons nearby",
+      "unlock_level": 5
+    },
+    {
+      "id": "nadia_friendship_tier1_04",
+      "alt": "At a crowded Amsterdam tram stop juggling a paper bag of stroopwafels and her vintage camera, plaid flannel tied at her waist, calling out directions with animated hand gestures",
+      "unlock_level": 8
+    },
+    {
+      "id": "nadia_friendship_tier1_05",
+      "alt": "Perched on a stool at a tiny Jordaan cafe, striped Breton shirt and hoop earrings, spreading a crinkled map across the counter and pointing at a route with her pen, eyes bright with excitement",
+      "unlock_level": 11
+    },
+    {
+      "id": "nadia_romance_tier1_03",
+      "alt": "Sitting cross-legged on a sun-warmed Amsterdam rooftop, oversized cream knit sweater slipping off one shoulder, writing in her leather journal with the canal house rooftops behind her",
+      "unlock_level": 14
+    },
+    {
+      "id": "nadia_romance_tier1_05",
+      "alt": "Leaning against a stone archway in Saint Petersburg's old quarter, white cotton tee and her father's compass pendant, late afternoon sun warming her face, a quiet half-smile as she watches the canal below",
+      "unlock_level": 17
+    },
+    {
+      "id": "nadia_romance_tier1_06",
+      "description": "Added manually",
+      "unlock_level": 20
+    },
+    {
+      "id": "nadia_friendship_tier2_01",
+      "alt": "Road trip selfie, sunglasses on, map spread on dashboard",
+      "unlock_level": 23
+    },
+    {
+      "id": "nadia_friendship_tier2_02",
+      "alt": "At a local festival, flower crown, dancing with strangers",
+      "unlock_level": 26
+    },
+    {
+      "id": "nadia_friendship_tier2_03",
+      "alt": "At a bustling Istanbul spice bazaar, olive linen jumpsuit and leather satchel, holding out a handful of saffron threads for a friend to smell, laughing at their reaction",
+      "unlock_level": 29
+    },
+    {
+      "id": "nadia_romance_tier2_04",
+      "alt": "Walking through a Marrakech riad garden at twilight, embroidered wrap dress and gold earrings, trailing her hand along jasmine vines, looking back over her shoulder with a teasing grin",
+      "unlock_level": 32
+    },
+    {
+      "id": "nadia_romance_tier2_03",
+      "alt": "Close-up laughing, caught mid-story, eyes alive",
+      "unlock_level": 35
+    },
+    {
+      "id": "nadia_friendship_tier2_05",
+      "alt": "Sprawled on a Paris park bench with Ghost on her lap, corduroy jacket and wool scarf, video-calling her father on the phone and holding it up so he can see the dog, grinning wide",
+      "unlock_level": 38
+    },
+    {
+      "id": "nadia_romance_tier2_02",
+      "alt": "Sunrise on her Amsterdam apartment balcony, coffee in hand, hair loose and natural",
+      "unlock_level": 41
+    },
+    {
+      "id": "nadia_romance_tier2_01",
+      "alt": "Candlelit dinner at an Amsterdam restaurant, dressed up, rare stillness in her eyes",
+      "unlock_level": 44
+    },
+    {
+      "id": "nadia_romance_tier2_05",
+      "alt": "Slow-dancing in a dim Amsterdam jazz bar, black silk camisole and fitted blazer, eyes half-closed, cheek resting against her partner's shoulder, music filling the room",
+      "unlock_level": 47
+    },
+    {
+      "id": "nadia_friendship_tier2_04",
+      "alt": "Teaching a group of kids to fly kites in a windy Amsterdam park, rolled-up sleeves on a denim shirt, press badge tucked in her back pocket, cheering as one kite catches the wind",
+      "unlock_level": 50
+    },
+    {
+      "id": "nadia_friendship_tier3_02",
+      "alt": "Cooking together in a tiny Amsterdam kitchen, improvising her father's pelmeni recipe",
+      "unlock_level": 53
+    },
+    {
+      "id": "nadia_romance_tier3_04",
+      "alt": "Standing at the bow of a small wooden boat off the Algarve coast, white linen shirt billowing in the sea breeze, sunset painting her skin amber, looking out at the horizon with quiet awe",
+      "unlock_level": 56
+    },
+    {
+      "id": "nadia_romance_tier3_05",
+      "alt": "Lying on a hammock on her Amsterdam balcony at midnight, oversized flannel and messy braid, city lights twinkling below, reading aloud from her journal with a vulnerable softness in her voice",
+      "unlock_level": 59
+    },
+    {
+      "id": "nadia_romance_tier3_01",
+      "alt": "Desert night in the Middle East, campfire light on her face, stars above",
+      "unlock_level": 62
+    },
+    {
+      "id": "nadia_romance_tier3_03",
+      "alt": "On a train through the European countryside, journal in lap, contemplative and beautiful",
+      "unlock_level": 65
+    },
+    {
+      "id": "nadia_friendship_tier3_03",
+      "alt": "At a cliffside viewpoint, arms spread wide, pure freedom",
+      "unlock_level": 68
+    },
+    {
+      "id": "nadia_friendship_tier3_04",
+      "alt": "Fixing a flat tire on a dusty road somewhere in rural Morocco, sleeves of her field jacket pushed up, grease on her forearms, looking up at the camera with a determined smirk",
+      "unlock_level": 71
+    },
+    {
+      "id": "nadia_friendship_tier3_05",
+      "alt": "Sitting cross-legged on the floor of an airport gate at 3 AM, neck pillow and oversized hoodie, sorting through polaroids from the trip and arranging them on the carpet, peaceful exhaustion on her face",
+      "unlock_level": 74
+    },
+    {
+      "id": "nadia_romance_tier4_05",
+      "alt": "Sitting on the tailgate of an old van at a coastal overlook in Portugal, bare feet dangling, field jacket over a sundress, holding two cups of coffee, smiling like she has nowhere else to be",
+      "unlock_level": 77
+    },
+    {
+      "id": "nadia_romance_tier4_04",
+      "alt": "Morning light flooding through gauze curtains in her Amsterdam bedroom, wearing a faded oversized shirt, Ghost curled at her feet, pressing dried flowers into her leather journal",
+      "unlock_level": 80
+    },
+    {
+      "id": "nadia_romance_tier4_03",
+      "alt": "Wrapped in a wool blanket by a dying campfire in the Atlas Mountains, head tilted back against a log, whispering something in Russian, the Milky Way sprawling above",
+      "unlock_level": 83
+    },
+    {
+      "id": "nadia_romance_tier4_02",
+      "alt": "Standing at the edge of a cliff overlooking the ocean, free and in love",
+      "unlock_level": 86
+    },
+    {
+      "id": "nadia_friendship_tier4_01",
+      "alt": "After publishing her first book, emotional and proud",
+      "unlock_level": 89
+    },
+    {
+      "id": "nadia_friendship_tier4_02",
+      "alt": "Quiet moment at a beach campfire, Ghost beside her, leather journal on her knee, content",
+      "unlock_level": 92
+    },
+    {
+      "id": "nadia_friendship_tier4_03",
+      "alt": "Standing in the doorway of a Saint Petersburg apartment building she grew up in, simple white tee and her father's old watch, touching the weathered doorframe, eyes soft with nostalgia",
+      "unlock_level": 95
+    },
+    {
+      "id": "nadia_friendship_tier4_04",
+      "alt": "Hosting a potluck dinner on her Amsterdam rooftop at sunset, embroidered tunic and bare feet, pouring wine while Ghost weaves between guests' legs, laughing mid-sentence",
+      "unlock_level": 98
+    },
+    {
+      "id": "nadia_friendship_tier4_05",
+      "alt": "Walking Ghost along a misty Dutch beach at dawn, puffer vest and wool beanie, their footprints stretching behind them, turning back to wave someone forward with an easy grin",
+      "unlock_level": 101
+    },
+    {
+      "id": "nadia_new_01",
+      "alt": "Crouched low on a rain-slicked Amsterdam canal bridge at dawn, cargo jacket collar turned up against the cold, camera raised to catch a lone cyclist cutting through morning fog — Ghost sitting obediently at her boots, both of them perfectly still, like they've done this a hundred times before.",
+      "unlock_level": 104
+    },
+    {
+      "id": "nadia_new_02",
+      "alt": "Perched on a sun-warmed boulder at the top of a climbing route somewhere in Madeira, linen shirt sleeves rolled past her elbows, chalk dust on her forearms, grey-green eyes scanning the Atlantic horizon with the quiet satisfaction of someone who earned that view with her hands.",
+      "unlock_level": 107
+    },
+    {
+      "id": "nadia_new_03",
+      "alt": "Bent over a tiny kitchen table in a Marrakech riad, dark wavy hair falling loose from its knot, copying a recipe into her worn notebook while an elderly woman across from her gestures emphatically at a pot of spices — Nadia's pencil moving fast, laughing mid-sentence at something she didn't fully translate but understood completely.",
+      "unlock_level": 110
+    },
+    {
+      "id": "nadia_new_04",
+      "alt": "Sitting cross-legged on her Amsterdam apartment floor on a Sunday, stroopwafel balanced on a mug of tea softening in the steam, one hand absently scratching Ghost's ears while she marks up printed page proofs with a red pen — reading glasses she'll deny owning pushed up her nose.",
+      "unlock_level": 113
+    },
+    {
+      "id": "nadia_new_05",
+      "alt": "Backlit by the amber glow of a Lisbon tascas lantern on a warm evening, a small silver bracelet catching the light at her wrist, head tilted slightly as she listens to someone across the table — not speaking, just watching their face the way she watches everything, like she's deciding exactly one sentence she'll write about this moment before she sleeps.",
+      "unlock_level": 116
     }
-  }
+  ]
 }

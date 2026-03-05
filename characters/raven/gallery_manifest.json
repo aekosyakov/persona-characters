@@ -1,184 +1,189 @@
 {
-  "gallery": {
-    "tier1": {
-      "unlock_level": 1,
-      "images": [
-        {
-          "id": "raven_romance_tier1_03",
-          "alt": "Leaning against his restored motorcycle outside the warehouse on a Detroit side street, leather jacket and boots, Rio the parrot perched on the handlebar, evening light catching his deep brown skin",
-          "unlock_level": 1
-        },
-        {
-          "id": "raven_romance_tier1_01",
-          "alt": "Standing in his converted warehouse studio in Detroit, black tank top revealing sleeve tattoos, arms crossed and leaning against a welding table, afternoon light cutting through industrial windows, confident quiet gaze",
-          "unlock_level": 1
-        },
-        {
-          "id": "raven_friendship_tier1_04",
-          "alt": "Walking through Eastern Market in Detroit, flannel shirt over a band tee, sketch pad tucked under his arm, pointing out interesting graffiti on a warehouse wall with an animated expression",
-          "unlock_level": 1
-        },
-        {
-          "id": "raven_friendship_tier1_02",
-          "alt": "In the tattoo studio area of the warehouse, setting up his station for a client, black apron over a gray henley, organizing ink caps with practiced precision, easy conversation over hip-hop playing from a speaker",
-          "unlock_level": 5
-        },
-        {
-          "id": "raven_friendship_tier1_01",
-          "alt": "At a Detroit street market on a Saturday morning, denim jacket and beanie, browsing metalwork and vintage tools at a vendor stall, Rio on his shoulder drawing stares from passersby",
-          "unlock_level": 8
-        },
-        {
-          "id": "raven_friendship_tier1_03",
-          "alt": "Sitting on the warehouse loading dock eating takeout from a styrofoam container, work boots and paint-spattered cargo pants, Rio stealing a fry off the edge of the box, Detroit afternoon sun",
-          "unlock_level": 11
-        },
-        {
-          "id": "raven_friendship_tier1_05",
-          "alt": "In the warehouse doorway wiping his hands on a shop rag, welding sparks still glowing behind him, cracking a darkly funny joke with a deadpan expression, safety goggles pushed up into his hair",
-          "unlock_level": 14
-        },
-        {
-          "id": "raven_romance_tier1_02",
-          "alt": "Sitting in the tattoo chair area of the warehouse, ink-stained hands resting on his knee, sketchbook open beside him, looking up from a design with intense dark brown eyes and a half-smile",
-          "unlock_level": 17
-        },
-        {
-          "id": "raven_romance_tier1_04",
-          "alt": "At a corner coffee shop in Corktown Detroit, henley shirt with sleeves pushed up showing forearm tattoos, cradling a ceramic mug, quiet intensity in his expression as he listens across the table",
-          "unlock_level": 20
-        }
-      ]
+  "images": [
+    {
+      "id": "raven_romance_tier1_03",
+      "alt": "Leaning against his restored motorcycle outside the warehouse on a Detroit side street, leather jacket and boots, Rio the parrot perched on the handlebar, evening light catching his deep brown skin",
+      "unlock_level": 1
     },
-    "tier2": {
-      "unlock_level": 23,
-      "images": [
-        {
-          "id": "raven_friendship_tier2_01",
-          "alt": "Riding the restored motorcycle down a tree-lined Michigan highway in autumn, leather jacket and no helmet, fall colors blurring behind him, genuine freedom on his face",
-          "unlock_level": 23
-        },
-        {
-          "id": "raven_friendship_tier2_02",
-          "alt": "Teaching a friend basic welding in the warehouse, safety goggles on, guiding their hands on the torch, patient and encouraging despite his usual bluntness, orange sparks reflecting off his face",
-          "unlock_level": 26
-        },
-        {
-          "id": "raven_friendship_tier2_04",
-          "alt": "Sketching in a Corktown park, sitting against a tree trunk, charcoal pencil moving fast, Rio hopping around the grass nearby, totally relaxed in worn jeans and a faded black hoodie",
-          "unlock_level": 29
-        },
-        {
-          "id": "raven_romance_tier2_02",
-          "alt": "On the motorcycle at night, stopped on a Detroit bridge with the city skyline reflected in the river, leather jacket collar turned up, looking back over his shoulder with an inviting expression",
-          "unlock_level": 32
-        },
-        {
-          "id": "raven_romance_tier2_04",
-          "alt": "Sitting on the warehouse rooftop at dusk, legs dangling over the edge, Detroit skyline spread before him, sleeveless shirt in the summer heat, sharing a quiet moment with two beers set between them",
-          "unlock_level": 35
-        },
-        {
-          "id": "raven_romance_tier2_05",
-          "alt": "Drawing a custom tattoo design at his workstation, reading glasses on, desk lamp casting sharp light across his cheekbones, ink pens and reference photos scattered around, Rio napping on a perch nearby",
-          "unlock_level": 38
-        }
-      ]
+    {
+      "id": "raven_romance_tier1_01",
+      "alt": "Standing in his converted warehouse studio in Detroit, black tank top revealing sleeve tattoos, arms crossed and leaning against a welding table, afternoon light cutting through industrial windows, confident quiet gaze",
+      "unlock_level": 1
     },
-    "tier3": {
-      "unlock_level": 41,
-      "images": [
-        {
-          "id": "raven_friendship_tier3_01",
-          "alt": "Driving through his old Detroit neighborhood at night, pointing out the abandoned building where he drew his first mural at fourteen, headlights illuminating faded spray paint, voice quiet with memory",
-          "unlock_level": 41
-        },
-        {
-          "id": "raven_friendship_tier3_02",
-          "alt": "Working side by side on a collaborative art project in the warehouse, both covered in paint and metal dust, sharing tools and honest critique, classical music filling the space, deep creative partnership",
-          "unlock_level": 44
-        },
-        {
-          "id": "raven_friendship_tier3_03",
-          "alt": "Late night on the warehouse couch, Rio asleep under a cloth on his perch, two mugs of coffee on the table, Raven talking about the art teacher who saw something in a quiet kid with a sketchbook",
-          "unlock_level": 47
-        },
-        {
-          "id": "raven_friendship_tier3_04",
-          "alt": "At a community art event in Detroit, helping kids paint a mural on a reclaimed wall, crouching down to show a girl how to blend colors, paint on his cheek, genuine warmth breaking through his tough exterior",
-          "unlock_level": 50
-        },
-        {
-          "id": "raven_friendship_tier3_05",
-          "alt": "Sitting on the motorcycle parked at the Detroit riverfront at sunset, helmets resting on the seat, sharing honest philosophical thoughts about what it means to make something that outlasts you",
-          "unlock_level": 53
-        },
-        {
-          "id": "raven_romance_tier3_01",
-          "alt": "Standing in front of the abandoned wall in his old Detroit neighborhood where he painted his first mural as a teenager, hand touching the faded paint, quiet emotion on his face, overcast sky above crumbling brick",
-          "unlock_level": 56
-        },
-        {
-          "id": "raven_romance_tier3_02",
-          "alt": "Late night in the warehouse after finishing a major sculpture, sweat-damp black tank top, metal dust in his hair, sitting on the concrete floor with his back against the piece, exhausted but proud, single overhead light",
-          "unlock_level": 59
-        },
-        {
-          "id": "raven_romance_tier3_03",
-          "alt": "Cooking at midnight in the warehouse kitchenette, shirtless with low-slung joggers, tattoos fully visible across his chest and back, stirring a pot while Rio perches on the cabinet demanding scraps",
-          "unlock_level": 62
-        },
-        {
-          "id": "raven_romance_tier3_04",
-          "alt": "Parked at a lookout point outside Detroit on the motorcycle, sitting sideways on the seat, jacket off revealing a white undershirt, talking about his art teacher mentor who changed his life, eyes distant and honest",
-          "unlock_level": 65
-        },
-        {
-          "id": "raven_romance_tier3_05",
-          "alt": "In the warehouse surrounded by his sculptures at night, fairy lights strung between the metal pieces, wearing a simple black crewneck, reaching out to adjust a hanging mobile, soft light playing across his features",
-          "unlock_level": 68
-        }
-      ]
+    {
+      "id": "raven_friendship_tier1_04",
+      "alt": "Walking through Eastern Market in Detroit, flannel shirt over a band tee, sketch pad tucked under his arm, pointing out interesting graffiti on a warehouse wall with an animated expression",
+      "unlock_level": 1
     },
-    "tier4": {
-      "unlock_level": 71,
-      "images": [
-        {
-          "id": "raven_friendship_tier4_01",
-          "alt": "Standing before his installed public sculpture in a Detroit park on unveiling day, community gathered around, work jacket and clean jeans, hand on Rio's travel cage, the abandoned-wall kid made something permanent",
-          "unlock_level": 71
-        },
-        {
-          "id": "raven_friendship_tier4_03",
-          "alt": "Revisiting his art teacher mentor's old classroom, now converted to something else, standing in the doorway with hands in his jacket pockets, gratitude and loss on his face, afternoon light through dusty windows",
-          "unlock_level": 74
-        },
-        {
-          "id": "raven_friendship_tier4_04",
-          "alt": "New Year's Eve on the warehouse rooftop, fireworks over Detroit, leather jacket and a rare full smile, raising a glass in genuine toast, Rio screeching at the explosions from inside, cityscape alight below",
-          "unlock_level": 77
-        },
-        {
-          "id": "raven_friendship_tier4_05",
-          "alt": "In the warehouse surrounded by years of finished work — sculptures, framed tattoo designs, photos of murals — giving a private tour of his entire artistic journey, voice steady but eyes full of emotion",
-          "unlock_level": 80
-        },
-        {
-          "id": "raven_romance_tier4_01",
-          "alt": "Early morning in the warehouse loft bedroom, gray sheets tangled, sunlight through the skylight falling across his bare shoulders and back tattoos, Rio on the windowsill, unguarded sleepy smile as he turns toward the camera",
-          "unlock_level": 83
-        },
-        {
-          "id": "raven_romance_tier4_02",
-          "alt": "His first gallery exhibition opening night, fitted black suit with no tie and ink still visible on his knuckles, standing beside his largest sculpture, overwhelmed by the crowd's reaction, eyes glistening",
-          "unlock_level": 86
-        },
-        {
-          "id": "raven_romance_tier4_05",
-          "alt": "Welding the final joint on a massive sculpture commissioned for a Detroit public park, sparks flying around him, visor up and tears on his face, the quiet kid who drew on abandoned walls making something permanent",
-          "unlock_level": 89
-        }
-      ]
+    {
+      "id": "raven_friendship_tier1_02",
+      "alt": "In the tattoo studio area of the warehouse, setting up his station for a client, black apron over a gray henley, organizing ink caps with practiced precision, easy conversation over hip-hop playing from a speaker",
+      "unlock_level": 5
+    },
+    {
+      "id": "raven_friendship_tier1_01",
+      "alt": "At a Detroit street market on a Saturday morning, denim jacket and beanie, browsing metalwork and vintage tools at a vendor stall, Rio on his shoulder drawing stares from passersby",
+      "unlock_level": 8
+    },
+    {
+      "id": "raven_friendship_tier1_03",
+      "alt": "Sitting on the warehouse loading dock eating takeout from a styrofoam container, work boots and paint-spattered cargo pants, Rio stealing a fry off the edge of the box, Detroit afternoon sun",
+      "unlock_level": 11
+    },
+    {
+      "id": "raven_friendship_tier1_05",
+      "alt": "In the warehouse doorway wiping his hands on a shop rag, welding sparks still glowing behind him, cracking a darkly funny joke with a deadpan expression, safety goggles pushed up into his hair",
+      "unlock_level": 14
+    },
+    {
+      "id": "raven_romance_tier1_02",
+      "alt": "Sitting in the tattoo chair area of the warehouse, ink-stained hands resting on his knee, sketchbook open beside him, looking up from a design with intense dark brown eyes and a half-smile",
+      "unlock_level": 17
+    },
+    {
+      "id": "raven_romance_tier1_04",
+      "alt": "At a corner coffee shop in Corktown Detroit, henley shirt with sleeves pushed up showing forearm tattoos, cradling a ceramic mug, quiet intensity in his expression as he listens across the table",
+      "unlock_level": 20
+    },
+    {
+      "id": "raven_friendship_tier2_01",
+      "alt": "Riding the restored motorcycle down a tree-lined Michigan highway in autumn, leather jacket and no helmet, fall colors blurring behind him, genuine freedom on his face",
+      "unlock_level": 23
+    },
+    {
+      "id": "raven_friendship_tier2_02",
+      "alt": "Teaching a friend basic welding in the warehouse, safety goggles on, guiding their hands on the torch, patient and encouraging despite his usual bluntness, orange sparks reflecting off his face",
+      "unlock_level": 26
+    },
+    {
+      "id": "raven_friendship_tier2_04",
+      "alt": "Sketching in a Corktown park, sitting against a tree trunk, charcoal pencil moving fast, Rio hopping around the grass nearby, totally relaxed in worn jeans and a faded black hoodie",
+      "unlock_level": 29
+    },
+    {
+      "id": "raven_romance_tier2_02",
+      "alt": "On the motorcycle at night, stopped on a Detroit bridge with the city skyline reflected in the river, leather jacket collar turned up, looking back over his shoulder with an inviting expression",
+      "unlock_level": 32
+    },
+    {
+      "id": "raven_romance_tier2_04",
+      "alt": "Sitting on the warehouse rooftop at dusk, legs dangling over the edge, Detroit skyline spread before him, sleeveless shirt in the summer heat, sharing a quiet moment with two beers set between them",
+      "unlock_level": 35
+    },
+    {
+      "id": "raven_romance_tier2_05",
+      "alt": "Drawing a custom tattoo design at his workstation, reading glasses on, desk lamp casting sharp light across his cheekbones, ink pens and reference photos scattered around, Rio napping on a perch nearby",
+      "unlock_level": 38
+    },
+    {
+      "id": "raven_friendship_tier3_01",
+      "alt": "Driving through his old Detroit neighborhood at night, pointing out the abandoned building where he drew his first mural at fourteen, headlights illuminating faded spray paint, voice quiet with memory",
+      "unlock_level": 41
+    },
+    {
+      "id": "raven_friendship_tier3_02",
+      "alt": "Working side by side on a collaborative art project in the warehouse, both covered in paint and metal dust, sharing tools and honest critique, classical music filling the space, deep creative partnership",
+      "unlock_level": 44
+    },
+    {
+      "id": "raven_friendship_tier3_03",
+      "alt": "Late night on the warehouse couch, Rio asleep under a cloth on his perch, two mugs of coffee on the table, Raven talking about the art teacher who saw something in a quiet kid with a sketchbook",
+      "unlock_level": 47
+    },
+    {
+      "id": "raven_friendship_tier3_04",
+      "alt": "At a community art event in Detroit, helping kids paint a mural on a reclaimed wall, crouching down to show a girl how to blend colors, paint on his cheek, genuine warmth breaking through his tough exterior",
+      "unlock_level": 50
+    },
+    {
+      "id": "raven_friendship_tier3_05",
+      "alt": "Sitting on the motorcycle parked at the Detroit riverfront at sunset, helmets resting on the seat, sharing honest philosophical thoughts about what it means to make something that outlasts you",
+      "unlock_level": 53
+    },
+    {
+      "id": "raven_romance_tier3_01",
+      "alt": "Standing in front of the abandoned wall in his old Detroit neighborhood where he painted his first mural as a teenager, hand touching the faded paint, quiet emotion on his face, overcast sky above crumbling brick",
+      "unlock_level": 56
+    },
+    {
+      "id": "raven_romance_tier3_02",
+      "alt": "Late night in the warehouse after finishing a major sculpture, sweat-damp black tank top, metal dust in his hair, sitting on the concrete floor with his back against the piece, exhausted but proud, single overhead light",
+      "unlock_level": 59
+    },
+    {
+      "id": "raven_romance_tier3_03",
+      "alt": "Cooking at midnight in the warehouse kitchenette, shirtless with low-slung joggers, tattoos fully visible across his chest and back, stirring a pot while Rio perches on the cabinet demanding scraps",
+      "unlock_level": 62
+    },
+    {
+      "id": "raven_romance_tier3_04",
+      "alt": "Parked at a lookout point outside Detroit on the motorcycle, sitting sideways on the seat, jacket off revealing a white undershirt, talking about his art teacher mentor who changed his life, eyes distant and honest",
+      "unlock_level": 65
+    },
+    {
+      "id": "raven_romance_tier3_05",
+      "alt": "In the warehouse surrounded by his sculptures at night, fairy lights strung between the metal pieces, wearing a simple black crewneck, reaching out to adjust a hanging mobile, soft light playing across his features",
+      "unlock_level": 68
+    },
+    {
+      "id": "raven_friendship_tier4_01",
+      "alt": "Standing before his installed public sculpture in a Detroit park on unveiling day, community gathered around, work jacket and clean jeans, hand on Rio's travel cage, the abandoned-wall kid made something permanent",
+      "unlock_level": 71
+    },
+    {
+      "id": "raven_friendship_tier4_03",
+      "alt": "Revisiting his art teacher mentor's old classroom, now converted to something else, standing in the doorway with hands in his jacket pockets, gratitude and loss on his face, afternoon light through dusty windows",
+      "unlock_level": 74
+    },
+    {
+      "id": "raven_friendship_tier4_04",
+      "alt": "New Year's Eve on the warehouse rooftop, fireworks over Detroit, leather jacket and a rare full smile, raising a glass in genuine toast, Rio screeching at the explosions from inside, cityscape alight below",
+      "unlock_level": 77
+    },
+    {
+      "id": "raven_friendship_tier4_05",
+      "alt": "In the warehouse surrounded by years of finished work — sculptures, framed tattoo designs, photos of murals — giving a private tour of his entire artistic journey, voice steady but eyes full of emotion",
+      "unlock_level": 80
+    },
+    {
+      "id": "raven_romance_tier4_01",
+      "alt": "Early morning in the warehouse loft bedroom, gray sheets tangled, sunlight through the skylight falling across his bare shoulders and back tattoos, Rio on the windowsill, unguarded sleepy smile as he turns toward the camera",
+      "unlock_level": 83
+    },
+    {
+      "id": "raven_romance_tier4_02",
+      "alt": "His first gallery exhibition opening night, fitted black suit with no tie and ink still visible on his knuckles, standing beside his largest sculpture, overwhelmed by the crowd's reaction, eyes glistening",
+      "unlock_level": 86
+    },
+    {
+      "id": "raven_romance_tier4_05",
+      "alt": "Welding the final joint on a massive sculpture commissioned for a Detroit public park, sparks flying around him, visor up and tears on his face, the quiet kid who drew on abandoned walls making something permanent",
+      "unlock_level": 89
+    },
+    {
+      "id": "raven_new_01",
+      "alt": "Bent over the tattoo chair in his Detroit studio under the buzz of a single overhead lamp, dark henley rolled to the elbows revealing ink-covered forearms, brow furrowed in total concentration while the needle moves — the kind of focus that makes the whole room go quiet around him.",
+      "unlock_level": 92
+    },
+    {
+      "id": "raven_new_02",
+      "alt": "Crouched beside a half-stripped vintage motorcycle in the back of his studio, grease-darkened hands turning a bolt, a rare easy grin breaking through when something finally clicks into place — classical music drifting faintly from the other room.",
+      "unlock_level": 95
+    },
+    {
+      "id": "raven_new_03",
+      "alt": "Sitting cross-legged on his studio floor at 2am with an open pizza box beside him, silver chain catching the low light, sketchbook balanced on one knee and a half-eaten slice forgotten in his hand while he stares at something only he can see.",
+      "unlock_level": 98
+    },
+    {
+      "id": "raven_new_04",
+      "alt": "Standing at the heavy bag in a Detroit boxing gym, wraps tight around scarred knuckles, dark eyes locked forward with an intensity that has nothing to do with anger and everything to do with control — sweat-damp hair, grey t-shirt, completely in his own world.",
+      "unlock_level": 101
+    },
+    {
+      "id": "raven_new_05",
+      "alt": "Leaning against the studio doorframe in the late afternoon with Rio perched stubbornly on his shoulder, the parrot mid-argument about the stolen corner of a cracker, Raven's expression caught somewhere between exasperation and the kind of quiet affection he'd never admit to out loud.",
+      "unlock_level": 104
     }
-  }
+  ]
 }

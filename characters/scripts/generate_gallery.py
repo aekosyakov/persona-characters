@@ -104,10 +104,14 @@ def build_prompt(char, manifest_image, gallery_path=None):
     mood_str = f" Mood: {mood}." if mood else ""
     palette_str = f" Color palette: {palette}." if palette else ""
 
+    alt = img.get('alt') or img.get('description', '')
+    if not alt:
+        return None
+
     img_style = img.get('style', 'natural candid photograph')
 
     return (
-        f"{identity}. {img['alt']}. "
+        f"{identity}. {alt}. "
         f"{img_style}. {style}, upper body focus, "
         f"soft bokeh background, {lighting}, 1:1 square."
         f"{mood_str}{palette_str}"
@@ -157,10 +161,7 @@ def generate_image(client, prompt, avatar_img, types_mod):
 def main():
     parser = argparse.ArgumentParser(description="Gallery generator with avatar reference")
     parser.add_argument("--characters", nargs="+", default=None)
-    parser.add_argument("--paths", nargs="+", default=None, help="Legacy path filter (flirt/friendship). Ignored for unified gallery manifests.")
-    parser.add_argument("--tiers", nargs="+", default=["tier1"], choices=TIERS)
-    parser.add_argument("--flirt-only", action="store_true", help="Only generate flirt_only images")
-    parser.add_argument("--no-flirt", action="store_true", help="Skip flirt_only images")
+    parser.add_argument("--only-new", action="store_true", help="Only generate images that don't exist yet")
     parser.add_argument("--limit", type=int, default=0, help="Max images per character (0=all)")
     parser.add_argument("--delay", type=float, default=5.0)
     parser.add_argument("--dry-run", action="store_true")
@@ -200,48 +201,36 @@ def main():
 
     # Count total images
     total = 0
-    work = []  # (char_id, path, tier, img_data)
+    work = []  # (char_id, gallery_path, img_data)
     for cid in char_ids:
         manifest_path = CHARACTERS_DIR / cid / "gallery_manifest.json"
         if not manifest_path.exists():
             continue
         manifest = load_json(manifest_path)
         count = 0
-        # Unified gallery format: {"gallery": {"tier1": {"images": [...]}}}
-        if "gallery" in manifest:
-            for tier in args.tiers:
-                images = manifest.get("gallery", {}).get(tier, {}).get("images", [])
-                for img in images:
-                    is_flirt = img.get("flirt_only", False)
-                    if args.flirt_only and not is_flirt:
-                        continue
-                    if args.no_flirt and is_flirt:
-                        continue
-                    if args.limit and count >= args.limit:
-                        break
-                    # Use "flirt" or "friendship" as gallery_path for prompt tinting
-                    gallery_path = "flirt" if is_flirt else "friendship"
-                    work.append((cid, gallery_path, tier, img))
-                    count += 1
-                    total += 1
+
+        # Flat format: {"images": [...]}
+        if "images" in manifest:
+            images = manifest["images"]
         else:
-            # Legacy format: {"flirt": {"tier1": ...}, "friendship": {"tier1": ...}}
-            paths = args.paths or PATHS
-            for path in paths:
-                for tier in args.tiers:
-                    images = manifest.get(path, {}).get(tier, {}).get("images", [])
-                    for img in images:
-                        if args.limit and count >= args.limit:
-                            break
-                        work.append((cid, path, tier, img))
-                        count += 1
-                        total += 1
+            # Legacy tier format: {"gallery": {"tier1": {"images": [...]}}}
+            images = []
+            gallery = manifest.get("gallery", {})
+            for tier in ["tier1", "tier2", "tier3", "tier4", "tier5"]:
+                images.extend(gallery.get(tier, {}).get("images", []))
+
+        for img in images:
+            if args.limit and count >= args.limit:
+                break
+            gallery_path = "friendship"  # default tint
+            work.append((cid, gallery_path, img))
+            count += 1
+            total += 1
 
     print()
     print("Gallery Generator (with avatar reference)")
     print("=" * 55)
     print(f"  Characters:  {', '.join(char_ids)}")
-    print(f"  Tiers:       {', '.join(args.tiers)}")
     if args.limit:
         print(f"  Limit:       {args.limit} per character")
     print(f"  Total:       {total} images")
@@ -253,7 +242,7 @@ def main():
     failed = 0
     current_char = None
 
-    for i, (cid, path, tier, img) in enumerate(work, 1):
+    for i, (cid, path, img) in enumerate(work, 1):
         if cid != current_char:
             current_char = cid
             char_dir = CHARACTERS_DIR / cid / "images" / "gallery"
@@ -277,6 +266,10 @@ def main():
 
         char = all_chars[cid]
         prompt = build_prompt(char, img, gallery_path=path)
+
+        if not prompt:
+            print(f"  [{i}/{total}] {img['id']} (no alt text, skipping)")
+            continue
 
         print(f"  [{i}/{total}] {img['id']}", end="")
 

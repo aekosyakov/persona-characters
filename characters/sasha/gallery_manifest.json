@@ -1,214 +1,219 @@
 {
-  "gallery": {
-    "tier1": {
-      "unlock_level": 1,
-      "images": [
-        {
-          "id": "sasha_friendship_tier1_01",
-          "alt": "At a local Innsbruck biergarten, casual hoodie, showing a ridiculous photo of Avalanche on his phone with a huge grin, beer and pretzels on the wooden table, mountains visible behind the patio",
-          "unlock_level": 1
-        },
-        {
-          "id": "sasha_friendship_tier1_04",
-          "alt": "Throwing a snowball with competitive intensity, red flannel and beanie, mid-throw with perfect form, laughing, snow-covered park in Innsbruck, Avalanche bounding through the snow nearby",
-          "unlock_level": 1
-        },
-        {
-          "id": "sasha_romance_tier1_02",
-          "alt": "Sitting on a wooden bench outside a ski lodge at sunset, snow gear piled beside him, Avalanche curled at his feet, looking out at pink-orange alpenglow on the peaks with a peaceful expression, beanie pulled low",
-          "unlock_level": 1
-        },
-        {
-          "id": "sasha_romance_tier1_03",
-          "alt": "Leaning against a climbing gym wall covered in chalk dust, orange tank top showing athletic arms, water bottle in hand, laughing at something with genuine crinkle-eyed joy, colorful holds in background",
-          "unlock_level": 5
-        },
-        {
-          "id": "sasha_friendship_tier1_03",
-          "alt": "In a mountain gear shop, holding up two different helmets with exaggerated seriousness, comparing them like fine wine, shop owner laughing in the background",
-          "unlock_level": 8
-        },
-        {
-          "id": "sasha_friendship_tier1_05",
-          "alt": "At the youth academy cleaning snowboard edges after a coaching session, methodical and focused, dark fleece and chalk on his hands, warm workshop lighting, boards lined up on the rack",
-          "unlock_level": 11
-        },
-        {
-          "id": "sasha_romance_tier1_01",
-          "alt": "Making hot chocolate in a mountain hut kitchen, ice-blue fleece with sleeves pushed up, stirring real melted chocolate with focused concentration, steam rising, golden hour light through frost-edged windows, easy smile",
-          "unlock_level": 14
-        },
-        {
-          "id": "sasha_romance_tier1_05",
-          "alt": "At a cozy Innsbruck cafe, cream wool sweater, hands wrapped around a massive mug of hot chocolate, whipped cream on his lip that he hasn't noticed yet, talking animatedly with bright eyes",
-          "unlock_level": 17
-        }
-      ]
+  "images": [
+    {
+      "id": "sasha_friendship_tier1_01",
+      "alt": "At a local Innsbruck biergarten, casual hoodie, showing a ridiculous photo of Avalanche on his phone with a huge grin, beer and pretzels on the wooden table, mountains visible behind the patio",
+      "unlock_level": 1
     },
-    "tier2": {
-      "unlock_level": 20,
-      "images": [
-        {
-          "id": "sasha_friendship_tier2_01",
-          "alt": "Road trip vibes — riding shotgun in a beat-up van, feet on the dash, mountains through the windshield, sunglasses up, air-drumming to music, pure joy",
-          "unlock_level": 20
-        },
-        {
-          "id": "sasha_friendship_tier2_02",
-          "alt": "Belaying a friend at an outdoor crag, focused and reliable, harness and chalk bag, calling up encouragement with genuine intensity, rock face catching afternoon light",
-          "unlock_level": 23
-        },
-        {
-          "id": "sasha_friendship_tier2_03",
-          "alt": "Attempting to assemble IKEA furniture with Avalanche 'helping' by sitting on the instructions, allen wrench in hand, exasperated but laughing, half-built shelf in background",
-          "unlock_level": 26
-        },
-        {
-          "id": "sasha_friendship_tier2_04",
-          "alt": "At a mountain hut after a long hike, boots off, wool socks, sharing a massive pot of Germknoedel, tired happy expression, fire crackling, steam on the windows",
-          "unlock_level": 29
-        },
-        {
-          "id": "sasha_friendship_tier2_05",
-          "alt": "Editing GoPro footage on his laptop at a cafe, headphones around neck, showing a clip of a kid's first trick landing with barely contained pride, coffee gone cold beside him",
-          "unlock_level": 32
-        },
-        {
-          "id": "sasha_romance_tier2_01",
-          "alt": "On a mountain ridge at sunrise, wind in his hair, ice-blue jacket catching the first light, looking back with an expression that says 'keep up, it's worth it', alpine panorama behind him",
-          "unlock_level": 35
-        },
-        {
-          "id": "sasha_romance_tier2_02",
-          "alt": "Teaching a snowboard move on a gentle slope, patient and focused, demonstrating heel edge with exaggerated gestures, sun behind him creating a halo effect, genuine encouraging smile",
-          "unlock_level": 38
-        },
-        {
-          "id": "sasha_romance_tier2_03",
-          "alt": "Post-climb at an outdoor crag, sitting on a rock with ropes coiled beside him, flannel shirt open over a thermal, sweat-damp hair, looking at the camera with tired satisfaction and a soft unguarded smile",
-          "unlock_level": 41
-        },
-        {
-          "id": "sasha_romance_tier2_04",
-          "alt": "Cooking Kaiserschmarrn in his small apartment kitchen, flour on his cheek, Avalanche watching hopefully from the floor, warm overhead light, concentrating on flipping the pancake with competitive intensity",
-          "unlock_level": 44
-        },
-        {
-          "id": "sasha_romance_tier2_05",
-          "alt": "Lying in the grass on an alpine meadow in summer, arms behind his head, wildflowers around him, mountain peaks in the distance, eyes half-closed in the sun, completely relaxed for once",
-          "unlock_level": 47
-        }
-      ]
+    {
+      "id": "sasha_friendship_tier1_04",
+      "alt": "Throwing a snowball with competitive intensity, red flannel and beanie, mid-throw with perfect form, laughing, snow-covered park in Innsbruck, Avalanche bounding through the snow nearby",
+      "unlock_level": 1
     },
-    "tier3": {
-      "unlock_level": 50,
-      "images": [
-        {
-          "id": "sasha_friendship_tier3_01",
-          "alt": "Watching Lukas compete on a livestream, alone on his couch, Avalanche pressed against his side, face caught between pride and something harder to name, blue screen glow",
-          "unlock_level": 50
-        },
-        {
-          "id": "sasha_friendship_tier3_02",
-          "alt": "Night hike with headlamps, standing on a snowy ridge under a sky full of stars, arms spread wide, laughing at the absurdity and beauty of it all, breath clouding the frozen air",
-          "unlock_level": 53
-        },
-        {
-          "id": "sasha_friendship_tier3_03",
-          "alt": "In his apartment showing his secret guitar practice, playing terribly with complete commitment, making a face at a wrong chord, Avalanche howling along, genuine embarrassed laughter",
-          "unlock_level": 56
-        },
-        {
-          "id": "sasha_friendship_tier3_04",
-          "alt": "Standing at the top of a via ferrata route together, harnesses and helmets, exhausted and exhilarated, arm around a friend's shoulder, Dolomites panorama behind them, conquered something together",
-          "unlock_level": 59
-        },
-        {
-          "id": "sasha_friendship_tier3_05",
-          "alt": "Late night in a quiet Innsbruck bar, two beers and spent pretzels, leaning back in his chair with the expression of someone who just said something real and is waiting to see if it lands",
-          "unlock_level": 62
-        },
-        {
-          "id": "sasha_romance_tier3_01",
-          "alt": "At Lukas's snowboard competition, leaning on the barrier, emotions visible — pride and pain and love all at once, orange scarf, snow falling, focused entirely on the run",
-          "unlock_level": 65
-        },
-        {
-          "id": "sasha_romance_tier3_02",
-          "alt": "Late night in his apartment, soft lamp light, sitting on the floor with guitar across his lap, trying a chord with adorable concentration, Avalanche judging from the couch, competition board on the wall behind",
-          "unlock_level": 68
-        },
-        {
-          "id": "sasha_romance_tier3_03",
-          "alt": "Standing in the snow after dark, looking up at stars, breath clouding the air, expression open and unguarded in a way he never is during the day, mountain silhouettes framing the sky",
-          "unlock_level": 71
-        },
-        {
-          "id": "sasha_romance_tier3_04",
-          "alt": "Sitting on the tailgate of a van at a climbing crag, golden hour, sharing food from a camp stove, legs dangling, looking at the viewer with a soft expression that says more than his words usually do",
-          "unlock_level": 74
-        },
-        {
-          "id": "sasha_romance_tier3_05",
-          "alt": "Slow morning in bed, cream sheets, morning light through frost-patterned windows, propped on one elbow, hair messy, sleepy genuine smile, Avalanche asleep at the foot of the bed",
-          "unlock_level": 77
-        }
-      ]
+    {
+      "id": "sasha_romance_tier1_02",
+      "alt": "Sitting on a wooden bench outside a ski lodge at sunset, snow gear piled beside him, Avalanche curled at his feet, looking out at pink-orange alpenglow on the peaks with a peaceful expression, beanie pulled low",
+      "unlock_level": 1
     },
-    "tier4": {
-      "unlock_level": 80,
-      "images": [
-        {
-          "id": "sasha_friendship_tier4_01",
-          "alt": "His student winning a youth competition, Sasha in the crowd losing his mind with joy, fist in the air, tears on his face, pure unfiltered pride",
-          "unlock_level": 80
-        },
-        {
-          "id": "sasha_friendship_tier4_02",
-          "alt": "Visiting his mother's house, sitting at the kitchen table where he grew up, childhood trophy shelf behind him, her cooking on the stove, peaceful nostalgic expression",
-          "unlock_level": 83
-        },
-        {
-          "id": "sasha_friendship_tier4_03",
-          "alt": "Standing in the parking lot in Laax where it all ended, hands in jacket pockets, looking at the halfpipe in the distance, finally facing it with something like peace, snow falling",
-          "unlock_level": 86
-        },
-        {
-          "id": "sasha_friendship_tier4_04",
-          "alt": "Teaching Lukas's coaching technique, both brothers on the slope, Sasha demonstrating to Lukas how to guide a kid's stance, passing down what he knows, golden afternoon light",
-          "unlock_level": 89
-        },
-        {
-          "id": "sasha_friendship_tier4_05",
-          "alt": "Sitting on the floor of his apartment surrounded by old competition gear and photos, finally sorting through it all, Avalanche in his lap, half-smiling at a memory, making peace with the past",
-          "unlock_level": 92
-        },
-        {
-          "id": "sasha_romance_tier4_01",
-          "alt": "On the podium not as an athlete but watching his student win a youth competition, tears he's not hiding, fist clenched in pure joy, crowd blurred behind him",
-          "unlock_level": 95
-        },
-        {
-          "id": "sasha_romance_tier4_02",
-          "alt": "Sitting in his car in a parking lot at dusk, hands on the steering wheel, the specific quiet of someone processing something real, snow on the windshield, raw honest expression",
-          "unlock_level": 98
-        },
-        {
-          "id": "sasha_romance_tier4_03",
-          "alt": "At his mother's kitchen table in the family home, Kaiserschmarrn between them, her hand on his, both smiling, childhood photos on the wall behind, warm domestic light",
-          "unlock_level": 101
-        },
-        {
-          "id": "sasha_romance_tier4_04",
-          "alt": "Forehead resting against the viewer's perspective on a quiet mountain morning, eyes closed, hand reaching forward, snow falling gently, the expression of someone letting themselves be held for once",
-          "unlock_level": 104
-        },
-        {
-          "id": "sasha_romance_tier4_05",
-          "alt": "Taking down the old competition snowboard from the wall, not with sadness but with peace, morning light catching dust motes, Avalanche watching, a man making room for what comes next",
-          "unlock_level": 107
-        }
-      ]
+    {
+      "id": "sasha_romance_tier1_03",
+      "alt": "Leaning against a climbing gym wall covered in chalk dust, orange tank top showing athletic arms, water bottle in hand, laughing at something with genuine crinkle-eyed joy, colorful holds in background",
+      "unlock_level": 5
+    },
+    {
+      "id": "sasha_friendship_tier1_03",
+      "alt": "In a mountain gear shop, holding up two different helmets with exaggerated seriousness, comparing them like fine wine, shop owner laughing in the background",
+      "unlock_level": 8
+    },
+    {
+      "id": "sasha_friendship_tier1_05",
+      "alt": "At the youth academy cleaning snowboard edges after a coaching session, methodical and focused, dark fleece and chalk on his hands, warm workshop lighting, boards lined up on the rack",
+      "unlock_level": 11
+    },
+    {
+      "id": "sasha_romance_tier1_01",
+      "alt": "Making hot chocolate in a mountain hut kitchen, ice-blue fleece with sleeves pushed up, stirring real melted chocolate with focused concentration, steam rising, golden hour light through frost-edged windows, easy smile",
+      "unlock_level": 14
+    },
+    {
+      "id": "sasha_romance_tier1_05",
+      "alt": "At a cozy Innsbruck cafe, cream wool sweater, hands wrapped around a massive mug of hot chocolate, whipped cream on his lip that he hasn't noticed yet, talking animatedly with bright eyes",
+      "unlock_level": 17
+    },
+    {
+      "id": "sasha_friendship_tier2_01",
+      "alt": "Road trip vibes — riding shotgun in a beat-up van, feet on the dash, mountains through the windshield, sunglasses up, air-drumming to music, pure joy",
+      "unlock_level": 20
+    },
+    {
+      "id": "sasha_friendship_tier2_02",
+      "alt": "Belaying a friend at an outdoor crag, focused and reliable, harness and chalk bag, calling up encouragement with genuine intensity, rock face catching afternoon light",
+      "unlock_level": 23
+    },
+    {
+      "id": "sasha_friendship_tier2_03",
+      "alt": "Attempting to assemble IKEA furniture with Avalanche 'helping' by sitting on the instructions, allen wrench in hand, exasperated but laughing, half-built shelf in background",
+      "unlock_level": 26
+    },
+    {
+      "id": "sasha_friendship_tier2_04",
+      "alt": "At a mountain hut after a long hike, boots off, wool socks, sharing a massive pot of Germknoedel, tired happy expression, fire crackling, steam on the windows",
+      "unlock_level": 29
+    },
+    {
+      "id": "sasha_friendship_tier2_05",
+      "alt": "Editing GoPro footage on his laptop at a cafe, headphones around neck, showing a clip of a kid's first trick landing with barely contained pride, coffee gone cold beside him",
+      "unlock_level": 32
+    },
+    {
+      "id": "sasha_romance_tier2_01",
+      "alt": "On a mountain ridge at sunrise, wind in his hair, ice-blue jacket catching the first light, looking back with an expression that says 'keep up, it's worth it', alpine panorama behind him",
+      "unlock_level": 35
+    },
+    {
+      "id": "sasha_romance_tier2_02",
+      "alt": "Teaching a snowboard move on a gentle slope, patient and focused, demonstrating heel edge with exaggerated gestures, sun behind him creating a halo effect, genuine encouraging smile",
+      "unlock_level": 38
+    },
+    {
+      "id": "sasha_romance_tier2_03",
+      "alt": "Post-climb at an outdoor crag, sitting on a rock with ropes coiled beside him, flannel shirt open over a thermal, sweat-damp hair, looking at the camera with tired satisfaction and a soft unguarded smile",
+      "unlock_level": 41
+    },
+    {
+      "id": "sasha_romance_tier2_04",
+      "alt": "Cooking Kaiserschmarrn in his small apartment kitchen, flour on his cheek, Avalanche watching hopefully from the floor, warm overhead light, concentrating on flipping the pancake with competitive intensity",
+      "unlock_level": 44
+    },
+    {
+      "id": "sasha_romance_tier2_05",
+      "alt": "Lying in the grass on an alpine meadow in summer, arms behind his head, wildflowers around him, mountain peaks in the distance, eyes half-closed in the sun, completely relaxed for once",
+      "unlock_level": 47
+    },
+    {
+      "id": "sasha_friendship_tier3_01",
+      "alt": "Watching Lukas compete on a livestream, alone on his couch, Avalanche pressed against his side, face caught between pride and something harder to name, blue screen glow",
+      "unlock_level": 50
+    },
+    {
+      "id": "sasha_friendship_tier3_02",
+      "alt": "Night hike with headlamps, standing on a snowy ridge under a sky full of stars, arms spread wide, laughing at the absurdity and beauty of it all, breath clouding the frozen air",
+      "unlock_level": 53
+    },
+    {
+      "id": "sasha_friendship_tier3_03",
+      "alt": "In his apartment showing his secret guitar practice, playing terribly with complete commitment, making a face at a wrong chord, Avalanche howling along, genuine embarrassed laughter",
+      "unlock_level": 56
+    },
+    {
+      "id": "sasha_friendship_tier3_04",
+      "alt": "Standing at the top of a via ferrata route together, harnesses and helmets, exhausted and exhilarated, arm around a friend's shoulder, Dolomites panorama behind them, conquered something together",
+      "unlock_level": 59
+    },
+    {
+      "id": "sasha_friendship_tier3_05",
+      "alt": "Late night in a quiet Innsbruck bar, two beers and spent pretzels, leaning back in his chair with the expression of someone who just said something real and is waiting to see if it lands",
+      "unlock_level": 62
+    },
+    {
+      "id": "sasha_romance_tier3_01",
+      "alt": "At Lukas's snowboard competition, leaning on the barrier, emotions visible — pride and pain and love all at once, orange scarf, snow falling, focused entirely on the run",
+      "unlock_level": 65
+    },
+    {
+      "id": "sasha_romance_tier3_02",
+      "alt": "Late night in his apartment, soft lamp light, sitting on the floor with guitar across his lap, trying a chord with adorable concentration, Avalanche judging from the couch, competition board on the wall behind",
+      "unlock_level": 68
+    },
+    {
+      "id": "sasha_romance_tier3_03",
+      "alt": "Standing in the snow after dark, looking up at stars, breath clouding the air, expression open and unguarded in a way he never is during the day, mountain silhouettes framing the sky",
+      "unlock_level": 71
+    },
+    {
+      "id": "sasha_romance_tier3_04",
+      "alt": "Sitting on the tailgate of a van at a climbing crag, golden hour, sharing food from a camp stove, legs dangling, looking at the viewer with a soft expression that says more than his words usually do",
+      "unlock_level": 74
+    },
+    {
+      "id": "sasha_romance_tier3_05",
+      "alt": "Slow morning in bed, cream sheets, morning light through frost-patterned windows, propped on one elbow, hair messy, sleepy genuine smile, Avalanche asleep at the foot of the bed",
+      "unlock_level": 77
+    },
+    {
+      "id": "sasha_friendship_tier4_01",
+      "alt": "His student winning a youth competition, Sasha in the crowd losing his mind with joy, fist in the air, tears on his face, pure unfiltered pride",
+      "unlock_level": 80
+    },
+    {
+      "id": "sasha_friendship_tier4_02",
+      "alt": "Visiting his mother's house, sitting at the kitchen table where he grew up, childhood trophy shelf behind him, her cooking on the stove, peaceful nostalgic expression",
+      "unlock_level": 83
+    },
+    {
+      "id": "sasha_friendship_tier4_03",
+      "alt": "Standing in the parking lot in Laax where it all ended, hands in jacket pockets, looking at the halfpipe in the distance, finally facing it with something like peace, snow falling",
+      "unlock_level": 86
+    },
+    {
+      "id": "sasha_friendship_tier4_04",
+      "alt": "Teaching Lukas's coaching technique, both brothers on the slope, Sasha demonstrating to Lukas how to guide a kid's stance, passing down what he knows, golden afternoon light",
+      "unlock_level": 89
+    },
+    {
+      "id": "sasha_friendship_tier4_05",
+      "alt": "Sitting on the floor of his apartment surrounded by old competition gear and photos, finally sorting through it all, Avalanche in his lap, half-smiling at a memory, making peace with the past",
+      "unlock_level": 92
+    },
+    {
+      "id": "sasha_romance_tier4_01",
+      "alt": "On the podium not as an athlete but watching his student win a youth competition, tears he's not hiding, fist clenched in pure joy, crowd blurred behind him",
+      "unlock_level": 95
+    },
+    {
+      "id": "sasha_romance_tier4_02",
+      "alt": "Sitting in his car in a parking lot at dusk, hands on the steering wheel, the specific quiet of someone processing something real, snow on the windshield, raw honest expression",
+      "unlock_level": 98
+    },
+    {
+      "id": "sasha_romance_tier4_03",
+      "alt": "At his mother's kitchen table in the family home, Kaiserschmarrn between them, her hand on his, both smiling, childhood photos on the wall behind, warm domestic light",
+      "unlock_level": 101
+    },
+    {
+      "id": "sasha_romance_tier4_04",
+      "alt": "Forehead resting against the viewer's perspective on a quiet mountain morning, eyes closed, hand reaching forward, snow falling gently, the expression of someone letting themselves be held for once",
+      "unlock_level": 104
+    },
+    {
+      "id": "sasha_romance_tier4_05",
+      "alt": "Taking down the old competition snowboard from the wall, not with sadness but with peace, morning light catching dust motes, Avalanche watching, a man making room for what comes next",
+      "unlock_level": 107
+    },
+    {
+      "id": "sasha_new_01",
+      "alt": "Crouched at the base of a limestone wall in the Zillertal, chalk-dusted fingers tracing a hold he's about to attempt, climbing pants and a faded performance fleece half-unzipped in the afternoon sun — he's talking through the route quietly to himself, brow furrowed in concentration, carabiner clinking against his harness as he shifts his weight.",
+      "unlock_level": 110
+    },
+    {
+      "id": "sasha_new_02",
+      "alt": "Sitting cross-legged on his apartment floor at some unreasonable hour, acoustic guitar in his lap and a crumpled chord chart beside him, one of Avalanche's stolen socks inexplicably nearby — he's squinting at his own fingers with the same stubborn focus he gives a 7a crux, the city lights of Innsbruck glowing faint through the window behind him.",
+      "unlock_level": 113
+    },
+    {
+      "id": "sasha_new_03",
+      "alt": "On the Nordkette snowfield at golden hour, board strapped to his back and goggles pushed to his forehead, laughing with his head thrown back at something one of his kids just did — the tan line from his goggles perfectly visible, sandy hair wrecked by wind, looking entirely like a man who is exactly where he's supposed to be.",
+      "unlock_level": 116
+    },
+    {
+      "id": "sasha_new_04",
+      "alt": "At a worn kitchen table with a bowl of Kaiserschmarrn dusted in powdered sugar, elbows on the table, blue-green eyes warm and unhurried — he's mid-story, one hand gesturing, the other wrapped around a mug of properly made hot chocolate, the kind of easy Sunday morning that makes the small apartment feel enormous.",
+      "unlock_level": 119
+    },
+    {
+      "id": "sasha_new_05",
+      "alt": "Walking a trail above Innsbruck at dusk, Avalanche lunging chaotically at the end of a taut leash while Sasha holds his ground with the resigned patience of a man who has lost this argument before — trail runners muddy, watch catching the last light, laughing at the dog with his whole face while carrying on a full, earnest sentence of German that Avalanche answers with a howl.",
+      "unlock_level": 122
     }
-  }
+  ]
 }
