@@ -368,7 +368,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .modal-overlay.show { display: flex; }
   .modal { background: #1a1a2e; border-radius: 12px; padding: 24px; max-width: 400px; width: 90%; border: 1px solid #333; }
   .modal h3 { margin-bottom: 16px; }
-  .modal .role-list { display: flex; flex-direction: column; gap: 8px; }
+  .modal .role-list { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow-y: auto; }
   .modal .role-option { padding: 10px 16px; background: #0d0d14; border: 1px solid #333; border-radius: 8px; cursor: pointer; font-size: 14px; }
   .modal .role-option:hover { border-color: #A78BFA; background: rgba(167,139,250,0.1); }
   .modal .cancel { margin-top: 12px; padding: 8px 16px; background: none; border: 1px solid #555; color: #888; border-radius: 8px; cursor: pointer; width: 100%; }
@@ -690,7 +690,7 @@ function renderGallery() {
 function onDragStart(e, path, tier, idx) {
   dragData = { path, tier, idx };
   e.target.closest('.image-card').classList.add('dragging');
-  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.effectAllowed = 'copyMove';
 }
 function onDragEnd(e) {
   e.target.closest('.image-card')?.classList.remove('dragging');
@@ -842,15 +842,43 @@ function openAssignModal(path, tier, idx) {
   const modal = document.getElementById('modal');
   const list = document.getElementById('roleList');
   const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary', 'event_secret_unlock', 'event_music_access'];
-  list.innerHTML = roles.map(r => `
+  let html = roles.map(r => `
     <div class="role-option" onclick="assignSpecial('${r}')">${r.replace(/_/g, ' ')}</div>
   `).join('');
+  if (categories.length > 0) {
+    html += `<div style="border-top:1px solid #333; margin:12px 0 8px; padding-top:8px; font-size:12px; color:#666; text-transform:uppercase; letter-spacing:1px">Category image</div>`;
+    html += categories.map(c => `
+      <div class="role-option" onclick="assignCategoryFromModal('${c.id}')">${c.label}</div>
+    `).join('');
+  }
+  list.innerHTML = html;
   modal.classList.add('show');
 }
 
 function closeModal() {
   document.getElementById('modal').classList.remove('show');
   assignTarget = null;
+}
+
+async function assignCategoryFromModal(categoryId) {
+  if (!assignTarget) return;
+  const manifest = manifests[currentChar];
+  const img = manifest[assignTarget.path][assignTarget.tier].images[assignTarget.idx];
+  closeModal();
+  const resp = await fetch('/api/assign-category-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ category_id: categoryId, source: `${currentChar}/images/gallery/${img.id}.jpg` }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast(`Assigned ${img.id} as ${categoryId} category image`);
+    const cat = categories.find(c => c.id === categoryId);
+    if (cat) cat.has_image = true;
+    renderGallery();
+  } else {
+    toast(result.error || 'Failed', true);
+  }
 }
 
 async function assignSpecial(role) {

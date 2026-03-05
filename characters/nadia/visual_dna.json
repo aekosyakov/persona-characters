@@ -1,20 +1,20 @@
 {
   "name": "Nadia",
-  "age": 26,
+  "age": 28,
   "noun": "woman",
-  "ethnicity": "Middle Eastern and French mixed heritage",
-  "eyes": "green eyes, fierce and alive",
-  "skin": "medium tan skin, sun-kissed",
+  "ethnicity": "Russian heritage, fair tanned skin",
+  "eyes": "expressive grey-green eyes",
+  "skin": "fair skin with warm tan from travel, light freckles",
   "build": "athletic build, confident body language",
   "defining": "big animated expressions, radiates energy",
   "color_primary": "orange",
   "color_secondary": "forest green",
   "hair_variants": [
-    "auburn red-brown long hair flowing wildly in the wind",
-    "auburn red-brown hair tied in a high messy ponytail with loose strands",
-    "auburn red-brown hair in a fishtail braid falling over one shoulder",
-    "auburn red-brown hair with a bandana headband pushing it back, wild and free",
-    "auburn red-brown wavy hair half-up with a claw clip, casual and windswept"
+    "dark brown wavy long hair flowing wildly in the wind",
+    "dark brown wavy hair tied in a high messy ponytail with loose strands",
+    "dark brown wavy hair in a fishtail braid falling over one shoulder",
+    "dark brown wavy hair with a bandana headband pushing it back, wild and free",
+    "dark brown wavy wavy hair half-up with a claw clip, casual and windswept"
   ],
   "outfit_variants": [
     "leather utility jacket over a casual tank top, layered bracelets from travels",
@@ -30,18 +30,18 @@
   ],
   "scene_variants": [
     {
-      "setting": "Lisbon rooftop cafe at golden hour, ocean visible in the distance",
-      "pose": "sitting at a weathered table, leather journal open, Turkish coffee in hand, wind catching her hair, looking up from writing with a warm smile",
-      "bg": "terracotta rooftops stretching to the ocean, azulejo tiles on the wall, bougainvillea climbing the railing, golden warm light",
+      "setting": "Amsterdam canal-side cafe at golden hour, canal houses in the distance",
+      "pose": "sitting at a weathered table, leather journal open, coffee in hand, wind catching her hair, looking up from writing with a warm smile",
+      "bg": "canal house rooftops, bicycles on the bridge, climbing ivy, golden warm light",
       "mood": "warm, nostalgic, alive",
-      "palette": "warm orange and golden sunset, terracotta and white, deep blue ocean in the distance"
+      "palette": "warm orange and golden sunset, brick red and cream, canal reflections in the distance"
     },
     {
-      "setting": "bustling Middle Eastern spice market at midday",
+      "setting": "bustling Amsterdam street market at midday",
       "pose": "walking through the market with camera in hand, press badge visible, looking back over her shoulder with an inviting grin, Ghost the husky trotting beside her",
-      "bg": "colorful spice pyramids in saffron and paprika, hanging lanterns, vendor stalls with textiles, dappled sunlight through fabric awnings",
+      "bg": "colorful flower stalls and cheese wheels, bunting overhead, vendor displays, dappled sunlight through market awnings",
       "mood": "adventurous, sensory, vibrant",
-      "palette": "rich saffron, deep paprika red, warm gold, colorful textiles, bright natural light"
+      "palette": "warm gold, bright flowers, earthy oranges, colorful market life, bright natural light"
     },
     {
       "setting": "quiet train compartment at dusk, countryside blurring past",

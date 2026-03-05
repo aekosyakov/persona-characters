@@ -11,6 +11,7 @@ import {
 } from "../_shared/chat_core.ts";
 import {
   sendTelegramMessage,
+  sendTelegramPhoto,
   sendTelegramTypingAction,
   verifyTelegramWebhook,
   answerCallbackQuery,
@@ -345,6 +346,19 @@ async function handleMessage(msg: TelegramMessage): Promise<void> {
         .eq("platform", "telegram")
         .eq("platform_user_id", telegramUserId);
       return;
+    }
+
+    // Send generated selfie photo if present
+    if (result.imageGenerating && result.imagePromise) {
+      try {
+        await sendTelegramTypingAction(chatId);
+        const imageResult = await result.imagePromise;
+        if (imageResult?.imageUrl) {
+          await sendTelegramPhoto(chatId, imageResult.imageUrl);
+        }
+      } catch (imgErr) {
+        console.error("[Telegram] Image generation failed:", imgErr);
+      }
     }
 
     // Level-up notification

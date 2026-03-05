@@ -119,7 +119,6 @@ Deno.serve(async (req: Request) => {
       .select("level")
       .eq("user_id", user.id)
       .eq("character_id", characterId)
-      .eq("is_active", true)
       .maybeSingle();
 
     if ((relLevel?.level ?? 1) < diaryUnlockLevel) {
@@ -175,7 +174,6 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryU
       profiles!inner(subscription_tier, display_name),
       conversations!inner(id, message_count)
     `)
-    .eq("is_active", true)
     .gte("level", diaryUnlockLevel)
     .or(`last_diary_at.is.null,last_diary_at.lt.${threeDaysAgo}`);
 
@@ -418,8 +416,7 @@ Do NOT use quotation marks around the entry.`;
     .from("relationship_levels")
     .update({ last_diary_at: new Date().toISOString() })
     .eq("user_id", userId)
-    .eq("character_id", characterId)
-    .eq("is_active", true);
+    .eq("character_id", characterId);
 
   console.log(`Generated diary entry for ${userId}/${characterId}: day ${dayNumber}`);
 

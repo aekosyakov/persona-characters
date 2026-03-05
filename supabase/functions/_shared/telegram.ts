@@ -99,6 +99,51 @@ export async function sendTelegramMessage(
 }
 
 // ---------------------------------------------------------------------------
+// 1b. sendTelegramPhoto
+// ---------------------------------------------------------------------------
+
+/**
+ * Send a photo via Telegram Bot API using a URL.
+ * Returns true on success, false on failure (logs errors internally).
+ */
+export async function sendTelegramPhoto(
+  chatId: number | string,
+  photoUrl: string,
+  caption?: string,
+): Promise<boolean> {
+  const token = getBotToken();
+  if (!token) return false;
+
+  try {
+    const body: Record<string, unknown> = {
+      chat_id: chatId,
+      photo: photoUrl,
+    };
+
+    if (caption) {
+      body.caption = caption;
+    }
+
+    const res = await fetch(apiUrl(token, "sendPhoto"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+
+    if (!res.ok) {
+      const resText = await res.text();
+      console.error(`${LOG_TAG} sendPhoto failed (${res.status}):`, resText);
+      return false;
+    }
+
+    return true;
+  } catch (e) {
+    console.error(`${LOG_TAG} sendPhoto error:`, e);
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 2. sendTelegramTypingAction
 // ---------------------------------------------------------------------------
 

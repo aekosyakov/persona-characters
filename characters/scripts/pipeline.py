@@ -402,6 +402,12 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
         for pet_img in sorted(pet_dir.glob("*.jpg")):
             uploads.append((pet_img, "character-images", f"{cid}/pet/{pet_img.name}"))
 
+    # Shared category images (uploaded once, idempotent)
+    category_dir = CHARACTERS_DIR / "_shared" / "images" / "categories"
+    if category_dir.exists():
+        for cat_img in sorted(category_dir.glob("*.jpg")):
+            uploads.append((cat_img, "character-images", f"_shared/categories/{cat_img.name}"))
+
     # character-gallery bucket (private)
     gallery_dir = char_dir / "gallery"
     if gallery_dir.exists():

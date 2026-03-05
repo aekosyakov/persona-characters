@@ -306,12 +306,14 @@ ${conversationContext}`;
 Generate 3 conversation hints AND 1 quest.
 
 HINT RULES:
-- Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
+- Each hint has a "label" (short 2-5 word display label), "message" (the EXACT text the user would type — first person, casual, like a real text message), "topic" (single keyword for dedup)
+- The "message" must be written as if the USER is typing it. First person, casual, natural. NEVER write messages in third person or as instructions. The user IS the sender.
+- BAD message examples: "Ask ${character.name} about her morning painting routine", "Inquire about their latest project", "Tell ${character.name} about your day"
+- GOOD message examples: "Hey, did you paint anything cool this morning?", "How's that project going?", "My day was kinda wild, wanna hear about it?"
 - Priority: conversation follow-ups > memory gaps > ${character.name}'s specific world (${character.occupation ?? "their life"}) > general small talk
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
 - Every hint MUST reference a specific fact from the character knowledge above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
-- Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
 - Vary topics across hints
 - Write in English
@@ -355,12 +357,14 @@ Return JSON:
 Generate 3 conversation hints only. No quest.
 
 HINT RULES:
-- Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
+- Each hint has a "label" (short 2-5 word display label), "message" (the EXACT text the user would type — first person, casual, like a real text message), "topic" (single keyword for dedup)
+- The "message" must be written as if the USER is typing it. First person, casual, natural. NEVER write messages in third person or as instructions. The user IS the sender.
+- BAD message examples: "Ask ${character.name} about her morning painting routine", "Inquire about their latest project", "Tell ${character.name} about your day"
+- GOOD message examples: "Hey, did you paint anything cool this morning?", "How's that project going?", "My day was kinda wild, wanna hear about it?"
 - Priority: conversation follow-ups > memory gaps > ${character.name}'s specific world (${character.occupation ?? "their life"}) > general small talk
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
 - Every hint MUST reference a specific fact from the character knowledge above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
-- Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
 - Vary topics across hints
 - Write in English
@@ -377,12 +381,14 @@ Generate 3 NEW conversation hints based on the latest conversation direction.
 ${activeQuest ? "Also check if the active quest has been completed." : ""}
 
 HINT RULES:
-- Each hint has a "label" (2-5 words), "message" (1-2 casual sentences the user would send), "topic" (single keyword for dedup)
+- Each hint has a "label" (short 2-5 word display label), "message" (the EXACT text the user would type — first person, casual, like a real text message), "topic" (single keyword for dedup)
+- The "message" must be written as if the USER is typing it. First person, casual, natural. NEVER write messages in third person or as instructions. The user IS the sender.
+- BAD message examples: "Ask ${character.name} about her morning painting routine", "Inquire about their latest project", "Tell ${character.name} about your day"
+- GOOD message examples: "Hey, did you paint anything cool this morning?", "How's that project going?", "My day was kinda wild, wanna hear about it?"
 - Base hints on what was JUST discussed — follow-up angles, unexplored tangents related to ${character.name}'s world
 - Topic guidance for level ${currentLevel}: ${topicGuidance}
 - Every hint MUST reference a specific fact from the character knowledge above — not generic topics
 - Messages should sound like a real person texting — casual, warm, natural
-- Messages are FROM the user TO ${character.name}
 - Do NOT use emojis in messages
 - Vary topics across hints
 - Write in English

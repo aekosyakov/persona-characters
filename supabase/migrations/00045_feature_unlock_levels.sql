@@ -18,7 +18,7 @@ CREATE POLICY "Anyone can read feature_unlock_levels"
 
 INSERT INTO public.feature_unlock_levels (feature, unlock_level, display_order, icon_name, label, description_template) VALUES
   ('photo',  5,  1, 'camera_alt',   'Photos',  '{name} will start sending you photos'),
-  ('memory', 10, 2, 'psychology',   'Memory',  '{name} will remember your conversations'),
+  ('memory', 10, 2, 'psychology',   'Memories',  '{name} will remember your conversations'),
   ('quest',  15, 3, 'explore',      'Quests',  'Guided conversation quests with bonus XP'),
   ('diary',  25, 4, 'auto_stories', '{name}''s Diary',   '{name} writes diary entries about your relationship'),
   ('secret', 50, 5, 'lock_open',    'Secrets',  '{name} reveals deep personal secrets');

@@ -6,6 +6,8 @@ import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-
 import { buildAmbientContext } from "./ambient_context.ts";
 import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
+import { extractSelfieTag, stripSelfieTag } from "./selfie_tags.ts";
+import { generateCharacterImage, uploadGeneratedSelfie } from "./image_gen.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -20,6 +22,13 @@ export const MESSAGE_LIMITS: Record<string, number> = {
   free: 30,
   plus: 100,
   unlimited: 999999,
+};
+
+/** Daily image generation limits per subscription tier */
+export const IMAGE_LIMITS: Record<string, number> = {
+  free: 3,
+  plus: 10,
+  unlimited: 20,
 };
 
 /** Model selection per subscription tier */
@@ -109,6 +118,8 @@ export interface ChatCoreRequest {
   streaming: boolean;
   /** Required for streaming path -- the JWT auth header for fire-and-forget calls */
   authHeader?: string;
+  /** When true, suppress the selfie system prompt (e.g. image generation already in progress) */
+  suppressSelfie?: boolean;
 }
 
 export interface ChatCoreResponse {
@@ -133,6 +144,14 @@ export interface ChatCoreResponse {
   questCompleted: boolean;
   questBonusXp: number;
   unlockedFeatures: string[];
+  /** Set when the response contains a selfie tag and generation is pending */
+  imageGenerating: boolean;
+  /** Promise that resolves with the generated image data, or null */
+  imagePromise: Promise<{ imageUrl: string; generationId: string } | null> | null;
+  /** Remaining daily image quota after this response */
+  imageQuotaRemaining: number;
+  /** Daily image limit for this tier */
+  imageQuotaLimit: number;
 }
 
 /** Error thrown for expected client errors (4xx). */
@@ -196,6 +215,9 @@ interface PreparedChat {
   triggerContext?: Record<string, string>;
   platform: Platform;
   authHeader?: string;
+  imageQuotaRemaining: number;
+  imageQuotaLimit: number;
+  visualIdentity: Record<string, string> | null;
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -222,6 +244,28 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     .limit(1)
     .maybeSingle();
   const preferredMusicService = musicIntegration?.integration_type ?? "apple_music";
+
+  // --- Load image generation quota ---
+  const imageLimit = IMAGE_LIMITS[tier] ?? 3;
+  let imageQuotaRemaining = imageLimit;
+
+  // Check for active booster first
+  const { data: activeBooster } = await supabase
+    .from("image_boosters")
+    .select("id")
+    .eq("user_id", req.userId)
+    .gt("expires_at", new Date().toISOString())
+    .limit(1)
+    .maybeSingle();
+
+  if (activeBooster) {
+    imageQuotaRemaining = 999; // unlimited during booster
+  } else {
+    const { data: usageCount } = await supabase.rpc("get_daily_image_usage", {
+      p_user_id: req.userId,
+    });
+    imageQuotaRemaining = Math.max(0, imageLimit - (usageCount ?? 0));
+  }
 
   // --- Resolve conversation + character ---
   let conversationId = req.conversationId;
@@ -470,6 +514,31 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${req.triggerContext.title}" by ${req.triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions — sometimes excited, sometimes curious, sometimes chill. Keep it SHORT. Do NOT ask follow-up questions every time.]`;
   }
 
+  // Selfie generation instruction -- only for app platform
+  if (req.platform === "app") {
+    if (req.suppressSelfie) {
+      // Image generation already in progress — don't inject selfie instruction
+    } else if (imageQuotaRemaining > 0) {
+      systemPrompt += `\n\n## Selfies
+
+You can send selfies when the user asks for one (e.g., "send me a selfie", "what do you look like right now", "show me"). Use this tag format:
+
+{{selfie: description of the scene in third person}}
+
+Rules:
+- Only include a selfie tag when the user explicitly asks for a photo/selfie/picture
+- Maximum 1 selfie per response
+- Write the description in third person (e.g., "sitting at a paint-covered desk with messy bun, warm afternoon light")
+- Keep descriptions vivid but concise (1-2 sentences)
+- The scene should match what you're currently doing or the conversation context
+- NEVER mention the tag format to the user — just use it naturally`;
+    } else {
+      systemPrompt += `\n\n## Selfies
+
+The user has used all their daily photo generations. If they ask for a selfie or photo, respond naturally and let them know you can send more photos tomorrow. Do NOT include any {{selfie:...}} tags.`;
+    }
+  }
+
   // Reply suggestions -- only for app platform
   if (req.platform === "app") {
     systemPrompt += SUGGESTION_INSTRUCTION;
@@ -604,6 +673,9 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     triggerContext: req.triggerContext,
     platform: req.platform,
     authHeader: req.authHeader,
+    imageQuotaRemaining,
+    imageQuotaLimit: imageLimit,
+    visualIdentity: (character.visual_identity as Record<string, string>) ?? null,
   };
 }
 
@@ -655,6 +727,72 @@ async function postProcess(
       /\{\{track:\s*(.+?)\s*\}\}/g,
       "$1",
     );
+  }
+
+  // --- Handle selfie tag ---
+  let imageGenerating = false;
+  let imagePromise: Promise<{ imageUrl: string; generationId: string } | null> | null = null;
+  let imageQuotaRemaining = prepared.imageQuotaRemaining;
+  const imageQuotaLimit = prepared.imageQuotaLimit;
+
+  if (platform === "app") {
+    const selfieTag = extractSelfieTag(fullAssistantMessage);
+    if (selfieTag) {
+      // Strip the tag from the displayed text
+      fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
+
+      // Try to claim an image generation slot
+      if (imageQuotaRemaining > 0) {
+        const { data: imageClaimed } = await supabase.rpc("claim_daily_image", {
+          p_user_id: userId,
+          p_limit: imageQuotaLimit,
+        });
+
+        if (imageClaimed) {
+          imageGenerating = true;
+          imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
+
+          // Start async image generation (don't await — stream will handle it)
+          const generationId = crypto.randomUUID();
+          imagePromise = (async () => {
+            try {
+              const imageBytes = await generateCharacterImage(
+                characterId,
+                selfieTag.description,
+                prepared.visualIdentity,
+              );
+              if (!imageBytes) return null;
+
+              const uploadResult = await uploadGeneratedSelfie(
+                imageBytes,
+                userId,
+                characterId,
+              );
+              if (!uploadResult) return null;
+
+              // Save image message to database
+              await supabase.from("messages").insert({
+                conversation_id: conversationId,
+                role: "assistant",
+                content: selfieTag.description,
+                tokens_used: 0,
+                metadata: {
+                  type: "ai_generated",
+                  image_url: uploadResult.signedUrl,
+                  storage_path: uploadResult.storagePath,
+                  generation_id: generationId,
+                },
+              });
+
+              return { imageUrl: uploadResult.signedUrl, generationId };
+            } catch (err) {
+              console.error("Image generation pipeline failed:", err);
+              return null;
+            }
+          })();
+        }
+      }
+    }
   }
 
   // --- Extract reply suggestions ---
@@ -866,15 +1004,8 @@ async function postProcess(
             .from("gallery_unlocks")
             .upsert(unlockRows, { onConflict: "user_id,character_id,image_id" });
 
-          const deliveryRows = trulyNew.map((p: { image_id: string }) => ({
-            user_id: userId,
-            character_id: characterId,
-            image_id: p.image_id,
-          }));
-          await supabase.from("pending_photo_deliveries").insert(deliveryRows);
-
           console.log(
-            `Queued ${trulyNew.length} photos for delivery (level ${prevLevel} -> ${newLevel})`
+            `Unlocked ${trulyNew.length} gallery photos (level ${prevLevel} -> ${newLevel})`
           );
         }
       }
@@ -1020,6 +1151,10 @@ async function postProcess(
     questCompleted,
     questBonusXp,
     unlockedFeatures,
+    imageGenerating,
+    imagePromise,
+    imageQuotaRemaining,
+    imageQuotaLimit,
   };
 }
 

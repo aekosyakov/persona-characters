@@ -26,6 +26,7 @@ interface ChatRequest {
   image_url?: string;
   trigger?: string;
   trigger_context?: Record<string, string>;
+  suppress_selfie?: boolean;
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -67,6 +68,7 @@ Deno.serve(async (req: Request) => {
       image_url: imageUrl,
       trigger,
       trigger_context: triggerContext,
+      suppress_selfie: suppressSelfie,
     } = (await req.json()) as ChatRequest;
 
     if ((!content || content.trim().length === 0) && !imageUrl && !trigger) {
@@ -89,6 +91,7 @@ Deno.serve(async (req: Request) => {
       platform: "app",
       streaming: true,
       authHeader,
+      suppressSelfie: suppressSelfie ?? false,
     });
 
     // --- 4. Build SSE response stream ---
@@ -167,9 +170,50 @@ Deno.serve(async (req: Request) => {
                 unlocked_features: result.unlockedFeatures.length > 0 ? result.unlockedFeatures : undefined,
                 processed_text: result.processedText,
                 suggestions: result.suggestions.length > 0 ? result.suggestions : undefined,
+                // Image generation fields
+                image_generating: result.imageGenerating || undefined,
+                image_quota_remaining: result.imageQuotaRemaining,
+                image_quota_limit: result.imageQuotaLimit,
               })}\n\n`
             )
           );
+
+          // If image generation is pending, keep the stream open
+          if (result.imageGenerating && result.imagePromise) {
+            try {
+              const imageResult = await result.imagePromise;
+              if (imageResult) {
+                controller.enqueue(
+                  encoder.encode(
+                    `data: ${JSON.stringify({
+                      type: "image_ready",
+                      image_url: imageResult.imageUrl,
+                      generation_id: imageResult.generationId,
+                    })}\n\n`
+                  )
+                );
+              } else {
+                controller.enqueue(
+                  encoder.encode(
+                    `data: ${JSON.stringify({
+                      type: "image_error",
+                      error: "Image generation failed",
+                    })}\n\n`
+                  )
+                );
+              }
+            } catch (imgErr) {
+              console.error("Image generation error:", imgErr);
+              controller.enqueue(
+                encoder.encode(
+                  `data: ${JSON.stringify({
+                    type: "image_error",
+                    error: "Image generation failed",
+                  })}\n\n`
+                )
+              );
+            }
+          }
 
           controller.close();
         } catch (err) {

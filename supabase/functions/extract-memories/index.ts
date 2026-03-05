@@ -150,7 +150,6 @@ Deno.serve(async (req: Request) => {
       .select("mode")
       .eq("user_id", user_id)
       .eq("character_id", character_id)
-      .eq("is_active", true)
       .maybeSingle();
 
     const relationshipMode = (relationship?.mode as string) ?? "friend";

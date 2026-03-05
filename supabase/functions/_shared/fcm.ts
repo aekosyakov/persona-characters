@@ -181,7 +181,6 @@ export async function sendPush(payload: PushPayload): Promise<boolean> {
               payload: {
                 aps: {
                   sound: "default",
-                  badge: 1,
                   "mutable-content": 1,
                 },
               },
