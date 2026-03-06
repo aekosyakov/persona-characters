@@ -5,7 +5,7 @@
  * Primary Companion = Integration Narrator:
  * - If Primary is set: only Primary sends proactive messages
  * - If no Primary (exploration phase): last_active_character_id is used
- * - Rate limits: 2/day, 8/week, 1 per integration type/day
+ * - Rate limits: 3/day (3 slots), 25/week, 1 per integration type/day
  * - Dedup: same data_key = 12h cooldown
  * - Quiet hours: 23:00-08:00 user local time
  */
@@ -53,15 +53,15 @@ export async function resolveProactive(
     return { characterId, allowed: false, reason: "quiet_hours" };
   }
 
-  // 4. Check daily rate limit (max 2/day)
+  // 4. Check daily rate limit (max 3/day — morning, evening, night slots)
   const todayCount = await getDayCount(supabase, userId);
-  if (todayCount >= 2) {
+  if (todayCount >= 3) {
     return { characterId, allowed: false, reason: "daily_limit" };
   }
 
-  // 5. Check weekly rate limit (max 8/week)
+  // 5. Check weekly rate limit (max 25/week)
   const weekCount = await getWeekCount(supabase, userId);
-  if (weekCount >= 8) {
+  if (weekCount >= 25) {
     return { characterId, allowed: false, reason: "weekly_limit" };
   }
 
