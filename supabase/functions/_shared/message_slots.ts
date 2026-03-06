@@ -152,7 +152,7 @@ function resolveMorning(day: number, ctx: SlotContext): SlotContent | null {
       slotId: "morning",
       integrationType: "spontaneous",
       maxWords: 20,
-      hint: `Good morning. Continue naturally from your last conversation with ${ctx.userName}. ${ctx.recentTopics}`,
+      hint: `Good morning. Reference your recent conversation with ${ctx.userName} — but don't repeat it or re-suggest plans that already happened. ${ctx.recentTopics}`,
     };
   }
 
@@ -199,7 +199,7 @@ function resolveEvening(day: number, ctx: SlotContext): SlotContent | null {
       slotId: "evening",
       integrationType: "spontaneous",
       maxWords: 20,
-      hint: `Evening check-in with ${ctx.userName}. Follow up on earlier topics naturally. ${ctx.recentTopics}`,
+      hint: `Evening check-in with ${ctx.userName}. Follow up on what you talked about earlier — ask how it went, don't re-propose the same thing. ${ctx.recentTopics}`,
     };
   }
 
@@ -247,7 +247,7 @@ function resolveNight(ctx: SlotContext): SlotContent | null {
       slotId: "night",
       integrationType: "spontaneous",
       maxWords: 20,
-      hint: `Late evening for ${ctx.userName}. Send a gentle goodnight thought. ${ctx.recentTopics}`,
+      hint: `Late evening for ${ctx.userName}. Send a gentle goodnight thought reflecting on your conversation today. Do NOT suggest future plans or repeat what you already did — just warmly close the day. ${ctx.recentTopics}`,
     };
   }
 

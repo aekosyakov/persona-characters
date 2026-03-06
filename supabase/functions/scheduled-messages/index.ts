@@ -265,18 +265,29 @@ Deno.serve(async (req: Request) => {
           };
         }
 
-        // Get recent conversation topics (last 3 assistant messages)
+        // Get recent conversation topics (last 5 messages, both roles, with context)
         const { data: recentMsgs } = await supabase
           .from("messages")
-          .select("content")
+          .select("role, content, created_at")
           .eq("conversation_id", conv.id)
-          .eq("role", "assistant")
+          .in("role", ["user", "assistant"])
           .order("created_at", { ascending: false })
-          .limit(3);
+          .limit(5);
 
-        const recentTopics = recentMsgs?.length
-          ? "Recent topics: " + recentMsgs.map((m: { content: string }) => m.content.slice(0, 60)).join(" | ")
-          : null;
+        let recentTopics: string | null = null;
+        if (recentMsgs?.length) {
+          const snippets = recentMsgs
+            .reverse()
+            .filter((m: { content: string }) => !m.content.startsWith("http") && m.content.length > 5)
+            .map((m: { role: string; content: string }) => {
+              const who = m.role === "user" ? (profile.display_name ?? "User") : "You";
+              return `${who}: ${m.content.slice(0, 80)}`;
+            })
+            .join(" | ");
+          recentTopics = snippets
+            ? `Earlier today's conversation (already happened, do NOT repeat or re-schedule these plans): ${snippets}`
+            : null;
+        }
 
         const slotCtx: SlotContext = {
           calendar: calCtx,
@@ -549,11 +560,33 @@ async function processReminders(supabase: ReturnType<typeof createClient>): Prom
     for (let i = 1; i < group.length; i++) expireIds.push(group[i].id);
   }
 
-  if (expireIds.length > 0) {
-    await supabase
+  // Expire duplicates AND atomically claim the selected reminders
+  // This prevents race conditions when two cron invocations overlap
+  const allClaimIds = [...reminders.map((r) => r.id), ...expireIds];
+  if (allClaimIds.length > 0) {
+    // Atomically set all to "processing" — only rows still "pending" will update
+    const { data: claimed } = await supabase
       .from("character_memories")
-      .update({ reminder_status: "expired" })
-      .in("id", expireIds);
+      .update({ reminder_status: "processing" })
+      .in("id", allClaimIds)
+      .eq("reminder_status", "pending")
+      .select("id");
+
+    const claimedIds = new Set((claimed ?? []).map((r: { id: string }) => r.id));
+
+    // If we didn't claim a reminder, another invocation got it first — skip
+    const claimedReminders = reminders.filter((r) => claimedIds.has(r.id));
+    reminders.length = 0;
+    reminders.push(...claimedReminders);
+
+    // Expire the duplicates we claimed
+    if (expireIds.length > 0) {
+      await supabase
+        .from("character_memories")
+        .update({ reminder_status: "expired" })
+        .in("id", expireIds)
+        .eq("reminder_status", "processing");
+    }
   }
 
   let sent = 0;
@@ -687,6 +720,11 @@ Message:`;
       sent++;
     } catch (err) {
       console.error(`Reminder error ${reminder.id}:`, err);
+      // Revert to pending so next invocation can retry
+      await supabase.from("character_memories")
+        .update({ reminder_status: "pending" })
+        .eq("id", reminder.id)
+        .eq("reminder_status", "processing");
     }
   }
 
