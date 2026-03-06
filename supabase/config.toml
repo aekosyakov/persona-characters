@@ -397,6 +397,15 @@ verify_jwt = false
 [functions.health-check]
 verify_jwt = false
 
+[functions.google-oauth-callback]
+verify_jwt = false
+
+[functions.resolve-steam-id]
+verify_jwt = false
+
+[functions.tvmaze-watchlist]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 

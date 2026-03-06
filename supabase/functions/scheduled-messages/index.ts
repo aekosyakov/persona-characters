@@ -7,6 +7,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildAmbientContext } from "../_shared/ambient_context.ts";
 import { buildUserContext } from "../_shared/user_context.ts";
 import { sendPush } from "../_shared/fcm.ts";
+import { resolveProactive, logProactiveMessage } from "../_shared/proactive_resolver.ts";
+import { getCalendarContext } from "../_shared/google_calendar.ts";
+import { getTvContext } from "../_shared/tvmaze_context.ts";
+import { detectTriggers, type IntegrationTrigger } from "../_shared/integration_triggers.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -23,6 +27,21 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+/** Get current local hour (0-23) for a timezone string */
+function getLocalHour(timezone: string | null): number {
+  try {
+    const tz = timezone || "UTC";
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz,
+      hour: "numeric",
+      hour12: false,
+    });
+    return parseInt(formatter.format(new Date()), 10);
+  } catch {
+    return 12; // safe default
+  }
+}
 
 /** Determine time_of_day bucket from a timezone string */
 function getTimeOfDay(timezone: string | null): "morning" | "afternoon" | "evening" {
@@ -214,9 +233,40 @@ Deno.serve(async (req: Request) => {
     let sent = 0;
     let errors = 0;
     let remindersSent = 0;
+    let skippedProactive = 0;
 
     // --- 2. Process each eligible pair ---
+    // Group pairs by user_id so we can route through Primary Companion
+    const pairsByUser = new Map<string, EligiblePair[]>();
     for (const pair of pairs) {
+      const existing = pairsByUser.get(pair.user_id) ?? [];
+      existing.push(pair);
+      pairsByUser.set(pair.user_id, existing);
+    }
+
+    // For each user, resolve which character should send (Primary or last_active)
+    // then only process that character's pair
+    const filteredPairs: EligiblePair[] = [];
+    for (const [userId, userPairs] of pairsByUser) {
+      const decision = await resolveProactive(supabase, userId, "spontaneous");
+      if (!decision.allowed) {
+        skippedProactive += userPairs.length;
+        console.log(`Proactive blocked for user ${userId}: ${decision.reason}`);
+        continue;
+      }
+
+      // Find the pair matching the resolved character
+      const targetPair = userPairs.find((p) => p.character_id === decision.characterId);
+      if (targetPair) {
+        filteredPairs.push(targetPair);
+      } else {
+        // Resolved character has no eligible pair (e.g. conversation too recent)
+        skippedProactive += userPairs.length;
+        console.log(`No eligible pair for resolved character ${decision.characterId} (user ${userId})`);
+      }
+    }
+
+    for (const pair of filteredPairs) {
       try {
         processed++;
 
@@ -295,15 +345,70 @@ Deno.serve(async (req: Request) => {
         const userCtx = await buildUserContext(supabase, pair.user_id);
         const userName = pair.display_name ?? "friend";
 
+        // --- Detect integration triggers (Priority 2-5) ---
+        const localHour = getLocalHour(pair.timezone);
+        let calCtx = null;
+        let tvCtx = null;
+        let musicData = null;
+
+        try {
+          const { data: integrations } = await supabase
+            .from("user_integrations")
+            .select("integration_type, context_data, updated_at")
+            .eq("user_id", pair.user_id)
+            .eq("enabled", true);
+
+          if (integrations) {
+            // Fetch calendar & TV contexts in parallel
+            const calRow = integrations.find((r: { integration_type: string }) => r.integration_type === "google_calendar");
+            const tvRow = integrations.find((r: { integration_type: string }) => r.integration_type === "tvmaze");
+            const musicRow = integrations.find((r: { integration_type: string }) =>
+              r.integration_type === "apple_music" || r.integration_type === "spotify"
+            );
+
+            const [calResult, tvResult] = await Promise.all([
+              calRow ? getCalendarContext(supabase, pair.user_id) : Promise.resolve(null),
+              tvRow ? getTvContext(supabase, pair.user_id) : Promise.resolve(null),
+            ]);
+            calCtx = calResult;
+            tvCtx = tvResult;
+
+            if (musicRow) {
+              const cd = musicRow.context_data as Record<string, unknown>;
+              musicData = {
+                now_playing: cd.now_playing as { title: string; artist: string } | undefined,
+                is_playing: cd.is_playing as boolean | undefined,
+                synced_at: cd.synced_at as string | undefined,
+              };
+            }
+          }
+        } catch (triggerErr) {
+          console.error(`Trigger detection error for ${pair.user_id}:`, triggerErr);
+        }
+
+        const triggers = detectTriggers({ calendar: calCtx, tv: tvCtx, music: musicData, localHour });
+        const activeTrigger: IntegrationTrigger | null = triggers.length > 0 ? triggers[0] : null;
+
+        if (activeTrigger) {
+          console.log(`Trigger detected for ${pair.user_id}: ${activeTrigger.type} (priority ${activeTrigger.priority})`);
+        }
+
+        // Build prompt — trigger-aware or generic spontaneous
+        const triggerBlock = activeTrigger
+          ? `\nINTEGRATION TRIGGER (priority ${activeTrigger.priority}):\n${activeTrigger.hint}\nUse this as your main reason to text. Don't report it — NOTICE it like a close friend.\n`
+          : "";
+
         const prompt = `You are ${character.name}. Personality:
 ${charContext}
 
 It's ${timeOfDay} for ${userName}.
-${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}
+${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}${triggerBlock}
 Write ONE short spontaneous text message to ${userName}. Like you just thought of them and texted.
 Rules:
 - Maximum 15 words. Be brief like a real text message.
 - Sound natural, casual, warm. Like texting a close friend.
+- NEVER make summaries or briefings. NEVER start with "I see..." or "I noticed..."
+- You NOTICE things. You don't REPORT things.
 - If you know something about them, reference it naturally.
 - You may reference your surroundings (weather, time) if it fits.
 - Max 1 emoji (optional). No quotation marks.
@@ -361,6 +466,7 @@ Message:`;
           metadata: {
             type: "spontaneous",
             source: messageType,
+            ...(activeTrigger ? { trigger: activeTrigger.type, trigger_priority: activeTrigger.priority } : {}),
           },
         });
 
@@ -385,7 +491,7 @@ Message:`;
           console.error(`Conversation update error for ${pair.conversation_id}:`, convUpdateError);
         }
 
-        // --- 6. Log to scheduled_message_log ---
+        // --- 6. Log to scheduled_message_log + proactive_message_log ---
         await supabase.from("scheduled_message_log").insert({
           user_id: pair.user_id,
           character_id: pair.character_id,
@@ -395,6 +501,15 @@ Message:`;
           photo_id: null,
           push_sent: false,
         });
+
+        // Log for proactive rate limiting (Primary Companion system)
+        await logProactiveMessage(
+          supabase,
+          pair.user_id,
+          pair.character_id,
+          activeTrigger?.type ?? "spontaneous",
+          activeTrigger?.dataKey ?? null,
+        );
 
         // --- 7. Push notification ---
         const notifPrefs = pair.notification_preferences ?? {};
@@ -445,6 +560,7 @@ Message:`;
     }
 
     // --- 8. Process due reminders ---
+    // Only send max 1 reminder per user+character pair per cron run
     const { data: dueReminders, error: reminderError } = await supabase
       .from("character_memories")
       .select(`
@@ -457,15 +573,68 @@ Message:`;
       console.error("Failed to query reminders:", reminderError);
     }
 
-    const reminders = (dueReminders ?? []) as Array<{
+    const allReminders = (dueReminders ?? []) as Array<{
       id: string;
       content: string;
       character_id: string;
       user_id: string;
     }>;
 
+    // Dedup: pick the first (most relevant) reminder per user+character,
+    // expire the rest to prevent duplicate spam
+    const remindersByPair = new Map<string, typeof allReminders>();
+    for (const r of allReminders) {
+      const key = `${r.user_id}:${r.character_id}`;
+      const existing = remindersByPair.get(key) ?? [];
+      existing.push(r);
+      remindersByPair.set(key, existing);
+    }
+
+    const reminders: typeof allReminders = [];
+    const expireIds: string[] = [];
+    for (const [, group] of remindersByPair) {
+      // Keep the last one (longest/most detailed content), expire the rest
+      group.sort((a, b) => b.content.length - a.content.length);
+      reminders.push(group[0]);
+      for (let i = 1; i < group.length; i++) {
+        expireIds.push(group[i].id);
+      }
+    }
+
+    // Batch-expire duplicates
+    if (expireIds.length > 0) {
+      console.log(`Expiring ${expireIds.length} duplicate reminders`);
+      await supabase
+        .from("character_memories")
+        .update({ reminder_status: "expired" })
+        .in("id", expireIds);
+    }
+
     for (const reminder of reminders) {
       try {
+        // Reminders go through the same routing as spontaneous messages:
+        // only primary character, respect quiet hours & daily limits
+        const reminderDecision = await resolveProactive(supabase, reminder.user_id, "reminder");
+        if (!reminderDecision.allowed) {
+          // Don't expire on quiet_hours or daily_limit — retry next cron run
+          if (reminderDecision.reason === "quiet_hours" || reminderDecision.reason === "daily_limit" || reminderDecision.reason === "weekly_limit") {
+            console.log(`Deferring reminder ${reminder.id}: ${reminderDecision.reason}`);
+          } else {
+            console.log(`Skipping reminder ${reminder.id}: ${reminderDecision.reason}`);
+          }
+          continue;
+        }
+
+        // Only primary/last_active character sends reminders
+        if (reminderDecision.characterId && reminder.character_id !== reminderDecision.characterId) {
+          console.log(`Expiring reminder ${reminder.id}: character ${reminder.character_id} is not primary (${reminderDecision.characterId})`);
+          await supabase
+            .from("character_memories")
+            .update({ reminder_status: "expired" })
+            .eq("id", reminder.id);
+          continue;
+        }
+
         // Verify relationship is active
         const { data: rel } = await supabase
           .from("relationship_levels")
@@ -640,6 +809,14 @@ Message:`;
           .update({ reminder_status: "sent" })
           .eq("id", reminder.id);
 
+        // Log for proactive rate limiting
+        await logProactiveMessage(
+          supabase,
+          reminder.user_id,
+          reminder.character_id,
+          "reminder",
+        );
+
         remindersSent++;
       } catch (reminderErr) {
         console.error(`Error processing reminder ${reminder.id}:`, reminderErr);
@@ -651,6 +828,7 @@ Message:`;
       processed,
       sent,
       errors,
+      skipped_proactive: skippedProactive,
       reminders_sent: remindersSent,
       reminders_due: reminders.length,
     };

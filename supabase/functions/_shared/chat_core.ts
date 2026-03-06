@@ -1121,10 +1121,13 @@ async function postProcess(
       ?.filter((f) => newLevel >= f.unlock_level && prevLevel < f.unlock_level)
       .map((f) => f.feature) ?? [];
 
-  // Update last_active_at
+  // Update last_active_at and last_active_character_id (for proactive routing)
   supabase
     .from("profiles")
-    .update({ last_active_at: new Date().toISOString() })
+    .update({
+      last_active_at: new Date().toISOString(),
+      last_active_character_id: characterId,
+    })
     .eq("id", userId)
     .then(() => {})
     .catch((err: Error) => console.error("last_active_at update failed:", err));
