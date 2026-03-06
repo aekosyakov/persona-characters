@@ -368,7 +368,17 @@ Include:
 
 Write naturally, in first person. Use casual language as if writing in a personal journal.
 You may use 1-2 emojis maximum. Do NOT start with "Dear diary" — just write naturally.
-Do NOT use quotation marks around the entry.`;
+Do NOT use quotation marks around the entry.
+${(() => {
+    const userText = recentMessages
+      .filter((m: { role: string }) => m.role === "user")
+      .map((m: { content: string }) => m.content)
+      .join(" ")
+      .slice(0, 300);
+    return /[\u0400-\u04FF]/.test(userText)
+      ? "IMPORTANT: Write the diary entry in Russian — the user communicates in Russian."
+      : userText ? "Write in the same language as the user's messages above." : "";
+  })()}`;
 
   // 9. Call Claude Haiku
   const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {

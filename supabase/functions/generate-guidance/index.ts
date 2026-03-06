@@ -271,6 +271,18 @@ Deno.serve(async (req: Request) => {
             .join("\n")
         : "No conversation yet.";
 
+    // --- 5b. Detect language from user messages ---
+    const userMsgText = recentMessages
+      .filter((m) => m.role === "user")
+      .map((m) => m.content)
+      .join(" ")
+      .slice(0, 300);
+    const languageHint = /[\u0400-\u04FF]/.test(userMsgText)
+      ? "IMPORTANT: Write ALL hints, labels, and quest descriptions in Russian — the user communicates in Russian."
+      : userMsgText
+        ? "Write in the same language as the user's recent messages."
+        : "Write in English.";
+
     // --- 6. Build system prompt ---
     let systemPrompt = `# You are a guidance engine for Persona AI.
 
@@ -316,7 +328,7 @@ HINT RULES:
 - Messages should sound like a real person texting — casual, warm, natural
 - Do NOT use emojis in messages
 - Vary topics across hints
-- Write in English
+- ${languageHint}
 ${currentHintTopics.length > 0 ? `- Avoid these topics (already shown): ${currentHintTopics.join(", ")}` : ""}
 
 QUEST RULES:
@@ -367,7 +379,7 @@ HINT RULES:
 - Messages should sound like a real person texting — casual, warm, natural
 - Do NOT use emojis in messages
 - Vary topics across hints
-- Write in English
+- ${languageHint}
 ${currentHintTopics.length > 0 ? `- Avoid these topics (already shown): ${currentHintTopics.join(", ")}` : ""}
 
 Return JSON:
@@ -391,7 +403,7 @@ HINT RULES:
 - Messages should sound like a real person texting — casual, warm, natural
 - Do NOT use emojis in messages
 - Vary topics across hints
-- Write in English
+- ${languageHint}
 ${currentHintTopics.length > 0 ? `- Avoid these topics (already shown): ${currentHintTopics.join(", ")}` : ""}`;
 
       if (activeQuest) {
