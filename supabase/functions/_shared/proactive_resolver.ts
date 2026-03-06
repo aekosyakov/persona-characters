@@ -5,7 +5,7 @@
  * Primary Companion = Integration Narrator:
  * - If Primary is set: only Primary sends proactive messages
  * - If no Primary (exploration phase): last_active_character_id is used
- * - Rate limits: 3/day (3 slots), 25/week, 1 per integration type/day
+ * - Rate limits: 3/day (3 slots, excludes reminders), 25/week, 1 per integration type/day
  * - Dedup: same data_key = 12h cooldown
  * - Quiet hours: 23:00-08:00 user local time
  */
@@ -25,7 +25,8 @@ export async function resolveProactive(
   supabase: SupabaseClient,
   userId: string,
   integrationType: string,
-  dataKey: string | null = null
+  dataKey: string | null = null,
+  options: { skipTypeLimit?: boolean } = {}
 ): Promise<ProactiveDecision> {
   // 1. Get user profile with primary companion info
   const { data: profile, error: profileError } = await supabase
@@ -80,7 +81,8 @@ export async function resolveProactive(
 
   // 7. Check integration type limit (max 1 per type per day)
   // Achievement exception: bypasses type limit
-  if (integrationType !== "achievement") {
+  // Slot-based messages: skip type limit (slots have their own dedup)
+  if (integrationType !== "achievement" && !options.skipTypeLimit) {
     const typeCount = await getTypeDayCount(supabase, userId, integrationType);
     if (typeCount >= 1) {
       return { characterId, allowed: false, reason: "type_daily_limit" };
@@ -138,6 +140,7 @@ async function getDayCount(
     .from("proactive_message_log")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
+    .neq("integration_type", "reminder")
     .gte("sent_at", today.toISOString());
 
   return count ?? 0;
@@ -153,6 +156,7 @@ async function getWeekCount(
     .from("proactive_message_log")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
+    .neq("integration_type", "reminder")
     .gte("sent_at", weekAgo.toISOString());
 
   return count ?? 0;

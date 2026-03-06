@@ -164,7 +164,7 @@ Deno.serve(async (req: Request) => {
         }
 
         // Resolve primary character through the proactive resolver
-        const decision = await resolveProactive(supabase, userId, "spontaneous");
+        const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true });
         if (!decision.allowed || !decision.characterId) {
           if (decision.reason !== "quiet_hours") {
             // quiet_hours is expected — don't log it
