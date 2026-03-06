@@ -42,14 +42,14 @@ Things that drift: character count, migration count, edge function names, script
 
 ## Project Structure
 
-- `characters/{id}/` — 14 character directories (profile.json, milestones/, v2_data.json, gallery_manifest.json, etc.)
-- `characters/_shared/` — Shared config (categories.json with 4 categories, level_curve.json, etc.)
-- `characters/scripts/` — Python pipeline (pipeline.py, generate_seed_sql.py, seed_gallery_photo_levels.py, fix_gallery_levels.py, gallery_manager.py, etc.)
+- `characters/{id}/` — 24 character directories (profile.json, milestones/, v2_data.json, gallery_manifest.json, etc.)
+- `characters/_shared/` — Shared config (categories.json with 5 vibe categories, level_curve.json, saved_concepts, etc.)
+- `characters/scripts/` — Python pipeline (pipeline.py, generate_seed_sql.py, concept_manager.py, seed_gallery_photo_levels.py, fix_gallery_levels.py, gallery_manager.py, etc.)
 - `scripts/deploy_remote.sh` — Remote deploy script
 - `supabase/seed.sql` — Generated SQL (idempotent upserts)
 - `supabase/seed_gallery_photo_levels.sql` — Generated gallery unlock levels
-- `supabase/migrations/` — 52 SQL migrations
-- `supabase/functions/` — 8 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, health-check, scheduled-messages)
+- `supabase/migrations/` — 71 SQL migrations
+- `supabase/functions/` — 12 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, google-oauth-callback, health-check, messenger-webhook, resolve-steam-id, scheduled-messages, tvmaze-watchlist)
 
 ## Gallery System
 
@@ -65,4 +65,5 @@ Things that drift: character count, migration count, edge function names, script
 - One relationship row per user×character with `mode` column
 - Level never resets on mode switch, shared memory
 - Milestones: `flirt.json` + `friendship.json` per character (no mentor)
-- Categories: arts, adventure, tech, flirt (4 categories)
+- Vibe categories: flirt, deep, warm (assignable); featured, new (automatic/editorial)
+- Old profession categories (arts, adventure, tech) replaced by vibe categories

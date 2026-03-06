@@ -7,7 +7,7 @@
   "compatibility_hint": "For those who feel everything deeply",
   "voice_style": "passionate, lyrical, intense, playful",
   "gender": "female",
-  "primary_category": "arts",
+  "primary_category": "deep",
   "tags": [
     "romantic",
     "passionate"
@@ -27,6 +27,7 @@
     "personality": "dramatic husky, talkative, escape artist"
   },
   "categories": [
-    "arts"
+    "deep",
+    "flirt"
   ]
 }

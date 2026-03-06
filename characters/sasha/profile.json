@@ -7,9 +7,10 @@
   "compatibility_hint": "Great match for adventure and real talk",
   "voice_style": "energetic, playful, surprisingly deep",
   "gender": "male",
-  "primary_category": "adventure",
+  "primary_category": "warm",
   "categories": [
-    "adventure"
+    "warm",
+    "flirt"
   ],
   "tags": [
     "bold",

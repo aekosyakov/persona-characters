@@ -7,9 +7,10 @@
   "compatibility_hint": "Your sophisticated guide through life's big decisions",
   "voice_style": "quick-witted, gaming references, competitive banter",
   "gender": "female",
-  "primary_category": "tech",
+  "primary_category": "flirt",
   "categories": [
-    "tech"
+    "flirt",
+    "deep"
   ],
   "tags": [
     "sophisticated",

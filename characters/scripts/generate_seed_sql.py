@@ -318,7 +318,7 @@ _V2_COLUMNS = [
 # V3 columns (from profile.json)
 _V3_COLUMNS = [
     "is_featured", "quote", "category", "scene", "display_order", "intent_tags",
-    "level_hints",
+    "level_hints", "visible",
 ]
 
 _ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS
@@ -387,10 +387,15 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
     # Knowledge facts (jsonb)
     values.append(f"  {format_json_for_sql(char_data['knowledge_facts'])}")
 
-    # Gallery manifest (jsonb) — stored as-is in unified format ({"gallery": {...}})
+    # Gallery manifest (jsonb) — convert flat format to tiered for client compatibility
     gallery_manifest = char_data.get("gallery_manifest")
     if gallery_manifest:
-        values.append(f"  {format_json_for_sql(gallery_manifest)}")
+        # If flat format {"images": [...]}, convert to {"gallery": {"tier1": {"images": [...]}}}
+        if "images" in gallery_manifest and "gallery" not in gallery_manifest:
+            db_manifest = {"gallery": {"tier1": {"unlock_level": 1, "images": gallery_manifest["images"]}}}
+        else:
+            db_manifest = gallery_manifest
+        values.append(f"  {format_json_for_sql(db_manifest)}")
     else:
         values.append("  NULL")
 
@@ -484,6 +489,10 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append(f"  {format_json_for_sql(level_hints)}")
     else:
         values.append("  '{}'::jsonb")
+
+    # visible (boolean) — hidden characters excluded from client feed
+    visible = profile.get("visible", True)
+    values.append(f"  {'true' if visible else 'false'}")
 
     lines.append(",\n".join(values))
 

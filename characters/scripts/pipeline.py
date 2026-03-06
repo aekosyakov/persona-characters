@@ -208,6 +208,43 @@ def cmd_create(args):
     if not ok:
         print("\nMilestone generation failed (continuing).")
 
+    # Step 2b: Generate level hints
+    run_script("generate_text.py",
+               ["generate-level-hints", "--character", char_id],
+               f"Generating level hints for {args.name}")
+
+    # Step 2c: Generate secrets
+    run_script("generate_text.py",
+               ["generate-secrets", "--character", char_id],
+               f"Generating secrets for {args.name}")
+
+    # Step 2d: Generate gallery manifest (5 initial images)
+    run_script("add_gallery_images.py",
+               ["--count", "5", "--characters", char_id],
+               f"Generating gallery entries for {args.name}")
+
+    # Step 2e: Fix gallery levels
+    run_script("fix_gallery_levels.py", [],
+               f"Fixing gallery levels")
+
+    # Step 2f: Create chat_photos_manifest.json if missing
+    chat_photos_path = CHARACTERS_DIR / char_id / "chat_photos_manifest.json"
+    if not chat_photos_path.exists():
+        chat_photos_path.write_text(json.dumps({
+            "selfie": [{"alt": "casual selfie, warm smile", "style": "natural candid photograph"}],
+            "neutral": [{"alt": "looking at phone, relaxed expression", "style": "natural candid photograph"}],
+        }, indent=2) + "\n")
+        print(f"\n  Created default chat_photos_manifest.json for {args.name}")
+
+    # Step 2g: Add to character_order.json if missing
+    order_path = CHARACTERS_DIR / "_shared" / "character_order.json"
+    if order_path.exists():
+        order = json.loads(order_path.read_text())
+        if char_id not in order:
+            order.append(char_id)
+            order_path.write_text(json.dumps(order, indent=2) + "\n")
+            print(f"\n  Added {char_id} to character_order.json")
+
     # Step 3: Run pipeline phases
     results = {}
 
@@ -286,9 +323,8 @@ def cmd_post_reference(args):
     results["path-avatars"] = run_script("generate_avatars.py", avatar_args,
                                           f"Generating path avatars for {cid}")
 
-    # 2. Gallery images (all paths, all tiers)
-    gallery_args = ["--characters", cid, "--paths", "flirt", "friendship",
-                     "--tiers", "tier1", "tier2", "tier3", "tier4"]
+    # 2. Gallery images
+    gallery_args = ["--characters", cid]
     if args.dry_run:
         gallery_args.append("--dry-run")
     results["gallery"] = run_script("generate_gallery.py", gallery_args,
@@ -316,9 +352,16 @@ def cmd_deploy(args):
     # 1. Regenerate seed.sql
     results["codegen"] = phase_codegen([])
 
-    # 2. Apply seed.sql to Supabase
+    # 2. Apply seed.sql to remote Supabase
     seed_path = PROJECT_ROOT / "supabase" / "seed.sql"
-    if seed_path.exists():
+    deploy_script = PROJECT_ROOT / "scripts" / "deploy_remote.sh"
+    if seed_path.exists() and deploy_script.exists():
+        results["seed-sql"] = run_command(
+            ["bash", str(deploy_script), "--seed-only"],
+            "Deploying seed SQL to remote (deploy_remote.sh --seed-only)"
+        )
+    elif seed_path.exists():
+        print("\n  Warning: deploy_remote.sh not found, falling back to local reset")
         results["seed-sql"] = run_command(
             ["supabase", "db", "reset"],
             "Applying seed SQL (supabase db reset)"
@@ -457,6 +500,230 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
     return success
 
 
+def cmd_hide(args):
+    """Toggle character visibility (hide/show from client feed)."""
+    cid = args.character
+    char_dir = CHARACTERS_DIR / cid
+    profile_path = char_dir / "profile.json"
+
+    if not profile_path.exists():
+        print(f"Error: character '{cid}' not found (no profile.json)")
+        sys.exit(1)
+
+    profile = json.loads(profile_path.read_text())
+    current = profile.get("visible", True)
+    new_value = not current if args.toggle else not args.show
+
+    profile["visible"] = new_value
+    profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+
+    status = "visible" if new_value else "hidden"
+    print(f"Character '{cid}' is now {status}")
+
+    # Regenerate seed.sql
+    phase_codegen([])
+    print(f"seed.sql regenerated. Deploy with: ./scripts/deploy_remote.sh --seed-only")
+
+
+def cmd_list(args):
+    """List all characters with categories, status, and position."""
+    order_path = CHARACTERS_DIR / "_shared" / "character_order.json"
+    order = json.loads(order_path.read_text()) if order_path.exists() else []
+
+    chars = []
+    for entry in sorted(CHARACTERS_DIR.iterdir()):
+        if entry.is_dir() and not entry.name.startswith("_") and entry.name not in ("scripts", "output"):
+            profile_path = entry / "profile.json"
+            if profile_path.exists():
+                profile = json.loads(profile_path.read_text())
+                pos = order.index(entry.name) + 1 if entry.name in order else 0
+                chars.append((pos, entry.name, profile))
+
+    chars.sort(key=lambda x: x[0] if x[0] > 0 else 999)
+
+    # Print table
+    print(f"\n{'#':>3}  {'ID':<14} {'Name':<14} {'Categories':<22} {'Visible':>7}  {'Featured':>8}")
+    print("-" * 80)
+    for pos, cid, profile in chars:
+        cats = ", ".join(profile.get("categories", []))
+        visible = "yes" if profile.get("visible", True) else "HIDDEN"
+        featured = "yes" if profile.get("is_featured", False) else ""
+        name = profile.get("name", cid)
+        print(f"{pos:>3}  {cid:<14} {name:<14} {cats:<22} {visible:>7}  {featured:>8}")
+
+    # Category counts
+    cat_counts = {"flirt": 0, "deep": 0, "warm": 0}
+    for _, _, profile in chars:
+        for c in profile.get("categories", []):
+            if c in cat_counts:
+                cat_counts[c] += 1
+    print(f"\nTotal: {len(chars)} characters")
+    print(f"Flirt: {cat_counts['flirt']}  Deep: {cat_counts['deep']}  Warm: {cat_counts['warm']}")
+
+
+def cmd_set_categories(args):
+    """Assign vibe categories to a character."""
+    cid = args.character
+    profile_path = CHARACTERS_DIR / cid / "profile.json"
+
+    if not profile_path.exists():
+        print(f"Error: character '{cid}' not found")
+        sys.exit(1)
+
+    valid = {"flirt", "deep", "warm"}
+    cats = [c.strip().lower() for c in args.categories]
+    invalid = [c for c in cats if c not in valid]
+    if invalid:
+        print(f"Error: invalid categories: {invalid}. Valid: {sorted(valid)}")
+        sys.exit(1)
+    if len(cats) < 2 or len(cats) > 3:
+        print(f"Error: assign 2-3 categories (got {len(cats)})")
+        sys.exit(1)
+
+    profile = json.loads(profile_path.read_text())
+    old = profile.get("categories", [])
+    profile["categories"] = cats
+    profile["primary_category"] = cats[0]
+    profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+
+    print(f"{cid}: {old} -> {cats}")
+    phase_codegen([])
+    print("seed.sql regenerated.")
+
+
+def cmd_set_featured(args):
+    """Set or clear the Character of the Week / featured status."""
+    cid = args.character
+    profile_path = CHARACTERS_DIR / cid / "profile.json"
+
+    if not profile_path.exists():
+        print(f"Error: character '{cid}' not found")
+        sys.exit(1)
+
+    profile = json.loads(profile_path.read_text())
+
+    if args.clear:
+        profile["is_featured"] = False
+        print(f"{cid}: featured cleared")
+    else:
+        profile["is_featured"] = True
+        print(f"{cid}: set as featured")
+
+    profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+    phase_codegen([])
+    print("seed.sql regenerated.")
+
+
+def cmd_reorder(args):
+    """Reorder characters — move a character to a specific position."""
+    order_path = CHARACTERS_DIR / "_shared" / "character_order.json"
+    if not order_path.exists():
+        print("Error: character_order.json not found")
+        sys.exit(1)
+
+    order = json.loads(order_path.read_text())
+    cid = args.character
+
+    if cid not in order:
+        print(f"Error: '{cid}' not in character_order.json")
+        sys.exit(1)
+
+    pos = args.position - 1  # 1-indexed to 0-indexed
+    if pos < 0 or pos >= len(order):
+        print(f"Error: position must be 1-{len(order)}")
+        sys.exit(1)
+
+    old_pos = order.index(cid)
+    order.remove(cid)
+    order.insert(pos, cid)
+    order_path.write_text(json.dumps(order, indent=2) + "\n")
+
+    print(f"{cid}: position {old_pos + 1} -> {pos + 1}")
+    phase_codegen([])
+    print("seed.sql regenerated.")
+
+
+def cmd_create_drop(args):
+    """Create a character drop — a themed batch of characters."""
+    drop_name = args.name
+    theme = args.theme or ""
+    characters = args.characters
+
+    # Validate all characters exist
+    for cid in characters:
+        if not (CHARACTERS_DIR / cid / "profile.json").exists():
+            print(f"Error: character '{cid}' not found")
+            sys.exit(1)
+
+    # Generate SQL for the drop
+    drop_sql_path = PROJECT_ROOT / "supabase" / "seed_drops.sql"
+
+    sql_lines = [
+        f"-- Drop: {drop_name}",
+        f"INSERT INTO character_drops (name, theme, dropped_at, new_badge_until)",
+        f"VALUES ('{drop_name}', '{theme}', NOW(), NOW() + INTERVAL '14 days')",
+        f"ON CONFLICT DO NOTHING;",
+        "",
+        f"-- Add members to '{drop_name}'",
+    ]
+    for cid in characters:
+        sql_lines.append(
+            f"INSERT INTO character_drop_members (drop_id, character_id) "
+            f"SELECT d.id, '{cid}' FROM character_drops d WHERE d.name = '{drop_name}' "
+            f"ON CONFLICT DO NOTHING;"
+        )
+    sql_lines.append("")
+
+    drop_sql_path.write_text("\n".join(sql_lines) + "\n")
+    print(f"Drop '{drop_name}' ({len(characters)} characters)")
+    print(f"  Theme: {theme}")
+    print(f"  Characters: {', '.join(characters)}")
+    print(f"  SQL written to: {drop_sql_path}")
+    print(f"\nDeploy with: psql $DATABASE_URL -f {drop_sql_path}")
+    print(f"Or use: execute_sql MCP tool to run the SQL directly.")
+
+
+def cmd_delete(args):
+    """Delete a character completely — directory, order list, and optionally remote data."""
+    import shutil
+    cid = args.character
+    char_dir = CHARACTERS_DIR / cid
+
+    if not char_dir.exists():
+        print(f"Error: character directory '{cid}' not found")
+        sys.exit(1)
+
+    print(f"\nDeleting character: {cid}")
+    print(f"  Directory: {char_dir}")
+
+    if not args.yes:
+        confirm = input("  Type 'yes' to confirm deletion: ")
+        if confirm.strip().lower() != "yes":
+            print("  Aborted.")
+            sys.exit(0)
+
+    # Remove from character_order.json
+    order_path = CHARACTERS_DIR / "_shared" / "character_order.json"
+    if order_path.exists():
+        order = json.loads(order_path.read_text())
+        if cid in order:
+            order.remove(cid)
+            order_path.write_text(json.dumps(order, indent=2) + "\n")
+            print(f"  Removed from character_order.json")
+
+    # Delete directory
+    shutil.rmtree(char_dir)
+    print(f"  Deleted directory: {char_dir}")
+
+    # Regenerate seed.sql
+    phase_codegen([])
+    print(f"  seed.sql regenerated (character removed)")
+    print(f"\nDone. Deploy with: ./scripts/deploy_remote.sh --seed-only")
+    if not args.skip_remote:
+        print(f"Note: character data remains in remote DB until next seed deploy.")
+        print(f"      Gallery images remain in Supabase Storage (manual cleanup).")
+
+
 # =============================================================================
 # Helpers
 # =============================================================================
@@ -551,6 +818,44 @@ def build_parser():
     dep.add_argument("--dry-run", action="store_true",
                       help="Preview upload without actually uploading")
 
+    # list
+    lst = sub.add_parser("list", help="List all characters with categories and status")
+
+    # set-categories
+    setcat = sub.add_parser("set-categories", help="Assign vibe categories to a character")
+    setcat.add_argument("--character", required=True, help="Character ID")
+    setcat.add_argument("--categories", nargs="+", required=True,
+                         help="2-3 vibe categories: flirt, deep, warm")
+
+    # set-featured
+    feat = sub.add_parser("set-featured", help="Set/clear Character of the Week")
+    feat.add_argument("--character", required=True, help="Character ID")
+    feat.add_argument("--clear", action="store_true", help="Remove featured status")
+
+    # reorder
+    reord = sub.add_parser("reorder", help="Move character to a specific position")
+    reord.add_argument("--character", required=True, help="Character ID")
+    reord.add_argument("--position", type=int, required=True, help="Target position (1-based)")
+
+    # create-drop
+    drop = sub.add_parser("create-drop", help="Create a character drop (themed batch)")
+    drop.add_argument("--name", required=True, help="Drop name (e.g. 'Midnight Collection')")
+    drop.add_argument("--theme", help="Drop theme description")
+    drop.add_argument("--characters", nargs="+", required=True, help="Character IDs in the drop")
+
+    # hide
+    hide = sub.add_parser("hide", help="Toggle character visibility (hide/show from feed)")
+    hide.add_argument("--character", required=True, help="Character ID")
+    hide.add_argument("--show", action="store_true", help="Make visible (default: hide)")
+    hide.add_argument("--toggle", action="store_true", help="Toggle current state")
+
+    # delete
+    delete = sub.add_parser("delete", help="Delete a character completely")
+    delete.add_argument("--character", required=True, help="Character ID")
+    delete.add_argument("--yes", "-y", action="store_true", help="Skip confirmation")
+    delete.add_argument("--skip-remote", action="store_true",
+                         help="Don't print remote cleanup notes")
+
     return p
 
 
@@ -570,6 +875,20 @@ def main():
         cmd_post_reference(args)
     elif args.command == "deploy":
         cmd_deploy(args)
+    elif args.command == "list":
+        cmd_list(args)
+    elif args.command == "set-categories":
+        cmd_set_categories(args)
+    elif args.command == "set-featured":
+        cmd_set_featured(args)
+    elif args.command == "reorder":
+        cmd_reorder(args)
+    elif args.command == "create-drop":
+        cmd_create_drop(args)
+    elif args.command == "hide":
+        cmd_hide(args)
+    elif args.command == "delete":
+        cmd_delete(args)
 
 
 if __name__ == "__main__":

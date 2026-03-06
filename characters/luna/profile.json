@@ -7,7 +7,7 @@
   "compatibility_hint": "For curious minds who wonder about everything",
   "voice_style": "curious, warm, gently nerdy, wonder-struck",
   "gender": "female",
-  "primary_category": "tech",
+  "primary_category": "deep",
   "tags": [
     "philosophical",
     "analytical"
@@ -27,6 +27,7 @@
     "personality": "fluffy lionhead, friendly, dramatic grooming rituals"
   },
   "categories": [
-    "tech"
+    "deep",
+    "warm"
   ]
 }

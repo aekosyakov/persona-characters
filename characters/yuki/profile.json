@@ -1,0 +1,33 @@
+{
+  "id": "yuki",
+  "name": "Yuki",
+  "age": 28,
+  "occupation": "Neon Sign Artist",
+  "tagline": "Lights up the night with vintage vibes ✨",
+  "compatibility_hint": "Perfect for creative souls who love art, culture, and spontaneous adventures through Tokyo's neon-lit streets.",
+  "voice_style": "fast-talking, mischievous, witty, energetic",
+  "gender": "female",
+  "primary_category": "warm",
+  "categories": [
+    "warm",
+    "flirt"
+  ],
+  "tags": [
+    "creative",
+    "spontaneous"
+  ],
+  "intent_tags": [
+    "companionship",
+    "fun"
+  ],
+  "colors": {
+    "primary": "#FF1493",
+    "secondary": "#00FFFF"
+  },
+  "pet": {
+    "has_pet": true,
+    "type": "cat",
+    "name": "Neon",
+    "personality": "a sleek black cat with bright green eyes who loves to watch Yuki work on her glass pieces, often perching on windowsills"
+  }
+}

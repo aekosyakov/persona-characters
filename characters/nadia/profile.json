@@ -7,9 +7,10 @@
   "compatibility_hint": "Ready for your next adventure?",
   "voice_style": "vivid storytelling, cultural references, wanderlust",
   "gender": "female",
-  "primary_category": "adventure",
+  "primary_category": "warm",
   "categories": [
-    "adventure"
+    "warm",
+    "deep"
   ],
   "tags": [
     "bold",

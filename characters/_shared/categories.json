@@ -1,68 +1,66 @@
 {
   "categories": [
     {
-      "id": "arts",
-      "label": "Arts",
-      "icon": "palette_rounded",
-      "description": "Artists, musicians, photographers",
+      "id": "featured",
+      "label": "Featured",
+      "icon": "auto_awesome_rounded",
+      "subtitle": "Editorial picks",
+      "description": "Curated rotation, best for new users",
       "tile_gradient": [
-        "#4A1942",
-        "#6B2D5B"
-      ],
-      "parent_tags": [
-        "creative",
-        "passionate",
-        "philosophical"
+        "#B8860B",
+        "#DAA520"
       ]
     },
     {
-      "id": "adventure",
-      "label": "Adventure",
-      "icon": "bolt_rounded",
-      "description": "Travelers, athletes, action",
+      "id": "new",
+      "label": "New",
+      "icon": "fiber_new_rounded",
+      "subtitle": "Just added",
+      "description": "Latest drops, fresh faces",
       "tile_gradient": [
-        "#1B3A1B",
-        "#2D5F2D"
-      ],
-      "parent_tags": [
-        "bold",
-        "spontaneous",
-        "confident"
-      ]
-    },
-    {
-      "id": "tech",
-      "label": "Tech",
-      "icon": "psychology_rounded",
-      "description": "Developers, architects, medics",
-      "tile_gradient": [
-        "#2A1B5E",
-        "#3D2B8E"
-      ],
-      "parent_tags": [
-        "analytical",
-        "sophisticated",
-        "wise"
+        "#1B5E20",
+        "#388E3C"
       ]
     },
     {
       "id": "flirt",
       "label": "Flirt",
       "icon": "favorite_rounded",
-      "description": "The ones you came here for",
+      "subtitle": "Sparks & chemistry",
+      "description": "Romance, tension, magnetic personalities",
       "tile_gradient": [
         "#6B1B3A",
         "#8E2D5E"
-      ],
-      "parent_tags": [
-        "romantic",
-        "flirty",
-        "caring"
+      ]
+    },
+    {
+      "id": "deep",
+      "label": "Deep",
+      "icon": "nights_stay_rounded",
+      "subtitle": "Late night conversations",
+      "description": "Philosophy, emotions, meaning, introspection",
+      "tile_gradient": [
+        "#1A237E",
+        "#283593"
+      ]
+    },
+    {
+      "id": "warm",
+      "label": "Warm",
+      "icon": "wb_sunny_rounded",
+      "subtitle": "Feel-good vibes",
+      "description": "Friendship, support, comfort, easy-going",
+      "tile_gradient": [
+        "#E65100",
+        "#F57C00"
       ]
     }
   ],
-  "cross_category_tags": [
-    "sophisticated",
-    "confident"
-  ]
+  "rules": {
+    "max_per_character": 3,
+    "min_per_character": 2,
+    "featured_is_editorial": true,
+    "new_is_automatic": true,
+    "assignable": ["flirt", "deep", "warm"]
+  }
 }

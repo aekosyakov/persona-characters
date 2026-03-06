@@ -7,9 +7,10 @@
   "compatibility_hint": "Great match for deep conversations",
   "voice_style": "warm, artistic, gently philosophical",
   "gender": "female",
-  "primary_category": "arts",
+  "primary_category": "deep",
   "categories": [
-    "arts"
+    "deep",
+    "warm"
   ],
   "tags": [
     "romantic",
