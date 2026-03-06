@@ -163,25 +163,45 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryU
   // Find eligible pairs:
   // - Premium users
   // - last_diary_at IS NULL OR last_diary_at < now() - 3 days
-  // - Relationship level >= 5
+  // - Relationship level >= diaryUnlockLevel
   // - Conversation has >= 10 messages
+  //
+  // NOTE: relationship_levels has no FK to profiles or conversations,
+  // so we query them separately instead of using PostgREST joins.
   const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
 
+  // Step 1: Get premium user IDs
+  const { data: premiumProfiles, error: profileError } = await supabase
+    .from("profiles")
+    .select("id, display_name, subscription_tier")
+    .in("subscription_tier", ["plus", "unlimited"]);
+
+  if (profileError || !premiumProfiles || premiumProfiles.length === 0) {
+    console.log("No premium users found:", profileError);
+    return new Response(
+      JSON.stringify({ processed: 0, generated: 0, errors: 0 }),
+      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
+
+  const premiumUserIds = premiumProfiles.map((p: { id: string }) => p.id);
+  const profileMap = new Map(
+    premiumProfiles.map((p: { id: string; display_name: string | null }) => [p.id, p.display_name ?? "friend"])
+  );
+
+  // Step 2: Get eligible relationship_levels for premium users
   const { data: relationships, error: relError } = await supabase
     .from("relationship_levels")
-    .select(`
-      user_id, character_id, level,
-      profiles!inner(subscription_tier, display_name),
-      conversations!inner(id, message_count)
-    `)
+    .select("user_id, character_id, level")
+    .in("user_id", premiumUserIds)
     .gte("level", diaryUnlockLevel)
     .or(`last_diary_at.is.null,last_diary_at.lt.${threeDaysAgo}`);
 
-  if (relError || !relationships) {
-    console.error("Failed to query eligible pairs:", relError);
+  if (relError || !relationships || relationships.length === 0) {
+    console.log("No eligible relationships:", relError);
     return new Response(
-      JSON.stringify({ error: "Failed to query eligible pairs", details: relError }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({ processed: 0, generated: 0, errors: 0 }),
+      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
 
@@ -190,15 +210,15 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryU
   let errors = 0;
 
   for (const row of relationships) {
-    const profile = row.profiles as Record<string, unknown>;
-    const conv = row.conversations as Record<string, unknown>;
+    // Step 3: Check conversation exists with enough messages
+    const { data: conv } = await supabase
+      .from("conversations")
+      .select("id, message_count")
+      .eq("user_id", row.user_id)
+      .eq("character_id", row.character_id)
+      .maybeSingle();
 
-    // Must be premium
-    const tier = (profile.subscription_tier as string) ?? "free";
-    if (tier !== "plus" && tier !== "unlimited") continue;
-
-    // Must have at least 10 messages
-    if ((conv.message_count as number) < 10) continue;
+    if (!conv || (conv.message_count ?? 0) < 10) continue;
 
     processed++;
 
@@ -207,7 +227,7 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryU
         supabase,
         row.user_id,
         row.character_id,
-        (profile.display_name as string) ?? "friend",
+        profileMap.get(row.user_id) ?? "friend",
       );
 
       if (entry) {
