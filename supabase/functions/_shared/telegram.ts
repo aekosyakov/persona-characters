@@ -59,8 +59,9 @@ export async function sendTelegramMessage(
   chatId: number | string,
   text: string,
   options?: SendMessageOptions,
+  botToken?: string,
 ): Promise<boolean> {
-  const token = getBotToken();
+  const token = botToken ?? getBotToken();
   if (!token) return false;
 
   try {
@@ -110,8 +111,9 @@ export async function sendTelegramPhoto(
   chatId: number | string,
   photoUrl: string,
   caption?: string,
+  botToken?: string,
 ): Promise<boolean> {
-  const token = getBotToken();
+  const token = botToken ?? getBotToken();
   if (!token) return false;
 
   try {
@@ -154,8 +156,9 @@ export async function sendTelegramPhoto(
  */
 export async function sendTelegramTypingAction(
   chatId: number | string,
+  botToken?: string,
 ): Promise<boolean> {
-  const token = getBotToken();
+  const token = botToken ?? getBotToken();
   if (!token) return false;
 
   try {
@@ -221,8 +224,9 @@ export function verifyTelegramWebhook(
 export async function answerCallbackQuery(
   queryId: string,
   text?: string,
+  botToken?: string,
 ): Promise<boolean> {
-  const token = getBotToken();
+  const token = botToken ?? getBotToken();
   if (!token) return false;
 
   try {
@@ -267,8 +271,9 @@ export async function editMessageText(
   messageId: number,
   text: string,
   replyMarkup?: InlineKeyboardMarkup,
+  botToken?: string,
 ): Promise<boolean> {
-  const token = getBotToken();
+  const token = botToken ?? getBotToken();
   if (!token) return false;
 
   try {
