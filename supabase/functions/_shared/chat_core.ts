@@ -444,6 +444,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     origin_city?: string;
     languages?: string[];
     profession?: string;
+    local_holidays?: Array<{ month: number; day: number; name: string; endDay?: number }>;
   } | null;
   if (canon) {
     systemPrompt += `\n\n## Canon Facts (NEVER contradict these)\n- You live in: ${canon.current_city}\n- Originally from: ${canon.origin_city ?? ""}\n- Languages: ${(canon.languages ?? []).join(", ")}\n- Profession: ${canon.profession ?? character.occupation}`;

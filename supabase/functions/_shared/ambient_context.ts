@@ -7,7 +7,7 @@
 // If the key is missing, everything still works — weather data is simply omitted.
 
 // ---------------------------------------------------------------------------
-// 1a. Character city/timezone mapping
+// 1a. Character location (resolved from DB canon data)
 // ---------------------------------------------------------------------------
 
 export interface CharacterLocation {
@@ -18,38 +18,38 @@ export interface CharacterLocation {
   lon: number;
 }
 
-export const CHARACTER_LOCATIONS: Record<string, CharacterLocation> = {
-  sofia:  { city: "Lisbon",      country: "Portugal",  timezone: "Europe/Lisbon",    lat: 38.72, lon: -9.14 },
-  maya:   { city: "Kyoto",       country: "Japan",     timezone: "Asia/Tokyo",       lat: 35.01, lon: 135.77 },
-  lena:   { city: "Berlin",      country: "Germany",   timezone: "Europe/Berlin",    lat: 52.52, lon: 13.41 },
-  nadia:  { city: "Amsterdam",   country: "Netherlands", timezone: "Europe/Amsterdam", lat: 52.37, lon: 4.90 },
-  marcus: { city: "New Orleans", country: "USA",       timezone: "America/Chicago",  lat: 29.95, lon: -90.07 },
-  kai:    { city: "Vancouver",   country: "Canada",    timezone: "America/Vancouver", lat: 49.28, lon: -123.12 },
-};
+export interface Holiday {
+  month: number;
+  day: number;
+  name: string;
+  endDay?: number; // for multi-day holidays
+}
 
-/** Optional canon data from DB — overrides CHARACTER_LOCATIONS when provided. */
+/** Canon data from DB — the sole source of character location info. */
 export interface CanonLocation {
   current_city: string;
   timezone: string;
-  lat: number;
-  lon: number;
+  lat?: number;
+  lon?: number;
+  country?: string;
+  local_holidays?: Holiday[];
 }
 
-/** Resolve a CharacterLocation from canon data or hardcoded fallback. */
-function resolveLocation(
+/** Resolve a CharacterLocation from canon data. Returns null if canon is missing. */
+export function resolveLocation(
   characterId: string,
-  canon?: CanonLocation,
-): CharacterLocation | undefined {
-  if (canon) {
+  canonData?: CanonLocation | null,
+): CharacterLocation | null {
+  if (canonData?.current_city && canonData?.timezone) {
     return {
-      city: canon.current_city,
-      country: "",
-      timezone: canon.timezone,
-      lat: canon.lat,
-      lon: canon.lon,
+      city: canonData.current_city,
+      country: canonData.country ?? "",
+      timezone: canonData.timezone,
+      lat: canonData.lat ?? 0,
+      lon: canonData.lon ?? 0,
     };
   }
-  return CHARACTER_LOCATIONS[characterId];
+  return null; // No location available — skip ambient context
 }
 
 // ---------------------------------------------------------------------------
@@ -74,8 +74,8 @@ export async function getWeather(
   characterId: string,
   coords?: { lat: number; lon: number },
 ): Promise<WeatherData | null> {
-  const lat = coords?.lat ?? CHARACTER_LOCATIONS[characterId]?.lat;
-  const lon = coords?.lon ?? CHARACTER_LOCATIONS[characterId]?.lon;
+  const lat = coords?.lat;
+  const lon = coords?.lon;
   if (lat == null || lon == null) return null;
 
   const apiKey = Deno.env.get("OPENWEATHER_API_KEY");
@@ -171,13 +171,6 @@ function getSeason(month: number): string {
 // Holiday data
 // ---------------------------------------------------------------------------
 
-interface Holiday {
-  month: number;
-  day: number;
-  name: string;
-  endDay?: number; // for multi-day holidays
-}
-
 const INTERNATIONAL_HOLIDAYS: Holiday[] = [
   { month: 1,  day: 1,  name: "New Year's Day" },
   { month: 2,  day: 14, name: "Valentine's Day" },
@@ -187,45 +180,14 @@ const INTERNATIONAL_HOLIDAYS: Holiday[] = [
   { month: 12, day: 31, name: "New Year's Eve" },
 ];
 
-const LOCAL_HOLIDAYS: Record<string, Holiday[]> = {
-  sofia: [
-    { month: 6, day: 10, name: "Dia de Portugal" },
-    { month: 6, day: 13, name: "Santo Antonio (Lisbon Festival)" },
-    { month: 4, day: 25, name: "Freedom Day (Portugal)" },
-  ],
-  maya: [
-    { month: 8, day: 13, name: "Obon", endDay: 15 },
-    { month: 7, day: 7,  name: "Tanabata" },
-    { month: 1, day: 1,  name: "Shogatsu (Japanese New Year)" },
-    { month: 3, day: 3,  name: "Hina Matsuri (Girls' Day)" },
-  ],
-  lena: [
-    { month: 10, day: 3, name: "German Unity Day" },
-    { month: 11, day: 9, name: "Fall of the Berlin Wall Anniversary" },
-  ],
-  nadia: [
-    { month: 7,  day: 30, name: "Throne Day (Morocco)" },
-    { month: 11, day: 18, name: "Independence Day (Morocco)" },
-  ],
-  marcus: [
-    { month: 2, day: 25, name: "Mardi Gras season" },
-    { month: 7, day: 4,  name: "Independence Day" },
-    { month: 4, day: 30, name: "International Jazz Day" },
-  ],
-  kai: [
-    { month: 7, day: 1, name: "Canada Day" },
-    { month: 10, day: 14, name: "Thanksgiving (Canada)" },
-  ],
-};
-
 /**
  * Find the nearest upcoming holiday within 7 days.
  * Returns a formatted string like "Valentine's Day (Feb 14)" or null.
  */
-function getNearestHoliday(characterId: string, month: number, day: number): string | null {
+function getNearestHoliday(localHolidays: Holiday[], month: number, day: number): string | null {
   const allHolidays = [
     ...INTERNATIONAL_HOLIDAYS,
-    ...(LOCAL_HOLIDAYS[characterId] ?? []),
+    ...localHolidays,
   ];
 
   let nearest: { name: string; month: number; day: number; daysAway: number } | null = null;
@@ -257,10 +219,10 @@ function getNearestHoliday(characterId: string, month: number, day: number): str
 }
 
 export function getCalendarContext(
-  characterId: string,
   timezone?: string,
+  localHolidays?: Holiday[],
 ): CalendarContext {
-  const tz = timezone ?? CHARACTER_LOCATIONS[characterId]?.timezone;
+  const tz = timezone;
   if (!tz) {
     // Fallback to UTC
     const now = new Date();
@@ -280,7 +242,7 @@ export function getCalendarContext(
     timeOfDay: getTimeOfDayFromHour(hour),
     season: getSeason(month),
     date: `${MONTH_NAMES[month - 1]} ${day}`,
-    nearestHoliday: getNearestHoliday(characterId, month, day),
+    nearestHoliday: getNearestHoliday(localHolidays ?? [], month, day),
   };
 }
 
@@ -290,12 +252,12 @@ export function getCalendarContext(
 
 export async function buildAmbientContext(
   characterId: string,
-  canon?: CanonLocation,
+  canon?: CanonLocation | null,
 ): Promise<string> {
   const location = resolveLocation(characterId, canon);
   if (!location) return "";
 
-  const calendar = getCalendarContext(characterId, location.timezone);
+  const calendar = getCalendarContext(location.timezone, canon?.local_holidays);
   const weather = await getWeather(characterId, { lat: location.lat, lon: location.lon });
 
   let ctx = `[Context: It's ${calendar.dayOfWeek} ${calendar.timeOfDay} in ${location.city}.`;
@@ -321,12 +283,12 @@ export async function buildAmbientContext(
 
 export async function buildCharacterStatus(
   characterId: string,
-  canon?: CanonLocation,
+  canon?: CanonLocation | null,
 ): Promise<string> {
   const location = resolveLocation(characterId, canon);
   if (!location) return "";
 
-  const calendar = getCalendarContext(characterId, location.timezone);
+  const calendar = getCalendarContext(location.timezone, canon?.local_holidays);
   const weather = await getWeather(characterId, { lat: location.lat, lon: location.lon });
 
   if (weather) {

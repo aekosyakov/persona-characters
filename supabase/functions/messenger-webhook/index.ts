@@ -84,28 +84,23 @@ interface TelegramCallbackQuery {
 }
 
 // ---------------------------------------------------------------------------
-// Character emoji map (best-effort, falls back to generic)
+// Character emoji (fetched from DB, cached for function lifetime)
 // ---------------------------------------------------------------------------
 
-const CHARACTER_EMOJI: Record<string, string> = {
-  lena: "\u26A1",          // ⚡
-  marcus: "\uD83C\uDFB7", // 🎷
-  aria: "\uD83C\uDFBB",   // 🎻
-  kai: "\uD83C\uDF0A",    // 🌊
-  sofia: "\uD83C\uDFA8",  // 🎨
-  maya: "\uD83C\uDF38",   // 🌸
-  nadia: "\uD83C\uDCDA",  // 🌍
-  leo: "\uD83D\uDD25",    // 🔥
-  luna: "\uD83D\uDD2D",   // 🔭
-  priya: "\uD83D\uDC9A",  // 💚
-  raven: "\uD83E\uDD85",  // 🦅
-  ren: "\uD83D\uDCF7",    // 📷
-  sasha: "\uD83C\uDFD4",  // 🏔
-  victor: "\uD83C\uDFDB", // 🏛
-};
+const emojiCache = new Map<string, string>();
 
-function charEmoji(id: string): string {
-  return CHARACTER_EMOJI[id] ?? "\uD83D\uDDE3\uFE0F"; // 🗣️
+async function getCharacterEmoji(supabase: ReturnType<typeof createClient>, characterId: string): Promise<string> {
+  if (emojiCache.has(characterId)) return emojiCache.get(characterId)!;
+
+  const { data } = await supabase
+    .from("characters")
+    .select("emoji")
+    .eq("id", characterId)
+    .single();
+
+  const emoji = data?.emoji ?? "\uD83D\uDDE3\uFE0F"; // 🗣️ fallback
+  emojiCache.set(characterId, emoji);
+  return emoji;
 }
 
 // ---------------------------------------------------------------------------
@@ -674,7 +669,7 @@ async function handleCallbackQuery(query: TelegramCallbackQuery): Promise<void> 
       .single();
 
     const charName = char?.name ?? characterId;
-    const emoji = charEmoji(characterId);
+    const emoji = await getCharacterEmoji(supabase, characterId);
 
     await answerCallbackQuery(query.id, `Switched to ${charName}`);
 
@@ -920,8 +915,9 @@ async function showCharacterPicker(
     const buttons: InlineKeyboardButton[][] = [];
     let row: InlineKeyboardButton[] = [];
     for (const char of allChars) {
+      const emoji = await getCharacterEmoji(supabase, char.id);
       row.push({
-        text: `${char.name} ${charEmoji(char.id)}`,
+        text: `${char.name} ${emoji}`,
         callback_data: `switch:${char.id}`,
       });
       if (row.length === 2) {
@@ -951,8 +947,9 @@ async function showCharacterPicker(
   let row: InlineKeyboardButton[] = [];
   for (const rel of relationships) {
     const name = charNameMap.get(rel.character_id) ?? rel.character_id;
+    const emoji = await getCharacterEmoji(supabase, rel.character_id);
     row.push({
-      text: `${name} ${charEmoji(rel.character_id)} Lv${rel.level}`,
+      text: `${name} ${emoji} Lv${rel.level}`,
       callback_data: `switch:${rel.character_id}`,
     });
     if (row.length === 2) {

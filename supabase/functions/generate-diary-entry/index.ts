@@ -263,7 +263,7 @@ async function generateDiaryEntry(
   // 1. Load character info
   const { data: character } = await supabase
     .from("characters")
-    .select("name, system_prompt")
+    .select("name, system_prompt, canon")
     .eq("id", characterId)
     .single();
 
@@ -322,7 +322,8 @@ async function generateDiaryEntry(
     .limit(3);
 
   // 7. Get ambient context
-  const ambientCtx = await buildAmbientContext(characterId);
+  const canon = (character as any).canon as { current_city: string; timezone: string } | null;
+  const ambientCtx = await buildAmbientContext(characterId, canon ?? undefined);
 
   // 8. Build prompt
   const charContext = (character.system_prompt ?? "").slice(0, 800);
