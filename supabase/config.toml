@@ -406,6 +406,9 @@ verify_jwt = false
 [functions.tvmaze-watchlist]
 verify_jwt = false
 
+[functions.consolidate-memories]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
