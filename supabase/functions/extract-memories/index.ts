@@ -339,11 +339,64 @@ Respond ONLY with a valid JSON object in this exact format (no markdown, no expl
       return true;
     });
 
+    // --- 9b. Semantic dedup verification via Claude Haiku ---
+    // Catches synonymous duplicates that word-overlap misses (different words, same meaning)
+    let verifiedMemories = newMemories;
+    if (newMemories.length > 0 && (existingMemories ?? []).length > 0) {
+      try {
+        const dedupPrompt = `You are a deduplication filter. Compare each NEW memory candidate against the EXISTING memories list. Return ONLY the candidates that are genuinely novel — remove any that express the same information, topic, or sentiment as an existing memory, even if worded differently.
+
+EXISTING MEMORIES:
+${(existingMemories ?? []).map((m: { content: string }) => `- ${m.content}`).join("\n")}
+
+NEW CANDIDATES:
+${newMemories.map((m, i) => `${i}: [${m.memory_type}] ${m.content}`).join("\n")}
+
+Return a JSON array of the indices (0-based) of candidates that are TRULY NEW and not duplicates. If all are duplicates, return [].
+Example: [0, 2] means keep candidates 0 and 2, discard the rest.
+
+Respond ONLY with a JSON array of integers, nothing else.`;
+
+        const dedupResponse = await fetch(
+          "https://api.anthropic.com/v1/messages",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": ANTHROPIC_API_KEY,
+              "anthropic-version": "2023-06-01",
+            },
+            body: JSON.stringify({
+              model: "claude-haiku-4-5-20251001",
+              max_tokens: 256,
+              messages: [{ role: "user", content: dedupPrompt }],
+            }),
+          }
+        );
+
+        if (dedupResponse.ok) {
+          const dedupResult = await dedupResponse.json();
+          const dedupText = dedupResult.content?.[0]?.text ?? "[]";
+          const cleaned = dedupText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+          const keepIndices: number[] = JSON.parse(cleaned);
+          if (Array.isArray(keepIndices)) {
+            verifiedMemories = keepIndices
+              .filter(i => i >= 0 && i < newMemories.length)
+              .map(i => newMemories[i]);
+            console.log(`Dedup verification: ${newMemories.length} candidates → ${verifiedMemories.length} novel`);
+          }
+        }
+      } catch (dedupErr) {
+        // If dedup verification fails, proceed with word-overlap filtered results
+        console.error("Dedup verification failed, using word-overlap results:", dedupErr);
+      }
+    }
+
     // --- 10. Check capacity and evict if needed (tier-aware) ---
     const currentCount = existingMemories?.length ?? 0;
     const availableSlots = maxMemories - currentCount;
 
-    let memoriesToInsert = newMemories;
+    let memoriesToInsert = verifiedMemories;
     if (memoriesToInsert.length > availableSlots) {
       if (availableSlots <= 0) {
         // Evict lowest importance existing memories to make room
@@ -366,7 +419,7 @@ Respond ONLY with a valid JSON object in this exact format (no markdown, no expl
         }
       } else {
         // Only insert what fits
-        memoriesToInsert = newMemories
+        memoriesToInsert = verifiedMemories
           .sort((a, b) => b.importance - a.importance)
           .slice(0, availableSlots);
       }
