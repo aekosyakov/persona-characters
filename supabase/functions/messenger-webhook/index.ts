@@ -997,6 +997,7 @@ async function showStatus(
   chatId: number,
   userId: string,
   characterId: string,
+  botToken?: string,
 ): Promise<void> {
   const { data: char } = await supabase
     .from("characters")
@@ -1064,11 +1065,11 @@ async function showStatus(
   statusText += `Messages today: ${dailyCount} / ${dailyLimit}\n\n`;
   statusText += `${progressBar} ${percent}%`;
 
-  await sendTelegramMessage(chatId, statusText);
+  await sendTelegramMessage(chatId, statusText, undefined, botToken);
 }
 
 // ---------------------------------------------------------------------------
-// Per-character standalone bot handler
+// Per-character bot handler (hybrid: linked syncs with app, unlinked = funnel)
 // ---------------------------------------------------------------------------
 
 /** Cache bot configs to avoid DB lookups on every message */
@@ -1097,7 +1098,6 @@ const STANDALONE_DAILY_LIMIT = 20;
 async function handleCharacterBot(req: Request, characterId: string): Promise<Response> {
   const supabase = createServiceClient();
 
-  // Get bot config (token)
   const botConfig = await getCharacterBotConfig(supabase, characterId);
   if (!botConfig) {
     console.error(`[TG:${characterId}] No bot config found`);
@@ -1105,9 +1105,6 @@ async function handleCharacterBot(req: Request, characterId: string): Promise<Re
   }
 
   const token = botConfig.bot_token;
-
-  // Verify webhook secret (use per-character secret if configured)
-  // For now, skip verification for standalone bots (can be added later)
 
   let update: TelegramUpdate;
   try {
@@ -1118,10 +1115,9 @@ async function handleCharacterBot(req: Request, characterId: string): Promise<Re
 
   try {
     if (update.callback_query) {
-      // Standalone bots don't use inline keyboards (except maybe conversion CTA)
-      await answerCallbackQuery(update.callback_query.id, undefined, token);
+      await handleCharacterBotCallback(supabase, update.callback_query, characterId, token);
     } else if (update.message) {
-      await handleStandaloneMessage(supabase, update.message, characterId, token);
+      await handleCharacterBotMessage(supabase, update.message, characterId, token);
     }
   } catch (err) {
     console.error(`[TG:${characterId}] Handler error:`, err);
@@ -1130,7 +1126,11 @@ async function handleCharacterBot(req: Request, characterId: string): Promise<Re
   return new Response("OK", { status: 200 });
 }
 
-async function handleStandaloneMessage(
+// ---------------------------------------------------------------------------
+// Per-character bot: message handler (routes to linked or standalone)
+// ---------------------------------------------------------------------------
+
+async function handleCharacterBotMessage(
   supabase: ReturnType<typeof createClient>,
   msg: TelegramMessage,
   characterId: string,
@@ -1139,7 +1139,6 @@ async function handleStandaloneMessage(
   const chatId = msg.chat.id;
   const telegramUserId = String(msg.from.id);
   const text = msg.text?.trim();
-  const LOG = `[TG:${characterId}]`;
 
   // Unsupported content
   if (!text && (msg.sticker || msg.photo || msg.voice || msg.video || msg.document)) {
@@ -1154,34 +1153,9 @@ async function handleStandaloneMessage(
     return;
   }
 
-  // Track user
-  await supabase.from("telegram_users").upsert({
-    telegram_id: parseInt(telegramUserId),
-    first_name: msg.from.first_name,
-    username: msg.from.username ?? null,
-    last_active_at: new Date().toISOString(),
-  }, { onConflict: "telegram_id" });
-
-  // /start command — in-character greeting
-  if (text.startsWith("/start")) {
-    await handleStandaloneStart(supabase, chatId, telegramUserId, characterId, botToken);
-    return;
-  }
-
-  // /help command
-  if (text === "/help") {
-    await sendTelegramMessage(chatId,
-      "Just type a message to chat with me!\n\n" +
-      "I have a limited number of messages per day here.\n" +
-      "For unlimited chat, memory, photos, and more \u2014 download Persona AI:\n" +
-      "https://personaai.app/dl?ref=tg_" + characterId + "&utm_source=telegram",
-      undefined, botToken);
-    return;
-  }
-
-  // Ignore other commands
+  // Command routing
   if (text.startsWith("/")) {
-    await sendTelegramMessage(chatId, "Just type a message to chat! No commands needed.", undefined, botToken);
+    await handleCharacterBotCommand(supabase, msg, text, telegramUserId, chatId, characterId, botToken);
     return;
   }
 
@@ -1190,6 +1164,209 @@ async function handleStandaloneMessage(
     await sendTelegramMessage(chatId, "That's too long! Keep it under 2000 characters.", undefined, botToken);
     return;
   }
+
+  // Check if user has a linked Persona account
+  const { data: link } = await supabase
+    .from("messenger_links")
+    .select("user_id, active")
+    .eq("platform", "telegram")
+    .eq("platform_user_id", telegramUserId)
+    .maybeSingle();
+
+  if (link) {
+    // LINKED MODE: full sync with app via processChat()
+    await handleLinkedCharacterMessage(supabase, msg, text, chatId, telegramUserId, characterId, botToken, link);
+  } else {
+    // STANDALONE MODE: acquisition funnel for unlinked users
+    await handleUnlinkedCharacterMessage(supabase, msg, text, chatId, telegramUserId, characterId, botToken);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Per-character bot: LINKED mode — processChat(), syncs with app
+// ---------------------------------------------------------------------------
+
+async function handleLinkedCharacterMessage(
+  supabase: ReturnType<typeof createClient>,
+  msg: TelegramMessage,
+  text: string,
+  chatId: number,
+  telegramUserId: string,
+  characterId: string,
+  botToken: string,
+  link: { user_id: string; active: boolean | null },
+): Promise<void> {
+  // Re-activate if previously blocked
+  if (link.active === false) {
+    await supabase
+      .from("messenger_links")
+      .update({ active: true })
+      .eq("platform", "telegram")
+      .eq("platform_user_id", telegramUserId);
+  }
+
+  // Deduplication
+  const externalMsgId = `tg:${msg.message_id}`;
+  const { data: existingMsg } = await supabase
+    .from("messages")
+    .select("id")
+    .eq("external_message_id", externalMsgId)
+    .maybeSingle();
+
+  if (existingMsg) {
+    console.log(`[TG:${characterId}] Duplicate message ${externalMsgId} — skipping`);
+    return;
+  }
+
+  // Typing indicator
+  await sendTelegramTypingAction(chatId, botToken);
+  const typingInterval = setInterval(() => {
+    sendTelegramTypingAction(chatId, botToken).catch(() => {});
+  }, 4000);
+
+  try {
+    const timeoutPromise = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("TIMEOUT")), 25_000)
+    );
+
+    let result;
+    try {
+      result = await Promise.race([
+        processChat({
+          userId: link.user_id,
+          characterId: characterId, // Fixed character from bot URL
+          content: text,
+          platform: "telegram",
+          streaming: false,
+        }),
+        timeoutPromise,
+      ]);
+    } catch (err) {
+      if (err instanceof ChatCoreError) {
+        if (err.status === 429) {
+          const limit = (err.body.limit as number) ?? 30;
+          await sendTelegramMessage(
+            chatId,
+            `You've used all your messages for today (${limit}/${limit}).\n\nCome back tomorrow or upgrade to Plus for ${MESSAGE_LIMITS["plus"]} messages/day!\n\nMore info in the app \u2192 Settings \u2192 Subscription`,
+            undefined, botToken,
+          );
+          return;
+        }
+        if (err.status === 403 && err.body.error === "character_limit") {
+          await sendTelegramMessage(
+            chatId,
+            `Free accounts can chat with ${err.body.limit} characters.\nUpgrade to Plus to unlock all characters!\n\nOpen the app \u2192 Settings \u2192 Subscription`,
+            undefined, botToken,
+          );
+          return;
+        }
+        console.error(`[TG:${characterId}] ChatCoreError:`, err.status, err.body);
+        await sendTelegramMessage(chatId, "Something went wrong. Try sending that again?", undefined, botToken);
+        return;
+      }
+      if ((err as Error)?.message === "TIMEOUT") {
+        await sendTelegramMessage(chatId, "Hmm, I got a bit lost in thought.\nTry sending that again?", undefined, botToken);
+        return;
+      }
+      throw err;
+    }
+
+    // Mark user message with external_message_id for deduplication
+    const { data: conv } = await supabase
+      .from("conversations")
+      .select("id, platform_chat_id")
+      .eq("user_id", link.user_id)
+      .eq("character_id", characterId)
+      .maybeSingle();
+
+    if (conv) {
+      await supabase
+        .from("messages")
+        .update({ external_message_id: externalMsgId })
+        .eq("conversation_id", conv.id)
+        .eq("role", "user")
+        .is("external_message_id", null)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+      if (!conv.platform_chat_id) {
+        await supabase
+          .from("conversations")
+          .update({ platform_chat_id: String(chatId) })
+          .eq("id", conv.id);
+      }
+    }
+
+    // Send response
+    const sent = await sendTelegramMessage(chatId, result.assistantMessage, undefined, botToken);
+    if (!sent) {
+      await supabase
+        .from("messenger_links")
+        .update({ active: false })
+        .eq("platform", "telegram")
+        .eq("platform_user_id", telegramUserId);
+      return;
+    }
+
+    // Send generated selfie photo if present
+    if (result.imageGenerating && result.imagePromise) {
+      try {
+        await sendTelegramTypingAction(chatId, botToken);
+        const imageResult = await result.imagePromise;
+        if (imageResult?.imageUrl) {
+          await sendTelegramPhoto(chatId, imageResult.imageUrl, undefined, botToken);
+        }
+      } catch (imgErr) {
+        console.error(`[TG:${characterId}] Image generation failed:`, imgErr);
+      }
+    }
+
+    // Level-up notification
+    if (result.newLevel !== null) {
+      let levelMsg = `\u2B50 Level ${result.level}!`;
+      if (result.milestone) {
+        levelMsg += `\n${result.milestone}`;
+      }
+      levelMsg += "\nNew gallery photo unlocked in the app.";
+      await sendTelegramMessage(chatId, levelMsg, undefined, botToken);
+    }
+
+    // Daily limit approaching nudge (5 messages left)
+    if (result.dailyCount >= result.dailyLimit - 5 && result.dailyCount < result.dailyLimit) {
+      const remaining = result.dailyLimit - result.dailyCount;
+      await sendTelegramMessage(
+        chatId,
+        `\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\uD83D\uDCDD ${remaining} message${remaining !== 1 ? "s" : ""} left today (${result.dailyCount}/${result.dailyLimit})`,
+        undefined, botToken,
+      );
+    }
+  } finally {
+    clearInterval(typingInterval);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Per-character bot: UNLINKED mode — standalone funnel
+// ---------------------------------------------------------------------------
+
+async function handleUnlinkedCharacterMessage(
+  supabase: ReturnType<typeof createClient>,
+  msg: TelegramMessage,
+  text: string,
+  chatId: number,
+  telegramUserId: string,
+  characterId: string,
+  botToken: string,
+): Promise<void> {
+  const LOG = `[TG:${characterId}]`;
+
+  // Track user for analytics
+  await supabase.from("telegram_users").upsert({
+    telegram_id: parseInt(telegramUserId),
+    first_name: msg.from.first_name,
+    username: msg.from.username ?? null,
+    last_active_at: new Date().toISOString(),
+  }, { onConflict: "telegram_id" });
 
   // Check daily limit
   const today = new Date().toISOString().split("T")[0];
@@ -1204,11 +1381,8 @@ async function handleStandaloneMessage(
   const dailyCount = countData?.count ?? 0;
 
   if (dailyCount >= STANDALONE_DAILY_LIMIT) {
-    // Get character name for the limit message
-    const { data: char } = await supabase.from("characters").select("name").eq("id", characterId).single();
-    const charName = char?.name ?? characterId;
     await sendTelegramMessage(chatId,
-      `That's all my messages for today here. But I'm always available in the app \u2014 and I'll actually remember our conversations there.\n\nhttps://personaai.app/dl?ref=tg_${characterId}&utm_source=telegram`,
+      `That's all my messages for today here.\n\nLink your Persona account for more messages and full memory: /link\n\nOr download the app: https://personaai.app/dl?ref=tg_${characterId}&utm_source=telegram`,
       undefined, botToken);
     return;
   }
@@ -1223,32 +1397,27 @@ async function handleStandaloneMessage(
 
   let sessionMessages: Array<{ role: string; content: string }> = [];
   let sessionCount = 1;
-  let isNewSession = true;
 
   if (session) {
     const lastMsgTime = new Date(session.last_message_at).getTime();
     const isExpired = Date.now() - lastMsgTime > STANDALONE_SESSION_TIMEOUT_MS;
 
     if (isExpired) {
-      // Start new session — clear messages, increment count
       sessionCount = (session.session_count ?? 0) + 1;
       sessionMessages = [];
     } else {
-      // Continue existing session
       sessionMessages = (session.messages as Array<{ role: string; content: string }>) ?? [];
       sessionCount = session.session_count ?? 1;
-      isNewSession = false;
     }
   }
 
-  // Send typing indicator
+  // Typing indicator
   await sendTelegramTypingAction(chatId, botToken);
   const typingInterval = setInterval(() => {
     sendTelegramTypingAction(chatId, botToken).catch(() => {});
   }, 4000);
 
   try {
-    // Get character data for system prompt
     const { data: character } = await supabase
       .from("characters")
       .select("name, system_prompt, occupation, canon")
@@ -1260,17 +1429,14 @@ async function handleStandaloneMessage(
       return;
     }
 
-    // Build system prompt with Telegram context
-    const telegramContext = buildTelegramContext(characterId, character.name, sessionCount, dailyCount);
+    const telegramContext = buildStandaloneContext(characterId, character.name, sessionCount, dailyCount);
     const systemPrompt = character.system_prompt + "\n\n" + telegramContext;
 
-    // Build messages array
     const apiMessages = [
-      ...sessionMessages.slice(-20), // Keep last 20 messages for context
+      ...sessionMessages.slice(-20),
       { role: "user", content: text },
     ];
 
-    // Call Claude Haiku
     const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
     const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -1302,15 +1468,12 @@ async function handleStandaloneMessage(
       return;
     }
 
-    // Send response
     const sent = await sendTelegramMessage(chatId, responseText, undefined, botToken);
     if (!sent) return;
 
     // Update session
     sessionMessages.push({ role: "user", content: text });
     sessionMessages.push({ role: "assistant", content: responseText });
-
-    // Keep session history manageable (last 40 messages)
     if (sessionMessages.length > 40) {
       sessionMessages = sessionMessages.slice(-40);
     }
@@ -1335,7 +1498,7 @@ async function handleStandaloneMessage(
     const newCount = dailyCount + 1;
     if (newCount === STANDALONE_DAILY_LIMIT - 3) {
       await sendTelegramMessage(chatId,
-        `\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\uD83D\uDCDD ${STANDALONE_DAILY_LIMIT - newCount} messages left today`,
+        `\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\uD83D\uDCDD ${STANDALONE_DAILY_LIMIT - newCount} messages left today\n\nWant more? Link your Persona account: /link`,
         undefined, botToken);
     }
 
@@ -1344,12 +1507,236 @@ async function handleStandaloneMessage(
   }
 }
 
-async function handleStandaloneStart(
+// ---------------------------------------------------------------------------
+// Per-character bot: command handler
+// ---------------------------------------------------------------------------
+
+async function handleCharacterBotCommand(
+  supabase: ReturnType<typeof createClient>,
+  msg: TelegramMessage,
+  text: string,
+  telegramUserId: string,
+  chatId: number,
+  characterId: string,
+  botToken: string,
+): Promise<void> {
+  const parts = text.split(/\s+/);
+  const command = parts[0].toLowerCase().replace(/@\w+$/, "");
+
+  switch (command) {
+    case "/start": {
+      await handleCharacterBotStart(supabase, chatId, telegramUserId, characterId, botToken, msg);
+      return;
+    }
+
+    case "/link": {
+      const code = parts[1]?.toUpperCase();
+      if (!code) {
+        await sendTelegramMessage(
+          chatId,
+          "Link your Persona account to sync conversations, memories, and levels.\n\n" +
+          "1\uFE0F\u20E3 Open the Persona app \u2192 Settings \u2192 Integrations \u2192 Telegram\n" +
+          "2\uFE0F\u20E3 Copy the 6-digit code\n" +
+          "3\uFE0F\u20E3 Send: /link YOUR_CODE\n\n" +
+          "Example: /link A7F2K9",
+          undefined, botToken,
+        );
+        return;
+      }
+
+      // Check if already linked
+      const { data: existingLink } = await supabase
+        .from("messenger_links")
+        .select("id")
+        .eq("platform", "telegram")
+        .eq("platform_user_id", telegramUserId)
+        .maybeSingle();
+
+      if (existingLink) {
+        await sendTelegramMessage(
+          chatId,
+          "\u2705 Your account is already linked! Everything syncs with the app.",
+          undefined, botToken,
+        );
+        return;
+      }
+
+      // Verify code
+      const { data: linkingCode } = await supabase
+        .from("messenger_linking_codes")
+        .select("user_id, platform, expires_at, used")
+        .eq("code", code)
+        .eq("platform", "telegram")
+        .maybeSingle();
+
+      if (!linkingCode || linkingCode.used || new Date(linkingCode.expires_at) < new Date()) {
+        await sendTelegramMessage(
+          chatId,
+          "\u274C Invalid or expired code.\n\nOpen the Persona app \u2192 Settings \u2192 Integrations \u2192 Telegram\nto get a fresh code.",
+          undefined, botToken,
+        );
+        return;
+      }
+
+      // Mark code as used
+      await supabase
+        .from("messenger_linking_codes")
+        .update({ used: true })
+        .eq("code", code);
+
+      // Create messenger link with this character as active
+      await supabase.from("messenger_links").insert({
+        user_id: linkingCode.user_id,
+        platform: "telegram",
+        platform_user_id: telegramUserId,
+        platform_username: msg.from.username ?? null,
+        active_character_id: characterId,
+      });
+
+      const { data: char } = await supabase
+        .from("characters")
+        .select("name")
+        .eq("id", characterId)
+        .single();
+      const charName = char?.name ?? characterId;
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("display_name")
+        .eq("id", linkingCode.user_id)
+        .single();
+      const displayName = profile?.display_name ?? msg.from.first_name;
+
+      await sendTelegramMessage(
+        chatId,
+        `\u2705 Account linked!\n\nWelcome, ${displayName}! Your conversations with ${charName} now sync with the app.\nMemories, levels, photos \u2014 everything carries over.`,
+        undefined, botToken,
+      );
+      return;
+    }
+
+    case "/status": {
+      const { data: link } = await supabase
+        .from("messenger_links")
+        .select("user_id")
+        .eq("platform", "telegram")
+        .eq("platform_user_id", telegramUserId)
+        .maybeSingle();
+
+      if (!link) {
+        await sendTelegramMessage(chatId, "Link your account to see your stats!\nSend /link for instructions.", undefined, botToken);
+        return;
+      }
+
+      await showStatus(supabase, chatId, link.user_id, characterId, botToken);
+      return;
+    }
+
+    case "/mode": {
+      const { data: link } = await supabase
+        .from("messenger_links")
+        .select("user_id")
+        .eq("platform", "telegram")
+        .eq("platform_user_id", telegramUserId)
+        .maybeSingle();
+
+      if (!link) {
+        await sendTelegramMessage(chatId, "Link your account to switch modes!\nSend /link for instructions.", undefined, botToken);
+        return;
+      }
+
+      const { data: rel } = await supabase
+        .from("relationship_levels")
+        .select("mode")
+        .eq("user_id", link.user_id)
+        .eq("character_id", characterId)
+        .maybeSingle();
+
+      const currentMode = rel?.mode ?? "friend";
+
+      const { data: char } = await supabase
+        .from("characters")
+        .select("name")
+        .eq("id", characterId)
+        .single();
+      const charName = char?.name ?? characterId;
+
+      await sendTelegramMessage(
+        chatId,
+        `Current mode with ${charName}: ${currentMode}`,
+        {
+          reply_markup: {
+            inline_keyboard: [[
+              { text: "\uD83D\uDCAC Friend", callback_data: "mode:friend" },
+              { text: "\uD83D\uDC95 Flirt", callback_data: "mode:flirt" },
+            ]],
+          },
+        },
+        botToken,
+      );
+      return;
+    }
+
+    case "/help": {
+      const { data: link } = await supabase
+        .from("messenger_links")
+        .select("id")
+        .eq("platform", "telegram")
+        .eq("platform_user_id", telegramUserId)
+        .maybeSingle();
+
+      const { data: char } = await supabase
+        .from("characters")
+        .select("name")
+        .eq("id", characterId)
+        .single();
+      const charName = char?.name ?? characterId;
+
+      if (link) {
+        await sendTelegramMessage(chatId,
+          `Just type a message to chat with ${charName}.\nEverything syncs with the Persona app.\n\n` +
+          "Commands:\n" +
+          "/status \u2014 see level, XP, streak\n" +
+          "/mode \u2014 toggle friend/flirt\n" +
+          "/help \u2014 this message\n\n" +
+          "Tips:\n" +
+          "\u2022 Your daily message limit is shared with the app\n" +
+          `\u2022 ${charName} remembers everything across platforms\n` +
+          "\u2022 Level up to unlock gallery photos (check the app!)",
+          undefined, botToken);
+      } else {
+        await sendTelegramMessage(chatId,
+          `Just type a message to chat with ${charName}!\n\n` +
+          `You have ${STANDALONE_DAILY_LIMIT} messages per day.\n` +
+          "For unlimited chat, memory, photos, and more:\n\n" +
+          "/link \u2014 connect your Persona app account\n" +
+          "/help \u2014 this message\n\n" +
+          `https://personaai.app/dl?ref=tg_${characterId}&utm_source=telegram`,
+          undefined, botToken);
+      }
+      return;
+    }
+
+    default: {
+      if (text.startsWith("/")) {
+        await sendTelegramMessage(chatId, "Just type a message to chat! Send /help for commands.", undefined, botToken);
+      }
+      return;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Per-character bot: /start handler
+// ---------------------------------------------------------------------------
+
+async function handleCharacterBotStart(
   supabase: ReturnType<typeof createClient>,
   chatId: number,
   telegramUserId: string,
   characterId: string,
   botToken: string,
+  msg: TelegramMessage,
 ): Promise<void> {
   const { data: character } = await supabase
     .from("characters")
@@ -1362,61 +1749,239 @@ async function handleStandaloneStart(
     return;
   }
 
-  // Generate in-character greeting via Haiku
+  // Check if user has a linked account
+  const { data: link } = await supabase
+    .from("messenger_links")
+    .select("user_id")
+    .eq("platform", "telegram")
+    .eq("platform_user_id", telegramUserId)
+    .maybeSingle();
+
   const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
-  try {
-    const prompt = `You are ${character.name}, ${character.occupation}. ${character.tagline}. Write a very short, casual opening message (2-3 sentences) to someone who just started chatting with you on Telegram. Be warm, in-character, and ask them something to start the conversation. No quotation marks. No emoji spam. Just a natural text message.`;
+  if (link) {
+    // --- Linked user: show status + personalized greeting ---
+    const { data: rel } = await supabase
+      .from("relationship_levels")
+      .select("level, xp, last_interaction_at")
+      .eq("user_id", link.user_id)
+      .eq("character_id", characterId)
+      .maybeSingle();
 
-    const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 150,
-        messages: [{ role: "user", content: prompt }],
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
+    const level = rel?.level ?? 1;
+    const xp = rel?.xp ?? 0;
+    const emoji = await getCharacterEmoji(supabase, characterId);
+    const canon = character.canon as { current_city?: string } | null;
+    const city = canon?.current_city ?? "";
+    const header = `${character.name} ${emoji}\nLevel ${level} \u2022 ${xp} XP${city ? ` \u2022 ${city}` : ""}`;
 
-    if (aiRes.ok) {
-      const result = await aiRes.json();
-      let greeting = (result.content?.[0]?.text ?? "").trim();
-      // Strip surrounding quotes
-      if ((greeting.startsWith('"') && greeting.endsWith('"')) ||
-          (greeting.startsWith("'") && greeting.endsWith("'"))) {
-        greeting = greeting.slice(1, -1);
+    let greeting = "";
+    try {
+      let timeSinceText = "";
+      if (rel?.last_interaction_at) {
+        const hoursSince = (Date.now() - new Date(rel.last_interaction_at).getTime()) / 3600000;
+        if (hoursSince < 1) timeSinceText = "a few minutes ago";
+        else if (hoursSince < 24) timeSinceText = `${Math.round(hoursSince)} hours ago`;
+        else timeSinceText = `${Math.round(hoursSince / 24)} days ago`;
       }
-      if (greeting) {
-        await sendTelegramMessage(chatId, greeting, undefined, botToken);
 
-        // Save greeting to session so character remembers it within this session
-        await supabase.from("telegram_sessions").upsert({
-          telegram_user_id: parseInt(telegramUserId),
-          character_id: characterId,
-          messages: [{ role: "assistant", content: greeting }],
-          session_count: 1,
-          last_message_at: new Date().toISOString(),
-        }, { onConflict: "telegram_user_id,character_id" });
+      const { data: memories } = await supabase
+        .from("character_memories")
+        .select("content")
+        .eq("user_id", link.user_id)
+        .eq("character_id", characterId)
+        .order("importance", { ascending: false })
+        .limit(3);
 
-        return;
+      const memCtx = memories && memories.length > 0
+        ? `\nYou remember about the user: ${memories.map((m: { content: string }) => m.content).join("; ")}`
+        : "";
+
+      const prompt = `You are ${character.name}, ${character.occupation}. Write a very short greeting (1-2 sentences) for a user who just opened your Telegram chat.${timeSinceText ? ` You last talked ${timeSinceText}.` : ""}${memCtx}\nKeep it casual and in-character. No quotation marks. No emoji spam. Just a natural short text message.`;
+
+      const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: "claude-haiku-4-5-20251001",
+          max_tokens: 128,
+          messages: [{ role: "user", content: prompt }],
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
+
+      if (aiRes.ok) {
+        const result = await aiRes.json();
+        greeting = (result.content?.[0]?.text ?? "").trim();
+        if ((greeting.startsWith('"') && greeting.endsWith('"')) ||
+            (greeting.startsWith("'") && greeting.endsWith("'"))) {
+          greeting = greeting.slice(1, -1);
+        }
+      }
+    } catch (err) {
+      console.error(`[TG:${characterId}] Greeting failed:`, err);
+    }
+
+    const greetingLine = greeting ? `\n\n"${greeting}"` : "";
+    await sendTelegramMessage(
+      chatId,
+      `${header}${greetingLine}\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nYour stats: /status\nSwitch mode: /mode`,
+      undefined, botToken,
+    );
+
+    // Save greeting to conversation history
+    if (greeting) {
+      const { data: conv } = await supabase
+        .from("conversations")
+        .select("id")
+        .eq("user_id", link.user_id)
+        .eq("character_id", characterId)
+        .maybeSingle();
+
+      if (conv) {
+        await supabase.from("messages").insert({
+          conversation_id: conv.id,
+          role: "assistant",
+          content: greeting,
+        });
       }
     }
-  } catch (err) {
-    console.error(`[TG:${characterId}] Start greeting failed:`, err);
-  }
+  } else {
+    // --- Unlinked user: in-character greeting + link mention ---
+    try {
+      const prompt = `You are ${character.name}, ${character.occupation}. ${character.tagline}. Write a very short, casual opening message (2-3 sentences) to someone who just started chatting with you on Telegram. Be warm, in-character, and ask them something to start the conversation. No quotation marks. No emoji spam. Just a natural text message.`;
 
-  // Fallback greeting
-  await sendTelegramMessage(chatId,
-    `Hey! I'm ${character.name}. ${character.tagline}\n\nJust type something to start chatting!`,
-    undefined, botToken);
+      const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: "claude-haiku-4-5-20251001",
+          max_tokens: 150,
+          messages: [{ role: "user", content: prompt }],
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
+
+      if (aiRes.ok) {
+        const result = await aiRes.json();
+        let greeting = (result.content?.[0]?.text ?? "").trim();
+        if ((greeting.startsWith('"') && greeting.endsWith('"')) ||
+            (greeting.startsWith("'") && greeting.endsWith("'"))) {
+          greeting = greeting.slice(1, -1);
+        }
+        if (greeting) {
+          await sendTelegramMessage(chatId, greeting, undefined, botToken);
+
+          // Save greeting to session
+          await supabase.from("telegram_sessions").upsert({
+            telegram_user_id: parseInt(telegramUserId),
+            character_id: characterId,
+            messages: [{ role: "assistant", content: greeting }],
+            session_count: 1,
+            last_message_at: new Date().toISOString(),
+          }, { onConflict: "telegram_user_id,character_id" });
+
+          return;
+        }
+      }
+    } catch (err) {
+      console.error(`[TG:${characterId}] Start greeting failed:`, err);
+    }
+
+    // Fallback greeting
+    await sendTelegramMessage(chatId,
+      `Hey! I'm ${character.name}. ${character.tagline}\n\nJust type something to start chatting!`,
+      undefined, botToken);
+  }
 }
 
-function buildTelegramContext(
+// ---------------------------------------------------------------------------
+// Per-character bot: callback query handler (mode switch)
+// ---------------------------------------------------------------------------
+
+async function handleCharacterBotCallback(
+  supabase: ReturnType<typeof createClient>,
+  query: TelegramCallbackQuery,
+  characterId: string,
+  botToken: string,
+): Promise<void> {
+  const data = query.data;
+  if (!data) {
+    await answerCallbackQuery(query.id, undefined, botToken);
+    return;
+  }
+
+  const chatId = query.message?.chat.id;
+  const messageId = query.message?.message_id;
+  const telegramUserId = String(query.from.id);
+
+  // Mode switch: "mode:friend" or "mode:flirt"
+  if (data.startsWith("mode:")) {
+    const newMode = data.slice("mode:".length);
+    if (newMode !== "friend" && newMode !== "flirt") {
+      await answerCallbackQuery(query.id, undefined, botToken);
+      return;
+    }
+
+    const { data: link } = await supabase
+      .from("messenger_links")
+      .select("user_id")
+      .eq("platform", "telegram")
+      .eq("platform_user_id", telegramUserId)
+      .maybeSingle();
+
+    if (!link) {
+      await answerCallbackQuery(query.id, "Link your account first", botToken);
+      return;
+    }
+
+    await supabase
+      .from("relationship_levels")
+      .update({ mode: newMode })
+      .eq("user_id", link.user_id)
+      .eq("character_id", characterId);
+
+    await supabase
+      .from("conversations")
+      .update({ mode: newMode })
+      .eq("user_id", link.user_id)
+      .eq("character_id", characterId);
+
+    const { data: char } = await supabase
+      .from("characters")
+      .select("name")
+      .eq("id", characterId)
+      .single();
+    const charName = char?.name ?? characterId;
+    const modeEmoji = newMode === "flirt" ? "\uD83D\uDC95" : "\uD83D\uDCAC";
+
+    await answerCallbackQuery(query.id, `Switched to ${newMode} mode`, botToken);
+
+    if (chatId && messageId) {
+      await editMessageText(chatId, messageId,
+        `Switched to ${newMode} mode with ${charName} ${modeEmoji}`,
+        undefined, botToken,
+      );
+    }
+    return;
+  }
+
+  await answerCallbackQuery(query.id, undefined, botToken);
+}
+
+// ---------------------------------------------------------------------------
+// Standalone context builder (for unlinked users only)
+// ---------------------------------------------------------------------------
+
+function buildStandaloneContext(
   characterId: string,
   characterName: string,
   sessionCount: number,
