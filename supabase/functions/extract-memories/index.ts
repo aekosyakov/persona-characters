@@ -180,10 +180,11 @@ A JSON array of objects with these fields:
 
 CRITICAL RULES:
 - Write memories in second person: "You are a developer", "You live in Utrecht", "You have two cats named Mous and Pixel" — NOT "User is..." or "The user..."
-- Only extract information about the USER, not the AI character.
-- Focus on personal details, preferences, life events, emotional states, and opinions.
+- ONLY extract information about the USER (the human). NEVER extract the AI character's backstory, life events, family, or personal details as user memories. The character may share stories about themselves — those are NOT user memories. If the character says "I grew up in Montreal" or "My dad is Moroccan", do NOT create a memory like "You grew up in Montreal".
+- Focus on personal details, preferences, life events, emotional states, and opinions that the USER explicitly states about THEMSELVES.
 - Each memory should be a standalone statement that makes sense without context.
 - Be selective: only extract genuinely meaningful information (aim for 2-5 items max).
+- DO NOT extract temporary states, ephemeral plans, or transient emotions (e.g. "You are hungry right now", "You're planning to wear red tomorrow").
 - DO NOT extract anything that duplicates, overlaps, or rephrases existing memories listed below. If the conversation confirms, elaborates, or restates something already known — SKIP IT. A memory about the same topic counts as a duplicate even if worded differently.
 - Returning an empty memories array [] is the correct response when nothing genuinely new is learned.
 
