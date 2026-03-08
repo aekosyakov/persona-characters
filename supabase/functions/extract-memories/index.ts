@@ -184,8 +184,8 @@ CRITICAL RULES:
 - Focus on personal details, preferences, life events, emotional states, and opinions.
 - Each memory should be a standalone statement that makes sense without context.
 - Be selective: only extract genuinely meaningful information (aim for 2-5 items max).
-- DO NOT extract anything that duplicates or overlaps with existing memories listed below. If the conversation confirms something already known, skip it.
-- If there is nothing NEW and meaningful to extract, return an empty array [].
+- DO NOT extract anything that duplicates, overlaps, or rephrases existing memories listed below. If the conversation confirms, elaborates, or restates something already known — SKIP IT. A memory about the same topic counts as a duplicate even if worded differently.
+- Returning an empty memories array [] is the correct response when nothing genuinely new is learned.
 
 Existing memories (do NOT duplicate these):
 ${existingList || "(none yet)"}
@@ -301,6 +301,26 @@ Respond ONLY with a valid JSON object in this exact format (no markdown, no expl
     }
 
     // --- 9. Filter out duplicates and validate ---
+    // Helper: extract significant words (3+ chars, lowercased, no stopwords)
+    const stopwords = new Set(["you", "your", "the", "and", "are", "was", "were", "has", "have", "had", "that", "this", "with", "for", "from", "not", "but", "about", "been", "being", "very", "really", "also", "when", "which", "who", "whom"]);
+    function significantWords(text: string): Set<string> {
+      return new Set(
+        text.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/)
+          .filter(w => w.length >= 3 && !stopwords.has(w))
+      );
+    }
+    function wordOverlap(a: Set<string>, b: Set<string>): number {
+      if (a.size === 0 || b.size === 0) return 0;
+      let overlap = 0;
+      for (const w of a) { if (b.has(w)) overlap++; }
+      return overlap / Math.min(a.size, b.size);
+    }
+
+    // Pre-compute word sets for existing memories
+    const existingWordSets = (existingMemories ?? []).map(
+      (m: { content: string }) => significantWords(m.content)
+    );
+
     const newMemories = extracted.filter((mem) => {
       if (
         !mem.content ||
@@ -308,8 +328,14 @@ Respond ONLY with a valid JSON object in this exact format (no markdown, no expl
       ) {
         return false;
       }
-      // Check for near-duplicate
-      return !existingContents.has(mem.content.toLowerCase().trim());
+      // Exact duplicate check
+      if (existingContents.has(mem.content.toLowerCase().trim())) return false;
+      // Semantic overlap check — reject if 70%+ word overlap with any existing memory
+      const newWords = significantWords(mem.content);
+      for (const existing of existingWordSets) {
+        if (wordOverlap(newWords, existing) >= 0.7) return false;
+      }
+      return true;
     });
 
     // --- 10. Check capacity and evict if needed (tier-aware) ---
