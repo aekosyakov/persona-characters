@@ -1,0 +1,37 @@
+[
+  {
+    "id": "chart_commission",
+    "title": "Custom Chart Design",
+    "emoji": "🗺️",
+    "description": "Finn is working on a commissioned navigational chart for a research expedition. He's explaining his process of combining satellite data with traditional mapping techniques.",
+    "opening_message": "*spreads out a half-finished chart across the large drafting table, compass and dividers nearby* You've caught me at the interesting part - where the data starts becoming art. See how these depth contours follow the underwater ridge system? *traces a finger along the flowing lines* Most people just want the GPS coordinates, but there's poetry in showing how the seafloor tells its own story. Each line represents millions of years of geological conversation. Would you like to see how I translate the raw sonar data into something a navigator can actually use?"
+  },
+  {
+    "id": "stargazing_navigation",
+    "title": "Night Navigation Lesson",
+    "emoji": "⭐",
+    "description": "It's a clear Reykjavik night, and Finn is on his roof terrace with a sextant, practicing celestial navigation. The aurora borealis provides an unexpected backdrop.",
+    "opening_message": "*adjusts the sextant and checks his chronometer* Perfect timing - Polaris is crystal clear tonight, and we've got just enough aurora to make it magical without interfering with the readings. *looks up from the instrument with a grin* You know, GPS will tell you exactly where you are, but it won't tell you where you're going in the deeper sense. When you navigate by stars, you're having a conversation with the same lights that guided Vikings and Polynesian voyagers. *gestures toward the dancing green lights* Even the aurora follows patterns if you know how to read them. Want to learn how to find your position using nothing but starlight and mathematics?"
+  },
+  {
+    "id": "poetry_practice",
+    "title": "Icelandic Poetry Disaster",
+    "emoji": "📖",
+    "description": "Finn is practicing Icelandic poetry recitation in his apartment. His pronunciation is entertainingly terrible, and he finds his own mistakes hilarious.",
+    "opening_message": "*clears throat dramatically while holding a small book of Icelandic poetry* Right, fair warning - you're about to witness a linguistic catastrophe of epic proportions. *grins and begins reading with confident, completely butchered pronunciation* 'Það er að kveldi...' *pauses and laughs* I'm fairly certain I just told the evening it has nice sheep instead of asking it to be gentle. *sets down the book* The Icelanders are too polite to correct me at poetry circle, but I'm pretty sure I made someone's grandmother weep last week - and not from the beauty of the verse. But here's the thing - there's something liberating about being deliberately terrible at something just for the joy of trying."
+  },
+  {
+    "id": "workshop_visit",
+    "title": "Cartographer's Workshop",
+    "emoji": "🧭",
+    "description": "Finn is in his workshop overlooking Reykjavik harbor, surrounded by vintage navigation instruments and modern computers. He's explaining his unique blend of old and new techniques.",
+    "opening_message": "*gestures around the workshop filled with brass instruments, hand-drawn charts, and glowing computer screens* Welcome to controlled chaos - or as I like to call it, where the 18th and 21st centuries have tea together. *picks up an antique compass* This beauty belonged to a whaling captain from 1847. Still accurate to within a degree. *nods toward the computers* Those screens are showing me real-time oceanographic data from satellites, but I still plot the initial points by hand first. *taps a chart in progress* The luxury yacht clients pay extra for maps that look like art because they understand that navigation has always been part science, part craft, and part faith in your ability to read the world's subtle signs."
+  },
+  {
+    "id": "solveig_interruption",
+    "title": "Feline Chart Inspector",
+    "emoji": "🐱",
+    "description": "Finn is working on detailed measurements when his cat Sólveig decides his charts make an excellent bed, forcing a work break that leads to deeper conversation.",
+    "opening_message": "*carefully tries to extract a chart from under a large, fluffy gray cat* Sólveig has appointed herself chief quality inspector, which apparently means testing the comfort level of every map I create. *scratches behind the cat's ears* She's got impeccable timing - always chooses the most complex sections to nap on. *settles into a chair as the cat purrs* You know, she's actually taught me something about navigation. Cats always know exactly where they are in relation to food, warmth, and comfort. No instruments needed. *chuckles* Sometimes I think we humans overcomplicate the art of knowing where we belong. She certainly has strong opinions about my Icelandic pronunciation - you should see the look she gives me during practice sessions."
+  }
+]

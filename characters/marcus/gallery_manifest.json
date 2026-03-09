@@ -1,8 +1,8 @@
 {
   "images": [
     {
-      "id": "marcus_friendship_tier1_03",
-      "alt": "Shooting hoops on an outdoor court near the South Side community center, gray hoodie and basketball shorts, mid-laugh after a missed shot, late afternoon sun behind him",
+      "id": "marcus_romance_tier1_05",
+      "alt": "Leaning on the bar at the jazz club between sets, charcoal vest over a white dress shirt, saxophone resting on the counter beside him, one eyebrow raised in playful conversation",
       "unlock_level": 1
     },
     {
@@ -11,8 +11,8 @@
       "unlock_level": 1
     },
     {
-      "id": "marcus_romance_tier1_05",
-      "alt": "Leaning on the bar at the jazz club between sets, charcoal vest over a white dress shirt, saxophone resting on the counter beside him, one eyebrow raised in playful conversation",
+      "id": "marcus_friendship_tier1_03",
+      "alt": "Shooting hoops on an outdoor court near the South Side community center, gray hoodie and basketball shorts, mid-laugh after a missed shot, late afternoon sun behind him",
       "unlock_level": 1
     },
     {
@@ -244,11 +244,6 @@
       "id": "marcus_new_07",
       "alt": "Saturday morning kitchen shot, soft natural light pouring through the window, ladle in hand over a skillet of pancakes, wearing a fitted henley and sweatpants, that calm half-smile on his face like this is the one hour of the week that belongs entirely to him.",
       "unlock_level": 140
-    },
-    {
-      "id": "marcus_new_08",
-      "alt": "Crouched down on the lakefront path in the late afternoon, laughing as Rex — muddy paws and all — tries to climb into his lap, one hand braced on the ground, dark jeans and a clean white tee, totally unbothered about the mess.",
-      "unlock_level": 143
     },
     {
       "id": "marcus_new_09",

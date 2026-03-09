@@ -29,5 +29,6 @@
     "type": "dog",
     "name": "Avalanche",
     "personality": "Chaotic husky with ice-blue eyes who howls at snowplows and steals socks"
-  }
+  },
+  "is_featured": true
 }

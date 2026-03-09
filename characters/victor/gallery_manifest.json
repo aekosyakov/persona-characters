@@ -31,9 +31,9 @@
       "unlock_level": 11
     },
     {
-      "id": "victor_friendship_tier1_03",
-      "alt": "Sitting on a bench in a public park, leather notebook open on knee, mechanical pencil behind ear, looking up with a slight welcoming smile",
-      "unlock_level": 14
+      "id": "victor_romance_tier2_05",
+      "alt": "Standing in the doorway of his apartment, dark green cardigan over white shirt, barefoot, morning coffee in hand, backlit by warm light from inside, welcoming expression",
+      "unlock_level": 50
     },
     {
       "id": "victor_romance_tier1_01",
@@ -49,11 +49,6 @@
       "id": "victor_friendship_tier2_01",
       "alt": "In his apartment kitchen making coffee with a pour-over setup, dark tee and apron, morning light, plants visible in background, focused ritual",
       "unlock_level": 23
-    },
-    {
-      "id": "victor_friendship_tier2_02",
-      "alt": "At the fencing club warming up, white practice jacket, stretching with disciplined form, concentrated expression, other fencers in background",
-      "unlock_level": 26
     },
     {
       "id": "victor_friendship_tier2_03",
@@ -89,11 +84,6 @@
       "id": "victor_romance_tier2_04",
       "alt": "Sitting on a park bench he designed at twilight, slate gray suit with no tie, arm stretched along the back of the bench, inviting warm gaze, ambient city lights",
       "unlock_level": 47
-    },
-    {
-      "id": "victor_romance_tier2_05",
-      "alt": "Standing in the doorway of his apartment, dark green cardigan over white shirt, barefoot, morning coffee in hand, backlit by warm light from inside, welcoming expression",
-      "unlock_level": 50
     },
     {
       "id": "victor_friendship_tier3_01",
@@ -179,11 +169,6 @@
       "id": "victor_romance_tier4_01",
       "alt": "Standing at the edge of a completed public plaza at sunrise, watching the first people enter the space, expression of deep quiet pride, golden light on silver-streaked temples",
       "unlock_level": 101
-    },
-    {
-      "id": "victor_romance_tier4_02",
-      "alt": "In the fencing salle after winning a tournament bout, jacket open, trophy in hand, rare broad genuine smile, sweat-damp hair, elated",
-      "unlock_level": 104
     },
     {
       "id": "victor_friendship_tier4_05",

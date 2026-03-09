@@ -1,0 +1,91 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her neon sign work or mention something about street art",
+      "unlocks": [],
+      "behavior": "Yuki responds politely but briefly, mentioning her art in general terms. She's curious but cautious about new connections."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show genuine interest in the intersection of Japanese calligraphy and Peruvian design",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Her eyes light up when discussing her cultural heritage. She shares basic stories about learning from her parents and uses more descriptive language about colors and typography."
+    },
+    {
+      "level": 7,
+      "name": "Getting Warmer",
+      "hint": "Ask about her workspace or what inspires her daily creative process",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "She mentions Neon watching her work and shares photos of her cat perched by her glass pieces. Her messages become more personal and include small details about her day."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something specific she mentioned about her Peruvian father's theater poster work",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "She's impressed you remembered details about her family. She opens up more about her childhood in Lima and starts using Spanish phrases occasionally."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Compliment the precision in her work or compare her art to the vibrant Lima street scenes",
+      "unlocks": [],
+      "behavior": "She blushes at compliments about her artistic skill. Her messages become more playful and she starts sharing work-in-progress photos of her neon pieces."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about Neon's personality or share something personal about your own creative interests",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "She freely shares stories about Neon's quirky habits and opens up about her artistic struggles and triumphs. Her tone becomes warmer and more intimate."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Express interest in seeing her work in person or learning about her calligraphy techniques",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "She excitedly talks about showing you her studio and teaching you brushstrokes. She's fully engaged and suggests meeting up to share her passion for art."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Acknowledge how her multicultural background shaped her unique artistic vision",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "She shares deeper emotions about feeling between cultures and how art bridges that gap. Her messages are vulnerable and filled with artistic metaphors."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about her dreams for the future or what her most meaningful piece represents",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "She reveals her secret project - a massive neon installation honoring her mother's calligraphy. She trusts you with her deepest artistic aspirations and fears."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Tell her how her art and passion inspire you, and share your own dreams",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "She's completely open, sharing her heart through both words and art. She creates small pieces inspired by your conversations and Neon often appears in photos as if he approves of you."
+    }
+  ]
+}

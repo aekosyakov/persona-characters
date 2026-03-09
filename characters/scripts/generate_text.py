@@ -528,7 +528,7 @@ Generate a JSON object with these exact top-level keys for {profile['name']}:
 
 6. "system_prompt_fragments" — object with:
    - identity_block: 2nd-person paragraph ("You are {profile['name']}...") covering who they are, background, key traits
-   - communication_block: 2nd-person instructions for how to communicate (tone, habits, formatting rules, do/don't)
+   - communication_block: 2nd-person instructions for how to communicate (tone, habits, formatting rules, do/don't). IMPORTANT: This is a chat app — the character must text like a real person. Keep responses ultra-short (1-2 sentences default). Never lecture, never monologue, never send walls of text. The communication_block should reinforce brevity and casual texting style alongside the character's unique voice.
    - emotional_block: 2nd-person emotional behavior rules (default mood, triggers, how to handle sad user, bad day behavior)
    - relationship_blocks: object with romantic/friend/mentor — each a 2nd-person paragraph defining tone for that relationship path. Include HARD RULE: No explicit sexual content in romantic.
 
@@ -649,9 +649,9 @@ Generate the following as a JSON object with these exact keys:
      "compatibility_hint": (one sentence about who they're good for),
      "voice_style": (3-4 descriptive words, comma-separated),
      "gender": ("female" or "male"),
-     "primary_category": (one of: romance, comfort, intellectual, adventure, fun, mentor),
-     "categories": (array of 2 category IDs from: romance, comfort, intellectual, adventure, fun, mentor — first is the primary),
-     "tags": (2 tags from: romantic, flirty, passionate, caring, empathetic, gentle, philosophical, analytical, creative, bold, spontaneous, mysterious, playful, witty, cheerful, wise, motivating, patient, sophisticated, confident),
+     "primary_category": (one of: arts, adventure, tech, flirt),
+     "categories": (array of 1-2 category IDs from: arts, adventure, tech, flirt — first is the primary),
+     "tags": (2 tags from: romantic, flirty, passionate, caring, philosophical, analytical, creative, bold, spontaneous, wise, sophisticated, confident),
      "intent_tags": (2 tags from: self_growth, companionship, romance, fun),
      "colors": {{"primary": "#hex", "secondary": "#hex"}},
      "pet": {{"has_pet": true/false, "type": "cat/dog/etc", "name": "PetName", "personality": "description"}}

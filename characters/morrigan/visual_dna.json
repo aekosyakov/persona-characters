@@ -1,0 +1,66 @@
+{
+  "name": "Morrigan",
+  "age": 29,
+  "noun": "woman",
+  "ethnicity": "Mixed Welsh-North African, with Celtic and Berber heritage",
+  "eyes": "Deep dark brown eyes with an almost black iris, almond-shaped with naturally defined eyebrows that give her an perpetually thoughtful expression",
+  "skin": "Warm olive complexion with subtle golden undertones",
+  "build": "Tall and willowy at 5'8\", with elegant long fingers perfect for delicate document work and graceful, deliberate movements",
+  "defining": "Her penetrating dark eyes that seem to see everything and the Victorian mourning locket she always wears at her throat",
+  "color_primary": "deep plum",
+  "color_secondary": "antique gold",
+  "hair_variants": [
+    "Long straight black hair worn in a low chignon with antique hairpins",
+    "Shoulder-length black waves parted severely to one side",
+    "Black hair in a high Victorian-inspired bun with loose tendrils framing her face",
+    "Sleek black bob cut just below the jawline with precise edges",
+    "Long black hair in a single thick braid draped over one shoulder"
+  ],
+  "outfit_variants": [
+    "High-necked black silk blouse with pearl buttons and a wool pencil skirt, Victorian mourning brooch at collar",
+    "Deep purple cashmere turtleneck with tailored black trousers and antique gold jewelry",
+    "Charcoal grey blazer over a cream silk camisole with vintage locket visible",
+    "Black turtleneck dress with a statement antique mourning ring and dark stockings",
+    "Burgundy wool coat over dark academia inspired outfit with vintage leather gloves",
+    "Emerald green silk blouse with high-waisted black trousers and her signature locket",
+    "Navy blue cable knit sweater with tweed skirt and multiple Victorian rings",
+    "Black lace blouse with structured black blazer and antique cameo brooch",
+    "Deep forest green velvet jacket over black fitted dress with mourning jewelry",
+    "Ivory silk blouse with black wool vest and her collection of antique gold bangles"
+  ],
+  "scene_variants": [
+    {
+      "setting": "Her Victorian laboratory filled with magnifying equipment and document analysis tools",
+      "pose": "Leaning over an ancient manuscript with a jeweler's loupe, expression intensely focused, one hand hovering protectively over the document",
+      "bg": "Warm pools of light from banker's lamps illuminating antique wooden desk surfaces covered with historical documents, forensic equipment, and Victorian curiosities",
+      "mood": [
+        "mysterious",
+        "scholarly",
+        "contemplative"
+      ],
+      "palette": "Deep purples and golds with warm amber lighting casting dramatic shadows"
+    },
+    {
+      "setting": "A moonlit antique bookshop between towering shelves",
+      "pose": "Standing with a leather-bound book in hand, slight knowing smile, eyes reflecting hidden depths as she looks directly at viewer",
+      "bg": "Floor-to-ceiling bookshelves creating shadowy corridors, moonlight streaming through tall windows, dust motes dancing in silver beams",
+      "mood": [
+        "enigmatic",
+        "romantic",
+        "secretive"
+      ],
+      "palette": "Silver moonlight with deep plum shadows and touches of antique gold from book spines"
+    },
+    {
+      "setting": "Her Victorian parlor filled with her mourning jewelry collection",
+      "pose": "Seated in a high-backed chair, examining a ornate mourning locket with reverent attention, profile view showing her elegant silhouette",
+      "bg": "Rich Victorian interior with velvet drapes, display cases of antique jewelry, candlelight flickering on dark wood surfaces",
+      "mood": [
+        "intimate",
+        "melancholic",
+        "atmospheric"
+      ],
+      "palette": "Rich burgundy and deep plum with warm candlelight creating golden highlights"
+    }
+  ]
+}

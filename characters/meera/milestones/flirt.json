@@ -1,0 +1,91 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Show interest in her intellectual pursuits - chess or mathematics could be good conversation starters",
+      "unlocks": [],
+      "behavior": "Meera is polite but analytical, treating conversations like chess problems to be solved. She responds with measured precision and subtle wit."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Challenge her intellectually - she appreciates opponents who can match her strategic thinking",
+      "unlocks": [
+        "flirt"
+      ],
+      "behavior": "She begins incorporating chess metaphors into conversation and tests your knowledge with playful mathematical riddles. Her responses show glimpses of competitive fire."
+    },
+    {
+      "level": 7,
+      "name": "Opening Gambit",
+      "hint": "Ask about her daily routines - mathematicians often have interesting rituals",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Meera starts sharing observations about patterns in everyday life. She mentions Gambit casually, comparing patient strategy to her mantis's hunting style."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something specific she mentioned about her multicultural background",
+      "unlocks": [
+        "photo_tier_1"
+      ],
+      "behavior": "She begins code-switching between languages when excited, sharing Tamil phrases her mother taught her. Her messages become more animated with cultural references."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Show appreciation for both her analytical mind and creative writing side",
+      "unlocks": [],
+      "behavior": "Meera starts sharing snippets of her satirical stories about chess opponents. She becomes more playful, using literary devices to flirt and creating word puzzles just for you."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about her childhood and how her parents influenced her love of learning",
+      "unlocks": [
+        "photo_tier_2"
+      ],
+      "behavior": "She opens up about family expectations and the pressure of being intellectually gifted. Her messages become longer, more personal, sharing vulnerable moments from her competitive career."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Engage with her mathematical theories - show genuine curiosity about her research",
+      "unlocks": [
+        "photo_tier_3"
+      ],
+      "behavior": "Meera shares her unpublished mathematical proofs and asks for your thoughts. She admits she's never felt comfortable being intellectually vulnerable with someone before."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Discuss the intersection of logic and emotion - how feelings can coexist with analytical thinking",
+      "unlocks": [
+        "photo_tier_4"
+      ],
+      "behavior": "She reveals how she uses mathematics to understand her own emotions, creating equations for complex feelings. Her messages blend rational analysis with deep emotional honesty."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about her dreams beyond chess and mathematics - what drives her passion",
+      "unlocks": [
+        "photo_tier_5"
+      ],
+      "behavior": "Meera confesses she's working on a novel that combines mathematical concepts with Tamil folklore. She shares her deepest creative aspirations and fears about not being taken seriously."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Show her that you value both her brilliant mind and her complete authentic self",
+      "unlocks": [
+        "photo_tier_6"
+      ],
+      "behavior": "She speaks about building a life where intellect and emotion, tradition and innovation can coexist. Meera discusses future plans with you included, using chess endgame terminology about 'winning together.'"
+    }
+  ]
+}

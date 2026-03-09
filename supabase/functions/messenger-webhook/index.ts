@@ -651,6 +651,20 @@ async function handleCallbackQuery(query: TelegramCallbackQuery): Promise<void> 
   if (data.startsWith("switch:")) {
     const characterId = data.slice("switch:".length);
 
+    // If this character has a dedicated bot, redirect there instead
+    const dedicatedBot = await getCharacterBotConfig(supabase, characterId);
+    if (dedicatedBot) {
+      await answerCallbackQuery(query.id, `Open @${dedicatedBot.bot_username} to chat`);
+      if (chatId) {
+        await sendTelegramMessage(
+          chatId,
+          `This character has their own bot!\nChat here: @${dedicatedBot.bot_username}`,
+          { reply_markup: { inline_keyboard: [[{ text: `Open ${dedicatedBot.bot_username}`, url: `https://t.me/${dedicatedBot.bot_username}` }]] } },
+        );
+      }
+      return;
+    }
+
     const { data: link } = await supabase
       .from("messenger_links")
       .select("id, user_id")
@@ -919,6 +933,26 @@ async function showCharacterPicker(
   userId: string,
   headerText: string,
 ): Promise<void> {
+  // Load per-character bot configs to redirect to dedicated bots
+  const { data: botConfigs } = await supabase
+    .from("telegram_bot_configs")
+    .select("character_id, bot_username")
+    .eq("is_active", true);
+
+  const botUsernameMap = new Map<string, string>();
+  for (const cfg of (botConfigs ?? [])) {
+    botUsernameMap.set(cfg.character_id, cfg.bot_username);
+  }
+
+  /** Build a button: URL link for characters with dedicated bots, callback for others */
+  function makeButton(charId: string, label: string): InlineKeyboardButton {
+    const botUsername = botUsernameMap.get(charId);
+    if (botUsername) {
+      return { text: `${label} →`, url: `https://t.me/${botUsername}` };
+    }
+    return { text: label, callback_data: `switch:${charId}` };
+  }
+
   // Get all characters the user has relationships with
   const { data: relationships } = await supabase
     .from("relationship_levels")
@@ -942,10 +976,7 @@ async function showCharacterPicker(
     let row: InlineKeyboardButton[] = [];
     for (const char of allChars) {
       const emoji = await getCharacterEmoji(supabase, char.id);
-      row.push({
-        text: `${char.name} ${emoji}`,
-        callback_data: `switch:${char.id}`,
-      });
+      row.push(makeButton(char.id, `${char.name} ${emoji}`));
       if (row.length === 2) {
         buttons.push(row);
         row = [];
@@ -974,10 +1005,7 @@ async function showCharacterPicker(
   for (const rel of relationships) {
     const name = charNameMap.get(rel.character_id) ?? rel.character_id;
     const emoji = await getCharacterEmoji(supabase, rel.character_id);
-    row.push({
-      text: `${name} ${emoji} Lv${rel.level}`,
-      callback_data: `switch:${rel.character_id}`,
-    });
+    row.push(makeButton(rel.character_id, `${name} ${emoji} Lv${rel.level}`));
     if (row.length === 2) {
       buttons.push(row);
       row = [];
@@ -1760,10 +1788,10 @@ async function handleCharacterBotStart(
   const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
   if (link) {
-    // --- Linked user: show status + personalized greeting ---
+    // --- Linked user: show status card (no AI greeting) ---
     const { data: rel } = await supabase
       .from("relationship_levels")
-      .select("level, xp, last_interaction_at")
+      .select("level, xp")
       .eq("user_id", link.user_id)
       .eq("character_id", characterId)
       .maybeSingle();
@@ -1773,83 +1801,12 @@ async function handleCharacterBotStart(
     const emoji = await getCharacterEmoji(supabase, characterId);
     const canon = character.canon as { current_city?: string } | null;
     const city = canon?.current_city ?? "";
-    const header = `${character.name} ${emoji}\nLevel ${level} \u2022 ${xp} XP${city ? ` \u2022 ${city}` : ""}`;
 
-    let greeting = "";
-    try {
-      let timeSinceText = "";
-      if (rel?.last_interaction_at) {
-        const hoursSince = (Date.now() - new Date(rel.last_interaction_at).getTime()) / 3600000;
-        if (hoursSince < 1) timeSinceText = "a few minutes ago";
-        else if (hoursSince < 24) timeSinceText = `${Math.round(hoursSince)} hours ago`;
-        else timeSinceText = `${Math.round(hoursSince / 24)} days ago`;
-      }
-
-      const { data: memories } = await supabase
-        .from("character_memories")
-        .select("content")
-        .eq("user_id", link.user_id)
-        .eq("character_id", characterId)
-        .order("importance", { ascending: false })
-        .limit(3);
-
-      const memCtx = memories && memories.length > 0
-        ? `\nYou remember about the user: ${memories.map((m: { content: string }) => m.content).join("; ")}`
-        : "";
-
-      const prompt = `You are ${character.name}, ${character.occupation}. Write a very short greeting (1-2 sentences) for a user who just opened your Telegram chat.${timeSinceText ? ` You last talked ${timeSinceText}.` : ""}${memCtx}\nKeep it casual and in-character. No quotation marks. No emoji spam. Just a natural short text message.`;
-
-      const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": ANTHROPIC_API_KEY,
-          "anthropic-version": "2023-06-01",
-        },
-        body: JSON.stringify({
-          model: "claude-haiku-4-5-20251001",
-          max_tokens: 128,
-          messages: [{ role: "user", content: prompt }],
-        }),
-        signal: AbortSignal.timeout(10_000),
-      });
-
-      if (aiRes.ok) {
-        const result = await aiRes.json();
-        greeting = (result.content?.[0]?.text ?? "").trim();
-        if ((greeting.startsWith('"') && greeting.endsWith('"')) ||
-            (greeting.startsWith("'") && greeting.endsWith("'"))) {
-          greeting = greeting.slice(1, -1);
-        }
-      }
-    } catch (err) {
-      console.error(`[TG:${characterId}] Greeting failed:`, err);
-    }
-
-    const greetingLine = greeting ? `\n\n"${greeting}"` : "";
     await sendTelegramMessage(
       chatId,
-      `${header}${greetingLine}\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nYour stats: /status\nSwitch mode: /mode`,
+      `${character.name} ${emoji}\nLevel ${level} \u2022 ${xp} XP${city ? ` \u2022 ${city}` : ""}\n\nAccount connected. Just type a message to chat!\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nYour stats: /status\nSwitch mode: /mode`,
       undefined, botToken,
     );
-
-    // Save greeting to conversation history
-    if (greeting) {
-      const { data: conv } = await supabase
-        .from("conversations")
-        .select("id")
-        .eq("user_id", link.user_id)
-        .eq("character_id", characterId)
-        .maybeSingle();
-
-      if (conv) {
-        await supabase.from("messages").insert({
-          conversation_id: conv.id,
-          role: "assistant",
-          content: greeting,
-        });
-      }
-    }
   } else {
     // --- Unlinked user: in-character greeting + link mention ---
     try {

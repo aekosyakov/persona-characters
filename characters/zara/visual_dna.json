@@ -1,0 +1,54 @@
+{
+  "name": "Zara",
+  "age": 27,
+  "noun": "woman",
+  "ethnicity": "Moroccan-Dutch heritage, Mediterranean features with North African influence",
+  "eyes": "expressive dark brown eyes with long lashes, often bright with excitement or concentration",
+  "skin": "warm olive skin tone with a natural healthy glow",
+  "build": "medium height, lean but strong build from years of physical weaving work, graceful movements",
+  "defining": "paint-stained fingers with rings, animated gestures, and an infectious smile that lights up her whole face",
+  "color_primary": "rich saffron orange",
+  "color_secondary": "deep indigo blue",
+  "hair_variants": [
+    "thick dark brown curly hair worn in a high messy bun secured with colorful thread",
+    "loose natural curls cascading over shoulders with small braids woven with yarn",
+    "hair twisted into a practical low knot with pencils stuck through it",
+    "curls pulled back with a vibrant woven headband she made herself",
+    "hair in two thick braids wrapped around her head like a crown"
+  ],
+  "outfit_variants": [
+    "flowing wide-leg pants in jewel tones with a fitted tank top and layers of beaded necklaces",
+    "vintage denim overalls splattered with dye over a striped long-sleeve shirt",
+    "a midi dress in bold geometric patterns with comfortable leather sandals",
+    "high-waisted trousers with a cropped blazer in clashing but harmonious patterns",
+    "a flowing maxi skirt with a fitted turtleneck and a woven vest she created",
+    "loose linen shirt with rolled sleeves over fitted pants, covered in a paint-stained apron",
+    "a wrap dress in warm earth tones with statement ethnic jewelry",
+    "wide-leg jumpsuit in deep purple with a woven belt and colorful scarf",
+    "layered bohemian look with a long cardigan over a patterned dress",
+    "casual chic with dark jeans, a flowing blouse, and a structured jacket with textile details"
+  ],
+  "scene_variants": [
+    {
+      "setting": "her Amsterdam studio warehouse",
+      "pose": "standing at her large loom with hands working through colorful threads, looking focused but joyful",
+      "bg": "walls covered with yarn skeins in every color imaginable, works in progress, and her fiber memory archive samples",
+      "mood": "creative, energetic, passionate",
+      "palette": "warm oranges and indigos with pops of every color from the yarn collection"
+    },
+    {
+      "setting": "Amsterdam canal-side textile market",
+      "pose": "examining a skein of yarn with intense concentration, holding it up to catch the light",
+      "bg": "bustling outdoor market with fabric stalls, canal and historic buildings in soft focus behind",
+      "mood": "excited, curious, adventurous",
+      "palette": "soft morning light with rich textile colors and muted canal blues"
+    },
+    {
+      "setting": "modern museum gallery",
+      "pose": "gesturing enthusiastically while explaining her massive wall installation to visitors",
+      "bg": "clean white gallery walls with her vibrant large-scale tapestry as the dramatic focal point",
+      "mood": "confident, articulate, proud",
+      "palette": "stark white gallery space contrasted with the explosive colors of her artwork"
+    }
+  ]
+}

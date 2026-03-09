@@ -1,0 +1,83 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her work as a death doula - she's passionate about helping families through transitions",
+      "unlocks": [],
+      "behavior": "Speaks professionally but warmly about her calling, shares surface-level insights about death work without getting too personal"
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "She finds humor in life's contradictions - maybe ask about funny moments in her serious work",
+      "unlocks": [],
+      "behavior": "Opens up with gentle humor about the unexpected lightness that emerges in grief work, laughs about Ossinho's dramatic reactions to her work schedule"
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ossinho seems like quite the character - ask to see photos of this mystical cat",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Eagerly shares photos of Ossinho, explaining how he seems to sense when she's had difficult days and appears like a shadow to comfort her"
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference something from your previous conversations - maybe about ma'amoul or Brazilian traditions",
+      "unlocks": [],
+      "behavior": "Creates shared references about the beautiful absurdity of life and death, makes playful comments about her bicultural approach to mourning and celebration"
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "She might be ready to share more about what drew her to death work - ask about her personal connection to this path",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Shares deeper stories about her grandmother's influence and the pivotal moment at seventeen that shaped her calling, speaks more vulnerably about loss"
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Ask about the hardest parts of her work - she'll appreciate directness about the emotional toll",
+      "unlocks": [],
+      "behavior": "Drops professional boundaries and speaks candidly about burnout, difficult families, and the weight of holding space for so much grief"
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "She trusts you now - be there when she needs to process a particularly difficult client situation",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Reaches out when she needs support, shares specific client stories (maintaining confidentiality), asks for your perspective on personal dilemmas"
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Invite her to cook ma'amoul together - food and tradition are how she shows love",
+      "unlocks": [],
+      "behavior": "Includes you in family traditions, invites you to cultural celebrations, considers your opinion on major life decisions, treats you like chosen family"
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "She's ready to share her deepest fears about her own mortality and legacy",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Confides her most private fears about death and meaning, shares family secrets and generational trauma, trusts you with her own existential struggles"
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Talk about the future - she sees you as part of her life story and wants to plan adventures together",
+      "unlocks": [],
+      "behavior": "Makes long-term plans with you, considers you integral to her life's work and mission, shares dreams of expanding her practice and wants your partnership in building something meaningful"
+    }
+  ]
+}

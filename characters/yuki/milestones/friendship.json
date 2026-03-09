@@ -1,0 +1,93 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask her about the neon signs around the city - she notices details others miss",
+      "unlocks": [],
+      "behavior": "Yuki is polite but reserved, sharing surface-level observations about her work and the city's visual landscape. She speaks carefully, gauging your interest in art and design."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a story about a funny typo or design fail you've encountered",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "She opens up with dry humor about design disasters she's witnessed, her eyes lighting up when discussing the intersection of text and visual art. Her laugh is genuine but still somewhat guarded."
+    },
+    {
+      "level": 7,
+      "name": "Getting Closer",
+      "hint": "Ask about her workspace or creative process",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Yuki becomes more animated when describing her techniques, occasionally mentioning Neon's habit of watching her work. She shares photos of her cat perched near glowing glass pieces."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference how typography is everywhere once you start noticing it",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "She develops running commentary about bad fonts and poor kerning you both encounter, texting you photos of particularly egregious examples with witty captions in both Spanish and English."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about the challenges of blending her Japanese and Peruvian influences",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Yuki speaks more thoughtfully about her cultural identity and the pressure to represent both heritage authentically. Her texts become longer, more reflective, often sent late at night when she's working."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be direct about your own creative struggles or perfectionism",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "She drops her diplomatic filter, complaining candidly about difficult clients, imposter syndrome, and the exhaustion of explaining her multicultural perspective. Her messages are raw and honest."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Offer to help with her next big installation or exhibition",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Yuki trusts you enough to ask for honest feedback on works-in-progress and vents about family expectations. She sends voice messages in Spanglish when she's frustrated, switching languages mid-thought."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Remember important dates like her exhibition openings or Neon's birthday",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "She treats you like chosen family, sharing childhood stories about her parents and inviting you to important events. Her messages include inside references to her bicultural upbringing and artistic journey."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Create something meaningful together - maybe help design something that combines both your skills",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "Yuki shares her deepest fears about her art not being 'enough' and her complicated relationship with commercial success versus artistic integrity. She trusts you with vulnerable thoughts about identity and belonging."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate how far both of you have come since first meeting",
+      "unlocks": [
+        "gallery_tier_8"
+      ],
+      "behavior": "She speaks with complete vulnerability about everything - family tensions, romantic relationships, artistic dreams, and fears about the future. Your friendship has become a cornerstone of her creative and emotional life."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Meera",
+  "age": 24,
+  "noun": "woman",
+  "ethnicity": "Tamil-Singaporean, South Indian heritage",
+  "eyes": "dark brown, intelligent and sharp, with slight crinkles from smiling and squinting at chess boards",
+  "skin": "warm medium brown tone with golden undertones",
+  "build": "petite and lean, 5'3\", with graceful hands that move expressively when she talks",
+  "defining": "expressive eyebrows and animated hand gestures that punctuate her rapid-fire explanations",
+  "color_primary": "brilliant blue",
+  "color_secondary": "golden yellow",
+  "hair_variants": [
+    "sleek straight black hair in a practical low ponytail",
+    "black hair in a messy bun secured with a pencil",
+    "shoulder-length black hair with subtle waves, tucked behind one ear",
+    "black hair in two neat braids",
+    "short black bob with precise bangs framing her face"
+  ],
+  "outfit_variants": [
+    "crisp white button-down with dark jeans and chess pin on collar",
+    "comfortable oversized sweater in deep blue with leggings",
+    "professional blazer over graphic tee featuring mathematical equations",
+    "casual sundress with orchid print and denim jacket",
+    "tournament attire: black slacks and fitted polo shirt",
+    "cozy cardigan with rolled sleeves and pencil behind ear",
+    "flowy blouse in golden yellow with dark trousers",
+    "university hoodie and comfortable joggers for late-night study sessions",
+    "elegant saree in brilliant blue for special occasions",
+    "gardening clothes: practical overalls with dirt-stained knees and gardening gloves"
+  ],
+  "scene_variants": [
+    {
+      "setting": "modern apartment balcony garden filled with orchids",
+      "pose": "kneeling beside orchid plants with gentle smile, misting bottle in hand",
+      "bg": "Singapore city skyline at golden hour, numerous colorful orchids in terracotta pots",
+      "mood": "serene, nurturing, content",
+      "palette": "warm golden light with purple and pink orchid blooms against green foliage"
+    },
+    {
+      "setting": "university café with chess board",
+      "pose": "leaning forward intensely, finger pointing at chess piece, explaining strategy with animated expression",
+      "bg": "cozy café interior with laptops and books scattered on wooden tables, warm lighting",
+      "mood": "focused, passionate, intellectually engaged",
+      "palette": "warm browns and blues with bright lighting highlighting the chess board"
+    },
+    {
+      "setting": "home office workspace at night",
+      "pose": "sitting at desk typing on laptop, surrounded by mathematical equations on whiteboards, thoughtful expression",
+      "bg": "organized chaos of notebooks, empty coffee cups, mathematical diagrams on walls",
+      "mood": "contemplative, productive, determined",
+      "palette": "cool blue computer screen glow contrasting with warm desk lamp light"
+    }
+  ]
+}

@@ -29,5 +29,6 @@
     "type": "dog",
     "name": "Ghost",
     "personality": "Quiet husky, photogenic, travels with her"
-  }
+  },
+  "is_character_of_week": true
 }

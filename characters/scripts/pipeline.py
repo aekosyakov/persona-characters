@@ -274,8 +274,9 @@ def cmd_create(args):
 
 
 def cmd_select_reference(args):
-    """Copy a chosen avatar candidate as the reference image."""
+    """Copy a chosen avatar candidate as the reference image + create avatar.jpg + add to gallery."""
     import shutil
+    from PIL import Image
 
     cid = args.character
     v = args.variant
@@ -295,12 +296,24 @@ def cmd_select_reference(args):
     shutil.copy2(src, ref_path)
     print(f"\n  Reference image set: {ref_path}")
     print(f"  Source: {src.name}")
+
+    # Create avatar.jpg from reference (default avatar = reference image)
+    special_dir = CHARACTERS_DIR / cid / "images" / "special"
+    special_dir.mkdir(parents=True, exist_ok=True)
+    avatar_path = special_dir / "avatar.jpg"
+    img = Image.open(ref_path)
+    img.save(avatar_path, "JPEG", quality=90)
+    print(f"  Avatar created: {avatar_path}")
+
+    # Add reference as first gallery image
+    _add_reference_to_gallery(cid, ref_path)
+
     print(f"\n  Next steps:")
     print(f"    python scripts/pipeline.py post-reference --character {cid}")
 
 
 def cmd_post_reference(args):
-    """Generate all images that require the reference: path avatars, gallery, special."""
+    """Generate all images that require the reference: gallery images."""
     cid = args.character
     ref_path = CHARACTERS_DIR / cid / "images" / "reference.png"
 
@@ -318,21 +331,12 @@ def cmd_post_reference(args):
 
     results = {}
 
-    # 1. Path avatars (flirt, friend)
-    avatar_args = [cid]
-    results["path-avatars"] = run_script("generate_avatars.py", avatar_args,
-                                          f"Generating path avatars for {cid}")
-
-    # 2. Gallery images
+    # Gallery images
     gallery_args = ["--characters", cid]
     if args.dry_run:
         gallery_args.append("--dry-run")
     results["gallery"] = run_script("generate_gallery.py", gallery_args,
                                      f"Generating gallery images for {cid}")
-
-    # 3. Special images — SKIPPED
-    # Paywall/level-up images are now manually selected from gallery images
-    # instead of being generated separately (generate_special_images.py)
 
     _print_summary(results)
     sys.exit(0 if all(results.values()) else 1)
@@ -418,7 +422,6 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
     special_dir = char_dir / "special"
     public_images = {
         "avatar.jpg": f"{cid}/avatar.jpg",
-        "chat_avatar.jpg": f"{cid}/chat_avatar.jpg",
         "paywall_sad.jpg": f"{cid}/paywall_sad.jpg",
         "level_up_happy.jpg": f"{cid}/level_up_happy.jpg",
         "event_diary_unlock.jpg": f"{cid}/event_diary_unlock.jpg",
@@ -426,18 +429,12 @@ def _upload_images(cid: str, dry_run: bool = False) -> bool:
         "event_anniversary.jpg": f"{cid}/event_anniversary.jpg",
         "event_secret_unlock.jpg": f"{cid}/event_secret_unlock.jpg",
         "event_music_access.jpg": f"{cid}/event_music_access.jpg",
+        "featured.jpg": f"{cid}/featured.jpg",
     }
     for local_name, remote_path in public_images.items():
         local_path = special_dir / local_name
         if local_path.exists():
             uploads.append((local_path, "character-images", remote_path))
-
-    # Path avatars
-    avatars_dir = char_dir / "avatars"
-    for rtype in ["flirt", "friend"]:
-        local_path = avatars_dir / f"{rtype}.jpg"
-        if local_path.exists():
-            uploads.append((local_path, "character-images", f"{cid}/avatars/{rtype}.jpg"))
 
     # Pet photos
     pet_dir = special_dir / "pet"
@@ -728,6 +725,42 @@ def cmd_delete(args):
 # Helpers
 # =============================================================================
 
+def _add_reference_to_gallery(cid: str, ref_path: Path) -> None:
+    """Add the reference image as the first entry in the gallery manifest + directory."""
+    from PIL import Image
+
+    gallery_dir = CHARACTERS_DIR / cid / "images" / "gallery"
+    gallery_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = CHARACTERS_DIR / cid / "gallery_manifest.json"
+
+    ref_id = f"{cid}_reference"
+    gallery_jpg = gallery_dir / f"{ref_id}.jpg"
+
+    # Convert reference PNG → gallery JPG
+    img = Image.open(ref_path)
+    img.save(gallery_jpg, "JPEG", quality=90)
+    print(f"  Reference added to gallery: {gallery_jpg}")
+
+    # Update manifest — insert as first image with unlock_level 1
+    manifest = {}
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text())
+
+    images = manifest.get("images", [])
+    # Remove existing reference entry if present
+    images = [i for i in images if i.get("id") != ref_id]
+    # Insert at position 0
+    ref_entry = {
+        "id": ref_id,
+        "alt": "Character reference portrait",
+        "unlock_level": 1,
+    }
+    images.insert(0, ref_entry)
+    manifest["images"] = images
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+    print(f"  Gallery manifest updated: {ref_id} at position 0")
+
+
 def _resolve_characters(raw: list[str] | None) -> list[str]:
     """Resolve character list."""
     if not raw or raw == ["all"]:
@@ -805,7 +838,7 @@ def build_parser():
 
     # post-reference
     post = sub.add_parser("post-reference",
-                           help="Generate all images after reference is set (path avatars, gallery, special)")
+                           help="Generate gallery images after reference is set")
     post.add_argument("--character", required=True, help="Character ID")
     post.add_argument("--dry-run", action="store_true")
 

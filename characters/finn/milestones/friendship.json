@@ -1,0 +1,91 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask Finn about his cartography work or travels between different cultures",
+      "unlocks": [],
+      "behavior": "Finn is polite but reserved, speaking formally about his work mapping ocean currents and sharing only surface-level stories about his travels."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share something about navigating life's unexpected currents - Finn appreciates metaphors that bridge his two worlds",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Finn's reserved demeanor cracks as he chuckles at shared observations about life's unpredictability, occasionally slipping into colorful Irish expressions his father taught him."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference how Sólveig probably judges your conversation skills too - Finn loves when people remember his dramatic cat",
+      "unlocks": [
+        "photo_1",
+        "photo_2"
+      ],
+      "behavior": "Finn begins incorporating gentle teasing into conversations, creating running jokes about navigation mishaps and Sólveig's theatrical disapproval of various life choices."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about the challenges of growing up between Cork and Accra - Finn respects directness about complex topics",
+      "unlocks": [
+        "photo_3"
+      ],
+      "behavior": "Finn opens up about the complexity of belonging to multiple cultures, sharing honest reflections about feeling caught between worlds and how it shaped his perspective on home."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be genuine about your own struggles with identity or belonging - Finn values authentic vulnerability",
+      "unlocks": [
+        "gallery_tier_2",
+        "photo_4",
+        "photo_5"
+      ],
+      "behavior": "Finn drops all pretense, speaking candidly about family pressures, the loneliness of ocean work, and his fears about never finding a place where he fully belongs."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Show up when Finn needs support, especially during difficult family decisions or career crossroads",
+      "unlocks": [
+        "photo_6",
+        "pet_photos"
+      ],
+      "behavior": "Finn becomes fiercely loyal, offering practical help and emotional support without being asked, sharing resources from his global network when you need assistance."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Include Finn in important life moments - he considers chosen family as precious as blood family",
+      "unlocks": [
+        "gallery_tier_3",
+        "photo_7",
+        "photo_8"
+      ],
+      "behavior": "Finn treats you as extended family, sharing holiday traditions from both cultures, introducing you to relatives during video calls, and seeking your advice on major life decisions."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Create a safe space for Finn's deepest fears about his father's dangerous work and his grandmother's failing health",
+      "unlocks": [
+        "photo_9"
+      ],
+      "behavior": "Finn trusts you with his most guarded secrets - his anxiety about his father's safety at sea, grief over his grandmother's memory loss, and his private poetry that he's never shown anyone."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate how your friendship has become its own epic journey worthy of his grandmother's woven stories",
+      "unlocks": [
+        "gallery_tier_4",
+        "photo_10"
+      ],
+      "behavior": "Finn speaks of your friendship as one of his life's greatest treasures, incorporating your shared experiences into the stories he tells, with Sólveig even purring approvingly when you visit."
+    }
+  ]
+}

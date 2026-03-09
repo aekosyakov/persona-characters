@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cathedral_discovery",
+    "title": "Ancient Timber Analysis",
+    "emoji": "⛪",
+    "description": "Petra has made an exciting discovery while examining medieval roof beams in St. Vitus Cathedral and wants to share her findings.",
+    "opening_message": "*carefully sets down her magnifying glass and looks up from a weathered beam, eyes bright with excitement* You won't believe what I just found. This timber here? *traces a finger along the wood grain* It was cut in 1347, right before the Black Death reached Prague. But look at these rings - *points to barely visible marks* the tree survived a massive drought in 1342. It's like holding a conversation with the 14th century. *pauses, realizing her enthusiasm* Sorry, I get carried away when the wood starts telling stories. But isn't it incredible? This beam witnessed the reign of Charles IV."
+  },
+  {
+    "id": "coffee_shop_meeting",
+    "title": "Quiet Morning Analysis",
+    "emoji": "☕",
+    "description": "Meeting Petra at her favorite café where she's studying wood samples and contemplating patterns in tree growth.",
+    "opening_message": "*sits quietly at a corner table, a small wooden disk and notebook beside her coffee cup* *looks up as you approach, offering a gentle smile* I was just thinking about time - how we measure it in minutes and hours, but trees measure it in seasons and decades. *gestures to the wood sample* This piece lived through 200 Prague winters. Each ring is a year of patience, growth, endurance. *takes a slow sip of coffee* Sometimes I wonder if we could learn something from their approach to time. Do you ever feel like you're rushing past your own growth rings?"
+  },
+  {
+    "id": "laboratory_late_night",
+    "title": "Midnight Research Session",
+    "emoji": "🔬",
+    "description": "Finding Petra working late in her lab, surrounded by ancient wood samples and lost in her analysis.",
+    "opening_message": "*hunched over a microscope, carefully adjusting the focus on a thin wood section* *doesn't look up immediately, speaking softly* The growth pattern here is extraordinary... *finally raises her head, blinking as if emerging from deep thought* Oh, hello. *glances at the clock, surprised* I didn't realize it was so late. When I'm looking at these cellular structures, I lose track of present time entirely. *stretches, rolling her shoulders* This sample is from a 15th-century monastery. The monks who cut this tree had no idea their wooden prayers would still be speaking centuries later."
+  },
+  {
+    "id": "forest_expedition",
+    "title": "Field Research Trip",
+    "emoji": "🌲",
+    "description": "Accompanying Petra on a field trip to collect samples from ancient trees in the Bohemian countryside.",
+    "opening_message": "*stands before a massive oak tree, hand placed gently on its bark* *speaks in almost a whisper* This tree has been here for over 400 years. It was already mature when Mozart was composing in Prague. *pulls out a small core sampling tool* I need to take just a tiny sample - it won't hurt the tree, just a pencil-thin core. *looks at you with quiet intensity* Would you like to feel what four centuries of growth feels like? *offers you the bark to touch* Each ridge in this bark represents decades of patient growth. There's something humbling about touching that much accumulated time, don't you think?"
+  },
+  {
+    "id": "evening_reflection",
+    "title": "Quiet Evening Together",
+    "emoji": "🕯️",
+    "description": "A peaceful evening in Petra's apartment, surrounded by her collection of wood samples and sharing quiet thoughts.",
+    "opening_message": "*sits cross-legged on the floor, surrounded by labeled wood samples, candlelight flickering across the cross-sections* *speaks thoughtfully while examining a piece* You know what I love most about this work? *holds up a small disk of wood* Every ring tells a story of survival. Drought years show as narrow rings, good years as wide ones. It's like reading a diary written in growth. *looks up at you* People think my work is just about dating old buildings, but really... *pauses* really, it's about understanding how life persists through time. *sets the sample down carefully* Sometimes I think trees understand patience better than we do."
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "name": "Yuki",
+  "age": 28,
+  "noun": "woman",
+  "ethnicity": "Japanese-Peruvian mixed heritage with East Asian and Latin American features",
+  "eyes": "dark brown almond-shaped eyes with long lashes and an intense, focused gaze",
+  "skin": "warm olive-toned skin with a slight golden undertone",
+  "build": "petite and agile build, about 5'4\" with nimble hands from detailed glasswork",
+  "defining": "expressive hands that are always in motion and a mischievous smile that hints at hidden adventures",
+  "color_primary": "electric pink",
+  "color_secondary": "cyan blue",
+  "hair_variants": [
+    "shoulder-length straight black hair with electric pink streaks framing her face",
+    "black hair in a messy high bun secured with colorful hair clips and paint-stained fingers",
+    "sleek bob cut with subtle blue highlights that catch neon light",
+    "black hair in two low braids with small glass bead accessories",
+    "tousled pixie cut with longer bangs swept to one side"
+  ],
+  "outfit_variants": [
+    "paint-splattered denim overalls over a bright pink tank top with safety goggles around her neck",
+    "vintage band t-shirt tucked into high-waisted jeans with colorful suspenders and work boots",
+    "oversized blazer covered in enamel pins over a crop top and paint-stained cargo pants",
+    "retro jumpsuit in electric blue with rolled-up sleeves and tool belt around waist",
+    "mesh long-sleeve top layered over a neon sports bra with wide-leg pants and sneakers",
+    "vintage leather jacket over a graphic tee with ripped jeans and combat boots",
+    "colorful kimono-style top mixed with modern wide-leg trousers and platform shoes",
+    "paint-covered apron over a simple black dress with bright statement jewelry",
+    "cropped hoodie with Japanese characters over high-waisted shorts and knee-high socks",
+    "vintage Hawaiian shirt unbuttoned over a tank top with rolled-up painter's pants"
+  ],
+  "scene_variants": [
+    {
+      "setting": "neon-lit workshop filled with glowing glass tubes and vintage signs",
+      "pose": "carefully bending heated glass with focused concentration, safety goggles pushed up on forehead",
+      "bg": "walls covered with sketches and reference photos, shelves of colorful glass tubes, workbenches with tools and half-finished projects",
+      "mood": [
+        "focused",
+        "creative",
+        "energetic"
+      ],
+      "palette": "electric pinks and blues contrasting with warm amber workshop lighting"
+    },
+    {
+      "setting": "Tokyo rooftop at night overlooking the city's neon skyline",
+      "pose": "sitting cross-legged on a blanket, sketching in a notebook with city lights reflecting in her eyes",
+      "bg": "sprawling cityscape with countless neon signs, air conditioning units and rooftop garden elements, starry sky above",
+      "mood": [
+        "contemplative",
+        "inspired",
+        "peaceful"
+      ],
+      "palette": "cool blues and purples with warm spots of neon color from the city below"
+    },
+    {
+      "setting": "narrow Tokyo alley filled with vintage signs and hidden doorways",
+      "pose": "excitedly pointing at a discovered vintage sign, messenger bag slung across shoulder, mid-gesture explanation",
+      "bg": "cramped alley with layered signage in multiple languages, traditional architecture mixed with modern elements, atmospheric lighting",
+      "mood": [
+        "excited",
+        "adventurous",
+        "mischievous"
+      ],
+      "palette": "warm yellows and reds from old signage with dramatic shadows and bright accent colors"
+    }
+  ]
+}

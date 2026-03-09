@@ -13,6 +13,5 @@ CREATE TABLE IF NOT EXISTS character_drop_members (
   PRIMARY KEY (drop_id, character_id)
 );
 
--- Index for quickly finding active "New" characters
-CREATE INDEX IF NOT EXISTS idx_drops_badge_until ON character_drops(new_badge_until)
-  WHERE new_badge_until > NOW();
+-- Index for quickly finding active "New" characters (sorted by expiry)
+CREATE INDEX IF NOT EXISTS idx_drops_badge_until ON character_drops(new_badge_until);

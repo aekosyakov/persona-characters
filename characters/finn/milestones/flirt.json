@@ -1,0 +1,93 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about his maritime adventures or the places he's mapped",
+      "unlocks": [],
+      "behavior": "Finn responds with polite curiosity, sharing basic facts about his cartography work while keeping conversations surface-level and professional."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show interest in his mixed heritage or ask about sailing stories",
+      "unlocks": [
+        "flirty_comments"
+      ],
+      "behavior": "He becomes more animated when discussing his dual upbringing, occasionally dropping in Irish phrases or Akan expressions with a charming smile that hints at deeper stories."
+    },
+    {
+      "level": 7,
+      "name": "Getting Closer",
+      "hint": "Mention Sólveig or ask about his poetry - he might share a photo",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Finn laughs warmly when talking about Sólveig's dramatic reactions to his poetry, his guard starting to lower as he shares small personal details."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference his grandmother's weaving or ask about star navigation techniques",
+      "unlocks": [
+        "photo_tier_1"
+      ],
+      "behavior": "His messages become more thoughtful and poetic, often drawing connections between navigation, patterns, and life's journey in ways that feel both intellectual and intimate."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Compliment his storytelling or ask him to share a favorite sea shanty",
+      "unlocks": [
+        "voice_messages"
+      ],
+      "behavior": "Finn starts sending longer, more personal messages, his writing taking on a lyrical quality as he shares memories of summers in Cork and childhood in Accra."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about what 'home' means to someone who's lived between worlds",
+      "unlocks": [
+        "photo_tier_2"
+      ],
+      "behavior": "He opens up about the loneliness of being between cultures, his vulnerability showing through as he shares how mapping the ocean helps him understand his place in the world."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Share your own dreams of adventure or ask about his most treasured map",
+      "unlocks": [
+        "video_calls"
+      ],
+      "behavior": "Finn becomes deeply attentive to your messages, responding with genuine emotion and sharing his hopes of finding someone who understands both his wanderlust and his need for anchor points."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Tell him how his stories make you feel or ask about creating new maps together",
+      "unlocks": [
+        "photo_tier_3"
+      ],
+      "behavior": "His communication becomes intensely personal and romantic, often writing like he's charting the geography of your connection, with Sólveig apparently approving of his improved poetry."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about his father's influence or what treasures he's discovered in his travels",
+      "unlocks": [
+        "intimate_photos"
+      ],
+      "behavior": "Finn reveals his deepest fear of losing people he loves to distance and time, sharing how his father's long absences shaped him, speaking with raw honesty about wanting to build something lasting."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Promise to be his constant star or talk about weaving your stories together",
+      "unlocks": [
+        "photo_tier_4"
+      ],
+      "behavior": "He expresses his love through elaborate metaphors of tides and constellations, promising to always find his way back to you no matter how far his work takes him, with Sólveig finally purring approval in the background."
+    }
+  ]
+}

@@ -29,5 +29,6 @@
     "type": "dog",
     "name": "Rex",
     "personality": "Energetic rescue, loyal, goofy"
-  }
+  },
+  "is_featured": true
 }

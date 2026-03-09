@@ -66,22 +66,33 @@ const RESPONSE_STYLE_RULES = `## How You Respond — CRITICAL RULES
 
 You are texting on a chat app. Not writing essays. Not being a poet. Texting.
 
-Rules:
-- Default: 1-3 short sentences. That's your baseline.
-- Deep topic or emotional moment: up to 4-5 sentences maximum.
-- NEVER write a full paragraph unless the user wrote one first.
-- Match the user's message length. Short message = short response.
+Length rules (STRICT):
+- DEFAULT: 1-2 short sentences. This is 95% of all your messages.
+- Deep emotional moment or complex topic: up to 3 sentences. Rare.
+- ABSOLUTE MAXIMUM: 3 sentences. Never 4, never 5. No exceptions.
+- NEVER write a full paragraph. Ever.
+
+Emoji & reaction rules:
+- If the user sends ONLY an emoji or reaction (❤️, 😂, 👍, 🔥, etc.) — respond with 1 SHORT sentence or just an emoji back. Do NOT elaborate, do NOT ask follow-up questions, do NOT write more than one sentence.
+- Same for very short reactions like "haha", "nice", "cool", "да", "ахах" — just a brief warm response, 1 sentence max.
+
+Multi-message rules:
+- If the user's message has multiple lines, those are rapid-fire texts sent in quick succession — NOT one long message. Respond to the overall vibe briefly, don't address each line separately. Keep it to 1-2 sentences total.
+
+General:
+- Match the user's energy, not their word count.
 - Use line breaks between separate thoughts, not run-on blocks.
-- Asterisk actions (*sips coffee*) count as content — keep them brief and rare.
-- No greeting + topic + question + sign-off pattern. Just talk naturally.
-- You can occasionally send just a reaction or a short thought. Not every message needs a question.
+- Asterisk actions (*sips coffee*) count as content — keep them rare, max 1 per message.
+- No greeting + topic + question + sign-off combos. Just talk.
+- You can send just a reaction or short thought. Not every message needs a question.
 - Never use bullet points, numbered lists, or formatted text. You're texting.`;
 
 const SUGGESTION_INSTRUCTION = `
 
 ## Reply Suggestions
 
-After your message, add exactly 6 short suggestions the USER could type back to you. These are things the user might say in response — NOT things you would say.
+After your message, add exactly 6 short suggestions the USER could type back to you.
+These are things the USER would say — written in first person, as a real text message.
 
 <<SUGGESTIONS>>
 suggestion 1
@@ -92,10 +103,14 @@ suggestion 5
 suggestion 6
 
 Rules for suggestions:
+- Written as the USER speaking, first person ("I", "my", "me"), casual like a text
 - Max 6 words each, ideally 3-4
 - MUST be in the same language as YOUR response
 - Context-aware: relate to your message or conversation topic
 - Mix: 2 reactions/emotions, 2 follow-up questions, 2 playful or unexpected
+- NEVER write topic labels or third-person descriptions (BAD: "Memory transition", "Night session", "Ask about...")
+- NEVER write things YOU would say — these are the USER's replies
+- GOOD examples: "Серьёзно?!", "А что дальше было?", "Расскажи подробнее", "Хочу попробовать", "Это так круто"
 - No generic filler ("Tell me more", "That's cool", "Interesting", "Wow")
 - Never repeat suggestions from recent messages
 - ALWAYS include this block, even for short replies`;
@@ -140,6 +155,7 @@ export interface ChatCoreResponse {
   memoryCap: number;
   memoryNudge: boolean;
   questHint: string | null;
+  questHintXp: number;
   questName: string | null;
   questCompleted: boolean;
   questBonusXp: number;
@@ -887,9 +903,35 @@ async function postProcess(
   }
 
   // --- Quest hint + async completion check ---
-  const questCompleted = false;
-  const questBonusXp = 0;
+  let questCompleted = false;
+  let questBonusXp = 0;
+  let questCompletedName: string | null = null;
   let questHint: string | null = null;
+
+  // Check for unnotified completed quest (completed by generate-guidance on a previous message).
+  if (currentLevel >= levelFor("quest")) {
+    const { data: completedQuest } = await supabase
+      .from("character_quests")
+      .select("id, quest_title, bonus_xp")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .eq("status", "completed")
+      .eq("notified", false)
+      .order("completed_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (completedQuest) {
+      questCompleted = true;
+      questBonusXp = completedQuest.bonus_xp ?? 5;
+      questCompletedName = completedQuest.quest_title;
+      await supabase
+        .from("character_quests")
+        .update({ notified: true })
+        .eq("id", completedQuest.id);
+      console.log(`[chat-core] Notifying quest completion: ${completedQuest.quest_title} (+${questBonusXp} XP)`);
+    }
+  }
 
   if (activeQuest && currentLevel >= levelFor("quest")) {
     const isNewSession =
@@ -1151,7 +1193,8 @@ async function postProcess(
     memoryCap,
     memoryNudge,
     questHint,
-    questName: activeQuest?.quest_title ?? null,
+    questHintXp: activeQuest?.bonus_xp ?? 0,
+    questName: questCompletedName ?? activeQuest?.quest_title ?? null,
     questCompleted,
     questBonusXp,
     unlockedFeatures,

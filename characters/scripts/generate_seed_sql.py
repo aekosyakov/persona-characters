@@ -22,12 +22,25 @@ Usage:
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 # Project root (parent of scripts/)
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 CHARACTERS_DIR = PROJECT_ROOT / "characters"
+
+# Load .env for SUPABASE_URL
+try:
+    from dotenv import load_dotenv
+    for _d in [PROJECT_ROOT, Path.cwd()]:
+        _env = _d / ".env"
+        if _env.exists():
+            load_dotenv(_env)
+except ImportError:
+    pass
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
 DEFAULT_OUTPUT = PROJECT_ROOT / "supabase" / "seed.sql"
 
 # ---------------------------------------------------------------------------
@@ -317,8 +330,8 @@ _V2_COLUMNS = [
 
 # V3 columns (from profile.json)
 _V3_COLUMNS = [
-    "is_featured", "quote", "category", "scene", "display_order", "intent_tags",
-    "level_hints", "visible",
+    "is_featured", "is_character_of_week", "quote", "category", "scene", "display_order", "intent_tags",
+    "level_hints", "visible", "img_landscape",
 ]
 
 _ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS
@@ -460,7 +473,10 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append("  '[]'::jsonb")  # domains_of_comfort
 
     # ── V3 values ──
-    values.append("  false")  # is_featured
+    is_featured = profile.get("is_featured", False)
+    values.append(f"  {'true' if is_featured else 'false'}")  # is_featured
+    is_cotw = profile.get("is_character_of_week", False)
+    values.append(f"  {'true' if is_cotw else 'false'}")  # is_character_of_week
     quote = profile.get("quote", profile.get("tagline", ""))
     values.append(f"  {sql_string(quote)}")  # quote
 
@@ -493,6 +509,14 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
     # visible (boolean) — hidden characters excluded from client feed
     visible = profile.get("visible", True)
     values.append(f"  {'true' if visible else 'false'}")
+
+    # img_landscape — CDN URL for featured card image (only if featured.jpg exists)
+    featured_img = CHARACTERS_DIR / char_id / "images" / "special" / "featured.jpg"
+    if featured_img.exists() and SUPABASE_URL:
+        url = f"{SUPABASE_URL}/storage/v1/object/public/character-images/{char_id}/featured.jpg"
+        values.append(f"  {sql_string(url)}")
+    else:
+        values.append("  NULL")
 
     lines.append(",\n".join(values))
 

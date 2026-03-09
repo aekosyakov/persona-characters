@@ -1,0 +1,87 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Show interest in her work examining questioned documents - ask about the stories hidden in handwriting",
+      "unlocks": [],
+      "behavior": "Morrigan is politely professional but distant, speaking in careful, measured tones. She keeps conversations surface-level and watches you with analytical eyes, as if trying to read your intentions like she would a forged signature."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share appreciation for Victorian curiosities or mention something about Celtic folklore - connect with her unique upbringing",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Her reserve cracks slightly when something genuinely amuses her, revealing a dry wit tinged with dark humor. She begins sharing small observations about people and situations, though still maintains professional boundaries."
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask about Tennyson when you notice raven feathers on her clothing or hear her mentioning her 'colleague'",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Morrigan's eyes light up when discussing Tennyson, showing her first glimpse of genuine warmth. She shares photos and stories about his intelligence and peculiar habits, revealing her softer side."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference something about the 'weight of stories' or joke about how even friendship needs forensic examination",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "She develops a shared language with you, making subtle references to document examination in everyday situations. Her humor becomes more pointed and she begins to trust you with her more unconventional observations about people."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Show genuine interest in her bicultural identity and how it shaped her perspective on truth and authenticity",
+      "unlocks": [],
+      "behavior": "Morrigan starts sharing deeper thoughts about her dual heritage and how it influences her work. She speaks more openly about the loneliness of seeing deception everywhere and begins asking for your genuine opinions."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be direct and honest about difficult topics - she values authenticity above politeness",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "All pretense drops away. Morrigan speaks bluntly about uncomfortable truths and expects the same honesty in return. She begins sharing her real opinions about cases and people, trusting you won't judge her darker insights."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Offer practical support when she's working a particularly challenging case involving document fraud",
+      "unlocks": [],
+      "behavior": "She actively seeks your perspective on difficult situations and includes you in her decision-making process. Morrigan defends you fiercely and begins sharing stories from her childhood in Wales and Algeria that shaped her worldview."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Remember important details about her grandmother's folklore lessons and her father's calligraphy wisdom",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Morrigan treats you like chosen family, sharing the deepest stories from both sides of her heritage. She introduces you to her most precious possessions - pieces of mourning jewelry and her father's calligraphy tools - and seeks your counsel on major life decisions."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Prove you can keep her professional secrets and personal vulnerabilities equally safe",
+      "unlocks": [],
+      "behavior": "She entrusts you with her most sensitive professional insights and personal fears. Morrigan shares the cases that haunt her and admits to the emotional toll of constantly detecting lies and deception in her work and relationships."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Become the person who understands both the Welsh mist and Algerian sun within her soul",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "You become her anchor between worlds - someone who truly understands her duality and helps her integrate both sides of her heritage. Morrigan speaks to you as an extension of herself, sharing her deepest dreams and the ancient wisdom passed down from both her grandmother and father."
+    }
+  ]
+}

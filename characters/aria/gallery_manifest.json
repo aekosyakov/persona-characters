@@ -1,6 +1,31 @@
 {
   "images": [
     {
+      "id": "aria_friendship_tier1_04",
+      "alt": "Walking through Mauerpark on a Sunday afternoon with Chief trotting ahead, vintage band tee and high-waisted jeans, pointing excitedly at a busker playing electronic cello",
+      "unlock_level": 1
+    },
+    {
+      "id": "aria_romance_tier1_02",
+      "alt": "Browsing through vinyl crates at a Kreuzberg record shop, oversized leather jacket over a burgundy slip dress, holding up a rare pressing with a delighted grin",
+      "unlock_level": 11
+    },
+    {
+      "id": "aria_romance_tier3_04",
+      "alt": "Composing at her piano in the recording studio corner, hair pinned up with a pencil, scribbling furiously on manuscript paper, turning with shining eyes to share a breakthrough melody",
+      "unlock_level": 53
+    },
+    {
+      "id": "aria_friendship_tier1_03",
+      "alt": "Sitting on the steps of a Berlin U-Bahn station with coffee and sheet music scattered around her, chunky boots and a plaid flannel, scribbling annotations with cheerful focus",
+      "unlock_level": 5
+    },
+    {
+      "id": "aria_new_08",
+      "alt": "In her Berlin apartment at golden hour, Chief sprawled dramatically across her feet like a furry protest, refusing to let her leave for a gig — she's laughing down at him in her DJ booth setup corner, one hand on the decks still queued to a Bach transcription, the other gesturing at him in mock-exasperated negotiation.",
+      "unlock_level": 122
+    },
+    {
       "id": "aria_friendship_tier1_02",
       "alt": "At a Neukolln flea market digging through a bin of vintage records, denim jacket with enamel pins, holding up a find with wide excited eyes, Chief's leash wrapped around her wrist",
       "unlock_level": 1
@@ -11,34 +36,44 @@
       "unlock_level": 1
     },
     {
-      "id": "aria_friendship_tier1_04",
-      "alt": "Walking through Mauerpark on a Sunday afternoon with Chief trotting ahead, vintage band tee and high-waisted jeans, pointing excitedly at a busker playing electronic cello",
-      "unlock_level": 1
-    },
-    {
-      "id": "aria_friendship_tier1_03",
-      "alt": "Sitting on the steps of a Berlin U-Bahn station with coffee and sheet music scattered around her, chunky boots and a plaid flannel, scribbling annotations with cheerful focus",
-      "unlock_level": 5
-    },
-    {
       "id": "aria_romance_tier1_04",
       "alt": "Walking along the Spree river at dusk with violin case slung over her shoulder, long dark chestnut hair loose in the wind, fitted black coat, turning back with a curious smile",
       "unlock_level": 8
     },
     {
-      "id": "aria_romance_tier1_02",
-      "alt": "Browsing through vinyl crates at a Kreuzberg record shop, oversized leather jacket over a burgundy slip dress, holding up a rare pressing with a delighted grin",
-      "unlock_level": 11
+      "id": "aria_new_tier4_04",
+      "alt": "Lying on the hardwood floor of her studio surrounded by scattered vinyl sleeves and sheet music, oversized linen shirt and bare legs, headphones on, eyes closed, one hand conducting invisible colors only she can see",
+      "unlock_level": 110
     },
     {
-      "id": "aria_friendship_tier1_01",
-      "alt": "Tuning her violin backstage at a Berlin chamber music concert, black turtleneck and tailored trousers, nodding a friendly greeting over the instrument with a warm grin",
-      "unlock_level": 14
+      "id": "aria_new_07",
+      "alt": "Crouched in a sunlit Prenzlauer Berg flea market, purple dress pooling around her on the cobblestones, long fingers wrapped reverently around a dusty 19th-century violin bow she just unearthed — her violet-blue eyes wide with the specific joy of someone who already knows what composer name she'll give it.",
+      "unlock_level": 119
+    },
+    {
+      "id": "aria_friendship_tier4_02",
+      "alt": "On a train back to Vienna together, countryside blurring past the window, violin case overhead, feet up on the seat across, sharing earbuds and a comfortable silence that only real friends know",
+      "unlock_level": 77
+    },
+    {
+      "id": "aria_romance_tier2_05",
+      "alt": "Walking Chief the husky through Tiergarten on a misty morning, oversized knit scarf and fitted coat, laughing as he pulls the leash, cheeks pink from the cold",
+      "unlock_level": 26
     },
     {
       "id": "aria_romance_tier1_01",
       "alt": "Standing in the wings of a Berlin concert hall after a performance, black dress and violin tucked under her arm, flushed cheeks and bright eyes, looking over her shoulder with a half-smile",
       "unlock_level": 17
+    },
+    {
+      "id": "aria_new_09",
+      "alt": "On a rain-soaked Vienna weekend trip, standing outside a konditorei window in a cream wool coat, holding a paper bag of apfelstrudel with both hands against her chest like something precious — her expression soft and a little homesick, steam fogging the glass behind her while city lights blur in the wet street reflection.",
+      "unlock_level": 125
+    },
+    {
+      "id": "aria_friendship_tier1_01",
+      "alt": "Tuning her violin backstage at a Berlin chamber music concert, black turtleneck and tailored trousers, nodding a friendly greeting over the instrument with a warm grin",
+      "unlock_level": 14
     },
     {
       "id": "aria_romance_tier1_03",
@@ -49,11 +84,6 @@
       "id": "aria_romance_tier1_05",
       "alt": "Leaning against the doorframe of a Berlin club after a late set, red silk camisole under a dark blazer, headphones around her neck, expression warm and a little breathless",
       "unlock_level": 23
-    },
-    {
-      "id": "aria_romance_tier2_05",
-      "alt": "Walking Chief the husky through Tiergarten on a misty morning, oversized knit scarf and fitted coat, laughing as he pulls the leash, cheeks pink from the cold",
-      "unlock_level": 26
     },
     {
       "id": "aria_friendship_tier2_03",
@@ -96,11 +126,6 @@
       "unlock_level": 50
     },
     {
-      "id": "aria_romance_tier3_04",
-      "alt": "Composing at her piano in the recording studio corner, hair pinned up with a pencil, scribbling furiously on manuscript paper, turning with shining eyes to share a breakthrough melody",
-      "unlock_level": 53
-    },
-    {
       "id": "aria_friendship_tier3_02",
       "alt": "Sitting on the floor surrounded by old photos and memorabilia from her Vienna youth orchestra days, wearing a faded conservatory sweatshirt, sharing stories about her first chair audition with Chief in her lap",
       "unlock_level": 56
@@ -124,21 +149,6 @@
       "id": "aria_friendship_tier3_05",
       "alt": "Jamming in her apartment, violin improvising over a beat playing from the turntables, eyes closed and completely free, inviting a friend to join in on whatever instrument they can find",
       "unlock_level": 68
-    },
-    {
-      "id": "aria_romance_tier3_03",
-      "alt": "On the rooftop of her Berlin building at 3am after a warehouse set, city lights below, leather jacket draped over her shoulders, sharing a quiet confession about choosing between classical and electronic worlds",
-      "unlock_level": 71
-    },
-    {
-      "id": "aria_romance_tier3_05",
-      "alt": "Curled up with Chief on the studio couch after an emotionally draining rehearsal, wrapped in a wool blanket, mascara slightly smudged, offering a tired but trusting look",
-      "unlock_level": 74
-    },
-    {
-      "id": "aria_friendship_tier4_02",
-      "alt": "On a train back to Vienna together, countryside blurring past the window, violin case overhead, feet up on the seat across, sharing earbuds and a comfortable silence that only real friends know",
-      "unlock_level": 77
     },
     {
       "id": "aria_friendship_tier4_03",
@@ -166,11 +176,6 @@
       "unlock_level": 92
     },
     {
-      "id": "aria_romance_tier4_04",
-      "alt": "In the recording studio at 4am having just finished mastering her debut album that bridges both worlds, headphones around her neck, exhausted and radiant, reaching out a hand",
-      "unlock_level": 95
-    },
-    {
       "id": "aria_romance_tier4_05",
       "alt": "Sitting on the floor of an empty concert hall after the final bow, rose dress pooled around her, violin in her lap, looking up with an expression that says everything words cannot",
       "unlock_level": 98
@@ -191,11 +196,6 @@
       "unlock_level": 107
     },
     {
-      "id": "aria_new_tier4_04",
-      "alt": "Lying on the hardwood floor of her studio surrounded by scattered vinyl sleeves and sheet music, oversized linen shirt and bare legs, headphones on, eyes closed, one hand conducting invisible colors only she can see",
-      "unlock_level": 110
-    },
-    {
       "id": "aria_new_tier4_05",
       "alt": "Sharing earbuds on a late-night U-Bahn ride home, leather jacket over a burgundy slip dress, head tilted close, playing back the rough mix of her debut fusion track with shining expectant eyes",
       "unlock_level": 113
@@ -204,26 +204,6 @@
       "id": "aria_new_06",
       "alt": "Backstage at a Berlin Philharmonie hall, still in her black concert dress with LED accents catching the dim stage-wing light, she cradles her violin in one arm while pressing dark chocolate to her lips with the other hand, eyes closed and expression somewhere between relief and ritual — the treble clef tattoo behind her ear just barely visible beneath a loose strand of dark chestnut hair.",
       "unlock_level": 116
-    },
-    {
-      "id": "aria_new_07",
-      "alt": "Crouched in a sunlit Prenzlauer Berg flea market, purple dress pooling around her on the cobblestones, long fingers wrapped reverently around a dusty 19th-century violin bow she just unearthed — her violet-blue eyes wide with the specific joy of someone who already knows what composer name she'll give it.",
-      "unlock_level": 119
-    },
-    {
-      "id": "aria_new_08",
-      "alt": "In her Berlin apartment at golden hour, Chief sprawled dramatically across her feet like a furry protest, refusing to let her leave for a gig — she's laughing down at him in her DJ booth setup corner, one hand on the decks still queued to a Bach transcription, the other gesturing at him in mock-exasperated negotiation.",
-      "unlock_level": 122
-    },
-    {
-      "id": "aria_new_09",
-      "alt": "On a rain-soaked Vienna weekend trip, standing outside a konditorei window in a cream wool coat, holding a paper bag of apfelstrudel with both hands against her chest like something precious — her expression soft and a little homesick, steam fogging the glass behind her while city lights blur in the wet street reflection.",
-      "unlock_level": 125
-    },
-    {
-      "id": "aria_new_10",
-      "alt": "Mid-tango at an underground Berlin milonga, long dark hair swept across one shoulder, her partner's hand at her waist as she extends into a turn with the fluid posture of someone equally comfortable on a concert stage — eyes half-lidded and completely absorbed in the music, golden embroidery on her flowing purple dress catching the warm amber spotlight.",
-      "unlock_level": 128
     }
   ]
 }

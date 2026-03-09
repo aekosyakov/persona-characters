@@ -164,6 +164,7 @@ Deno.serve(async (req: Request) => {
                 memory_cap: result.memoryCap,
                 memory_nudge: result.memoryNudge,
                 quest_hint: result.questHint,
+                quest_hint_xp: result.questHintXp || undefined,
                 quest_name: result.questName,
                 quest_completed: result.questCompleted,
                 quest_bonus_xp: result.questBonusXp,

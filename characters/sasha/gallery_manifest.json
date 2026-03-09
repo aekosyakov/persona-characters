@@ -31,6 +31,16 @@
       "unlock_level": 11
     },
     {
+      "id": "sasha_new_05",
+      "alt": "Walking a trail above Innsbruck at dusk, Avalanche lunging chaotically at the end of a taut leash while Sasha holds his ground with the resigned patience of a man who has lost this argument before — trail runners muddy, watch catching the last light, laughing at the dog with his whole face while carrying on a full, earnest sentence of German that Avalanche answers with a howl.",
+      "unlock_level": 122
+    },
+    {
+      "id": "sasha_new_04",
+      "alt": "At a worn kitchen table with a bowl of Kaiserschmarrn dusted in powdered sugar, elbows on the table, blue-green eyes warm and unhurried — he's mid-story, one hand gesturing, the other wrapped around a mug of properly made hot chocolate, the kind of easy Sunday morning that makes the small apartment feel enormous.",
+      "unlock_level": 119
+    },
+    {
       "id": "sasha_romance_tier1_01",
       "alt": "Making hot chocolate in a mountain hut kitchen, ice-blue fleece with sleeves pushed up, stirring real melted chocolate with focused concentration, steam rising, golden hour light through frost-edged windows, easy smile",
       "unlock_level": 14
@@ -59,11 +69,6 @@
       "id": "sasha_friendship_tier2_04",
       "alt": "At a mountain hut after a long hike, boots off, wool socks, sharing a massive pot of Germknoedel, tired happy expression, fire crackling, steam on the windows",
       "unlock_level": 29
-    },
-    {
-      "id": "sasha_friendship_tier2_05",
-      "alt": "Editing GoPro footage on his laptop at a cafe, headphones around neck, showing a clip of a kid's first trick landing with barely contained pride, coffee gone cold beside him",
-      "unlock_level": 32
     },
     {
       "id": "sasha_romance_tier2_01",
@@ -166,11 +171,6 @@
       "unlock_level": 92
     },
     {
-      "id": "sasha_romance_tier4_01",
-      "alt": "On the podium not as an athlete but watching his student win a youth competition, tears he's not hiding, fist clenched in pure joy, crowd blurred behind him",
-      "unlock_level": 95
-    },
-    {
       "id": "sasha_romance_tier4_02",
       "alt": "Sitting in his car in a parking lot at dusk, hands on the steering wheel, the specific quiet of someone processing something real, snow on the windshield, raw honest expression",
       "unlock_level": 98
@@ -194,26 +194,6 @@
       "id": "sasha_new_01",
       "alt": "Crouched at the base of a limestone wall in the Zillertal, chalk-dusted fingers tracing a hold he's about to attempt, climbing pants and a faded performance fleece half-unzipped in the afternoon sun — he's talking through the route quietly to himself, brow furrowed in concentration, carabiner clinking against his harness as he shifts his weight.",
       "unlock_level": 110
-    },
-    {
-      "id": "sasha_new_02",
-      "alt": "Sitting cross-legged on his apartment floor at some unreasonable hour, acoustic guitar in his lap and a crumpled chord chart beside him, one of Avalanche's stolen socks inexplicably nearby — he's squinting at his own fingers with the same stubborn focus he gives a 7a crux, the city lights of Innsbruck glowing faint through the window behind him.",
-      "unlock_level": 113
-    },
-    {
-      "id": "sasha_new_03",
-      "alt": "On the Nordkette snowfield at golden hour, board strapped to his back and goggles pushed to his forehead, laughing with his head thrown back at something one of his kids just did — the tan line from his goggles perfectly visible, sandy hair wrecked by wind, looking entirely like a man who is exactly where he's supposed to be.",
-      "unlock_level": 116
-    },
-    {
-      "id": "sasha_new_04",
-      "alt": "At a worn kitchen table with a bowl of Kaiserschmarrn dusted in powdered sugar, elbows on the table, blue-green eyes warm and unhurried — he's mid-story, one hand gesturing, the other wrapped around a mug of properly made hot chocolate, the kind of easy Sunday morning that makes the small apartment feel enormous.",
-      "unlock_level": 119
-    },
-    {
-      "id": "sasha_new_05",
-      "alt": "Walking a trail above Innsbruck at dusk, Avalanche lunging chaotically at the end of a taut leash while Sasha holds his ground with the resigned patience of a man who has lost this argument before — trail runners muddy, watch catching the last light, laughing at the dog with his whole face while carrying on a full, earnest sentence of German that Avalanche answers with a howl.",
-      "unlock_level": 122
     }
   ]
 }

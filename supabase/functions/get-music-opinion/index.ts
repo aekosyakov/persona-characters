@@ -20,6 +20,8 @@ interface OpinionRequest {
   trackTitle: string;
   trackArtist: string;
   trackAlbum?: string;
+  /** ISO 639-1 code detected from the user's recent chat messages. */
+  language?: string;
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -58,7 +60,7 @@ Deno.serve(async (req: Request) => {
 
     // --- 2. Parse request ---
     const body = (await req.json()) as OpinionRequest;
-    const { characterId, trackTitle, trackArtist, trackAlbum } = body;
+    const { characterId, trackTitle, trackArtist, trackAlbum, language } = body;
 
     if (!characterId || !trackTitle || !trackArtist) {
       return errorResponse(
@@ -87,6 +89,11 @@ Deno.serve(async (req: Request) => {
       ? `"${trackTitle}" by ${trackArtist} (album: ${trackAlbum})`
       : `"${trackTitle}" by ${trackArtist}`;
 
+    const langCode = language && language !== "en" ? language : null;
+    const langInstruction = langCode
+      ? `\n\nIMPORTANT: Write your opinion in ${langCode === "ru" ? "Russian" : langCode}. Track titles and artist names in "similar" stay in their original language.`
+      : "";
+
     const systemPrompt = `You are ${character.name}, a ${character.occupation ?? "creative person"}.
 Voice: ${character.voice_style ?? "casual and warm"}. Traits: ${personalityTraits.join(", ") || "friendly"}.
 
@@ -95,7 +102,7 @@ Track: ${trackDesc}
 Return valid JSON only. No markdown.
 
 {
-  "opinion": "Your take on this track — 1 sentence max, ~15 words. Talk about the artist, their era/genre/vibe, or what makes them stand out. Be specific, not generic. No filler like 'oh nice choice'. Stay in character. No emojis.",
+  "opinion": "Your genuine take on this track — max 2 short sentences, under 200 characters total. Reference the artist's style, era, or vibe. Be specific, opinionated, passionate. Stay in character. No emojis, no filler like 'oh nice choice'.",
   "similar": [
     {"title": "...", "artist": "..."},
     {"title": "...", "artist": "..."},
@@ -105,10 +112,10 @@ Return valid JSON only. No markdown.
   ]
 }
 
-"similar" = 5 tracks the user would like based on this track. Same vibe/genre/era, different artists preferred. Real tracks only.`;
+"similar" = 5 tracks the user would like based on this track. Same vibe/genre/era, different artists preferred. Real tracks only.${langInstruction}`;
 
     console.log(
-      `[get-music-opinion] char=${characterId} track="${trackTitle}" by "${trackArtist}"`
+      `[get-music-opinion] char=${characterId} track="${trackTitle}" by "${trackArtist}" lang=${language ?? "en"}`
     );
 
     const anthropicResponse = await fetch(
@@ -122,7 +129,7 @@ Return valid JSON only. No markdown.
         },
         body: JSON.stringify({
           model: "claude-haiku-4-5-20251001",
-          max_tokens: 400,
+          max_tokens: 500,
           messages: [
             {
               role: "user",
@@ -157,9 +164,13 @@ Return valid JSON only. No markdown.
       parsed = { opinion: rawText.slice(0, 100), similar: [] };
     }
 
-    const opinion = typeof parsed.opinion === "string"
-      ? parsed.opinion.slice(0, 150)
+    const rawOpinion = typeof parsed.opinion === "string"
+      ? parsed.opinion.slice(0, 500)
       : "";
+    // Truncate at the last sentence boundary to avoid mid-word cuts.
+    const opinion = rawOpinion.length >= 500
+      ? (rawOpinion.slice(0, rawOpinion.lastIndexOf(". ") + 1) || rawOpinion)
+      : rawOpinion;
 
     const similar = Array.isArray(parsed.similar)
       ? parsed.similar

@@ -33,6 +33,18 @@ CHARACTERS_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = CHARACTERS_DIR.parent
 PORT = 8090
 
+# Load .env at startup
+try:
+    from dotenv import load_dotenv
+    for _d in [PROJECT_ROOT, CHARACTERS_DIR / "scripts", Path.cwd()]:
+        for _n in [".env", ".env.development"]:
+            _f = _d / _n
+            if _f.is_file():
+                load_dotenv(_f)
+                break
+except ImportError:
+    pass
+
 SPECIAL_ROLES = [
     "paywall_sad",
     "level_up_happy",
@@ -113,6 +125,154 @@ def _run_deploy_edge_function(func_name):
     _run_subprocess(["supabase", "functions", "deploy", func_name, "--no-verify-jwt"])
 
 
+def _run_delete_character(char_id):
+    _run_subprocess([
+        sys.executable,
+        str(CHARACTERS_DIR / "scripts" / "remove_character.py"),
+        char_id,
+        "--yes",
+    ])
+
+
+# --- Concept generation infrastructure ---
+import uuid as _uuid
+
+_concepts_store = {}  # session_id -> {concepts: [...], images: {idx: path}}
+_CONCEPTS_DIR = Path("/tmp/persona_concepts")
+_CONCEPTS_DIR.mkdir(exist_ok=True)
+
+
+def _generate_concepts(theme=""):
+    """Generate 10 character concepts via Claude API."""
+    import anthropic
+
+    client = anthropic.Anthropic()
+
+    # Load existing characters to avoid duplicates
+    existing = []
+    for d in sorted(CHARACTERS_DIR.iterdir()):
+        if d.is_dir() and not d.name.startswith("_") and d.name not in ("output", "scripts"):
+            p = d / "profile.json"
+            if p.exists():
+                pd = json.loads(p.read_text())
+                existing.append(f"{pd.get('name', d.name)} — {pd.get('occupation', '?')}")
+
+    existing_str = "\n".join(f"  - {e}" for e in existing)
+    theme_str = f"\nTheme/vibe to explore: {theme}" if theme else ""
+
+    prompt = f"""Generate 10 unique character concepts for a companion chat app.
+These are AI companions that users chat with — each needs a distinct personality, look, and vibe.
+
+Existing characters (DO NOT duplicate these archetypes):
+{existing_str}
+{theme_str}
+Requirements:
+- Mix of genders (roughly balanced)
+- Diverse ethnicities and backgrounds (specific heritage, not generic)
+- Ages 22-32
+- Each must feel distinct — different vibes, aesthetics, personalities
+- Occupations should be interesting and specific (not generic)
+- Real cities they live in (not generic "lives in a city")
+- Specific hobbies, fears, comfort foods, music tastes — make them feel real
+- A pet OR a reason they don't have one
+
+Return a JSON array of 10 objects, each with:
+- "name": first name only
+- "concept": 2-3 sentence concept (occupation, personality, what makes them unique)
+- "tagline": catchy 5-8 word tagline
+- "gender": "female" or "male"
+- "age": number
+- "ethnicity": specific heritage (e.g. "Korean-American", "Afro-Brazilian", "Scottish-Indian")
+- "current_city": real city where they live
+- "origin_city": where they grew up
+- "languages": array of languages they speak
+- "occupation": specific job title (2-4 words)
+- "pet": object with "type" and "name" (or null if no pet)
+- "hobby": unexpected or unique hobby
+- "comfort_food": specific comfort food tied to their background
+- "music_taste": specific genres or artists
+- "fear": a quirky or irrational fear
+- "defining_feature": most iconic physical detail (glasses, tattoo, dimples, scar, freckles etc.)
+- "hair": hair color, texture, typical style
+- "eyes": eye color and shape
+- "skin": skin tone
+- "build": body type
+- "style_vibe": their fashion/aesthetic in 3-5 words
+- "color_primary": their signature color name (e.g. "burnt orange", "seafoam green")
+- "color_hex": hex code for that color
+- "visual": 1 sentence for Pixar-style 3D portrait generation (combine appearance + outfit + expression + vibe)
+
+Return ONLY valid JSON array, no markdown."""
+
+    response = client.messages.create(
+        model="claude-sonnet-4-6",
+        max_tokens=8000,
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    text = response.content[0].text.strip()
+    if text.startswith("```"):
+        text = text.split("```")[1]
+        if text.startswith("json"):
+            text = text[4:]
+    # Try parsing, fix truncated JSON if needed
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Truncated — find last complete object
+        import re
+        objects = list(re.finditer(r'\{[^{}]+\}', text))
+        if objects:
+            last_end = objects[-1].end()
+            fixed = text[:last_end] + "\n]"
+            return json.loads(fixed)
+        raise
+
+
+def _generate_concept_portrait(session_id, idx, visual_desc, name):
+    """Generate a portrait for a concept using Gemini."""
+    try:
+        from google import genai
+        from google.genai import types as genai_types
+
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if not api_key:
+            return
+
+        style_path = CHARACTERS_DIR / "_shared" / "style_directive.json"
+        style = json.loads(style_path.read_text())["style_short"] if style_path.exists() else "Pixar-style 3D render"
+
+        prompt = (
+            f"Portrait of {visual_desc}. "
+            f"{style}, upper body focus, looking at camera with warm engaging expression, "
+            f"soft bokeh background, 1:1 square."
+        )
+
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model="gemini-3-pro-image-preview",
+            contents=[prompt],
+            config=genai_types.GenerateContentConfig(
+                response_modalities=["IMAGE"],
+                image_config=genai_types.ImageConfig(aspect_ratio="1:1"),
+            ),
+        )
+
+        for part in response.candidates[0].content.parts:
+            if part.inline_data is not None:
+                from PIL import Image as PILImage
+                from io import BytesIO as _BytesIO
+                img = PILImage.open(_BytesIO(part.inline_data.data)).convert("RGB")
+                out_path = _CONCEPTS_DIR / f"{session_id}_{idx}.jpg"
+                img.save(out_path, "JPEG", quality=88)
+                if session_id in _concepts_store:
+                    _concepts_store[session_id]["images"][idx] = str(out_path)
+                print(f"  Concept portrait {idx} ({name}) done")
+                return
+    except Exception as e:
+        print(f"  Concept portrait {idx} ({name}) FAILED: {e}")
+
+
 def discover_characters():
     """Find all characters that have a gallery_manifest.json."""
     chars = []
@@ -136,7 +296,6 @@ def discover_characters():
             specials[role] = sp.exists()
         # Check avatar-related images
         avatar_dir = d / "images" / "avatar_default"
-        avatars_dir = d / "images" / "avatars"
         ref_img = d / "images" / "reference.png"
         avatar_candidates = []
         if avatar_dir.exists():
@@ -145,13 +304,20 @@ def discover_characters():
                 thumb = avatar_dir / f"v{v}_256x256.png"
                 if orig.exists() or thumb.exists():
                     avatar_candidates.append(v)
-        path_avatars = {}
-        for role in ("flirt", "friend"):
-            pa = avatars_dir / f"{role}.jpg"
-            path_avatars[role] = pa.exists()
         has_avatar = (special_dir / "avatar.jpg").exists()
-        has_chat_avatar = (special_dir / "chat_avatar.jpg").exists()
         has_reference = ref_img.exists()
+        # Try to identify avatar source (match against gallery images)
+        avatar_source = None
+        if has_avatar:
+            avatar_path = special_dir / "avatar.jpg"
+            avatar_size = avatar_path.stat().st_size
+            gallery_dir_path = d / "images" / "gallery"
+            if gallery_dir_path.exists():
+                for gimg in gallery_dir_path.glob("*.jpg"):
+                    if gimg.stat().st_size == avatar_size:
+                        # Quick size-match heuristic
+                        avatar_source = gimg.stem
+                        break
         chars.append({
             "id": d.name,
             "name": profile_data.get("name", d.name.title()),
@@ -159,10 +325,12 @@ def discover_characters():
             "image_count": img_count,
             "specials": specials,
             "avatar_candidates": avatar_candidates,
-            "path_avatars": path_avatars,
             "has_avatar": has_avatar,
-            "has_chat_avatar": has_chat_avatar,
             "has_reference": has_reference,
+            "avatar_source": avatar_source,
+            "is_featured": profile_data.get("is_featured", False),
+            "is_character_of_week": profile_data.get("is_character_of_week", False),
+            "featured_image": (special_dir / "featured.jpg").exists(),
         })
     return chars
 
@@ -259,6 +427,69 @@ def discover_all_characters():
     return chars
 
 
+def character_status(char_id):
+    """Get comprehensive file status for a character."""
+    d = CHARACTERS_DIR / char_id
+    if not d.is_dir():
+        return None
+
+    files = {}
+    # Core files
+    for f in ["profile.json", "backstory.txt", "backstory_seed.txt", "v2_data.json",
+              "scenarios.json", "scenarios_seed.json", "knowledge_facts.json",
+              "visual_dna.json", "system_prompt.txt", "gallery_manifest.json",
+              "chat_photos_manifest.json", "_avatar_scenes.json"]:
+        files[f] = (d / f).exists()
+
+    # Milestones
+    ms_dir = d / "milestones"
+    files["milestones/flirt.json"] = (ms_dir / "flirt.json").exists()
+    files["milestones/friendship.json"] = (ms_dir / "friendship.json").exists()
+
+    # Text
+    files["text/level_hints.json"] = (d / "text" / "level_hints.json").exists()
+    files["text/secrets.json"] = (d / "text" / "secrets.json").exists()
+
+    # Images
+    img_dir = d / "images"
+    files["images/reference.png"] = (img_dir / "reference.png").exists()
+
+    # Avatar candidates
+    av_dir = img_dir / "avatar_default"
+    avatar_candidates = []
+    if av_dir.exists():
+        for v in range(1, 6):
+            if (av_dir / f"v{v}_original_1024x1024.png").exists() or (av_dir / f"v{v}_256x256.png").exists():
+                avatar_candidates.append(v)
+
+    # Gallery image count
+    gallery_dir = img_dir / "gallery"
+    gallery_count = len(list(gallery_dir.glob("*.jpg"))) if gallery_dir.exists() else 0
+
+    # Gallery manifest image count
+    manifest_count = 0
+    manifest_path = d / "gallery_manifest.json"
+    if manifest_path.exists():
+        m = json.loads(manifest_path.read_text())
+        manifest_count = len(m.get("images", []))
+
+    # Profile info
+    profile = {}
+    if (d / "profile.json").exists():
+        profile = json.loads((d / "profile.json").read_text())
+
+    return {
+        "id": char_id,
+        "name": profile.get("name", char_id.title()),
+        "color": profile.get("colors", {}).get("primary", "#7C3AED"),
+        "files": files,
+        "avatar_candidates": avatar_candidates,
+        "gallery_count": gallery_count,
+        "manifest_count": manifest_count,
+        "profile": profile,
+    }
+
+
 CATEGORIES_JSON = CHARACTERS_DIR / "_shared" / "categories.json"
 CATEGORY_IMAGES_DIR = CHARACTERS_DIR / "_shared" / "images" / "categories"
 
@@ -304,6 +535,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .char-btn.active { border-color: var(--char-color); color: #fff; background: color-mix(in srgb, var(--char-color) 20%, #1a1a2e); }
   .char-btn .count { background: #333; padding: 2px 6px; border-radius: 10px; font-size: 11px; }
   .char-btn.active .count { background: var(--char-color); }
+  .char-badge { font-size: 11px; line-height: 1; margin-right: 2px; }
+  .char-badge.cotw { color: #fbbf24; }
+  .char-badge.feat { color: #22c55e; font-size: 8px; }
 
   .main { padding: 24px; max-width: 1400px; margin: 0 auto; }
   .path-section { margin-bottom: 32px; }
@@ -427,6 +661,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <span class="subtitle">Drag to reorder &middot; Click actions to delete or assign special roles</span>
   <div class="nav-links">
     <a class="nav-link active" href="/">Gallery</a>
+    <a class="nav-link" href="/studio">Studio</a>
     <a class="nav-link" href="/texts">Texts</a>
     <a class="nav-link" href="/deploy">Deploy</a>
   </div>
@@ -505,14 +740,17 @@ async function init() {
 
 function renderCharBar() {
   const bar = document.getElementById('charsBar');
-  bar.innerHTML = characters.map(c => `
-    <button class="char-btn ${c.id === currentChar ? 'active' : ''}"
+  bar.innerHTML = characters.map(c => {
+    const badges = [];
+    if (c.is_character_of_week) badges.push('<span class="char-badge cotw" title="Character of the Week">★</span>');
+    if (c.is_featured) badges.push('<span class="char-badge feat" title="Featured">●</span>');
+    return `<button class="char-btn ${c.id === currentChar ? 'active' : ''}"
             style="--char-color: ${c.color}"
             onclick="selectChar('${c.id}')">
-      ${c.name}
+      ${badges.join('')}${c.name}
       <span class="count">${c.image_count}</span>
-    </button>
-  `).join('');
+    </button>`;
+  }).join('');
 }
 
 async function selectChar(charId) {
@@ -548,6 +786,28 @@ function renderGallery() {
   }
 
   let html = '';
+
+  // Home Page Placement section
+  const isFeatured = char.is_featured || false;
+  const isCotw = char.is_character_of_week || false;
+  const hasFeaturedImg = char.featured_image || false;
+  const featuredImgSrc = hasFeaturedImg ? `/special/${currentChar}/featured.jpg?t=${Date.now()}` : null;
+  html += `<div class="home-placement-section">
+    <div class="hp-row">
+      <span class="hp-label">Home Page</span>
+      <span class="hp-pill ${isFeatured ? 'hp-on' : ''}" onclick="toggleFeatured()">${isFeatured ? '● Featured' : '○ Featured'}</span>
+      <span class="hp-pill hp-cotw ${isCotw ? 'hp-on' : ''}" onclick="toggleCharacterOfWeek()">${isCotw ? '★ Character of the Week' : '☆ Character of the Week'}</span>
+    </div>
+    <div class="hp-featured-img">
+      <div class="hp-featured-label">Featured Tile Image <span style="color:#666;font-size:11px">(landscape)</span></div>
+      <div class="hp-featured-card" onclick="uploadFeaturedImage()">
+        ${hasFeaturedImg
+          ? `<img src="${featuredImgSrc}" onerror="this.replaceWith(createEmpty())"><button class="btn-clear" onclick="event.stopPropagation();clearFeaturedImage()">Remove</button>`
+          : `<div class="empty" style="height:80px;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;cursor:pointer">Click to upload</div>`
+        }
+      </div>
+    </div>
+  </div>`;
 
   // Special images section
   html += `<div class="special-section"><div class="special-header">Special Images</div><div class="special-grid">`;
@@ -585,101 +845,74 @@ function renderGallery() {
     html += `</div></div>`;
   }
 
-  // Path tabs
-  const paths = Object.keys(manifest);
+  // Detect flat vs legacy manifest format
+  const isFlat = Array.isArray(manifest.images);
+  const allImages = isFlat ? manifest.images : [];
   const charColor = char.color;
-  html += `<div class="path-tabs" style="--char-color: ${charColor}">`;
-  for (const path of paths) {
-    const pathData = manifest[path];
-    const totalImages = Object.values(pathData).reduce((sum, t) => sum + (t.images || []).length, 0);
-    const isActive = path === currentPath;
-    html += `<button class="path-tab ${isActive ? 'active' : ''}" style="--char-color: ${charColor}" onclick="selectPath('${path}')">${path}<span class="tab-count">${totalImages}</span></button>`;
-  }
-  html += `</div>`;
 
-  // Current path tiers
-  if (currentPath && manifest[currentPath]) {
-    const pathData = manifest[currentPath];
-    for (const [tier, tierData] of Object.entries(pathData)) {
-      const images = tierData.images || [];
-      const level = tierData.unlock_level || '?';
-      html += `<div class="tier-section">`;
-      html += `<div class="tier-header">${tier} <span class="level">Level ${level}</span> <span class="badge">${images.length} images</span> <button class="btn-add" onclick="addImages('${currentPath}', '${tier}')">+ Add</button></div>`;
-      html += `<div class="image-grid" data-path="${currentPath}" data-tier="${tier}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">`;
-      images.forEach((img, idx) => {
-        const src = `/gallery/${currentChar}/${img.id}.jpg`;
-        const flirtClass = img.flirt_only ? 'flirt-badge' : 'flirt-badge flirt-off';
-        const flirtLabel = img.flirt_only ? '&#x2665; flirt' : '&#x2661;';
-        html += `
-          <div class="image-card" draggable="true" data-path="${currentPath}" data-tier="${tier}" data-idx="${idx}"
-               ondragstart="onDragStart(event, '${currentPath}', '${tier}', ${idx})" ondragend="onDragEnd(event)">
-            <img src="${src}" onerror="this.outerHTML='<div class=\\'missing\\'>No image</div>'" loading="lazy" onclick="openLightbox('${currentPath}', '${tier}', ${idx})">
-            <div class="${flirtClass}" onclick="toggleFlirt('${currentPath}', '${tier}', ${idx})" title="Toggle flirt">${flirtLabel}</div>
-            <div class="overlay">
-              <span class="idx">#${idx + 1}</span>
-              <div class="actions">
-                <button class="btn btn-special" onclick="openAssignModal('${currentPath}', '${tier}', ${idx})" title="Assign as special">&#9733;</button>
-                <button class="btn btn-delete" onclick="deleteImage('${currentPath}', '${tier}', ${idx})" title="Delete">&times;</button>
-              </div>
+  if (isFlat) {
+    // Flat gallery: single list of images
+    html += `<div class="path-tabs" style="--char-color: ${charColor}">`;
+    html += `<button class="path-tab active" style="--char-color: ${charColor}">Images<span class="tab-count">${allImages.length}</span></button>`;
+    html += `</div>`;
+
+    html += `<div class="tier-section">`;
+    html += `<div class="image-grid" data-path="images" data-tier="flat" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">`;
+    allImages.forEach((img, idx) => {
+      const src = `/gallery/${currentChar}/${img.id}.jpg`;
+      const level = img.unlock_level || '?';
+      html += `
+        <div class="image-card" draggable="true" data-path="images" data-tier="flat" data-idx="${idx}"
+             ondragstart="onDragStart(event, 'images', 'flat', ${idx})" ondragend="onDragEnd(event)">
+          <img src="${src}" onerror="this.outerHTML='<div class=\\'missing\\'>No image</div>'" loading="lazy" onclick="openLightboxFlat(${idx})">
+          <div class="overlay">
+            <span class="idx">#${idx + 1}</span>
+            <span class="level-badge">Lv ${level}</span>
+            <div class="actions">
+              <button class="btn btn-special" onclick="openAssignModal('images', 'flat', ${idx})" title="Assign as special">&#9733;</button>
+              <button class="btn btn-delete" onclick="deleteImage('images', 'flat', ${idx})" title="Delete">&times;</button>
             </div>
-            <div class="label">${img.id}</div>
-          </div>`;
-      });
-      html += `</div></div>`;
-    }
+          </div>
+          <div class="label">${img.id}</div>
+        </div>`;
+    });
+    html += `</div></div>`;
   }
 
-  // Avatars section (below gallery)
-  html += `<div class="avatars-section"><div class="avatars-header">Avatars</div>`;
+  // Avatar section (below gallery)
+  html += `<div class="avatars-section"><div class="avatars-header">Avatar</div>`;
+  html += `<div class="avatars-row">`;
 
-  // Reference image
-  html += `<div class="avatars-row-label">Reference</div><div class="avatars-row">`;
+  // Current avatar
+  if (char.has_avatar) {
+    const avSrc = `/special/${currentChar}/avatar.jpg?t=${Date.now()}`;
+    const sourceLabel = char.avatar_source ? `Source: ${char.avatar_source}` : 'avatar.jpg';
+    html += `<div class="avatar-card selected"><img src="${avSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${avSrc}', 'avatar.jpg')"><div class="avatar-label">${sourceLabel}</div></div>`;
+  } else if (char.has_reference) {
+    const refSrc = `/reference/${currentChar}/reference.png?t=${Date.now()}`;
+    html += `<div class="avatar-card"><img src="${refSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${refSrc}', 'reference.png')"><div class="avatar-label">reference (no avatar.jpg)</div></div>`;
+  } else {
+    html += `<div class="avatar-card"><div class="empty" style="width:150px;height:150px">No avatar</div><div class="avatar-label">Set from gallery &#9733;</div></div>`;
+  }
+
+  // Reference image (if different from avatar)
   if (char.has_reference) {
     const refSrc = `/reference/${currentChar}/reference.png?t=${Date.now()}`;
-    html += `<div class="avatar-card selected"><img src="${refSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${refSrc}', 'reference.png')"><div class="avatar-label">reference.png</div></div>`;
-  } else {
-    html += `<div class="avatar-card"><div class="empty" style="width:150px;height:150px">No reference</div><div class="avatar-label">reference.png</div></div>`;
+    html += `<div class="avatar-card"><img src="${refSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${refSrc}', 'reference.png')"><div class="avatar-label">reference.png</div></div>`;
   }
+
   html += `</div>`;
 
-  // Avatar candidates
+  // Avatar candidates (collapsed, show only if present)
   if (char.avatar_candidates && char.avatar_candidates.length > 0) {
-    html += `<div class="avatars-row-label">Candidates (avatar_default)</div><div class="avatars-row">`;
+    html += `<div class="avatars-row-label" style="margin-top:12px">Candidates</div><div class="avatars-row">`;
     for (const v of char.avatar_candidates) {
       const origSrc = `/avatar_default/${currentChar}/v${v}_original_1024x1024.png`;
       const thumbSrc = `/avatar_default/${currentChar}/v${v}_256x256.png?t=${Date.now()}`;
-      html += `<div class="avatar-card"><img src="${thumbSrc}" width="128" height="128" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${origSrc}', 'Candidate v${v}')"><div class="avatar-label">v${v}</div></div>`;
+      html += `<div class="avatar-card"><img src="${thumbSrc}" width="100" height="100" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${origSrc}', 'Candidate v${v}')"><div class="avatar-label">v${v}</div></div>`;
     }
     html += `</div>`;
   }
-
-  // Main avatar + chat avatar
-  html += `<div class="avatars-row-label">Main Avatars (special/)</div><div class="avatars-row">`;
-  if (char.has_avatar) {
-    const avSrc = `/special/${currentChar}/avatar.jpg?t=${Date.now()}`;
-    html += `<div class="avatar-card"><img src="${avSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${avSrc}', 'avatar.jpg')"><div class="avatar-label">avatar.jpg</div></div>`;
-  } else {
-    html += `<div class="avatar-card"><div class="empty" style="width:150px;height:150px">Not set</div><div class="avatar-label">avatar.jpg</div></div>`;
-  }
-  if (char.has_chat_avatar) {
-    const caSrc = `/special/${currentChar}/chat_avatar.jpg?t=${Date.now()}`;
-    html += `<div class="avatar-card"><img src="${caSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${caSrc}', 'chat_avatar.jpg')"><div class="avatar-label">chat_avatar.jpg</div></div>`;
-  } else {
-    html += `<div class="avatar-card"><div class="empty" style="width:150px;height:150px">Not set</div><div class="avatar-label">chat_avatar.jpg</div></div>`;
-  }
-  html += `</div>`;
-
-  // Path avatars (flirt, friend)
-  html += `<div class="avatars-row-label">Path Avatars (avatars/)</div><div class="avatars-row">`;
-  for (const role of ['flirt', 'friend']) {
-    if (char.path_avatars[role]) {
-      const paSrc = `/avatars/${currentChar}/${role}.jpg?t=${Date.now()}`;
-      html += `<div class="avatar-card"><img src="${paSrc}" width="150" height="150" style="object-fit:cover;cursor:pointer" onclick="openLightboxSrc('${paSrc}', '${role}.jpg')"><div class="avatar-label">${role}.jpg</div></div>`;
-    } else {
-      html += `<div class="avatar-card"><div class="empty" style="width:150px;height:150px">Not set</div><div class="avatar-label">${role}.jpg</div></div>`;
-    }
-  }
-  html += `</div>`;
 
   html += `</div>`;
 
@@ -723,7 +956,7 @@ function onDrop(e) {
   if (targetIdx === dragData.idx) return;
 
   const manifest = manifests[currentChar];
-  const images = manifest[targetPath][targetTier].images;
+  const images = getManifestImages(manifest, targetPath, targetTier);
   const [moved] = images.splice(dragData.idx, 1);
   images.splice(targetIdx > dragData.idx ? targetIdx - 1 : targetIdx, 0, moved);
   markDirty();
@@ -744,7 +977,7 @@ async function onSpecialDrop(e, role) {
   e.currentTarget.classList.remove('drag-over');
   if (!dragData) return;
   const manifest = manifests[currentChar];
-  const img = manifest[dragData.path][dragData.tier].images[dragData.idx];
+  const img = getManifestImages(manifest, dragData.path, dragData.tier)[dragData.idx];
   const resp = await fetch('/api/assign-special', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -775,7 +1008,7 @@ async function onCategoryDrop(e, categoryId) {
   e.currentTarget.classList.remove('drag-over');
   if (!dragData) return;
   const manifest = manifests[currentChar];
-  const img = manifest[dragData.path][dragData.tier].images[dragData.idx];
+  const img = getManifestImages(manifest, dragData.path, dragData.tier)[dragData.idx];
   const src = `/gallery/${currentChar}/${img.id}.jpg`;
   const resp = await fetch('/api/assign-category-image', {
     method: 'POST',
@@ -811,9 +1044,10 @@ async function clearCategoryImage(categoryId) {
 
 function deleteImage(path, tier, idx) {
   const manifest = manifests[currentChar];
-  const img = manifest[path][tier].images[idx];
+  const images = getManifestImages(manifest, path, tier);
+  const img = images[idx];
   if (!confirm(`Delete ${img.id}?`)) return;
-  manifest[path][tier].images.splice(idx, 1);
+  images.splice(idx, 1);
   // Also delete from disk via API
   fetch('/api/delete-image', {
     method: 'POST',
@@ -832,7 +1066,39 @@ async function toggleFlirt(path, tier, idx) {
   });
   const result = await resp.json();
   if (result.ok) {
-    manifests[currentChar][path][tier].images[idx].flirt_only = result.flirt_only;
+    getManifestImages(manifests[currentChar], path, tier)[idx].flirt_only = result.flirt_only;
+    renderGallery();
+  }
+}
+
+async function toggleCharacterOfWeek() {
+  const resp = await fetch('/api/toggle-cotw', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    // Exclusive: clear all others, set current
+    for (const c of characters) {
+      c.is_character_of_week = (c.id === currentChar) ? result.is_character_of_week : false;
+    }
+    renderCharBar();
+    renderGallery();
+  }
+}
+
+async function toggleFeatured() {
+  const resp = await fetch('/api/toggle-featured', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    const char = characters.find(c => c.id === currentChar);
+    if (char) char.is_featured = result.is_featured;
+    renderCharBar();
     renderGallery();
   }
 }
@@ -841,8 +1107,11 @@ function openAssignModal(path, tier, idx) {
   assignTarget = { path, tier, idx };
   const modal = document.getElementById('modal');
   const list = document.getElementById('roleList');
+  let html = `<div class="role-option" style="color:#22c55e;font-weight:600" onclick="setAsAvatar()">Set as Avatar</div>`;
+  html += `<div class="role-option" style="color:#f59e0b;font-weight:600" onclick="setAsFeaturedImage()">Set as Featured Image</div>`;
+  html += `<div style="border-top:1px solid #333; margin:12px 0 8px; padding-top:8px; font-size:12px; color:#666; text-transform:uppercase; letter-spacing:1px">Special images</div>`;
   const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary', 'event_secret_unlock', 'event_music_access'];
-  let html = roles.map(r => `
+  html += roles.map(r => `
     <div class="role-option" onclick="assignSpecial('${r}')">${r.replace(/_/g, ' ')}</div>
   `).join('');
   if (categories.length > 0) {
@@ -863,7 +1132,7 @@ function closeModal() {
 async function assignCategoryFromModal(categoryId) {
   if (!assignTarget) return;
   const manifest = manifests[currentChar];
-  const img = manifest[assignTarget.path][assignTarget.tier].images[assignTarget.idx];
+  const img = getManifestImages(manifest, assignTarget.path, assignTarget.tier)[assignTarget.idx];
   closeModal();
   const resp = await fetch('/api/assign-category-image', {
     method: 'POST',
@@ -884,7 +1153,7 @@ async function assignCategoryFromModal(categoryId) {
 async function assignSpecial(role) {
   if (!assignTarget) return;
   const manifest = manifests[currentChar];
-  const img = manifest[assignTarget.path][assignTarget.tier].images[assignTarget.idx];
+  const img = getManifestImages(manifest, assignTarget.path, assignTarget.tier)[assignTarget.idx];
   closeModal();
   const resp = await fetch('/api/assign-special', {
     method: 'POST',
@@ -916,6 +1185,88 @@ async function clearSpecial(role) {
     const char = characters.find(c => c.id === currentChar);
     char.specials[role] = false;
     renderGallery();
+  }
+}
+
+async function setAsFeaturedImage() {
+  if (!assignTarget) return;
+  const manifest = manifests[currentChar];
+  const img = getManifestImages(manifest, assignTarget.path, assignTarget.tier)[assignTarget.idx];
+  closeModal();
+  const resp = await fetch('/api/set-featured-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar, image_id: img.id }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast(`Set ${img.id} as featured image`);
+    const char = characters.find(c => c.id === currentChar);
+    char.featured_image = img.id;
+    renderGallery();
+  } else {
+    toast(result.error || 'Failed', true);
+  }
+}
+
+function uploadFeaturedImage() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/jpeg,image/png,image/webp';
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('character', currentChar);
+    const resp = await fetch('/api/upload-featured-image', { method: 'POST', body: formData });
+    const result = await resp.json();
+    if (result.ok) {
+      toast('Featured image uploaded');
+      const char = characters.find(c => c.id === currentChar);
+      char.featured_image = true;
+      renderGallery();
+    } else {
+      toast(result.error || 'Upload failed', true);
+    }
+  };
+  input.click();
+}
+
+async function clearFeaturedImage() {
+  const resp = await fetch('/api/clear-featured-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast('Featured image removed');
+    const char = characters.find(c => c.id === currentChar);
+    char.featured_image = false;
+    renderGallery();
+  }
+}
+
+async function setAsAvatar() {
+  if (!assignTarget) return;
+  const manifest = manifests[currentChar];
+  const img = getManifestImages(manifest, assignTarget.path, assignTarget.tier)[assignTarget.idx];
+  closeModal();
+  const resp = await fetch('/api/set-avatar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ character: currentChar, image_id: img.id }),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast(`Set ${img.id} as avatar`);
+    const char = characters.find(c => c.id === currentChar);
+    char.has_avatar = true;
+    char.avatar_source = img.id;
+    renderGallery();
+  } else {
+    toast(result.error || 'Failed', true);
   }
 }
 
@@ -964,8 +1315,9 @@ function addImages(path, tier) {
       const result = await resp.json();
       if (result.ok) {
         const manifest = manifests[currentChar];
+        const images = getManifestImages(manifest, path, tier);
         for (const img of result.images) {
-          manifest[path][tier].images.push(img);
+          images.push(img);
         }
         // Update image count in character bar
         const char = characters.find(c => c.id === currentChar);
@@ -988,24 +1340,32 @@ function addImages(path, tier) {
 let lbImages = [];
 let lbIndex = 0;
 
+function getManifestImages(manifest, path, tier) {
+  if (tier === 'flat' && Array.isArray(manifest.images)) {
+    return manifest.images;
+  }
+  return manifest[path] && manifest[path][tier] ? manifest[path][tier].images || [] : [];
+}
+
+function openLightboxFlat(idx) {
+  const manifest = manifests[currentChar];
+  const images = manifest.images || [];
+  lbImages = images.map(img => ({ src: `/gallery/${currentChar}/${img.id}.jpg`, label: img.id }));
+  lbIndex = idx;
+  showLightboxImage();
+  document.getElementById('lightbox').classList.add('show');
+}
+
 function openLightbox(path, tier, idx) {
   const manifest = manifests[currentChar];
+  if (tier === 'flat') { openLightboxFlat(idx); return; }
   if (path && tier !== undefined) {
-    // Gallery image — collect all images in current path
     lbImages = [];
-    let startIdx = 0;
-    for (const [t, td] of Object.entries(manifest[path])) {
-      for (const img of (td.images || [])) {
-        if (t === tier && lbImages.length === startIdx + idx) {
-          // Mark the clicked image
-        }
-        lbImages.push({ src: `/gallery/${currentChar}/${img.id}.jpg`, label: img.id });
-      }
-      if (t < tier) startIdx += (td.images || []).length;
-    }
-    // Recalculate — find exact position
     let pos = 0;
     for (const [t, td] of Object.entries(manifest[path])) {
+      for (const img of (td.images || [])) {
+        lbImages.push({ src: `/gallery/${currentChar}/${img.id}.jpg`, label: img.id });
+      }
       if (t === tier) { pos += idx; break; }
       pos += (td.images || []).length;
     }
@@ -1082,6 +1442,9 @@ HTML_TEXTS_PAGE = r"""<!DOCTYPE html>
   .char-btn.active { border-color: var(--char-color); color: #fff; background: color-mix(in srgb, var(--char-color) 20%, #1a1a2e); }
   .char-btn .count { background: #333; padding: 2px 6px; border-radius: 10px; font-size: 11px; }
   .char-btn.active .count { background: var(--char-color); }
+  .char-badge { font-size: 11px; line-height: 1; margin-right: 2px; }
+  .char-badge.cotw { color: #fbbf24; }
+  .char-badge.feat { color: #22c55e; font-size: 8px; }
 
   .main { padding: 24px; max-width: 1200px; margin: 0 auto; padding-bottom: 60px; }
 
@@ -1394,6 +1757,656 @@ init();
 """
 
 
+HTML_STUDIO_PAGE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character Studio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0f; color: #e0e0e0; }
+  .header { padding: 16px 24px; background: #111118; border-bottom: 1px solid #2a2a3e; display: flex; align-items: center; gap: 16px; }
+  .header h1 { font-size: 20px; font-weight: 600; }
+  .header .subtitle { color: #888; font-size: 13px; }
+  .nav-links { margin-left: auto; display: flex; gap: 4px; }
+  .nav-link { padding: 6px 16px; border-radius: 6px; color: #888; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+  .nav-link:hover { color: #ccc; background: #1a1a2e; }
+  .nav-link.active { color: #fff; background: #7C3AED; }
+
+  .layout { display: flex; height: calc(100vh - 57px); }
+  .sidebar { width: 200px; background: #111118; border-right: 1px solid #2a2a3e; overflow-y: auto; flex-shrink: 0; }
+  .sidebar .char-item { padding: 10px 16px; cursor: pointer; font-size: 13px; border-left: 3px solid transparent; transition: all 0.15s; display: flex; align-items: center; gap: 8px; }
+  .sidebar .char-item:hover { background: #1a1a2e; }
+  .sidebar .char-item.active { background: #1a1a2e; border-left-color: var(--c); color: #fff; }
+  .sidebar .char-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+  .sidebar .char-item .status-icons { margin-left: auto; font-size: 10px; color: #666; }
+  .sidebar .create-btn { padding: 12px 16px; cursor: pointer; font-size: 13px; font-weight: 600; color: #22c55e; border-bottom: 1px solid #2a2a3e; display: flex; align-items: center; gap: 6px; }
+  .sidebar .create-btn:hover { background: rgba(34,197,94,0.1); }
+
+  .main-panel { flex: 1; overflow-y: auto; padding: 24px; }
+
+  .section { background: #111118; border: 1px solid #2a2a3e; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .section h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .section h3 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; color: #A78BFA; }
+  .section .desc { font-size: 13px; color: #888; margin-bottom: 12px; }
+
+  .form-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }
+  .form-row label { font-size: 13px; color: #aaa; width: 80px; flex-shrink: 0; }
+  .form-row input, .form-row textarea { flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #333; background: #1a1a2e; color: #e0e0e0; font-size: 13px; font-family: inherit; }
+  .form-row input:focus, .form-row textarea:focus { outline: none; border-color: #A78BFA; }
+  .form-row textarea { min-height: 60px; resize: vertical; }
+
+  .btn { padding: 8px 20px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: #7C3AED; color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #6D28D9; }
+  .btn-green { background: #22c55e; color: #fff; }
+  .btn-green:hover:not(:disabled) { background: #16a34a; }
+  .btn-secondary { background: #1a1a2e; color: #A78BFA; border: 1px solid #A78BFA; }
+  .btn-secondary:hover:not(:disabled) { background: rgba(167,139,250,0.15); }
+  .btn-sm { padding: 4px 12px; font-size: 12px; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .home-placement-section { margin-bottom: 20px; }
+  .hp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .hp-label { font-size: 11px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+  .hp-pill { display: inline-block; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1.5px solid #2a2a3e; background: #13131f; color: #666; transition: all 0.15s; white-space: nowrap; user-select: none; }
+  .hp-pill:hover { border-color: #555; background: #1a1a2e; color: #999; }
+  .hp-pill.hp-on { border-color: #22c55e; background: rgba(34,197,94,0.1); color: #4ade80; font-weight: 600; }
+  .hp-pill.hp-cotw.hp-on { border-color: #A78BFA; background: rgba(124,58,237,0.12); color: #c4b5fd; font-weight: 600; }
+  .hp-featured-img { margin-top: 4px; }
+  .hp-featured-label { font-size: 11px; font-weight: 600; color: #888; margin-bottom: 6px; }
+  .hp-featured-card { width: 200px; border-radius: 10px; overflow: hidden; border: 1.5px dashed #2a2a3e; cursor: pointer; position: relative; background: #13131f; }
+  .hp-featured-card:hover { border-color: #555; }
+  .hp-featured-card img { width: 100%; height: 100px; object-fit: cover; display: block; }
+  .hp-featured-card .btn-clear { position: absolute; top: 4px; right: 4px; background: rgba(239,68,68,0.85); color: white; border: none; border-radius: 6px; padding: 2px 8px; font-size: 10px; cursor: pointer; }
+
+  .file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .file-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+  .file-row:hover { background: #1a1a2e; }
+  .file-row .icon { font-size: 14px; width: 20px; text-align: center; }
+  .file-row .fname { flex: 1; color: #ccc; }
+  .file-row .missing { color: #666; font-style: italic; }
+  .file-row .action-btn { font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid #444; background: transparent; color: #888; cursor: pointer; }
+  .file-row .action-btn:hover { border-color: #A78BFA; color: #A78BFA; }
+
+  .step-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .step-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid #333; background: #1a1a2e; color: #ccc; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.15s; }
+  .step-btn:hover { border-color: #A78BFA; color: #A78BFA; }
+  .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .step-btn.running { border-color: #60a5fa; color: #60a5fa; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  .avatar-grid { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .avatar-card { border: 2px solid #333; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.2s; position: relative; }
+  .avatar-card:hover { border-color: #A78BFA; transform: scale(1.02); }
+  .avatar-card.selected { border-color: #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.3); }
+  .avatar-card img { width: 140px; height: 140px; object-fit: cover; display: block; }
+  .avatar-card .av-label { text-align: center; padding: 4px; font-size: 11px; color: #888; background: #111; }
+  .avatar-card .av-check { position: absolute; top: 6px; right: 6px; background: #22c55e; color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+
+  .console { background: #0a0a0f; border: 1px solid #1a1a2e; border-radius: 8px; padding: 16px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; line-height: 1.6; color: #aaa; min-height: 120px; max-height: 400px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; }
+  .console::-webkit-scrollbar { width: 6px; }
+  .console::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  .console .cmd { color: #60a5fa; }
+  .console .err { color: #ef4444; }
+  .console .ok { color: #22c55e; }
+
+  .status-badge { font-size: 12px; padding: 2px 10px; border-radius: 10px; font-weight: 500; }
+  .status-badge.idle { background: #1a1a2e; color: #666; }
+  .status-badge.running { background: rgba(59,130,246,0.2); color: #60a5fa; }
+  .status-badge.done { background: rgba(34,197,94,0.2); color: #22c55e; }
+  .status-badge.error { background: rgba(239,68,68,0.2); color: #ef4444; }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; align-items: center; justify-content: center; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: #111118; border: 1px solid #2a2a3e; border-radius: 16px; width: 700px; max-width: 90vw; max-height: 85vh; display: flex; flex-direction: column; }
+  .modal-header { padding: 16px 20px; border-bottom: 1px solid #2a2a3e; display: flex; align-items: center; justify-content: space-between; }
+  .modal-header h3 { font-size: 15px; }
+  .modal-close { background: none; border: none; color: #888; font-size: 20px; cursor: pointer; }
+  .modal-body { padding: 20px; flex: 1; overflow-y: auto; }
+  .modal-body textarea { width: 100%; min-height: 400px; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #0a0a0f; color: #e0e0e0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; line-height: 1.5; resize: vertical; }
+  .modal-body textarea:focus { outline: none; border-color: #A78BFA; }
+  .modal-footer { padding: 12px 20px; border-top: 1px solid #2a2a3e; display: flex; gap: 8px; justify-content: flex-end; }
+
+  .toast { position: fixed; bottom: 24px; right: 24px; background: #22c55e; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 300; }
+  .toast.show { opacity: 1; }
+  .toast.error { background: #ef4444; }
+
+  .empty-state { text-align: center; padding: 80px 24px; color: #666; }
+  .empty-state h2 { font-size: 18px; margin-bottom: 8px; color: #888; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Character Studio</h1>
+  <span class="subtitle">Create, manage, and deploy characters</span>
+  <div class="nav-links">
+    <a class="nav-link" href="/">Gallery</a>
+    <a class="nav-link active" href="/studio">Studio</a>
+    <a class="nav-link" href="/texts">Texts</a>
+    <a class="nav-link" href="/deploy">Deploy</a>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar" id="sidebar">
+    <div class="create-btn" onclick="showCreateForm()">+ Create New</div>
+  </div>
+  <div class="main-panel" id="mainPanel">
+    <div class="empty-state">
+      <h2>Character Studio</h2>
+      <p>Select a character or create a new one</p>
+      <button class="btn btn-green" style="margin-top:20px;font-size:15px;padding:12px 32px;" onclick="showCreateForm()">+ Create New</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="editorTitle">Edit File</h3>
+      <button class="modal-close" onclick="closeEditor()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="editorContent" spellcheck="false"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeEditor()">Cancel</button>
+      <button class="btn btn-green" onclick="saveEditor()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let characters = [];
+let currentChar = null;
+let currentStatus = null;
+let polling = null;
+let lineCursor = 0;
+let editorFile = null;
+
+async function init() {
+  const resp = await fetch('/api/studio/characters');
+  characters = await resp.json();
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '<div class="create-btn" onclick="showCreateForm()">+ Create New</div>';
+  for (const c of characters) {
+    const fileCount = Object.values(c.files || {}).filter(Boolean).length;
+    const totalFiles = Object.keys(c.files || {}).length;
+    const active = currentChar === c.id ? 'active' : '';
+    html += `<div class="char-item ${active}" style="--c:${c.color}" onclick="selectChar('${c.id}')">
+      <span class="dot"></span>
+      ${c.name}
+      <span class="status-icons">${fileCount}/${totalFiles}</span>
+    </div>`;
+  }
+  sb.innerHTML = html;
+}
+
+let conceptsSessionId = null;
+let conceptsPollTimer = null;
+
+function showCreateForm() {
+  currentChar = null;
+  renderSidebar();
+  const mp = document.getElementById('mainPanel');
+  mp.innerHTML = `
+    <div class="section">
+      <h2>Explore Ideas</h2>
+      <div class="desc">Generate 10 character concepts with portraits. Click one to use it.</div>
+      <div class="form-row"><label>Theme</label><input id="ideaTheme" placeholder="optional: dark & mysterious, sunshine & warmth, nerdy, artsy..."></div>
+      <div style="margin-top:8px;">
+        <button class="btn btn-primary" id="btnIdeas" onclick="generateIdeas()">Generate 10 Variations</button>
+      </div>
+      <div id="conceptsGrid" style="margin-top:16px;"></div>
+    </div>
+    <div class="section">
+      <h2>Create Character</h2>
+      <div class="desc">Enter name and concept manually, or click an idea above to pre-fill.</div>
+      <div class="form-row"><label>Name</label><input id="newName" placeholder="e.g. Iris"></div>
+      <div class="form-row"><label>Concept</label><input id="newConcept" placeholder="e.g. forensic botanist who solves cold cases"></div>
+      <div style="margin-top:16px; display:flex; gap:8px;">
+        <button class="btn btn-green" id="btnCreate" onclick="createCharacter()">Create Character</button>
+        <button class="btn btn-secondary" onclick="createCharacter(true)">Generate Text Only (skip avatars)</button>
+      </div>
+    </div>
+    <div class="section" id="createConsoleSection" style="display:none">
+      <h2>Progress <span class="status-badge idle" id="createBadge">idle</span></h2>
+      <div class="console" id="createConsole">Ready.</div>
+    </div>`;
+}
+
+async function generateIdeas() {
+  const theme = document.getElementById('ideaTheme').value.trim();
+  const btn = document.getElementById('btnIdeas');
+  btn.disabled = true;
+  btn.textContent = 'Generating concepts...';
+
+  const grid = document.getElementById('conceptsGrid');
+  grid.innerHTML = `<div style="padding:40px;text-align:center;">
+    <div style="color:#A78BFA;font-size:14px;margin-bottom:8px;">Generating concepts via Claude API...</div>
+    <div style="color:#666;font-size:12px;">This takes 10-20 seconds</div>
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:6px;">
+      ${[...Array(10)].map((_,i) => `<div style="width:8px;height:8px;border-radius:50%;background:#333;animation:pulse 1.5s infinite ${i*0.15}s;"></div>`).join('')}
+    </div>
+  </div>`;
+
+  try {
+    const resp = await fetch('/api/studio/generate-concepts', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({theme}),
+    });
+    const data = await resp.json();
+    if (!data.ok) {
+      grid.innerHTML = `<div style="color:#ef4444;padding:20px;">Error: ${data.error}</div>`;
+      btn.disabled = false;
+      btn.textContent = 'Generate 10 Variations';
+      return;
+    }
+
+    conceptsSessionId = data.session_id;
+    renderConceptCards(data.concepts, {});
+    toast(`Got ${data.concepts.length} concepts! Generating portraits...`);
+
+    // Poll for images
+    if (conceptsPollTimer) clearInterval(conceptsPollTimer);
+    conceptsPollTimer = setInterval(pollConceptImages, 3000);
+  } catch (err) {
+    grid.innerHTML = `<div style="color:#ef4444;padding:20px;">Failed: ${err.message}</div>`;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Generate 10 Variations';
+}
+
+function renderConceptCards(concepts, images) {
+  const grid = document.getElementById('conceptsGrid');
+  if (!grid) return;
+  let html = '<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px;">';
+  concepts.forEach((c, i) => {
+    const imgSrc = images[i]
+      ? `/concept-image/${conceptsSessionId}_${i}.jpg?t=${Date.now()}`
+      : null;
+    const imgHtml = imgSrc
+      ? `<img src="${imgSrc}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px 8px 0 0;">`
+      : `<div style="width:100%;aspect-ratio:1;background:#1a1a2e;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;color:#444;font-size:12px;">Generating portrait...</div>`;
+    const colorDot = c.color_hex ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.color_hex};margin-right:6px;vertical-align:middle;"></span>` : '';
+    const petStr = c.pet ? `${c.pet.type} "${c.pet.name}"` : 'no pet';
+    html += `
+      <div style="background:#111118;border:1px solid #2a2a3e;border-radius:8px;cursor:pointer;transition:all 0.2s;overflow:hidden;" onclick="pickConcept(${i})" onmouseenter="this.style.borderColor='#A78BFA'" onmouseleave="this.style.borderColor='#2a2a3e'">
+        ${imgHtml}
+        <div style="padding:12px;">
+          <div style="font-weight:600;font-size:14px;margin-bottom:2px;">${colorDot}${c.name}, ${c.age}</div>
+          <div style="font-size:11px;color:#A78BFA;margin-bottom:4px;">${c.occupation || ''} &middot; ${c.current_city || ''}</div>
+          <div style="font-size:12px;color:#888;margin-bottom:6px;font-style:italic;">"${c.tagline}"</div>
+          <div style="font-size:11px;color:#666;line-height:1.4;">${c.ethnicity || ''} &middot; ${c.hair || ''} &middot; ${c.defining_feature || ''}</div>
+          <div style="font-size:11px;color:#555;margin-top:4px;">${petStr} &middot; ${c.hobby || ''}</div>
+        </div>
+      </div>`;
+  });
+  html += '</div>';
+  grid.innerHTML = html;
+}
+
+async function pollConceptImages() {
+  if (!conceptsSessionId) return;
+  try {
+    const resp = await fetch(`/api/studio/concepts/${conceptsSessionId}`);
+    const data = await resp.json();
+    if (data.concepts) {
+      renderConceptCards(data.concepts, data.images);
+    }
+    // Stop polling when all 10 images are done
+    if (Object.keys(data.images).length >= data.concepts.length) {
+      clearInterval(conceptsPollTimer);
+      conceptsPollTimer = null;
+    }
+  } catch (err) {}
+}
+
+async function pickConcept(idx) {
+  if (!conceptsSessionId) return;
+  const resp = await fetch(`/api/studio/concepts/${conceptsSessionId}`);
+  const data = await resp.json();
+  const c = data.concepts[idx];
+  if (!c) return;
+  document.getElementById('newName').value = c.name;
+  document.getElementById('newConcept').value = c.concept;
+  document.getElementById('newName').style.borderColor = '#22c55e';
+  document.getElementById('newConcept').style.borderColor = '#22c55e';
+  setTimeout(() => {
+    document.getElementById('newName').style.borderColor = '';
+    document.getElementById('newConcept').style.borderColor = '';
+  }, 1500);
+  toast(`Selected: ${c.name} — ${c.occupation}`);
+  document.getElementById('newName').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+async function createCharacter(skipAvatars = false) {
+  const name = document.getElementById('newName').value.trim();
+  const concept = document.getElementById('newConcept').value.trim();
+  if (!name || !concept) { toast('Name and concept required', true); return; }
+
+  document.getElementById('btnCreate').disabled = true;
+  document.getElementById('createConsoleSection').style.display = 'block';
+  document.getElementById('createConsole').textContent = '';
+
+  const phases = skipAvatars ? 'validate,v2data,codegen' : 'all';
+  const resp = await fetch('/api/studio/create', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name, concept, phases}),
+  });
+  const result = await resp.json();
+  if (!result.ok) { toast(result.error, true); return; }
+
+  lineCursor = 0;
+  startPolling('createBadge', 'createConsole', async () => {
+    // Refresh characters list after creation
+    const resp2 = await fetch('/api/studio/characters');
+    characters = await resp2.json();
+    renderSidebar();
+    const charId = name.toLowerCase().replace(/\s+/g, '_');
+    selectChar(charId);
+  });
+}
+
+async function selectChar(charId) {
+  currentChar = charId;
+  renderSidebar();
+  const resp = await fetch(`/api/studio/status/${charId}`);
+  currentStatus = await resp.json();
+  renderCharPanel();
+}
+
+function renderCharPanel() {
+  const s = currentStatus;
+  if (!s) return;
+  const mp = document.getElementById('mainPanel');
+
+  // File status
+  const requiredFiles = [
+    'profile.json', 'backstory.txt', 'v2_data.json', 'visual_dna.json',
+    'scenarios.json', 'knowledge_facts.json', 'gallery_manifest.json',
+    'milestones/flirt.json', 'milestones/friendship.json',
+    'text/level_hints.json', 'text/secrets.json',
+    'chat_photos_manifest.json', 'system_prompt.txt',
+  ];
+  const optionalFiles = ['backstory_seed.txt', 'scenarios_seed.json', '_avatar_scenes.json'];
+
+  let filesHtml = '<div class="file-grid">';
+  for (const f of requiredFiles) {
+    const exists = s.files[f];
+    const icon = exists ? '<span style="color:#22c55e">&#10003;</span>' : '<span style="color:#ef4444">&#10007;</span>';
+    const editBtn = exists ? `<button class="action-btn" onclick="editFile('${f}')">edit</button>` : '';
+    filesHtml += `<div class="file-row">${icon}<span class="fname">${f}</span>${editBtn}</div>`;
+  }
+  filesHtml += '</div>';
+
+  // Pipeline steps
+  const steps = [
+    {id: 'generate', label: 'Generate Profile', desc: 'Claude API: profile + backstory + scenarios + visual_dna'},
+    {id: 'milestones', label: 'Milestones', desc: 'Claude API: flirt + friendship milestones'},
+    {id: 'level-hints', label: 'Level Hints', desc: 'Claude API: hints for levels 1-24'},
+    {id: 'secrets', label: 'Secrets', desc: 'Claude API: 8 unlockable secrets'},
+    {id: 'v2data', label: 'V2 Data (DNA)', desc: 'Claude API: full personality/psychology DNA'},
+    {id: 'gallery-entries', label: 'Gallery Entries', desc: 'Claude API: generate image descriptions'},
+    {id: 'fix-levels', label: 'Fix Levels', desc: 'Recalculate unlock levels'},
+    {id: 'avatars', label: 'Gen Avatars (5)', desc: 'Gemini API: generate 5 avatar candidates'},
+    {id: 'gallery-images', label: 'Gen Gallery Images', desc: 'Gemini API: generate all gallery images'},
+    {id: 'codegen', label: 'Regen seed.sql', desc: 'Regenerate SQL from JSON files'},
+    {id: 'deploy-data', label: 'Deploy Data', desc: 'Push seed SQL to remote Supabase'},
+    {id: 'deploy-images', label: 'Deploy Images', desc: 'Upload images to Supabase Storage'},
+  ];
+
+  let stepsHtml = '<div class="step-grid">';
+  for (const step of steps) {
+    stepsHtml += `<button class="step-btn" onclick="runStep('${step.id}')" title="${step.desc}">${step.label}</button>`;
+  }
+  stepsHtml += '</div>';
+
+  // Avatar candidates
+  let avatarHtml = '';
+  if (s.avatar_candidates.length > 0) {
+    avatarHtml = '<h3>Avatar Candidates</h3><div class="desc">Click to set as reference image</div><div class="avatar-grid">';
+    for (const v of s.avatar_candidates) {
+      const isRef = s.files['images/reference.png'];
+      const thumbSrc = `/avatar_default/${s.id}/v${v}_256x256.png?t=${Date.now()}`;
+      avatarHtml += `<div class="avatar-card" onclick="selectReference(${v})">
+        <img src="${thumbSrc}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22><rect fill=%22%23222%22 width=%22140%22 height=%22140%22/><text fill=%22%23666%22 x=%2270%22 y=%2270%22 text-anchor=%22middle%22 dy=%220.35em%22>?</text></svg>'">
+        <div class="av-label">v${v}</div>
+      </div>`;
+    }
+    if (s.files['images/reference.png']) {
+      const refSrc = `/reference/${s.id}/reference.png?t=${Date.now()}`;
+      avatarHtml += `<div class="avatar-card selected">
+        <img src="${refSrc}">
+        <div class="av-check">&#10003;</div>
+        <div class="av-label">reference</div>
+      </div>`;
+    }
+    avatarHtml += '</div>';
+  }
+
+  mp.innerHTML = `
+    <div class="section">
+      <h2 style="display:flex;align-items:center;gap:12px;">
+        <span style="width:12px;height:12px;border-radius:50%;background:${s.color}"></span>
+        ${s.name}
+        <span style="font-size:13px;color:#888;font-weight:400">${s.id}</span>
+        <span style="font-size:13px;color:#888;font-weight:400;margin-left:auto">${s.gallery_count} images / ${s.manifest_count} in manifest</span>
+      </h2>
+      <h3>Files</h3>
+      ${filesHtml}
+      ${avatarHtml}
+    </div>
+    <div class="section">
+      <h2>Pipeline Steps</h2>
+      <div class="desc">Run individual pipeline steps. Each step generates or regenerates specific files.</div>
+      ${stepsHtml}
+    </div>
+    <div class="section">
+      <h2>Output <span class="status-badge idle" id="stepBadge">idle</span></h2>
+      <div class="console" id="stepConsole">Ready. Click a pipeline step to run it.</div>
+    </div>
+    <div class="section" style="border-top:1px solid #2a2a3e;margin-top:24px;padding-top:24px">
+      <h2 style="color:#ef4444">Danger Zone</h2>
+      <div class="desc">Permanently remove this character from all sources: database, both repos, and redeploy.</div>
+      <button class="btn btn-danger" style="margin-top:8px" onclick="deleteCharacter('${s.id}', '${s.name}')">Delete ${s.name} Forever</button>
+    </div>`;
+}
+
+async function runStep(stepId) {
+  if (!currentChar) return;
+
+  // For generate step, need name + concept
+  let extra = {};
+  if (stepId === 'generate') {
+    const name = prompt('Character name:', currentStatus?.name || currentChar);
+    if (!name) return;
+    const concept = prompt('Character concept:');
+    if (!concept) return;
+    extra = {name, concept};
+  }
+
+  document.querySelectorAll('.step-btn').forEach(b => b.disabled = true);
+  document.getElementById('stepConsole').textContent = '';
+
+  const resp = await fetch('/api/studio/run-step', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({character: currentChar, step: stepId, ...extra}),
+  });
+  const result = await resp.json();
+  if (!result.ok) { toast(result.error, true); document.querySelectorAll('.step-btn').forEach(b => b.disabled = false); return; }
+
+  lineCursor = 0;
+  startPolling('stepBadge', 'stepConsole', async () => {
+    document.querySelectorAll('.step-btn').forEach(b => b.disabled = false);
+    // Refresh status
+    const resp2 = await fetch(`/api/studio/status/${currentChar}`);
+    currentStatus = await resp2.json();
+    // Refresh sidebar + re-fetch characters
+    const resp3 = await fetch('/api/studio/characters');
+    characters = await resp3.json();
+    renderSidebar();
+    renderCharPanel();
+  });
+}
+
+async function deleteCharacter(charId, charName) {
+  if (!confirm(`Are you sure you want to permanently delete ${charName} (${charId})?\n\nThis will:\n- Delete from remote database\n- Remove all local files\n- Remove from Flutter app\n- Redeploy seed data\n\nThis cannot be undone.`)) return;
+  if (!confirm(`FINAL CONFIRMATION: Delete ${charName} forever?`)) return;
+
+  const console = document.getElementById('stepConsole');
+  const badge = document.getElementById('stepBadge');
+  console.textContent = `Deleting ${charName}...`;
+  badge.className = 'status-badge running';
+  badge.textContent = 'running';
+
+  const resp = await fetch('/api/studio/delete-character', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({character: charId}),
+  });
+  const result = await resp.json();
+
+  if (result.ok) {
+    lineCursor = 0;
+    startPolling('stepBadge', 'stepConsole', async () => {
+      // Refresh characters list
+      const resp2 = await fetch('/api/studio/characters');
+      characters = await resp2.json();
+      currentChar = characters.length > 0 ? characters[0].id : null;
+      renderSidebar();
+      if (currentChar) {
+        const resp3 = await fetch(`/api/studio/status/${currentChar}`);
+        currentStatus = await resp3.json();
+        renderCharPanel();
+      }
+    });
+  } else {
+    console.textContent = `Error: ${result.error}`;
+    badge.className = 'status-badge error';
+    badge.textContent = 'error';
+  }
+}
+
+async function selectReference(variant) {
+  if (!currentChar) return;
+  const resp = await fetch('/api/studio/select-reference', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({character: currentChar, variant}),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast('Reference image set to v' + variant);
+    await selectChar(currentChar);
+  } else {
+    toast(result.error || 'Failed', true);
+  }
+}
+
+async function editFile(filename) {
+  editorFile = filename;
+  document.getElementById('editorTitle').textContent = `${currentChar}/${filename}`;
+  const resp = await fetch(`/api/studio/file/${currentChar}/${encodeURIComponent(filename)}`);
+  const data = await resp.json();
+  document.getElementById('editorContent').value = data.content || '';
+  document.getElementById('editorModal').classList.add('show');
+}
+
+function closeEditor() {
+  document.getElementById('editorModal').classList.remove('show');
+  editorFile = null;
+}
+
+async function saveEditor() {
+  if (!editorFile || !currentChar) return;
+  const content = document.getElementById('editorContent').value;
+
+  // Validate JSON if applicable
+  if (editorFile.endsWith('.json')) {
+    try { JSON.parse(content); } catch (e) {
+      toast('Invalid JSON: ' + e.message, true);
+      return;
+    }
+  }
+
+  const resp = await fetch(`/api/studio/file/${currentChar}/${encodeURIComponent(editorFile)}`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({content}),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast('Saved ' + editorFile);
+    closeEditor();
+    await selectChar(currentChar);
+  } else {
+    toast(result.error || 'Save failed', true);
+  }
+}
+
+function startPolling(badgeId, consoleId, onDone) {
+  if (polling) clearInterval(polling);
+  const badge = document.getElementById(badgeId);
+  badge.textContent = 'running';
+  badge.className = 'status-badge running';
+
+  polling = setInterval(async () => {
+    try {
+      const resp = await fetch(`/api/deploy/status?since=${lineCursor}`);
+      const data = await resp.json();
+
+      badge.textContent = data.status;
+      badge.className = 'status-badge ' + data.status;
+
+      if (data.lines && data.lines.length > 0) {
+        const out = document.getElementById(consoleId);
+        for (const line of data.lines) {
+          const span = document.createElement('span');
+          if (line.startsWith('$ ')) span.className = 'cmd';
+          else if (line.includes('[ERROR]') || line.includes('FAILED') || line.includes('[exit code')) span.className = 'err';
+          else if (line.includes('[done]') || line.includes('[OK]')) span.className = 'ok';
+          span.textContent = line;
+          out.appendChild(span);
+        }
+        lineCursor = data.cursor;
+        out.scrollTop = out.scrollHeight;
+      }
+
+      if (data.status !== 'running') {
+        clearInterval(polling);
+        polling = null;
+        if (onDone) onDone();
+      }
+    } catch (err) {}
+  }, 500);
+}
+
+function toast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => el.className = 'toast', 2500);
+}
+
+init();
+</script>
+</body>
+</html>
+"""
+
+
 HTML_DEPLOY_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1629,10 +2642,66 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
 
         if path == "/":
             self._serve_html()
+        elif path == "/studio":
+            self._serve_studio_html()
         elif path == "/texts":
             self._serve_texts_html()
         elif path == "/deploy":
             self._serve_deploy_html()
+        elif path == "/api/studio/characters":
+            chars = []
+            for d in sorted(CHARACTERS_DIR.iterdir()):
+                if not d.is_dir() or d.name.startswith("_") or d.name in ("output", "scripts"):
+                    continue
+                if not (d / "profile.json").exists():
+                    continue
+                s = character_status(d.name)
+                if s:
+                    chars.append(s)
+            self._json_response(chars)
+        elif path.startswith("/api/studio/status/"):
+            char_id = path.split("/")[-1]
+            s = character_status(char_id)
+            if s:
+                self._json_response(s)
+            else:
+                self._json_response({"error": "not found"}, 404)
+        elif path.startswith("/api/studio/file/"):
+            # GET /api/studio/file/{char_id}/{filename}
+            parts = path[len("/api/studio/file/"):].split("/", 1)
+            if len(parts) == 2:
+                char_id, filename = parts[0], urllib.parse.unquote(parts[1])
+                file_path = CHARACTERS_DIR / char_id / filename
+                if file_path.exists():
+                    self._json_response({"content": file_path.read_text()})
+                else:
+                    self._json_response({"content": "", "missing": True})
+            else:
+                self._json_response({"error": "bad path"}, 400)
+        elif path.startswith("/api/studio/concepts/"):
+            # GET /api/studio/concepts/{session_id}
+            session_id = path.split("/")[-1]
+            data = _concepts_store.get(session_id)
+            if data:
+                self._json_response({
+                    "concepts": data["concepts"],
+                    "images": data["images"],
+                    "status": data.get("status", "done"),
+                })
+            else:
+                self._json_response({"error": "not found"}, 404)
+        elif path.startswith("/concept-image/"):
+            # Serve concept portrait image
+            fname = path.split("/")[-1]
+            img_path = _CONCEPTS_DIR / fname
+            if img_path.exists():
+                self.send_response(200)
+                self.send_header("Content-Type", "image/jpeg")
+                self.send_header("Cache-Control", "max-age=3600")
+                self.end_headers()
+                self.wfile.write(img_path.read_bytes())
+            else:
+                self._not_found()
         elif path == "/api/deploy/status":
             self._handle_deploy_status(parsed)
         elif path == "/api/edge-functions":
@@ -1684,6 +2753,9 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         if path == "/api/add-images":
             self._handle_add_images()
             return
+        if path == "/api/upload-featured-image":
+            self._handle_upload_featured_image()
+            return
 
         content_length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(content_length)) if content_length else {}
@@ -1692,16 +2764,56 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._handle_save_manifest(body)
         elif path == "/api/delete-image":
             self._handle_delete_image(body)
+        elif path == "/api/set-avatar":
+            self._handle_set_avatar(body)
+        elif path == "/api/set-featured-image":
+            self._handle_set_featured_image(body)
+        elif path == "/api/clear-featured-image":
+            self._handle_clear_featured_image(body)
         elif path == "/api/assign-special":
             self._handle_assign_special(body)
         elif path == "/api/clear-special":
             self._handle_clear_special(body)
         elif path == "/api/toggle-flirt":
             self._handle_toggle_flirt(body)
+        elif path == "/api/toggle-featured":
+            self._handle_toggle_featured(body)
+        elif path == "/api/toggle-cotw":
+            self._handle_toggle_cotw(body)
         elif path == "/api/assign-category-image":
             self._handle_assign_category_image(body)
         elif path == "/api/clear-category-image":
             self._handle_clear_category_image(body)
+        elif path.startswith("/api/studio/file/"):
+            # POST /api/studio/file/{char_id}/{filename} — save file
+            parts = path[len("/api/studio/file/"):].split("/", 1)
+            if len(parts) == 2:
+                char_id, filename = parts[0], urllib.parse.unquote(parts[1])
+                file_path = CHARACTERS_DIR / char_id / filename
+                file_path.parent.mkdir(parents=True, exist_ok=True)
+                file_path.write_text(body.get("content", ""))
+                print(f"  Studio: saved {char_id}/{filename}")
+                self._json_response({"ok": True})
+            else:
+                self._json_response({"error": "bad path"}, 400)
+        elif path == "/api/studio/generate-concepts":
+            self._handle_generate_concepts(body)
+        elif path == "/api/studio/create":
+            self._handle_studio_create(body)
+        elif path == "/api/studio/run-step":
+            self._handle_studio_run_step(body)
+        elif path == "/api/studio/select-reference":
+            self._handle_studio_select_reference(body)
+        elif path == "/api/studio/delete-character":
+            char_id = body.get("character", "")
+            if not char_id:
+                self._json_response({"ok": False, "error": "No character specified"}, 400)
+            else:
+                self._handle_deploy_start(
+                    f"Delete {char_id}",
+                    _run_delete_character,
+                    (char_id,),
+                )
         elif path == "/api/deploy/data":
             self._handle_deploy_start("Character Data", _run_deploy_data)
         elif path == "/api/deploy/images":
@@ -1731,11 +2843,144 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(HTML_TEXTS_PAGE.encode())
 
+    def _serve_studio_html(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(HTML_STUDIO_PAGE.encode())
+
     def _serve_deploy_html(self):
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
         self.wfile.write(HTML_DEPLOY_PAGE.encode())
+
+    def _handle_generate_concepts(self, body):
+        theme = body.get("theme", "")
+        try:
+            concepts = _generate_concepts(theme)
+            session_id = str(_uuid.uuid4())[:8]
+            _concepts_store[session_id] = {
+                "concepts": concepts,
+                "images": {},
+                "status": "generating_images",
+            }
+            # Start portrait generation in background threads
+            for i, c in enumerate(concepts):
+                t = threading.Thread(
+                    target=_generate_concept_portrait,
+                    args=(session_id, i, c.get("visual", ""), c.get("name", "")),
+                    daemon=True,
+                )
+                t.start()
+            self._json_response({"ok": True, "session_id": session_id, "concepts": concepts})
+        except Exception as e:
+            self._json_response({"ok": False, "error": str(e)}, 500)
+
+    def _handle_studio_create(self, body):
+        name = body.get("name", "").strip()
+        concept = body.get("concept", "").strip()
+        phases = body.get("phases", "all")
+        if not name or not concept:
+            self._json_response({"ok": False, "error": "Name and concept required"}, 400)
+            return
+        cmd = [
+            sys.executable, str(CHARACTERS_DIR / "scripts" / "pipeline.py"),
+            "create", "--name", name, "--concept", concept,
+            "--phases"] + phases.split(",") + ["--force"]
+        ok, msg = _start_deploy(f"Create: {name}", lambda: _run_subprocess(cmd))
+        self._json_response({"ok": ok, "error": msg if not ok else None})
+
+    def _handle_studio_run_step(self, body):
+        char_id = body.get("character", "").strip()
+        step = body.get("step", "").strip()
+        if not char_id or not step:
+            self._json_response({"ok": False, "error": "Missing character or step"}, 400)
+            return
+
+        py = sys.executable
+        scripts = str(CHARACTERS_DIR / "scripts")
+
+        step_cmds = {
+            "generate": lambda: [py, f"{scripts}/generate_text.py", "generate",
+                                  "--name", body.get("name", char_id),
+                                  "--concept", body.get("concept", ""), "--force"],
+            "milestones": lambda: [py, f"{scripts}/generate_text.py",
+                                    "generate-milestones", "--character", char_id],
+            "level-hints": lambda: [py, f"{scripts}/generate_text.py",
+                                     "generate-level-hints", "--character", char_id],
+            "secrets": lambda: [py, f"{scripts}/generate_text.py",
+                                 "generate-secrets", "--character", char_id],
+            "v2data": lambda: [py, f"{scripts}/generate_text.py",
+                                "generate-v2", "--character", char_id, "--force"],
+            "gallery-entries": lambda: [py, f"{scripts}/add_gallery_images.py",
+                                         "--count", "5", "--characters", char_id],
+            "fix-levels": lambda: [py, f"{scripts}/fix_gallery_levels.py"],
+            "avatars": lambda: [py, f"{scripts}/generate_images.py",
+                                 "--characters", char_id, "--types", "avatar_default",
+                                 "--variations", "5", "--provider", "gemini"],
+            "gallery-images": lambda: [py, f"{scripts}/generate_gallery.py",
+                                        "--characters", char_id],
+            "codegen": lambda: [py, f"{scripts}/generate_seed_sql.py"],
+            "deploy-data": lambda: ["bash", str(PROJECT_ROOT / "scripts" / "deploy_remote.sh"),
+                                     "--seed-only"],
+            "deploy-images": lambda: [py, "-c",
+                f"import sys; sys.path.insert(0, 'characters/scripts'); "
+                f"from pipeline import _upload_images; _upload_images('{char_id}')"],
+        }
+
+        if step not in step_cmds:
+            self._json_response({"ok": False, "error": f"Unknown step: {step}"}, 400)
+            return
+
+        cmd = step_cmds[step]()
+        ok, msg = _start_deploy(f"{step} ({char_id})", lambda: _run_subprocess(cmd))
+        self._json_response({"ok": ok, "error": msg if not ok else None})
+
+    def _handle_studio_select_reference(self, body):
+        import shutil as _shutil
+        from PIL import Image as _Image
+        char_id = body.get("character", "")
+        variant = body.get("variant", 0)
+        if not char_id or not variant:
+            self._json_response({"ok": False, "error": "Missing character or variant"}, 400)
+            return
+        candidates_dir = CHARACTERS_DIR / char_id / "images" / "avatar_default"
+        ref_path = CHARACTERS_DIR / char_id / "images" / "reference.png"
+        src = candidates_dir / f"v{variant}_original_1024x1024.png"
+        if not src.exists():
+            # Try any original size
+            for p in candidates_dir.glob(f"v{variant}_original_*"):
+                src = p
+                break
+        if not src.exists():
+            self._json_response({"ok": False, "error": f"Candidate v{variant} not found"}, 400)
+            return
+        ref_path.parent.mkdir(parents=True, exist_ok=True)
+        _shutil.copy2(src, ref_path)
+        # Create avatar.jpg from reference (default avatar = reference)
+        special_dir = CHARACTERS_DIR / char_id / "images" / "special"
+        special_dir.mkdir(parents=True, exist_ok=True)
+        avatar_path = special_dir / "avatar.jpg"
+        img = _Image.open(ref_path)
+        img.save(avatar_path, "JPEG", quality=90)
+        # Add reference as first gallery image
+        gallery_dir = CHARACTERS_DIR / char_id / "images" / "gallery"
+        gallery_dir.mkdir(parents=True, exist_ok=True)
+        ref_id = f"{char_id}_reference"
+        gallery_jpg = gallery_dir / f"{ref_id}.jpg"
+        img.save(gallery_jpg, "JPEG", quality=90)
+        manifest_path = CHARACTERS_DIR / char_id / "gallery_manifest.json"
+        manifest = {}
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text())
+        images = manifest.get("images", [])
+        images = [i for i in images if i.get("id") != ref_id]
+        images.insert(0, {"id": ref_id, "alt": "Character reference portrait", "unlock_level": 1})
+        manifest["images"] = images
+        manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+        print(f"  Studio: set reference for {char_id} = v{variant} (avatar.jpg + gallery updated)")
+        self._json_response({"ok": True})
 
     def _handle_deploy_status(self, parsed):
         qs = urllib.parse.parse_qs(parsed.query)
@@ -1818,7 +3063,10 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             return
         manifest = load_manifest(char_id)
         try:
-            img = manifest[path][tier]["images"][idx]
+            if tier == "flat" and "images" in manifest:
+                img = manifest["images"][idx]
+            else:
+                img = manifest[path][tier]["images"][idx]
             img["flirt_only"] = not img.get("flirt_only", False)
             save_manifest(char_id, manifest)
             print(f"  Toggled flirt_only={img['flirt_only']} for {img['id']}")
@@ -1843,6 +3091,185 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             txt_path.unlink()
         print(f"  Deleted {image_id} from {char_id} (file: {deleted})")
         self._json_response({"ok": True, "deleted": deleted})
+
+    def _handle_set_avatar(self, body):
+        """Set a gallery image as the character's avatar.jpg."""
+        char_id = body.get("character")
+        image_id = body.get("image_id")
+        if not char_id or not image_id:
+            self._json_response({"error": "missing params"}, 400)
+            return
+        src = CHARACTERS_DIR / char_id / "images" / "gallery" / f"{image_id}.jpg"
+        if not src.exists():
+            self._json_response({"error": f"source image not found: {image_id}"}, 404)
+            return
+        dest_dir = CHARACTERS_DIR / char_id / "images" / "special"
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / "avatar.jpg"
+        shutil.copy2(src, dest)
+        print(f"  Set avatar for {char_id} from {image_id}")
+        self._json_response({"ok": True})
+
+    def _handle_set_featured_image(self, body):
+        """Set a gallery image as the character's featured card image."""
+        char_id = body.get("character")
+        image_id = body.get("image_id")
+        if not char_id or not image_id:
+            self._json_response({"error": "missing params"}, 400)
+            return
+        src = CHARACTERS_DIR / char_id / "images" / "gallery" / f"{image_id}.jpg"
+        if not src.exists():
+            self._json_response({"error": f"source image not found: {image_id}"}, 404)
+            return
+        dest_dir = CHARACTERS_DIR / char_id / "images" / "special"
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / "featured.jpg"
+        shutil.copy2(src, dest)
+        print(f"  Set featured image for {char_id} from {image_id}")
+        self._json_response({"ok": True})
+
+    def _handle_upload_featured_image(self):
+        """Handle multipart upload of a custom featured image."""
+        content_type = self.headers.get("Content-Type", "")
+        if "multipart/form-data" not in content_type:
+            self._json_response({"error": "expected multipart/form-data"}, 400)
+            return
+        boundary = None
+        for part in content_type.split(";"):
+            part = part.strip()
+            if part.startswith("boundary="):
+                boundary = part[9:].strip('"')
+        if not boundary:
+            self._json_response({"error": "no boundary"}, 400)
+            return
+        content_length = int(self.headers.get("Content-Length", 0))
+        raw = self.rfile.read(content_length)
+        boundary_bytes = boundary.encode()
+        parts = raw.split(b"--" + boundary_bytes)
+        fields = {}
+        file_data = None
+        for p in parts:
+            if p in (b"", b"--\r\n", b"--"):
+                continue
+            p = p.strip(b"\r\n")
+            if p == b"--":
+                continue
+            if b"\r\n\r\n" not in p:
+                continue
+            header_block, body = p.split(b"\r\n\r\n", 1)
+            if body.endswith(b"\r\n"):
+                body = body[:-2]
+            headers_str = header_block.decode("utf-8", errors="replace")
+            name = None
+            filename = None
+            for line in headers_str.split("\r\n"):
+                if "Content-Disposition" in line:
+                    for token in line.split(";"):
+                        token = token.strip()
+                        if token.startswith("name="):
+                            name = token[5:].strip('"')
+                        elif token.startswith("filename="):
+                            filename = token[9:].strip('"')
+            if name == "file" and filename:
+                file_data = body
+            elif name:
+                fields[name] = body.decode("utf-8", errors="replace")
+        char_id = fields.get("character")
+        if not char_id or file_data is None:
+            self._json_response({"error": "missing character or file"}, 400)
+            return
+        dest_dir = CHARACTERS_DIR / char_id / "images" / "special"
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / "featured.jpg"
+        # Convert to JPG if needed
+        try:
+            from PIL import Image as PILImage
+            img = PILImage.open(BytesIO(file_data))
+            if img.mode in ("RGBA", "P"):
+                img = img.convert("RGB")
+            img.save(str(dest), "JPEG", quality=92)
+        except ImportError:
+            dest.write_bytes(file_data)
+        print(f"  Uploaded featured image for {char_id}")
+        self._json_response({"ok": True})
+
+    def _handle_clear_featured_image(self, body):
+        """Remove the featured image for a character."""
+        char_id = body.get("character")
+        if not char_id:
+            self._json_response({"error": "missing character"}, 400)
+            return
+        dest = CHARACTERS_DIR / char_id / "images" / "special" / "featured.jpg"
+        if dest.exists():
+            dest.unlink()
+        print(f"  Cleared featured image for {char_id}")
+        self._json_response({"ok": True})
+
+    def _handle_toggle_featured(self, body):
+        """Toggle is_featured in profile.json and regenerate seed.sql."""
+        char_id = body.get("character")
+        if not char_id:
+            self._json_response({"error": "missing character"}, 400)
+            return
+        profile_path = CHARACTERS_DIR / char_id / "profile.json"
+        if not profile_path.exists():
+            self._json_response({"error": f"profile.json not found for {char_id}"}, 404)
+            return
+        profile = json.loads(profile_path.read_text())
+        new_val = not profile.get("is_featured", False)
+        profile["is_featured"] = new_val
+        profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+        # Regenerate seed.sql
+        try:
+            subprocess.run(
+                [sys.executable, "-c",
+                 "from pipeline import phase_codegen; phase_codegen([])"],
+                cwd=str(CHARACTERS_DIR / "scripts"),
+                capture_output=True, timeout=30,
+            )
+            print(f"  Toggled featured={new_val} for {char_id}, seed.sql regenerated")
+        except Exception as e:
+            print(f"  Warning: seed.sql regen failed: {e}")
+        self._json_response({"ok": True, "is_featured": new_val})
+
+    def _handle_toggle_cotw(self, body):
+        """Toggle is_character_of_week — exclusive, only one at a time."""
+        char_id = body.get("character")
+        if not char_id:
+            self._json_response({"error": "missing character"}, 400)
+            return
+        profile_path = CHARACTERS_DIR / char_id / "profile.json"
+        if not profile_path.exists():
+            self._json_response({"error": f"profile.json not found for {char_id}"}, 404)
+            return
+        profile = json.loads(profile_path.read_text())
+        new_val = not profile.get("is_character_of_week", False)
+        # Clear all others first
+        for d in sorted(CHARACTERS_DIR.iterdir()):
+            if not d.is_dir() or d.name.startswith("_") or d.name in ("output", "scripts"):
+                continue
+            p = d / "profile.json"
+            if not p.exists():
+                continue
+            other = json.loads(p.read_text())
+            if other.get("is_character_of_week", False):
+                other["is_character_of_week"] = False
+                p.write_text(json.dumps(other, indent=2, ensure_ascii=False) + "\n")
+        # Set the target
+        profile["is_character_of_week"] = new_val
+        profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+        # Regenerate seed.sql
+        try:
+            subprocess.run(
+                [sys.executable, "-c",
+                 "from pipeline import phase_codegen; phase_codegen([])"],
+                cwd=str(CHARACTERS_DIR / "scripts"),
+                capture_output=True, timeout=30,
+            )
+            print(f"  Toggled character_of_week={new_val} for {char_id}, seed.sql regenerated")
+        except Exception as e:
+            print(f"  Warning: seed.sql regen failed: {e}")
+        self._json_response({"ok": True, "is_character_of_week": new_val})
 
     def _handle_assign_special(self, body):
         char_id = body.get("character")

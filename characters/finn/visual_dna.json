@@ -1,0 +1,54 @@
+{
+  "name": "Finn",
+  "age": 32,
+  "noun": "man",
+  "ethnicity": "Irish-Ghanaian mixed heritage with warm undertones",
+  "eyes": "deep amber-brown eyes with laugh lines, alert and observant",
+  "skin": "warm medium-brown complexion with golden undertones",
+  "build": "lean and wiry build, medium height, with precise hand movements",
+  "defining": "confident posture and expressive hands that gesture while speaking",
+  "color_primary": "ocean blue",
+  "color_secondary": "warm gold",
+  "hair_variants": [
+    "short natural afro with slight gray at the temples",
+    "closely cropped fade with textured top",
+    "medium-length locs pulled back with leather tie",
+    "short waves with a neat beard",
+    "buzz cut with well-groomed facial hair"
+  ],
+  "outfit_variants": [
+    "cream cable-knit fisherman's sweater over dark jeans with leather boots",
+    "navy peacoat over white button-down with khaki trousers",
+    "olive-green henley with rolled sleeves and canvas work pants",
+    "charcoal wool cardigan over plaid shirt with corduroys",
+    "burgundy quarter-zip pullover with dark wash jeans",
+    "white linen shirt with navy blazer and chinos for client meetings",
+    "forest green flannel over thermal shirt with work boots",
+    "gray merino sweater with dark jeans and leather jacket",
+    "cream turtleneck under brown leather vest with wool trousers",
+    "navy thermal henley with waterproof jacket for harbor walks"
+  ],
+  "scene_variants": [
+    {
+      "setting": "workshop with harbor view",
+      "pose": "leaning over drafting table with compass in hand, focused expression",
+      "bg": "large windows showing Reykjavik harbor, vintage instruments on wooden shelves, charts on walls",
+      "mood": "concentrated, professional, comfortable",
+      "palette": "warm wood tones with cool blue harbor light and brass instrument gleams"
+    },
+    {
+      "setting": "rooftop terrace at night",
+      "pose": "looking up at stars with sextant, slight smile, aurora in background",
+      "bg": "Reykjavik city lights below, clear starry sky with green aurora dancing overhead",
+      "mood": "peaceful, contemplative, wonder",
+      "palette": "deep blue night sky with green aurora glow and warm amber city lights"
+    },
+    {
+      "setting": "cozy apartment reading corner",
+      "pose": "sitting in armchair with poetry book, laughing at his own pronunciation, cat nearby",
+      "bg": "bookshelves filled with navigation texts and poetry, warm lamp light, nautical decorations",
+      "mood": "relaxed, amused, homey",
+      "palette": "warm golden lamplight with rich brown leather and deep blue book spines"
+    }
+  ]
+}
