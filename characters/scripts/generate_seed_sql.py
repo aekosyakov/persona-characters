@@ -290,6 +290,15 @@ def load_character(char_id: str) -> dict | None:
     secrets_path = char_dir / "text" / "secrets.json"
     secrets = read_json_file(secrets_path) if secrets_path.exists() else None
 
+    # Load translations (optional) — e.g. translations/ru.json
+    translations_dir = char_dir / "translations"
+    translations = {}
+    if translations_dir.is_dir():
+        for tf in sorted(translations_dir.iterdir()):
+            if tf.suffix == ".json" and not tf.stem.endswith("_source"):
+                lang = tf.stem  # e.g. "ru"
+                translations[lang] = read_json_file(tf)
+
     return {
         "id": char_id,
         "profile": profile,
@@ -302,6 +311,7 @@ def load_character(char_id: str) -> dict | None:
         "level_hints": level_hints,
         "secrets": secrets,
         "v2_data": v2_data,
+        "translations": translations,
     }
 
 
@@ -331,7 +341,7 @@ _V2_COLUMNS = [
 # V3 columns (from profile.json)
 _V3_COLUMNS = [
     "is_featured", "is_character_of_week", "quote", "category", "scene", "display_order", "intent_tags",
-    "level_hints", "visible", "img_landscape",
+    "level_hints", "visible", "img_landscape", "translations",
 ]
 
 _ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS
@@ -518,6 +528,13 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
     else:
         values.append("  NULL")
 
+    # translations (jsonb) — per-language translations of user-facing content
+    translations = char_data.get("translations", {})
+    if translations:
+        values.append(f"  {format_json_for_sql(translations)}")
+    else:
+        values.append("  '{}'::jsonb")
+
     lines.append(",\n".join(values))
 
     # ON CONFLICT — update all columns except id
@@ -535,21 +552,40 @@ def generate_secrets_sql(char_data: dict) -> str:
         return ""
 
     char_id = char_data["id"]
+    translations = char_data.get("translations", {})
+
+    # Build per-secret translations: { "ru": { "depth_label": "...", "content": "..." } }
+    secret_translations = {}
+    for lang, t_data in translations.items():
+        t_secrets = t_data.get("secrets", [])
+        for ts in t_secrets:
+            sn = ts.get("secret_number")
+            if sn is not None:
+                if sn not in secret_translations:
+                    secret_translations[sn] = {}
+                secret_translations[sn][lang] = {
+                    k: v for k, v in ts.items() if k in ("depth_label", "content")
+                }
+
     lines = []
     lines.append(f"\n-- Secrets for {char_id}")
 
     for s in secrets:
         content = sql_escape(s["content"])
         depth_label = sql_escape(s["depth_label"])
+        sn = s["secret_number"]
+        st = secret_translations.get(sn, {})
+        translations_sql = format_json_for_sql(st) if st else "'{}'::jsonb"
         lines.append(
             f"INSERT INTO public.character_secrets "
-            f"(character_id, secret_number, unlock_level, depth_label, content)\n"
-            f"VALUES ('{char_id}', {s['secret_number']}, {s['unlock_level']}, "
-            f"'{depth_label}', '{content}')\n"
+            f"(character_id, secret_number, unlock_level, depth_label, content, translations)\n"
+            f"VALUES ('{char_id}', {sn}, {s['unlock_level']}, "
+            f"'{depth_label}', '{content}', {translations_sql})\n"
             f"ON CONFLICT (character_id, secret_number) DO UPDATE SET\n"
             f"  unlock_level = EXCLUDED.unlock_level,\n"
             f"  depth_label = EXCLUDED.depth_label,\n"
-            f"  content = EXCLUDED.content;"
+            f"  content = EXCLUDED.content,\n"
+            f"  translations = EXCLUDED.translations;"
         )
 
     return "\n".join(lines)
