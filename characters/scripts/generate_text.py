@@ -7,6 +7,7 @@ Subcommands:
   generate              Create a new character directory using Claude API
   randomize-pets        Assign random pets from the shared pool
   generate-milestones   Generate per-path milestones using Claude API
+  generate-taste-profile Generate cultural taste profile (favorites, interests, bio, accent)
   generate-level-hints  Generate per-path level hints for non-milestone levels 1-24
   generate-secrets      Generate 8 unlockable secrets per character using Claude API
   generate-v2           Generate V2 structured data (personality, dna, etc.) using Claude API
@@ -18,6 +19,7 @@ Usage:
     python scripts/generate_text.py randomize-pets --characters aria zara
     python scripts/generate_text.py generate-milestones --character sofia
     python scripts/generate_text.py generate-level-hints --characters sofia maya
+    python scripts/generate_text.py generate-taste-profile --characters nadia aria
     python scripts/generate_text.py generate-secrets --characters all
     python scripts/generate_text.py generate-v2 --character ren
 
@@ -231,6 +233,18 @@ def validate_characters(character_ids: list[str], verbose: bool = False) -> list
 
             except json.JSONDecodeError as e:
                 errors.append(f"[{char_id}] v2_data.json invalid JSON: {e}")
+
+        # ── taste_profile.json (optional — taste/culture profile) ──
+        tp_path = char_dir / "taste_profile.json"
+        if tp_path.exists():
+            try:
+                tp = json.loads(tp_path.read_text())
+                tp_required_keys = ["bio_short", "interests", "favorites", "personality_traits", "accent_color", "chip_palette"]
+                for key in tp_required_keys:
+                    if key not in tp:
+                        errors.append(f"[{char_id}] taste_profile.json missing key: {key}")
+            except json.JSONDecodeError as e:
+                errors.append(f"[{char_id}] taste_profile.json invalid JSON: {e}")
 
     return errors
 
@@ -939,6 +953,214 @@ Return ONLY valid JSON array, no markdown."""
         print(f"    Wrote {out_path.relative_to(PROJECT_ROOT)} ({len(milestones)} milestones)")
 
 
+def cmd_generate_taste_profile(args):
+    """Generate cultural taste profile — favorites, interests, bio for character profile card."""
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    char_ids = _resolve_characters(args.characters)
+    client = anthropic.Anthropic(api_key=api_key)
+
+    # Collect already-used favorites across ALL characters for dedup
+    used_favorites = {"music": [], "film_or_show": [], "book": [], "podcast_or_youtube": []}
+    for cid_dir in CHARACTERS_DIR.iterdir():
+        if cid_dir.is_dir() and not cid_dir.name.startswith("_"):
+            tp = cid_dir / "taste_profile.json"
+            if tp.exists():
+                try:
+                    existing = json.loads(tp.read_text())
+                    favs = existing.get("favorites", {})
+                    for key in used_favorites:
+                        items = favs.get(key, [])
+                        if isinstance(items, list):
+                            used_favorites[key].extend(items)
+                except (json.JSONDecodeError, KeyError):
+                    pass
+
+    for char_id in char_ids:
+        char_dir = CHARACTERS_DIR / char_id
+        profile_path = char_dir / "profile.json"
+        if not profile_path.exists():
+            print(f"  Skipping {char_id}: no profile.json")
+            continue
+
+        profile = json.loads(profile_path.read_text())
+
+        # Load context
+        backstory = ""
+        bs_path = char_dir / "backstory.txt"
+        if bs_path.exists():
+            backstory = bs_path.read_text().strip()[:800]
+
+        v2_path = char_dir / "v2_data.json"
+        v2_personality = ""
+        v2_life = ""
+        if v2_path.exists():
+            v2 = json.loads(v2_path.read_text())
+            pers = v2.get("personality", {})
+            v2_personality = json.dumps({
+                "core_traits": pers.get("core_traits", []),
+                "contradictions": pers.get("contradictions", []),
+                "guilty_pleasures": pers.get("guilty_pleasures", []),
+            }, indent=2)
+            life = v2.get("life_details", {})
+            v2_life = json.dumps(life, indent=2)
+
+        kf_path = char_dir / "knowledge_facts.json"
+        knowledge_facts = ""
+        if kf_path.exists():
+            facts = json.loads(kf_path.read_text())
+            knowledge_facts = json.dumps(facts, indent=2)
+
+        taste_path = char_dir / "taste_profile.json"
+        if taste_path.exists() and not args.force:
+            print(f"  Skipping {char_id}: taste_profile.json already exists (use --force)")
+            continue
+
+        name = profile["name"]
+        age = profile.get("age", 25)
+        occupation = profile.get("occupation", "")
+        gender = profile.get("gender", "female")
+        country = profile.get("country_of_birth", "")
+
+        # Build dedup context (exclude current character's own data)
+        dedup_music = [a for a in used_favorites["music"] if a]
+        dedup_shows = [s for s in used_favorites["film_or_show"] if s]
+        dedup_context = ""
+        if dedup_music or dedup_shows:
+            dedup_context = f"""
+ALREADY USED BY OTHER CHARACTERS (do NOT repeat these — every character must have unique taste):
+- Music artists already taken: {', '.join(dedup_music[:30]) if dedup_music else 'none yet'}
+- Films/shows already taken: {', '.join(dedup_shows[:20]) if dedup_shows else 'none yet'}
+"""
+
+        prompt = f"""You are building a cultural taste profile for a fictional character in a companion chat app.
+The profile must feel like a REAL person aged {age} — someone a user would want to be friends with.
+
+CHARACTER:
+- Name: {name}, {age}, {occupation}
+- Gender: {gender}
+- Country: {country or "not specified"}
+- Backstory (excerpt): {backstory[:500]}
+- Personality: {v2_personality}
+- Current life_details: {v2_life}
+
+EXISTING knowledge_facts:
+{knowledge_facts}
+{dedup_context}
+---
+
+Generate a JSON object with these sections:
+
+1. "bio_short" — Exactly 2 sentences. Hook + context. Like a dating app bio but for friendship.
+   Must answer "do I want to talk to this person?" in 5 seconds.
+   Example: "Freelance travel journalist who sees the world through a lens. Between two countries, two languages, and always on the move."
+
+2. "interests" — Array of exactly 6 short phrases (2-4 words each). These appear as colored chips on the profile.
+   Mix of: 2 profession-adjacent + 2 lifestyle/hobby + 2 unexpected/quirky.
+   DO NOT make them all about the character's job.
+   Good: ["Street photography", "Vinyl records", "Late-night walks", "Hole-in-the-wall cafés", "Journalism", "Film cameras"]
+   Bad: ["Travel writing", "Photography", "Cultural exploration", "World cuisine", "Storytelling", "Adventure"] ← too generic, all work-related
+
+3. "favorites" — Object with these categories:
+   {{
+     "music": ["Artist1", "Artist2", "Artist3"],
+     "film_or_show": ["Title1", "Title2"],
+     "book": ["Title — Author"],
+     "podcast_or_youtube": ["Channel1"],
+     "game": ["Game1"] or null if not a gamer,
+     "comfort_drink": "specific drink",
+     "comfort_food": "specific dish",
+     "place": "specific place + context"
+   }}
+
+4. "personality_traits" — Array of exactly 4 objects: {{"trait": "Adjective", "value": 40-98}}
+   These render as percentage bars on the profile. Pick traits that define THIS character's shape.
+   Values should NOT all be high — the shape matters (e.g., 95/40/75/60 is more interesting than 90/85/80/75).
+
+5. "accent_color" — Single hex color that represents the character's vibe.
+   Warm characters → amber/orange. Cool/mysterious → indigo/purple. Energetic → rose/coral. Calm → teal/sage.
+
+6. "chip_palette" — Array of exactly 6 hex colors for the interest chips.
+   First = accent_color. Rest = complementary muted tones. No neon, no pure white/black.
+
+CRITICAL RULES FOR FAVORITES:
+- ONLY REAL names. Real artists, real movies, real books, real shows, real podcasts. No invented titles.
+- MODERN & RELATABLE for ages 18-30 in 2024-2026. Not obscure world music nobody listens to.
+  Bad: "Moroccan folk", "desert blues", "ambient electronic", "Gnawa music"
+  Good: "Tame Impala", "Khruangbin", "SZA", "Phoebe Bridgers", "Tyler the Creator", "Frank Ocean"
+- Mix mainstream & indie — not ALL obscure, not ALL Top 40.
+- Music: 3-5 artists. Include at least 1 that most 20-somethings would know.
+- Films/shows: 2-3 titles. At least 1 from the last 5 years.
+- Books: 1-2 real books with real authors.
+- THE SURPRISE RULE: At least 1 favorite in music and 1 in film/show must have NOTHING to do with
+  the character's profession. A firefighter can love Wes Anderson. An astronomer can listen to Doja Cat
+  or binge Succession. A travel journalist can be obsessed with The Office. The best characters have
+  unexpected taste that makes them feel three-dimensional, not like a profession stereotype.
+- Favorites should create CONVERSATION STARTERS — things users will say "oh I love that too!"
+- Comfort drink: specific (not "coffee" → "oat cortado" or "dirty chai with oat milk")
+- Comfort food: specific (not "grandmother's recipe" → "spicy miso ramen from that place near campus" or "cold pizza at 2am")
+
+Return ONLY valid JSON, no markdown formatting."""
+
+        print(f"\n  Generating taste profile for {name}...")
+
+        response = client.messages.create(
+            model="claude-sonnet-4-20250514",
+            max_tokens=4000,
+            messages=[{"role": "user", "content": prompt}],
+        )
+
+        response_text = response.content[0].text
+
+        import re
+        data = None
+        try:
+            text = response_text.strip()
+            md_match = re.search(r'```(?:json)?\s*(\{.*)\s*```', text, re.DOTALL)
+            if md_match:
+                text = md_match.group(1).strip()
+            data = json.loads(text)
+        except json.JSONDecodeError as e:
+            print(f"    Error parsing response: {e}")
+            print(f"    Response saved to /tmp/persona_taste_response.txt")
+            Path("/tmp/persona_taste_response.txt").write_text(response_text)
+            continue
+
+        # Validate structure
+        required_keys = {"bio_short", "interests", "favorites", "personality_traits", "accent_color", "chip_palette"}
+        missing = required_keys - set(data.keys())
+        if missing:
+            print(f"    Warning: missing keys: {missing}")
+
+        # Write taste_profile.json
+        taste_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        print(f"    Wrote taste_profile.json")
+
+        # Print summary
+        print(f"    Bio: {data.get('bio_short', '')[:80]}...")
+        print(f"    Interests: {data.get('interests', [])}")
+        favs = data.get("favorites", {})
+        print(f"    Music: {favs.get('music', [])}")
+        print(f"    Films/Shows: {favs.get('film_or_show', [])}")
+        print(f"    Books: {favs.get('book', [])}")
+        print(f"    Accent: {data.get('accent_color', '')}")
+
+        # Update dedup tracker for next iteration
+        for key in used_favorites:
+            items = favs.get(key, [])
+            if isinstance(items, list):
+                used_favorites[key].extend(items)
+
+
 def cmd_generate_level_hints(args):
     """Generate per-path level hints for non-milestone levels 1-24 using Claude API."""
     try:
@@ -966,7 +1188,33 @@ def cmd_generate_level_hints(args):
         profile = json.loads(profile_path.read_text())
         backstory = backstory_path.read_text()[:500] if backstory_path.exists() else ""
         pronoun = "her" if profile.get("gender") == "female" else "his"
+        pronoun_subj = "she" if profile.get("gender") == "female" else "he"
         name = profile["name"]
+
+        # Load taste profile for richer hints
+        taste_path = CHARACTERS_DIR / char_id / "taste_profile.json"
+        taste_context = ""
+        if taste_path.exists():
+            taste = json.loads(taste_path.read_text())
+            favs = taste.get("favorites", {})
+            interests = taste.get("interests", [])
+            taste_lines = []
+            if interests:
+                taste_lines.append(f"Interests: {', '.join(interests)}")
+            if favs.get("music"):
+                taste_lines.append(f"Favorite music: {', '.join(favs['music'])}")
+            if favs.get("film_or_show"):
+                taste_lines.append(f"Favorite shows/films: {', '.join(favs['film_or_show'])}")
+            if favs.get("book"):
+                taste_lines.append(f"Favorite books: {', '.join(favs['book'])}")
+            if favs.get("comfort_food"):
+                taste_lines.append(f"Comfort food: {favs['comfort_food']}")
+            if favs.get("comfort_drink"):
+                taste_lines.append(f"Comfort drink: {favs['comfort_drink']}")
+            if favs.get("podcast_or_youtube"):
+                taste_lines.append(f"Podcasts/YouTube: {', '.join(favs['podcast_or_youtube'])}")
+            if taste_lines:
+                taste_context = "\n".join(taste_lines)
 
         # Load existing milestones for context
         milestones_dir = CHARACTERS_DIR / char_id / "milestones"
@@ -1000,7 +1248,10 @@ def cmd_generate_level_hints(args):
 
 Character: {name}, {profile['age']}, {profile['occupation']}
 Gender: {profile['gender']}
-Backstory: {backstory}
+Backstory summary: {backstory[:300]}
+
+{name}'s TASTE PROFILE (use this to make hints feel personal and relatable):
+{taste_context if taste_context else "No taste profile available"}
 
 These are the EXISTING milestones (already written — do NOT duplicate):
 {chr(10).join(milestone_context)}
@@ -1009,17 +1260,21 @@ Generate a hint for each of these non-milestone levels: {non_milestone_levels}
 
 CRITICAL — Difficulty progression (milestones at 5, 10, 15, 25):
 - Levels 1-4: VERY EASY casual chat — "Say hi and ask how {pronoun} day is going", "Ask what {name} is up to today", "Ask about {pronoun} favorite thing to do on weekends". Think first text to a new friend — zero pressure, zero depth.
-- Levels 6-9: Still easy — light questions about {pronoun} work or daily life. "Ask what a typical day looks like for {name}", "Ask what {name} likes about {pronoun} job". No emotional depth yet.
-- Levels 11-14: Getting comfortable — showing genuine interest, mild personal questions. "Ask about a fun memory from work", "Share something about your own day".
-- Levels 16-19: Real conversations — opinions, experiences, light vulnerability. "Ask what {name} finds most rewarding about {pronoun} work".
+- Levels 6-9: Still easy — light questions about {pronoun} daily life, hobbies, or favorites. "Ask {name} what {pronoun_subj}'s been watching lately", "Ask about {pronoun} go-to comfort food". No emotional depth yet.
+- Levels 11-14: Getting comfortable — showing genuine interest, mild personal questions. "Share your take on {favs.get('film_or_show', ['a show'])[0] if taste_context else 'a show'}", "Ask about a fun weekend memory".
+- Levels 16-19: Real conversations — opinions, experiences, light vulnerability. "Ask what {name} finds most rewarding in life".
 - Levels 20-24: Going deeper — meaningful exchanges, personal stories, real vulnerability.
 
 Rules:
 - Each hint is 5-12 words, simple language a teenager would understand
 - Levels 1-9: NO emotional questions, NO vulnerability, NO "share your feelings" — just casual small talk
-- Reference {name}'s specific world: occupation, interests, pet if applicable
-- Hints should flow naturally between the surrounding milestones
-- Vary the style: some questions, some suggestions
+- USE THE TASTE PROFILE! Reference specific artists, shows, books, hobbies, foods from the list above.
+  Good: "Ask {name} about {pronoun} favorite {favs.get('music', ['artist'])[0] if taste_context else 'artist'} song"
+  Good: "Ask if {pronoun_subj}'s seen anything good on Netflix lately"
+  Bad: "Ask {name} about the technical aspects of {pronoun} work" ← too nerdy, too profession-focused
+- At least HALF the hints should be about life/culture/hobbies, NOT about the character's job
+- Hints should feel like things you'd actually text a friend, not interview questions
+- Vary the style: some questions, some suggestions, some playful prompts
 - Match the {path_name} relationship tone
 - Use second person ("Ask about...", "Share your...", "Tell {pronoun} about...")
 - Keep it SHORT — these appear in a small popup
@@ -1255,6 +1510,12 @@ def build_parser():
     v2.add_argument("--api-key", help="Anthropic API key")
     v2.add_argument("--force", action="store_true", help="Overwrite existing v2_data.json")
 
+    # generate-taste-profile
+    tp = sub.add_parser("generate-taste-profile", help="Generate cultural taste profile (favorites, interests, bio)")
+    tp.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
+    tp.add_argument("--api-key", help="Anthropic API key")
+    tp.add_argument("--force", action="store_true", help="Overwrite existing taste_profile.json")
+
     # generate-level-hints
     lh = sub.add_parser("generate-level-hints", help="Generate per-path level hints for non-milestone levels")
     lh.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
@@ -1282,6 +1543,8 @@ def main():
         cmd_generate_milestones(args)
     elif args.command == "generate-v2":
         cmd_generate_v2(args)
+    elif args.command == "generate-taste-profile":
+        cmd_generate_taste_profile(args)
     elif args.command == "generate-level-hints":
         cmd_generate_level_hints(args)
     elif args.command == "generate-secrets":

@@ -138,95 +138,418 @@ def _run_delete_character(char_id):
 import uuid as _uuid
 
 _concepts_store = {}  # session_id -> {concepts: [...], images: {idx: path}}
-_CONCEPTS_DIR = Path("/tmp/persona_concepts")
-_CONCEPTS_DIR.mkdir(exist_ok=True)
+_CONCEPTS_DIR = CHARACTERS_DIR / "_shared" / "generated_concepts"
+_CONCEPTS_DIR.mkdir(parents=True, exist_ok=True)
+# Also keep /tmp for images (large, disposable)
+_CONCEPTS_IMG_DIR = Path("/tmp/persona_concepts")
+_CONCEPTS_IMG_DIR.mkdir(exist_ok=True)
+
+# Names that Claude Sonnet over-generates — force variety
+_OVERUSED_AI_NAMES = [
+    "Ezra", "Priya", "Callum", "Solène", "Kai", "Amara", "Rowan", "Sage",
+    "Mika", "Kira", "Nico", "Freya", "Idris", "Zuri", "Ines", "Soren",
+    "Adaeze", "Tobias", "Hana", "Dario", "Kenji", "Astrid", "Emeka",
+    "Anika", "Lucien", "Thiago", "Yara", "Rhys", "Noor", "Elara",
+    "Tomás", "Tomas", "Celeste", "Ingrid", "Darius", "Rafael", "Theo",
+    "Dmitri", "Elan", "Yuki", "Meera", "Finn", "Zara",
+]
+
+# Occupations/archetypes that Sonnet generates EVERY time — ban these patterns
+_OVERUSED_ARCHETYPES = [
+    "marine biologist", "marine archaeologist", "marine cartographer",
+    "underwater sound recordist", "deep-sea", "freediving",
+    "forensic botanist", "forensic",
+    "stop-motion animator", "stop-motion",
+    "capoeira instructor", "capoeira",
+    "olfactory", "perfume", "scent",
+    "biomedical illustrator",
+    "glaciologist", "ice sculpt",
+    "neon sign", "glassblowing",
+    "fermentation", "sourdough",
+    "textile installation",
+    "ethnomusicologist",
+    "oral historian",
+    "movement therapist",
+    "sound recordist",
+    "private archivist",
+    "composites engineer",
+    "memory athlete",
+    "ceramic sound",
+]
+
+# Random variety injectors — one is picked each generation for freshness
+import random as _random
+_VARIETY_SEEDS = [
+    "Include at least 2 characters who work NORMAL jobs (barista, nurse, marketing, accountant, teacher, mechanic) and happen to be interesting people",
+    "Include at least 1 character who is messy/chaotic and at least 1 who is extremely organized",
+    "Make sure at least 3 characters have occupations that require NO special degree — working class, self-taught, freelance",
+    "Include at least 1 character who is an introvert homebody and 1 who is a loud extrovert",
+    "At least 2 characters should work in completely mundane fields (retail, food service, office work, trades) but have fascinating inner lives",
+    "Include at least 1 character over 30 who feels behind in life, and 1 who is thriving at 23",
+    "At least 2 characters should have jobs you could explain to your grandmother (chef, teacher, nurse, carpenter, truck driver)",
+    "Include characters with COMMON jobs that real 25-year-olds have: barista, marketing coordinator, grad student, dental hygienist, line cook",
+]
 
 
-def _generate_concepts(theme=""):
-    """Generate 10 character concepts via Claude API."""
-    import anthropic
+def _parse_llm_json(text):
+    """Parse JSON from LLM response, handling markdown fences and truncation."""
+    import re
+    text = text.strip()
+    md_match = re.search(r'```(?:json)?\s*([\[\{].*?)\s*```', text, re.DOTALL)
+    if md_match:
+        text = md_match.group(1).strip()
+    elif text.startswith("```"):
+        text = text.split("```")[1]
+        if text.startswith("json"):
+            text = text[4:]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Truncated array — find last complete object
+        objects = list(re.finditer(r'\{[^{}]*\}', text))
+        if objects:
+            last_end = objects[-1].end()
+            fixed = text[:last_end] + "\n]"
+            return json.loads(fixed)
+        raise
 
-    client = anthropic.Anthropic()
 
-    # Load existing characters to avoid duplicates
+def _collect_banned_names():
+    """Collect all names that should not be reused: existing chars + past sessions + overused."""
     existing = []
+    existing_names = []
     for d in sorted(CHARACTERS_DIR.iterdir()):
         if d.is_dir() and not d.name.startswith("_") and d.name not in ("output", "scripts"):
             p = d / "profile.json"
             if p.exists():
                 pd = json.loads(p.read_text())
                 existing.append(f"{pd.get('name', d.name)} — {pd.get('occupation', '?')}")
+                existing_names.append(pd.get("name", d.name))
+
+    if _CONCEPTS_DIR.exists():
+        for f in _CONCEPTS_DIR.glob("*.json"):
+            try:
+                old = json.loads(f.read_text())
+                for c in (old if isinstance(old, list) else []):
+                    n = c.get("name", "")
+                    if n and n not in existing_names:
+                        existing_names.append(n)
+            except Exception:
+                pass
+
+    for n in _OVERUSED_AI_NAMES:
+        if n not in existing_names:
+            existing_names.append(n)
+
+    return existing, existing_names
+
+
+def _collect_used_favorites():
+    """Collect favorites already used by existing characters for dedup."""
+    used = {"music": [], "film_or_show": [], "book": [], "podcast_or_youtube": []}
+    for d in CHARACTERS_DIR.iterdir():
+        if d.is_dir() and not d.name.startswith("_"):
+            tp = d / "taste_profile.json"
+            if tp.exists():
+                try:
+                    data = json.loads(tp.read_text())
+                    favs = data.get("favorites", {})
+                    for key in used:
+                        items = favs.get(key, [])
+                        if isinstance(items, list):
+                            used[key].extend(items)
+                except Exception:
+                    pass
+    return used
+
+
+def _step1_generate_identities(client, theme=""):
+    """Step 1: Generate 10 character identity seeds — who they are, how they look."""
+    existing, existing_names = _collect_banned_names()
+
+    # Also collect occupations from existing + past sessions to avoid repeats
+    existing_occupations = []
+    for d in sorted(CHARACTERS_DIR.iterdir()):
+        if d.is_dir() and not d.name.startswith("_") and d.name not in ("output", "scripts"):
+            p = d / "profile.json"
+            if p.exists():
+                try:
+                    pd = json.loads(p.read_text())
+                    occ = pd.get("occupation", "")
+                    if occ:
+                        existing_occupations.append(occ)
+                except Exception:
+                    pass
+    if _CONCEPTS_DIR.exists():
+        for f in _CONCEPTS_DIR.glob("*.json"):
+            try:
+                old = json.loads(f.read_text())
+                for c in (old if isinstance(old, list) else []):
+                    occ = c.get("occupation", "")
+                    if occ and occ not in existing_occupations:
+                        existing_occupations.append(occ)
+            except Exception:
+                pass
 
     existing_str = "\n".join(f"  - {e}" for e in existing)
+    banned_names_str = ", ".join(existing_names)
+    banned_archetypes_str = ", ".join(_OVERUSED_ARCHETYPES)
+    banned_occupations_str = ", ".join(existing_occupations[-40:]) if existing_occupations else "none"
     theme_str = f"\nTheme/vibe to explore: {theme}" if theme else ""
+    variety_seed = _random.choice(_VARIETY_SEEDS)
 
-    prompt = f"""Generate 10 unique character concepts for a companion chat app.
-These are AI companions that users chat with — each needs a distinct personality, look, and vibe.
+    prompt = f"""Generate 10 unique character identities for a companion chat app.
+Each needs a distinct personality, look, and vibe. Focus on WHO they are and HOW they look.
 
-Existing characters (DO NOT duplicate these archetypes):
+Existing characters (DO NOT duplicate):
 {existing_str}
 {theme_str}
-Requirements:
-- Mix of genders (roughly balanced)
-- Diverse ethnicities and backgrounds (specific heritage, not generic)
-- Ages 22-32
-- Each must feel distinct — different vibes, aesthetics, personalities
-- Occupations should be interesting and specific (not generic)
-- Real cities they live in (not generic "lives in a city")
-- Specific hobbies, fears, comfort foods, music tastes — make them feel real
-- A pet OR a reason they don't have one
 
-Return a JSON array of 10 objects, each with:
-- "name": first name only
-- "concept": 2-3 sentence concept (occupation, personality, what makes them unique)
+=== BANNED NAMES — DO NOT USE ANY OF THESE ===
+{banned_names_str}
+
+=== BANNED OCCUPATIONS/ARCHETYPES — DO NOT USE ANYTHING SIMILAR ===
+These occupations and themes are OVERUSED. Do NOT generate characters with these or similar roles:
+{banned_archetypes_str}
+Previously generated occupations (also avoid): {banned_occupations_str}
+
+=== VARIETY REQUIREMENT ===
+{variety_seed}
+
+NAME RULES (CRITICAL):
+- NEVER use any name from the banned list. Zero exceptions.
+- Pick UNCOMMON but real names — not from an AI diversity brochure.
+- Good examples: Jude, Tessa, Marco, Nell, Bea, Dex, Kit, Wren, Tate, Ellis, Paloma, Javi, Gia, Quinn, Perry, Liv, Asa, Maren, Suki, Cleo, Rio, Jules, Teo, Alma, Petra
+- Think actual people you'd meet at a bar, a gym, a bookstore — not names from a UN pamphlet.
+
+OCCUPATION RULES (CRITICAL):
+- NO marine/ocean/underwater jobs — NEVER AGAIN.
+- NO forensic anything. NO stop-motion. NO capoeira. NO fermentation.
+- NO "rare artisan" clichés (glassblowing, neon signs, textile installation, ethnomusicology, scent design).
+- Think REAL jobs that real 25-year-olds actually have: nurse, line cook, copywriter, UX designer, tattoo artist, personal trainer, bartender, grad student, electrician, photographer, dog walker, podcast editor.
+- At most 2-3 can have unusual/artistic jobs. The rest should be NORMAL people with interesting personalities.
+
+DIVERSITY RULES:
+- Mix genders (roughly balanced), diverse ethnicities, ages 22-32
+- Each character's LOOK must be visually distinct — vary hair color/style, build, fashion, defining features
+- NOT everyone should be conventionally attractive — include different body types, imperfect features
+- Real cities (mix major + smaller cities)
+
+Return JSON array of 10 objects:
+- "name": first name only (UNIQUE, not banned)
+- "concept": 2-3 sentences — occupation, personality, what makes them unique
 - "tagline": catchy 5-8 word tagline
 - "gender": "female" or "male"
-- "age": number
-- "ethnicity": specific heritage (e.g. "Korean-American", "Afro-Brazilian", "Scottish-Indian")
-- "current_city": real city where they live
+- "age": number 22-32
+- "ethnicity": specific heritage (e.g. "Korean-American", "Afro-Brazilian")
+- "current_city": real city
 - "origin_city": where they grew up
-- "languages": array of languages they speak
+- "languages": array of languages
 - "occupation": specific job title (2-4 words)
-- "pet": object with "type" and "name" (or null if no pet)
-- "hobby": unexpected or unique hobby
-- "comfort_food": specific comfort food tied to their background
-- "music_taste": specific genres or artists
-- "fear": a quirky or irrational fear
-- "defining_feature": most iconic physical detail (glasses, tattoo, dimples, scar, freckles etc.)
-- "hair": hair color, texture, typical style
-- "eyes": eye color and shape
+- "pet": {{"type": "cat", "name": "Fig"}} or null
+- "defining_feature": most iconic physical detail (glasses, tattoo, dimples, scar, freckles, gap teeth, etc.)
+- "hair": color, texture, style
+- "eyes": color and shape
 - "skin": skin tone
-- "build": body type
-- "style_vibe": their fashion/aesthetic in 3-5 words
-- "color_primary": their signature color name (e.g. "burnt orange", "seafoam green")
+- "build": specific body type (e.g. "tall and lean", "short and curvy", "stocky and muscular", "average height, slightly chubby", "petite", "broad-shouldered and athletic"). Be specific — this determines gallery photo consistency.
+- "style_vibe": fashion/aesthetic in 3-5 words
+- "color_primary": signature color name (e.g. "burnt orange", "seafoam")
 - "color_hex": hex code for that color
-- "visual": 1 sentence for Pixar-style 3D portrait generation (combine appearance + outfit + expression + vibe)
+- "hobby": unexpected or unique hobby
+- "fear": a quirky or irrational fear
 
 Return ONLY valid JSON array, no markdown."""
 
+    print("  Step 1: Generating identities...")
+    response = client.messages.create(
+        model="claude-sonnet-4-6",
+        max_tokens=6000,
+        temperature=1.0,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return _parse_llm_json(response.content[0].text)
+
+
+def _step2_generate_taste_profiles(client, identities):
+    """Step 2: Generate taste profiles for all 10 identities in one call."""
+    used = _collect_used_favorites()
+    dedup_music = [a for a in used["music"] if a]
+    dedup_shows = [s for s in used["film_or_show"] if s]
+    dedup_context = ""
+    if dedup_music or dedup_shows:
+        dedup_context = f"""
+ALREADY USED BY EXISTING CHARACTERS (do NOT repeat — every character needs unique taste):
+- Music taken: {', '.join(dedup_music[:30])}
+- Films/shows taken: {', '.join(dedup_shows[:20])}
+"""
+
+    chars_summary = "\n".join(
+        f"  {i+1}. {c['name']}, {c.get('age', 25)}, {c.get('occupation', '?')} in {c.get('current_city', '?')} — {c.get('concept', '')[:100]}"
+        for i, c in enumerate(identities)
+    )
+
+    prompt = f"""Generate cultural taste profiles for these 10 characters in a companion chat app.
+Each profile must feel like a REAL person aged 22-32 — someone you'd actually want to talk to.
+
+CHARACTERS:
+{chars_summary}
+{dedup_context}
+---
+
+For EACH character (match by name), generate:
+
+1. "bio_short" — Exactly 2 sentences. Hook + personality. Like a dating-app bio but for friendship.
+
+2. "interests" — Array of 6 short phrases (2-4 words each) for profile chips.
+   Mix: 2 profession-adjacent + 2 lifestyle/hobby + 2 unexpected/quirky. NOT all job-related.
+   Good: ["Film photography", "Vinyl digging", "Late-night walks", "Hole-in-the-wall cafés", "Journalism", "Film cameras"]
+   Bad: ["Travel writing", "Photography", "Cultural exploration", "World cuisine", "Storytelling", "Adventure"]
+
+3. "favorites":
+   - "music": 3 REAL artist names (modern, 2020s-relevant, at least 1 mainstream)
+   - "film_or_show": 2 REAL titles (at least 1 from 2019-2026)
+   - "book": ["Title — Author"] (1 real book)
+   - "podcast_or_youtube": ["Name"] or null
+   - "game": ["Name"] or null
+   - "comfort_drink": specific (not "coffee" → "oat cortado" or "dirty chai latte")
+   - "comfort_food": specific dish (not "pasta" → "spicy miso ramen at 2am")
+   - "place": specific place + personal context
+
+4. "personality_traits" — Array of 4: {{"trait": "Adjective", "value": 40-98}}
+   The SHAPE matters — NOT all high. e.g. 95/40/75/25 is more interesting than 90/85/80/75.
+
+5. "accent_color" — Single VIBRANT hex color that pops on a dark background. Must be BRIGHT and SATURATED.
+   GOOD colors (use these as reference):
+   - Hot pink: #FF6B9D  - Coral: #FF6B6B  - Electric purple: #8B5CF6  - Vivid blue: #3B82F6
+   - Teal: #14B8A6  - Amber: #F59E0B  - Rose: #F43F5E  - Emerald: #10B981
+   - Indigo: #6366F1  - Orange: #F97316  - Cyan: #06B6D4  - Lime: #84CC16
+   BAD colors (NEVER use): brown (#8B6F47), olive (#6B7C5A), dark gray, muddy tones, anything dull.
+   Each of the 10 characters MUST have a DIFFERENT accent_color.
+
+6. "chip_palette" — Array of 6 hex colors for interest chips. All must be VISIBLE on dark background.
+   First = accent_color. Rest = lighter/complementary tones of the same hue family. NO brown, NO gray, NO muddy.
+
+CRITICAL RULES:
+- ONLY REAL names — real artists, real movies, real books, real shows.
+- MODERN & RELATABLE for ages 18-30 in 2024-2026. Not obscure world music.
+- THE SURPRISE RULE: At least 1 music and 1 show must be UNRELATED to the character's profession.
+- NO DUPLICATES between the 10 characters — each gets unique artists, shows, books.
+- Favorites should be CONVERSATION STARTERS — things users say "oh I love that too!"
+
+Return a JSON array of 10 objects, each with: "name", "bio_short", "interests", "favorites", "personality_traits", "accent_color", "chip_palette".
+
+Return ONLY valid JSON array, no markdown."""
+
+    print("  Step 2: Generating taste profiles...")
     response = client.messages.create(
         model="claude-sonnet-4-6",
         max_tokens=8000,
+        temperature=1.0,
         messages=[{"role": "user", "content": prompt}],
     )
+    return _parse_llm_json(response.content[0].text)
 
-    text = response.content[0].text.strip()
-    if text.startswith("```"):
-        text = text.split("```")[1]
-        if text.startswith("json"):
-            text = text[4:]
-    # Try parsing, fix truncated JSON if needed
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        # Truncated — find last complete object
-        import re
-        objects = list(re.finditer(r'\{[^{}]+\}', text))
-        if objects:
-            last_end = objects[-1].end()
-            fixed = text[:last_end] + "\n]"
-            return json.loads(fixed)
-        raise
+
+def _step3_build_portrait_prompt(identity, taste):
+    """Step 3: Build a portrait prompt using the proven Nadia/Lena formula:
+    1 sentence identity + 1 vivid scene + 3 mood words.
+    NO clinical labels, NO 'Build:', NO 'DO NOT' — just storytelling."""
+    ethnicity = identity.get("ethnicity", "")
+    gender = identity.get("gender", "")
+    age = identity.get("age", 25)
+    hair = identity.get("hair", "")
+    eyes = identity.get("eyes", "")
+    skin = identity.get("skin", "")
+    defining = identity.get("defining_feature", "")
+    style_vibe = identity.get("style_vibe", "")
+    city = identity.get("current_city", "")
+
+    # Build a vivid scene from interests/lifestyle (not occupation)
+    interests = taste.get("interests", [])
+    favs = taste.get("favorites", {})
+    comfort_drink = favs.get("comfort_drink", "")
+    hobby = identity.get("hobby", "")
+
+    # Pick scene elements from the character's life
+    scene_options = []
+    if comfort_drink and city:
+        scene_options.append(f"at a cozy café in {city}, {style_vibe} outfit, holding a {comfort_drink}, looking up with a warm grin")
+    if hobby:
+        scene_options.append(f"enjoying {hobby}, {style_vibe} outfit, completely absorbed and happy")
+    if interests:
+        scene_options.append(f"browsing a market stall related to {interests[0]}, {style_vibe} outfit, eyes lit up with excitement")
+    if city:
+        scene_options.append(f"walking through {city} at golden hour, {style_vibe} outfit, wind in hair, candid laugh")
+    # Fallback
+    if not scene_options:
+        scene_options.append(f"leaning on a railing at sunset, {style_vibe} outfit, warm relaxed smile")
+
+    scene = _random.choice(scene_options)
+
+    # 3 mood words
+    mood_options = [
+        "warm, candid, charming", "bright, adventurous, alive",
+        "cozy, golden, intimate", "vibrant, joyful, carefree",
+        "relaxed, genuine, inviting", "playful, radiant, effortless",
+    ]
+    mood = _random.choice(mood_options)
+
+    # Identity: one compact sentence (same format as Nadia/Lena)
+    defining_str = f", {defining}" if defining else ""
+    identity_str = f"A {age}-year-old {ethnicity} {gender} with {hair}, {eyes}, {skin}{defining_str}"
+
+    # Add accent color as a color palette hint for the whole image
+    accent = taste.get("accent_color", "")
+    color_name = identity.get("color_primary", "")
+    color_hint = f" Color palette: {color_name} tones." if color_name else ""
+
+    return f"{identity_str}. {scene}. {mood}.{color_hint}"
+
+
+def _generate_concepts(theme=""):
+    """Generate 10 character concepts via 2-step pipeline: identities → taste profiles."""
+    import anthropic
+    client = anthropic.Anthropic()
+
+    # Step 1: Identity seeds
+    identities = _step1_generate_identities(client, theme)
+    print(f"    Got {len(identities)} identities")
+
+    # Step 2: Taste profiles for all 10
+    taste_profiles = _step2_generate_taste_profiles(client, identities)
+    print(f"    Got {len(taste_profiles)} taste profiles")
+
+    # Merge: identity + taste → full concept
+    taste_by_name = {t["name"]: t for t in taste_profiles if "name" in t}
+    merged = []
+    for identity in identities:
+        name = identity.get("name", "")
+        taste = taste_by_name.get(name, {})
+
+        # Merge taste fields into identity
+        concept = {**identity}
+        concept["bio_short"] = taste.get("bio_short", "")
+        concept["interests"] = taste.get("interests", [])
+        concept["favorites"] = taste.get("favorites", {})
+        concept["personality_traits"] = taste.get("personality_traits", [])
+        concept["accent_color"] = taste.get("accent_color", concept.get("color_hex", "#A78BFA"))
+        concept["chip_palette"] = taste.get("chip_palette", [])
+
+        # Flatten favorites for card display (backward compat with frontend)
+        favs = concept["favorites"]
+        concept["music"] = favs.get("music", [])
+        concept["shows"] = favs.get("film_or_show", [])
+        concept["book"] = (favs.get("book", [None]) or [None])[0] if isinstance(favs.get("book"), list) else favs.get("book", "")
+        concept["comfort_food"] = favs.get("comfort_food", "")
+        concept["comfort_drink"] = favs.get("comfort_drink", "")
+
+        # Build rich portrait prompt (Step 3)
+        concept["visual"] = _step3_build_portrait_prompt(identity, taste)
+
+        merged.append(concept)
+
+    print(f"    Merged {len(merged)} concepts")
+    return merged
 
 
 def _generate_concept_portrait(session_id, idx, visual_desc, name):
@@ -242,10 +565,11 @@ def _generate_concept_portrait(session_id, idx, visual_desc, name):
         style_path = CHARACTERS_DIR / "_shared" / "style_directive.json"
         style = json.loads(style_path.read_text())["style_short"] if style_path.exists() else "Pixar-style 3D render"
 
+        # Use the EXACT same format as Nadia/Lena gallery prompts that produce beautiful results
         prompt = (
-            f"Portrait of {visual_desc}. "
-            f"{style}, upper body focus, looking at camera with warm engaging expression, "
-            f"soft bokeh background, 1:1 square."
+            f"{visual_desc} "
+            f"{style}, upper body focus, "
+            f"soft bokeh background, warm appealing lighting, 1:1 square composition."
         )
 
         client = genai.Client(api_key=api_key)
@@ -263,7 +587,7 @@ def _generate_concept_portrait(session_id, idx, visual_desc, name):
                 from PIL import Image as PILImage
                 from io import BytesIO as _BytesIO
                 img = PILImage.open(_BytesIO(part.inline_data.data)).convert("RGB")
-                out_path = _CONCEPTS_DIR / f"{session_id}_{idx}.jpg"
+                out_path = _CONCEPTS_IMG_DIR / f"{session_id}_{idx}.jpg"
                 img.save(out_path, "JPEG", quality=88)
                 if session_id in _concepts_store:
                     _concepts_store[session_id]["images"][idx] = str(out_path)
@@ -1991,11 +2315,12 @@ async function generateIdeas() {
 
   const grid = document.getElementById('conceptsGrid');
   grid.innerHTML = `<div style="padding:40px;text-align:center;">
-    <div style="color:#A78BFA;font-size:14px;margin-bottom:8px;">Generating concepts via Claude API...</div>
-    <div style="color:#666;font-size:12px;">This takes 10-20 seconds</div>
+    <div style="color:#A78BFA;font-size:14px;margin-bottom:8px;">Step 1/3: Generating character identities...</div>
+    <div style="color:#666;font-size:12px;">2-step pipeline: identities → taste profiles → portraits</div>
     <div style="margin-top:16px;display:flex;justify-content:center;gap:6px;">
-      ${[...Array(10)].map((_,i) => `<div style="width:8px;height:8px;border-radius:50%;background:#333;animation:pulse 1.5s infinite ${i*0.15}s;"></div>`).join('')}
+      ${[...Array(3)].map((_,i) => `<div style="width:10px;height:10px;border-radius:50%;background:#333;animation:pulse 1.5s infinite ${i*0.4}s;"></div>`).join('')}
     </div>
+    <div style="color:#555;font-size:11px;margin-top:12px;">~30 seconds total</div>
   </div>`;
 
   try {
@@ -2013,23 +2338,22 @@ async function generateIdeas() {
     }
 
     conceptsSessionId = data.session_id;
-    renderConceptCards(data.concepts, {});
-    toast(`Got ${data.concepts.length} concepts! Generating portraits...`);
+    toast('Pipeline started! Generating identities...');
 
-    // Poll for images
+    // Poll for progress (identities → profiles → portraits)
     if (conceptsPollTimer) clearInterval(conceptsPollTimer);
-    conceptsPollTimer = setInterval(pollConceptImages, 3000);
+    conceptsPollTimer = setInterval(pollConceptImages, 2000);
   } catch (err) {
     grid.innerHTML = `<div style="color:#ef4444;padding:20px;">Failed: ${err.message}</div>`;
+    btn.disabled = false;
+    btn.textContent = 'Generate 10 Variations';
   }
-  btn.disabled = false;
-  btn.textContent = 'Generate 10 Variations';
 }
 
 function renderConceptCards(concepts, images) {
   const grid = document.getElementById('conceptsGrid');
   if (!grid) return;
-  let html = '<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px;">';
+  let html = '<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:12px;">';
   concepts.forEach((c, i) => {
     const imgSrc = images[i]
       ? `/concept-image/${conceptsSessionId}_${i}.jpg?t=${Date.now()}`
@@ -2037,17 +2361,39 @@ function renderConceptCards(concepts, images) {
     const imgHtml = imgSrc
       ? `<img src="${imgSrc}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px 8px 0 0;">`
       : `<div style="width:100%;aspect-ratio:1;background:#1a1a2e;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;color:#444;font-size:12px;">Generating portrait...</div>`;
-    const colorDot = c.color_hex ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.color_hex};margin-right:6px;vertical-align:middle;"></span>` : '';
+    const accentColor = c.accent_color || c.color_hex || '#A78BFA';
+    const colorDot = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${accentColor};margin-right:6px;vertical-align:middle;"></span>`;
     const petStr = c.pet ? `${c.pet.type} "${c.pet.name}"` : 'no pet';
+    const buildStr = c.build || '';
+
+    // Interest chips with palette colors
+    const interests = c.interests || [];
+    const palette = c.chip_palette || [];
+    const chipsHtml = interests.slice(0, 6).map((tag, j) => {
+      const chipColor = palette[j] || accentColor;
+      return `<span style="display:inline-block;padding:2px 8px;margin:2px;border-radius:10px;font-size:10px;background:${chipColor}18;border:1px solid ${chipColor}30;color:${chipColor};">${tag}</span>`;
+    }).join('');
+
+    // Favorites row
+    const musicStr = (c.music || []).join(', ');
+    const showsStr = (c.shows || []).join(', ');
+    const bookStr = c.book || '';
+    const bioShort = c.bio_short || '';
+
     html += `
-      <div style="background:#111118;border:1px solid #2a2a3e;border-radius:8px;cursor:pointer;transition:all 0.2s;overflow:hidden;" onclick="pickConcept(${i})" onmouseenter="this.style.borderColor='#A78BFA'" onmouseleave="this.style.borderColor='#2a2a3e'">
+      <div style="background:#111118;border:1px solid #2a2a3e;border-radius:8px;cursor:pointer;transition:all 0.2s;overflow:hidden;" onclick="pickConcept(${i})" onmouseenter="this.style.borderColor='${accentColor}'" onmouseleave="this.style.borderColor='#2a2a3e'">
         ${imgHtml}
         <div style="padding:12px;">
           <div style="font-weight:600;font-size:14px;margin-bottom:2px;">${colorDot}${c.name}, ${c.age}</div>
-          <div style="font-size:11px;color:#A78BFA;margin-bottom:4px;">${c.occupation || ''} &middot; ${c.current_city || ''}</div>
+          <div style="font-size:11px;color:${accentColor};margin-bottom:4px;">${c.occupation || ''} &middot; ${c.current_city || ''}</div>
           <div style="font-size:12px;color:#888;margin-bottom:6px;font-style:italic;">"${c.tagline}"</div>
-          <div style="font-size:11px;color:#666;line-height:1.4;">${c.ethnicity || ''} &middot; ${c.hair || ''} &middot; ${c.defining_feature || ''}</div>
-          <div style="font-size:11px;color:#555;margin-top:4px;">${petStr} &middot; ${c.hobby || ''}</div>
+          ${bioShort ? `<div style="font-size:11px;color:#999;margin-bottom:6px;line-height:1.4;">${bioShort}</div>` : ''}
+          ${chipsHtml ? `<div style="margin-bottom:6px;line-height:1.8;">${chipsHtml}</div>` : ''}
+          ${musicStr ? `<div style="font-size:10px;color:#777;margin-bottom:2px;">🎵 ${musicStr}</div>` : ''}
+          ${showsStr ? `<div style="font-size:10px;color:#777;margin-bottom:2px;">🎬 ${showsStr}</div>` : ''}
+          ${bookStr ? `<div style="font-size:10px;color:#777;margin-bottom:2px;">📚 ${bookStr}</div>` : ''}
+          <div style="font-size:10px;color:#555;margin-top:4px;">${c.ethnicity || ''} &middot; ${buildStr ? buildStr + ' &middot; ' : ''}${c.defining_feature || ''} &middot; ${petStr}</div>
+          ${c.comfort_food ? `<div style="font-size:10px;color:#555;">☕ ${c.comfort_drink || ''} &middot; 🍜 ${c.comfort_food || ''}</div>` : ''}
         </div>
       </div>`;
   });
@@ -2060,16 +2406,65 @@ async function pollConceptImages() {
   try {
     const resp = await fetch(`/api/studio/concepts/${conceptsSessionId}`);
     const data = await resp.json();
-    if (data.concepts) {
-      renderConceptCards(data.concepts, data.images);
+    const grid = document.getElementById('conceptsGrid');
+    const btn = document.getElementById('btnIdeas');
+    const status = data.status || '';
+
+    // Show step progress
+    if (status === 'generating_identities' && (!data.concepts || data.concepts.length === 0)) {
+      grid.innerHTML = `<div style="padding:40px;text-align:center;">
+        <div style="color:#A78BFA;font-size:14px;margin-bottom:8px;">Step 1/3: Generating character identities...</div>
+        <div style="color:#666;font-size:12px;">Creating 10 unique characters via Claude</div>
+        <div style="margin-top:16px;display:flex;justify-content:center;gap:6px;">
+          ${[...Array(3)].map((_,i) => '<div style="width:10px;height:10px;border-radius:50%;background:#333;animation:pulse 1.5s infinite ' + (i*0.4) + 's;"></div>').join('')}
+        </div>
+      </div>`;
+      return;
     }
-    // Stop polling when all 10 images are done
-    if (Object.keys(data.images).length >= data.concepts.length) {
+
+    if (status === 'generating_profiles') {
+      // Show identity cards without taste data yet
+      if (data.concepts && data.concepts.length > 0) {
+        renderConceptCards(data.concepts, data.images);
+        if (grid) {
+          grid.insertAdjacentHTML('beforebegin',
+            '<div id="pipelineStatus" style="text-align:center;padding:8px;color:#A78BFA;font-size:13px;">Step 2/3: Generating taste profiles (music, interests, favorites)...</div>');
+          const old = document.querySelectorAll('#pipelineStatus');
+          if (old.length > 1) old[0].remove();
+        }
+      }
+      return;
+    }
+
+    if (status.startsWith('error:')) {
+      grid.innerHTML = `<div style="color:#ef4444;padding:20px;">Pipeline error: ${status.slice(7)}</div>`;
       clearInterval(conceptsPollTimer);
       conceptsPollTimer = null;
+      if (btn) { btn.disabled = false; btn.textContent = 'Generate 10 Variations'; }
+      return;
+    }
+
+    // Remove status banner if it exists
+    const statusBanner = document.getElementById('pipelineStatus');
+    if (statusBanner) statusBanner.remove();
+
+    // Render cards with full data
+    if (data.concepts && data.concepts.length > 0) {
+      renderConceptCards(data.concepts, data.images);
+    }
+
+    // Stop polling when all images are done
+    if (data.concepts && data.concepts.length > 0 &&
+        Object.keys(data.images).length >= data.concepts.length) {
+      clearInterval(conceptsPollTimer);
+      conceptsPollTimer = null;
+      if (btn) { btn.disabled = false; btn.textContent = 'Generate 10 Variations'; }
+      toast(`Done! ${data.concepts.length} concepts with portraits ready.`);
     }
   } catch (err) {}
 }
+
+let selectedConceptData = null;
 
 async function pickConcept(idx) {
   if (!conceptsSessionId) return;
@@ -2077,6 +2472,7 @@ async function pickConcept(idx) {
   const data = await resp.json();
   const c = data.concepts[idx];
   if (!c) return;
+  selectedConceptData = c;
   document.getElementById('newName').value = c.name;
   document.getElementById('newConcept').value = c.concept;
   document.getElementById('newName').style.borderColor = '#22c55e';
@@ -2693,7 +3089,7 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         elif path.startswith("/concept-image/"):
             # Serve concept portrait image
             fname = path.split("/")[-1]
-            img_path = _CONCEPTS_DIR / fname
+            img_path = _CONCEPTS_IMG_DIR / fname
             if img_path.exists():
                 self.send_response(200)
                 self.send_header("Content-Type", "image/jpeg")
@@ -2857,25 +3253,75 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
 
     def _handle_generate_concepts(self, body):
         theme = body.get("theme", "")
-        try:
-            concepts = _generate_concepts(theme)
-            session_id = str(_uuid.uuid4())[:8]
-            _concepts_store[session_id] = {
-                "concepts": concepts,
-                "images": {},
-                "status": "generating_images",
-            }
-            # Start portrait generation in background threads
-            for i, c in enumerate(concepts):
-                t = threading.Thread(
-                    target=_generate_concept_portrait,
-                    args=(session_id, i, c.get("visual", ""), c.get("name", "")),
-                    daemon=True,
-                )
-                t.start()
-            self._json_response({"ok": True, "session_id": session_id, "concepts": concepts})
-        except Exception as e:
-            self._json_response({"ok": False, "error": str(e)}, 500)
+        session_id = str(_uuid.uuid4())[:8]
+        _concepts_store[session_id] = {
+            "concepts": [],
+            "images": {},
+            "status": "generating_identities",
+        }
+
+        def _run_pipeline():
+            try:
+                import anthropic
+                client = anthropic.Anthropic()
+
+                # Step 1: Identity seeds
+                _concepts_store[session_id]["status"] = "generating_identities"
+                identities = _step1_generate_identities(client, theme)
+                # Show identities immediately (no taste data yet)
+                _concepts_store[session_id]["concepts"] = identities
+
+                # Step 2: Taste profiles
+                _concepts_store[session_id]["status"] = "generating_profiles"
+                taste_profiles = _step2_generate_taste_profiles(client, identities)
+
+                # Merge
+                taste_by_name = {t["name"]: t for t in taste_profiles if "name" in t}
+                merged = []
+                for identity in identities:
+                    name = identity.get("name", "")
+                    taste = taste_by_name.get(name, {})
+                    concept = {**identity}
+                    concept["bio_short"] = taste.get("bio_short", "")
+                    concept["interests"] = taste.get("interests", [])
+                    concept["favorites"] = taste.get("favorites", {})
+                    concept["personality_traits"] = taste.get("personality_traits", [])
+                    concept["accent_color"] = taste.get("accent_color", concept.get("color_hex", "#A78BFA"))
+                    concept["chip_palette"] = taste.get("chip_palette", [])
+                    favs = concept["favorites"]
+                    concept["music"] = favs.get("music", [])
+                    concept["shows"] = favs.get("film_or_show", [])
+                    book_val = favs.get("book")
+                    concept["book"] = (book_val[0] if isinstance(book_val, list) and book_val else book_val) or ""
+                    concept["comfort_food"] = favs.get("comfort_food", "")
+                    concept["comfort_drink"] = favs.get("comfort_drink", "")
+                    concept["visual"] = _step3_build_portrait_prompt(identity, taste)
+                    merged.append(concept)
+
+                _concepts_store[session_id]["concepts"] = merged
+                _concepts_store[session_id]["status"] = "generating_images"
+
+                # Save concepts for name dedup
+                _CONCEPTS_DIR.mkdir(parents=True, exist_ok=True)
+                concepts_file = _CONCEPTS_DIR / f"{session_id}.json"
+                concepts_file.write_text(json.dumps(merged, indent=2, ensure_ascii=False))
+
+                # Step 3: Generate portraits in parallel
+                for i, c in enumerate(merged):
+                    t = threading.Thread(
+                        target=_generate_concept_portrait,
+                        args=(session_id, i, c.get("visual", ""), c.get("name", "")),
+                        daemon=True,
+                    )
+                    t.start()
+
+            except Exception as e:
+                _concepts_store[session_id]["status"] = f"error: {e}"
+                print(f"  Concept pipeline error: {e}")
+
+        t = threading.Thread(target=_run_pipeline, daemon=True)
+        t.start()
+        self._json_response({"ok": True, "session_id": session_id})
 
     def _handle_studio_create(self, body):
         name = body.get("name", "").strip()

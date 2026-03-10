@@ -1,0 +1,60 @@
+{
+  "bio_short": "Travel journalist collecting stories and tiny hotel soaps from 47 countries. Currently writing between cafés, chasing golden hour light, and trying to perfect Georgian khachapuri.",
+  "interests": [
+    "Film photography",
+    "Sunrise climbing",
+    "Local bakeries",
+    "Airport novels",
+    "Cultural journalism",
+    "Recipe hunting"
+  ],
+  "favorites": {
+    "music": [
+      "Frank Ocean",
+      "Alt-J",
+      "Rosalía",
+      "Glass Animals"
+    ],
+    "film_or_show": [
+      "Emily in Paris",
+      "Call Me By Your Name"
+    ],
+    "book": [
+      "Educated — Tara Westover"
+    ],
+    "podcast_or_youtube": [
+      "Conan O'Brien Needs a Friend"
+    ],
+    "game": null,
+    "comfort_drink": "cortado with oat milk",
+    "comfort_food": "fresh stroopwafels from Amsterdam street vendors",
+    "place": "sunrise from any rooftop, anywhere in the world"
+  },
+  "personality_traits": [
+    {
+      "trait": "Adventurous",
+      "value": 92
+    },
+    {
+      "trait": "Vulnerable",
+      "value": 35
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 87
+    },
+    {
+      "trait": "Homebody",
+      "value": 18
+    }
+  ],
+  "accent_color": "#D4A574",
+  "chip_palette": [
+    "#D4A574",
+    "#B8956A",
+    "#E6C9A3",
+    "#A67C5A",
+    "#F2E4D3",
+    "#8B6F47"
+  ]
+}

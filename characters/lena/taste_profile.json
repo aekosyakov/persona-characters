@@ -1,0 +1,62 @@
+{
+  "bio_short": "Indie game dev from Helsinki who codes at 3am with a cat on my keyboard. Currently building my dream game in Berlin while surviving on upgraded instant ramen.",
+  "interests": [
+    "Pixel art",
+    "Synthwave",
+    "Thrift hunting",
+    "Rock climbing",
+    "Game dev",
+    "K-dramas"
+  ],
+  "favorites": {
+    "music": [
+      "Carpenter Brut",
+      "HOME",
+      "Tame Impala",
+      "Porter Robinson"
+    ],
+    "film_or_show": [
+      "Beef",
+      "Parasite"
+    ],
+    "book": [
+      "Klara and the Sun — Kazuo Ishiguro"
+    ],
+    "podcast_or_youtube": [
+      "Game Maker's Toolkit"
+    ],
+    "game": [
+      "Celeste"
+    ],
+    "comfort_drink": "energy drink with a shot of espresso",
+    "comfort_food": "instant ramen with soft egg and green onions",
+    "place": "that 24/7 döner place downstairs when I emerge from coding marathons"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 92
+    },
+    {
+      "trait": "Introverted",
+      "value": 68
+    },
+    {
+      "trait": "Competitive",
+      "value": 85
+    },
+    {
+      "trait": "Organized",
+      "value": 43
+    }
+  ],
+  "accent_color": "#FF6B9D",
+  "chip_palette": [
+    "#FF6B9D",
+    "#4ECDC4",
+    "#45B7D1",
+    "#96CEB4",
+    "#FFEAA7",
+    "#DDA0DD"
+  ]
+}

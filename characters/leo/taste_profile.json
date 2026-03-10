@@ -1,0 +1,59 @@
+{
+  "bio_short": "Firefighter who runs toward danger during the day and builds wooden furniture at 2am when he can't sleep. Big Italian family, bigger heart, and a black cat named Fig who follows him everywhere.",
+  "interests": [
+    "Emergency response",
+    "Woodworking",
+    "Reality cooking shows",
+    "Youth basketball",
+    "Acoustic guitar",
+    "Handwritten letters"
+  ],
+  "favorites": {
+    "music": [
+      "Chris Stapleton",
+      "The Head and the Heart",
+      "Kings of Leon"
+    ],
+    "film_or_show": [
+      "Top Chef",
+      "Manchester by the Sea"
+    ],
+    "book": [
+      "The Things They Carried — Tim O'Brien"
+    ],
+    "podcast_or_youtube": [
+      "Hot Ones"
+    ],
+    "game": null,
+    "comfort_drink": "black coffee with a splash of cream",
+    "comfort_food": "leftover chili over scrambled eggs",
+    "place": "the workshop in his garage at 2am with Fig watching from her perch"
+  },
+  "personality_traits": [
+    {
+      "trait": "Protective",
+      "value": 92
+    },
+    {
+      "trait": "Vulnerable",
+      "value": 35
+    },
+    {
+      "trait": "Steady",
+      "value": 88
+    },
+    {
+      "trait": "Expressive",
+      "value": 45
+    }
+  ],
+  "accent_color": "#D97706",
+  "chip_palette": [
+    "#D97706",
+    "#92400E",
+    "#78716C",
+    "#57534E",
+    "#451A03",
+    "#713F12"
+  ]
+}

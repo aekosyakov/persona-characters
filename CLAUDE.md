@@ -42,14 +42,27 @@ Things that drift: character count, migration count, edge function names, script
 
 ## Project Structure
 
-- `characters/{id}/` — 24 character directories (profile.json, milestones/, v2_data.json, gallery_manifest.json, etc.)
+- `characters/{id}/` — 16 character directories (profile.json, milestones/, v2_data.json, taste_profile.json, gallery_manifest.json, etc.)
 - `characters/_shared/` — Shared config (categories.json with 5 vibe categories, level_curve.json, saved_concepts, etc.)
-- `characters/scripts/` — Python pipeline (pipeline.py, generate_seed_sql.py, concept_manager.py, seed_gallery_photo_levels.py, fix_gallery_levels.py, gallery_manager.py, etc.)
+- `characters/scripts/` — Python pipeline (pipeline.py, generate_text.py, generate_seed_sql.py, concept_manager.py, seed_gallery_photo_levels.py, fix_gallery_levels.py, gallery_manager.py, etc.)
 - `scripts/deploy_remote.sh` — Remote deploy script
 - `supabase/seed.sql` — Generated SQL (idempotent upserts)
 - `supabase/seed_gallery_photo_levels.sql` — Generated gallery unlock levels
-- `supabase/migrations/` — 71 SQL migrations
+- `supabase/migrations/` — 80 SQL migrations
 - `supabase/functions/` — 12 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, google-oauth-callback, health-check, messenger-webhook, resolve-steam-id, scheduled-messages, tvmaze-watchlist)
+
+## Taste Profile System
+
+Each character has `taste_profile.json` with structured cultural data for the profile card:
+- `bio_short` — 2-sentence bio for About tab
+- `interests` — 6 chips (2 profession + 2 lifestyle + 2 quirky)
+- `favorites` — music (real artists), film_or_show, book, podcast_or_youtube, game, comfort_drink, comfort_food, place
+- `personality_traits` — 4 bars with % values
+- `accent_color` — hex for profile accent
+- `chip_palette` — 6 hex colors for interest chips
+
+Generate/regenerate: `python characters/scripts/generate_text.py generate-taste-profile --characters all --force`
+DB columns: bio_short, interests, favorites, personality_traits, accent_color, chip_palette (migration 00080)
 
 ## Gallery System
 

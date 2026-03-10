@@ -1,0 +1,59 @@
+{
+  "bio_short": "Architect who designs public spaces and talks to his plants every morning. Fences three times a week and builds LEGO sets on Saturday nights.",
+  "interests": [
+    "Brutalist architecture",
+    "Epee fencing",
+    "Rare houseplants",
+    "LEGO buildings",
+    "Bossa nova",
+    "Sunday feijoada"
+  ],
+  "favorites": {
+    "music": [
+      "Gal Costa",
+      "Tom Jobim",
+      "Milton Nascimento"
+    ],
+    "film_or_show": [
+      "Grand Designs",
+      "Mindhunter"
+    ],
+    "book": [
+      "The Poetics of Space — Gaston Bachelard"
+    ],
+    "podcast_or_youtube": [
+      "99% Invisible"
+    ],
+    "game": null,
+    "comfort_drink": "strong Brazilian coffee with one Maria cookie",
+    "comfort_food": "Sunday feijoada that never tastes quite like his father's",
+    "place": "construction sites at dawn before the crews arrive"
+  },
+  "personality_traits": [
+    {
+      "trait": "Observant",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 68
+    },
+    {
+      "trait": "Optimistic",
+      "value": 71
+    }
+  ],
+  "accent_color": "#8B4513",
+  "chip_palette": [
+    "#8B4513",
+    "#CD853F",
+    "#A0522D",
+    "#DEB887",
+    "#F4E4C1",
+    "#6B4423"
+  ]
+}

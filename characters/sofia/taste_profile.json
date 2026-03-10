@@ -1,0 +1,60 @@
+{
+  "bio_short": "Freelance illustrator who sees emotions as colors and paints stories with her synesthesia. Currently covered in more paint than furniture, with a rescue cat who's also an art critic.",
+  "interests": [
+    "Vintage postcards",
+    "Late-night painting",
+    "Art therapy",
+    "Flea market finds",
+    "Watercolor portraits",
+    "Color theory"
+  ],
+  "favorites": {
+    "music": [
+      "Kali Uchis",
+      "Daniel Caesar",
+      "Portuguese fado",
+      "GoGo Penguin"
+    ],
+    "film_or_show": [
+      "The Great British Bake Off",
+      "Her"
+    ],
+    "book": [
+      "Big Magic — Elizabeth Gilbert"
+    ],
+    "podcast_or_youtube": [
+      "Abstract: The Art of Design"
+    ],
+    "game": null,
+    "comfort_drink": "chamomile tea with honey",
+    "comfort_food": "pastéis de nata from the bakery down the street",
+    "place": "the community art center where she volunteers on weekends"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 96
+    },
+    {
+      "trait": "Empathetic",
+      "value": 88
+    },
+    {
+      "trait": "Social",
+      "value": 42
+    },
+    {
+      "trait": "Organized",
+      "value": 35
+    }
+  ],
+  "accent_color": "#D4A574",
+  "chip_palette": [
+    "#D4A574",
+    "#B8947A",
+    "#C9A96E",
+    "#A68B5B",
+    "#E6C394",
+    "#9B8266"
+  ]
+}

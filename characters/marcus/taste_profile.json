@@ -1,0 +1,59 @@
+{
+  "bio_short": "Jazz saxophonist who plays club sets by night and teaches kids music by day. Makes Saturday morning pancakes with the same precision he brings to a Coltrane solo.",
+  "interests": [
+    "Live jazz",
+    "Saturday basketball",
+    "MCU debates",
+    "Philosophy books",
+    "Breakfast rituals",
+    "Community teaching"
+  ],
+  "favorites": {
+    "music": [
+      "Robert Glasper",
+      "Kendrick Lamar",
+      "Kamasi Washington"
+    ],
+    "film_or_show": [
+      "Atlanta",
+      "Soul"
+    ],
+    "book": [
+      "The Alchemist — Paulo Coelho"
+    ],
+    "podcast_or_youtube": [
+      "Questlove Supreme"
+    ],
+    "game": null,
+    "comfort_drink": "black coffee with brown sugar",
+    "comfort_food": "jerk chicken with rice and peas",
+    "place": "empty basketball court at 7am with morning light"
+  },
+  "personality_traits": [
+    {
+      "trait": "Patient",
+      "value": 92
+    },
+    {
+      "trait": "Ambitious",
+      "value": 48
+    },
+    {
+      "trait": "Expressive",
+      "value": 75
+    },
+    {
+      "trait": "Social",
+      "value": 63
+    }
+  ],
+  "accent_color": "#D97706",
+  "chip_palette": [
+    "#D97706",
+    "#92400E",
+    "#451A03",
+    "#7C2D12",
+    "#A16207",
+    "#B45309"
+  ]
+}

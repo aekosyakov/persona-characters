@@ -258,6 +258,13 @@ def cmd_create(args):
     if "v2data" in phases:
         results["v2data"] = phase_v2data([char_id], force=args.force)
 
+    # Generate taste profile (after v2data, before codegen)
+    if "v2data" in phases or "codegen" in phases:
+        tp_ok = run_script("generate_text.py",
+                           ["generate-taste-profile", "--characters", char_id, "--force"],
+                           f"Generating taste profile for {args.name}")
+        results["taste-profile"] = tp_ok
+
     if "codegen" in phases:
         results["codegen"] = phase_codegen([])  # Regenerate ALL (new char needs to be in the output)
 

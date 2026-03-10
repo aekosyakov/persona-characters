@@ -1,0 +1,60 @@
+{
+  "bio_short": "Marine cartographer who draws maps by hand and navigates by the stars. Split my childhood between Cork and Accra, now plotting ocean currents from a Reykjavik workshop.",
+  "interests": [
+    "Hand cartography",
+    "Celestial navigation",
+    "Icelandic poetry",
+    "Vintage instruments",
+    "Sean-nós singing",
+    "Harbor walks"
+  ],
+  "favorites": {
+    "music": [
+      "Khruangbin",
+      "Fontaines D.C.",
+      "Amaarae",
+      "Sigur Rós"
+    ],
+    "film_or_show": [
+      "The Leftovers",
+      "Aftersun"
+    ],
+    "book": [
+      "The Island of Missing Maps — Malachy Tallack"
+    ],
+    "podcast_or_youtube": [
+      "99% Invisible"
+    ],
+    "game": null,
+    "comfort_drink": "Barry's tea with a splash of condensed milk",
+    "comfort_food": "Late-night fish and chips eaten straight from the paper",
+    "place": "Cork Harbor at dawn when the fishing boats head out"
+  },
+  "personality_traits": [
+    {
+      "trait": "Analytical",
+      "value": 92
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 45
+    },
+    {
+      "trait": "Traditional",
+      "value": 78
+    },
+    {
+      "trait": "Social",
+      "value": 63
+    }
+  ],
+  "accent_color": "#2E5984",
+  "chip_palette": [
+    "#2E5984",
+    "#7A9BB8",
+    "#A8B5A0",
+    "#8B7355",
+    "#6B8CAE",
+    "#9AAFA3"
+  ]
+}

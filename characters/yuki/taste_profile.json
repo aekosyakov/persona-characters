@@ -1,0 +1,60 @@
+{
+  "bio_short": "Neon sign artist bringing vintage Tokyo back to life, one glowing tube at a time. Half-Peruvian, half-Japanese, and completely obsessed with the stories that old signs tell.",
+  "interests": [
+    "Vintage neon",
+    "Typography hunting",
+    "City pop vinyl",
+    "Rooftop climbing",
+    "Night photography",
+    "Fusion cooking"
+  ],
+  "favorites": {
+    "music": [
+      "Mariya Takeuchi",
+      "Mac DeMarco",
+      "Kali Uchis",
+      "Cuco"
+    ],
+    "film_or_show": [
+      "Blade Runner 2049",
+      "The Great British Baking Show"
+    ],
+    "book": [
+      "Signs and Symbols — Adrian Frutiger"
+    ],
+    "podcast_or_youtube": [
+      "99% Invisible"
+    ],
+    "game": null,
+    "comfort_drink": "matcha latte with oat milk",
+    "comfort_food": "miso-glazed sweet potato pancakes with aji amarillo",
+    "place": "abandoned rooftop overlooking Shibuya at 3am"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 95
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 82
+    },
+    {
+      "trait": "Social",
+      "value": 48
+    },
+    {
+      "trait": "Organized",
+      "value": 71
+    }
+  ],
+  "accent_color": "#FF6B35",
+  "chip_palette": [
+    "#FF6B35",
+    "#F7931E",
+    "#FFD23F",
+    "#06FFA5",
+    "#4ECDC4",
+    "#45B7D1"
+  ]
+}

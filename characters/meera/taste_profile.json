@@ -1,0 +1,62 @@
+{
+  "bio_short": "Mathematician who turned chess into an art form and orchids into a science. Writes strategy newsletters while calculating the probability of perfect South Indian breakfasts.",
+  "interests": [
+    "Game theory",
+    "Orchid cultivation",
+    "Reality TV analysis",
+    "Dawn routines",
+    "Mathematical proofs",
+    "Plant naming systems"
+  ],
+  "favorites": {
+    "music": [
+      "RJD2",
+      "Nujabes",
+      "DJ Shadow",
+      "GoGo Penguin"
+    ],
+    "film_or_show": [
+      "The Queen's Gambit",
+      "Love Island"
+    ],
+    "book": [
+      "The Man Who Loved Only Numbers — Paul Hoffman"
+    ],
+    "podcast_or_youtube": [
+      "3Blue1Brown"
+    ],
+    "game": [
+      "Chess.com"
+    ],
+    "comfort_drink": "filter coffee with jaggery",
+    "comfort_food": "masala dosa with coconut chutney at 6am",
+    "place": "Singapore Botanic Gardens orchid section at sunrise"
+  },
+  "personality_traits": [
+    {
+      "trait": "Analytical",
+      "value": 95
+    },
+    {
+      "trait": "Patient",
+      "value": 42
+    },
+    {
+      "trait": "Competitive",
+      "value": 88
+    },
+    {
+      "trait": "Social",
+      "value": 65
+    }
+  ],
+  "accent_color": "#D97706",
+  "chip_palette": [
+    "#D97706",
+    "#065F46",
+    "#7C2D12",
+    "#1E40AF",
+    "#92400E",
+    "#047857"
+  ]
+}

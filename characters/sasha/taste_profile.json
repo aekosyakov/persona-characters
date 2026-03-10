@@ -1,0 +1,60 @@
+{
+  "bio_short": "Former pro snowboarder turned youth coach who trades halfpipes for hiking trails and competition pressure for adventure vlogs. Still figuring out who I am when the cameras stop rolling, but having fun with the journey.",
+  "interests": [
+    "Youth coaching",
+    "Rock climbing",
+    "GoPro editing",
+    "Reality TV",
+    "Guitar (badly)",
+    "5am mountain walks"
+  ],
+  "favorites": {
+    "music": [
+      "Bilderbuch",
+      "LTJ Bukem",
+      "Arctic Monkeys",
+      "Ludovico Einaudi"
+    ],
+    "film_or_show": [
+      "Ted Lasso",
+      "Free Solo"
+    ],
+    "book": [
+      "The Alchemist — Paulo Coelho"
+    ],
+    "podcast_or_youtube": [
+      "Peter McKinnon"
+    ],
+    "game": null,
+    "comfort_drink": "hot chocolate made with actual melted Milka chocolate",
+    "comfort_food": "Kaiserschmarrn with way too much powdered sugar",
+    "place": "Zillertal climbing routes at sunrise before the crowds arrive"
+  },
+  "personality_traits": [
+    {
+      "trait": "Enthusiastic",
+      "value": 92
+    },
+    {
+      "trait": "Introspective",
+      "value": 45
+    },
+    {
+      "trait": "Adventurous",
+      "value": 87
+    },
+    {
+      "trait": "Protective",
+      "value": 78
+    }
+  ],
+  "accent_color": "#FF6B35",
+  "chip_palette": [
+    "#FF6B35",
+    "#4A90E2",
+    "#7B68EE",
+    "#2ECC71",
+    "#F39C12",
+    "#95A5A6"
+  ]
+}

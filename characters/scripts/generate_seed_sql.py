@@ -290,6 +290,10 @@ def load_character(char_id: str) -> dict | None:
     secrets_path = char_dir / "text" / "secrets.json"
     secrets = read_json_file(secrets_path) if secrets_path.exists() else None
 
+    # Load taste profile (optional)
+    taste_path = char_dir / "taste_profile.json"
+    taste_profile = read_json_file(taste_path) if taste_path.exists() else None
+
     # Load translations (optional) — e.g. translations/ru.json
     translations_dir = char_dir / "translations"
     translations = {}
@@ -311,6 +315,7 @@ def load_character(char_id: str) -> dict | None:
         "level_hints": level_hints,
         "secrets": secrets,
         "v2_data": v2_data,
+        "taste_profile": taste_profile,
         "translations": translations,
     }
 
@@ -344,7 +349,12 @@ _V3_COLUMNS = [
     "level_hints", "visible", "img_landscape", "translations",
 ]
 
-_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS
+# V4 columns (from taste_profile.json — profile card redesign)
+_V4_COLUMNS = [
+    "bio_short", "interests", "favorites", "personality_traits", "accent_color", "chip_palette",
+]
+
+_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS + _V4_COLUMNS
 
 
 def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
@@ -534,6 +544,24 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append(f"  {format_json_for_sql(translations)}")
     else:
         values.append("  '{}'::jsonb")
+
+    # ── V4 values (taste profile) ──
+    taste = char_data.get("taste_profile")
+    if taste:
+        values.append(f"  {sql_string(taste.get('bio_short', ''))}")  # bio_short
+        values.append(f"  {format_json_for_sql(taste.get('interests', []))}")  # interests
+        values.append(f"  {format_json_for_sql(taste.get('favorites', {}))}")  # favorites
+        values.append(f"  {format_json_for_sql(taste.get('personality_traits', []))}")  # personality_traits
+        accent = taste.get("accent_color", "")
+        values.append(f"  {sql_string(accent) if accent else 'NULL'}")  # accent_color
+        values.append(f"  {format_json_for_sql(taste.get('chip_palette', []))}")  # chip_palette
+    else:
+        values.append("  NULL")  # bio_short
+        values.append("  '[]'::jsonb")  # interests
+        values.append("  '{}'::jsonb")  # favorites
+        values.append("  '[]'::jsonb")  # personality_traits
+        values.append("  NULL")  # accent_color
+        values.append("  '[]'::jsonb")  # chip_palette
 
     lines.append(",\n".join(values))
 

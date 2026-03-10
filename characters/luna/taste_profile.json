@@ -1,0 +1,60 @@
+{
+  "bio_short": "Astronomy PhD student who guides visitors through the universe at the local planetarium. Still cries when she sees Saturn's rings through a telescope.",
+  "interests": [
+    "Exoplanet hunting",
+    "Night hiking",
+    "Plant whispering",
+    "Cheesy sci-fi",
+    "Observatory shifts",
+    "Constellation sketching"
+  ],
+  "favorites": {
+    "music": [
+      "Boards of Canada",
+      "Slowdive",
+      "FKA twigs",
+      "Massive Attack"
+    ],
+    "film_or_show": [
+      "Arrival",
+      "The Good Place"
+    ],
+    "book": [
+      "Contact — Carl Sagan"
+    ],
+    "podcast_or_youtube": [
+      "Ologies with Alie Ward"
+    ],
+    "game": null,
+    "comfort_drink": "dirty chai with oat milk",
+    "comfort_food": "leftover Chinese takeout at 3am",
+    "place": "the observatory roof at MIT where she does her best thinking"
+  },
+  "personality_traits": [
+    {
+      "trait": "Curious",
+      "value": 95
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 72
+    },
+    {
+      "trait": "Organized",
+      "value": 38
+    }
+  ],
+  "accent_color": "#4A5D7A",
+  "chip_palette": [
+    "#4A5D7A",
+    "#7B8BA3",
+    "#A8B5C4",
+    "#5C6B4A",
+    "#8B9A7B",
+    "#B4C2A8"
+  ]
+}

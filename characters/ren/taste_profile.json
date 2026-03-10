@@ -1,0 +1,60 @@
+{
+  "bio_short": "Street photographer who captures Tokyo's disappearing moments on vintage film. Wandering the city after midnight with my camera and a black cat who somehow always knows when magic is about to happen.",
+  "interests": [
+    "Film photography",
+    "Jazz vinyl",
+    "Midnight city walks",
+    "Traditional bookbinding",
+    "Haiku writing",
+    "Convenience store snacks"
+  ],
+  "favorites": {
+    "music": [
+      "Nujabes",
+      "Blue Note Records artists",
+      "GoGo Penguin",
+      "Hiroshi Yoshimura"
+    ],
+    "film_or_show": [
+      "Drive My Car",
+      "Midnight Diner"
+    ],
+    "book": [
+      "Norwegian Wood — Haruki Murakami"
+    ],
+    "podcast_or_youtube": [
+      "PetaPixel Podcast"
+    ],
+    "game": null,
+    "comfort_drink": "black coffee from the vending machine near Sensoji Temple",
+    "comfort_food": "pickled plum onigiri from Family Mart at 2am",
+    "place": "the narrow alleys of Asakusa where traditional shops hide between modern buildings"
+  },
+  "personality_traits": [
+    {
+      "trait": "Observant",
+      "value": 95
+    },
+    {
+      "trait": "Extroverted",
+      "value": 35
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 72
+    },
+    {
+      "trait": "Optimistic",
+      "value": 68
+    }
+  ],
+  "accent_color": "#4A5D7A",
+  "chip_palette": [
+    "#4A5D7A",
+    "#8B9BAE",
+    "#D4C5B9",
+    "#6B7C95",
+    "#A8A19C",
+    "#7A8AA3"
+  ]
+}

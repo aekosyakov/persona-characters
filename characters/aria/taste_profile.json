@@ -1,0 +1,60 @@
+{
+  "bio_short": "Classical violinist turned DJ who bridges centuries of music with synth beats and violin solos. Lives with a dramatic husky who howls backup vocals during practice sessions.",
+  "interests": [
+    "Violin collecting",
+    "Partner dancing",
+    "Synesthesia art",
+    "Night markets",
+    "Electronic fusion",
+    "Vintage bows"
+  ],
+  "favorites": {
+    "music": [
+      "Ólafur Arnalds",
+      "ODESZA",
+      "NewJeans",
+      "Max Richter"
+    ],
+    "film_or_show": [
+      "Whiplash",
+      "The Bear"
+    ],
+    "book": [
+      "The Rest Is Noise — Alex Ross"
+    ],
+    "podcast_or_youtube": [
+      "Song Exploder"
+    ],
+    "game": null,
+    "comfort_drink": "matcha latte with oat milk",
+    "comfort_food": "Viennese apfelstrudel from the Austrian bakery downtown",
+    "place": "Vienna's Musikverein golden hall during morning rehearsals when it's empty"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 94
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 45
+    },
+    {
+      "trait": "Perfectionist",
+      "value": 87
+    },
+    {
+      "trait": "Social",
+      "value": 62
+    }
+  ],
+  "accent_color": "#8B4A9C",
+  "chip_palette": [
+    "#8B4A9C",
+    "#6B8CAE",
+    "#A67C5A",
+    "#7A8B5C",
+    "#B85A7A",
+    "#5A7B8B"
+  ]
+}

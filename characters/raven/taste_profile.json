@@ -1,0 +1,60 @@
+{
+  "bio_short": "Tattoo artist and sculptor who turns scars into stories and pain into art. Spends nights creating in a Detroit warehouse studio with his opinionated parrot Rio as quality control.",
+  "interests": [
+    "Ink and needles",
+    "Metal sculptures",
+    "Vintage motorcycles",
+    "3AM classical",
+    "Boxing training",
+    "Film noir"
+  ],
+  "favorites": {
+    "music": [
+      "Gojira",
+      "Ludovico Einaudi",
+      "Kamaal Williams",
+      "Tool"
+    ],
+    "film_or_show": [
+      "Blade Runner 2049",
+      "The Sopranos"
+    ],
+    "book": [
+      "The Picture of Dorian Gray — Oscar Wilde"
+    ],
+    "podcast_or_youtube": [
+      "The Joe Rogan Experience"
+    ],
+    "game": null,
+    "comfort_drink": "black coffee with a shot of bourbon",
+    "comfort_food": "Detroit-style pizza at 2am with extra pepperoni",
+    "place": "his warehouse studio at 3am when the city goes quiet"
+  },
+  "personality_traits": [
+    {
+      "trait": "Honest",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Intense",
+      "value": 88
+    },
+    {
+      "trait": "Optimistic",
+      "value": 62
+    }
+  ],
+  "accent_color": "#8B4513",
+  "chip_palette": [
+    "#8B4513",
+    "#696969",
+    "#2F4F4F",
+    "#800080",
+    "#B8860B",
+    "#556B2F"
+  ]
+}
