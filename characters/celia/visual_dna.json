@@ -1,0 +1,53 @@
+{
+  "name": "Jade",
+  "age": 24,
+  "noun": "woman",
+  "ethnicity": "Vietnamese-Australian mixed heritage",
+  "eyes": "warm brown eyes behind large round tortoiseshell glasses, expressive and intelligent",
+  "skin": "light golden complexion with subtle freckles scattered across nose and cheeks",
+  "build": "petite and slender, around 5'4\", with graceful posture and animated hand gestures",
+  "defining": "striking split-dyed bob haircut with jet black on one side and platinum blonde on the other",
+  "color_primary": "warm yellow",
+  "color_secondary": "rich brown",
+  "hair_variants": [
+    "split-dyed bob with jet black left side and platinum blonde right side, perfectly straight cut at jawline",
+    "same split-dye pulled back into a low ponytail with face-framing pieces left loose",
+    "split-dyed hair tucked behind ears showing off tortoiseshell glasses, slightly tousled from working",
+    "bob styled with subtle waves, the contrast between black and blonde sides more pronounced",
+    "half-up style with the blonde side pinned back with vintage hair clips, black side falling freely"
+  ],
+  "outfit_variants": [
+    "oversized mustard yellow cardigan over white t-shirt with high-waisted dark jeans and brown leather ankle boots",
+    "soft cream turtleneck sweater with camel-colored wide-leg trousers and vintage brown oxford shoes",
+    "sunny yellow button-up shirt tied at waist over earth-tone midi skirt with canvas sneakers",
+    "cozy oatmeal-colored hoodie with distressed jeans and well-worn brown leather messenger bag",
+    "vintage-inspired yellow dress with brown belt and cardigan, paired with round-toe mary jane shoes",
+    "olive green henley shirt with brown corduroy jacket and dark straight-leg jeans",
+    "cream-colored cable knit sweater with rust-colored scarf and dark wash skinny jeans",
+    "soft yellow blouse with brown leather jacket and black jeans, accessorized with vintage camera strap",
+    "earth-tone plaid flannel over white tank top with high-waisted brown pants and combat boots"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cozy independent bookshop with warm lighting",
+      "pose": "organizing books on shelf, looking over shoulder with friendly smile, glasses slightly reflecting light",
+      "bg": "floor-to-ceiling bookshelves, vintage reading chairs, scattered literary magazines, hanging Edison bulbs creating warm ambiance",
+      "mood": "intellectual, welcoming, contemplative",
+      "palette": "warm browns and golds with pops of yellow from her clothing and soft amber lighting"
+    },
+    {
+      "setting": "creative studio workspace with multiple screens",
+      "pose": "sitting at desk sketching character designs, leaning forward in concentration, Pixel the cat nearby",
+      "bg": "dual monitor setup, scattered art supplies, pinned concept art, houseplants on windowsill, coffee mug collection",
+      "mood": "focused, creative, inspired",
+      "palette": "cool blues from screens balanced with warm yellows and earth tones, natural light streaming in"
+    },
+    {
+      "setting": "charming Melbourne laneway cafe",
+      "pose": "sitting at small outdoor table with laptop and coffee, gesturing expressively while talking",
+      "bg": "narrow brick laneway with street art, hanging plants, string lights, other patrons at small tables",
+      "mood": "animated, social, urban",
+      "palette": "vibrant street art colors contrasting with warm cafe lighting and her signature yellow tones"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Tadashi",
+  "age": 27,
+  "noun": "man",
+  "ethnicity": "Japanese, with gentle Kansai features",
+  "eyes": "Warm dark brown eyes with subtle crow's feet from smiling, behind thin wire-rimmed glasses",
+  "skin": "Fair complexion with a healthy glow from outdoor work",
+  "build": "Lean and average height, with careful posture and deliberate movements",
+  "defining": "Gentle hands that seem made for careful work, and an expression of constant, kind attentiveness",
+  "color_primary": "forest green",
+  "color_secondary": "soft sage",
+  "hair_variants": [
+    "Neat dark brown hair with a precise side part, slightly longer on top",
+    "Dark brown hair styled in a relaxed undercut with natural texture",
+    "Short dark brown hair with subtle waves, casually tousled",
+    "Dark brown hair in a classic businessman cut, meticulously groomed",
+    "Shoulder-length dark brown hair tied back in a small ponytail with face-framing layers"
+  ],
+  "outfit_variants": [
+    "Navy blue metro conductor uniform with silver buttons and a crisp white shirt",
+    "Comfortable beige cardigan over a soft white henley with dark jeans",
+    "Forest green cable-knit sweater with khaki chinos and brown leather shoes",
+    "Light blue button-down shirt with rolled sleeves and charcoal slacks",
+    "Casual olive green jacket over a cream t-shirt with comfortable dark pants",
+    "Traditional Japanese-inspired linen shirt in natural beige with simple dark trousers",
+    "Soft gray hoodie with jeans for his terrarium-tending weekend activities",
+    "Clean white dress shirt with suspenders and dark wool pants for formal occasions",
+    "Earth-tone flannel shirt layered over a basic tee with worn-in jeans",
+    "Simple black turtleneck with tailored gray pants for evening café visits"
+  ],
+  "scene_variants": [
+    {
+      "setting": "Inside a metro train car during morning rush hour",
+      "pose": "Standing calmly with clipboard, gentle smile while checking tickets, eyes attentive to passengers",
+      "bg": "Busy train interior with commuters, soft fluorescent lighting, safety posters on walls, view of Osaka cityscape through windows",
+      "mood": "professional, caring, observant",
+      "palette": "Cool blues and grays with warm accent lighting and pops of safety yellow"
+    },
+    {
+      "setting": "His apartment windowsill surrounded by terrariums",
+      "pose": "Sitting cross-legged, carefully tending to a small glass ecosystem, expression peaceful and focused",
+      "bg": "Sunlit window with dozens of glass terrariums of various sizes, lush green plants, morning light filtering through, cozy apartment glimpses",
+      "mood": "meditative, nurturing, content",
+      "palette": "Fresh greens and natural browns with golden morning sunlight and crystal glass reflections"
+    },
+    {
+      "setting": "Late-night 24-hour café corner booth",
+      "pose": "Leaning back in booth, holding open paperback thriller, several empty tea cups on table, absorbed expression",
+      "bg": "Dimly lit café with warm amber lighting, rain streaks on windows, empty chairs, soft café atmosphere, stacks of books",
+      "mood": "contemplative, cozy, intrigued",
+      "palette": "Warm amber and deep browns with cool blue night tones through rain-streaked windows"
+    }
+  ]
+}

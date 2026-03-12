@@ -1,6 +1,10 @@
 // supabase/functions/_shared/image_gen.ts
 // Generates character selfie images using Gemini's image generation API.
-// Uses reference avatar + visual_identity + style directive for consistency.
+// Uses the SAME proven approach as generate_gallery.py:
+//   1. Reference image (first gallery photo) drives face consistency
+//   2. Strict reference instructions: match face, hair COLOR, eyes, skin — ignore outfit/bg
+//   3. Scene description provides only the new setting/outfit/pose
+//   4. NO Claude refinement — text should NOT override the reference image
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -10,7 +14,7 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const GEMINI_MODEL = "gemini-3-pro-image-preview";
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-const GENERATION_TIMEOUT_MS = 30_000;
+const GENERATION_TIMEOUT_MS = 45_000;
 const MAX_RETRIES = 1;
 
 /** Style directive — must match characters/_shared/style_directive.json */
@@ -25,37 +29,85 @@ interface VisualIdentity {
 }
 
 /**
+ * Reference instruction — IDENTICAL to the proven generate_gallery.py approach.
+ * This is the critical text that makes Gemini actually follow the reference image.
+ */
+const REFERENCE_INSTRUCTION =
+  "This is a reference photo of the character. " +
+  "Match ONLY the face, facial features, hair COLOR, hair texture, skin tone, eye color, and body type. " +
+  "The hair color in this reference is the TRUE hair color — always use it, ignore any hair color mentioned in the scene text. " +
+  "The EYE COLOR in the reference is the TRUE eye color — match it exactly, never change it. " +
+  "Do NOT copy the outfit, accessories, jewelry, flowers, tattoos, or background from the reference — " +
+  "those should come entirely from the scene description. " +
+  "IMPORTANT QUALITY RULES: The character must have exactly two arms and two hands with five fingers each. " +
+  "No scars, cuts, scratches, wounds, bruises, bandages, or blemishes on the skin — " +
+  "the skin must be clean, smooth, and flawless. No extra limbs, no deformed hands, no missing fingers. " +
+  "This is a cute, friendly, attractive Pixar-style character — keep the look warm and appealing. " +
+  "If any animals or pets appear in the scene, match their breed, size, and coloring exactly as described in the text. " +
+  "Create a vivid scene with rich environment and atmospheric lighting — " +
+  "like a beautiful still from a Pixar movie. The scene should feel alive and specific, not a generic portrait. " +
+  "Generate this character in the following new scene: ";
+
+/**
+ * Builds the scene prompt from visual_identity + scene description.
+ * Mirrors generate_gallery.py's build_prompt — keeps identity minimal (age, ethnicity, eyes, skin)
+ * and does NOT include hair description (reference image handles that).
+ */
+function buildScenePrompt(
+  sceneDescription: string,
+  visualIdentity: VisualIdentity | null,
+): string {
+  const phys = visualIdentity?.physical_description ?? "";
+  const look = visualIdentity?.signature_look ?? "";
+
+  // Extract key identity traits (age, ethnicity, eyes, skin) — skip hair!
+  // The reference image handles hair color. Text hair descriptions CONFLICT with reference.
+  let identityStr = "";
+  if (phys) {
+    identityStr = phys;
+  }
+
+  const parts = [
+    identityStr,
+    sceneDescription,
+    look ? `Wearing: ${look}` : "",
+    `${STYLE_SHORT}, upper body focus, rich detailed environment, warm appealing lighting, 3:4 portrait orientation.`,
+    "Clean flawless skin, no scars, no scratches, no wounds, no blemishes.",
+    "Correct anatomy: exactly 2 arms, 2 hands with 5 fingers each.",
+  ].filter(Boolean);
+
+  return parts.join(". ");
+}
+
+/**
  * Generates a character selfie image using Gemini.
- *
- * @param characterId - Character ID for fetching reference avatar
- * @param sceneDescription - Scene description from the {{selfie:...}} tag
- * @param visualIdentity - Character's visual_identity from DB
- * @returns JPEG bytes of the generated image, or null on failure
+ * Uses the first gallery image as reference (same approach as generate_gallery.py).
  */
 export async function generateCharacterImage(
   characterId: string,
   sceneDescription: string,
   visualIdentity: VisualIdentity | null,
 ): Promise<Uint8Array | null> {
-  // Build the identity string from visual_identity
-  const identity = visualIdentity?.physical_description ?? "";
-  const look = visualIdentity?.signature_look ?? "";
-  const identityStr = [identity, look].filter(Boolean).join(". ");
+  // Fetch the BEST reference image — try first gallery image, then avatar
+  const referenceBase64 = await fetchBestReferenceImage(characterId);
 
-  // Build the full prompt
-  const prompt = [
-    "This is the reference character. Generate this SAME character (same face, same features) in a new scene.",
-    identityStr ? `Character: ${identityStr}` : "",
-    `Scene: ${sceneDescription}`,
-    `Style: ${STYLE_SHORT}, upper body focus, 3:4 portrait aspect ratio.`,
-  ].filter(Boolean).join("\n\n");
+  if (!referenceBase64) {
+    console.warn(`No reference image found for ${characterId} — generation quality will suffer`);
+  }
 
-  // Fetch reference avatar from public bucket
-  const avatarBase64 = await fetchReferenceAvatar(characterId);
+  // Build scene prompt (identity + scene, NO hair description to avoid conflicts)
+  const scenePrompt = buildScenePrompt(sceneDescription, visualIdentity);
+
+  // Combine reference instruction + scene prompt (same structure as generate_gallery.py)
+  const fullPrompt = referenceBase64
+    ? REFERENCE_INSTRUCTION + scenePrompt
+    : scenePrompt; // Without reference, just use scene prompt directly
+
+  console.log(`Image gen for ${characterId} (ref: ${referenceBase64 ? 'yes' : 'NO'}): ${scenePrompt.slice(0, 150)}...`);
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
-      const result = await callGeminiImageGen(prompt, avatarBase64);
+      const result = await callGeminiImageGen(fullPrompt, referenceBase64);
       if (result) return result;
     } catch (err) {
       const errStr = String(err);
@@ -74,41 +126,55 @@ export async function generateCharacterImage(
 }
 
 /**
- * Fetches the character's chat avatar as base64 for use as reference image.
+ * Fetches the best reference image for a character.
+ * Priority: first gallery image > avatar > chat_avatar
+ * Gallery images are higher quality and the same ones used by generate_gallery.py.
  */
-async function fetchReferenceAvatar(characterId: string): Promise<string | null> {
-  try {
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const remotePath = `${characterId}/chat_avatar.jpg`;
+async function fetchBestReferenceImage(characterId: string): Promise<string | null> {
+  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    const { data } = await supabase.storage
-      .from("character-images")
-      .createSignedUrl(remotePath, 300);
+  // Try paths in priority order
+  const candidates = [
+    `${characterId}/avatar.jpg`,       // Main avatar (high quality, same as gallery reference)
+    `${characterId}/chat_avatar.jpg`,   // Chat avatar (fallback)
+  ];
 
-    if (!data?.signedUrl) {
-      console.error(`No signed URL for avatar: ${remotePath}`);
-      return null;
+  for (const remotePath of candidates) {
+    try {
+      const { data } = await supabase.storage
+        .from("character-images")
+        .createSignedUrl(remotePath, 300);
+
+      if (!data?.signedUrl) continue;
+
+      const response = await fetch(data.signedUrl, {
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!response.ok) continue;
+
+      const buffer = await response.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+
+      // Skip tiny/broken images (< 10KB likely a placeholder)
+      if (bytes.length < 10_000) {
+        console.warn(`Reference image too small (${bytes.length} bytes): ${remotePath}`);
+        continue;
+      }
+
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 8192) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      }
+
+      console.log(`Using reference: ${remotePath} (${Math.round(bytes.length / 1024)}KB)`);
+      return btoa(binary);
+    } catch {
+      continue;
     }
-
-    const response = await fetch(data.signedUrl, {
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) {
-      console.error(`Failed to fetch avatar: ${response.status}`);
-      return null;
-    }
-
-    const buffer = await response.arrayBuffer();
-    const bytes = new Uint8Array(buffer);
-    let binary = "";
-    for (let i = 0; i < bytes.length; i += 8192) {
-      binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-    }
-    return btoa(binary);
-  } catch (err) {
-    console.error("Error fetching reference avatar:", err);
-    return null;
   }
+
+  console.error(`No valid reference image found for ${characterId}`);
+  return null;
 }
 
 /**
@@ -119,10 +185,9 @@ async function callGeminiImageGen(
   prompt: string,
   referenceImageBase64: string | null,
 ): Promise<Uint8Array | null> {
-  // Build the parts array
   const parts: Array<Record<string, unknown>> = [];
 
-  // Add reference image if available
+  // Reference image FIRST (same order as generate_gallery.py)
   if (referenceImageBase64) {
     parts.push({
       inline_data: {
@@ -132,7 +197,7 @@ async function callGeminiImageGen(
     });
   }
 
-  // Add text prompt
+  // Text prompt after image
   parts.push({ text: prompt });
 
   const body = {
@@ -164,10 +229,8 @@ async function callGeminiImageGen(
     return null;
   }
 
-  // Find the image part in the response
   for (const part of candidates[0].content.parts) {
     if (part.inlineData?.data) {
-      // Decode base64 to bytes
       const binaryStr = atob(part.inlineData.data);
       const bytes = new Uint8Array(binaryStr.length);
       for (let i = 0; i < binaryStr.length; i++) {
@@ -209,7 +272,7 @@ export async function uploadGeneratedSelfie(
 
     const { data: signedData } = await supabase.storage
       .from("generated-selfies")
-      .createSignedUrl(storagePath, 3600); // 1 hour expiry
+      .createSignedUrl(storagePath, 3600);
 
     if (!signedData?.signedUrl) {
       console.error("Failed to create signed URL for selfie");

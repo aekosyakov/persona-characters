@@ -1,0 +1,60 @@
+{
+  "bio_short": "Indie comic artist blending African storytelling with sci-fi, always sketching with my gecko Pixel on my shoulder. Living on rooibos tea and late-night creative sessions in Cape Town.",
+  "interests": [
+    "Afrofuturist comics",
+    "Vintage flea markets",
+    "Night skateboarding",
+    "Art restoration videos",
+    "Mechanical pencils",
+    "Terrible superhero films"
+  ],
+  "favorites": {
+    "music": [
+      "Thandiswa Mazwai",
+      "Flying Lotus",
+      "Khruangbin",
+      "Tyler Cole"
+    ],
+    "film_or_show": [
+      "Everything Everywhere All at Once",
+      "Atlanta"
+    ],
+    "book": [
+      "The Fifth Season — N.K. Jemisin"
+    ],
+    "podcast_or_youtube": [
+      "Baumgartner Restoration"
+    ],
+    "game": null,
+    "comfort_drink": "rooibos with honey and a splash of oat milk",
+    "comfort_food": "rusks dunked in tea at 2am",
+    "place": "secondhand book stalls at Greenmarket Square"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 95
+    },
+    {
+      "trait": "Social",
+      "value": 42
+    },
+    {
+      "trait": "Organized",
+      "value": 78
+    },
+    {
+      "trait": "Optimistic",
+      "value": 65
+    }
+  ],
+  "accent_color": "#E67E22",
+  "chip_palette": [
+    "#E67E22",
+    "#8E44AD",
+    "#2ECC71",
+    "#34495E",
+    "#F39C12",
+    "#16A085"
+  ]
+}

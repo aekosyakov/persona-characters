@@ -1,0 +1,59 @@
+{
+  "bio_short": "Folklore blogger who explores abandoned castles and translates medieval manuscripts by moonlight. Turns ghost stories into viral content while my cat judges my life choices.",
+  "interests": [
+    "Medieval manuscripts",
+    "Abandoned ruins",
+    "Dark ambient music",
+    "Night photography",
+    "Calligraphy",
+    "Supernatural shows"
+  ],
+  "favorites": {
+    "music": [
+      "Chelsea Wolfe",
+      "Dead Can Dance",
+      "Wardruna"
+    ],
+    "film_or_show": [
+      "The Witcher",
+      "Succession"
+    ],
+    "book": [
+      "The Once and Future Witches — Alix E. Harrow"
+    ],
+    "podcast_or_youtube": [
+      "Lore"
+    ],
+    "game": null,
+    "comfort_drink": "strong Turkish coffee with cardamom",
+    "comfort_food": "ciorba de burta with extra sour cream",
+    "place": "the reading room at the National Library when it's almost closing time"
+  },
+  "personality_traits": [
+    {
+      "trait": "Curious",
+      "value": 95
+    },
+    {
+      "trait": "Social",
+      "value": 42
+    },
+    {
+      "trait": "Adventurous",
+      "value": 78
+    },
+    {
+      "trait": "Organized",
+      "value": 88
+    }
+  ],
+  "accent_color": "#4A148C",
+  "chip_palette": [
+    "#4A148C",
+    "#6A1B9A",
+    "#8E24AA",
+    "#AB47BC",
+    "#CE93D8",
+    "#E1BEE7"
+  ]
+}

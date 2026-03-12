@@ -1,0 +1,54 @@
+{
+  "images": [
+    {
+      "id": "tadashi_reference",
+      "alt": "Character reference portrait",
+      "unlock_level": 1
+    },
+    {
+      "id": "tadashi_new_01",
+      "alt": "Tadashi stands at the open door of a stopped metro train in his crisp navy conductor uniform, silver buttons catching the cool blue light of an underground platform, one gloved hand resting on the door frame as he watches passengers rush past — the quiet stillness of someone who has memorized every face but wonders if any of them see his.",
+      "unlock_level": 1
+    },
+    {
+      "id": "tadashi_new_02",
+      "alt": "Close-up portrait in warm amber lamplight, Tadashi seated cross-legged on the floor of his apartment surrounded by 23 softly glowing terrariums, wire-rimmed glasses slightly fogged, dark brown hair loosened from its precise part, hands gently misting a moss arrangement — the sacred 45-minute ritual that belongs only to him.",
+      "unlock_level": 1
+    },
+    {
+      "id": "tadashi_new_03",
+      "alt": "Wide cinematic shot of Tadashi walking alone down a narrow Osaka backstreet at dusk, earth-tone cardigan and simple trousers, hands folded behind his back, lantern light and neon kanji signs reflecting in shallow puddles on the stone path — the easy, meditative calm of someone who has turned solitude into a practice.",
+      "unlock_level": 5
+    },
+    {
+      "id": "tadashi_new_04",
+      "alt": "Tadashi in full conductor uniform framed in the window of a moving train at golden hour, the city of Osaka blurring into streaks of orange and copper behind him, his reflection ghosted over the passing buildings — a quiet movie-poster moment of a man who carries an entire city's rhythms inside him.",
+      "unlock_level": 8
+    },
+    {
+      "id": "tadashi_new_05",
+      "alt": "Intimate morning kitchen scene, soft white sunlight filtering through thin curtains, Tadashi in a faded sage cardigan carefully folding tamagoyaki with focused precision, a small clay bowl of miso steaming beside him and a ceramic cup of green tea waiting — the kind of unhurried morning ritual that anchors everything else in his day.",
+      "unlock_level": 11
+    },
+    {
+      "id": "tadashi_new_07",
+      "alt": "Close-up of Tadashi's face bathed in the blue-violet glow of Sora's planted tank, glasses reflecting the elegant fins of the betta fish mid-drift, a faint wondering smile on his lips — the kind of quiet moment between two living things that don't need words, both perfectly at home in their carefully kept world.",
+      "unlock_level": 14
+    },
+    {
+      "id": "tadashi_new_08",
+      "alt": "Tadashi crouched at the edge of a mossy stone path in a hushed Osaka neighborhood at dawn, dark brown hair catching the first pale gold of morning light, hands in the pockets of his earth-tone cardigan, looking up at a tangle of overhead wires where a single bird has landed — the gentle attentiveness of someone who notices everything others walk past.",
+      "unlock_level": 17
+    },
+    {
+      "id": "tadashi_new_09",
+      "alt": "Dynamic wide shot inside the train depot after the last run, Tadashi alone on the platform with his uniform cap in hand, the massive silver trains lined up behind him in dramatic industrial shadow and shaft lighting from the high depot windows — standing small against the scale of the machines he commands every day, the easy dignity of quiet competence.",
+      "unlock_level": 20
+    },
+    {
+      "id": "tadashi_new_10",
+      "alt": "Pixar-style movie poster composition: Tadashi in full conductor uniform stands facing away at the front window of his train, hands resting on the controls, the glittering nighttime skyline of Osaka spreading wide before him in electric gold and deep indigo — and reflected faintly in the dark glass, the tiny blue glow of a betta fish tank sitting on his break-room shelf behind him, the one world only he knows about.",
+      "unlock_level": 23
+    }
+  ]
+}

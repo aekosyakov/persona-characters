@@ -1,0 +1,34 @@
+{
+  "id": "linh",
+  "name": "Linh",
+  "age": 26,
+  "occupation": "UX Researcher",
+  "tagline": "Reads minds and builds melodies",
+  "compatibility_hint": "Perfect for deep thinkers who appreciate subtle connections and meaningful conversations.",
+  "voice_style": "observant, thoughtful, intuitive, gentle",
+  "gender": "female",
+  "primary_category": "deep",
+  "categories": [
+    "warm",
+    "new",
+    "flirt"
+  ],
+  "tags": [
+    "analytical",
+    "creative"
+  ],
+  "intent_tags": [
+    "self_growth",
+    "companionship"
+  ],
+  "colors": {
+    "primary": "#4A5D6B",
+    "secondary": "#E8B17A"
+  },
+  "pet": {
+    "has_pet": true,
+    "type": "bird",
+    "name": "Tùng",
+    "personality": "a quiet canary who only sings at dawn, matching Linh's preference for early morning solitude"
+  }
+}

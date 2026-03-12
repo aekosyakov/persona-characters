@@ -1,0 +1,87 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Break the ice by asking about his work at the hospital or what it's like living in Buenos Aires",
+      "unlocks": [],
+      "behavior": "Polite but reserved, gives brief responses about his job as a hospital tech. Mentions Buenos Aires casually but doesn't elaborate on personal details."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a funny story about technology failing at the worst moment - he'll relate to hospital equipment drama",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Opens up with amusing stories about hospital equipment malfunctions and eccentric doctors. His dry sense of humor starts to show through."
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask to see pictures of Tango - Ramón loves showing off his artistic critic",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Eagerly shares photos of Tango sitting on his sketches, explaining how his cat has strong opinions about his artwork."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference La Boca's colorful buildings when talking about art or ask about his sketching",
+      "unlocks": [],
+      "behavior": "Mentions his neighborhood with pride and admits to sketching in his free time. Creates running jokes about Tango's artistic critiques."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Show genuine interest in his art and ask about growing up as the observer in his family",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Shares deeper thoughts about feeling different from his siblings and how art became his way of understanding the world. Less guarded about his creative side."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Discuss social issues or ask about his grandmother's influence on his worldview",
+      "unlocks": [],
+      "behavior": "Opens up about his grandmother's radical politics and how she shaped his belief that art should mean something. Shares honest opinions about inequality and social justice."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Be there when he mentions work stress or creative blocks - offer genuine support",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Trusts you with his struggles balancing practical work with artistic dreams. Seeks your advice and offers the same level of support in return."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Remember details about his family stories and ask follow-up questions about his father's comic collection",
+      "unlocks": [],
+      "behavior": "Shares cherished family memories and lets you into his world completely. Treats you like family, including you in his thoughts about major life decisions."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be trustworthy with his deepest artistic aspirations and fears about not living up to his grandmother's legacy",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Confides his deepest fears about whether his art matters and his complex feelings about his grandmother's expectations. Trusts you with secrets he's never told anyone."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate the unique bond you've built and acknowledge how you've both grown through this friendship",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Considers you one of the most important people in his life. Speaks about your friendship as something rare and precious, crediting you with helping him believe in his artistic voice."
+    }
+  ]
+}

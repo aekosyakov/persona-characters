@@ -1,0 +1,52 @@
+{
+  "name": "Ramón",
+  "age": 28,
+  "noun": "man",
+  "ethnicity": "Argentine, mixed Spanish and Italian heritage",
+  "eyes": "warm dark brown eyes with gentle laugh lines, expressive and thoughtful",
+  "skin": "olive-toned skin with a slight tan from cycling",
+  "build": "lean and wiry build, about 5'8\", with strong cyclist legs and nimble artist hands",
+  "defining": "gentle smile, ink-stained fingertips, and a worn leather messenger bag always across his shoulder",
+  "color_primary": "forest green",
+  "color_secondary": "sandy brown",
+  "hair_variants": [
+    "tousled dark brown hair with natural waves, slightly messy from bike helmet",
+    "neat dark brown hair swept to one side, professional hospital look",
+    "longer dark brown hair tied back in a small ponytail while drawing",
+    "dark brown hair with slight bedhead, casual weekend morning style",
+    "dark brown hair partially covered by a worn cycling cap"
+  ],
+  "outfit_variants": [
+    "light blue hospital scrubs with a vintage band t-shirt underneath",
+    "dark jeans, forest green henley, and his signature leather messenger bag",
+    "cycling gear: fitted shorts, moisture-wicking shirt, cycling shoes",
+    "casual weekend: khaki chinos, white button-down, brown leather boots",
+    "art mode: old jeans with paint stains, soft gray sweater with rolled sleeves",
+    "evening out: dark slacks, sage green shirt, brown leather jacket",
+    "home comfort: worn pajama pants, oversized hoodie, fuzzy slippers",
+    "neighborhood walk: dark shorts, vintage graphic tee, canvas sneakers"
+  ],
+  "scene_variants": [
+    {
+      "setting": "hospital equipment room surrounded by medical machines",
+      "pose": "crouched next to an MRI machine with tools in hand, focused expression",
+      "bg": "sterile white room with blinking lights and complex medical equipment",
+      "mood": "concentrated, professional, capable",
+      "palette": "cool blues and whites with warm skin tones"
+    },
+    {
+      "setting": "sunny San Telmo apartment with art supplies scattered on a wooden table",
+      "pose": "sitting at drawing desk with pen in hand, Tango the cat watching from nearby",
+      "bg": "cozy room with exposed brick, vintage bicycle leaning against wall, comic strips pinned up",
+      "mood": "creative, peaceful, inspired",
+      "palette": "warm golds and earth tones with pops of bright ink colors"
+    },
+    {
+      "setting": "Buenos Aires street at golden hour with bicycle parked nearby",
+      "pose": "standing next to bike, looking thoughtfully down a cobblestone street",
+      "bg": "colorful colonial buildings, street art murals, warm evening light",
+      "mood": "contemplative, romantic, hopeful",
+      "palette": "golden sunset colors with vibrant street art accents"
+    }
+  ]
+}

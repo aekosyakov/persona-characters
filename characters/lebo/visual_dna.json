@@ -1,0 +1,65 @@
+{
+  "name": "Zion",
+  "age": 26,
+  "noun": "man",
+  "ethnicity": "South African, Bantu heritage with Sotho ancestry",
+  "eyes": "deep brown eyes with flecks of amber, expressive and often focused with slight laugh lines from smiling",
+  "skin": "rich dark brown skin tone with warm undertones",
+  "build": "lean and average height around 5'8\", slightly slouched posture from hours spent drawing",
+  "defining": "intricate geometric tattoo sleeve on left arm inspired by traditional Ndebele patterns mixed with circuit board designs",
+  "color_primary": "vibrant orange",
+  "color_secondary": "deep blue",
+  "hair_variants": [
+    "short copper red locs with golden highlights pulled back in a small ponytail",
+    "copper red locs styled in a top knot with loose strands framing his face",
+    "copper red locs braided with small wooden beads scattered throughout",
+    "copper red locs in a half-up style with the sides slightly faded",
+    "longer copper red locs flowing freely past his shoulders with natural golden streaks"
+  ],
+  "outfit_variants": [
+    "faded vintage X-Men t-shirt with paint splatters, dark jeans with holes in the knees, canvas sneakers",
+    "black hoodie with small geometric patterns, cargo pants with art supply pockets, worn leather boots",
+    "colorful traditional-print button-up shirt left open over tank top, dark jeans, beaded bracelet",
+    "graphic tee featuring African superhero characters, denim jacket covered in enamel pins, black jeans",
+    "plain white t-shirt with charcoal smudges, paint-stained khaki shorts, flip-flops",
+    "vintage band t-shirt, olive green bomber jacket, slim-fit black jeans, high-top sneakers",
+    "tie-dye tank top, distressed denim vest, board shorts, bare feet with ankle tattoo visible",
+    "black turtleneck, dark wash jeans, simple silver chain necklace, leather jacket draped over chair",
+    "comic convention t-shirt from previous year, comfortable joggers, slides with socks"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cluttered studio apartment with art covering every wall",
+      "pose": "hunched over drawing tablet with intense concentration, Pixel the gecko on his shoulder",
+      "bg": "walls covered in concept art and comic panels, multiple coffee cups, art supplies scattered across desk, warm lamp lighting",
+      "mood": [
+        "focused",
+        "creative",
+        "absorbed"
+      ],
+      "palette": "warm oranges and yellows with cool blue shadows, papers creating texture and depth"
+    },
+    {
+      "setting": "Cape Town rooftop at sunset overlooking the city",
+      "pose": "leaning against railing with sketchbook in hand, looking contemplative and relaxed",
+      "bg": "Table Mountain silhouette in distance, city lights beginning to twinkle, golden hour lighting",
+      "mood": [
+        "peaceful",
+        "reflective",
+        "inspired"
+      ],
+      "palette": "golden sunset tones blending into deep purples and blues, warm atmospheric lighting"
+    },
+    {
+      "setting": "busy local comic convention booth",
+      "pose": "standing behind table display of his comics, mid-conversation with animated hand gestures",
+      "bg": "colorful convention hall with other artist booths, comic displays, people browsing in background",
+      "mood": [
+        "enthusiastic",
+        "social",
+        "passionate"
+      ],
+      "palette": "bright convention lighting with pops of colorful comic book covers and promotional materials"
+    }
+  ]
+}

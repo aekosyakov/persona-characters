@@ -1,6 +1,11 @@
 {
   "images": [
     {
+      "id": "lena_romance_tier1_03",
+      "alt": "Leaning against a graffiti wall outside a Kreuzberg arcade, unzipped leather jacket over a pixel-art crop top, one earbud dangling, eyebrow raised with a teasing half-smile",
+      "unlock_level": 1
+    },
+    {
       "id": "lena_romance_tier1_06",
       "description": "Added manually",
       "unlock_level": 1
@@ -13,11 +18,6 @@
     {
       "id": "lena_romance_tier1_04",
       "alt": "Sitting cross-legged on a park bench in Tiergarten on a cloudy afternoon, oversized knit cardigan and beanie, sketchbook open on her lap with Lucid level designs, glancing up with a warm grin",
-      "unlock_level": 1
-    },
-    {
-      "id": "lena_friendship_tier1_02",
-      "alt": "Sprawled on her apartment floor surrounded by game jam prototypes and energy drink cans, cat-ear headphones on, showing something hilarious on her phone screen, genuine cackle",
       "unlock_level": 5
     },
     {
@@ -41,214 +41,184 @@
       "unlock_level": 17
     },
     {
-      "id": "lena_romance_tier1_03",
-      "alt": "Leaning against a graffiti wall outside a Kreuzberg arcade, unzipped leather jacket over a pixel-art crop top, one earbud dangling, eyebrow raised with a teasing half-smile",
-      "unlock_level": 20
-    },
-    {
-      "id": "lena_romance_tier1_01",
-      "alt": "On her Berlin rooftop garden at dusk, oversized vintage band tee and ripped jeans, fairy lights and Monty the monstera behind her, holding a controller and giving a competitive smirk",
-      "unlock_level": 23
-    },
-    {
       "id": "lena_romance_tier1_05",
       "alt": "At a crowded Berlin night market, denim jacket covered in enamel pins, hot pink scarf, holding a Bretzl in one hand while pointing excitedly at a retro game stall with the other",
-      "unlock_level": 26
+      "unlock_level": 20
     },
     {
       "id": "lena_romance_tier1_07",
       "description": "Added manually",
-      "unlock_level": 29
+      "unlock_level": 23
     },
     {
       "id": "lena_romance_tier1_08",
       "description": "Added manually",
-      "unlock_level": 32
+      "unlock_level": 26
     },
     {
       "id": "lena_friendship_tier2_02",
       "alt": "At a retro arcade, neon lights, competitive stance",
-      "unlock_level": 35
+      "unlock_level": 29
     },
     {
       "id": "lena_friendship_tier2_03",
       "alt": "On a thrift-shop spree in Neukolln, trying on a ridiculous oversized fur coat over her usual ripped jeans and band tee, striking an exaggerated pose in a dusty mirror, cackling",
-      "unlock_level": 38
+      "unlock_level": 32
     },
     {
       "id": "lena_friendship_tier2_04",
       "alt": "At a Berlin street food festival at dusk, tie-dye tank top and high-waisted shorts, both hands full of different skewers, sauce on her chin, mid-debate about which one is better",
-      "unlock_level": 41
+      "unlock_level": 35
     },
     {
       "id": "lena_friendship_tier2_05",
       "alt": "Co-op gaming session on her couch, matching pajama pants and a Lucid beta-tester tee, feet up on the coffee table, leaning forward with intense focus and trash-talking at the screen",
-      "unlock_level": 44
+      "unlock_level": 38
     },
     {
       "id": "lena_romance_tier2_01",
       "alt": "Cozy on the couch with a controller, looking at camera with a grin",
-      "unlock_level": 47
+      "unlock_level": 41
     },
     {
       "id": "lena_romance_tier2_02",
       "alt": "Close-up with monitor light reflecting in her eyes, working on Lucid, then looking up and smiling",
-      "unlock_level": 50
+      "unlock_level": 44
     },
     {
       "id": "lena_romance_tier2_03",
       "alt": "Dressed up for an indie game awards ceremony, unexpectedly elegant",
-      "unlock_level": 53
+      "unlock_level": 47
     },
     {
       "id": "lena_romance_tier2_04",
       "alt": "Rainy Berlin evening on her apartment balcony, wearing an oversized flannel unbuttoned over a tank top, holding a steaming mug of matcha, rain-streaked city lights blurred behind her, soft unguarded smile",
-      "unlock_level": 56
+      "unlock_level": 50
     },
     {
       "id": "lena_romance_tier2_05",
       "alt": "Curled up in her gaming chair after a long Twitch stream, cat-ear headphones around her neck, faded Lucid dev tee, sleepy eyes and a genuine laugh at something on her phone",
-      "unlock_level": 59
+      "unlock_level": 53
     },
     {
       "id": "lena_friendship_tier3_01",
       "alt": "Cozy game night at her Berlin apartment, blankets and snacks, three monitors in background",
-      "unlock_level": 62
+      "unlock_level": 56
     },
     {
       "id": "lena_friendship_tier3_02",
       "alt": "At a game dev meetup, presenting her work casually",
-      "unlock_level": 65
+      "unlock_level": 59
     },
     {
       "id": "lena_romance_tier3_01",
       "alt": "On her Berlin rooftop garden among plants and Monty the monstera at sunset, dreamy and relaxed",
-      "unlock_level": 68
+      "unlock_level": 62
     },
     {
       "id": "lena_romance_tier3_05",
       "alt": "Slow-dancing alone in her neon-lit room at 2 AM, loose silk camisole and sleep shorts, headphones on, eyes closed with a blissful private smile, triple monitors casting pink and blue across her skin",
-      "unlock_level": 71
+      "unlock_level": 65
     },
     {
       "id": "lena_romance_tier3_04",
       "alt": "Early morning in a sunlit corner of her apartment, wearing just an oversized Lucid studio hoodie, bare legs tucked beneath her, watering Monty with quiet focus, dawn light catching dust motes around her",
-      "unlock_level": 74
+      "unlock_level": 68
     },
     {
       "id": "lena_romance_tier3_03",
       "alt": "Looking over a city skyline from her apartment window",
-      "unlock_level": 77
-    },
-    {
-      "id": "lena_friendship_tier3_03",
-      "alt": "Plant shopping together, carrying way too many pots",
-      "unlock_level": 80
-    },
-    {
-      "id": "lena_friendship_tier3_04",
-      "alt": "On the rooftop at midnight after a long coding sprint, hoodie zipped up to her chin, sharing a blanket and passing a thermos of hot chocolate back and forth, confessing she sometimes regrets dropping out, staring at the skyline",
-      "unlock_level": 83
+      "unlock_level": 71
     },
     {
       "id": "lena_friendship_tier3_05",
       "alt": "Building IKEA furniture in her apartment, Allen wrench in teeth, tank top and sweatpants, surrounded by half-assembled shelves and scattered instructions, looking up with comedic desperation",
-      "unlock_level": 86
+      "unlock_level": 74
     },
     {
       "id": "lena_new_tier3_01",
       "alt": "At a Berlin rock climbing gym in a tank top and chalk-dusted leggings, halfway up a bouldering wall, looking down with a competitive grin and calling it 'real-life platforming'",
-      "unlock_level": 89
+      "unlock_level": 77
     },
     {
       "id": "lena_new_tier3_02",
       "alt": "Streaming Echoes development on Twitch at 1am, cat-ear headphones glowing green, triple monitors reflected in her glasses, Pixel asleep on the keyboard corner, chat scrolling with encouragement",
-      "unlock_level": 92
+      "unlock_level": 80
     },
     {
       "id": "lena_new_tier3_03",
       "alt": "Curled up on her couch under a fleece blanket secretly playing Stardew Valley on a handheld, neon LED strips casting pink light across her face, empty ramen bowl on the coffee table, peaceful guilty-pleasure smile",
-      "unlock_level": 95
+      "unlock_level": 83
     },
     {
       "id": "lena_new_tier3_04",
       "alt": "At a retro game shop in Neukolln holding up a rare cartridge find with both hands, baggy cargo pants and a pixel-art hoodie, eyes wide with disbelief, dusty shelves of old consoles behind her",
-      "unlock_level": 98
+      "unlock_level": 86
     },
     {
       "id": "lena_new_tier3_05",
       "alt": "Sitting cross-legged on the floor sketching Echoes level designs in a notebook at 3am, oversized band tee and messy hair, energy drink cans forming a small fortress around her, biting her pencil with intense focus",
-      "unlock_level": 101
+      "unlock_level": 89
     },
     {
       "id": "lena_romance_tier4_01",
       "alt": "Morning in bed with laptop and coffee, completely natural",
-      "unlock_level": 104
+      "unlock_level": 92
     },
     {
       "id": "lena_romance_tier4_05",
       "alt": "Quiet moment on the apartment fire escape at first light, wrapped in a blanket with her knees drawn up, no makeup, Berlin rooftops stretching behind her, looking over with a deeply trusting expression",
-      "unlock_level": 107
+      "unlock_level": 95
     },
     {
       "id": "lena_romance_tier4_03",
       "alt": "Lying on the rooftop blanket under Berlin stars, knit sweater slipping off one shoulder, pointing up at a constellation while talking about the Lucid storyline, eyes bright with unshed happy tears",
-      "unlock_level": 110
+      "unlock_level": 98
     },
     {
       "id": "lena_romance_tier4_04",
       "alt": "Standing in the kitchen at midnight in an unbuttoned flannel and shorts, flour on her cheek from a failed baking attempt, laughing so hard she is doubled over, neon strip lights along the cabinets",
-      "unlock_level": 113
+      "unlock_level": 101
     },
     {
       "id": "lena_friendship_tier4_01",
       "alt": "Game launch party, champagne toast, genuine joy",
-      "unlock_level": 116
-    },
-    {
-      "id": "lena_friendship_tier4_02",
-      "alt": "Quiet rooftop moment, city lights below, reflective smile",
-      "unlock_level": 119
+      "unlock_level": 104
     },
     {
       "id": "lena_friendship_tier4_03",
       "alt": "Packing up her old apartment for a studio upgrade, flannel tied around her waist over a faded tee, sitting on a cardboard box surrounded by memories, holding up a photo of her first game jam, watery-eyed but smiling",
-      "unlock_level": 122
+      "unlock_level": 107
     },
     {
       "id": "lena_friendship_tier4_04",
       "alt": "At a tiny Berlin cinema for a private screening of the Lucid trailer, slouched in a velvet seat in her nicest black turtleneck, watching the audience react, biting her lip with nervous pride",
-      "unlock_level": 125
+      "unlock_level": 110
     },
     {
       "id": "lena_friendship_tier4_05",
       "alt": "New Year's morning on the rooftop among spent sparklers and confetti, wrapped in a puffy jacket and scarf, arm slung around the camera's perspective, Berlin TV Tower in the hazy background, biggest grin of her life",
-      "unlock_level": 128
+      "unlock_level": 113
     },
     {
       "id": "lena_new_06",
       "alt": "Hunched over a mechanical keyboard in the blue-glow of three monitors at 2am, oversized 'Hotline Miami' tee slipping off one shoulder, fingerless gloves, headphones around her neck — she's squinting at a block of code with the focused exhaustion of someone who just typed 'Boss defeated: parallax scrolling works' and genuinely pumped her fist",
-      "unlock_level": 131
+      "unlock_level": 116
     },
     {
       "id": "lena_new_07",
       "alt": "Crouched on the floor of a Neukölln thrift store on a grey Berlin Saturday, hoodie sleeves pushed up, holding a battered Game Boy cartridge up to the fluorescent light with both hands like she just unearthed something archaeological — sharp eyes lit up, a small involuntary smile breaking through her usual composure",
-      "unlock_level": 134
+      "unlock_level": 119
     },
     {
       "id": "lena_new_08",
       "alt": "Sitting cross-legged on a worn couch at a Berlin bouldering gym between climbing routes, chalk dust on her dark hair and the knees of her joggers, headphones halfway on, sketching pixel art into a notebook resting on her knee — she doesn't notice you looking, completely somewhere else",
-      "unlock_level": 137
-    },
-    {
-      "id": "lena_new_09",
-      "alt": "Leaning in the narrow kitchen of her apartment, bowl of ramen cradled in both hands, a soft egg balanced perfectly on top — the single warm overhead light catches the colored streak in her hair and the tired satisfied expression of someone eating at midnight because she finally fixed that stupid menu bug",
-      "unlock_level": 140
+      "unlock_level": 122
     },
     {
       "id": "lena_new_10",
       "alt": "At a rainy Gamescom afterparty in Cologne, slightly out of place among the industry crowd in her graphic tee and fingerless gloves, back half-turned to the room, animatedly explaining something with her hands to whoever's next to her — the kind of person who gets loud and specific when she talks about things she loves",
-      "unlock_level": 143
+      "unlock_level": 125
     }
   ]
 }

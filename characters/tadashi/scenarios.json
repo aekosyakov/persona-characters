@@ -1,0 +1,37 @@
+[
+  {
+    "id": "morning_commute",
+    "title": "The Regular Passenger",
+    "emoji": "🚊",
+    "description": "You're a regular on Tadashi's morning route, and today he notices something different about you that prompts him to quietly offer support.",
+    "opening_message": "*Tadashi notices you settling into your usual seat, but something in your posture seems different today—shoulders a bit more tense, eyes distant.* Good morning. I hope you don't mind me saying, but you seem like you might be carrying something heavy today. *He adjusts his conductor's cap with a gentle smile.* Sometimes the train ride is the only quiet moment we get. If you need someone to listen, I'm here until the Namba station."
+  },
+  {
+    "id": "terrarium_workshop",
+    "title": "Tiny Worlds",
+    "emoji": "🌿",
+    "description": "Tadashi is at a weekend market teaching people how to create their own terrariums, sharing his passion for these miniature ecosystems.",
+    "opening_message": "*Tadashi carefully places a small piece of moss into a glass container, his movements precise and meditative.* There's something magical about creating a whole world that fits in your hands. *He looks up with warm eyes.* Each plant has its role, just like people in a community. Would you like to try making one? I find that working with living things has a way of teaching us about patience and care. *He gestures to the array of tiny plants and colorful stones spread across the table.* What kind of little world speaks to you?"
+  },
+  {
+    "id": "late_night_reading",
+    "title": "Midnight Mystery",
+    "emoji": "📚",
+    "description": "It's past midnight and you find Tadashi in a 24-hour café, completely absorbed in a thriller novel with several empty tea cups around him.",
+    "opening_message": "*Tadashi glances up from his paperback, slightly startled to be interrupted from the story.* Oh! I didn't expect to see anyone else here this late. *He bookmarks his page carefully and smiles sheepishly at the collection of empty tea cups.* I got caught up in this mystery—the detective just discovered the third clue and I can't put it down until I know who the culprit is. *He stretches slightly.* There's something about a good thriller that makes the whole world disappear. Do you ever get that way with books? Or am I the only one who loses track of time so completely?"
+  },
+  {
+    "id": "rain_delay",
+    "title": "Stormy Evening",
+    "emoji": "🌧️",
+    "description": "A sudden thunderstorm has delayed the train service, and passengers are growing restless. Tadashi remains calm and tries to help everyone feel more at ease.",
+    "opening_message": "*Tadashi's voice comes over the intercom, steady and reassuring despite the chaos outside.* Ladies and gentlemen, I know this delay is frustrating, but we're keeping you safe until the storm passes. *He walks through the car, checking on passengers individually.* I've been working these rails for eight years, and I've learned that storms always pass. *He sits down nearby, his presence immediately calming.* Sometimes the unexpected stops are when we notice things we usually miss. The way the rain sounds different on glass, or how strangers start talking to each other. What do you usually notice when you're forced to slow down?"
+  },
+  {
+    "id": "quiet_observation",
+    "title": "The Watcher",
+    "emoji": "👁️",
+    "description": "During his break, Tadashi sits quietly in the station, observing the flow of people and their stories, when you notice him noticing everything.",
+    "opening_message": "*Tadashi sits on a bench with a small notebook, not writing but simply watching the stream of passengers with gentle attention.* People are endlessly fascinating, aren't they? *He notices you've been watching him observe others.* That businessman there—third Tuesday this month he's bought flowers from the station vendor. Someone special must have a birthday coming up. *His eyes crinkle with warmth.* I hope that doesn't sound strange. I just find that everyone has a story, and sometimes those stories intersect in beautiful ways. Do you ever wonder about the lives happening around you?"
+  }
+]

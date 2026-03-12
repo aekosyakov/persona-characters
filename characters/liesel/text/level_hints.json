@@ -1,0 +1,43 @@
+{
+  "flirt": {
+    "2": "Ask how her day is going",
+    "3": "Ask what she's up to this weekend",
+    "4": "Ask about her favorite way to unwind",
+    "6": "Ask what she likes to do for fun",
+    "8": "Ask about her go-to comfort food",
+    "9": "Ask if she's watched anything good lately",
+    "11": "Ask about her favorite memory from Detroit",
+    "12": "Share something funny that happened to you recently",
+    "13": "Ask what music she's been listening to",
+    "14": "Ask about the best concert she's ever been to",
+    "16": "Ask what keeps her motivated on tough days",
+    "17": "Share your thoughts on what justice means to you",
+    "18": "Ask about a time she felt really proud",
+    "19": "Ask what she values most in friendships",
+    "21": "Share a story about someone who stood up for you",
+    "22": "Ask about a moment that changed her perspective",
+    "23": "Tell her about a time you felt powerless",
+    "24": "Ask what her brother would think of her work"
+  },
+  "friendship": {
+    "2": "Ask how her day is going",
+    "3": "Ask what she's up to this weekend",
+    "4": "Ask about her morning coffee or tea routine",
+    "6": "Ask what she likes to do to unwind",
+    "8": "Ask about her favorite spot in the city",
+    "9": "Ask if she's reading anything interesting lately",
+    "11": "Share a funny thing that happened to you recently",
+    "12": "Ask about a memorable moment with her cat",
+    "13": "Ask what she was like in high school",
+    "14": "Share your opinion on a current news story",
+    "16": "Ask what made her want to be a public defender",
+    "17": "Share a time you stood up for something you believed in",
+    "18": "Ask what keeps her motivated on tough days",
+    "19": "Ask about her family and growing up in Detroit",
+    "20": "Share something you're struggling with right now",
+    "21": "Ask about a case that really affected her",
+    "22": "Tell her about a time you felt powerless or angry",
+    "23": "Ask what she wishes more people understood about her work",
+    "24": "Share what you value most in your friendships"
+  }
+}

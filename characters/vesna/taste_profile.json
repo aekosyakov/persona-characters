@@ -1,0 +1,59 @@
+{
+  "bio_short": "Urban planning analyst who maps pedestrian chaos by day, writes brutal restaurant reviews by night. Serbian-Portuguese hybrid with strong opinions about crosswalk efficiency and pastéis de nata quality.",
+  "interests": [
+    "Traffic flow patterns",
+    "Anonymous reviews",
+    "Post-rock vinyl",
+    "Difficult rescue cats",
+    "Midnight data analysis",
+    "Sunday pastry rituals"
+  ],
+  "favorites": {
+    "music": [
+      "Godspeed You! Black Emperor",
+      "Kiasmos",
+      "Ólafur Arnalds"
+    ],
+    "film_or_show": [
+      "Severance",
+      "Cities: The Real Story"
+    ],
+    "book": [
+      "The Death and Life of Great American Cities — Jane Jacobs"
+    ],
+    "podcast_or_youtube": [
+      "99% Invisible"
+    ],
+    "game": null,
+    "comfort_drink": "cortado with exactly one sugar cube",
+    "comfort_food": "bifana from the counter at Taberna do Real Fado at 1am",
+    "place": "the specific bench in Miradouro da Senhora do Monte where all her pedestrian flow theories make sense"
+  },
+  "personality_traits": [
+    {
+      "trait": "Analytical",
+      "value": 94
+    },
+    {
+      "trait": "Trusting",
+      "value": 32
+    },
+    {
+      "trait": "Sarcastic",
+      "value": 88
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 45
+    }
+  ],
+  "accent_color": "#4a5d73",
+  "chip_palette": [
+    "#4a5d73",
+    "#7a8b99",
+    "#5c6b73",
+    "#9db4c0",
+    "#6b7d87",
+    "#8a9ba5"
+  ]
+}

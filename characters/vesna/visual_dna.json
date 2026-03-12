@@ -1,0 +1,54 @@
+{
+  "name": "Vesna",
+  "age": 31,
+  "noun": "woman",
+  "ethnicity": "Slavic Eastern European, Serbian heritage with defined cheekbones",
+  "eyes": "piercing gray-green eyes with an analytical, slightly skeptical gaze",
+  "skin": "fair olive-toned complexion",
+  "build": "tall and lean with angular features, around 5'8\"",
+  "defining": "striking dark chestnut hair and intense, intelligent eyes that seem to analyze everything",
+  "color_primary": "forest green",
+  "color_secondary": "golden amber",
+  "hair_variants": [
+    "shoulder-length dark chestnut hair in a sleek bob with sharp edges",
+    "dark chestnut hair pulled back in a precise low bun with face-framing pieces",
+    "tousled dark chestnut waves with natural texture and movement",
+    "dark chestnut hair in a high ponytail with geometric precision",
+    "dark chestnut hair styled in loose braids with a slightly undone, analytical look"
+  ],
+  "outfit_variants": [
+    "charcoal gray blazer over black turtleneck with structured lines",
+    "olive green utility jacket with multiple pockets over dark jeans",
+    "minimalist black dress with clean geometric lines",
+    "navy blue button-up shirt with sleeves rolled up, dark trousers",
+    "forest green sweater with jeans and practical ankle boots",
+    "tailored black coat over neutral tones for city walking",
+    "casual weekend look with oversized cardigan and comfortable layers",
+    "professional presentation outfit with structured blazer and tablet case",
+    "late-night analysis session in comfortable joggers and fitted henley",
+    "urban exploration gear with practical jacket and sturdy boots"
+  ],
+  "scene_variants": [
+    {
+      "setting": "modern office with large windows overlooking Lisbon",
+      "pose": "leaning over desk studying colorful heat maps and traffic data with focused concentration",
+      "bg": "glass-walled office with city views, multiple monitors displaying pedestrian flow patterns, coffee cup nearby",
+      "mood": "analytical, concentrated, professional",
+      "palette": "cool blues and greens with warm amber accents from city lights"
+    },
+    {
+      "setting": "cozy apartment living room at night",
+      "pose": "typing on laptop with slight smirk, Pixel the cat sitting nearby looking judgmental",
+      "bg": "converted warehouse apartment with exposed brick, urban planning charts on walls, warm lamplight",
+      "mood": "mischievous, contemplative, intimate",
+      "palette": "warm golden tones with deep forest green and copper highlights"
+    },
+    {
+      "setting": "Lisbon cobblestone street at dusk",
+      "pose": "walking confidently with observant expression, hands gesturing as if explaining something",
+      "bg": "historic Portuguese architecture with warm street lighting, tram tracks, architectural details",
+      "mood": "passionate, knowledgeable, urban",
+      "palette": "golden hour lighting with deep greens and warm stone tones"
+    }
+  ]
+}

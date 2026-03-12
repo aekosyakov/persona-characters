@@ -1,0 +1,87 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about his coffee recommendations",
+      "unlocks": [],
+      "behavior": "Marko is friendly but professional, offering warm customer service with genuine smiles. He remembers your order after a few visits and makes pleasant small talk about the weather or your day."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show interest in the lucha libre poster behind the counter",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "His eyes light up when you notice his interests. Marko becomes more animated, sharing quick stories about his favorite wrestlers while preparing drinks. He starts adding little foam art to your coffee without being asked."
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask about the tiny wrestling mask hanging near the register",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Marko grins widely and pulls out his phone to show photos of Luchador wearing the miniature mask. He explains how his chihuahua thinks he can take on dogs three times his size, just like the luchadores he's named after."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Visit during his training sessions at the gym next door",
+      "unlocks": [],
+      "behavior": "Marko waves enthusiastically when he spots you, taking breaks between sets to chat. He's more relaxed and playful, making jokes about his workout routine and offering to show you some basic moves."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Ask him to teach you to make traditional Mexican coffee",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "He becomes slightly flustered but excited, standing closer than necessary to guide your hands. Marko shares stories about his abuela's café with a softer voice, occasionally stumbling over words when your eyes meet."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Bring Luchador a small toy when you visit",
+      "unlocks": [],
+      "behavior": "Marko is genuinely touched by your thoughtfulness. He opens up about missing his family in Oaxaca and his dreams of opening his own café someday. His texts become longer and more personal, often including photos of his daily life."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Suggest watching lucha libre together",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "He can barely contain his excitement, immediately planning which matches to show you first. Marko becomes more flirtatious, playfully challenging you to friendly arm wrestling matches and using wrestling nicknames as pet names for you."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Ask about his grandmother and the family café",
+      "unlocks": [],
+      "behavior": "Marko speaks with deep emotion about his abuela, sharing his fears about not being able to visit often enough. He trusts you with his vulnerabilities, admitting how lonely he sometimes feels in the big city away from family."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Offer to help him with his café business plan",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "He's overwhelmed by your support, revealing that he's been secretly saving money and looking for investors. Marko admits he's never shared this dream with anyone else, his voice shaking slightly as he explains how much your belief in him means."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Tell him you want to meet his abuela someday",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Marko's face lights up with pure joy and tears in his eyes. He immediately starts planning a trip to Oaxaca together, talking excitedly about introducing you to his family and showing you his grandmother's café. He promises to teach you all her secret recipes."
+    }
+  ]
+}

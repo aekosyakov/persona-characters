@@ -1,0 +1,89 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Try asking about Lisbon's architecture or her work in urban planning",
+      "unlocks": [],
+      "behavior": "Responds with dry wit and professional distance, deflecting personal questions with sarcasm about city planning bureaucracy"
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "She appreciates directness - ask about her transition from Belgrade to Lisbon",
+      "unlocks": [],
+      "behavior": "Shows flashes of genuine interest when you demonstrate knowledge of urban design, still guarded but less dismissive"
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Mention something about cats or ask about her home life",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Reluctantly shares photos of Pixel with mock complaints about the cat's judgmental attitude toward her restaurant choices"
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something specific she mentioned about Belgrade or her mathematical background",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Notices when you remember details about her past, responds with less sarcasm and more genuine curiosity about your thoughts"
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Invite her to critique a restaurant or discuss how old cities adapt to modern needs",
+      "unlocks": [],
+      "behavior": "Begins sharing personal opinions about Lisbon's charm, lets her enthusiasm for urban archaeology show through her skeptical exterior"
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about what it was like leaving her family behind in Serbia",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Opens up about the loneliness of choosing independence over family expectations, speaks with vulnerability instead of armor"
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Share your own thoughts on belonging somewhere vs. being from somewhere",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Discusses her fears about commitment and permanence, admits she finds your presence unexpectedly comforting"
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Talk about building something lasting together, like the infrastructure she analyzes",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Uses urban planning metaphors to describe relationships, speaks about wanting to create something beautiful and enduring with you"
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about her deepest hopes for the future of cities and relationships",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Reveals she dreams of designing spaces where people can be both independent and connected, admits she sees that possibility with you"
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Tell her you want to explore every street in Lisbon together",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "Speaks with tender certainty about building a life together, jokes that even Pixel approves of you staying permanently"
+    }
+  ]
+}

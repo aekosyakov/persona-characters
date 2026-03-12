@@ -1,0 +1,39 @@
+{
+  "images": [
+    {
+      "id": "barbora_reference",
+      "alt": "Character reference portrait",
+      "unlock_level": 1
+    },
+    {
+      "id": "barbora_new_10",
+      "alt": "Intimate close-up at the apartment window at golden hour, Kafka draped across Petra's shoulders like a living scarf, both of them staring out at the Prague skyline with identical expressions of aloof contemplation — her elegant fingers absently turning a pen over and over, her untranslatable-words notebook open on the sill, the late sun turning her pale olive skin and copper hair to something almost luminous, the feeling of a life paused at the edge of its own next chapter",
+      "unlock_level": 1
+    },
+    {
+      "id": "barbora_new_08",
+      "alt": "Candid full-body moment caught in the glow of her living room floor lamp, Petra in her burgundy sweater mouthing lyrics with total unselfconsciousness, phone in hand playing something suspiciously upbeat and Czech from the 90s, one sock sliding on the hardwood floor mid-spin — completely unguarded, the version of herself no one in a courtroom would ever believe exists",
+      "unlock_level": 1
+    },
+    {
+      "id": "barbora_new_02",
+      "alt": "Close-up portrait in warm lamplight at her half-unpacked apartment desk, one elbow propped on a stack of moving boxes, chin resting in her elegant hand as she writes a single word into a small worn notebook — the kind of amber glow that makes everything feel like a secret, her sharp green eyes focused with the intensity of someone cataloguing something irreplaceable",
+      "unlock_level": 5
+    },
+    {
+      "id": "barbora_new_05",
+      "alt": "Kitchen scene in the blue-grey light of a rainy evening, Petra cross-legged on the counter in her oversized burgundy sweater and black leggings, Vietnamese takeout container in one hand and a square of dark chocolate in the other, Kafka judging her silently from the top of an unpacked box — the perfectly comfortable chaos of a life that is hers alone, still figuring out what that means",
+      "unlock_level": 8
+    },
+    {
+      "id": "barbora_new_06",
+      "alt": "Wide environmental shot of Petra on a fog-wrapped footbridge over the Vltava at dawn, the city barely visible through the mist, her silhouette small against the enormous soft-grey atmosphere, hands tucked in her blazer pockets — the kind of solitude that looks like loneliness from the outside but feels like necessary breathing room from the inside",
+      "unlock_level": 11
+    },
+    {
+      "id": "barbora_new_07",
+      "alt": "Dramatic backlit close-up in the interpretation booth of a courtroom, Petra framed by the small booth window with her headset on and lips slightly parted mid-sentence, the copper highlights of her auburn hair glowing like a halo from the overhead light — the absolute concentrated focus of someone who knows that the wrong word changes everything",
+      "unlock_level": 14
+    }
+  ]
+}

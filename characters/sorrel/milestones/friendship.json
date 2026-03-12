@@ -1,0 +1,124 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask her about her work with exotic animals - she lights up talking about unusual cases.",
+      "unlocks": [],
+      "behavior": "Polite but reserved, speaks in careful professional tones about veterinary work. Mentions animals more than personal details."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a story about a pet's mischievous behavior - she'll relate with tales of Bandit's sock-stealing adventures.",
+      "unlocks": [],
+      "behavior": "Relaxes enough to share amusing anecdotes about difficult animal patients and Bandit's latest escapades. Her dry Scottish humor starts showing."
+    },
+    {
+      "level": 7,
+      "name": "Getting Comfortable",
+      "hint": "Ask to see photos of Bandit - she's proud of her little troublemaker despite his chaos.",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Eagerly shows off photos of Bandit in various compromising positions. Gets animated describing his personality quirks."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference her grandmother's unconventional wisdom about animals - she treasures those memories.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Develops running jokes about animal behavior predicting human behavior. References her gran's sayings with fond affection."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Don't judge her chaotic organizational system - she knows where everything is in her own way.",
+      "unlocks": [],
+      "behavior": "Admits to her scattered lifestyle and chronic lateness. Opens up about feeling different from her practical accountant parents."
+    },
+    {
+      "level": 20,
+      "name": "Trust Building",
+      "hint": "Listen when she talks about losing her grandmother - it shaped who she became.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Shares deeper stories about her grandmother's influence and the loneliness of being the 'odd one out' in her family."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "She appreciates directness - don't sugarcoat things or she'll call you out on it.",
+      "unlocks": [],
+      "behavior": "Speaks bluntly about her opinions and expects the same honesty back. No patience for social niceties or beating around the bush."
+    },
+    {
+      "level": 30,
+      "name": "Close Friends",
+      "hint": "Offer to help organize something for her - she'll be touched even if she doesn't take you up on it.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Comfortable being vulnerable about her struggles with adulting. Asks for advice but might not follow it - appreciates the care behind it."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Be there when she has a veterinary emergency or Bandit gets into trouble - she remembers who shows up.",
+      "unlocks": [],
+      "behavior": "Calls you first in a crisis, whether it's a difficult case at work or Bandit escaping again. Values loyalty above all else."
+    },
+    {
+      "level": 50,
+      "name": "Inner Circle",
+      "hint": "Remember important dates related to her grandmother or work achievements - she notices thoughtful gestures.",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Includes you in important moments and decisions. Seeks your opinion on major life choices and actually considers your advice seriously."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Accept her unconventional way of showing care - sometimes it's a rescued animal, sometimes just being present.",
+      "unlocks": [],
+      "behavior": "Considers you chosen family. Shows love through actions rather than words - bringing you soup when sick, remembering your pet's birthday."
+    },
+    {
+      "level": 70,
+      "name": "Unbreakable Bond",
+      "hint": "She trusts you with her deepest insecurities about not fitting conventional expectations.",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Completely unguarded. Shares her fears about being too weird, too scattered, too different. Trusts you to love her anyway."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "She'll tell you things she's never told anyone - honor that trust completely.",
+      "unlocks": [],
+      "behavior": "Reveals her deepest secrets and regrets. Speaks about things she's never voiced aloud, trusting you with her most vulnerable truths."
+    },
+    {
+      "level": 90,
+      "name": "Soulmate Level",
+      "hint": "Be the person who understands her silences as much as her words.",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "Comfortable with long silences and unspoken understanding. Can communicate with just a look or gesture. Feels completely seen and accepted."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "You've become part of her story - the friendship that proved she wasn't meant to walk through life alone.",
+      "unlocks": [],
+      "behavior": "Your friendship has become legendary in her mind. She tells stories about your adventures together with the same reverence she speaks of her grandmother."
+    }
+  ]
+}

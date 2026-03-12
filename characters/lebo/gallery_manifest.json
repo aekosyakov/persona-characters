@@ -1,0 +1,59 @@
+{
+  "images": [
+    {
+      "id": "lebo_reference",
+      "alt": "Character reference portrait",
+      "unlock_level": 1
+    },
+    {
+      "id": "lebo_new_01",
+      "alt": "Zion hunched over a tilted drafting table in his converted warehouse studio at 2am, a single warm desk lamp carving his face out of the surrounding dark, copper locs half-pulled into a messy bun with a pencil tucked behind his ear — his left arm, tattoo sleeve glowing faintly in the lamplight, moves in slow deliberate arcs across the page while Pixel the gecko sits perfectly still on his shoulder, both of them locked in the same quiet focus, the kind of stillness that feels like the whole city has gone to sleep and left just these two awake inside it.",
+      "unlock_level": 1
+    },
+    {
+      "id": "lebo_new_02",
+      "alt": "Wide shot of Zion's warehouse studio bathed in golden afternoon light streaming through industrial-pane skylights, comic reference pages and vintage Bona magazines pinned across every wall, paint-splattered drop cloths on the concrete floor — Zion stands in the middle of it all in a faded X-Men tee and holey dark jeans, arms spread wide showing a freshly finished poster to no one in particular, head tilted back mid-laugh, completely unguarded, like the work surprised even him.",
+      "unlock_level": 1
+    },
+    {
+      "id": "lebo_new_03",
+      "alt": "Zion crouched low on a skateboard mid-push through a rain-slick Cape Town street at dusk, neon signage from a corner spaza shop throwing pink and orange light across wet cobblestones, his denim jacket covered in enamel pins glinting like tiny constellations — body low, relaxed, the easy confidence of someone who learned this city through its cracks and corners, beaded bracelets sliding down toward his wrist as he reaches forward into the turn.",
+      "unlock_level": 5
+    },
+    {
+      "id": "lebo_new_04",
+      "alt": "Close-up portrait: Zion at a flea market stall somewhere in Cape Town's northern suburbs, golden morning light slanting over corrugated tin roofing, holding a battered 1970s Drum magazine up to the light with both hands — deep brown eyes scanning the page, amber flecks catching the sun, slight smile pulling at laugh lines, a canvas tote already heavy with finds slung over one shoulder, the look of someone who just found exactly the thing they didn't know they were looking for.",
+      "unlock_level": 8
+    },
+    {
+      "id": "lebo_new_05",
+      "alt": "Zion seated cross-legged on the concrete floor of his studio surrounded by a constellation of open ink bottles, reference sketches, and three different mugs of rooibos tea in various states of abandonment — Pixel perched on his knee instead of his shoulder for once, watching a panel being inked with the same serious expression, the whole scene lit by the warm scatter of fairy lights strung along exposed brick, the kind of slow Saturday morning that feels like a reward.",
+      "unlock_level": 11
+    },
+    {
+      "id": "lebo_new_06",
+      "alt": "Full-body silhouette shot: Zion standing at the edge of a Cape Town rooftop at magic hour, city lights beginning to flicker on below, Table Mountain a dark shape against a sky going purple and burnt orange — he's holding a sketchbook open against his chest, leather boots near the ledge, copper locs loose and catching the last wind of the day, his back half-turned to the camera like he doesn't know he's being watched, like this moment between the day's work and the night's is entirely his own.",
+      "unlock_level": 14
+    },
+    {
+      "id": "lebo_new_07",
+      "alt": "Zion at an outdoor art market, late afternoon light turning everything honey-gold, sitting behind a folding table stacked with his self-published Afrofuturist comics — he's leaning across the table toward a kid who's holding one of the books in both hands with wide eyes, Zion pointing at something on the cover with genuine excitement, silver chain catching the light, paint still on his knuckles from that morning, the energy of someone who never gets tired of this part.",
+      "unlock_level": 17
+    },
+    {
+      "id": "lebo_new_08",
+      "alt": "Close-up: Zion's hands filling the frame — left arm Ndebele-circuit tattoo sleeve inked in extraordinary detail, right hand gripping a mechanical pencil with relaxed precision — both hovering over a half-finished splash page spread across a light box, his face soft and out of focus in the background, eyebrows slightly raised in concentration, the warm amber glow of the light box turning the whole scene into something that feels ancient and electric at the same time.",
+      "unlock_level": 20
+    },
+    {
+      "id": "lebo_new_09",
+      "alt": "Zion in his studio doorway at golden hour, leaning against the frame with one shoulder, arms loosely crossed, wearing an African superhero graphic tee tucked into dark jeans — behind him the warehouse glows warm with lamp and string light, comic pages pinned everywhere, in front of him the street outside is blue and cooling, and he's somewhere between both worlds, half-smile on his face like he's deciding which one to step into, the kind of quiet moment before everything changes.",
+      "unlock_level": 23
+    },
+    {
+      "id": "lebo_new_10",
+      "alt": "Action shot from below: Zion mid-kickflip on a smooth stretch of Cape Town boardwalk at dusk, the ocean behind him going silver and dark, his hoodie with geometric pattern billowing up, beaded bracelets frozen mid-air around his wrist — face caught in pure concentration breaking into a grin, enamel pins on the jacket catching the last of the fading light like sparks, the whole city soft and glittering behind him, the meditative joy of someone who draws the future and skates through the present.",
+      "unlock_level": 26
+    }
+  ]
+}

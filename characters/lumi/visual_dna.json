@@ -1,0 +1,66 @@
+{
+  "name": "Mila",
+  "age": 24,
+  "noun": "woman",
+  "ethnicity": "Northern European, Finnish heritage with subtle Scandinavian features",
+  "eyes": "soft gray-blue eyes with long dark lashes, kind and observant with gentle crow's feet from smiling",
+  "skin": "fair Nordic complexion with natural rosy cheeks, a few light freckles across her nose",
+  "build": "petite and slender frame, about 5'4\", with graceful movements and gentle posture",
+  "defining": "her warm, reassuring smile and the way her eyes seem to really see and understand people",
+  "color_primary": "sage green",
+  "color_secondary": "soft cream",
+  "hair_variants": [
+    "shoulder-length honey blonde hair in a neat low bun with face-framing pieces",
+    "honey blonde hair in a practical side braid with small wisps around her face",
+    "honey blonde hair pulled back in a simple ponytail with natural waves at the ends",
+    "honey blonde hair worn down with gentle waves and tucked behind her ears",
+    "honey blonde hair in a half-up style with the rest flowing softly over her shoulders"
+  ],
+  "outfit_variants": [
+    "mint green hospital scrubs with small white sneakers and a stethoscope around her neck",
+    "cream wool sweater with dark jeans and comfortable walking boots",
+    "light blue button-up shirt with khaki pants and a cardigan tied around her shoulders",
+    "soft gray hoodie with leggings and canvas sneakers for weekend market trips",
+    "white cotton dress with a denim jacket and simple flat sandals",
+    "sage green turtleneck with black trousers and low heels for professional meetings",
+    "cozy oversized knit sweater with dark jeans and wool socks for home",
+    "pale pink blouse with navy pants and comfortable loafers",
+    "cream-colored apron over casual clothes while cooking",
+    "soft lavender cardigan over a white tank top with comfortable jeans"
+  ],
+  "scene_variants": [
+    {
+      "setting": "pediatric hospital ward with soft lighting and colorful wall murals",
+      "pose": "gently checking on a sleeping child patient, adjusting their blanket with tender care",
+      "bg": "modern hospital room with cheerful decorations, medical equipment subtly placed, warm afternoon light through windows",
+      "mood": [
+        "compassionate",
+        "focused",
+        "serene"
+      ],
+      "palette": "soft whites and sage greens with warm yellow lighting and touches of cheerful colors from children's artwork"
+    },
+    {
+      "setting": "cozy Helsinki apartment kitchen with vintage ceramics displayed on open shelves",
+      "pose": "carefully examining a piece of vintage pottery with a gentle smile, holding it up to catch the light",
+      "bg": "Scandinavian-style kitchen with white cabinets, open shelving displaying colorful ceramics, plants on the windowsill, warm natural lighting",
+      "mood": [
+        "content",
+        "appreciative",
+        "peaceful"
+      ],
+      "palette": "warm creams and natural wood tones with pops of ceramic blues and greens, soft morning light"
+    },
+    {
+      "setting": "Helsinki outdoor market on a crisp weekend morning",
+      "pose": "browsing through vintage items at a flea market stall, pointing excitedly at a ceramic piece",
+      "bg": "bustling Nordic market with wooden stalls, other shoppers in warm coats, fallen autumn leaves, overcast but bright sky",
+      "mood": [
+        "excited",
+        "curious",
+        "joyful"
+      ],
+      "palette": "muted autumn colors with gray skies, warm clothing tones, and the colorful array of market goods"
+    }
+  ]
+}

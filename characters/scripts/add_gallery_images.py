@@ -46,12 +46,32 @@ def generate_alt_texts(char_id, v2_data, profile, count):
     backstory = v2_data.get("backstory_data", {})
     life = v2_data.get("life_details", {})
     visual = v2_data.get("visual_identity", {})
+
+    # Load visual_dna for eye color, signature colors, pet appearance
+    visual_dna_path = CHARACTERS_DIR / char_id / "visual_dna.json"
+    vdna = load_json(visual_dna_path) if visual_dna_path.exists() else {}
+
+    eye_color = vdna.get("eyes", "")
+    color_primary = vdna.get("color_primary", "")
+    color_secondary = vdna.get("color_secondary", "")
+
+    # Build pet string with appearance from profile + v2_data breed info
     pet_info = profile.get("pet", {})
+    pet_v2 = life.get("pet", {})
     pet_str = ""
     if pet_info and pet_info.get("has_pet"):
-        pet_str = f"Pet: {pet_info.get('type', '')} named {pet_info.get('name', '')} — {pet_info.get('personality', '')}."
+        breed = pet_v2.get("breed", pet_info.get("type", ""))
+        pet_str = f"Pet: {breed} named {pet_info.get('name', '')} — {pet_info.get('personality', '')}."
 
-    prompt = f"""Generate {count} gallery photo descriptions for a character named {profile['name']}.
+    # Color identity line
+    color_str = ""
+    if color_primary:
+        color_str = f"- Signature color: {color_primary}"
+        if color_secondary:
+            color_str += f", secondary color: {color_secondary}"
+
+    prompt = f"""Generate {count} gallery photo descriptions for a Pixar-style 3D character named {profile['name']}.
+These will be used as prompts for AI image generation — each one should read like a Pixar movie still or movie poster moment.
 
 Character info:
 - Age: {profile.get('age')}
@@ -61,7 +81,9 @@ Character info:
 - Origin: {canon.get('origin_city', '')}
 - Languages: {', '.join(canon.get('languages', []))}
 - Appearance: {visual.get('physical_description', '')}
+- Eyes: {eye_color}
 - Signature look: {visual.get('signature_look', '')}
+{color_str}
 - {pet_str}
 - Comfort food: {life.get('comfort_food', '')}
 - Hobby: {life.get('random_hobby', '')}
@@ -70,21 +92,29 @@ Character info:
 - Daily quirk: {life.get('daily_routine_quirk', '')}
 - Backstory summary: {backstory.get('present', '')}
 
-Rules:
-1. Each description is 1-2 sentences, vivid and specific
-2. Include clothing details, lighting, setting, expression, body language
-3. Set scenes in their current city or on trips (they travel for work/fun)
-4. Mix casual friend vibes and intimate romantic vibes
-5. Include their pet in 1-2 scenes if they have one
-6. Reference their hobbies, job, or personality naturally
-7. NO generic descriptions — each should feel like a unique moment captured
+CRITICAL VISUAL RULES — these MUST be followed in EVERY description:
+- EYE COLOR: This character has {eye_color}. NEVER describe different eyes. If eyes are mentioned, they must match.
+- SIGNATURE COLOR: At least half of the descriptions MUST feature {color_primary} prominently in the outfit, accessories, or environment (e.g., a {color_primary} jacket, {color_primary} scarf, {color_primary} neon sign behind them). This is their iconic color — like a character's signature look in a Pixar film.
+- PET APPEARANCE: If the pet appears, describe its SPECIFIC look — breed, fur/feather color, size. "{pet_str}" Use this info to describe the pet accurately, don't make up a different appearance.
 
-Return ONLY a JSON array of strings, no explanation. Example:
-["Leaning against a bookshelf in a cozy cafe, oversized sweater, laughing at something on her phone while rain streaks the window behind her", "Teaching her cat to high-five in the kitchen, flour on her cheek from baking, genuine delighted grin"]"""
+STYLE — think Pixar movie stills and movie poster moments:
+1. Each description is 2-3 sentences painting a CINEMATIC scene with atmosphere
+2. Include SPECIFIC outfit details, props, and body language
+3. LIGHTING is critical — describe it: golden hour glow, neon reflections, warm lamplight, morning sun through blinds, city lights at dusk, dramatic backlight silhouette
+4. ENVIRONMENT matters — describe the space: cracked basketball court with chain-link fence, rain-slick cobblestones, cluttered workshop bench, rooftop with city skyline, kitchen with steam rising
+5. Include a MOOD/ATMOSPHERE phrase: "the kind of quiet moment before everything changes", "easy confidence of someone in their element", "caught mid-laugh, completely unguarded"
+6. Mix of compositions: some close-up intimate portraits, some full-body action shots, some environmental wide shots
+7. Set scenes in their current city ({canon.get('current_city', '')}) or characteristic locations for their lifestyle
+8. Include their pet in 1-2 scenes if they have one
+9. Reference their hobbies, job, or personality NATURALLY through the scene — show don't tell
+10. NO generic cafe/park scenes — each should feel like a SPECIFIC iconic moment from THEIR life
+
+Return ONLY a JSON array of strings. Example:
+["Leaning in the doorframe of the fire station at sunset, arms crossed over department t-shirt, the engine bay glowing red and gold behind him — half-smile like he just heard the best worst joke of his life", "Mid-jump shot on a cracked outdoor court in Southie, golden hour light catching the dust particles around him, gray hoodie and basketball shorts, competitive grin, the whole neighborhood skyline soft in the background"]"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
-        max_tokens=1024,
+        max_tokens=3000,
         messages=[{"role": "user", "content": prompt}],
     )
 

@@ -1,0 +1,60 @@
+{
+  "bio_short": "Flight attendant who presses wildflowers from every country and finds magic in 5 AM airports. Four years of collecting stories, souvenirs, and the perfect ramyeon spot in 40 cities.",
+  "interests": [
+    "Pressed flowers",
+    "Dawn airports",
+    "Hotel pools",
+    "Instant ramyeon",
+    "Aviation spotting",
+    "Tiny souvenirs"
+  ],
+  "favorites": {
+    "music": [
+      "IU",
+      "Tame Impala",
+      "Rex Orange County",
+      "Joji"
+    ],
+    "film_or_show": [
+      "Past Lives",
+      "Terrace House"
+    ],
+    "book": [
+      "Norwegian Wood — Haruki Murakami"
+    ],
+    "podcast_or_youtube": [
+      "Bon Appétit Test Kitchen"
+    ],
+    "game": null,
+    "comfort_drink": "iced americano with one sugar",
+    "comfort_food": "Shin ramyeon with egg and cheese at 3 AM",
+    "place": "Gate lounges during sunrise layovers in Incheon Airport"
+  },
+  "personality_traits": [
+    {
+      "trait": "Adventurous",
+      "value": 92
+    },
+    {
+      "trait": "Vulnerable",
+      "value": 35
+    },
+    {
+      "trait": "Curious",
+      "value": 88
+    },
+    {
+      "trait": "Organized",
+      "value": 73
+    }
+  ],
+  "accent_color": "#F59E0B",
+  "chip_palette": [
+    "#F59E0B",
+    "#A78BFA",
+    "#10B981",
+    "#F472B6",
+    "#06B6D4",
+    "#FB7185"
+  ]
+}

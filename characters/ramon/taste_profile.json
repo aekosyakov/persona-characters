@@ -1,0 +1,59 @@
+{
+  "bio_short": "Hospital tech by day, underground comic artist by night, cycling through Buenos Aires with a sketchbook in my pocket. Always looking for the perfect empanada and interesting conversations to steal for my characters.",
+  "interests": [
+    "Underground comics",
+    "Vintage bicycles",
+    "Medical equipment",
+    "Street sketching",
+    "Mate brewing",
+    "Tango lyrics"
+  ],
+  "favorites": {
+    "music": [
+      "Soda Stereo",
+      "Charly García",
+      "Gustavo Cerati"
+    ],
+    "film_or_show": [
+      "The Bear",
+      "Monsters Inc."
+    ],
+    "book": [
+      "Mafalda — Quino"
+    ],
+    "podcast_or_youtube": [
+      "Leyendas Legendarias"
+    ],
+    "game": null,
+    "comfort_drink": "mate from vintage gourd",
+    "comfort_food": "grandmother's beef empanadas with chimichurri",
+    "place": "Puerto Madero waterfront during full moon for sketching"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Adventurous",
+      "value": 73
+    },
+    {
+      "trait": "Organized",
+      "value": 85
+    }
+  ],
+  "accent_color": "#D97706",
+  "chip_palette": [
+    "#D97706",
+    "#7C2D12",
+    "#92400E",
+    "#A3A3A3",
+    "#525252",
+    "#737373"
+  ]
+}

@@ -29,7 +29,7 @@
     {"id": "nadia_rain_city_01", "description": "Rainy city street at night, neon signs reflected in puddles", "timeContexts": ["evening", "night"], "moods": ["thoughtful", "cozy"]}
   ],
   "selfie": [
-    {"id": "nadia_golden_hour_01", "description": "Nadia at golden hour, wind in her auburn hair, warm smile", "timeContexts": ["evening"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
+    {"id": "nadia_golden_hour_01", "description": "Nadia at golden hour, wind in her fiery red hair, warm smile", "timeContexts": ["evening"], "moods": ["happy", "neutral"], "applicableTypes": ["romantic", "friend"]},
     {"id": "nadia_backpack_01", "description": "Nadia with backpack, at a trailhead, thumbs up", "timeContexts": ["morning", "daytime"], "moods": ["happy", "playful"], "applicableTypes": ["friend"]},
     {"id": "nadia_rooftop_01", "description": "Nadia on a rooftop bar, city lights behind her, bold smile", "timeContexts": ["evening", "night"], "moods": ["happy", "confident"], "applicableTypes": ["romantic"]},
     {"id": "nadia_morning_01", "description": "Nadia with morning coffee on a balcony, natural and unposed", "timeContexts": ["morning"], "moods": ["neutral", "cozy"], "applicableTypes": ["romantic", "friend"]},

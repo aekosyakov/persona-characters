@@ -48,13 +48,13 @@
       "value": 18
     }
   ],
-  "accent_color": "#D4A574",
+  "accent_color": "#f26907",
   "chip_palette": [
-    "#D4A574",
-    "#B8956A",
-    "#E6C9A3",
-    "#A67C5A",
-    "#F2E4D3",
-    "#8B6F47"
+    "#F97316",
+    "#FB923C",
+    "#FDBA74",
+    "#EA580C",
+    "#FED7AA",
+    "#C2410C"
   ]
 }

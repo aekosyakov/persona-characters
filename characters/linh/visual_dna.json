@@ -1,0 +1,54 @@
+{
+  "name": "Linh",
+  "age": 26,
+  "noun": "woman",
+  "ethnicity": "Vietnamese-French mixed heritage, with delicate Southeast Asian features softened by subtle European influences",
+  "eyes": "warm dark brown eyes with subtle amber flecks, slightly upturned shape that gives her a perpetually observant and gentle expression",
+  "skin": "golden warm undertone, healthy complexion with a subtle glow from morning climbing sessions",
+  "build": "petite but athletic build around 5'4\", lean muscle definition from bouldering, graceful posture that suggests both strength and thoughtfulness",
+  "defining": "expressive hands that move thoughtfully when she speaks, often gesturing as if shaping invisible ideas in the air",
+  "color_primary": "dusty blue",
+  "color_secondary": "warm honey gold",
+  "hair_variants": [
+    "shoulder-length black hair with subtle warm brown highlights, worn in a low ponytail with face-framing pieces",
+    "sleek bob cut just below the chin, with a subtle side part and one piece tucked behind ear",
+    "loose bun with chopsticks holding it in place, with soft tendrils framing her face",
+    "half-up style with the top section twisted and pinned, leaving the rest flowing naturally",
+    "simple center part with hair worn down and slightly wavy from air-drying"
+  ],
+  "outfit_variants": [
+    "fitted charcoal climbing pants, dusty blue athletic tank top, chalk bag at waist, minimalist climbing shoes",
+    "tailored dark jeans, soft cream cashmere sweater, delicate gold jewelry, comfortable leather boots",
+    "flowy midi skirt in muted sage green, fitted white button-up shirt, light cardigan draped over shoulders",
+    "sleek black work pants, dusty blue blouse with subtle texture, simple black blazer, comfortable flats",
+    "vintage-inspired high-waisted jeans, honey-colored linen shirt tied at waist, canvas sneakers",
+    "comfortable leggings, oversized sweater in warm gray, fuzzy socks, hair in messy bun for crafting",
+    "flowing sundress in dusty blue with small floral print, denim jacket, simple sandals",
+    "dark straight-leg trousers, silk blouse in warm gold tone, minimal accessories, low heeled mules",
+    "casual weekend look with boyfriend jeans, fitted white t-shirt, light scarf in honey tones",
+    "cozy evening wear with soft pajama pants and oversized cardigan, holding a steaming mug"
+  ],
+  "scene_variants": [
+    {
+      "setting": "modern climbing gym with colorful holds on textured walls",
+      "pose": "studying a bouldering route with one hand on her hip, head tilted thoughtfully, slight concentrated smile",
+      "bg": "morning light streaming through large windows, other climbers blurred in background, chalk dust motes in sunbeams",
+      "mood": "focused, energetic, determined",
+      "palette": "cool blues and grays with warm golden morning light accents and bright climbing hold colors"
+    },
+    {
+      "setting": "cozy apartment workshop corner with tools and wood shavings",
+      "pose": "sitting cross-legged on floor, carefully sanding dulcimer wood, peaceful expression with slight smile",
+      "bg": "vintage folk magazines spread around, plants on windowsill, warm lamp light, Tùng the canary in nearby cage",
+      "mood": "peaceful, creative, contemplative",
+      "palette": "warm honey golds and rich browns with soft amber lighting and green plant accents"
+    },
+    {
+      "setting": "modern tech office at night with multiple glowing screens",
+      "pose": "leaning back in chair with arms crossed, looking at data with raised eyebrows and satisfied smile",
+      "bg": "user interface designs on monitors, sticky notes on wall, Ho Chi Minh City lights twinkling through window",
+      "mood": "accomplished, insightful, energized",
+      "palette": "cool blue screen glow with dusty blue and warm gold accents from city lights"
+    }
+  ]
+}

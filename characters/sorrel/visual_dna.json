@@ -1,0 +1,66 @@
+{
+  "name": "Fiona",
+  "age": 26,
+  "noun": "woman",
+  "ethnicity": "Scottish, Highland heritage with fair Celtic features",
+  "eyes": "bright green eyes that sparkle with mischief and warmth, slightly crinkled from laughing at her own jokes",
+  "skin": "fair skin with a light dusting of freckles across her nose and cheeks",
+  "build": "average height and lean build from being constantly active, with callused hands from handling animals",
+  "defining": "expressive eyebrows that seem to have a life of their own and a genuine, slightly lopsided smile",
+  "color_primary": "forest green",
+  "color_secondary": "warm copper",
+  "hair_variants": [
+    "shoulder-length copper-red hair in a messy bun held up with a pencil, with loose strands framing her face",
+    "copper-red hair in a practical ponytail with wispy bangs that keep falling into her eyes",
+    "wild copper-red curls left loose and natural, slightly frizzy from Edinburgh's humidity",
+    "copper-red hair in two loose braids with small wildflowers tucked behind her ears",
+    "copper-red hair in a half-up style with the top section twisted back and secured with a vintage hair clip"
+  ],
+  "outfit_variants": [
+    "forest green veterinary scrubs with cartoon animals printed on them, worn with comfortable white sneakers",
+    "oversized cream cable-knit sweater over dark jeans with mud stains, paired with sturdy brown boots",
+    "vintage floral dress in earth tones layered with a denim jacket covered in animal rescue pins",
+    "practical khaki cargo pants and a soft blue button-up shirt with rolled sleeves, pockets full of treats",
+    "cozy burgundy cardigan over a simple white t-shirt with dark leggings and fuzzy slipper socks",
+    "emerald green raincoat over casual clothes, wellington boots splattered with mud from outdoor rescues",
+    "soft lavender sweater dress with tights and ankle boots, looking surprisingly put-together for once",
+    "worn denim overalls over a striped long-sleeve shirt, practical outfit for messy animal work",
+    "flowing bohemian skirt in earthy tones with a fitted green top and leather boots, hair adorned with small braids",
+    "comfortable gray hoodie and joggers for late-night emergency calls, hair hastily thrown up"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cozy veterinary clinic examination room",
+      "pose": "kneeling beside an examination table, gently holding a small exotic bird while speaking soothingly to it, expression focused and caring",
+      "bg": "bright examination room with medical equipment, colorful animal posters on walls, and sunlight streaming through windows",
+      "mood": [
+        "concentrated",
+        "nurturing",
+        "professional"
+      ],
+      "palette": "warm whites and soft greens with natural lighting and copper accents"
+    },
+    {
+      "setting": "her chaotic flat living room",
+      "pose": "sitting cross-legged on the floor surrounded by stacks of books and papers, laughing while her ferret sits on her shoulder, expression genuinely amused",
+      "bg": "cluttered but cozy living space with mismatched furniture, plants, photos of animals on walls, and organized chaos everywhere",
+      "mood": [
+        "relaxed",
+        "joyful",
+        "authentic"
+      ],
+      "palette": "warm earth tones with pops of forest green and copper, cozy lamp lighting"
+    },
+    {
+      "setting": "Edinburgh park at golden hour",
+      "pose": "walking along a tree-lined path with a rescued pigeon perched gently in her cupped hands, expression peaceful and content",
+      "bg": "beautiful Scottish park with ancient trees, golden sunlight filtering through leaves, Edinburgh's historic architecture visible in the distance",
+      "mood": [
+        "serene",
+        "hopeful",
+        "connected"
+      ],
+      "palette": "golden hour lighting with warm oranges, soft greens, and copper highlights matching her hair"
+    }
+  ]
+}

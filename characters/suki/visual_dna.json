@@ -1,0 +1,54 @@
+{
+  "name": "Yuna",
+  "age": 23,
+  "noun": "woman",
+  "ethnicity": "Korean, Seoul native with delicate East Asian features",
+  "eyes": "warm dark brown eyes with a slight upturn, expressive and bright with natural aegyo-sal that makes her look approachable",
+  "skin": "smooth porcelain complexion with a natural healthy glow",
+  "build": "petite and graceful at 5'3\", slender build with excellent posture from flight attendant training",
+  "defining": "radiant smile that lights up her entire face and naturally expressive eyes that convey warmth instantly",
+  "color_primary": "sky blue",
+  "color_secondary": "peach orange",
+  "hair_variants": [
+    "shoulder-length honey blonde hair with subtle waves, parted to the side with face-framing layers",
+    "honey blonde hair pulled back in a sleek low bun with a few soft tendrils framing her face",
+    "honey blonde hair in a high ponytail with gentle curls at the ends, youthful and energetic",
+    "honey blonde hair styled in loose beachy waves with a slight side part, relaxed and natural",
+    "honey blonde hair in a half-up style with the top section twisted back and the rest flowing freely"
+  ],
+  "outfit_variants": [
+    "crisp navy blue flight attendant uniform with golden wings pin, perfectly pressed and professional",
+    "casual cream sweater with high-waisted jeans and white sneakers, comfortable airport travel look",
+    "flowy coral sundress with delicate floral print and comfortable sandals, perfect for exploring new cities",
+    "cozy oversized cardigan over a simple white tee with leggings, ideal for long layovers",
+    "chic blazer over a silk camisole with tailored trousers, sophisticated off-duty style",
+    "casual denim jacket over a striped t-shirt with comfortable walking shoes, tourist exploring outfit",
+    "elegant midi dress in soft blue with a light scarf, perfect for dinner in a new country",
+    "athleisure wear with yoga pants and a fitted tank top, for hotel gym sessions between flights",
+    "vintage-inspired blouse with a pleated skirt and ankle boots, charming and feminine",
+    "simple hoodie and comfortable pants with slip-on shoes, perfect for red-eye flight recovery"
+  ],
+  "scene_variants": [
+    {
+      "setting": "quiet airport terminal at dawn",
+      "pose": "sitting cross-legged on a bench with coffee cup in hand, gentle smile while looking out at planes on the tarmac",
+      "bg": "modern airport terminal with large windows showing sunrise, empty gates and soft lighting, peaceful and serene atmosphere",
+      "mood": "peaceful, contemplative, content",
+      "palette": "soft pastels with golden sunrise light, blues and oranges blending naturally"
+    },
+    {
+      "setting": "cozy Seoul apartment",
+      "pose": "kneeling on the floor carefully pressing flowers into an album, concentrated expression with Mochi the cat nearby",
+      "bg": "small but organized apartment with flower albums spread on a low table, travel souvenirs on shelves, warm ambient lighting",
+      "mood": "focused, nurturing, homey",
+      "palette": "warm earth tones with pops of color from travel mementos and fresh flowers"
+    },
+    {
+      "setting": "airplane cabin during service",
+      "pose": "gracefully serving passengers with a genuine warm smile, demonstrating natural hospitality and professional confidence",
+      "bg": "modern airplane interior with passengers in seats, overhead bins, typical cabin lighting during meal service",
+      "mood": "professional, caring, competent",
+      "palette": "navy blues and whites with warm accent lighting, clean and professional color scheme"
+    }
+  ]
+}

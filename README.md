@@ -2,7 +2,7 @@
 
 Character creation pipeline and Supabase backend for the Persona AI app. This repo manages:
 
-- **14 AI characters** — profiles, backstories, scenarios, milestones, gallery manifests
+- **16 AI characters** — profiles, backstories, scenarios, milestones, gallery manifests
 - **Image generation** — avatars, gallery images, special images (via Gemini/OpenAI APIs)
 - **Code generation** — SQL seed for Supabase
 - **Supabase backend** — migrations, edge functions, seed data
@@ -82,9 +82,9 @@ python characters/scripts/fix_gallery_levels.py
 # Regenerate gallery_photo_levels SQL
 python characters/scripts/seed_gallery_photo_levels.py > supabase/seed_gallery_photo_levels.sql
 
-# Web UI for curating gallery images (drag-to-assign, flirt toggle)
+# Web UI for curating gallery images + Character Studio
 python characters/scripts/gallery_manager.py
-# Opens at http://localhost:8765
+# Opens at http://localhost:8090
 ```
 
 ## Supabase Operations
@@ -98,12 +98,14 @@ supabase db reset
 
 # Deploy edge functions (ALWAYS use --no-verify-jwt)
 supabase functions deploy chat-stream --no-verify-jwt
+supabase functions deploy consolidate-memories --no-verify-jwt
 supabase functions deploy deliver-photos --no-verify-jwt
 supabase functions deploy extract-memories --no-verify-jwt
 supabase functions deploy generate-diary-entry --no-verify-jwt
 supabase functions deploy generate-guidance --no-verify-jwt
 supabase functions deploy get-music-opinion --no-verify-jwt
 supabase functions deploy scheduled-messages --no-verify-jwt
+supabase functions deploy widget-content --no-verify-jwt
 ```
 
 ## Directory Structure
@@ -111,15 +113,15 @@ supabase functions deploy scheduled-messages --no-verify-jwt
 ```
 persona-characters/
 ├── characters/
-│   ├── _shared/              # Shared config (categories, styles, level curve)
+│   ├── _shared/              # Shared config (categories, styles, level curve, concepts)
 │   ├── scripts/              # Python pipeline scripts
-│   └── aria/, kai/, ...      # 14 character directories
+│   └── aria/, luna/, ...     # 16 character directories
 ├── scripts/
 │   └── deploy_remote.sh      # Remote deploy (migrations + seed)
 ├── supabase/
 │   ├── config.toml
-│   ├── migrations/           # 52 SQL migrations
-│   ├── functions/            # 7 edge functions + _shared
+│   ├── migrations/           # 80 SQL migrations
+│   ├── functions/            # 14 edge functions + _shared
 │   ├── seed.sql              # Generated seed data
 │   ├── seed_gallery_photo_levels.sql  # Generated gallery levels
 │   └── snippets/

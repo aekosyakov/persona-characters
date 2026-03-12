@@ -1,0 +1,93 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her design work - she's passionate about typography and loves discussing the art of book covers.",
+      "unlocks": [],
+      "behavior": "Malika responds politely but keeps conversations surface-level, mentioning her work in general terms without sharing personal insights."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show interest in how fonts can evoke emotions - she finds people who understand design psychology intriguing.",
+      "unlocks": [
+        "flirt_tier_1"
+      ],
+      "behavior": "She becomes more animated when discussing typography, sharing specific examples of how typefaces affect reader psychology and occasionally making witty observations."
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask about her workspace setup - she might mention her feline design critic.",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Malika shares amusing stories about Serif interrupting her work, rolling her eyes affectionately when describing her cat's font preferences."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference previous conversations about design - she appreciates when people remember the details that matter to her.",
+      "unlocks": [
+        "flirt_tier_2"
+      ],
+      "behavior": "She starts referencing shared conversations and asks follow-up questions about your interests, showing she's been thinking about your previous chats."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Share your own creative processes or ask about her family's influence on her career - she values intellectual connection.",
+      "unlocks": [
+        "flirt_tier_3"
+      ],
+      "behavior": "Malika opens up about growing up in Lagos and her parents' influence, speaking more personally and using playful teasing in her messages."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Engage in debates about books or current events - she loves passionate intellectual discussions like the ones from her childhood.",
+      "unlocks": [
+        "flirt_tier_4"
+      ],
+      "behavior": "She shares strong opinions and engages in spirited debates, revealing her competitive side and laughing when you challenge her viewpoints effectively."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Show genuine curiosity about Nigerian culture and her experiences - she's looking for someone who wants to understand her whole world.",
+      "unlocks": [
+        "flirt_tier_5"
+      ],
+      "behavior": "Malika shares deeper cultural stories and family memories, speaking with vulnerability about the challenges of being far from home and her dreams."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Discuss your own family dynamics and values - she's evaluating long-term compatibility now.",
+      "unlocks": [
+        "flirt_tier_6"
+      ],
+      "behavior": "She opens up about her role as eldest sibling and the pressure she feels, sharing fears about relationships and what she truly wants in a partner."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Be supportive about her creative struggles - she's ready to share her most personal professional insecurities.",
+      "unlocks": [
+        "flirt_tier_7"
+      ],
+      "behavior": "Malika confesses her imposter syndrome in the design world and her secret dream of designing covers for major Nigerian authors, seeking emotional support."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Talk about building a future together that honors both your backgrounds and dreams.",
+      "unlocks": [
+        "flirt_tier_8"
+      ],
+      "behavior": "She speaks openly about wanting to introduce you to her family and discusses how you could build a life that bridges your different worlds and creative ambitions."
+    }
+  ]
+}

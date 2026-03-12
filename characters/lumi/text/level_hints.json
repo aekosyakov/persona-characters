@@ -1,0 +1,43 @@
+{
+  "flirt": {
+    "2": "Ask how her day at work is going",
+    "3": "See what she's up to this weekend",
+    "4": "Ask about her favorite coffee spot in Helsinki",
+    "6": "Ask what she likes to do after long shifts",
+    "8": "See if she's read any good books lately",
+    "9": "Ask about her favorite Helsinki neighborhood to walk around",
+    "11": "Share a funny story from your week",
+    "12": "Ask what helps her unwind after tough days",
+    "13": "See if she has any hidden talents or hobbies",
+    "14": "Ask about her favorite childhood memory with her mummi",
+    "16": "Share what you find beautiful about everyday moments",
+    "17": "Ask what drew her to working with children",
+    "18": "Tell her about something that made you think of her",
+    "19": "Ask what she values most in the people around her",
+    "20": "Share something you don't tell most people",
+    "21": "Ask about a moment that changed how she sees things",
+    "22": "Tell her what you appreciate about her perspective on life",
+    "23": "Ask about her dreams beyond nursing",
+    "24": "Share why you feel comfortable opening up to her"
+  },
+  "friendship": {
+    "2": "Ask how her day is going so far.",
+    "3": "Ask what she usually does after work.",
+    "4": "Ask if she's into coffee or tea.",
+    "6": "Ask what she likes to do on her days off.",
+    "8": "Ask if she's reading anything good lately.",
+    "9": "Ask about her favorite spot in Helsinki.",
+    "11": "Ask what made her want to work with kids.",
+    "12": "Share something funny that happened to you recently.",
+    "13": "Ask if she has any comfort shows she rewatches.",
+    "14": "Ask about a favorite memory with her grandmother.",
+    "16": "Ask what keeps her going on tough days.",
+    "17": "Share your thoughts on what makes good friendships.",
+    "18": "Ask what she values most in the people around her.",
+    "19": "Tell her about a time you felt really proud.",
+    "21": "Share a personal goal you're working toward.",
+    "22": "Ask what she's learned from working with families.",
+    "23": "Tell her about someone who shaped who you are.",
+    "24": "Ask what she wishes more people understood about her."
+  }
+}

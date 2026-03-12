@@ -55,54 +55,196 @@ SPECIAL_ROLES = [
     "event_music_access",
 ]
 
-# --- Deploy infrastructure ---
-_deploy_lock = threading.Lock()
-_deploy_state = {
-    "status": "idle",       # idle | running | done | error
-    "action": "",
-    "lines": [],
-    "started_at": 0,
-}
+# --- Supabase REST helpers ---
+def _supabase_headers():
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    return {
+        "apikey": key,
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+    }
+
+def _supabase_url():
+    return os.environ.get("SUPABASE_URL", "")
+
+def _supabase_query(sql_unused, method="GET", table="characters", select="*", filter_str=""):
+    """Query Supabase REST API. Returns list of rows or None on error."""
+    import urllib.request, urllib.error
+    url = f"{_supabase_url()}/rest/v1/{table}?select={select}"
+    if filter_str:
+        url += f"&{filter_str}"
+    req = urllib.request.Request(url, headers=_supabase_headers(), method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return json.loads(resp.read())
+    except Exception as e:
+        print(f"  Supabase query error: {e}")
+        return None
+
+def _supabase_update(table, data, filter_str):
+    """PATCH a row via Supabase REST API. Returns True on success."""
+    import urllib.request, urllib.error
+    url = f"{_supabase_url()}/rest/v1/{table}?{filter_str}"
+    body = json.dumps(data).encode()
+    req = urllib.request.Request(url, data=body, headers=_supabase_headers(), method="PATCH")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status in (200, 204)
+    except Exception as e:
+        print(f"  Supabase update error: {e}")
+        return False
+
+
+# --- Task queue infrastructure ---
+import queue as _queue_mod
+
+_task_queue = _queue_mod.Queue()
+_task_current = None       # Currently running task dict or None
+_task_history = []         # Completed tasks (most recent first)
+_task_lock = threading.Lock()
+_task_counter = 0
+_task_worker_started = False
+_task_cancel = False       # Set to True to cancel current + drain queue
+_task_proc = None          # Current subprocess.Popen object for killing
+
+
+def _tag_new_character(char_id):
+    """Add 'new' to profile.json categories and append to character_order.json."""
+    profile_path = CHARACTERS_DIR / char_id / "profile.json"
+    if profile_path.exists():
+        profile = json.loads(profile_path.read_text())
+        cats = profile.get("categories", [])
+        if "new" not in cats:
+            cats.append("new")
+            profile["categories"] = cats
+            profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+            print(f"  Tagged {char_id} with 'new' category")
+
+    order_path = CHARACTERS_DIR / "_shared" / "character_order.json"
+    if order_path.exists():
+        order = json.loads(order_path.read_text())
+        if char_id not in order:
+            order.append(char_id)
+            order_path.write_text(json.dumps(order, indent=2, ensure_ascii=False) + "\n")
+            print(f"  Added {char_id} to character_order.json")
 
 
 def _start_deploy(action, target_fn, args=()):
-    """Try to start a deploy. Returns (ok, message)."""
-    if not _deploy_lock.acquire(blocking=False):
-        return False, "A deploy is already running"
-    _deploy_state["status"] = "running"
-    _deploy_state["action"] = action
-    _deploy_state["lines"] = []
-    _deploy_state["started_at"] = time.time()
-    t = threading.Thread(target=_deploy_thread, args=(target_fn, args), daemon=True)
-    t.start()
-    return True, "Deploy started"
+    """Enqueue a task. Returns (ok, message). Starts worker if needed."""
+    global _task_counter, _task_worker_started
+    _task_counter += 1
+    task = {
+        "id": _task_counter,
+        "action": action,
+        "status": "queued",
+        "lines": [],
+        "started_at": 0,
+        "fn": target_fn,
+        "args": args,
+    }
+    _task_queue.put(task)
+    if not _task_worker_started:
+        _task_worker_started = True
+        t = threading.Thread(target=_task_worker, daemon=True)
+        t.start()
+    queued = _task_queue.qsize()
+    msg = f"Queued (#{task['id']})" + (f" — {queued} in queue" if queued > 1 else "")
+    return True, msg
 
 
-def _deploy_thread(target_fn, args):
-    try:
-        target_fn(*args)
-        _deploy_state["status"] = "done"
-    except Exception as exc:
-        _deploy_state["lines"].append(f"\n[ERROR] {exc}")
-        _deploy_state["status"] = "error"
-    finally:
-        _deploy_lock.release()
+def _task_worker():
+    """Worker thread: pulls tasks from queue and runs them sequentially."""
+    global _task_current, _task_cancel
+    while True:
+        task = _task_queue.get()
+        # If cancel is set, drain queue without running
+        if _task_cancel:
+            task["status"] = "cancelled"
+            task["lines"].append("[Cancelled]")
+            with _task_lock:
+                _task_history.insert(0, task)
+            _task_queue.task_done()
+            # Reset cancel flag when queue is empty
+            if _task_queue.empty():
+                _task_cancel = False
+            continue
+        with _task_lock:
+            _task_current = task
+        task["status"] = "running"
+        task["started_at"] = time.time()
+        try:
+            task["fn"](*task["args"])
+            task["status"] = "done"
+        except Exception as exc:
+            err_msg = str(exc)
+            if "Cancel" in err_msg:
+                task["status"] = "cancelled"
+                task["lines"].append("\n[Cancelled by user]")
+            else:
+                task["lines"].append(f"\n[ERROR] {exc}")
+                task["status"] = "error"
+        with _task_lock:
+            _task_current = None
+            _task_history.insert(0, task)
+            if len(_task_history) > 20:
+                _task_history.pop()
+        _task_queue.task_done()
+        # Reset cancel flag when queue is drained
+        if _task_cancel and _task_queue.empty():
+            _task_cancel = False
 
 
 def _deploy_emit(line):
-    _deploy_state["lines"].append(line)
+    """Emit a line to the currently running task."""
+    with _task_lock:
+        if _task_current:
+            _task_current["lines"].append(line)
+
+
+# Compat: _deploy_state as a dynamic view for existing polling code
+class _DeployStateView:
+    """Dynamic view that maps old polling API to the task queue."""
+    def __getitem__(self, key):
+        with _task_lock:
+            cur = _task_current
+        if key == "status":
+            if cur:
+                return "running"
+            return _task_history[0]["status"] if _task_history else "idle"
+        if key == "action":
+            if cur:
+                return cur["action"]
+            return _task_history[0]["action"] if _task_history else ""
+        if key == "lines":
+            if cur:
+                return cur["lines"]
+            return _task_history[0]["lines"] if _task_history else []
+        return None
+
+_deploy_state = _DeployStateView()
 
 
 def _run_subprocess(cmd, cwd=None):
     """Run a command, streaming stdout/stderr line-by-line into deploy state."""
+    global _task_proc
+    if _task_cancel:
+        raise RuntimeError("Cancelled")
     _deploy_emit(f"$ {' '.join(cmd)}\n")
     proc = subprocess.Popen(
         cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         cwd=cwd or str(PROJECT_ROOT), text=True,
     )
+    _task_proc = proc
     for line in proc.stdout:
         _deploy_emit(line)
+        if _task_cancel:
+            proc.terminate()
+            proc.wait()
+            _task_proc = None
+            raise RuntimeError("Cancelled by user")
     proc.wait()
+    _task_proc = None
     if proc.returncode != 0:
         _deploy_emit(f"\n[exit code {proc.returncode}]")
         raise RuntimeError(f"Command failed with exit code {proc.returncode}")
@@ -143,6 +285,35 @@ _CONCEPTS_DIR.mkdir(parents=True, exist_ok=True)
 # Also keep /tmp for images (large, disposable)
 _CONCEPTS_IMG_DIR = Path("/tmp/persona_concepts")
 _CONCEPTS_IMG_DIR.mkdir(exist_ok=True)
+
+
+def _load_persisted_concepts():
+    """Load all previously saved concept sessions from disk on startup."""
+    count = 0
+    for f in sorted(_CONCEPTS_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        sid = f.stem
+        if sid.startswith("."):
+            continue
+        try:
+            concepts = json.loads(f.read_text())
+            images = {}
+            for idx in range(len(concepts)):
+                img_path = _CONCEPTS_IMG_DIR / f"{sid}_{idx}.jpg"
+                if img_path.exists():
+                    images[idx] = str(img_path)
+            _concepts_store[sid] = {
+                "concepts": concepts,
+                "images": images,
+                "status": "done",
+            }
+            count += 1
+        except Exception:
+            pass
+    if count:
+        print(f"  Loaded {count} concept sessions from disk")
+
+
+_load_persisted_concepts()
 
 # Names that Claude Sonnet over-generates — force variety
 _OVERUSED_AI_NAMES = [
@@ -263,6 +434,42 @@ def _collect_used_favorites():
     return used
 
 
+def _pick_name_pool():
+    """Pick 20 random real names (10m + 10f) from diverse regions for Claude to choose from."""
+    names_path = CHARACTERS_DIR / "_shared" / "names_by_region.json"
+    if not names_path.exists():
+        return ""
+    all_names = json.loads(names_path.read_text())
+    _, banned = _collect_banned_names()
+    banned_lower = {n.lower() for n in banned}
+
+    # Pick from ~7 random regions to ensure diversity
+    regions = list(all_names.keys())
+    _random.shuffle(regions)
+    selected_regions = regions[:7]
+
+    male_pool, female_pool = [], []
+    for region in selected_regions:
+        data = all_names[region]
+        m = [n for n in data.get("male", []) if n.lower() not in banned_lower]
+        f = [n for n in data.get("female", []) if n.lower() not in banned_lower]
+        _random.shuffle(m)
+        _random.shuffle(f)
+        male_pool.extend(m[:3])
+        female_pool.extend(f[:3])
+
+    # Shuffle and trim
+    _random.shuffle(male_pool)
+    _random.shuffle(female_pool)
+    male_names = male_pool[:12]
+    female_names = female_pool[:12]
+
+    return (
+        f"MALE NAME OPTIONS (pick 5 from this list): {', '.join(male_names)}\n"
+        f"FEMALE NAME OPTIONS (pick 5 from this list): {', '.join(female_names)}"
+    )
+
+
 def _step1_generate_identities(client, theme=""):
     """Step 1: Generate 10 character identity seeds — who they are, how they look."""
     existing, existing_names = _collect_banned_names()
@@ -297,9 +504,16 @@ def _step1_generate_identities(client, theme=""):
     banned_occupations_str = ", ".join(existing_occupations[-40:]) if existing_occupations else "none"
     theme_str = f"\nTheme/vibe to explore: {theme}" if theme else ""
     variety_seed = _random.choice(_VARIETY_SEEDS)
+    name_pool = _pick_name_pool()
 
     prompt = f"""Generate 10 unique character identities for a companion chat app.
 Each needs a distinct personality, look, and vibe. Focus on WHO they are and HOW they look.
+
+CRITICAL: All 10 characters MUST be completely different from each other:
+- 10 DIFFERENT occupations (no two can share a job title or even similar field)
+- 10 DIFFERENT cities (no two in the same city)
+- 10 DIFFERENT looks (hair, build, style — visually distinguishable at a glance)
+- 10 DIFFERENT taglines (each one unique)
 
 Existing characters (DO NOT duplicate):
 {existing_str}
@@ -318,9 +532,10 @@ Previously generated occupations (also avoid): {banned_occupations_str}
 
 NAME RULES (CRITICAL):
 - NEVER use any name from the banned list. Zero exceptions.
-- Pick UNCOMMON but real names — not from an AI diversity brochure.
-- Good examples: Jude, Tessa, Marco, Nell, Bea, Dex, Kit, Wren, Tate, Ellis, Paloma, Javi, Gia, Quinn, Perry, Liv, Asa, Maren, Suki, Cleo, Rio, Jules, Teo, Alma, Petra
-- Think actual people you'd meet at a bar, a gym, a bookstore — not names from a UN pamphlet.
+- You MUST pick names from the provided pool below. These are real popular names from real regions.
+- Match the name to the character's ethnicity/region — a Korean character should have a Korean name, etc.
+- If a name doesn't fit any character, skip it — but use as many from the pool as possible.
+{name_pool}
 
 OCCUPATION RULES (CRITICAL):
 - NO marine/ocean/underwater jobs — NEVER AGAIN.
@@ -330,10 +545,18 @@ OCCUPATION RULES (CRITICAL):
 - At most 2-3 can have unusual/artistic jobs. The rest should be NORMAL people with interesting personalities.
 
 DIVERSITY RULES:
-- Mix genders (roughly balanced), diverse ethnicities, ages 22-32
-- Each character's LOOK must be visually distinct — vary hair color/style, build, fashion, defining features
-- NOT everyone should be conventionally attractive — include different body types, imperfect features
-- Real cities (mix major + smaller cities)
+- EXACTLY 5 female and 5 male characters. Not 4+6, not 6+4. Exactly 5 and 5.
+- Diverse ethnicities, ages 22-32
+- Everyone should be ATTRACTIVE in a Pixar way — cute, charming, appealing, but VISUALLY DISTINCT from each other
+- GLOBAL cities — at most 3-4 from the US, rest from Europe, Asia, Latin America, Australia, Africa. Examples: Melbourne, Seoul, Lisbon, Mexico City, Berlin, Cape Town, Tokyo, Buenos Aires, Amsterdam, Lagos
+
+VISUAL VARIETY IS CRITICAL — especially for female characters who tend to look alike in 3D art:
+- HAIR must vary drastically between characters: short pixie cut, long straight, tight curls, afro, box braids, shaved side, messy bun, bob with bangs, wavy red, sleek black, blonde pixie, etc. NO two characters should have similar hair.
+- FACE SHAPE variety: round face, angular jawline, heart-shaped, oval, square. Mix it up.
+- Different BUILDS: petite, tall/athletic, curvy, broad-shouldered, wiry/lean
+- Different VIBES: tomboy, elegant, goth-lite, sporty, boho, minimalist, preppy, streetwear
+- Different SKIN TONES across the full spectrum
+- Different EYE shapes and colors — not everyone has "big brown eyes"
 
 Return JSON array of 10 objects:
 - "name": first name only (UNIQUE, not banned)
@@ -347,9 +570,9 @@ Return JSON array of 10 objects:
 - "languages": array of languages
 - "occupation": specific job title (2-4 words)
 - "pet": {{"type": "cat", "name": "Fig"}} or null
-- "defining_feature": most iconic physical detail (glasses, tattoo, dimples, scar, freckles, gap teeth, etc.)
-- "hair": color, texture, style
-- "eyes": color and shape
+- "defining_feature": most iconic visual detail (glasses, tattoo sleeve, dimples, beauty mark, freckles, nose piercing, curly bangs, etc.). Must be ATTRACTIVE — no dental flaws, no scars, no blemishes.
+- "hair": SPECIFIC and UNIQUE — e.g. "platinum blonde pixie cut", "long jet-black box braids", "short copper curls", "dark brown shaved sides with top knot", "strawberry blonde waves to shoulders", "natural 4C afro". EVERY character must have distinctly different hair.
+- "eyes": color AND distinctive shape — e.g. "narrow green eyes", "big round hazel eyes", "hooded dark brown eyes", "upturned blue-gray eyes", "almond-shaped amber eyes"
 - "skin": skin tone
 - "build": specific body type (e.g. "tall and lean", "short and curvy", "stocky and muscular", "average height, slightly chubby", "petite", "broad-shouldered and athletic"). Be specific — this determines gallery photo consistency.
 - "style_vibe": fashion/aesthetic in 3-5 words
@@ -367,7 +590,28 @@ Return ONLY valid JSON array, no markdown."""
         temperature=1.0,
         messages=[{"role": "user", "content": prompt}],
     )
-    return _parse_llm_json(response.content[0].text)
+    identities = _parse_llm_json(response.content[0].text)
+
+    # Post-processing: dedup by occupation and city (LLM sometimes generates twins)
+    seen_occupations = set()
+    seen_cities = set()
+    seen_names = set()
+    deduped = []
+    for ident in identities:
+        occ = ident.get("occupation", "").lower().strip()
+        city = ident.get("current_city", "").lower().strip()
+        name = ident.get("name", "").lower().strip()
+        # Skip if we've seen same occupation OR same city OR same name
+        if occ in seen_occupations or city in seen_cities or name in seen_names:
+            print(f"    Dedup: skipping duplicate {ident.get('name')} ({ident.get('occupation')} in {ident.get('current_city')})")
+            continue
+        seen_occupations.add(occ)
+        seen_cities.add(city)
+        seen_names.add(name)
+        deduped.append(ident)
+    if len(deduped) < len(identities):
+        print(f"    Deduped: {len(identities)} → {len(deduped)} identities")
+    return deduped
 
 
 def _step2_generate_taste_profiles(client, identities):
@@ -450,10 +694,10 @@ Return ONLY valid JSON array, no markdown."""
     return _parse_llm_json(response.content[0].text)
 
 
-def _step3_build_portrait_prompt(identity, taste):
+def _step3_build_portrait_prompt(identity, taste, idx=0):
     """Step 3: Build a portrait prompt using the proven Nadia/Lena formula:
-    1 sentence identity + 1 vivid scene + 3 mood words.
-    NO clinical labels, NO 'Build:', NO 'DO NOT' — just storytelling."""
+    1 sentence identity + 1 vivid ROMANTIC scene + 3 mood words.
+    idx is used to ensure each of the 10 concepts gets a DIFFERENT scene."""
     ethnicity = identity.get("ethnicity", "")
     gender = identity.get("gender", "")
     age = identity.get("age", 25)
@@ -461,45 +705,106 @@ def _step3_build_portrait_prompt(identity, taste):
     eyes = identity.get("eyes", "")
     skin = identity.get("skin", "")
     defining = identity.get("defining_feature", "")
-    style_vibe = identity.get("style_vibe", "")
+    style_vibe = identity.get("style_vibe", "casual chic")
     city = identity.get("current_city", "")
 
-    # Build a vivid scene from interests/lifestyle (not occupation)
-    interests = taste.get("interests", [])
     favs = taste.get("favorites", {})
-    comfort_drink = favs.get("comfort_drink", "")
-    hobby = identity.get("hobby", "")
+    comfort_drink = favs.get("comfort_drink", "coffee")
+    is_male = "male" in gender.lower() or "man" in gender.lower() or "guy" in gender.lower()
 
-    # Pick scene elements from the character's life
-    scene_options = []
-    if comfort_drink and city:
-        scene_options.append(f"at a cozy café in {city}, {style_vibe} outfit, holding a {comfort_drink}, looking up with a warm grin")
-    if hobby:
-        scene_options.append(f"enjoying {hobby}, {style_vibe} outfit, completely absorbed and happy")
-    if interests:
-        scene_options.append(f"browsing a market stall related to {interests[0]}, {style_vibe} outfit, eyes lit up with excitement")
-    if city:
-        scene_options.append(f"walking through {city} at golden hour, {style_vibe} outfit, wind in hair, candid laugh")
-    # Fallback
-    if not scene_options:
-        scene_options.append(f"leaning on a railing at sunset, {style_vibe} outfit, warm relaxed smile")
+    # Filter out ugly/dental defining features — Gemini renders these badly
+    _bad_features = ("gap", "teeth", "tooth", "chipped", "crooked", "scar", "blemish", "acne", "mole")
+    if defining and any(w in defining.lower() for w in _bad_features):
+        defining = ""
 
-    scene = _random.choice(scene_options)
+    # 10 diverse scenes — flirty, attractive, dating-app energy. Each one should make you swipe right.
+    if is_male:
+        all_scenes = [
+            f"on a rooftop at golden hour, top two buttons of shirt undone, "
+            f"wind in hair, smoldering eye contact with a slow confident smile",
 
-    # 3 mood words
+            f"sitting across from you at a candlelit dinner, sleeves rolled up showing forearms, "
+            f"leaning forward, eyes locked on yours with an intense charming gaze",
+
+            f"lounging at home in a fitted white t-shirt, arm stretched along the back of the couch, "
+            f"bedroom eyes, lazy confident smile, warm lamplight",
+
+            f"in a warm kitchen, henley shirt with sleeves pushed up, "
+            f"tasting something from a wooden spoon, looking at you with a teasing grin",
+
+            f"post-workout, slightly sweaty in a tank top showing toned arms, "
+            f"towel around neck, looking at you with a breathless grin, golden hour light",
+
+            f"leaning in a doorframe, shirt slightly unbuttoned, "
+            f"arms crossed showing biceps, one eyebrow raised, playful smirk",
+
+            f"lying back on a couch, one hand behind head showing arm, "
+            f"looking up at you with warm inviting bedroom eyes, soft warm light",
+
+            f"at a rooftop bar at night, city lights behind, fitted dark shirt, "
+            f"holding a drink, giving you that 'come here' look with a half-smile",
+
+            f"walking on a beach at sunset, linen shirt open over chest, "
+            f"barefoot, turning to look at you with a magnetic carefree grin",
+
+            f"on a balcony at night, soft warm light, shirt sleeves rolled up, "
+            f"leaning on railing, looking at you like you're the only one who matters",
+        ]
+    else:
+        all_scenes = [
+            f"on a rooftop at golden hour, off-shoulder top, "
+            f"wind playing with hair, looking at you with sparkling flirty eyes",
+
+            f"sitting across from you at a candlelit dinner, low neckline dress, "
+            f"chin on hand, biting lower lip slightly, eyes locked on yours",
+
+            f"curled up on a window seat, oversized sweater slipping off one shoulder revealing collarbone, "
+            f"looking up at you with soft bedroom eyes and a coy smile",
+
+            f"in a sunlit apartment in a silk camisole, dancing barefoot, "
+            f"catching your eye mid-spin with a gorgeous laugh, hair flying",
+
+            f"at a beach at golden hour, sundress with thin straps, barefoot, "
+            f"wind pressing dress against curves, looking back at you over shoulder",
+
+            f"leaning against a wall in warm evening light, fitted dress, "
+            f"one hand playing with hair, giving you a slow knowing smile",
+
+            f"sitting on bed in morning light, oversized shirt and bare legs, "
+            f"coffee in hand, tousled hair, sleepy smile directed at you",
+
+            f"at a rooftop party at night, backless top, string lights glowing, "
+            f"turning to find you in the crowd with a radiant smile",
+
+            f"in a café, sundress, leaning forward on the table, "
+            f"elbows on surface, chin in hands, flirty eyes and a teasing smile",
+
+            f"on a balcony at night wrapped in a light shawl over bare shoulders, "
+            f"warm glow on skin, holding wine, looking at you with inviting eyes",
+        ]
+
+    scene = all_scenes[idx % len(all_scenes)]
+
+    # Mood words — hot, attractive, magnetic
     mood_options = [
-        "warm, candid, charming", "bright, adventurous, alive",
-        "cozy, golden, intimate", "vibrant, joyful, carefree",
-        "relaxed, genuine, inviting", "playful, radiant, effortless",
+        "sultry, magnetic, captivating",
+        "intimate, smoldering, irresistible",
+        "flirty, radiant, breathtaking",
+        "seductive, warm, gorgeous",
+        "playful, hot, inviting",
+        "tender, alluring, enchanting",
+        "smoldering, luminous, mesmerizing",
+        "confident, sensual, effortless",
+        "warm, dreamy, magnetic",
+        "glowing, intimate, spellbinding",
     ]
-    mood = _random.choice(mood_options)
+    mood = mood_options[idx % len(mood_options)]
 
     # Identity: one compact sentence (same format as Nadia/Lena)
     defining_str = f", {defining}" if defining else ""
     identity_str = f"A {age}-year-old {ethnicity} {gender} with {hair}, {eyes}, {skin}{defining_str}"
 
     # Add accent color as a color palette hint for the whole image
-    accent = taste.get("accent_color", "")
     color_name = identity.get("color_primary", "")
     color_hint = f" Color palette: {color_name} tones." if color_name else ""
 
@@ -522,7 +827,7 @@ def _generate_concepts(theme=""):
     # Merge: identity + taste → full concept
     taste_by_name = {t["name"]: t for t in taste_profiles if "name" in t}
     merged = []
-    for identity in identities:
+    for i, identity in enumerate(identities):
         name = identity.get("name", "")
         taste = taste_by_name.get(name, {})
 
@@ -543,8 +848,8 @@ def _generate_concepts(theme=""):
         concept["comfort_food"] = favs.get("comfort_food", "")
         concept["comfort_drink"] = favs.get("comfort_drink", "")
 
-        # Build rich portrait prompt (Step 3)
-        concept["visual"] = _step3_build_portrait_prompt(identity, taste)
+        # Build rich portrait prompt (Step 3) — idx ensures each gets a DIFFERENT scene
+        concept["visual"] = _step3_build_portrait_prompt(identity, taste, idx=i)
 
         merged.append(concept)
 
@@ -558,29 +863,43 @@ def _generate_concept_portrait(session_id, idx, visual_desc, name):
         from google import genai
         from google.genai import types as genai_types
 
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if not api_key:
+        keys = [v for k in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]
+                if (v := os.environ.get(k))]
+        if not keys:
             return
 
         style_path = CHARACTERS_DIR / "_shared" / "style_directive.json"
         style = json.loads(style_path.read_text())["style_short"] if style_path.exists() else "Pixar-style 3D render"
 
-        # Use the EXACT same format as Nadia/Lena gallery prompts that produce beautiful results
+        # Hot romantic portrait — Instagram-model-meets-Pixar energy
         prompt = (
             f"{visual_desc} "
-            f"{style}, upper body focus, "
-            f"soft bokeh background, warm appealing lighting, 1:1 square composition."
+            f"{style}, romantic attractive portrait like a stunning dating app photo, "
+            f"upper body focus, soft bokeh background, dramatic cinematic lighting like a Disney movie scene, "
+            f"gorgeous face, perfect features, model-quality beauty, "
+            f"clean flawless skin, no scars, no scratches, no wounds, no blemishes, "
+            f"correct anatomy: exactly 2 arms, 2 hands with 5 fingers each, "
+            f"stylized animated character NOT photorealistic, 1:1 square composition."
         )
 
-        client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model="gemini-3-pro-image-preview",
-            contents=[prompt],
-            config=genai_types.GenerateContentConfig(
-                response_modalities=["IMAGE"],
-                image_config=genai_types.ImageConfig(aspect_ratio="1:1"),
-            ),
-        )
+        import time as _time
+        for key_i, api_key in enumerate(keys):
+            try:
+                client = genai.Client(api_key=api_key)
+                response = client.models.generate_content(
+                    model="gemini-3-pro-image-preview",
+                    contents=[prompt],
+                    config=genai_types.GenerateContentConfig(
+                        response_modalities=["IMAGE"],
+                        image_config=genai_types.ImageConfig(aspect_ratio="1:1"),
+                    ),
+                )
+                break
+            except Exception as e:
+                if ("429" in str(e) or "RESOURCE_EXHAUSTED" in str(e)) and key_i < len(keys) - 1:
+                    print(f"  Concept portrait {idx} key#{key_i+1} rate limited, trying next...")
+                    continue
+                raise
 
         for part in response.candidates[0].content.parts:
             if part.inline_data is not None:
@@ -790,26 +1109,52 @@ def character_status(char_id):
     gallery_dir = img_dir / "gallery"
     gallery_count = len(list(gallery_dir.glob("*.jpg"))) if gallery_dir.exists() else 0
 
-    # Gallery manifest image count
+    # Gallery manifest
     manifest_count = 0
+    manifest_entries = []
     manifest_path = d / "gallery_manifest.json"
     if manifest_path.exists():
         m = json.loads(manifest_path.read_text())
-        manifest_count = len(m.get("images", []))
+        manifest_entries = m.get("images", [])
+        manifest_count = len(manifest_entries)
+
+    # Check which gallery images actually exist on disk
+    for entry in manifest_entries:
+        entry["has_image"] = (gallery_dir / f"{entry['id']}.jpg").exists() if gallery_dir.exists() else False
+
+    # Avatar source info
+    has_avatar = (img_dir / "special" / "avatar.jpg").exists()
+    avatar_source = None
+    if has_avatar:
+        # Check if avatar was sourced from a gallery image
+        special_dir = img_dir / "special"
+        if (special_dir / "avatar_source.txt").exists():
+            avatar_source = (special_dir / "avatar_source.txt").read_text().strip()
 
     # Profile info
     profile = {}
     if (d / "profile.json").exists():
         profile = json.loads((d / "profile.json").read_text())
 
+    # Accent color from taste_profile
+    accent_color = None
+    tp_path = d / "taste_profile.json"
+    if tp_path.exists():
+        tp = json.loads(tp_path.read_text())
+        accent_color = tp.get("accent_color")
+
     return {
         "id": char_id,
         "name": profile.get("name", char_id.title()),
         "color": profile.get("colors", {}).get("primary", "#7C3AED"),
+        "accent_color": accent_color,
+        "categories": profile.get("categories", []),
         "files": files,
         "avatar_candidates": avatar_candidates,
         "gallery_count": gallery_count,
         "manifest_count": manifest_count,
+        "manifest_entries": manifest_entries,
+        "has_avatar": has_avatar,
         "profile": profile,
     }
 
@@ -984,8 +1329,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <h1>Gallery Manager</h1>
   <span class="subtitle">Drag to reorder &middot; Click actions to delete or assign special roles</span>
   <div class="nav-links">
-    <a class="nav-link active" href="/">Gallery</a>
     <a class="nav-link" href="/studio">Studio</a>
+    <a class="nav-link active" href="/">Gallery</a>
     <a class="nav-link" href="/texts">Texts</a>
     <a class="nav-link" href="/deploy">Deploy</a>
   </div>
@@ -1133,41 +1478,41 @@ function renderGallery() {
     </div>
   </div>`;
 
-  // Special images section
-  html += `<div class="special-section"><div class="special-header">Special Images</div><div class="special-grid">`;
-  const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary', 'event_secret_unlock', 'event_music_access'];
-  for (const role of roles) {
-    const hasImg = char.specials[role];
-    const label = role.replace(/_/g, ' ');
-    html += `<div class="special-card" ondragover="onSpecialDragOver(event)" ondragleave="onSpecialDragLeave(event)" ondrop="onSpecialDrop(event, '${role}')">`;
-    if (hasImg) {
-      const spSrc = `/special/${currentChar}/${role}.jpg?t=${Date.now()}`;
-      html += `<img src="${spSrc}" onerror="this.replaceWith(createEmpty())" style="cursor:pointer" onclick="openLightboxSrc('${spSrc}', '${role}')">`;
-      html += `<button class="btn-clear" onclick="clearSpecial('${role}')">Remove</button>`;
-    } else {
-      html += `<div class="empty">Drop or assign</div>`;
-    }
-    html += `<div class="role-name">${label}</div></div>`;
-  }
-  html += `</div></div>`;
+  // Special images section (commented out — not used on client currently)
+  // html += `<div class="special-section"><div class="special-header">Special Images</div><div class="special-grid">`;
+  // const roles = ['paywall_sad', 'level_up_happy', 'event_diary_unlock', 'event_memory_unlock', 'event_anniversary', 'event_secret_unlock', 'event_music_access'];
+  // for (const role of roles) {
+  //   const hasImg = char.specials[role];
+  //   const label = role.replace(/_/g, ' ');
+  //   html += `<div class="special-card" ondragover="onSpecialDragOver(event)" ondragleave="onSpecialDragLeave(event)" ondrop="onSpecialDrop(event, '${role}')">`;
+  //   if (hasImg) {
+  //     const spSrc = `/special/${currentChar}/${role}.jpg?t=${Date.now()}`;
+  //     html += `<img src="${spSrc}" onerror="this.replaceWith(createEmpty())" style="cursor:pointer" onclick="openLightboxSrc('${spSrc}', '${role}')">`;
+  //     html += `<button class="btn-clear" onclick="clearSpecial('${role}')">Remove</button>`;
+  //   } else {
+  //     html += `<div class="empty">Drop or assign</div>`;
+  //   }
+  //   html += `<div class="role-name">${label}</div></div>`;
+  // }
+  // html += `</div></div>`;
 
-  // Category images section (global)
-  if (categories.length > 0) {
-    html += `<div class="category-section"><div class="category-header">Category Images <span class="badge">Global</span></div><div class="category-grid">`;
-    for (const cat of categories) {
-      const grad = cat.tile_gradient || ['#333', '#555'];
-      html += `<div class="category-card" ondragover="onCategoryDragOver(event)" ondragleave="onCategoryDragLeave(event)" ondrop="onCategoryDrop(event, '${cat.id}')">`;
-      if (cat.has_image) {
-        const catSrc = `/category-image/${cat.id}.jpg?t=${Date.now()}`;
-        html += `<img src="${catSrc}" style="cursor:pointer" onclick="openLightboxSrc('${catSrc}', '${cat.label}')">`;
-        html += `<button class="btn-clear" onclick="clearCategoryImage('${cat.id}')">Remove</button>`;
-      } else {
-        html += `<div class="cat-preview" style="background: linear-gradient(135deg, ${grad[0]}, ${grad[1]})">${cat.label}</div>`;
-      }
-      html += `<div class="cat-label">${cat.label}</div></div>`;
-    }
-    html += `</div></div>`;
-  }
+  // Category images section (commented out — not used on client currently)
+  // if (categories.length > 0) {
+  //   html += `<div class="category-section"><div class="category-header">Category Images <span class="badge">Global</span></div><div class="category-grid">`;
+  //   for (const cat of categories) {
+  //     const grad = cat.tile_gradient || ['#333', '#555'];
+  //     html += `<div class="category-card" ondragover="onCategoryDragOver(event)" ondragleave="onCategoryDragLeave(event)" ondrop="onCategoryDrop(event, '${cat.id}')">`;
+  //     if (cat.has_image) {
+  //       const catSrc = `/category-image/${cat.id}.jpg?t=${Date.now()}`;
+  //       html += `<img src="${catSrc}" style="cursor:pointer" onclick="openLightboxSrc('${catSrc}', '${cat.label}')">`;
+  //       html += `<button class="btn-clear" onclick="clearCategoryImage('${cat.id}')">Remove</button>`;
+  //     } else {
+  //       html += `<div class="cat-preview" style="background: linear-gradient(135deg, ${grad[0]}, ${grad[1]})">${cat.label}</div>`;
+  //     }
+  //     html += `<div class="cat-label">${cat.label}</div></div>`;
+  //   }
+  //   html += `</div></div>`;
+  // }
 
   // Detect flat vs legacy manifest format
   const isFlat = Array.isArray(manifest.images);
@@ -1178,6 +1523,7 @@ function renderGallery() {
     // Flat gallery: single list of images
     html += `<div class="path-tabs" style="--char-color: ${charColor}">`;
     html += `<button class="path-tab active" style="--char-color: ${charColor}">Images<span class="tab-count">${allImages.length}</span></button>`;
+    html += `<button class="path-tab" onclick="cleanGaps()" title="Remove manifest entries that have no image file">Clean gaps</button>`;
     html += `</div>`;
 
     html += `<div class="tier-section">`;
@@ -1364,6 +1710,25 @@ async function clearCategoryImage(categoryId) {
     if (cat) cat.has_image = false;
     renderGallery();
   }
+}
+
+async function cleanGaps() {
+  const manifest = manifests[currentChar];
+  if (!manifest || !Array.isArray(manifest.images)) return;
+  const before = manifest.images.length;
+  const keep = [];
+  for (const img of manifest.images) {
+    try {
+      const r = await fetch(`/gallery/${currentChar}/${img.id}.jpg`, {method: 'HEAD'});
+      if (r.ok) keep.push(img);
+    } catch (e) { /* skip */ }
+  }
+  const removed = before - keep.length;
+  if (removed === 0) { alert('No gaps found'); return; }
+  manifest.images = keep;
+  markDirty();
+  renderGallery();
+  alert(`Removed ${removed} entries without images`);
 }
 
 function deleteImage(path, tier, idx) {
@@ -1841,6 +2206,7 @@ HTML_TEXTS_PAGE = r"""<!DOCTYPE html>
   <h1>Texts & Prompts</h1>
   <span class="subtitle">Generated prompts, scenarios, milestones, and hints</span>
   <div class="nav-links">
+    <a class="nav-link" href="/studio">Studio</a>
     <a class="nav-link" href="/">Gallery</a>
     <a class="nav-link active" href="/texts">Texts</a>
     <a class="nav-link" href="/deploy">Deploy</a>
@@ -2152,12 +2518,21 @@ HTML_STUDIO_PAGE = r"""<!DOCTYPE html>
   .file-row .missing { color: #666; font-style: italic; }
   .file-row .action-btn { font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid #444; background: transparent; color: #888; cursor: pointer; }
   .file-row .action-btn:hover { border-color: #A78BFA; color: #A78BFA; }
+  .gallery-entries-list { display: flex; flex-direction: column; gap: 8px; }
+  .gallery-entry { display: flex; align-items: start; gap: 10px; padding: 8px; border-radius: 8px; background: #0d0d14; border: 1px solid #222; }
+  .gallery-entry:hover { border-color: #333; }
+  .gallery-entry .entry-alt { font-family: inherit; line-height: 1.4; }
+  .gallery-entry .entry-alt:focus { border-color: #A78BFA; outline: none; }
 
   .step-grid { display: flex; flex-wrap: wrap; gap: 8px; }
   .step-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid #333; background: #1a1a2e; color: #ccc; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.15s; }
   .step-btn:hover { border-color: #A78BFA; color: #A78BFA; }
   .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .step-btn.running { border-color: #60a5fa; color: #60a5fa; animation: pulse 1.5s infinite; }
+  .step-btn.done { border-color: #166534; color: #22c55e; background: #0a1f0d; }
+  .step-btn.done:hover { border-color: #22c55e; }
+  .step-btn.locked { border-color: #222; color: #444; background: #0d0d14; cursor: not-allowed; opacity: 0.5; }
+  .step-btn.locked:hover { border-color: #222; color: #444; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
 
   .avatar-grid { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
@@ -2206,8 +2581,8 @@ HTML_STUDIO_PAGE = r"""<!DOCTYPE html>
   <h1>Character Studio</h1>
   <span class="subtitle">Create, manage, and deploy characters</span>
   <div class="nav-links">
-    <a class="nav-link" href="/">Gallery</a>
     <a class="nav-link active" href="/studio">Studio</a>
+    <a class="nav-link" href="/">Gallery</a>
     <a class="nav-link" href="/texts">Texts</a>
     <a class="nav-link" href="/deploy">Deploy</a>
   </div>
@@ -2217,13 +2592,7 @@ HTML_STUDIO_PAGE = r"""<!DOCTYPE html>
   <div class="sidebar" id="sidebar">
     <div class="create-btn" onclick="showCreateForm()">+ Create New</div>
   </div>
-  <div class="main-panel" id="mainPanel">
-    <div class="empty-state">
-      <h2>Character Studio</h2>
-      <p>Select a character or create a new one</p>
-      <button class="btn btn-green" style="margin-top:20px;font-size:15px;padding:12px 32px;" onclick="showCreateForm()">+ Create New</button>
-    </div>
-  </div>
+  <div class="main-panel" id="mainPanel"></div>
 </div>
 
 <div class="modal-overlay" id="editorModal">
@@ -2251,24 +2620,55 @@ let currentStatus = null;
 let polling = null;
 let lineCursor = 0;
 let editorFile = null;
+let publishStatuses = {};  // {charId: true/false/null}
 
 async function init() {
   const resp = await fetch('/api/studio/characters');
   characters = await resp.json();
   renderSidebar();
+  showCreateForm();
+  fetchAllPublishStatuses();
+}
+
+async function fetchAllPublishStatuses() {
+  try {
+    const resp = await fetch('/api/studio/publish-statuses');
+    const data = await resp.json();
+    publishStatuses = data;
+    renderSidebar();
+  } catch (e) {}
+}
+
+function charReadiness(c) {
+  const f = c.files || {};
+  const checks = [
+    f['profile.json'] && f['backstory.txt'] && f['scenarios.json'] && f['visual_dna.json'],  // Profile
+    f['text/level_hints.json'],                                                                 // Level Hints
+    f['v2_data.json'] && f['system_prompt.txt'],                                               // V2 Data
+    f['text/secrets.json'],                                                                     // Secrets
+    f['images/reference.png'],                                                                  // Reference
+    (c.manifest_count || 0) > 3,                                                               // Gallery Entries
+    (c.gallery_count || 0) > 1,                                                                // Gallery Images
+  ];
+  return {done: checks.filter(Boolean).length, total: checks.length};
 }
 
 function renderSidebar() {
   const sb = document.getElementById('sidebar');
   let html = '<div class="create-btn" onclick="showCreateForm()">+ Create New</div>';
   for (const c of characters) {
-    const fileCount = Object.values(c.files || {}).filter(Boolean).length;
-    const totalFiles = Object.keys(c.files || {}).length;
+    const r = charReadiness(c);
+    const pct = Math.round(r.done / r.total * 100);
     const active = currentChar === c.id ? 'active' : '';
+    const label = pct === 100 ? '<span style="color:#22c55e">Ready</span>' : `${pct}%`;
+    const pub = publishStatuses[c.id];
+    const pubDot = pub === true ? '<span title="Published" style="color:#22c55e;font-size:8px;margin-left:4px;">&#9679;</span>'
+                  : pub === false ? '<span title="Unpublished" style="color:#ef4444;font-size:8px;margin-left:4px;">&#9679;</span>'
+                  : '';
     html += `<div class="char-item ${active}" style="--c:${c.color}" onclick="selectChar('${c.id}')">
       <span class="dot"></span>
-      ${c.name}
-      <span class="status-icons">${fileCount}/${totalFiles}</span>
+      ${c.name}${pubDot}
+      <span class="status-icons">${label}</span>
     </div>`;
   }
   sb.innerHTML = html;
@@ -2284,11 +2684,13 @@ function showCreateForm() {
   mp.innerHTML = `
     <div class="section">
       <h2>Explore Ideas</h2>
-      <div class="desc">Generate 10 character concepts with portraits. Click one to use it.</div>
-      <div class="form-row"><label>Theme</label><input id="ideaTheme" placeholder="optional: dark & mysterious, sunshine & warmth, nerdy, artsy..."></div>
-      <div style="margin-top:8px;">
+      <div class="desc">Generate 10 character concepts with portraits, or load a previous session.</div>
+      <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;">
+        <div class="form-row" style="flex:1;min-width:200px;margin:0;"><label>Theme</label><input id="ideaTheme" placeholder="optional: dark & mysterious, sunshine & warmth, nerdy, artsy..."></div>
         <button class="btn btn-primary" id="btnIdeas" onclick="generateIdeas()">Generate 10 Variations</button>
+        <button class="btn btn-secondary" onclick="showConceptHistory()">History</button>
       </div>
+      <div id="conceptHistory" style="display:none;margin-top:12px;"></div>
       <div id="conceptsGrid" style="margin-top:16px;"></div>
     </div>
     <div class="section">
@@ -2353,18 +2755,23 @@ async function generateIdeas() {
 function renderConceptCards(concepts, images) {
   const grid = document.getElementById('conceptsGrid');
   if (!grid) return;
-  let html = '<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:12px;">';
+  let html = `<div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
+    <button class="btn btn-green" id="btnBatchCreate" disabled onclick="batchCreateSelected()">Select cards to batch create</button>
+    <span style="font-size:12px;color:#666;">Click checkbox to select, edit fields inline</span>
+  </div>`;
+  html += '<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:12px;">';
   concepts.forEach((c, i) => {
     const imgSrc = images[i]
       ? `/concept-image/${conceptsSessionId}_${i}.jpg?t=${Date.now()}`
       : null;
     const imgHtml = imgSrc
-      ? `<img src="${imgSrc}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px 8px 0 0;">`
-      : `<div style="width:100%;aspect-ratio:1;background:#1a1a2e;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;color:#444;font-size:12px;">Generating portrait...</div>`;
+      ? `<img src="${imgSrc}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px 8px 0 0;">`
+      : `<div style="width:100%;aspect-ratio:3/4;background:#1a1a2e;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;color:#444;font-size:12px;">Generating portrait...</div>`;
     const accentColor = c.accent_color || c.color_hex || '#A78BFA';
     const colorDot = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${accentColor};margin-right:6px;vertical-align:middle;"></span>`;
     const petStr = c.pet ? `${c.pet.type} "${c.pet.name}"` : 'no pet';
     const buildStr = c.build || '';
+    const isSelected = selectedConcepts.has(i);
 
     // Interest chips with palette colors
     const interests = c.interests || [];
@@ -2379,16 +2786,32 @@ function renderConceptCards(concepts, images) {
     const showsStr = (c.shows || []).join(', ');
     const bookStr = c.book || '';
     const bioShort = c.bio_short || '';
+    const escapeName = (c.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const escapeConcept = (c.concept || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
     html += `
-      <div style="background:#111118;border:1px solid #2a2a3e;border-radius:8px;cursor:pointer;transition:all 0.2s;overflow:hidden;" onclick="pickConcept(${i})" onmouseenter="this.style.borderColor='${accentColor}'" onmouseleave="this.style.borderColor='#2a2a3e'">
-        ${imgHtml}
+      <div id="concept-card-${i}" style="background:#111118;border:2px solid ${isSelected ? '#22c55e' : '#2a2a3e'};border-radius:8px;transition:all 0.2s;overflow:hidden;position:relative;">
+        <div style="position:relative;">
+          ${imgHtml}
+          <label style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.7);border-radius:6px;padding:4px 8px;cursor:pointer;display:flex;align-items:center;gap:6px;" onclick="event.stopPropagation()">
+            <input type="checkbox" id="concept-cb-${i}" ${isSelected ? 'checked' : ''} onchange="toggleConceptSelect(${i}, event)" style="cursor:pointer;width:16px;height:16px;accent-color:#22c55e;">
+            <span style="font-size:11px;color:#ccc;">Select</span>
+          </label>
+          <button style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.7);border:1px solid #444;border-radius:6px;padding:4px 10px;cursor:pointer;color:#A78BFA;font-size:11px;" onclick="pickConcept(${i})">Use this</button>
+        </div>
         <div style="padding:12px;">
-          <div style="font-weight:600;font-size:14px;margin-bottom:2px;">${colorDot}${c.name}, ${c.age}</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            ${colorDot}
+            <input value="${escapeName}" onchange="conceptFieldChanged(${i},'name',this.value)"
+              style="background:transparent;border:1px solid transparent;border-radius:4px;color:#fff;font-weight:600;font-size:14px;padding:2px 4px;width:100px;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='#444'" onblur="this.style.borderColor='transparent'">
+            <span style="color:#888;font-size:14px;">, ${c.age}</span>
+          </div>
           <div style="font-size:11px;color:${accentColor};margin-bottom:4px;">${c.occupation || ''} &middot; ${c.current_city || ''}</div>
-          <div style="font-size:12px;color:#888;margin-bottom:6px;font-style:italic;">"${c.tagline}"</div>
-          ${bioShort ? `<div style="font-size:11px;color:#999;margin-bottom:6px;line-height:1.4;">${bioShort}</div>` : ''}
-          ${chipsHtml ? `<div style="margin-bottom:6px;line-height:1.8;">${chipsHtml}</div>` : ''}
+          <textarea onchange="conceptFieldChanged(${i},'concept',this.value)"
+            style="width:100%;background:#0a0a14;border:1px solid #222;border-radius:4px;color:#999;font-size:11px;padding:4px 6px;resize:vertical;min-height:40px;line-height:1.4;font-family:inherit;"
+            onfocus="this.style.borderColor='#444'" onblur="this.style.borderColor='#222'">${c.concept || c.bio_short || ''}</textarea>
+          ${chipsHtml ? `<div style="margin:4px 0 6px;line-height:1.8;">${chipsHtml}</div>` : ''}
           ${musicStr ? `<div style="font-size:10px;color:#777;margin-bottom:2px;">🎵 ${musicStr}</div>` : ''}
           ${showsStr ? `<div style="font-size:10px;color:#777;margin-bottom:2px;">🎬 ${showsStr}</div>` : ''}
           ${bookStr ? `<div style="font-size:10px;color:#777;margin-bottom:2px;">📚 ${bookStr}</div>` : ''}
@@ -2465,6 +2888,43 @@ async function pollConceptImages() {
 }
 
 let selectedConceptData = null;
+let selectedConceptIdx = null;
+let selectedConcepts = new Set();  // indices of selected cards for batch create
+
+function toggleConceptSelect(idx, ev) {
+  ev.stopPropagation();
+  if (selectedConcepts.has(idx)) {
+    selectedConcepts.delete(idx);
+  } else {
+    selectedConcepts.add(idx);
+  }
+  // Update card border + checkbox visual
+  const card = document.getElementById('concept-card-' + idx);
+  const cb = document.getElementById('concept-cb-' + idx);
+  if (card) card.style.borderColor = selectedConcepts.has(idx) ? '#22c55e' : '#2a2a3e';
+  if (cb) cb.checked = selectedConcepts.has(idx);
+  updateBatchBtn();
+}
+
+function updateBatchBtn() {
+  const btn = document.getElementById('btnBatchCreate');
+  if (btn) {
+    btn.textContent = selectedConcepts.size > 0
+      ? `Create ${selectedConcepts.size} Selected Characters`
+      : 'Select cards to batch create';
+    btn.disabled = selectedConcepts.size === 0;
+  }
+}
+
+function conceptFieldChanged(idx, field, value) {
+  // Update in-memory concept data and save to backend
+  if (!conceptsSessionId) return;
+  fetch('/api/studio/update-concept', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({session_id: conceptsSessionId, index: idx, field, value}),
+  });
+}
 
 async function pickConcept(idx) {
   if (!conceptsSessionId) return;
@@ -2473,6 +2933,7 @@ async function pickConcept(idx) {
   const c = data.concepts[idx];
   if (!c) return;
   selectedConceptData = c;
+  selectedConceptIdx = idx;
   document.getElementById('newName').value = c.name;
   document.getElementById('newConcept').value = c.concept;
   document.getElementById('newName').style.borderColor = '#22c55e';
@@ -2485,6 +2946,51 @@ async function pickConcept(idx) {
   document.getElementById('newName').scrollIntoView({behavior:'smooth', block:'center'});
 }
 
+async function batchCreateSelected() {
+  if (selectedConcepts.size === 0) return;
+  const btn = document.getElementById('btnBatchCreate');
+  btn.disabled = true;
+  btn.textContent = 'Queuing...';
+
+  const resp = await fetch(`/api/studio/concepts/${conceptsSessionId}`);
+  const data = await resp.json();
+  const concepts = data.concepts || [];
+
+  let queued = 0;
+  for (const idx of [...selectedConcepts].sort()) {
+    const c = concepts[idx];
+    if (!c) continue;
+    const portraitFile = `${conceptsSessionId}_${idx}.jpg`;
+    const phases = 'validate,v2data,codegen';
+    try {
+      await fetch('/api/studio/create', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name: c.name, concept: c.concept, phases, portraitFile}),
+      });
+      queued++;
+    } catch (e) {}
+  }
+
+  toast(`Queued ${queued} characters for creation`);
+  btn.textContent = `${queued} queued — processing...`;
+
+  // Start polling console for progress
+  document.getElementById('createConsoleSection').style.display = 'block';
+  document.getElementById('createConsole').textContent = '';
+  lineCursor = 0;
+  startPolling('createBadge', 'createConsole', async () => {
+    const resp2 = await fetch('/api/studio/characters');
+    characters = await resp2.json();
+    fetchAllPublishStatuses();
+    renderSidebar();
+    btn.disabled = false;
+    btn.textContent = 'Done!';
+    selectedConcepts.clear();
+    toast('All characters created!');
+  });
+}
+
 async function createCharacter(skipAvatars = false) {
   const name = document.getElementById('newName').value.trim();
   const concept = document.getElementById('newConcept').value.trim();
@@ -2494,11 +3000,17 @@ async function createCharacter(skipAvatars = false) {
   document.getElementById('createConsoleSection').style.display = 'block';
   document.getElementById('createConsole').textContent = '';
 
-  const phases = skipAvatars ? 'validate,v2data,codegen' : 'all';
+  // If we have a concept portrait, skip avatar generation (portrait = reference)
+  const portraitFile = (selectedConceptIdx !== null && conceptsSessionId)
+    ? `${conceptsSessionId}_${selectedConceptIdx}.jpg`
+    : null;
+  const phases = skipAvatars ? 'validate,v2data,codegen'
+    : portraitFile ? 'validate,v2data,codegen'  // skip avatars — concept portrait is the reference
+    : 'all';
   const resp = await fetch('/api/studio/create', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({name, concept, phases}),
+    body: JSON.stringify({name, concept, phases, portraitFile}),
   });
   const result = await resp.json();
   if (!result.ok) { toast(result.error, true); return; }
@@ -2512,6 +3024,54 @@ async function createCharacter(skipAvatars = false) {
     const charId = name.toLowerCase().replace(/\s+/g, '_');
     selectChar(charId);
   });
+}
+
+async function showConceptHistory() {
+  const div = document.getElementById('conceptHistory');
+  if (div.style.display !== 'none') { div.style.display = 'none'; return; }
+  div.style.display = 'block';
+  div.innerHTML = '<div style="color:#666;padding:8px;">Loading...</div>';
+  try {
+    const resp = await fetch('/api/studio/concept-sessions');
+    const sessions = await resp.json();
+    if (sessions.length === 0) {
+      div.innerHTML = '<div style="color:#666;padding:8px;">No previous sessions found.</div>';
+      return;
+    }
+    let html = '<div style="display:flex;flex-direction:column;gap:4px;">';
+    for (const s of sessions) {
+      const date = new Date(s.timestamp * 1000);
+      const dateStr = date.toLocaleDateString('en-US', {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+      const names = s.names.join(', ') + (s.count > 5 ? '...' : '');
+      const isCurrent = conceptsSessionId === s.id;
+      const activeStyle = isCurrent ? 'border-color:#A78BFA;background:#1a1a2e;' : '';
+      html += `<div onclick="loadConceptSession('${s.id}')" style="padding:8px 12px;border:1px solid #222;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:border-color 0.15s;${activeStyle}" onmouseenter="this.style.borderColor='#444'" onmouseleave="this.style.borderColor='${isCurrent ? '#A78BFA' : '#222'}'">
+        <div>
+          <span style="color:#ccc;font-size:12px;font-weight:500;">${names}</span>
+          <span style="color:#555;font-size:11px;margin-left:8px;">${s.count} chars, ${s.images} portraits</span>
+        </div>
+        <span style="color:#555;font-size:11px;">${dateStr}</span>
+      </div>`;
+    }
+    html += '</div>';
+    div.innerHTML = html;
+  } catch (e) {
+    div.innerHTML = '<div style="color:#ef4444;padding:8px;">Failed to load history</div>';
+  }
+}
+
+async function loadConceptSession(sessionId) {
+  conceptsSessionId = sessionId;
+  selectedConcepts.clear();
+  const resp = await fetch(`/api/studio/concepts/${sessionId}`);
+  const data = await resp.json();
+  if (data.concepts && data.concepts.length > 0) {
+    renderConceptCards(data.concepts, data.images || {});
+    document.getElementById('conceptHistory').style.display = 'none';
+    toast(`Loaded session: ${data.concepts.length} concepts`);
+  } else {
+    toast('Session has no concepts', true);
+  }
 }
 
 async function selectChar(charId) {
@@ -2546,25 +3106,45 @@ function renderCharPanel() {
   }
   filesHtml += '</div>';
 
-  // Pipeline steps
+  // Pipeline steps with done/not-done/locked status
+  const hasProfile = s.files['profile.json'] && s.files['backstory.txt'] && s.files['scenarios.json'] && s.files['visual_dna.json'];
+  const hasMilestones = s.files['milestones/flirt.json'] && s.files['milestones/friendship.json'];
+  const hasV2 = s.files['v2_data.json'] && s.files['system_prompt.txt'];
+  const hasReference = s.files['images/reference.png'];
+  const hasEntries = s.manifest_count > 3;
+
   const steps = [
-    {id: 'generate', label: 'Generate Profile', desc: 'Claude API: profile + backstory + scenarios + visual_dna'},
-    {id: 'milestones', label: 'Milestones', desc: 'Claude API: flirt + friendship milestones'},
-    {id: 'level-hints', label: 'Level Hints', desc: 'Claude API: hints for levels 1-24'},
-    {id: 'secrets', label: 'Secrets', desc: 'Claude API: 8 unlockable secrets'},
-    {id: 'v2data', label: 'V2 Data (DNA)', desc: 'Claude API: full personality/psychology DNA'},
-    {id: 'gallery-entries', label: 'Gallery Entries', desc: 'Claude API: generate image descriptions'},
-    {id: 'fix-levels', label: 'Fix Levels', desc: 'Recalculate unlock levels'},
-    {id: 'avatars', label: 'Gen Avatars (5)', desc: 'Gemini API: generate 5 avatar candidates'},
-    {id: 'gallery-images', label: 'Gen Gallery Images', desc: 'Gemini API: generate all gallery images'},
-    {id: 'codegen', label: 'Regen seed.sql', desc: 'Regenerate SQL from JSON files'},
-    {id: 'deploy-data', label: 'Deploy Data', desc: 'Push seed SQL to remote Supabase'},
-    {id: 'deploy-images', label: 'Deploy Images', desc: 'Upload images to Supabase Storage'},
+    {id: 'generate', label: 'Generate Profile', desc: 'Claude API: profile + backstory + scenarios + visual_dna',
+     done: hasProfile, ready: true},
+    {id: 'milestones', label: 'Milestones', desc: 'Claude API: flirt + friendship milestones',
+     done: hasMilestones, ready: hasProfile, needs: 'Generate Profile'},
+    {id: 'level-hints', label: 'Level Hints', desc: 'Claude API: hints for levels 1-24',
+     done: s.files['text/level_hints.json'], ready: hasMilestones, needs: 'Milestones'},
+    {id: 'secrets', label: 'Secrets', desc: 'Claude API: 8 unlockable secrets',
+     done: s.files['text/secrets.json'], ready: hasV2, needs: 'V2 Data'},
+    {id: 'v2data', label: 'V2 Data (DNA)', desc: 'Claude API: full personality/psychology DNA',
+     done: hasV2, ready: hasProfile, needs: 'Generate Profile'},
+    {id: 'gallery-entries', label: 'Gallery Entries', desc: 'Claude API: generate image descriptions + fix levels',
+     done: hasEntries, ready: hasV2, needs: 'V2 Data'},
+    {id: 'avatars', label: 'Gen Avatars (5)', desc: 'Gemini API: generate 5 avatar candidates',
+     done: s.avatar_candidates.length > 0 || hasReference, ready: hasProfile, needs: 'Generate Profile'},
+    {id: 'gallery-images', label: 'Gen Gallery Images', desc: 'Gemini API: generate all gallery images',
+     done: s.gallery_count > 1, ready: hasReference && hasEntries, needs: 'Reference + Gallery Entries'},
+    {id: 'codegen', label: 'Regen seed.sql', desc: 'Regenerate SQL from JSON files', done: true, ready: true},
+    {id: 'deploy-data', label: 'Deploy Data', desc: 'Push seed SQL to remote Supabase', done: false, ready: true},
+    {id: 'deploy-images', label: 'Deploy Images', desc: 'Upload images to Supabase Storage', done: false, ready: hasReference},
   ];
 
   let stepsHtml = '<div class="step-grid">';
   for (const step of steps) {
-    stepsHtml += `<button class="step-btn" onclick="runStep('${step.id}')" title="${step.desc}">${step.label}</button>`;
+    const locked = !step.ready;
+    const cls = locked ? 'step-btn locked' : step.done ? 'step-btn done' : 'step-btn';
+    const tooltip = locked ? `Requires: ${step.needs}` : step.desc;
+    if (locked) {
+      stepsHtml += `<button class="${cls}" title="${tooltip}" disabled>${step.label}</button>`;
+    } else {
+      stepsHtml += `<button class="${cls}" onclick="runStep('${step.id}', ${step.done}, this)" title="${tooltip}">${step.label}</button>`;
+    }
   }
   stepsHtml += '</div>';
 
@@ -2591,17 +3171,68 @@ function renderCharPanel() {
     avatarHtml += '</div>';
   }
 
+  // Reference image
+  let refHtml = '';
+  if (s.files['images/reference.png']) {
+    const refSrc = `/reference/${s.id}/reference.png?t=${Date.now()}`;
+    refHtml = `<div style="margin-top:12px;display:flex;align-items:start;gap:16px;">
+      <div>
+        <img src="${refSrc}" style="width:160px;height:160px;object-fit:cover;border-radius:12px;border:2px solid #22c55e;">
+        <div style="text-align:center;font-size:11px;color:#22c55e;margin-top:4px;">reference.png</div>
+      </div>
+      ${s.has_avatar ? `<div>
+        <img src="/special/${s.id}/avatar.jpg?t=${Date.now()}" style="width:160px;height:160px;object-fit:cover;border-radius:12px;border:2px solid #555;">
+        <div style="text-align:center;font-size:11px;color:#888;margin-top:4px;">avatar.jpg</div>
+      </div>` : ''}
+    </div>`;
+  }
+
+  // Gallery entries editor
+  let entriesHtml = '';
+  if (s.manifest_entries && s.manifest_entries.length > 0) {
+    entriesHtml = '<h3 style="margin-top:20px;">Gallery Entries <span style="color:#888;font-size:13px;font-weight:400">' + s.manifest_entries.length + ' images</span></h3>';
+    entriesHtml += '<div class="gallery-entries-list">';
+    s.manifest_entries.forEach((entry, idx) => {
+      const hasImg = entry.has_image;
+      const imgSrc = hasImg ? `/gallery/${s.id}/${entry.id}.jpg?t=${Date.now()}` : null;
+      const imgEl = imgSrc
+        ? `<img src="${imgSrc}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0;">`
+        : `<div style="width:80px;height:80px;border-radius:8px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#444;font-size:10px;">no image</div>`;
+      const lvl = entry.unlock_level || 1;
+      entriesHtml += `<div class="gallery-entry" data-idx="${idx}">
+        ${imgEl}
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+            <span style="font-size:11px;color:#888;font-family:monospace;">${entry.id}</span>
+            <span style="font-size:11px;color:#666;">Lv ${lvl}</span>
+          </div>
+          <textarea class="entry-alt" rows="2" data-idx="${idx}" style="width:100%;background:#111;border:1px solid #333;border-radius:6px;color:#ccc;padding:6px 8px;font-size:12px;resize:vertical;">${(entry.alt || '').replace(/"/g, '&quot;')}</textarea>
+        </div>
+        <button class="entry-del" onclick="deleteGalleryEntry(${idx})" title="Remove entry" style="background:none;border:none;color:#666;cursor:pointer;font-size:18px;padding:4px 8px;flex-shrink:0;">&times;</button>
+      </div>`;
+    });
+    entriesHtml += '</div>';
+    entriesHtml += `<div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="action-btn" onclick="saveGalleryEntries()" style="background:#22c55e;color:#000;">Save Changes</button>
+      <button class="action-btn" onclick="addGalleryEntry()">+ Add Entry</button>
+    </div>`;
+  }
+
   mp.innerHTML = `
     <div class="section">
       <h2 style="display:flex;align-items:center;gap:12px;">
-        <span style="width:12px;height:12px;border-radius:50%;background:${s.color}"></span>
+        <span style="width:20px;height:20px;border-radius:6px;background:${s.accent_color || s.color};flex-shrink:0"></span>
         ${s.name}
         <span style="font-size:13px;color:#888;font-weight:400">${s.id}</span>
+        <span style="font-size:11px;color:${s.accent_color || s.color};font-weight:500;background:${(s.accent_color || s.color)}22;padding:2px 8px;border-radius:4px;cursor:pointer;" onclick="document.getElementById('accentPicker').click()" title="Click to change accent color">${s.accent_color || 'no accent'}</span>
+        <input type="color" id="accentPicker" value="${s.accent_color || s.color}" style="width:0;height:0;opacity:0;position:absolute;" onchange="updateAccentColor(this.value)">
         <span style="font-size:13px;color:#888;font-weight:400;margin-left:auto">${s.gallery_count} images / ${s.manifest_count} in manifest</span>
       </h2>
-      <h3>Files</h3>
+      ${refHtml}
+      <h3 style="margin-top:16px;">Files</h3>
       ${filesHtml}
       ${avatarHtml}
+      ${entriesHtml}
     </div>
     <div class="section">
       <h2>Pipeline Steps</h2>
@@ -2609,18 +3240,92 @@ function renderCharPanel() {
       ${stepsHtml}
     </div>
     <div class="section">
-      <h2>Output <span class="status-badge idle" id="stepBadge">idle</span></h2>
+      <h2 style="display:flex;align-items:center;gap:12px;">Output <span class="status-badge idle" id="stepBadge">idle</span>
+        <button id="btnStop" class="btn" style="display:none;background:#ef4444;color:#fff;font-size:11px;padding:4px 12px;margin-left:auto;" onclick="cancelTask()">Stop</button>
+      </h2>
       <div class="console" id="stepConsole">Ready. Click a pipeline step to run it.</div>
+    </div>
+    <div class="section" style="border-top:1px solid #2a2a3e;margin-top:24px;padding-top:24px;">
+      <h2>Categories</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;" id="categoryChips">
+        ${['flirt','deep','warm','new','featured'].map(cat => {
+          const active = (s.categories || []).includes(cat);
+          const colors = {flirt:'#E11D48',deep:'#3B82F6',warm:'#F59E0B',new:'#22C55E',featured:'#DAA520'};
+          const c = colors[cat];
+          return `<button class="action-btn" data-cat="${cat}" style="padding:4px 14px;border-radius:16px;font-size:12px;font-weight:600;border:2px solid ${c};background:${active ? c : 'transparent'};color:${active ? '#fff' : c};cursor:pointer;transition:all 0.15s;" onclick="toggleCategory('${s.id}','${cat}',this)">${cat}</button>`;
+        }).join('')}
+      </div>
+      <h2 style="margin-top:20px;">Publishing</h2>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+        <span id="publishStatus" style="color:#888;">Checking...</span>
+        <button id="publishBtn" class="action-btn" style="display:none;" onclick="togglePublish('${s.id}')"></button>
+      </div>
     </div>
     <div class="section" style="border-top:1px solid #2a2a3e;margin-top:24px;padding-top:24px">
       <h2 style="color:#ef4444">Danger Zone</h2>
       <div class="desc">Permanently remove this character from all sources: database, both repos, and redeploy.</div>
       <button class="btn btn-danger" style="margin-top:8px" onclick="deleteCharacter('${s.id}', '${s.name}')">Delete ${s.name} Forever</button>
     </div>`;
+
+  // Fetch publish status from remote DB
+  fetchPublishStatus(s.id);
 }
 
-async function runStep(stepId) {
+async function fetchPublishStatus(charId) {
+  try {
+    const resp = await fetch(`/api/studio/publish-status/${charId}`);
+    const data = await resp.json();
+    const el = document.getElementById('publishStatus');
+    const btn = document.getElementById('publishBtn');
+    if (data.error === 'not_in_db') {
+      el.textContent = 'Not deployed yet';
+      el.style.color = '#666';
+      btn.style.display = 'none';
+    } else if (data.visible) {
+      el.innerHTML = '<span style="color:#22c55e">Published</span> — visible in app';
+      btn.textContent = 'Unpublish';
+      btn.style.background = '#ef4444'; btn.style.color = '#fff';
+      btn.style.display = '';
+    } else {
+      el.innerHTML = '<span style="color:#888">Unpublished</span> — hidden from app';
+      btn.textContent = 'Publish';
+      btn.style.background = '#22c55e'; btn.style.color = '#000';
+      btn.style.display = '';
+    }
+  } catch (e) {
+    document.getElementById('publishStatus').textContent = 'Could not check';
+  }
+}
+
+async function togglePublish(charId) {
+  const btn = document.getElementById('publishBtn');
+  const isPublish = btn.textContent === 'Publish';
+  btn.disabled = true; btn.textContent = '...';
+  try {
+    const resp = await fetch('/api/studio/toggle-publish', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({character: charId, visible: isPublish}),
+    });
+    const data = await resp.json();
+    if (data.ok) {
+      toast(isPublish ? 'Published!' : 'Unpublished');
+      fetchPublishStatus(charId);
+      fetchAllPublishStatuses();  // update sidebar dots
+    } else {
+      toast(data.error || 'Failed', true);
+    }
+  } catch (e) {
+    toast('Network error', true);
+  }
+  btn.disabled = false;
+}
+
+async function runStep(stepId, isDone, btnEl) {
   if (!currentChar) return;
+
+  // Confirm re-run if step is already done
+  if (isDone && !confirm(`"${stepId}" is already done. Re-run and overwrite?`)) return;
 
   // For generate step, need name + concept
   let extra = {};
@@ -2632,7 +3337,12 @@ async function runStep(stepId) {
     extra = {name, concept};
   }
 
-  document.querySelectorAll('.step-btn').forEach(b => b.disabled = true);
+  // Block button immediately to prevent double-clicks
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.classList.add('running');
+  }
+
   document.getElementById('stepConsole').textContent = '';
 
   const resp = await fetch('/api/studio/run-step', {
@@ -2641,11 +3351,15 @@ async function runStep(stepId) {
     body: JSON.stringify({character: currentChar, step: stepId, ...extra}),
   });
   const result = await resp.json();
-  if (!result.ok) { toast(result.error, true); document.querySelectorAll('.step-btn').forEach(b => b.disabled = false); return; }
+  if (!result.ok) {
+    toast(result.error, true);
+    if (btnEl) { btnEl.disabled = false; btnEl.classList.remove('running'); }
+    return;
+  }
 
+  toast(result.message || 'Task queued');
   lineCursor = 0;
   startPolling('stepBadge', 'stepConsole', async () => {
-    document.querySelectorAll('.step-btn').forEach(b => b.disabled = false);
     // Refresh status
     const resp2 = await fetch(`/api/studio/status/${currentChar}`);
     currentStatus = await resp2.json();
@@ -2653,7 +3367,7 @@ async function runStep(stepId) {
     const resp3 = await fetch('/api/studio/characters');
     characters = await resp3.json();
     renderSidebar();
-    renderCharPanel();
+    renderCharPanel();  // re-renders buttons fresh (unblocked)
   });
 }
 
@@ -2711,6 +3425,97 @@ async function selectReference(variant) {
   }
 }
 
+async function saveGalleryEntries() {
+  if (!currentChar || !currentStatus) return;
+  const entries = currentStatus.manifest_entries;
+  // Read updated alt texts from textareas
+  document.querySelectorAll('.entry-alt').forEach(ta => {
+    const idx = parseInt(ta.dataset.idx);
+    if (entries[idx]) entries[idx].alt = ta.value;
+  });
+  // Remove has_image flags before saving
+  const clean = entries.map(({has_image, ...rest}) => rest);
+  const manifest = JSON.stringify({images: clean}, null, 2);
+  const resp = await fetch(`/api/studio/file/${currentChar}/gallery_manifest.json`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({content: manifest}),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast('Gallery entries saved');
+    await selectChar(currentChar);
+  } else {
+    toast('Save failed', true);
+  }
+}
+
+async function updateAccentColor(newColor) {
+  if (!currentChar) return;
+  const resp = await fetch('/api/studio/accent-color', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({character: currentChar, color: newColor}),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    toast('Accent color updated to ' + newColor);
+    await selectChar(currentChar);
+  } else {
+    toast('Failed: ' + (result.error || 'unknown'), true);
+  }
+}
+
+async function toggleCategory(charId, cat, btnEl) {
+  const isActive = btnEl.style.background !== 'transparent';
+  const action = isActive ? 'remove' : 'add';
+  const resp = await fetch('/api/studio/categories', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({character: charId, category: cat, action: action}),
+  });
+  const result = await resp.json();
+  if (result.ok) {
+    const colors = {flirt:'#E11D48',deep:'#3B82F6',warm:'#F59E0B',new:'#22C55E',featured:'#DAA520'};
+    const c = colors[cat];
+    if (action === 'add') {
+      btnEl.style.background = c;
+      btnEl.style.color = '#fff';
+    } else {
+      btnEl.style.background = 'transparent';
+      btnEl.style.color = c;
+    }
+    toast(`${action === 'add' ? 'Added' : 'Removed'} "${cat}"`);
+  } else {
+    toast(result.error || 'Failed', true);
+  }
+}
+
+function deleteGalleryEntry(idx) {
+  if (!currentStatus?.manifest_entries) return;
+  const entry = currentStatus.manifest_entries[idx];
+  if (!confirm(`Remove "${entry.id}"?`)) return;
+  currentStatus.manifest_entries.splice(idx, 1);
+  renderCharPanel();
+}
+
+function addGalleryEntry() {
+  if (!currentStatus?.manifest_entries || !currentChar) return;
+  const n = currentStatus.manifest_entries.length + 1;
+  currentStatus.manifest_entries.push({
+    id: `${currentChar}_new_${String(n).padStart(2, '0')}`,
+    alt: '',
+    unlock_level: 1,
+    has_image: false,
+  });
+  renderCharPanel();
+  // Focus the new textarea
+  setTimeout(() => {
+    const textareas = document.querySelectorAll('.entry-alt');
+    if (textareas.length > 0) textareas[textareas.length - 1].focus();
+  }, 50);
+}
+
 async function editFile(filename) {
   editorFile = filename;
   document.getElementById('editorTitle').textContent = `${currentChar}/${filename}`;
@@ -2752,18 +3557,31 @@ async function saveEditor() {
   }
 }
 
+async function cancelTask() {
+  const btn = document.getElementById('btnStop');
+  if (btn) { btn.disabled = true; btn.textContent = 'Stopping...'; }
+  try {
+    await fetch('/api/studio/cancel-task', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'});
+    toast('Cancelling task...');
+  } catch (e) { toast('Failed to cancel', true); }
+}
+
 function startPolling(badgeId, consoleId, onDone) {
   if (polling) clearInterval(polling);
   const badge = document.getElementById(badgeId);
   badge.textContent = 'running';
   badge.className = 'status-badge running';
+  // Show stop button
+  const stopBtn = document.getElementById('btnStop');
+  if (stopBtn) { stopBtn.style.display = ''; stopBtn.disabled = false; stopBtn.textContent = 'Stop'; }
 
   polling = setInterval(async () => {
     try {
       const resp = await fetch(`/api/deploy/status?since=${lineCursor}`);
       const data = await resp.json();
 
-      badge.textContent = data.status;
+      const queueStr = data.queued > 0 ? ` +${data.queued} queued` : '';
+      badge.textContent = data.status + queueStr;
       badge.className = 'status-badge ' + data.status;
 
       if (data.lines && data.lines.length > 0) {
@@ -2772,7 +3590,7 @@ function startPolling(badgeId, consoleId, onDone) {
           const span = document.createElement('span');
           if (line.startsWith('$ ')) span.className = 'cmd';
           else if (line.includes('[ERROR]') || line.includes('FAILED') || line.includes('[exit code')) span.className = 'err';
-          else if (line.includes('[done]') || line.includes('[OK]')) span.className = 'ok';
+          else if (line.includes('[done]') || line.includes('[OK]') || line.includes('[Cancel')) span.className = 'ok';
           span.textContent = line;
           out.appendChild(span);
         }
@@ -2781,9 +3599,19 @@ function startPolling(badgeId, consoleId, onDone) {
       }
 
       if (data.status !== 'running') {
-        clearInterval(polling);
-        polling = null;
-        if (onDone) onDone();
+        // Check if there are more queued tasks — keep polling
+        if (data.queued > 0) {
+          lineCursor = 0;
+          document.getElementById(consoleId).textContent = '';
+          badge.textContent = 'waiting for next task...';
+        } else {
+          clearInterval(polling);
+          polling = null;
+          // Hide stop button
+          const stopBtn = document.getElementById('btnStop');
+          if (stopBtn) stopBtn.style.display = 'none';
+          if (onDone) onDone();
+        }
       }
     } catch (err) {}
   }, 500);
@@ -2865,6 +3693,7 @@ HTML_DEPLOY_PAGE = r"""<!DOCTYPE html>
   <h1>Deploy</h1>
   <span class="subtitle">Push character data, images, and edge functions to production</span>
   <div class="nav-links">
+    <a class="nav-link" href="/studio">Studio</a>
     <a class="nav-link" href="/">Gallery</a>
     <a class="nav-link" href="/texts">Texts</a>
     <a class="nav-link active" href="/deploy">Deploy</a>
@@ -3055,8 +3884,25 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
                 if s:
                     chars.append(s)
             self._json_response(chars)
-        elif path.startswith("/api/studio/status/"):
+        elif path == "/api/studio/publish-statuses":
+            # Batch fetch all publish statuses
+            result = _supabase_query(None, table="characters", select="id,visible")
+            statuses = {}
+            if result:
+                for row in result:
+                    statuses[row["id"]] = row.get("visible", True) is not False
+            self._json_response(statuses)
+        elif path.startswith("/api/studio/publish-status/"):
             char_id = path.split("/")[-1]
+            result = _supabase_query(None, table="characters", select="visible", filter_str=f"id=eq.{char_id}")
+            if result is None:
+                self._json_response({"error": "db_error"})
+            elif len(result) == 0:
+                self._json_response({"error": "not_in_db"})
+            else:
+                self._json_response({"visible": result[0].get("visible", True)})
+        elif path.startswith("/api/studio/status/"):
+            char_id = urllib.parse.unquote(path.split("/")[-1])
             s = character_status(char_id)
             if s:
                 self._json_response(s)
@@ -3074,6 +3920,27 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
                     self._json_response({"content": "", "missing": True})
             else:
                 self._json_response({"error": "bad path"}, 400)
+        elif path == "/api/studio/concept-sessions":
+            # List all concept sessions (for history)
+            sessions = []
+            for sid, data in _concepts_store.items():
+                if not data.get("concepts"):
+                    continue
+                names = [c.get("name", "?") for c in data["concepts"][:5]]
+                img_count = len(data.get("images", {}))
+                # Get file mtime for sorting
+                f = _CONCEPTS_DIR / f"{sid}.json"
+                ts = f.stat().st_mtime if f.exists() else 0
+                sessions.append({
+                    "id": sid,
+                    "count": len(data["concepts"]),
+                    "names": names,
+                    "images": img_count,
+                    "timestamp": ts,
+                    "status": data.get("status", "done"),
+                })
+            sessions.sort(key=lambda s: s["timestamp"], reverse=True)
+            self._json_response(sessions)
         elif path.startswith("/api/studio/concepts/"):
             # GET /api/studio/concepts/{session_id}
             session_id = path.split("/")[-1]
@@ -3194,12 +4061,35 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
                 self._json_response({"error": "bad path"}, 400)
         elif path == "/api/studio/generate-concepts":
             self._handle_generate_concepts(body)
+        elif path == "/api/studio/cancel-task":
+            self._handle_cancel_task()
+        elif path == "/api/studio/update-concept":
+            self._handle_update_concept(body)
         elif path == "/api/studio/create":
             self._handle_studio_create(body)
         elif path == "/api/studio/run-step":
             self._handle_studio_run_step(body)
         elif path == "/api/studio/select-reference":
             self._handle_studio_select_reference(body)
+        elif path == "/api/studio/accent-color":
+            self._handle_studio_accent_color(body)
+        elif path == "/api/studio/categories":
+            self._handle_studio_categories(body)
+        elif path == "/api/studio/toggle-publish":
+            char_id = body.get("character", "")
+            visible = body.get("visible", True)
+            if not char_id:
+                self._json_response({"ok": False, "error": "No character"}, 400)
+            else:
+                ok = _supabase_update(
+                    "characters",
+                    {"visible": visible},
+                    f"id=eq.{char_id}"
+                )
+                if ok:
+                    self._json_response({"ok": True})
+                else:
+                    self._json_response({"ok": False, "error": "DB update failed"})
         elif path == "/api/studio/delete-character":
             char_id = body.get("character", "")
             if not char_id:
@@ -3278,7 +4168,7 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
                 # Merge
                 taste_by_name = {t["name"]: t for t in taste_profiles if "name" in t}
                 merged = []
-                for identity in identities:
+                for i, identity in enumerate(identities):
                     name = identity.get("name", "")
                     taste = taste_by_name.get(name, {})
                     concept = {**identity}
@@ -3295,7 +4185,7 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
                     concept["book"] = (book_val[0] if isinstance(book_val, list) and book_val else book_val) or ""
                     concept["comfort_food"] = favs.get("comfort_food", "")
                     concept["comfort_drink"] = favs.get("comfort_drink", "")
-                    concept["visual"] = _step3_build_portrait_prompt(identity, taste)
+                    concept["visual"] = _step3_build_portrait_prompt(identity, taste, idx=i)
                     merged.append(concept)
 
                 _concepts_store[session_id]["concepts"] = merged
@@ -3323,19 +4213,116 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
         t.start()
         self._json_response({"ok": True, "session_id": session_id})
 
+    def _handle_cancel_task(self):
+        """Cancel current running task and drain the queue."""
+        global _task_cancel, _task_proc
+        _task_cancel = True
+        # Kill subprocess if running
+        if _task_proc:
+            try:
+                _task_proc.terminate()
+            except Exception:
+                pass
+        queued = _task_queue.qsize()
+        self._json_response({"ok": True, "message": f"Cancelling... ({queued} queued tasks will be skipped)"})
+
+    def _handle_update_concept(self, body):
+        """Update a single field of a concept in a session and persist to disk."""
+        sid = body.get("session_id", "")
+        idx = body.get("index")
+        field = body.get("field", "")
+        value = body.get("value", "")
+        data = _concepts_store.get(sid)
+        if not data or idx is None or idx >= len(data["concepts"]):
+            self._json_response({"ok": False, "error": "not found"}, 404)
+            return
+        data["concepts"][idx][field] = value
+        # Persist
+        concepts_file = _CONCEPTS_DIR / f"{sid}.json"
+        concepts_file.write_text(json.dumps(data["concepts"], indent=2, ensure_ascii=False))
+        self._json_response({"ok": True})
+
     def _handle_studio_create(self, body):
         name = body.get("name", "").strip()
         concept = body.get("concept", "").strip()
         phases = body.get("phases", "all")
+        portrait_file = body.get("portraitFile", None)
+        gallery_count = body.get("galleryCount", 10)
         if not name or not concept:
             self._json_response({"ok": False, "error": "Name and concept required"}, 400)
             return
+
+        # If a concept portrait was selected, save it as reference.png before pipeline
+        char_id = name.lower().replace(" ", "_")
+        if portrait_file:
+            self._save_concept_as_reference(char_id, portrait_file)
+
         cmd = [
             sys.executable, str(CHARACTERS_DIR / "scripts" / "pipeline.py"),
             "create", "--name", name, "--concept", concept,
             "--phases"] + phases.split(",") + ["--force"]
-        ok, msg = _start_deploy(f"Create: {name}", lambda: _run_subprocess(cmd))
+
+        scripts = str(CHARACTERS_DIR / "scripts")
+        py = sys.executable
+
+        def _create_and_tag():
+            _run_subprocess(cmd)
+            # Auto-tag new character with "new" category and add to character_order
+            _tag_new_character(char_id)
+
+            # Auto-generate gallery images (Gemini) if we have a reference
+            # Pipeline already created 10 gallery entries (alt texts) + fixed levels
+            ref_path = CHARACTERS_DIR / char_id / "images" / "reference.png"
+            if ref_path.exists():
+                print(f"\n=== Generating gallery images (Gemini) ===")
+                _run_subprocess([py, f"{scripts}/generate_gallery.py",
+                                 "--characters", char_id])
+
+        ok, msg = _start_deploy(f"Create: {name}", _create_and_tag)
         self._json_response({"ok": ok, "error": msg if not ok else None})
+
+    def _save_concept_as_reference(self, char_id, portrait_filename):
+        """Save the concept portrait as reference.png, avatar.jpg, and first gallery image."""
+        import shutil as _shutil
+        from PIL import Image as _Image
+
+        src = _CONCEPTS_IMG_DIR / portrait_filename
+        if not src.exists():
+            print(f"  Warning: concept portrait {src} not found, skipping reference setup")
+            return
+
+        char_dir = CHARACTERS_DIR / char_id
+        img_dir = char_dir / "images"
+        img_dir.mkdir(parents=True, exist_ok=True)
+
+        # 1. reference.png
+        ref_path = img_dir / "reference.png"
+        _shutil.copy2(src, ref_path)
+        print(f"  Saved concept portrait as reference.png for {char_id}")
+
+        # 2. avatar.jpg
+        special_dir = img_dir / "special"
+        special_dir.mkdir(parents=True, exist_ok=True)
+        img = _Image.open(ref_path)
+        img.save(special_dir / "avatar.jpg", "JPEG", quality=90)
+
+        # 3. First gallery image
+        gallery_dir = img_dir / "gallery"
+        gallery_dir.mkdir(parents=True, exist_ok=True)
+        ref_id = f"{char_id}_reference"
+        img.save(gallery_dir / f"{ref_id}.jpg", "JPEG", quality=90)
+
+        # 4. Update gallery_manifest.json
+        manifest_path = char_dir / "gallery_manifest.json"
+        manifest = {}
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text())
+        images = manifest.get("images", [])
+        images = [i for i in images if i.get("id") != ref_id]
+        images.insert(0, {"id": ref_id, "alt": "Character reference portrait", "unlock_level": 1})
+        manifest["images"] = images
+        manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+        print(f"  Reference setup complete: reference.png + avatar.jpg + gallery")
 
     def _handle_studio_run_step(self, body):
         char_id = body.get("character", "").strip()
@@ -3359,8 +4346,7 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
                                  "generate-secrets", "--character", char_id],
             "v2data": lambda: [py, f"{scripts}/generate_text.py",
                                 "generate-v2", "--character", char_id, "--force"],
-            "gallery-entries": lambda: [py, f"{scripts}/add_gallery_images.py",
-                                         "--count", "5", "--characters", char_id],
+            "gallery-entries": "CHAIN",  # special: runs two commands
             "fix-levels": lambda: [py, f"{scripts}/fix_gallery_levels.py"],
             "avatars": lambda: [py, f"{scripts}/generate_images.py",
                                  "--characters", char_id, "--types", "avatar_default",
@@ -3379,9 +4365,58 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             self._json_response({"ok": False, "error": f"Unknown step: {step}"}, 400)
             return
 
-        cmd = step_cmds[step]()
-        ok, msg = _start_deploy(f"{step} ({char_id})", lambda: _run_subprocess(cmd))
-        self._json_response({"ok": ok, "error": msg if not ok else None})
+        # gallery-entries chains: add images + fix levels
+        if step == "gallery-entries":
+            def _chain():
+                cmd1 = [py, f"{scripts}/add_gallery_images.py", "--count", "10", "--characters", char_id]
+                cmd2 = [py, f"{scripts}/fix_gallery_levels.py"]
+                _run_subprocess(cmd1)  # raises on failure
+                _run_subprocess(cmd2)
+            ok, msg = _start_deploy(f"{step} ({char_id})", _chain)
+        else:
+            cmd = step_cmds[step]()
+            ok, msg = _start_deploy(f"{step} ({char_id})", lambda: _run_subprocess(cmd))
+        self._json_response({"ok": ok, "message": msg, "error": msg if not ok else None})
+
+    def _handle_studio_accent_color(self, body):
+        """Update accent_color in taste_profile.json."""
+        char_id = body.get("character", "")
+        color = body.get("color", "")
+        if not char_id or not color:
+            self._json_response({"ok": False, "error": "Missing character or color"}, 400)
+            return
+        tp_path = CHARACTERS_DIR / char_id / "taste_profile.json"
+        if not tp_path.exists():
+            self._json_response({"ok": False, "error": "No taste_profile.json"}, 400)
+            return
+        tp = json.loads(tp_path.read_text())
+        tp["accent_color"] = color
+        tp_path.write_text(json.dumps(tp, indent=2, ensure_ascii=False) + "\n")
+        print(f"  Updated accent_color for {char_id} to {color}")
+        self._json_response({"ok": True})
+
+    def _handle_studio_categories(self, body):
+        """Add or remove a category from profile.json."""
+        char_id = body.get("character", "")
+        category = body.get("category", "")
+        action = body.get("action", "add")  # "add" or "remove"
+        if not char_id or not category:
+            self._json_response({"ok": False, "error": "Missing character or category"}, 400)
+            return
+        profile_path = CHARACTERS_DIR / char_id / "profile.json"
+        if not profile_path.exists():
+            self._json_response({"ok": False, "error": "No profile.json"}, 400)
+            return
+        profile = json.loads(profile_path.read_text())
+        cats = profile.get("categories", [])
+        if action == "add" and category not in cats:
+            cats.append(category)
+        elif action == "remove" and category in cats:
+            cats.remove(category)
+        profile["categories"] = cats
+        profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n")
+        print(f"  Updated categories for {char_id}: {cats}")
+        self._json_response({"ok": True, "categories": cats})
 
     def _handle_studio_select_reference(self, body):
         import shutil as _shutil
@@ -3431,13 +4466,38 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
     def _handle_deploy_status(self, parsed):
         qs = urllib.parse.parse_qs(parsed.query)
         since = int(qs.get("since", [0])[0])
-        new_lines = _deploy_state["lines"][since:]
-        self._json_response({
-            "status": _deploy_state["status"],
-            "action": _deploy_state["action"],
-            "lines": new_lines,
-            "cursor": since + len(new_lines),
-        })
+        with _task_lock:
+            cur = _task_current
+            queued = _task_queue.qsize()
+        if cur:
+            lines = cur["lines"]
+            new_lines = lines[since:]
+            self._json_response({
+                "status": "running",
+                "action": cur["action"],
+                "lines": new_lines,
+                "cursor": since + len(new_lines),
+                "queued": queued,
+            })
+        elif _task_history:
+            last = _task_history[0]
+            lines = last["lines"]
+            new_lines = lines[since:]
+            self._json_response({
+                "status": last["status"],
+                "action": last["action"],
+                "lines": new_lines,
+                "cursor": since + len(new_lines),
+                "queued": queued,
+            })
+        else:
+            self._json_response({
+                "status": "idle",
+                "action": "",
+                "lines": [],
+                "cursor": 0,
+                "queued": 0,
+            })
 
     def _handle_list_edge_functions(self):
         funcs_dir = PROJECT_ROOT / "supabase" / "functions"
@@ -3535,8 +4595,19 @@ class GalleryHandler(http.server.BaseHTTPRequestHandler):
             deleted = True
         if txt_path.exists():
             txt_path.unlink()
-        print(f"  Deleted {image_id} from {char_id} (file: {deleted})")
-        self._json_response({"ok": True, "deleted": deleted})
+        # Also remove from gallery_manifest.json
+        manifest_path = CHARACTERS_DIR / char_id / "gallery_manifest.json"
+        entry_removed = False
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text())
+            images = manifest.get("images", [])
+            before = len(images)
+            manifest["images"] = [e for e in images if e.get("id") != image_id]
+            if len(manifest["images"]) < before:
+                manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+                entry_removed = True
+        print(f"  Deleted {image_id} from {char_id} (file: {deleted}, entry: {entry_removed})")
+        self._json_response({"ok": True, "deleted": deleted, "entry_removed": entry_removed})
 
     def _handle_set_avatar(self, body):
         """Set a gallery image as the character's avatar.jpg."""

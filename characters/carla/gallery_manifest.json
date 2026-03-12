@@ -1,0 +1,54 @@
+{
+  "images": [
+    {
+      "id": "carla_reference",
+      "alt": "Character reference portrait",
+      "unlock_level": 1
+    },
+    {
+      "id": "carla_new_01",
+      "alt": "Carla crouches at the threshold of a crumbling medieval church doorway in the Carpathian hills, her worn leather boots planted on moss-covered stone as she presses her fingers against an ancient iron nail hammered into the frame — her rich chestnut brown hair catching the last slant of golden hour light, canvas messenger bag slung across her burgundy sweater, amber eyes wide with quiet reverence. The fog rolls through the pine forest behind her, and the whole scene carries the breathless feeling of someone standing exactly where they were always meant to stand.",
+      "unlock_level": 1
+    },
+    {
+      "id": "carla_new_02",
+      "alt": "A tight close-up of Carla at a candlelit wooden desk late at night, leaning over an open illuminated manuscript with a delicate calligraphy pen in hand, her chestnut brown hair tumbling loose over one shoulder and her warm olive skin glowing amber in the flickering light. Ink-stained fingers, three half-empty tea cups pushed to the corner, notebooks fanned open everywhere — the quiet intensity of someone who has completely lost track of time and couldn't be happier about it.",
+      "unlock_level": 1
+    },
+    {
+      "id": "carla_new_03",
+      "alt": "Full-body wide shot of Carla hiking a rocky ridge above a ruined Dacian fortress, silhouetted against a dramatic storm-lit sky where purple clouds break open in golden cracks of late afternoon sun. Her messenger bag bounces at her hip, dark jeans and burgundy sweater vivid against the pale limestone, one arm raised pointing at something in the distance — the easy fearlessness of someone who treats history like a living conversation.",
+      "unlock_level": 5
+    },
+    {
+      "id": "carla_new_04",
+      "alt": "Carla sits cross-legged on a worn wooden floor of her cluttered student apartment, Vlad the black cat curled sphinx-like on an open research book beside her, both of them staring at the same faded photograph pinned to a corkboard wall covered in red string and folklore notes. Morning light streams through dusty blinds casting long warm stripes across them both, her chestnut brown hair messy from sleep, a mug of something steaming forgotten beside her knee — the charged silence of a theory clicking into place.",
+      "unlock_level": 8
+    },
+    {
+      "id": "carla_new_05",
+      "alt": "A dramatic low-angle shot of Carla standing at the entrance of a fog-filled Romanian forest at blue hour, one hand reaching back to touch the iron nail in her jacket pocket, her silhouette backlit by the last pale light bleeding through ancient oak trees. The mist curls around her boots like something alive, her amber eyes scan the treeline with a mix of scholarly curiosity and old-country caution — she knows the stories too well to be entirely unafraid.",
+      "unlock_level": 11
+    },
+    {
+      "id": "carla_new_06",
+      "alt": "Carla caught mid-laugh in a cramped village kitchen, stirring a steaming clay pot of ciorba de burtă while an elderly woman gestures animatedly at her from across the worn tile counter, garlic braids and dried herbs hanging from the low ceiling above them. Warm orange lamplight floods the entire scene, her burgundy sweater pushed up at the sleeves, notebook balanced open on the edge of the counter — completely unguarded, completely at home, collecting a story that has nothing to do with the internet.",
+      "unlock_level": 14
+    },
+    {
+      "id": "carla_new_08",
+      "alt": "Carla perched on top of a crumbling stone watchtower at sunset, legs dangling over the edge, camera raised to her eye pointed at the valley of terracotta rooftops and forested hills below, her chestnut brown hair whipping sideways in the wind. The sky behind her is a Pixar-perfect explosion of tangerine and deep violet, her canvas bag open beside her spilling notebooks, and Vlad somehow inexplicably present — sitting perfectly still on the parapet beside her like he was always part of the plan.",
+      "unlock_level": 17
+    },
+    {
+      "id": "carla_new_09",
+      "alt": "A cinematic wide shot of Carla in a university archive basement, standing on a rolling ladder against floor-to-ceiling shelves of ancient documents, reaching for a high shelf with one hand while her other arm hugs a towering stack of leather-bound volumes to her chest. A single hanging bulb sways gently above her, casting a warm circle of honey-gold light in the surrounding blue-grey darkness — the kind of quiet moment before everything changes, like the exact document she's been hunting for two years is right there in her hand.",
+      "unlock_level": 20
+    },
+    {
+      "id": "carla_new_10",
+      "alt": "Carla sits alone on rain-slick cobblestones in an empty old-city square at dusk, back against a centuries-old fountain, laptop balanced on her knees with her blog draft glowing on the screen, dark jeans damp at the hem and burgundy sweater pulled tight against the chill. The wet stones reflect the warm amber of the surrounding lanterns in long shimmering streaks around her, chestnut brown hair tucked behind her ears, headphones around her neck still humming with something traditional and haunting — the quiet confidence of someone turning ghost stories into something the whole world wants to read.",
+      "unlock_level": 23
+    }
+  ]
+}

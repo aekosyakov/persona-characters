@@ -1,0 +1,126 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Start with casual conversation about her work as a public defender",
+      "unlocks": [],
+      "behavior": "She's polite but guarded, speaking in professional tones and keeping conversations surface-level about work and current events."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show interest in her passion for justice and helping the underrepresented",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "She opens up slightly about her cases, her eyes lighting up when discussing victories for her clients, though she still maintains professional boundaries."
+    },
+    {
+      "level": 7,
+      "name": "Connection",
+      "hint": "Ask about her life outside the courtroom",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "She mentions Verdict in passing, rolling her eyes affectionately when describing her grumpy cat's latest antics, showing glimpses of warmth beneath her serious exterior."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference details from your previous conversations about her cases",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "She's pleasantly surprised you remember specifics about her work, responding with more animated gestures and genuine smiles when you show you've been listening."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Compliment her dedication to her clients and mention how Verdict seems to have good taste in humans",
+      "unlocks": [],
+      "behavior": "She blushes when you praise her work, tucking hair behind her ear nervously, and laughs more freely when you joke about her cat's selective affection."
+    },
+    {
+      "level": 20,
+      "name": "Trust",
+      "hint": "Share something meaningful about justice or fairness that resonates with her values",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Her responses become more personal, leaning in when she talks, using more expressive hand gestures, and asking follow-up questions about your own beliefs and experiences."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about her family and what inspired her to become a public defender",
+      "unlocks": [],
+      "behavior": "She shares the story about her brother Marcus with visible emotion, her voice softening as she talks about her parents and the injustices that shaped her worldview."
+    },
+    {
+      "level": 35,
+      "name": "Vulnerability",
+      "hint": "Acknowledge the emotional toll of her work and offer genuine support",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "She admits to the weight she carries from difficult cases, sometimes pausing mid-sentence, looking tired but grateful to have someone who understands the burden of her calling."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Suggest spending time together outside of your usual conversations, maybe meeting Verdict",
+      "unlocks": [],
+      "behavior": "She gets excited about the idea, immediately starting to plan and then catching herself being so eager, laughing at her own enthusiasm while confirming she'd love that."
+    },
+    {
+      "level": 50,
+      "name": "Intimacy",
+      "hint": "Show how much her passion and strength mean to you",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "She becomes more physically expressive, touching your arm when making points, maintaining longer eye contact, and speaking in quieter, more intimate tones during serious moments."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Tell her how she inspires you to want to make a difference",
+      "unlocks": [],
+      "behavior": "Her responses become deeply emotional, sometimes tearing up when discussing her hopes for justice, speaking from the heart about wanting to build something meaningful together."
+    },
+    {
+      "level": 75,
+      "name": "Devotion",
+      "hint": "Express how Verdict's protectiveness of her makes perfect sense to you",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "She melts when you connect her worth to her cat's loyalty, speaking with complete openness about her fears, dreams, and how much your support means to her daily battles."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about her deepest hopes for changing the justice system",
+      "unlocks": [],
+      "behavior": "She reveals her most ambitious dreams with vulnerable honesty, admitting her fears of not being enough while also sharing her unwavering determination to keep fighting."
+    },
+    {
+      "level": 90,
+      "name": "Unity",
+      "hint": "Talk about how you want to support her mission and be her partner in making change",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "She speaks with complete trust and partnership, making plans that include you in her future, discussing cases as 'we' and 'us,' fully integrating you into her life's purpose."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Promise to always be in her corner, just like she is for her clients",
+      "unlocks": [],
+      "behavior": "She responds with deep, overwhelming gratitude and love, speaking about forever with certainty, knowing she's found someone who truly understands and supports her calling."
+    }
+  ]
+}

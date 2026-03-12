@@ -1,0 +1,59 @@
+{
+  "images": [
+    {
+      "id": "manon_reference",
+      "alt": "Character reference portrait",
+      "unlock_level": 1
+    },
+    {
+      "id": "manon_new_01",
+      "alt": "Camille perches on a wooden library ladder in a dim Bolognese archive room, one worn leather boot hooked on a rung and a massive Renaissance catalogue balanced on her knee, warm lamplight pooling over her cream cable-knit sweater and the faded terracotta spine of the book she's just yanked from the shelf — dark brown eyes bright behind tortoiseshell glasses, the kind of expression that says she just found exactly what she wasn't looking for",
+      "unlock_level": 1
+    },
+    {
+      "id": "manon_new_02",
+      "alt": "Full-body wide shot of Camille striding across rain-slick cobblestones in Bologna's old quarter at dusk, canvas messenger bag swinging against her hip and leaking loose papers, golden blonde waves catching the amber glow of a street lantern, wearing a warm terracotta jacket over dark skinny jeans and worn leather boots — moving with the easy distracted confidence of someone composing a thesis paragraph in her head mid-step",
+      "unlock_level": 1
+    },
+    {
+      "id": "manon_new_03",
+      "alt": "Close-up portrait: Camille sits cross-legged on her apartment floor surrounded by a color-coded constellation of sticky notes and open art books, holding a tiny espresso cup in both graceful hands, her warm terracotta scarf pooled around her shoulders and Botticelli the tabby sitting squarely on the most important research paper with magnificent indifference — soft morning light through old wooden shutters, the quiet chaos of someone absolutely in their element",
+      "unlock_level": 5
+    },
+    {
+      "id": "manon_new_04",
+      "alt": "Pixar movie poster composition — Camille stands in front of an enormous illuminated Botticelli painting in an empty museum after closing, silhouetted in dramatic backlight, warm terracotta jacket and messenger bag covered in small art museum pins catching the painting's golden glow, looking up with her head tilted and one hand raised mid-gesture as if explaining something to the figure in the canvas — the kind of moment that feels like a conversation across five hundred years",
+      "unlock_level": 8
+    },
+    {
+      "id": "manon_new_05",
+      "alt": "Camille at the register of a small Bologna art supply shop, warm afternoon light cutting through the front window and catching dust motes in the air, laughing at something a customer said — caught completely unguarded, tortoiseshell glasses slightly askew, cream sweater sleeves pushed up, graceful hands gesturing over a spread of pigment samples in shades of warm terracotta and golden amber that perfectly match her own palette",
+      "unlock_level": 11
+    },
+    {
+      "id": "manon_new_06",
+      "alt": "Tight environmental shot: Camille's cramped apartment desk at midnight, a single brass lamp casting a honeyed circle of light over her color-coded notebook system, scattered gelato-stained napkins, and a half-drunk espresso — she's frozen mid-sentence writing, dark brown eyes wide and glinting behind her glasses as if the idea just arrived, while Botticelli the tabby watches from atop a teetering stack of Renaissance monographs with the expression of a very tired editor",
+      "unlock_level": 14
+    },
+    {
+      "id": "manon_new_07",
+      "alt": "Action shot — Camille is absolutely, chaotically dancing at a Bologna student house party, warm terracotta jacket half-shed and tied around her waist, golden blonde hair escaping its tuck, surrounded by laughing friends in a cramped kitchen with strings of amber lights overhead — her form is deeply questionable but her face is lit with total unselfconscious joy, the kind of dancing that only makes sense if you're thinking very hard about Flemish portraiture",
+      "unlock_level": 17
+    },
+    {
+      "id": "manon_new_08",
+      "alt": "Camille sits on the stone steps of a Bologna university portico in the golden hour, phone raised in elaborate careful composition, recreating a Renaissance portrait pose with one hand dramatically pressed to her chest and the other extended — the scene is lit like a Vermeer, warm light on her olive skin and the cream knit of her sweater, her canvas bag propped beside her as a prop, expression caught between absolutely serious artistic commitment and barely suppressed laughter",
+      "unlock_level": 20
+    },
+    {
+      "id": "manon_new_09",
+      "alt": "Wide atmospheric shot: Camille walks alone through Bologna's terracotta-roofed medieval arcade at blue hour, the ancient arched portico stretching endlessly ahead of her in warm amber and shadow, her small figure in a terracotta jacket with art museum pins catching the last light — she's paused to look up at a carved capital on a column, one hand resting on the stone, the city breathing quietly around her in the kind of still moment that feels like the opening frame of something",
+      "unlock_level": 23
+    },
+    {
+      "id": "manon_new_10",
+      "alt": "Close-up cinematic portrait: Camille hunched over a lightbox in a university study room, Renaissance slide transparencies fanned around her on the table, tortoiseshell glasses reflecting tiny golden rectangles of projected light, her face bathed in warm amber glow against the cool blue of the rest of the room — one hand pressed flat on the glass, the other raised with a single pointing finger, expression absolutely electric with the specific joy of someone who just cracked something open",
+      "unlock_level": 26
+    }
+  ]
+}

@@ -46,10 +46,10 @@
     },
     {
       "id": "warm",
-      "label": "Warm",
+      "label": "Fun",
       "icon": "wb_sunny_rounded",
-      "subtitle": "Feel-good vibes",
-      "description": "Friendship, support, comfort, easy-going",
+      "subtitle": "Light-hearted & fun to talk to",
+      "description": "Playful, witty, easy-going, feel-good vibes",
       "tile_gradient": [
         "#E65100",
         "#F57C00"

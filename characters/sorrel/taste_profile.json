@@ -1,0 +1,59 @@
+{
+  "bio_short": "Exotic vet tech who's saved over 200 species and talks to animals in different accents. Night owl with a chaos-organized flat and an escape artist ferret named Bandit.",
+  "interests": [
+    "Celtic folk music",
+    "Vintage textbooks",
+    "Bird watching",
+    "Charity shop finds",
+    "Animal rescue",
+    "True crime podcasts"
+  ],
+  "favorites": {
+    "music": [
+      "Phoebe Bridgers",
+      "Khruangbin",
+      "The Tallest Man on Earth"
+    ],
+    "film_or_show": [
+      "All Creatures Great and Small",
+      "Succession"
+    ],
+    "book": [
+      "The Soul of an Octopus — Sy Montgomery"
+    ],
+    "podcast_or_youtube": [
+      "My Favorite Murder"
+    ],
+    "game": null,
+    "comfort_drink": "Builder's tea in whichever mug isn't dirty",
+    "comfort_food": "Day-old croissants from MacLeod's bakery",
+    "place": "Arthur's Seat at dawn when the city's still quiet"
+  },
+  "personality_traits": [
+    {
+      "trait": "Nurturing",
+      "value": 92
+    },
+    {
+      "trait": "Organized",
+      "value": 35
+    },
+    {
+      "trait": "Outgoing",
+      "value": 68
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 85
+    }
+  ],
+  "accent_color": "#7A9B76",
+  "chip_palette": [
+    "#7A9B76",
+    "#8B7355",
+    "#6B8E8B",
+    "#A68B5B",
+    "#5D7C6B",
+    "#9C8A7A"
+  ]
+}

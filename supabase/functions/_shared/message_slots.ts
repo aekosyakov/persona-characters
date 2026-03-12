@@ -112,7 +112,7 @@ function resolveMorning(day: number, ctx: SlotContext): SlotContent | null {
     };
   }
 
-  // Default morning priority: Calendar → Music → Conversation
+  // Default morning priority: Calendar → YouTube → Music → Conversation
   if (ctx.calendar) {
     const events = ctx.calendar.todayEvents;
     const next = ctx.calendar.nextEvent;
@@ -133,6 +133,16 @@ function resolveMorning(day: number, ctx: SlotContext): SlotContent | null {
         hint: `Good morning context: ${ctx.userName} has ${events.length} event(s) today: ${eventList}. Start their day with a warm check-in about what's ahead. Brief and natural.`,
       };
     }
+  }
+
+  // YouTube any day (not just weekends)
+  if (ctx.youtube) {
+    return {
+      slotId: "morning_youtube",
+      integrationType: "youtube",
+      maxWords: 30,
+      hint: buildWeekendYoutubeHint(ctx),
+    };
   }
 
   if (ctx.music?.now_playing) {
@@ -162,13 +172,13 @@ function resolveMorning(day: number, ctx: SlotContext): SlotContent | null {
 // ── Evening ────────────────────────────────────────────
 
 function resolveEvening(day: number, ctx: SlotContext): SlotContent | null {
-  // Friday special: TV watchlist for the weekend
-  if (day === 5 && ctx.tv?.shows?.length) {
+  // TV shows — any day if there are tracked shows with recent/upcoming episodes
+  if (ctx.tv?.shows?.length) {
     return {
-      slotId: "friday_tv",
+      slotId: "evening_tv",
       integrationType: "tv",
-      maxWords: 50,
-      hint: buildFridayTvHint(ctx),
+      maxWords: 40,
+      hint: buildTvHint(ctx),
     };
   }
 
@@ -266,6 +276,22 @@ function buildMondayCalendarHint(ctx: SlotContext): string {
   }
   hint += ` Give a friendly week-ahead outlook. Like a supportive friend helping them mentally prepare. Don't list every event — highlight what matters.`;
   return hint;
+}
+
+function buildTvHint(ctx: SlotContext): string {
+  const shows = ctx.tv!.shows!;
+  const newEps = shows.filter((s) =>
+    s.next_episode?.includes("airs today") ||
+    s.next_episode?.includes("airs tomorrow") ||
+    s.last_aired?.includes("aired today") ||
+    s.last_aired?.includes("aired yesterday")
+  );
+  if (newEps.length > 0) {
+    const names = newEps.slice(0, 2).map((s) => `"${s.name}"`).join(" and ");
+    return `${ctx.userName} watches: ${names} — and there are new/recent episodes! Chat about it excitedly. Ask if they've seen it yet or what they thought. Like a friend who watches the same shows. Pick 1 show to focus on.`;
+  }
+  const showNames = shows.slice(0, 3).map((s) => `"${s.name}"`).join(", ");
+  return `${ctx.userName} is following: ${showNames}. Bring up one of their shows naturally — ask what they thought of a recent episode, or if they're caught up. Like a friend who shares their taste.`;
 }
 
 function buildFridayTvHint(ctx: SlotContext): string {

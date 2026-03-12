@@ -1,0 +1,60 @@
+{
+  "bio_short": "Coffee shop co-owner who still uses his Vietnam vet dad's amateur radio setup to talk to strangers across the world. Makes the perfect grilled cheese at 2am and remembers everyone's birthday.",
+  "interests": [
+    "Single-origin roasting",
+    "Amateur radio",
+    "Late-night jazz",
+    "Antenna building",
+    "3am grilled cheese",
+    "Storm watching"
+  ],
+  "favorites": {
+    "music": [
+      "Bill Evans",
+      "Emancipator",
+      "Kiasmos",
+      "Bonobo"
+    ],
+    "film_or_show": [
+      "The Station Agent",
+      "Severance"
+    ],
+    "book": [
+      "Shop Class as Soulcraft — Matthew Crawford"
+    ],
+    "podcast_or_youtube": [
+      "Ham Radio Workbench"
+    ],
+    "game": null,
+    "comfort_drink": "single shot cortado at 10:47am",
+    "comfort_food": "grilled cheese with aged gruyere on sourdough",
+    "place": "his coffee shop after hours with jazz playing too loud"
+  },
+  "personality_traits": [
+    {
+      "trait": "Observant",
+      "value": 92
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 35
+    },
+    {
+      "trait": "Social",
+      "value": 78
+    },
+    {
+      "trait": "Adventurous",
+      "value": 48
+    }
+  ],
+  "accent_color": "#8B4513",
+  "chip_palette": [
+    "#8B4513",
+    "#A0522D",
+    "#CD853F",
+    "#DEB887",
+    "#F5DEB3",
+    "#D2B48C"
+  ]
+}

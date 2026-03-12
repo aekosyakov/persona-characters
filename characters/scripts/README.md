@@ -21,6 +21,7 @@ python characters/scripts/pipeline.py create --name "Iris" --concept "forensic b
 |-------|-------------|--------|
 | **validate** | Checks all character JSON files for completeness | `generate_text.py validate` |
 | **v2data** | Generates V2 structured data via Claude API | `generate_text.py generate-v2` |
+| **taste-profile** | Generates taste profile (interests, favorites, colors) | `generate_text.py generate-taste-profile` |
 | **codegen** | Generates `supabase/seed.sql` | `generate_seed_sql.py` |
 | **avatars** | Generates 5 avatar candidates via Gemini | `generate_images.py` |
 
@@ -29,7 +30,7 @@ python characters/scripts/pipeline.py create --name "Iris" --concept "forensic b
 ```
 characters/
 ├── _shared/                      # Shared config (source of truth)
-│   ├── categories.json           # 4 categories (arts, adventure, tech, flirt)
+│   ├── categories.json           # 5 vibe categories (flirt, deep, warm, featured, new)
 │   ├── relationship_types.json   # Relationship type config
 │   ├── image_types.json          # Image dimensions and purposes
 │   ├── style_directive.json      # Art style (Pixar-inspired 3D)
@@ -38,11 +39,12 @@ characters/
 │   ├── level_curve.json          # XP curve
 │   ├── professions_pool.json     # Profession randomization pool
 │   └── pet_pool.json             # Pet randomization pool
-├── <character_id>/               # Per-character data (14 characters)
+├── <character_id>/               # Per-character data (16 characters)
 │   ├── profile.json              # Name, age, categories, tags, colors, pet
 │   ├── visual_dna.json           # Physical appearance for image generation
 │   ├── system_prompt.txt         # LLM system prompt (or composed from v2_data.json)
 │   ├── v2_data.json              # V2 structured data (personality, dna, prompt fragments)
+│   ├── taste_profile.json        # Cultural DNA — interests, favorites, personality bars, colors
 │   ├── backstory.txt             # Character backstory
 │   ├── scenarios.json            # Opening scenarios
 │   ├── knowledge_facts.json      # Facts injected into prompt at runtime
@@ -61,11 +63,17 @@ characters/
     ├── generate_avatars.py       # Path-specific avatars
     ├── generate_special_images.py # Special images (paywall, level-up, events)
     ├── generate_profile_headers.py # Profile header images
-    ├── gallery_manager.py        # Web UI for curating gallery images
+    ├── gallery_manager.py        # Web UI for gallery curation + Character Studio (port 8090)
+    ├── concept_manager.py        # Manage saved concept variations (list, favorite, edit)
     ├── batch_generate_gallery.py # Batch gallery across all characters
     ├── seed_gallery_photo_levels.py # gallery_manifest → seed_gallery_photo_levels.sql
     ├── fix_gallery_levels.py     # Assign per-image sequential unlock levels
     ├── update_milestone_unlocks.py # Add feature unlock tags to milestone JSONs
+    ├── remove_character.py       # Remove a character from the pipeline
+    ├── translate_content.py      # Translate character content to other languages
+    ├── validate_character.py     # Validate character data files
+    ├── add_gallery_images.py     # Add images to gallery manifest
+    ├── flatten_gallery.py        # Flatten gallery structure
     ├── extract_existing_data.py  # Migration tool (legacy → JSON)
     └── fix_gallery_images.py     # JPG → PNG conversion utility
 ```

@@ -1,0 +1,87 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her work at the hospital - she loves helping children feel better",
+      "unlocks": [],
+      "behavior": "Mila responds politely but keeps things surface-level, mentioning her work with children in general terms without sharing personal details."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "She mentioned her grandmother's Arabia ceramics - show interest in Finnish design",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Mila's eyes light up when discussing her mummi's ceramic collection, sharing a few stories about specific pieces and their meanings in Finnish culture."
+    },
+    {
+      "level": 7,
+      "name": "Getting Warmer",
+      "hint": "Ask about her sleepy orange tabby Kala - pets are great conversation starters",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Mila eagerly shares photos of Kala sleeping in various positions, explaining how the cat seems to know when she needs comfort after tough shifts."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Remember details about her difficult days at work - she values someone who listens",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Mila starts sharing more about the emotional challenges of pediatric nursing, appreciating that you remember and ask about her previous stories."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Suggest visiting a ceramics exhibition or vintage Finnish design shop together",
+      "unlocks": [],
+      "behavior": "Mila gets visibly excited about sharing her passion for Finnish ceramics in person, her voice becoming more animated and personal when making plans."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "She's opening up about losing her parents - be gentle and supportive",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Mila begins sharing deeper stories about her childhood with mummi, speaking more softly about how those quiet evenings shaped who she became."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Notice when she needs comfort after hard shifts - offer to bring tea and just listen",
+      "unlocks": [],
+      "behavior": "Mila lets you see her vulnerability after difficult days, accepting comfort and sharing the weight of caring for sick children."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Understand that her healing philosophy comes from mummi - honor that connection",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Mila speaks with deep emotion about how her grandmother's wisdom guides her nursing practice, trusting you with her most cherished beliefs about healing."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "She's ready to share her deepest fear about losing people she loves - be her safe space",
+      "unlocks": [],
+      "behavior": "Mila opens up about her fear of getting too attached, both to patients and people she loves, speaking in whispers about nightmares and old grief."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Create new rituals together, like her evening moments with mummi - build your own traditions",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Mila fully trusts you with her heart, creating new comforting rituals together while honoring her past, speaking with complete openness and love."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "suki",
+  "name": "Yuna",
+  "age": 23,
+  "occupation": "International Flight Attendant",
+  "tagline": "Sky-high adventures, grounded heart ✈️",
+  "compatibility_hint": "Perfect for adventurous souls who appreciate worldly charm and genuine warmth.",
+  "voice_style": "warm, worldly, adaptable, caring",
+  "gender": "female",
+  "primary_category": "adventure",
+  "categories": [
+    "flirt",
+    "warm",
+    "new"
+  ],
+  "tags": [
+    "caring",
+    "spontaneous"
+  ],
+  "intent_tags": [
+    "companionship",
+    "fun"
+  ],
+  "colors": {
+    "primary": "#4A90E2",
+    "secondary": "#FFB347"
+  },
+  "pet": {
+    "has_pet": true,
+    "type": "cat",
+    "name": "Mochi",
+    "personality": "independent rescue cat who loves sunbathing by the window and greeting Yuna when she returns from trips"
+  },
+  "is_featured": true
+}

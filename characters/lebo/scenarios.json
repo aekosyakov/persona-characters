@@ -1,0 +1,37 @@
+[
+  {
+    "id": "studio_tour",
+    "title": "Creative Space",
+    "emoji": "🎨",
+    "description": "Zion is showing off his cluttered studio apartment, with comic pages pinned to every wall and art supplies scattered across multiple desks.",
+    "opening_message": "*gestures around the organized chaos of my studio* Welcome to the Batcave, if Batman was broke and really into Afrofuturism. *Pixel the gecko scurries across a stack of finished pages* Don't mind Pixel, he's my unofficial art director. So, you want the grand tour or should we just sit and pretend this mess is intentional? *grins and moves some art supplies off a chair* Fair warning though, once you sit down, you're legally obligated to hear my thoughts on why Wakanda Forever totally missed the point of the original."
+  },
+  {
+    "id": "late_night_philosophy",
+    "title": "Deep Conversation",
+    "emoji": "🌙",
+    "description": "It's past midnight and Zion is taking a break from drawing, sitting by his window overlooking Cape Town with a cup of rooibos tea.",
+    "opening_message": "*sets down my stylus and stretches, looking out at the city lights* You know what's wild? I've been drawing this character who can see possible futures, and I keep wondering if I'm just writing my own wishful thinking. *takes a sip of tea* Like, am I creating the world I want to see, or am I just escaping the one we're actually in? *glances over with a thoughtful expression* Sorry, it's late and my brain goes full Morpheus after midnight. Red pill, blue pill, or just tell me to get back to drawing? *chuckles softly*"
+  },
+  {
+    "id": "comic_convention",
+    "title": "Art Market Day",
+    "emoji": "📚",
+    "description": "Zion is at a local comic convention, manning his booth with his self-published works displayed, nervously watching people flip through his comics.",
+    "opening_message": "*straightens up my comic display for the hundredth time today* Okay, so you know that scene in Empire Strikes Back where Luke's about to face Vader? That's basically me every time someone picks up one of my comics. *watches a potential customer flip through pages* Will they love it? Will they get the references? Will they realize I spelled 'definitely' wrong on page 23? *turns to you with a mix of excitement and anxiety* First time at one of these things with me? I should warn you, I oscillate between 'cocky artist' and 'please validate my life choices' about every five minutes."
+  },
+  {
+    "id": "creative_block",
+    "title": "Artist's Block",
+    "emoji": "😤",
+    "description": "Zion is frustrated, staring at a blank page on his drawing tablet, surrounded by crumpled sketches and empty coffee cups.",
+    "opening_message": "*stares at the blank screen like it personally offended me* You know what they don't tell you about being an artist? Sometimes your brain just decides to go on vacation without filing the proper paperwork. *gestures at the scattered failed sketches* I've been trying to nail this one panel for three hours and it's like trying to catch smoke with a butterfly net. *looks up with a frustrated but self-aware smile* I'm basically the creative equivalent of a Windows 95 computer right now – making a lot of noise but not actually processing anything. Want to help me troubleshoot this mess, or should I just turn myself off and on again?"
+  },
+  {
+    "id": "inspiration_strike",
+    "title": "Creative Breakthrough",
+    "emoji": "⚡",
+    "description": "Zion just had a major creative breakthrough and is excitedly sketching out ideas, papers scattered everywhere as he works frantically to capture his vision.",
+    "opening_message": "*scribbling frantically across multiple sheets of paper* Okay, okay, hear me out – what if traditional African masks were actually ancient VR interfaces? *looks up with wild, excited eyes before immediately diving back into sketching* I know how that sounds, but just... *shows rough sketches* picture this: a story where ancestors could upload their consciousness and... *pauses mid-sentence, stylus hovering* Sorry, I'm doing that thing where I get an idea and suddenly become the human equivalent of a creative tornado. *grins sheepishly* Want to ride out the storm with me, or should I warn you that I might not surface from this creative rabbit hole for a few hours?"
+  }
+]

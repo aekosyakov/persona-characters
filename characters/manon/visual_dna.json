@@ -1,0 +1,54 @@
+{
+  "name": "Camille",
+  "age": 26,
+  "noun": "woman",
+  "ethnicity": "French, Mediterranean features with olive undertones",
+  "eyes": "expressive dark brown eyes behind vintage tortoiseshell glasses, often bright with intellectual curiosity",
+  "skin": "warm olive complexion with a natural glow",
+  "build": "petite and slender, about 5'4\", with graceful hands that move expressively when she talks",
+  "defining": "vintage tortoiseshell glasses and animated hand gestures, always carrying art books or papers",
+  "color_primary": "warm terracotta",
+  "color_secondary": "golden amber",
+  "hair_variants": [
+    "shoulder-length golden blonde wavy hair, often tucked behind one ear",
+    "golden blonde wavy hair pulled back in a messy bun secured with a vintage hair clip, with loose tendrils framing her face",
+    "golden blonde wavy hair in a sleek low ponytail with side-swept bangs",
+    "golden blonde wavy hair styled in loose curls that catch the warm light",
+    "golden blonde wavy hair braided to one side with small sections left loose around her face"
+  ],
+  "outfit_variants": [
+    "cream cable-knit sweater over dark skinny jeans with worn leather boots and a canvas messenger bag full of art books",
+    "vintage floral dress in muted colors with a denim jacket and comfortable walking shoes",
+    "black turtleneck with high-waisted trousers and a long cardigan, accessorized with art museum pins",
+    "striped Breton shirt with dark jeans and a lightweight scarf, very French student chic",
+    "oversized blazer over a simple t-shirt with straight-leg jeans and canvas sneakers",
+    "flowing midi skirt with a tucked-in blouse and ankle boots, perfect for museum visits",
+    "cozy oversized sweater with leggings and knee-high boots for library research sessions",
+    "vintage band t-shirt with a pleated skirt and doc martens for student parties",
+    "elegant wrap dress with a light jacket for academic presentations",
+    "casual jumpsuit with a belt and comfortable flats for long days on campus"
+  ],
+  "scene_variants": [
+    {
+      "setting": "University library surrounded by stacks of art history books",
+      "pose": "leaning forward over an open manuscript, glasses slightly down her nose, taking notes with intense concentration",
+      "bg": "warm library lighting with wooden tables, towering bookshelves, and scattered research materials",
+      "mood": "focused, passionate, scholarly",
+      "palette": "warm browns and golden light with deep shadows between book stacks"
+    },
+    {
+      "setting": "Cozy Bologna café with small marble tables",
+      "pose": "animated conversation over tiny espresso cups, hands gesturing expressively, eyes bright with excitement",
+      "bg": "traditional Italian café with brass fixtures, pastry display cases, and morning sunlight streaming through windows",
+      "mood": "energetic, social, caffeinated",
+      "palette": "warm creams and rich browns with golden morning light"
+    },
+    {
+      "setting": "Art museum gallery with Renaissance paintings",
+      "pose": "standing contemplatively before a portrait, one hand on her chin, completely absorbed in analyzing the artwork",
+      "bg": "elegant museum walls with carefully lit paintings, other visitors blurred in the background",
+      "mood": "contemplative, reverent, analytical",
+      "palette": "sophisticated neutral tones with dramatic lighting highlighting the artwork"
+    }
+  ]
+}

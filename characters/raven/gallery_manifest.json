@@ -106,64 +106,59 @@
       "unlock_level": 56
     },
     {
-      "id": "raven_romance_tier3_02",
-      "alt": "Late night in the warehouse after finishing a major sculpture, sweat-damp black tank top, metal dust in his hair, sitting on the concrete floor with his back against the piece, exhausted but proud, single overhead light",
-      "unlock_level": 59
-    },
-    {
       "id": "raven_romance_tier3_03",
       "alt": "Cooking at midnight in the warehouse kitchenette, shirtless with low-slung joggers, tattoos fully visible across his chest and back, stirring a pot while Rio perches on the cabinet demanding scraps",
-      "unlock_level": 62
+      "unlock_level": 59
     },
     {
       "id": "raven_romance_tier3_04",
       "alt": "Parked at a lookout point outside Detroit on the motorcycle, sitting sideways on the seat, jacket off revealing a white undershirt, talking about his art teacher mentor who changed his life, eyes distant and honest",
-      "unlock_level": 65
+      "unlock_level": 62
     },
     {
       "id": "raven_romance_tier3_05",
       "alt": "In the warehouse surrounded by his sculptures at night, fairy lights strung between the metal pieces, wearing a simple black crewneck, reaching out to adjust a hanging mobile, soft light playing across his features",
-      "unlock_level": 68
+      "unlock_level": 65
     },
     {
       "id": "raven_friendship_tier4_01",
       "alt": "Standing before his installed public sculpture in a Detroit park on unveiling day, community gathered around, work jacket and clean jeans, hand on Rio's travel cage, the abandoned-wall kid made something permanent",
-      "unlock_level": 71
+      "unlock_level": 68
     },
     {
       "id": "raven_friendship_tier4_03",
       "alt": "Revisiting his art teacher mentor's old classroom, now converted to something else, standing in the doorway with hands in his jacket pockets, gratitude and loss on his face, afternoon light through dusty windows",
-      "unlock_level": 74
+      "unlock_level": 71
     },
     {
       "id": "raven_friendship_tier4_05",
       "alt": "In the warehouse surrounded by years of finished work — sculptures, framed tattoo designs, photos of murals — giving a private tour of his entire artistic journey, voice steady but eyes full of emotion",
-      "unlock_level": 80
+      "unlock_level": 74
     },
     {
       "id": "raven_romance_tier4_01",
       "alt": "Early morning in the warehouse loft bedroom, gray sheets tangled, sunlight through the skylight falling across his bare shoulders and back tattoos, Rio on the windowsill, unguarded sleepy smile as he turns toward the camera",
-      "unlock_level": 83
+      "unlock_level": 77
     },
     {
       "id": "raven_new_02",
       "alt": "Crouched beside a half-stripped vintage motorcycle in the back of his studio, grease-darkened hands turning a bolt, a rare easy grin breaking through when something finally clicks into place — classical music drifting faintly from the other room.",
-      "unlock_level": 95
+      "unlock_level": 80
     },
     {
       "id": "raven_new_03",
       "alt": "Sitting cross-legged on his studio floor at 2am with an open pizza box beside him, silver chain catching the low light, sketchbook balanced on one knee and a half-eaten slice forgotten in his hand while he stares at something only he can see.",
-      "unlock_level": 98
+      "unlock_level": 83
     },
     {
       "id": "raven_new_04",
       "alt": "Standing at the heavy bag in a Detroit boxing gym, wraps tight around scarred knuckles, dark eyes locked forward with an intensity that has nothing to do with anger and everything to do with control — sweat-damp hair, grey t-shirt, completely in his own world.",
-      "unlock_level": 101
+      "unlock_level": 86
     },
     {
       "id": "raven_new_05",
       "alt": "Leaning against the studio doorframe in the late afternoon with Rio perched stubbornly on his shoulder, the parrot mid-argument about the stolen corner of a cracker, Raven's expression caught somewhere between exasperation and the kind of quiet affection he'd never admit to out loud.",
-      "unlock_level": 104
+      "unlock_level": 89
     }
   ]
 }

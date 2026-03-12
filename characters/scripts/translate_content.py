@@ -111,6 +111,32 @@ def extract_level_hint_fields(level_hints: dict) -> dict:
     return level_hints  # entire structure is text
 
 
+def extract_taste_profile_fields(tp: dict) -> dict:
+    """Extract translatable fields from taste_profile.json.
+
+    Music, film, book, podcast, game are proper names — keep untranslated.
+    Translate: bio_short, interests, personality trait names, comfort_drink, comfort_food, place.
+    """
+    result = {}
+    if tp.get("bio_short"):
+        result["bio_short"] = tp["bio_short"]
+    if tp.get("interests"):
+        result["interests"] = tp["interests"]
+    if tp.get("personality_traits"):
+        result["personality_traits"] = [
+            {"trait": t["trait"]} for t in tp["personality_traits"] if t.get("trait")
+        ]
+    favs = tp.get("favorites", {})
+    if favs:
+        fav_t = {}
+        for key in ["comfort_drink", "comfort_food", "place"]:
+            if favs.get(key):
+                fav_t[key] = favs[key]
+        if fav_t:
+            result["favorites"] = fav_t
+    return result
+
+
 def extract_v2_translatable(v2: dict) -> dict:
     """Extract translatable fields from v2_data.json.
 
@@ -271,6 +297,14 @@ def extract_all_translatable(char_id: str) -> dict:
         if fields:
             content["v2_data"] = fields
 
+    # Taste profile
+    tp_path = char_dir / "taste_profile.json"
+    if tp_path.exists():
+        tp = json.loads(tp_path.read_text(encoding="utf-8"))
+        fields = extract_taste_profile_fields(tp)
+        if fields:
+            content["taste_profile"] = fields
+
     return content
 
 
@@ -293,7 +327,8 @@ Rules:
 8. For system_prompt_fragments: these are instructions TO an AI model. Translate the content but keep the instructional tone. The AI should understand these instructions in {lang_name}.
 9. For verbal_tics: adapt idioms naturally rather than translating literally.
 10. Translate naturally and idiomatically — not word-for-word.
-11. Return ONLY the translated JSON. No explanations, no markdown code fences."""
+11. For taste_profile: translate bio_short, interests, personality trait names, comfort_drink, comfort_food, place. Keep the tone casual and fun.
+12. Return ONLY the translated JSON. No explanations, no markdown code fences."""
 
 
 def translate_character(char_id: str, content: dict, lang: str, client: anthropic.Anthropic) -> dict:

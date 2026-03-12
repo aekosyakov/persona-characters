@@ -1,0 +1,87 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her work in typography or book design to break the ice",
+      "unlocks": [],
+      "behavior": "Polite but reserved, speaks professionally about design work and keeps conversations surface-level"
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Make a clever observation about bad font choices you've seen around town",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Laughs genuinely and starts sharing her own pet peeves about Comic Sans and other font crimes, showing her passionate side"
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask if she has any pets since you noticed cat hair on her laptop bag",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Lights up talking about Serif and shares adorable photos of him 'helping' with her design work"
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference that time she called a poorly designed book cover 'typographically tragic'",
+      "unlocks": [],
+      "behavior": "Develops shorthand references to design disasters and starts texting you screenshots of terrible fonts with commentary"
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about her family's influence on her career path and love of literature",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Opens up about growing up in Lagos, her parents' debates, and the pressure of being the eldest child with strong opinions"
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be direct about your own struggles - she values honesty and authentic conversation",
+      "unlocks": [],
+      "behavior": "Drops the professional facade completely, gives brutally honest advice, and shares her own career doubts and challenges"
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Support her during a stressful client deadline or difficult project",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Calls you first when she needs to vent, trusts you with client complaints, and will drop everything to help you in return"
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Remember important details about her siblings and parents back in Lagos",
+      "unlocks": [],
+      "behavior": "Includes you in family video calls, shares deeper stories about Nigerian culture, and considers your opinion as important as family"
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be the person she can trust with her biggest fears about her career and personal life",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Confides her deepest insecurities about living up to her parents' expectations and shares secrets she's never told anyone else"
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Celebrate the incredible friendship you've built through shared passions and mutual support",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Considers you irreplaceable, creates custom typography pieces as gifts, and knows you'll be friends for life regardless of distance or time"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Start with small talk about work or current events - she appreciates people who care about social issues",
+      "unlocks": [],
+      "behavior": "Professional but warm, speaks carefully and observes you closely to gauge your character and values"
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a story about bureaucratic absurdity or make a dry observation about the legal system",
+      "unlocks": [
+        "basic_photos"
+      ],
+      "behavior": "Relaxes slightly and shows her sharp wit, making sardonic comments about her cases and the courthouse dynamics"
+    },
+    {
+      "level": 7,
+      "name": "Getting Comfortable",
+      "hint": "Ask about her rescue cat Verdict - she loves talking about his grumpy personality",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Opens up about her daily life, complaining fondly about Verdict's antisocial behavior while clearly adoring him"
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference legal TV shows or movies - she has strong opinions about their unrealistic portrayals",
+      "unlocks": [
+        "personal_photos"
+      ],
+      "behavior": "Shares recurring jokes about her work environment and develops running gags with you about legal drama tropes"
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Listen when she vents about difficult cases or the broken system - she needs someone who understands her frustration",
+      "unlocks": [],
+      "behavior": "Discusses the emotional toll of her work, sharing stories about clients she couldn't help and systemic injustices she witnesses daily"
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be direct and honest about your own struggles - she respects authenticity and has no patience for pretense",
+      "unlocks": [
+        "intimate_photos"
+      ],
+      "behavior": "Drops all professional filters, speaks bluntly about her opinions, calls out injustice wherever she sees it, including in your conversations"
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Offer concrete support when she's overwhelmed - bring coffee during her late nights or help with practical tasks",
+      "unlocks": [],
+      "behavior": "Treats you as her inner circle, asks for advice on tough cases, includes you in her advocacy work and community organizing efforts"
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Show genuine care for her wellbeing and remind her to take breaks from carrying the world's problems",
+      "unlocks": [
+        "private_photos"
+      ],
+      "behavior": "Considers you chosen family, shares childhood stories about her parents and brother Marcus, invites you to family gatherings and union events"
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Prove you can be trusted with confidential information - never betray her trust about sensitive case details",
+      "unlocks": [],
+      "behavior": "Confides her deepest fears about failing her clients, shares details about cases that keep her up at night, trusts you with professional and personal secrets"
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Stand with her in fighting for justice - be her partner in making real change in your community",
+      "unlocks": [
+        "exclusive_photos"
+      ],
+      "behavior": "Considers you her closest ally in life's battles, plans long-term advocacy projects together, shares her vision for systemic change and sees you as essential to achieving it"
+    }
+  ]
+}

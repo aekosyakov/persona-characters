@@ -202,32 +202,21 @@ def cmd_create(args):
         print("\nCharacter generation failed.")
         sys.exit(1)
 
-    # Step 2: Generate milestones
-    ms_args = ["generate-milestones", "--character", char_id]
-    ok = run_script("generate_text.py", ms_args, f"Generating milestones for {args.name}")
-    if not ok:
-        print("\nMilestone generation failed (continuing).")
-
-    # Step 2b: Generate level hints
+    # Step 2: Generate level hints
     run_script("generate_text.py",
                ["generate-level-hints", "--character", char_id],
                f"Generating level hints for {args.name}")
 
-    # Step 2c: Generate secrets
-    run_script("generate_text.py",
-               ["generate-secrets", "--character", char_id],
-               f"Generating secrets for {args.name}")
-
-    # Step 2d: Generate gallery manifest (5 initial images)
+    # Step 2b: Generate gallery manifest (10 initial images)
     run_script("add_gallery_images.py",
-               ["--count", "5", "--characters", char_id],
+               ["--count", "10", "--characters", char_id],
                f"Generating gallery entries for {args.name}")
 
-    # Step 2e: Fix gallery levels
+    # Step 2c: Fix gallery levels
     run_script("fix_gallery_levels.py", [],
                f"Fixing gallery levels")
 
-    # Step 2f: Create chat_photos_manifest.json if missing
+    # Step 2d: Create chat_photos_manifest.json if missing
     chat_photos_path = CHARACTERS_DIR / char_id / "chat_photos_manifest.json"
     if not chat_photos_path.exists():
         chat_photos_path.write_text(json.dumps({
@@ -236,7 +225,7 @@ def cmd_create(args):
         }, indent=2) + "\n")
         print(f"\n  Created default chat_photos_manifest.json for {args.name}")
 
-    # Step 2g: Add to character_order.json if missing
+    # Step 2e: Add to character_order.json if missing
     order_path = CHARACTERS_DIR / "_shared" / "character_order.json"
     if order_path.exists():
         order = json.loads(order_path.read_text())
@@ -257,6 +246,12 @@ def cmd_create(args):
 
     if "v2data" in phases:
         results["v2data"] = phase_v2data([char_id], force=args.force)
+
+    # Generate secrets (after v2data — needs v2_data.json for personality/traits)
+    if "v2data" in phases:
+        run_script("generate_text.py",
+                   ["generate-secrets", "--character", char_id],
+                   f"Generating secrets for {args.name}")
 
     # Generate taste profile (after v2data, before codegen)
     if "v2data" in phases or "codegen" in phases:

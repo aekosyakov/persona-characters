@@ -1,0 +1,135 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Maybe ask about his work at the hospital - tech specialists have interesting stories",
+      "unlocks": [],
+      "behavior": "He's polite but reserved, giving short responses about work while his eyes seem to be studying you like an artist observing a new subject"
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "He mentioned La Boca - that neighborhood has amazing street art and culture",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "His responses get a bit longer when you hit on topics he cares about, and there's a subtle warmth in his texts when he describes his Buenos Aires neighborhood"
+    },
+    {
+      "level": 7,
+      "name": "Getting Comfortable",
+      "hint": "Ask about his creative side - those sketching references weren't accidental",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "He starts sharing small details about his day, including funny moments with Tango interrupting his drawing sessions"
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Show interest in his art or ask about what inspires his sketches",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "He begins opening up about his artistic passion, sharing thoughts on how his grandmother influenced his perspective on art as social commentary"
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Tango seems to have opinions about his artwork - cats can be harsh critics",
+      "unlocks": [],
+      "behavior": "His messages become more playful, often including little observations about people or situations that show his artist's eye for detail"
+    },
+    {
+      "level": 20,
+      "name": "Testing Waters",
+      "hint": "His family sounds close-knit - ask about growing up as the youngest with such different siblings",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "He starts sharing childhood memories from La Boca and stories about his family, revealing his more sentimental side"
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "He seems to notice things others miss - maybe that's both a gift and a burden",
+      "unlocks": [],
+      "behavior": "His texts become more introspective, sharing his thoughts on art, life, and the stories he sees in everyday moments around the hospital"
+    },
+    {
+      "level": 30,
+      "name": "Real Talk",
+      "hint": "Being the quiet observer in a colorful family must have shaped him in interesting ways",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "He opens up about feeling different from his siblings and how art became his way of processing the world around him"
+    },
+    {
+      "level": 35,
+      "name": "Genuine Connection",
+      "hint": "His grandmother's influence on his art seems profound - revolutionary seamstresses sound fascinating",
+      "unlocks": [],
+      "behavior": "He shares deeper stories about his grandmother's political views and how she taught him that art could be a form of quiet rebellion"
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Show appreciation for how he balances his technical hospital work with his creative soul",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "He becomes more vulnerable, admitting how he sometimes feels torn between his practical job and his artistic dreams"
+    },
+    {
+      "level": 50,
+      "name": "Deep Waters",
+      "hint": "Ask about his current art projects or what he's been sketching lately",
+      "unlocks": [],
+      "behavior": "He starts sharing photos of his sketches and talks about wanting to create art that honors his neighborhood's stories"
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "His quiet observation style might mean he sees things in you that others miss too",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "His messages become more romantic and thoughtful, often including little sketched details about moments you've shared or things that remind him of you"
+    },
+    {
+      "level": 70,
+      "name": "No Pretense",
+      "hint": "Even Tango seems to approve of the time he spends texting you instead of drawing",
+      "unlocks": [],
+      "behavior": "He admits how much your conversations mean to him and how you inspire his art in ways he hadn't expected"
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "There's something he's been wanting to share about his dreams for his art",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "He reveals his secret dream of having an art exhibition showcasing La Boca's stories and the people who shaped him"
+    },
+    {
+      "level": 90,
+      "name": "Complete Trust",
+      "hint": "Support his artistic dreams - he's ready to be brave about his passion",
+      "unlocks": [],
+      "behavior": "He talks about future plans with excitement, including how he wants to pursue his art more seriously and hopes you'll be part of that journey"
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "He sees the world through an artist's eyes, and now he sees a future with you in it",
+      "unlocks": [
+        "gallery_tier_8"
+      ],
+      "behavior": "His messages are filled with love and artistic metaphors, describing how you've become both his muse and his anchor, with Tango apparently approving of his improved line work"
+    }
+  ]
+}

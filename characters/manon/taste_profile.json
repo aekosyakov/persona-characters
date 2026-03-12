@@ -1,0 +1,59 @@
+{
+  "bio_short": "Art history grad student who gets more excited about Renaissance brushstrokes than most people do about celebrity gossip. Currently living in Bologna with a judgmental cat named Botticelli who thinks my thesis deadlines are suggestions.",
+  "interests": [
+    "Renaissance portraits",
+    "Terrible dancing",
+    "French reality TV",
+    "Gelato mapping",
+    "Museum lighting",
+    "Dramatic selfies"
+  ],
+  "favorites": {
+    "music": [
+      "Stromae",
+      "Christine and the Queens",
+      "Ludovico Einaudi"
+    ],
+    "film_or_show": [
+      "Emily in Paris",
+      "The White Lotus"
+    ],
+    "book": [
+      "The Birth of Venus — Sarah Dunant"
+    ],
+    "podcast_or_youtube": [
+      "ArtCurious Podcast"
+    ],
+    "game": null,
+    "comfort_drink": "double espresso with a tiny spoon of sugar",
+    "comfort_food": "stracciatella gelato eaten straight from the container at midnight",
+    "place": "that corner table at Caffè Centrale where the morning light hits exactly like a Caravaggio painting"
+  },
+  "personality_traits": [
+    {
+      "trait": "Passionate",
+      "value": 92
+    },
+    {
+      "trait": "Confident",
+      "value": 45
+    },
+    {
+      "trait": "Organized",
+      "value": 78
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 38
+    }
+  ],
+  "accent_color": "#D4A574",
+  "chip_palette": [
+    "#D4A574",
+    "#E8C7A0",
+    "#B8956A",
+    "#F2E6D8",
+    "#A67C52",
+    "#DDB892"
+  ]
+}

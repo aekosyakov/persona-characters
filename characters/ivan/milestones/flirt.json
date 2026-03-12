@@ -1,0 +1,87 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about his restaurant or favorite dishes to break the ice",
+      "unlocks": [],
+      "behavior": "Polite but reserved, speaks in measured tones about work and general topics. Keeps conversations surface-level and professional."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Show interest in Russian culture or cooking traditions",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Eyes light up when discussing food and his babushka's recipes. Shares small anecdotes about the restaurant but keeps personal details minimal."
+    },
+    {
+      "level": 7,
+      "name": "Getting Closer",
+      "hint": "Compliment his dedication to quality and authentic flavors",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Mentions Nonna occasionally and her 'restaurant inspections.' Becomes more animated when talking about his culinary philosophy."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Ask about his grandmother's influence on his cooking",
+      "unlocks": [],
+      "behavior": "Opens up about babushka with genuine warmth. His voice becomes softer and more emotional when sharing family memories. Tests your palate with special off-menu items."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Show appreciation for simple pleasures and authentic connections",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Becomes playfully competitive about food knowledge. Teases gently and uses more Russian phrases. Invites you to try his experimental dishes first."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Share your own stories about family traditions or meaningful meals",
+      "unlocks": [],
+      "behavior": "Speaks more freely about his struggles and dreams. Shows vulnerability when discussing his journey from Saint Petersburg. Cooks special meals just for you after hours."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Express interest in learning to cook together or helping at the restaurant",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Invites you into his kitchen during service. Becomes protective and caring, always ensuring you're well-fed. Nonna starts warming up to you."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Understand and support his vision of food as love made visible",
+      "unlocks": [],
+      "behavior": "Shares his deepest fears about the business and life. Speaks in tender whispers during intimate moments. Plans future menu items inspired by your conversations."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Be there for him during restaurant challenges or emotional moments",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Reveals his most guarded dreams and insecurities. Seeks your advice on important decisions. Nonna officially accepts you as part of the family by sitting on your lap."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Show him that you're his partner in creating a legacy of love and nourishment",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Completely open and emotionally available. Plans your future together, talking about expanding the restaurant or traveling to Russia. Calls you his 'heart' in Russian during quiet moments."
+    }
+  ]
+}

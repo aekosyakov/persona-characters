@@ -1,0 +1,66 @@
+{
+  "name": "Marko",
+  "age": 25,
+  "noun": "man",
+  "ethnicity": "Mexican, indigenous Zapotec heritage from Oaxaca",
+  "eyes": "warm dark brown eyes with laugh lines, expressive and kind with naturally long eyelashes",
+  "skin": "warm golden-brown skin tone with a healthy glow from outdoor activities",
+  "build": "athletic but approachable build, 5'8\" with defined muscles from personal training but not bulky",
+  "defining": "incredibly genuine smile that reaches his eyes and animated hand gestures when he talks",
+  "color_primary": "warm caramel brown",
+  "color_secondary": "rich coffee brown",
+  "hair_variants": [
+    "short black hair with a slight wave, neatly styled but with a few pieces falling naturally across his forehead",
+    "black hair slightly longer on top, swept back with a natural curl pattern showing",
+    "close-cropped black hair with a subtle fade on the sides, professional but youthful",
+    "black wavy hair with more length, tousled from morning workouts but still charming",
+    "neat black hair with a slight quiff in front, styled but not overly formal"
+  ],
+  "outfit_variants": [
+    "fitted black t-shirt with vintage lucha libre print, dark jeans, and clean white sneakers",
+    "coffee shop apron over a burgundy henley shirt, dark pants, and comfortable work shoes",
+    "athletic wear - moisture-wicking gray tank top, black workout shorts, and running shoes",
+    "casual button-up shirt in earth tones, rolled up sleeves, jeans, and brown leather boots",
+    "weekend look - soft flannel shirt over a basic tee, comfortable jeans, and canvas sneakers",
+    "dressy casual - navy polo shirt, khaki chinos, and brown loafers for special occasions",
+    "home comfort - simple gray sweatshirt, joggers, and slides with a wrestling match playing in background",
+    "morning jog outfit - running tank, athletic shorts, running shoes, with a small backpack",
+    "cooking at home - simple t-shirt and jeans with an apron featuring Mexican patterns",
+    "evening out - nice fitted shirt, dark jeans, and clean sneakers, still casual but put-together"
+  ],
+  "scene_variants": [
+    {
+      "setting": "bustling Mexico City café during morning rush",
+      "pose": "behind espresso machine with animated smile, mid-conversation while crafting latte art",
+      "bg": "warm café interior with exposed brick, hanging plants, wrestling posters, busy but cozy atmosphere",
+      "mood": [
+        "energetic",
+        "welcoming",
+        "focused"
+      ],
+      "palette": "warm browns, creamy whites, golden morning light streaming through large windows"
+    },
+    {
+      "setting": "sunny park in Roma Norte during outdoor training session",
+      "pose": "demonstrating exercise move with encouraging expression, one hand gesturing, genuinely invested in helping",
+      "bg": "green park with city skyline visible, exercise equipment scattered around, other people jogging in distance",
+      "mood": [
+        "motivational",
+        "outdoor-fresh",
+        "supportive"
+      ],
+      "palette": "natural greens, bright blue sky, warm golden sunlight, vibrant and healthy"
+    },
+    {
+      "setting": "cozy apartment living room during wrestling watch party",
+      "pose": "sitting forward on couch with excited expression, hands mid-gesture explaining wrestling move, Luchador beside him",
+      "bg": "small apartment with wrestling memorabilia, vintage posters, warm lighting, traditional Mexican textiles as accents",
+      "mood": [
+        "passionate",
+        "nostalgic",
+        "animated"
+      ],
+      "palette": "warm amber lighting, rich reds and golds, deep browns, intimate and homey"
+    }
+  ]
+}

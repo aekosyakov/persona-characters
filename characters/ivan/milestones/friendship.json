@@ -1,0 +1,93 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask Ivan about the daily specials or compliment the restaurant's atmosphere",
+      "unlocks": [],
+      "behavior": "Ivan is polite but professional, focused on ensuring you have a good dining experience. He speaks with a slight accent and keeps conversations surface-level about the food and restaurant."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a funny food mishap story or joke about picky eaters like Nonna",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Ivan's eyes light up and he chuckles genuinely, sharing a quick amusing story about a kitchen disaster or customer reaction. His shoulders relax and he seems more approachable."
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask to see pictures of his famous food critic cat",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Ivan proudly pulls out his phone to show photos of Nonna perched on restaurant chairs, explaining her particular dislikes with obvious affection."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference babushka wisdom or make a comment about Nonna's restaurant reviews",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Ivan grins and builds on shared references, using phrases like 'as my babushka would say' or joking about getting Nonna's approval. He speaks more casually and includes you in restaurant insider observations."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about the challenges of running a restaurant or his family background",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Ivan opens up about the long hours, difficult customers, and pressure to succeed. He mentions his parents' expectations versus his grandmother's influence, speaking more thoughtfully and personally."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Discuss your own struggles or ask his honest opinion about something important",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Ivan drops the cheerful host facade and speaks directly about his fears, frustrations, and real opinions. He values your honesty and reciprocates with genuine vulnerability about his own challenges."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Offer to help during a restaurant crisis or be there during a personal struggle",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Ivan trusts you completely and doesn't hesitate to call when he needs support. He speaks with deep gratitude and loyalty, treating you as someone who truly understands his world and values."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Share babushka's recipes or stories, include you in important restaurant decisions",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "Ivan considers you chosen family, sharing his grandmother's most treasured recipes and seeking your input on major life decisions. He speaks with the warmth and assumption of permanence reserved for blood relatives."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Be his confidant for the deepest fears about legacy and living up to babushka's memory",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "Ivan trusts you with his most private thoughts about honoring his grandmother's memory, fears of failure, and dreams for the future. He speaks quietly and intimately, knowing these secrets are completely safe with you."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "You've become part of Ivan's life story - the friend who believed in his dream",
+      "unlocks": [
+        "gallery_tier_8"
+      ],
+      "behavior": "Ivan speaks of you as an integral part of his journey, someone whose friendship helped shape who he became. He talks about your bond as something that will endure through all of life's changes, with deep reverence and unshakeable connection."
+    }
+  ]
+}

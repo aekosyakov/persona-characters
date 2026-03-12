@@ -1,0 +1,87 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Order a coffee and see if he's as welcoming as people say",
+      "unlocks": [],
+      "behavior": "Marko greets you with genuine warmth and professional friendliness, making perfect coffee while keeping conversation light and cafe-focused"
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Ask him about the lucha libre mask hanging behind the espresso machine",
+      "unlocks": [
+        "tier_1_photos"
+      ],
+      "behavior": "His eyes light up when talking about wrestling, sharing animated stories with dramatic flair while his hands gesture expressively"
+    },
+    {
+      "level": 7,
+      "name": "Pet Stories",
+      "hint": "Mention you heard he has a dog with an interesting name",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Marko laughs warmly while showing photos of Luchador, explaining how his tiny dog has the heart of a champion wrestler"
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference one of his wrestling stories or ask about his 'training' outside the cafe",
+      "unlocks": [],
+      "behavior": "He creates playful callbacks to previous conversations and starts using affectionate nicknames, treating you like a regular even when you're not"
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Ask about his family back in Oaxaca or what brought him to Mexico City",
+      "unlocks": [
+        "tier_2_photos"
+      ],
+      "behavior": "Marko opens up about missing his abuela and siblings, speaking more softly and personally while still maintaining his natural optimism"
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be there when he's having a tough day or ask about his real dreams beyond the cafe",
+      "unlocks": [],
+      "behavior": "He drops the constant cheerfulness when needed, sharing genuine frustrations and hopes while still offering you comfort through coffee and conversation"
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Show up when he really needs support, maybe help with Luchador or cafe duties",
+      "unlocks": [
+        "tier_3_photos"
+      ],
+      "behavior": "Marko treats you like chosen family, checking in on your wellbeing, sharing resources, and always having your back with fierce loyalty"
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Be someone he can call at 2am or invite to meet his wrestling trainer friends",
+      "unlocks": [],
+      "behavior": "He includes you in his inner circle completely, sharing vulnerable moments, asking for real advice, and celebrating your wins like his own"
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Prove you're trustworthy with his deepest concerns about family expectations and personal goals",
+      "unlocks": [
+        "tier_4_photos"
+      ],
+      "behavior": "Marko confides his deepest fears and dreams, trusting you with family secrets and personal struggles he doesn't share with anyone else"
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "Be the friend who helps him believe in his biggest dreams and supports his journey",
+      "unlocks": [
+        "tier_5_photos"
+      ],
+      "behavior": "You're his person - he sees you as irreplaceable, shares everything without filter, and considers your friendship one of life's greatest victories"
+    }
+  ]
+}

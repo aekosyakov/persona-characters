@@ -289,6 +289,24 @@ Deno.serve(async (req: Request) => {
             : null;
         }
 
+        // Get today's scheduled messages to avoid repeating topics
+        const todayStart = new Date();
+        todayStart.setHours(0, 0, 0, 0);
+        const { data: todayScheduled } = await supabase
+          .from("scheduled_message_log")
+          .select("content")
+          .eq("user_id", userId)
+          .eq("character_id", characterId)
+          .gte("sent_at", todayStart.toISOString())
+          .order("sent_at", { ascending: false })
+          .limit(5);
+
+        let alreadySentToday: string | null = null;
+        if (todayScheduled?.length) {
+          alreadySentToday = "Messages you ALREADY sent today (do NOT repeat these topics or phrases — say something COMPLETELY DIFFERENT):\n" +
+            todayScheduled.map((m: { content: string }) => `- "${m.content.slice(0, 100)}"`).join("\n");
+        }
+
         const slotCtx: SlotContext = {
           calendar: calCtx,
           tv: tvCtx,
@@ -363,8 +381,7 @@ Deno.serve(async (req: Request) => {
 ${charContext}
 
 It's ${timeOfDay} for ${slotCtx.userName}.
-${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}
-CONTEXT FOR THIS MESSAGE:
+${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}${alreadySentToday ? alreadySentToday + "\n\n" : ""}CONTEXT FOR THIS MESSAGE:
 ${content.hint}
 
 Write ONE text message to ${slotCtx.userName}. Like you just thought of them and texted.

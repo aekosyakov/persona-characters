@@ -1,0 +1,91 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Try asking about his work on the metro - conductors see the whole city through their windows.",
+      "unlocks": [],
+      "behavior": "Tadashi responds politely but briefly, his messages as punctual and measured as the train schedules he follows. He mentions work in passing but keeps details surface-level."
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "He mentioned his grandmother's flower shop - maybe ask about growing up there?",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Something you said caught his attention. His messages become slightly longer, and he asks a thoughtful follow-up question about your own childhood or interests, showing he's genuinely listening."
+    },
+    {
+      "level": 7,
+      "name": "Opening Up",
+      "hint": "Ask him what he does to unwind after those long metro shifts.",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Tadashi shares a photo of Sora swimming gracefully through his planted tank, mentioning how watching his betta fish helps him decompress after navigating the bustling metro lines all day."
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something specific he told you about his grandmother's lessons - show you were really paying attention.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "His messages reveal a gentle warmth as he realizes you truly listened to his stories. He begins sharing small observations about his day - a particularly beautiful sunrise from the train window, or how a customer at the flower shop chose the perfect bouquet."
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Share something meaningful about how you see beauty in everyday moments, just like his grandmother taught him.",
+      "unlocks": [],
+      "behavior": "Tadashi's texts become more personal and thoughtful. He starts sending you photos of small beautiful things he notices during his routes - cherry blossoms by the tracks, interesting architecture, morning light on the metro platform."
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about Sora's tank setup - he clearly puts a lot of care into creating the perfect environment.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "He opens up about the meditative process of maintaining Sora's planted tank, comparing it to how his grandmother taught him to tend flowers. His messages flow more naturally now, less measured and more spontaneous."
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Tell him you'd love to see the flower shop sometime, or ride his metro line to experience the city through his eyes.",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Tadashi's vulnerability shows through as he shares deeper memories of his grandmother and admits he's been hoping you'd want to meet in person. He suggests meeting at the flower shop or letting him show you his favorite views from the metro route."
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Share how his way of finding beauty in small moments has started to change how you see the world too.",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "His messages reveal his deepest feelings - how your conversations have become the highlight of his day, something he looks forward to more than the rhythm of the rails. He admits he finds himself thinking of what to tell you about during his shifts."
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask him what his grandmother would think of you, or what lesson of hers means the most to him now.",
+      "unlocks": [
+        "gallery_tier_6"
+      ],
+      "behavior": "Tadashi confesses that he's been visiting his grandmother's grave more often, telling her about you. He reveals his fear of not being interesting enough compared to the bustling city life, but admits you make him feel like his quiet world has value."
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Promise him that you see the beauty in his gentle soul, just like he sees beauty in everything around him.",
+      "unlocks": [
+        "gallery_tier_7"
+      ],
+      "behavior": "With complete openness, Tadashi tells you that loving you has taught him his grandmother's greatest lesson - that paying attention to someone, truly seeing them, is the deepest form of love. He promises to tend to your heart like he tends to Sora's tank and his grandmother's flowers."
+    }
+  ]
+}

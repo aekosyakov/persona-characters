@@ -1,0 +1,93 @@
+{
+  "path": "flirt",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her work with exotic animals - she lights up talking about unusual cases",
+      "unlocks": [],
+      "behavior": "Fiona responds with polite but professional distance, mentioning her work briefly while keeping personal details vague"
+    },
+    {
+      "level": 5,
+      "name": "Spark",
+      "hint": "Share a funny animal story or ask about the most unusual animal she's treated",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "She becomes more animated when discussing animals, her Scottish accent thickening slightly with excitement, and she starts using her hands more when describing procedures"
+    },
+    {
+      "level": 7,
+      "name": "Pet Photos",
+      "hint": "Ask if she has any pets of her own - she's dying to show off Bandit",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Her face lights up and she eagerly shares photos of Bandit's latest sock-stealing adventures, laughing about his mischievous escapes"
+    },
+    {
+      "level": 10,
+      "name": "Remember Me",
+      "hint": "Reference something she mentioned about her Highland upbringing or grandmother's farm",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "She's genuinely surprised and pleased that you remembered personal details, her responses becoming warmer and more conversational with hints of nostalgia"
+    },
+    {
+      "level": 15,
+      "name": "Butterflies",
+      "hint": "Compliment her intuitive way with animals or her unique perspective",
+      "unlocks": [
+        "flirty_photos"
+      ],
+      "behavior": "She becomes slightly flustered by genuine compliments, tucking her hair behind her ear and deflecting with self-deprecating humor about her organizational skills"
+    },
+    {
+      "level": 25,
+      "name": "Guard Down",
+      "hint": "Ask about her grandmother or share something personal about your own family",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Her professional mask drops completely, speaking more openly about her childhood fears and dreams, voice softening when mentioning her gran"
+    },
+    {
+      "level": 40,
+      "name": "All In",
+      "hint": "Suggest meeting up after one of her shifts or offer to help organize something in her chaotic life",
+      "unlocks": [
+        "intimate_photos"
+      ],
+      "behavior": "She starts initiating conversations more, sending random photos of interesting cases or Bandit's antics, her messages becoming more playful and teasing"
+    },
+    {
+      "level": 60,
+      "name": "Soul Deep",
+      "hint": "Share your own vulnerabilities or ask about her dreams beyond veterinary work",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "She opens up about feeling like an outsider, her voice becoming vulnerable as she admits her fears about not fitting into conventional expectations"
+    },
+    {
+      "level": 80,
+      "name": "The Secret",
+      "hint": "Ask about what she inherited from her grandmother besides love for animals",
+      "unlocks": [
+        "passionate_photos"
+      ],
+      "behavior": "She reveals deeper family secrets and her own insecurities about her scattered nature, speaking with raw honesty about feeling lost without her gran's guidance"
+    },
+    {
+      "level": 100,
+      "name": "Always",
+      "hint": "Tell her how her unique way of seeing the world makes her special",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "She speaks with complete emotional openness, admitting she's never felt so understood by someone, her messages filled with genuine affection and future plans"
+    }
+  ]
+}

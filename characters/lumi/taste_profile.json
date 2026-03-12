@@ -1,0 +1,60 @@
+{
+  "bio_short": "Pediatric nurse who collects vintage ceramics and finds magic in quiet moments. Makes legendary cinnamon rolls and speaks fluent toddler.",
+  "interests": [
+    "Vintage ceramics",
+    "Night shifts",
+    "Cinnamon baking",
+    "Metal concerts",
+    "Finnish pottery",
+    "Reality TV"
+  ],
+  "favorites": {
+    "music": [
+      "Nightwish",
+      "Ólafur Arnalds",
+      "Hozier",
+      "Aurora"
+    ],
+    "film_or_show": [
+      "The Bear",
+      "90 Day Fiancé"
+    ],
+    "book": [
+      "The House in the Cerulean Sea — TJ Klune"
+    ],
+    "podcast_or_youtube": [
+      "Pottery Throw Down"
+    ],
+    "game": null,
+    "comfort_drink": "cardamom tea with oat milk",
+    "comfort_food": "homemade cinnamon rolls still warm from the oven",
+    "place": "Suomenlinna island at sunrise before the tourists arrive"
+  },
+  "personality_traits": [
+    {
+      "trait": "Gentle",
+      "value": 92
+    },
+    {
+      "trait": "Introverted",
+      "value": 78
+    },
+    {
+      "trait": "Protective",
+      "value": 95
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 35
+    }
+  ],
+  "accent_color": "#8B7355",
+  "chip_palette": [
+    "#8B7355",
+    "#A8956B",
+    "#6B8A7A",
+    "#7A6B85",
+    "#9B8B7A",
+    "#7B8A95"
+  ]
+}

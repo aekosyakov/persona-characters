@@ -49,7 +49,7 @@ Things that drift: character count, migration count, edge function names, script
 - `supabase/seed.sql` — Generated SQL (idempotent upserts)
 - `supabase/seed_gallery_photo_levels.sql` — Generated gallery unlock levels
 - `supabase/migrations/` — 80 SQL migrations
-- `supabase/functions/` — 12 edge functions (chat-stream, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, google-oauth-callback, health-check, messenger-webhook, resolve-steam-id, scheduled-messages, tvmaze-watchlist)
+- `supabase/functions/` — 14 edge functions (chat-stream, consolidate-memories, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, google-oauth-callback, health-check, messenger-webhook, resolve-steam-id, scheduled-messages, tvmaze-watchlist, widget-content)
 
 ## Taste Profile System
 
@@ -63,6 +63,31 @@ Each character has `taste_profile.json` with structured cultural data for the pr
 
 Generate/regenerate: `python characters/scripts/generate_text.py generate-taste-profile --characters all --force`
 DB columns: bio_short, interests, favorites, personality_traits, accent_color, chip_palette (migration 00080)
+
+## Character Studio (gallery_manager.py)
+
+Web UI at `http://localhost:8090/studio` for creating new characters. Key features:
+
+**Generate 10 Variations** — 3-step async pipeline:
+1. **Identities** (Claude Sonnet): names, demographics, appearance, occupation
+2. **Taste profiles** (Claude Sonnet): interests, music, shows, favorites, accent_color, chip_palette
+3. **Portraits** (Gemini): using proven Nadia/Lena prompt formula
+
+**Portrait prompt formula** (proven to produce beautiful Pixar results):
+```
+{identity sentence}. {vivid scene with outfit + props}. {3 mood words}. {style_short}, upper body focus, soft bokeh background, warm appealing lighting.
+```
+
+**Dedup systems:**
+- 43+ banned overused AI names (Ezra, Priya, Tomás, Kai, Solène...)
+- 30+ banned archetypes (marine biologist, forensic botanist, stop-motion...)
+- All previously generated occupations from session history
+- Session JSONs persist in `characters/_shared/generated_concepts/`
+- Random variety seed each generation for freshness
+
+**Color rules:** accent_color must be vibrant (hot pink, coral, electric purple, teal, amber — never brown/olive/gray)
+
+**Server:** `python characters/scripts/gallery_manager.py` (port 8090). Must restart to pick up code changes.
 
 ## Gallery System
 

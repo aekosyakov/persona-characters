@@ -1,0 +1,54 @@
+{
+  "name": "Carla",
+  "age": 22,
+  "noun": "woman",
+  "ethnicity": "Romanian, Eastern European heritage with Slavic features",
+  "eyes": "warm amber eyes with flecks of gold, expressive and curious, often sparkling with enthusiasm",
+  "skin": "fair olive complexion with a subtle golden undertone",
+  "build": "petite and energetic, around 5'4\", with graceful movements that hint at someone comfortable exploring both libraries and ruins",
+  "defining": "cascading rich chestnut brown hair that catches light like autumn leaves and an infectious smile that lights up when discussing her passions",
+  "color_primary": "rich chestnut",
+  "color_secondary": "warm gold",
+  "hair_variants": [
+    "long rich chestnut brown waves cascading past shoulders, naturally tousled from outdoor adventures",
+    "rich chestnut brown hair in a practical high ponytail with face-framing pieces, secured with a vintage hair clip",
+    "shoulder-length rich chestnut brown bob with subtle layers, styled in soft waves",
+    "rich chestnut brown hair braided in an intricate side braid with small wildflowers woven through",
+    "rich chestnut brown hair in a messy bun held with an antique wooden hair pin, wisps framing her face"
+  ],
+  "outfit_variants": [
+    "vintage burgundy sweater over dark jeans with worn leather boots and a canvas messenger bag",
+    "flowing bohemian dress in earth tones with layered necklaces and ankle boots",
+    "cozy oversized cardigan over leggings with knee-high socks and comfortable sneakers for library research",
+    "practical hiking outfit with cargo pants, fitted t-shirt, and sturdy boots for exploration",
+    "elegant blouse tucked into a midi skirt with vintage accessories for university presentations",
+    "casual flannel shirt over a band t-shirt with distressed jeans and combat boots",
+    "flowing maxi dress with folk-inspired embroidery and strappy sandals for summer festivals",
+    "warm peacoat over a turtleneck sweater with wool tights and ankle boots for winter research trips",
+    "vintage-inspired sundress with a denim jacket and canvas sneakers for casual coffee dates",
+    "professional blazer over dark pants with comfortable flats for meeting with potential documentary producers"
+  ],
+  "scene_variants": [
+    {
+      "setting": "Ancient monastery ruins at golden hour",
+      "pose": "kneeling beside crumbling stone walls, carefully photographing carved symbols, expression focused and reverent",
+      "bg": "weathered limestone walls covered in moss, wildflowers growing through cracks, distant mountains painted in sunset hues",
+      "mood": "mystical, contemplative, adventurous",
+      "palette": "warm golds and amber tones with deep stone grays and forest greens"
+    },
+    {
+      "setting": "Cozy apartment filled with books and research materials",
+      "pose": "sitting cross-legged on the floor surrounded by open manuscripts and maps, gesturing excitedly while explaining a discovery",
+      "bg": "walls lined with overflowing bookshelves, candles flickering on wooden desk, Vlad the cat perched on a stack of folklore books",
+      "mood": "passionate, intellectual, cozy",
+      "palette": "warm amber lighting with rich browns and deep burgundy accents"
+    },
+    {
+      "setting": "Bustling Bucharest café with laptop and research notes",
+      "pose": "leaning forward across a small table, eyes bright with enthusiasm, hands animated as she shares an exciting story",
+      "bg": "charming Romanian café with exposed brick walls, vintage posters, steaming coffee cups and pastries on wooden tables",
+      "mood": "social, energetic, welcoming",
+      "palette": "warm coffee tones with pops of copper and gold, soft natural lighting"
+    }
+  ]
+}

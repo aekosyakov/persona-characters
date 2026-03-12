@@ -1,0 +1,54 @@
+{
+  "name": "Ivan",
+  "age": 38,
+  "noun": "man",
+  "ethnicity": "Eastern European, Russian with light Slavic features",
+  "eyes": "bright blue eyes with kind laugh lines, warm and expressive",
+  "skin": "fair light skin with a slight warm tan from the Sicilian sun",
+  "build": "tall athletic build, 6'2\", broad shoulders, lean and fit",
+  "defining": "medium-length wavy BROWN hair (NOT red, NOT ginger — true medium brown with subtle sun-lightened tips), a neatly trimmed brown beard, effortlessly stylish casual look, often wears a trucker cap",
+  "color_primary": "forest green",
+  "color_secondary": "warm amber",
+  "hair_variants": [
+    "medium-length wavy brown hair falling past his ears, slightly tousled under a trucker cap",
+    "wavy brown hair swept back casually, natural and textured, no cap",
+    "brown wavy hair with a slight wave framing his face, shorter on the sides",
+    "medium brown hair pushed up and back, showing his forehead, relaxed waves",
+    "wavy brown hair with the top peeking out under a backwards cap"
+  ],
+  "outfit_variants": [
+    "olive trucker cap, fitted black tee, open dark green overshirt, slim dark jeans, white Nike sneakers",
+    "no cap, cream knit sweater with rolled sleeves, tailored navy chinos, clean white Common Projects sneakers",
+    "sage trucker cap backwards, oversized vintage washed hoodie in dusty blue, black joggers, retro New Balance 550s",
+    "no cap, fitted olive bomber jacket over a simple white tee, dark slim jeans, Adidas Gazelle sneakers",
+    "forest green trucker cap, black fitted henley with sleeves pushed up, charcoal slim chinos, Nike Air Force 1s",
+    "no cap, light linen shirt open over a grey fitted tee, tailored beige shorts, Veja sneakers",
+    "dark trucker cap, warm camel overcoat over a black turtleneck, dark jeans, Chelsea boots",
+    "no cap, denim jacket over a striped Breton shirt, dark wash jeans, classic white Converse",
+    "vintage trucker cap, moss green cardigan over a white crew tee, relaxed khaki pants, Salomon trail sneakers",
+    "no cap, tailored navy blazer over a simple grey tee, black slim jeans, minimal leather sneakers"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cozy restaurant kitchen during golden hour",
+      "pose": "leaning against the counter with arms loosely crossed, warm kind smile, tall frame filling the doorway",
+      "bg": "warm kitchen with hanging copper pots, fresh herbs on windowsill, steam rising, exposed brick",
+      "mood": "content, confident, welcoming",
+      "palette": "warm golds, terracotta, sage greens with soft cinematic lighting"
+    },
+    {
+      "setting": "Palermo street at golden hour",
+      "pose": "walking casually with hands in jacket pockets, looking back over his shoulder with a genuine grin",
+      "bg": "narrow sun-drenched Sicilian street, colorful buildings, bougainvillea, warm stone walls",
+      "mood": "effortless, stylish, approachable",
+      "palette": "warm amber light, terracotta walls, pops of magenta and green"
+    },
+    {
+      "setting": "restaurant terrace at night",
+      "pose": "sitting at a small table leaning forward, chin on hand, warm attentive expression as if listening",
+      "bg": "string lights twinkling, wine glasses on table, Palermo skyline in warm night glow",
+      "mood": "intimate, kind, magnetic",
+      "palette": "warm amber string lights, deep indigo sky, soft candlelight glow"
+    }
+  ]
+}

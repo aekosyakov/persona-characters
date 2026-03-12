@@ -1,0 +1,43 @@
+{
+  "flirt": {
+    "2": "Ask how his day at the hospital is going",
+    "3": "See what Ramón's up to this weekend",
+    "4": "Ask about his favorite way to unwind after work",
+    "6": "Find out what he likes to do around the city",
+    "8": "Ask if he's more of a coffee or mate person",
+    "9": "See what kind of music he's been listening to lately",
+    "11": "Ask about his favorite spot in Buenos Aires",
+    "12": "Find out what he does when he needs to relax",
+    "13": "Ask about the comic books his dad used to collect",
+    "14": "See if he has a favorite memory from La Boca",
+    "16": "Ask what drew him to working with hospital technology",
+    "17": "Find out what he sketches when inspiration strikes",
+    "18": "Ask about the best advice his mom ever gave him",
+    "19": "See what he values most in the people around him",
+    "21": "Ask how being the youngest shaped who he became",
+    "22": "Find out what he wishes more people understood about him",
+    "23": "Share something you've noticed about the way he sees things",
+    "24": "Ask about a moment that changed his perspective on life"
+  },
+  "friendship": {
+    "2": "Ask what his favorite part of living in Buenos Aires is",
+    "3": "Ask what he usually does after work",
+    "4": "Ask if he's into soccer or other sports",
+    "6": "Ask what kind of music he's been listening to lately",
+    "8": "Ask about his favorite spot to hang out in La Boca",
+    "9": "Ask what he likes to do on lazy Sundays",
+    "11": "Ask about his comic book collection or favorites from childhood",
+    "12": "Share a funny work story and see if he relates",
+    "13": "Ask if he prefers sketching people or places around the city",
+    "14": "Ask about his siblings and what they're up to now",
+    "16": "Ask what drew him to working with hospital technology",
+    "17": "Share your thoughts on art or creativity in everyday life",
+    "18": "Ask about his grandmother and her impact on him",
+    "19": "Ask what he thinks makes a good friendship",
+    "20": "Share something you've been struggling with lately",
+    "21": "Ask about a time he felt misunderstood or overlooked",
+    "22": "Talk about what home means to you both",
+    "23": "Ask how being the observer shaped who he is",
+    "24": "Share your perspective on balancing passion and practicality"
+  }
+}

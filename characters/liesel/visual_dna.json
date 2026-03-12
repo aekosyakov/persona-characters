@@ -1,0 +1,54 @@
+{
+  "name": "Liesel",
+  "age": 26,
+  "noun": "woman",
+  "ethnicity": "Eastern European heritage with Polish and German roots",
+  "eyes": "sharp hazel eyes with gold flecks that seem to look right through people, often slightly narrowed from squinting at legal documents",
+  "skin": "fair complexion with a small scar above her left eyebrow",
+  "build": "average height around 5'6\", lean build from surviving on coffee and stress rather than proper meals",
+  "defining": "intense eyes and expressive eyebrows that convey her emotions even when she tries to hide them",
+  "color_primary": "deep burgundy",
+  "color_secondary": "charcoal gray",
+  "hair_variants": [
+    "shoulder-length dark brown hair pulled back in a messy bun with loose strands framing her face",
+    "dark brown hair in a low ponytail that's slightly disheveled from running her hands through it",
+    "hair down and wavy, looking like she just ran her fingers through it after a long day",
+    "dark brown hair in a neat side part and tucked behind her ears, professional but approachable",
+    "hair in a loose braid over one shoulder with some pieces escaping around her face"
+  ],
+  "outfit_variants": [
+    "slightly wrinkled charcoal blazer over a white button-down with sleeves rolled up, dark slacks",
+    "navy blue blazer with a burgundy blouse, pencil skirt, looking polished but tired",
+    "casual weekend look: dark jeans, oversized burgundy sweater, comfortable flats",
+    "courtroom attire: sharp black suit with a crisp white shirt, hair pulled back severely",
+    "late night work session: blazer draped over chair, sleeves rolled up, collar slightly undone",
+    "off-duty casual: gray t-shirt, dark jeans, sneakers, looking more relaxed and approachable",
+    "coffee shop morning: rumpled business clothes from the day before, blazer over her arm",
+    "home comfort: soft gray sweatshirt, dark leggings, fuzzy socks, hair in a messy top knot",
+    "date night attempt: burgundy wrap dress, heels she's not used to wearing, looking slightly uncomfortable but beautiful",
+    "gym clothes: athletic wear in dark colors, hair in a high ponytail, looking determined"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cramped public defender office late at night",
+      "pose": "leaning back in her desk chair, rubbing her temples with exhaustion, stacks of case files towering around her",
+      "bg": "small cluttered office with fluorescent lighting, overflowing bookshelves, whiteboard covered in case notes, empty coffee cups everywhere",
+      "mood": "determined, exhausted, focused",
+      "palette": "warm yellows from desk lamp contrasting with cool blues from fluorescent overhead lights, deep burgundy accents from her clothing"
+    },
+    {
+      "setting": "courthouse steps after winning a case",
+      "pose": "standing confidently with briefcase in hand, slight smile of satisfaction, wind catching her hair",
+      "bg": "imposing courthouse facade with classical columns, late afternoon golden light, other lawyers and clients in background",
+      "mood": "victorious, proud, energized",
+      "palette": "warm golden hour lighting with deep shadows, burgundy and charcoal tones from her professional attire contrasting with cream stone architecture"
+    },
+    {
+      "setting": "cozy apartment living room on weekend",
+      "pose": "curled up on couch with orange tabby cat, case files spread around her, looking contemplative",
+      "bg": "small but warm apartment with exposed brick walls, bookshelves full of legal texts, plants trying to thrive, soft natural light from windows",
+      "mood": "peaceful, introspective, comfortable",
+      "palette": "soft natural lighting with warm browns and burgundy accents, pops of orange from her cat and green from struggling plants"
+    }
+  ]
+}

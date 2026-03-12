@@ -1,0 +1,62 @@
+{
+  "bio_short": "Indie game designer who turns quiet observations into award-winning interactive stories. Currently rating every coffee bean in Melbourne while my cat judges my coding skills.",
+  "interests": [
+    "Pixel art",
+    "Bookbinding",
+    "Laneway coffee",
+    "Vintage typewriters",
+    "Reality TV",
+    "Street art"
+  ],
+  "favorites": {
+    "music": [
+      "Phoebe Bridgers",
+      "Khruangbin",
+      "Ólafur Arnalds",
+      "The Paper Kites"
+    ],
+    "film_or_show": [
+      "Everything Everywhere All at Once",
+      "Love is Blind"
+    ],
+    "book": [
+      "Klara and the Sun — Kazuo Ishiguro"
+    ],
+    "podcast_or_youtube": [
+      "Reply All"
+    ],
+    "game": [
+      "Journey"
+    ],
+    "comfort_drink": "Vietnamese iced coffee with oat milk",
+    "comfort_food": "Bánh mì from the cart outside Fed Square at midnight",
+    "place": "State Library Victoria reading room when it's raining outside"
+  },
+  "personality_traits": [
+    {
+      "trait": "Creative",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Adventurous",
+      "value": 73
+    },
+    {
+      "trait": "Organized",
+      "value": 68
+    }
+  ],
+  "accent_color": "#D4A574",
+  "chip_palette": [
+    "#D4A574",
+    "#8B9A8C",
+    "#C4A4A0",
+    "#9B8E7F",
+    "#A8B5B8",
+    "#B5A394"
+  ]
+}

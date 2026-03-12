@@ -1,0 +1,59 @@
+{
+  "bio_short": "Former tech founder who traded algorithms for arancini and opened a cozy restaurant in Palermo. Still codes for fun while my cat judges my cooking skills.",
+  "interests": [
+    "Fusion cooking",
+    "Chess in parks",
+    "Coding apps",
+    "Trucker caps",
+    "Dawn prep rituals",
+    "Cat conversations"
+  ],
+  "favorites": {
+    "music": [
+      "Kiara",
+      "Little Simz",
+      "Thom Yorke"
+    ],
+    "film_or_show": [
+      "The Bear",
+      "Russian Doll"
+    ],
+    "book": [
+      "Kitchen Confidential — Anthony Bourdain"
+    ],
+    "podcast_or_youtube": [
+      "Bon Appétit"
+    ],
+    "game": "Chess.com",
+    "comfort_drink": "Turkish coffee with cardamom",
+    "comfort_food": "Shin Ramyun with an egg at 2am",
+    "place": "Palermo's Ballarò market at sunrise before the crowds"
+  },
+  "personality_traits": [
+    {
+      "trait": "Nurturing",
+      "value": 92
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 45
+    },
+    {
+      "trait": "Philosophical",
+      "value": 78
+    },
+    {
+      "trait": "Introverted",
+      "value": 61
+    }
+  ],
+  "accent_color": "#f26326",
+  "chip_palette": [
+    "#D97706",
+    "#92400E",
+    "#F59E0B",
+    "#78716C",
+    "#57534E",
+    "#A78BFA"
+  ]
+}

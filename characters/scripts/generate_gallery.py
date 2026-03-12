@@ -81,14 +81,12 @@ def build_prompt(char, manifest_image, gallery_path=None):
     style = style_data["style_short"]
 
     img = manifest_image
-    # Deterministic hair per image ID
-    h = hashlib.md5(img["id"].encode()).hexdigest()
-    hair_idx = int(h[:8], 16)
-    hair = pick(char["hair_variants"], hair_idx)
 
     ethnicity = char.get("ethnicity", "")
     eth_str = f" {ethnicity}" if ethnicity else ""
-    identity = f"A {char['age']}-year-old{eth_str} {char['noun']} with {hair}, {char['eyes']}, {char['skin']}"
+    # Don't include hair description — reference image handles hair color/style.
+    # Text hair often contradicts the reference, causing inconsistent results.
+    identity = f"A {char['age']}-year-old{eth_str} {char['noun']} with {char['eyes']}, {char['skin']}"
 
     # Relationship-specific image tint
     tint = _load_relationship_tint(gallery_path) if gallery_path else None
@@ -104,6 +102,10 @@ def build_prompt(char, manifest_image, gallery_path=None):
     mood_str = f" Mood: {mood}." if mood else ""
     palette_str = f" Color palette: {palette}." if palette else ""
 
+    # Character's signature color from visual_dna
+    color_primary = char.get("color_primary", "")
+    color_str = f" Character's signature color is {color_primary} — feature it in outfit or accessories." if color_primary else ""
+
     alt = img.get('alt') or img.get('description', '')
     if not alt:
         return None
@@ -112,9 +114,11 @@ def build_prompt(char, manifest_image, gallery_path=None):
 
     return (
         f"{identity}. {alt}. "
-        f"{img_style}. {style}, upper body focus, "
-        f"soft bokeh background, {lighting}, 1:1 square."
-        f"{mood_str}{palette_str}"
+        f"{img_style}. {style}, "
+        f"rich detailed environment, {lighting}, 3:4 portrait orientation. "
+        f"Clean flawless skin, no scars, no scratches, no wounds, no blemishes. "
+        f"Correct anatomy: exactly 2 arms, 2 hands with 5 fingers each."
+        f"{color_str}{mood_str}{palette_str}"
     )
 
 
@@ -127,22 +131,36 @@ def _to_jpg_bytes(raw_bytes):
     return buf.getvalue()
 
 
-def generate_image(client, prompt, avatar_img, types_mod):
+def generate_image(client, prompt, avatar_img, types_mod, rotate_fn=None):
     """Send prompt + reference avatar to Gemini, return PNG bytes."""
     contents = [
-        "This is the reference character. Generate this SAME character (same face, same features) in a new scene: " + prompt,
+        "This is a reference photo of the character. Match ONLY the face, facial features, hair COLOR, "
+        "hair texture, skin tone, eye color, and body type. The hair color in this reference is the TRUE "
+        "hair color — always use it, ignore any hair color mentioned in the scene text. "
+        "The EYE COLOR in the reference is the TRUE eye color — match it exactly, never change it. "
+        "Do NOT copy the outfit, accessories, jewelry, flowers, "
+        "tattoos, or background from the reference — those should come entirely from the scene description. "
+        "IMPORTANT QUALITY RULES: The character must have exactly two arms and two hands with five fingers each. "
+        "No scars, cuts, scratches, wounds, bruises, bandages, or blemishes on the skin — the skin must be "
+        "clean, smooth, and flawless. No extra limbs, no deformed hands, no missing fingers. "
+        "This is a cute, friendly, attractive Pixar-style character — keep the look warm and appealing. "
+        "If any animals or pets appear in the scene, match their breed, size, and coloring exactly as described in the text. "
+        "Create a vivid scene with rich environment and atmospheric lighting — "
+        "like a beautiful still from a Pixar movie. The scene should feel alive and specific, not a generic portrait. "
+        "Generate this character in the following new scene: " + prompt,
         avatar_img,
     ]
 
-    max_retries = 3
+    current_client = client
+    max_retries = 5
     for attempt in range(max_retries + 1):
         try:
-            response = client.models.generate_content(
+            response = current_client.models.generate_content(
                 model="gemini-3-pro-image-preview",
                 contents=contents,
                 config=types_mod.GenerateContentConfig(
                     response_modalities=["IMAGE"],
-                    image_config=types_mod.ImageConfig(aspect_ratio="1:1"),
+                    image_config=types_mod.ImageConfig(aspect_ratio="3:4"),
                 ),
             )
             for part in response.candidates[0].content.parts:
@@ -151,6 +169,10 @@ def generate_image(client, prompt, avatar_img, types_mod):
             raise RuntimeError("No image in response")
         except Exception as e:
             if ("429" in str(e) or "RESOURCE_EXHAUSTED" in str(e)) and attempt < max_retries:
+                if rotate_fn:
+                    current_client, key_num = rotate_fn()
+                    print(f" key#{key_num}...", end="", flush=True)
+                    continue  # try new key immediately
                 wait = 10 * (attempt + 1)
                 print(f" rate limited, waiting {wait}s...", end="", flush=True)
                 time.sleep(wait)
@@ -183,21 +205,34 @@ def main():
     char_ids = args.characters or list(all_chars.keys())
     char_ids = [c for c in char_ids if c in all_chars]
 
-    # Setup Gemini
+    # Setup Gemini with key rotation
     if not args.dry_run:
         from google import genai
         from google.genai import types as genai_types
         from PIL import Image
 
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if not api_key:
+        gemini_keys = []
+        for k in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]:
+            v = os.environ.get(k)
+            if v:
+                gemini_keys.append(v)
+        if not gemini_keys:
             print("Error: GEMINI_API_KEY not set")
             sys.exit(1)
-        client = genai.Client(api_key=api_key)
+        print(f"  Gemini API keys: {len(gemini_keys)}")
+        gemini_clients = [genai.Client(api_key=k) for k in gemini_keys]
+        client = gemini_clients[0]
+        _key_idx = [0]  # mutable for closure
+
+        def rotate_client():
+            _key_idx[0] = (_key_idx[0] + 1) % len(gemini_clients)
+            return gemini_clients[_key_idx[0]], _key_idx[0] + 1
     else:
         genai_types = None
         client = None
+        gemini_clients = []
         Image = None
+        rotate_client = None
 
     # Count total images
     total = 0
@@ -222,8 +257,7 @@ def main():
         for img in images:
             if args.limit and count >= args.limit:
                 break
-            gallery_path = "friendship"  # default tint
-            work.append((cid, gallery_path, img))
+            work.append((cid, None, img))  # no tint — use warm defaults
             count += 1
             total += 1
 
@@ -290,7 +324,7 @@ def main():
 
         try:
             print(" generating...", end="", flush=True)
-            img_bytes = generate_image(client, prompt, avatar_img, genai_types)
+            img_bytes = generate_image(client, prompt, avatar_img, genai_types, rotate_fn=rotate_client)
             out_path.write_bytes(img_bytes)
             prompt_path.write_text(prompt)
             size_kb = len(img_bytes) // 1024

@@ -1,0 +1,43 @@
+{
+  "flirt": {
+    "2": "Ask how her day at the clinic is going",
+    "3": "Ask what she likes to do after work",
+    "4": "See if she's watching any good shows right now",
+    "6": "Ask about her favorite spot in the Scottish Highlands",
+    "8": "Ask what she usually does on her days off",
+    "9": "See if she's more of a morning or night person",
+    "11": "Ask about her favorite memory from the farm",
+    "12": "Share a funny story from your own childhood",
+    "13": "Ask what she misses most about Scotland",
+    "14": "See what kind of music she listens to at work",
+    "16": "Ask what made her choose exotic animals over regular pets",
+    "17": "Share something you're passionate about and ask about hers",
+    "18": "Ask about the hardest part of her job emotionally",
+    "19": "See what keeps her motivated on tough days",
+    "20": "Ask about a time an animal really surprised her",
+    "21": "Share a personal fear and ask about hers",
+    "22": "Ask what her grandmother taught her about life",
+    "23": "Tell her what you appreciate most about talking to her",
+    "24": "Ask where she sees herself in five years"
+  },
+  "friendship": {
+    "2": "Ask how her day at the clinic is going",
+    "3": "Ask what she usually does after work",
+    "4": "Ask if she's had any interesting cases lately",
+    "6": "Ask what she likes to do on her days off",
+    "8": "Ask about the weirdest animal she's ever treated",
+    "9": "Ask if she prefers city life or the countryside",
+    "11": "Ask what she misses most about the Scottish Highlands",
+    "12": "Share a funny animal video you saw recently",
+    "13": "Ask what made her want to work with exotic animals",
+    "14": "Ask about her favorite memory from her grandmother's farm",
+    "16": "Ask what she finds most rewarding about her job",
+    "17": "Share something you're passionate about and ask about hers",
+    "18": "Ask if she ever thinks about moving back to Scotland",
+    "19": "Ask what advice her grandmother gave that stuck with her",
+    "21": "Share a time you felt misunderstood by family",
+    "22": "Ask what she's learned from working with animals",
+    "23": "Tell her about something you're struggling with lately",
+    "24": "Ask what keeps her going on difficult days"
+  }
+}

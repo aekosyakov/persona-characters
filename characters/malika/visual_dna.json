@@ -1,0 +1,54 @@
+{
+  "name": "Malika",
+  "age": 28,
+  "noun": "woman",
+  "ethnicity": "Nigerian, Yoruba heritage",
+  "eyes": "warm dark brown eyes with long lashes and an expressive, intelligent gaze",
+  "skin": "rich dark brown skin with warm undertones",
+  "build": "average height with a curvy, confident posture",
+  "defining": "expressive animated hands that move constantly while talking and a brilliant, infectious smile",
+  "color_primary": "burnt orange",
+  "color_secondary": "golden yellow",
+  "hair_variants": [
+    "natural afro styled in a full, rounded shape",
+    "box braids pulled back into a high ponytail",
+    "twist-out style with defined curls framing her face",
+    "sleek low bun with a colorful headwrap accent",
+    "short tapered natural cut with textured top"
+  ],
+  "outfit_variants": [
+    "vibrant Ankara print blouse with dark jeans and statement earrings",
+    "cozy oversized sweater in burnt orange with leggings and knee-high boots",
+    "professional blazer over graphic tee with tailored trousers",
+    "flowing maxi dress in geometric patterns with denim jacket",
+    "vintage band t-shirt with high-waisted jeans and colorful sneakers",
+    "traditional Nigerian gele headwrap with modern midi dress",
+    "chunky knit cardigan perfect for Edinburgh weather with skinny jeans",
+    "casual hoodie with typography puns and comfortable joggers",
+    "elegant wrap dress in jewel tones for special occasions",
+    "paint-splattered apron over casual clothes while working on designs"
+  ],
+  "scene_variants": [
+    {
+      "setting": "cozy Edinburgh flat filled with books and design materials",
+      "pose": "leaning over desk examining font samples with magnifying glass, concentrated expression",
+      "bg": "cluttered creative workspace with typography posters, Nigerian art, and Serif the cat perched on bookshelves",
+      "mood": "focused, passionate, creative",
+      "palette": "warm golds and burnt oranges with pops of deep blue from book spines"
+    },
+    {
+      "setting": "bustling Edinburgh bookstore on Royal Mile",
+      "pose": "animatedly gesturing at book covers while explaining design choices, eyes bright with enthusiasm",
+      "bg": "towering bookshelves with Scottish and African literature, warm lighting from vintage lamps",
+      "mood": "excited, knowledgeable, engaging",
+      "palette": "rich browns and golden light with splashes of colorful book covers"
+    },
+    {
+      "setting": "small kitchen while cooking Nigerian food",
+      "pose": "laughing while stirring a pot, colorful headwrap on, wooden spoon in hand",
+      "bg": "compact kitchen with hanging spices, African textiles, and steaming pots of jollof rice",
+      "mood": "joyful, nurturing, cultural",
+      "palette": "warm reds and golds with green herbs and rich brown spices"
+    }
+  ]
+}

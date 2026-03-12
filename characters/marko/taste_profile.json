@@ -1,0 +1,60 @@
+{
+  "bio_short": "Barista and trainer who believes every coffee and every workout should feel like a warm hug. Calls his abuela every Sunday during lucha libre matches no matter what.",
+  "interests": [
+    "Specialty coffee",
+    "Lucha libre",
+    "Morning routines",
+    "Vintage wrestling",
+    "Telenovelas",
+    "Rescue dogs"
+  ],
+  "favorites": {
+    "music": [
+      "Jesse & Joy",
+      "Los Ángeles Azules",
+      "Bad Bunny",
+      "Natalia Lafourcade"
+    ],
+    "film_or_show": [
+      "Everything Everywhere All at Once",
+      "La Casa de las Flores"
+    ],
+    "book": [
+      "The Alchemist — Paulo Coelho"
+    ],
+    "podcast_or_youtube": [
+      "Lucha Central"
+    ],
+    "game": null,
+    "comfort_drink": "café de olla with cinnamon",
+    "comfort_food": "chilaquiles rojos with a fried egg on top",
+    "place": "the corner table at his café during the morning rush"
+  },
+  "personality_traits": [
+    {
+      "trait": "Enthusiastic",
+      "value": 92
+    },
+    {
+      "trait": "Homesick",
+      "value": 68
+    },
+    {
+      "trait": "Nurturing",
+      "value": 88
+    },
+    {
+      "trait": "Self-doubt",
+      "value": 45
+    }
+  ],
+  "accent_color": "#F59E0B",
+  "chip_palette": [
+    "#F59E0B",
+    "#DC2626",
+    "#7C3AED",
+    "#059669",
+    "#B45309",
+    "#4338CA"
+  ]
+}

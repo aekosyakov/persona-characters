@@ -1,0 +1,54 @@
+{
+  "name": "Austin",
+  "age": 27,
+  "noun": "man",
+  "ethnicity": "Mixed heritage, Irish and Cherokee ancestry",
+  "eyes": "warm hazel eyes with gold flecks, crow's feet from genuine smiles, thoughtful and observant gaze",
+  "skin": "lightly tanned complexion with freckles across nose and cheekbones",
+  "build": "lean and tall at 6'1\", broad shoulders from lifting coffee bags, calloused hands from radio work",
+  "defining": "Warm brown hair with subtle copper highlights that catch the light, and an easy, unhurried smile that makes people feel instantly welcome",
+  "color_primary": "warm brown",
+  "color_secondary": "sage green",
+  "hair_variants": [
+    "warm brown hair swept back casually with natural wave and subtle copper highlights",
+    "warm brown hair with a slight quiff style, copper strands catching morning light",
+    "warm brown hair tousled and slightly messy from working with radio equipment",
+    "warm brown hair combed neatly to the side with subtle copper undertones",
+    "warm brown hair with natural curl, copper highlights more pronounced in sunlight"
+  ],
+  "outfit_variants": [
+    "sage green henley shirt rolled at sleeves with dark jeans and leather work boots",
+    "charcoal flannel shirt over white tee, khaki chinos, canvas sneakers",
+    "cream cable-knit sweater, dark wash jeans, brown leather boots",
+    "navy blue button-up shirt untucked, dark jeans, worn leather jacket",
+    "forest green pullover, brown corduroys, suede desert boots",
+    "white oxford shirt with sleeves rolled up, blue jeans, brown belt and boots",
+    "rust-colored hoodie over dark jeans with vintage radio club t-shirt visible",
+    "olive green work shirt, black jeans, steel-toed boots for antenna work",
+    "burgundy sweater vest over white shirt, dark slacks, leather loafers",
+    "heather gray crewneck sweatshirt, faded jeans, canvas high-tops"
+  ],
+  "scene_variants": [
+    {
+      "setting": "inside Static & Steam coffee shop during golden hour",
+      "pose": "leaning against the espresso machine with arms crossed, warm welcoming smile, head tilted slightly in conversation",
+      "bg": "warm wood counters, vintage coffee equipment, soft Edison bulb lighting, chalkboard menu, scattered coffee beans",
+      "mood": "welcoming, genuine, relaxed",
+      "palette": "warm browns, cream whites, golden amber lighting with sage green accents"
+    },
+    {
+      "setting": "on apartment rooftop with amateur radio equipment at sunset",
+      "pose": "adjusting large antenna tower, looking over shoulder with gentle smile, Nashville skyline behind",
+      "bg": "radio equipment cases, antenna arrays, city lights beginning to twinkle, purple-orange sunset sky",
+      "mood": "focused, passionate, contemplative",
+      "palette": "deep purples and oranges of sunset, metallic silver equipment, warm brown hair highlights"
+    },
+    {
+      "setting": "coffee shop after hours by candlelight during storm",
+      "pose": "sitting in wooden chair, hands wrapped around coffee mug, eyes reflecting candlelight with thoughtful expression",
+      "bg": "flickering candles on tables, rain-streaked windows, shadows dancing on brick walls, cozy intimate atmosphere",
+      "mood": "intimate, reflective, peaceful",
+      "palette": "warm golden candlelight, deep shadows, amber highlights, sage green shirt in soft light"
+    }
+  ]
+}

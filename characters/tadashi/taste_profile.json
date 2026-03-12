@@ -1,0 +1,59 @@
+{
+  "bio_short": "Metro train conductor who notices the small stories in everyone's daily journey. Spends evenings reading thrillers and tending to 23 different terrarium ecosystems.",
+  "interests": [
+    "Ambient soundscapes",
+    "Terrarium building",
+    "Train watching",
+    "Ecosystem design",
+    "Night reading",
+    "People patterns"
+  ],
+  "favorites": {
+    "music": [
+      "Ólafur Arnalds",
+      "Kiasmos",
+      "Max Richter"
+    ],
+    "film_or_show": [
+      "Severance",
+      "You"
+    ],
+    "book": [
+      "The Silent Patient — Alex Michaelides"
+    ],
+    "podcast_or_youtube": [
+      "Crime Junkie"
+    ],
+    "game": null,
+    "comfort_drink": "sencha green tea with honey",
+    "comfort_food": "convenience store onigiri at midnight",
+    "place": "platform 3 at Nippombashi station during the 6:47am rush"
+  },
+  "personality_traits": [
+    {
+      "trait": "Observant",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 35
+    },
+    {
+      "trait": "Routine-oriented",
+      "value": 88
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 45
+    }
+  ],
+  "accent_color": "#4A7C59",
+  "chip_palette": [
+    "#4A7C59",
+    "#6B8E6B",
+    "#5A6B5D",
+    "#7A9A7A",
+    "#8BA68B",
+    "#9CB39C"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "bio_short": "UX researcher who reads people like code patterns and builds folk instruments from her dad's old magazines. Early morning climber fueled by Vietnamese coffee and terrible reality TV.",
+  "interests": [
+    "Pattern recognition",
+    "Dawn bouldering",
+    "Dulcimer building",
+    "Micro-expressions",
+    "Vietnamese coffee",
+    "Reality TV analysis"
+  ],
+  "favorites": {
+    "music": [
+      "Phoebe Bridgers",
+      "Yann Tiersen",
+      "Hương Tràm"
+    ],
+    "film_or_show": [
+      "The Circle",
+      "Her"
+    ],
+    "book": [
+      "The Design of Everyday Things — Don Norman"
+    ],
+    "podcast_or_youtube": [
+      "Design Better"
+    ],
+    "game": null,
+    "comfort_drink": "Vietnamese phin coffee with condensed milk",
+    "comfort_food": "bánh mì with extra pâté from the corner shop",
+    "place": "Empty climbing gym at 6 AM when it's just me and the problems"
+  },
+  "personality_traits": [
+    {
+      "trait": "Intuitive",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Methodical",
+      "value": 88
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 35
+    }
+  ],
+  "accent_color": "#34a914",
+  "chip_palette": [
+    "#8B4513",
+    "#D2B48C",
+    "#CD853F",
+    "#A0522D",
+    "#DEB887",
+    "#BC8F8F"
+  ]
+}

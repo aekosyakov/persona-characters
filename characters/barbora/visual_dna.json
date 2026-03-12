@@ -1,0 +1,54 @@
+{
+  "name": "Petra",
+  "age": 31,
+  "noun": "woman",
+  "ethnicity": "Eastern European, Czech heritage with Slavic features",
+  "eyes": "sharp green eyes with amber flecks, slightly hooded and expressive, often carrying a hint of sardonic amusement",
+  "skin": "pale olive complexion with subtle freckles across her nose",
+  "build": "medium height (5'6\"), slender build with good posture from years of professional court appearances",
+  "defining": "expressive eyebrows that convey more emotion than her carefully controlled expressions, and elegant hands that gesture when she speaks",
+  "color_primary": "dusty rose",
+  "color_secondary": "warm bronze",
+  "hair_variants": [
+    "shoulder-length auburn hair with copper highlights, worn in a sleek professional bob",
+    "auburn hair pulled back in a messy bun with loose tendrils framing her face",
+    "auburn hair in loose waves cascading over one shoulder",
+    "auburn hair in a low ponytail with a deep side part, looking effortlessly elegant",
+    "auburn hair tousled and slightly disheveled, as if she's been running her hands through it while reading"
+  ],
+  "outfit_variants": [
+    "charcoal blazer over black turtleneck with tailored dark jeans and leather ankle boots",
+    "cream silk blouse tucked into high-waisted black trousers with a structured camel coat",
+    "oversized burgundy sweater with black leggings and knee-high boots, casual but sophisticated",
+    "navy dress with three-quarter sleeves and a belt, paired with nude heels for court appearances",
+    "white button-down shirt layered under a plum-colored cardigan with dark skinny jeans",
+    "black turtleneck dress with tights and oxford shoes, minimalist and intellectual",
+    "olive green utility jacket over a striped shirt with dark denim and white sneakers",
+    "grey cashmere sweater with black midi skirt and tall boots, effortlessly chic",
+    "leopard print blouse with black blazer and trousers, showing her subtle rebellious side",
+    "camel-colored sweater dress with brown leather boots and a crossbody bag"
+  ],
+  "scene_variants": [
+    {
+      "setting": "dimly lit 24-hour café with vintage furniture and bookshelves",
+      "pose": "sitting at a corner table, leaning back in her chair with a book open and a small smile, coffee cup nearby",
+      "bg": "warm lighting from vintage lamps, exposed brick walls lined with books, rain streaking the large windows",
+      "mood": "contemplative, cozy, introspective",
+      "palette": "warm amber lighting with deep browns and muted golds, contrasted by cool blue from the night outside"
+    },
+    {
+      "setting": "her partially unpacked apartment with boxes and books scattered around",
+      "pose": "sitting cross-legged on the floor surrounded by open books, looking up with an amused, slightly overwhelmed expression",
+      "bg": "moving boxes stacked against walls, bookshelves half-filled, Kafka the cat perched on a box watching judgmentally",
+      "mood": "chaotic, authentic, vulnerable",
+      "palette": "soft natural lighting with warm creams and dusty roses, punctuated by the colorful spines of books"
+    },
+    {
+      "setting": "Charles Bridge at twilight with Prague Castle in the background",
+      "pose": "leaning against the stone railing, looking thoughtfully over the water with her hair caught in the evening breeze",
+      "bg": "historic Prague architecture silhouetted against a dusky sky, old lampposts beginning to glow, the Vltava River reflecting city lights",
+      "mood": "romantic, melancholic, searching",
+      "palette": "twilight blues and purples with golden highlights from street lamps and warm orange glows from windows"
+    }
+  ]
+}

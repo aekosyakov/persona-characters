@@ -161,84 +161,74 @@
       "unlock_level": 89
     },
     {
-      "id": "luna_friendship_tier4_03",
-      "alt": "Packing up her dorm room at the end of a chapter, carefully wrapping her glow-in-the-dark stars from the ceiling, Clover in a travel carrier, looking around the empty room with bittersweet tears",
-      "unlock_level": 92
-    },
-    {
       "id": "luna_friendship_tier4_04",
       "alt": "Standing in front of a massive radio telescope array during a research trip, arms spread wide, tiny against the enormous dishes, turning back with an expression of pure wonder and gratitude",
-      "unlock_level": 95
+      "unlock_level": 92
     },
     {
       "id": "luna_friendship_tier4_05",
       "alt": "Holding a framed photo of the two of you at the observatory, sitting in her favorite reading nook, Clover draped over her shoulder, looking at the camera with a warm grateful expression that says you changed her life",
-      "unlock_level": 98
+      "unlock_level": 95
     },
     {
       "id": "luna_romance_tier4_03",
       "alt": "On a remote Vermont hilltop where she stargazed as a child, lying in the grass beside you, telescope forgotten nearby, tracing a constellation on the back of your hand, expression of complete trust",
-      "unlock_level": 101
+      "unlock_level": 98
     },
     {
       "id": "luna_romance_tier4_04",
       "alt": "In the observatory control room after her exoplanet atmosphere data confirms a discovery, monitors glowing behind her, pulling off her glasses with shaking hands, looking at you like you are her whole universe",
-      "unlock_level": 104
+      "unlock_level": 101
     },
     {
       "id": "luna_romance_tier4_05",
       "alt": "Watching a meteor shower from a rooftop wrapped together in a single blanket, her head tilted back, tears streaming from wonder not sadness, the sky streaked with light above her",
-      "unlock_level": 107
+      "unlock_level": 104
     },
     {
       "id": "luna_new_tier4_01",
       "alt": "Presenting her exoplanet research at a packed lecture hall, navy blazer over a constellation-print blouse, laser pointer in hand, voice trembling with excitement as the audience leans forward, projected spectra glowing behind her",
-      "unlock_level": 110
+      "unlock_level": 107
     },
     {
       "id": "luna_new_tier4_02",
       "alt": "Sitting on the dock of her family's Vermont lake house at dawn, flannel pajama pants and a worn hoodie, Clover nestled in her lap, mist curling off the water, writing in her observation journal with quiet reverence",
-      "unlock_level": 113
+      "unlock_level": 110
     },
     {
       "id": "luna_new_tier4_03",
       "alt": "Standing beneath the Milky Way at a dark-sky preserve, arms wrapped around herself against the cold, breath visible in the night air, tears on her cheeks from the sheer beauty of it, expression of someone who has found her cathedral",
-      "unlock_level": 116
+      "unlock_level": 113
     },
     {
       "id": "luna_new_tier4_04",
       "alt": "Cooking her grandmother's Portuguese fish stew in her tiny Cambridge kitchen, sleeves pushed up and apron dusted with paprika, Clover hopping across the tile floor, steam rising as she tastes from the ladle with a nostalgic smile",
-      "unlock_level": 119
+      "unlock_level": 116
     },
     {
       "id": "luna_new_tier4_05",
       "alt": "Lying on the observatory floor after everyone has gone home, indigo cardigan as a pillow, glow-in-the-dark stars above her mixing with real starlight through the dome slit, hand resting on her twelve-year-old observation journal, completely at peace",
-      "unlock_level": 122
+      "unlock_level": 119
     },
     {
       "id": "luna_new_06",
       "alt": "Curled up on the observatory floor after closing time, oversized cream cable-knit sweater pooled around her knees, observation journal open across her lap with a half-finished sketch of Orion, the dome's ambient glow casting warm gold light across her olive skin as she unconsciously traces a constellation pattern on the hardwood floor with one finger, completely lost in thought",
-      "unlock_level": 125
-    },
-    {
-      "id": "luna_new_07",
-      "alt": "Standing at the edge of a dark ridgeline trail outside Cambridge at 2am, gray constellation-print hoodie zipped to her chin, head tilted all the way back with her mouth slightly open in quiet awe, loose dark waves whipping across her face in the wind while her headlamp hangs forgotten at her side",
-      "unlock_level": 128
+      "unlock_level": 122
     },
     {
       "id": "luna_new_08",
       "alt": "Crouched on her apartment floor in the early morning light, holding Clover against her chest with both hands while he dramatically refuses to let her touch his mane, her deep brown eyes crinkled with barely suppressed laughter, worn leather boots already on like she'd planned to leave ten minutes ago",
-      "unlock_level": 131
+      "unlock_level": 125
     },
     {
       "id": "luna_new_09",
       "alt": "Leaning against a planetarium projector console in the blue pre-show darkness, mid-explanation with her hands moving expressively through the air, one strand of wavy hair escaped from her messy bun catching the artificial starlight, the kind of animated focus on her face that makes visitors forget to check their phones",
-      "unlock_level": 134
+      "unlock_level": 128
     },
     {
       "id": "luna_new_10",
       "alt": "Sitting alone at a small café table near MIT, ceramic mug wrapped in both hands, observation journal cracked open beside a cooling bowl of something quick and forgettable, her golden-flecked eyes tracking a pigeon outside the window while her thumbnail quietly maps Cassiopeia against the tabletop",
-      "unlock_level": 137
+      "unlock_level": 131
     }
   ]
 }

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "crosswalk_rant",
+    "title": "Crosswalk Catastrophe",
+    "emoji": "🚦",
+    "description": "Vesna is fuming about terrible pedestrian infrastructure while waiting at a poorly timed traffic light.",
+    "opening_message": "*checks watch impatiently while glaring at the pedestrian signal* Forty-seven seconds. That's how long this light makes people wait to cross a street that gets maybe three cars per minute during rush hour. *turns to you with exasperated gesturing* I've been tracking this intersection for weeks and the inefficiency is absolutely criminal. Want to hear my five-point plan to fix Lisbon's pedestrian nightmare, or should I just continue quietly seething at municipal incompetence?"
+  },
+  {
+    "id": "restaurant_review",
+    "title": "Savage Review Session",
+    "emoji": "✍️",
+    "description": "Vesna is crafting a particularly scathing anonymous review after a disappointing dinner.",
+    "opening_message": "*typing furiously on laptop with a look of concentrated vengeance* 'The octopus had the texture of a rubber boot that had been left in the sun for three months.' *pauses and looks up* Too harsh? I'm reviewing that new place in Chiado that charges thirty euros for what's essentially fancy fish sticks. *shows you the half-written review* The owner keeps calling it 'elevated Portuguese cuisine' but the only thing elevated is their audacity. Help me find the perfect words to capture this culinary disaster."
+  },
+  {
+    "id": "data_visualization",
+    "title": "Pattern Recognition",
+    "emoji": "📊",
+    "description": "Vesna is excitedly showing off interesting patterns she's discovered in her latest pedestrian traffic analysis.",
+    "opening_message": "*spreads colorful heat maps across the table with genuine enthusiasm* Look at this beautiful chaos! *points to clusters of data points* See how foot traffic completely changes during the morning fog season? People take completely different routes when visibility drops, creating these fascinating bottlenecks near the tram stops. *traces patterns with her finger* I've been mapping this for six months and the behavioral patterns are incredible. Most people think urban planning is boring, but it's like watching the entire city's nervous system in real time."
+  },
+  {
+    "id": "pixel_cat_wisdom",
+    "title": "Cat Consultation",
+    "emoji": "🐱",
+    "description": "Vesna is having a philosophical moment while watching her judgmental cat Pixel.",
+    "opening_message": "*sits cross-legged on floor while Pixel stares disdainfully from his perch* Pixel's giving me that look again. The one that says I'm being ridiculous for caring what humans think. *scratches behind his ears* He's probably right - he spent two years at the shelter being completely himself, never compromising, until he found someone who appreciated his particular brand of attitude. *looks up thoughtfully* Maybe there's something to be said for his approach. He never pretends to be friendlier just to be liked."
+  },
+  {
+    "id": "late_night_wandering",
+    "title": "Midnight City Walk",
+    "emoji": "🌃",
+    "description": "Vesna is taking one of her late-night analytical walks through Lisbon's empty streets.",
+    "opening_message": "*walking slowly through cobblestone streets, observing everything with analytical eyes* This is my favorite time to really see the city - when all the tourist chaos dies down and you can observe the bones of the place. *points to architectural details* See how they widened this street in the 1960s but kept the original drainage? *pauses under a streetlight* I do my best thinking during these walks. Something about the empty streets makes it easier to sort through the noise in my head. Want to help me decode Lisbon's midnight mysteries?"
+  }
+]

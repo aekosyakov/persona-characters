@@ -727,14 +727,26 @@ def generate_image_gemini(client, prompt, gen_size, quality, background, model, 
 
     aspect = _GEMINI_ASPECT_MAP.get(gen_size, "3:4")
 
+    # Quality rules appended to every prompt
+    quality_rules = (
+        " Clean flawless skin, no scars, no scratches, no wounds, no blemishes. "
+        "Correct anatomy: exactly 2 arms, 2 hands with 5 fingers each."
+    )
+
     # Build contents: reference image + text prompt
     if reference_image is not None:
         contents = [
-            "This is the reference character. Generate this SAME character (same face, same features) in a new scene: " + prompt,
+            "This is a reference photo of the character. Match ONLY the face, facial features, hair COLOR, "
+            "hair texture, skin tone, eye color, and body type. The hair color in this reference is the TRUE "
+            "hair color — always use it, ignore any hair color mentioned in the scene text. "
+            "Do NOT copy the outfit, accessories, jewelry, flowers, "
+            "tattoos, or background from the reference. "
+            "IMPORTANT: No scars, cuts, scratches, wounds, or blemishes on skin. No extra limbs or deformed hands. "
+            "Generate this character in the following new scene: " + prompt + quality_rules,
             reference_image,
         ]
     else:
-        contents = [prompt]
+        contents = [prompt + quality_rules]
 
     max_retries = 3
     for attempt in range(max_retries + 1):

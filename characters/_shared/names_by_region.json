@@ -1,0 +1,222 @@
+{
+  "western_europe": {
+    "label": "Western Europe (France, Germany, UK, Netherlands, Scandinavia)",
+    "male": [
+      "Thomas", "Maxime", "Antoine", "Guillaume", "Julien",
+      "Lukas", "Florian", "Jan", "Moritz", "Sebastian",
+      "James", "Oliver", "Jack", "Harry", "George",
+      "Wouter", "Daan", "Bram", "Stijn", "Lars",
+      "Erik", "Anders", "Magnus", "Oskar", "Nils"
+    ],
+    "female": [
+      "Camille", "Manon", "Chloé", "Léa", "Marion",
+      "Hannah", "Katharina", "Johanna", "Anna", "Sarah",
+      "Emily", "Charlotte", "Sophie", "Jessica", "Emma",
+      "Femke", "Sanne", "Lotte", "Fleur", "Roos",
+      "Linnea", "Sigrid", "Elsa", "Maja", "Hilde"
+    ]
+  },
+  "southern_europe": {
+    "label": "Southern Europe (Spain, Italy, Portugal, Greece)",
+    "male": [
+      "Alejandro", "Pablo", "Javier", "Diego", "Adrián",
+      "Marco", "Matteo", "Alessandro", "Lorenzo", "Davide",
+      "Pedro", "Gonçalo", "Diogo", "Tiago", "André",
+      "Nikos", "Dimitris", "Yannis", "Stavros", "Kostas"
+    ],
+    "female": [
+      "Lucía", "Marta", "Paula", "Andrea", "Claudia",
+      "Giulia", "Francesca", "Chiara", "Valentina", "Elisa",
+      "Inês", "Beatriz", "Catarina", "Ana", "Mariana",
+      "Elena", "Dimitra", "Katerina", "Eleni", "Christina"
+    ]
+  },
+  "eastern_europe": {
+    "label": "Eastern Europe (Poland, Czech Republic, Russia, Romania, Ukraine)",
+    "male": [
+      "Jakub", "Mateusz", "Piotr", "Krzysztof", "Tomasz",
+      "Ondřej", "Martin", "Petr", "Vojtěch", "Michal",
+      "Andrei", "Sergei", "Alexei", "Ivan", "Pavel",
+      "Vlad", "Alexandru", "Cristian", "Bogdan", "Mihai"
+    ],
+    "female": [
+      "Kasia", "Agnieszka", "Magda", "Joanna", "Natalia",
+      "Tereza", "Barbora", "Lucie", "Adéla", "Klára",
+      "Anya", "Daria", "Katya", "Olga", "Tatiana",
+      "Ioana", "Andreea", "Raluca", "Elena", "Alina"
+    ]
+  },
+  "middle_east": {
+    "label": "Middle East (Arabic, Turkish, Persian, Israeli)",
+    "male": [
+      "Ahmed", "Omar", "Youssef", "Khalid", "Tariq",
+      "Emre", "Burak", "Murat", "Cem", "Ozan",
+      "Arash", "Reza", "Amir", "Kian", "Babak",
+      "Noam", "Idan", "Eitan", "Omer", "Itai"
+    ],
+    "female": [
+      "Fatima", "Layla", "Rania", "Dina", "Mona",
+      "Elif", "Defne", "Zeynep", "Ebru", "Melis",
+      "Shirin", "Niloufar", "Parisa", "Maryam", "Azadeh",
+      "Noa", "Shira", "Tamar", "Inbar", "Michal"
+    ]
+  },
+  "south_asia": {
+    "label": "South Asia (India, Pakistan, Sri Lanka, Bangladesh)",
+    "male": [
+      "Arjun", "Rahul", "Vikram", "Rohan", "Karthik",
+      "Aditya", "Siddharth", "Varun", "Anand", "Nikhil",
+      "Ali", "Bilal", "Usman", "Hamza", "Imran",
+      "Nuwan", "Kamal", "Rashid", "Tanvir", "Farhan"
+    ],
+    "female": [
+      "Anjali", "Divya", "Pooja", "Sneha", "Kavitha",
+      "Roshni", "Deepika", "Lakshmi", "Sunita", "Megha",
+      "Ayesha", "Sana", "Farah", "Zainab", "Rabia",
+      "Nadeesha", "Chamari", "Tasnim", "Samira", "Rina"
+    ]
+  },
+  "east_asia": {
+    "label": "East Asia (Japan, Korea, China, Vietnam, Thailand)",
+    "male": [
+      "Takuya", "Shota", "Daiki", "Ryota", "Yusuke",
+      "Minho", "Junhyuk", "Seungjin", "Dongwoo", "Jihoon",
+      "Wei", "Hao", "Jianming", "Chenyu", "Zhenyu",
+      "Duc", "Minh", "Quang", "Tuan", "Thanh",
+      "Nattapong", "Kittisak", "Prem", "Sumet", "Arthit"
+    ],
+    "female": [
+      "Yui", "Haruka", "Sakura", "Nanami", "Misaki",
+      "Jiyeon", "Sooyeon", "Eunji", "Hyejin", "Minji",
+      "Xiaoli", "Yuting", "Jiayi", "Mengqi", "Shuyi",
+      "Hanh", "Thao", "Trang", "Ngoc", "Huong",
+      "Ploy", "Fah", "Pim", "Kanya", "Nong"
+    ]
+  },
+  "southeast_asia": {
+    "label": "Southeast Asia (Philippines, Indonesia, Malaysia)",
+    "male": [
+      "Miguel", "Carlos", "Mark", "Andrei", "Jerome",
+      "Rizal", "Paolo", "Joshua", "Christian", "Angelo",
+      "Rizky", "Andi", "Budi", "Agung", "Fajar",
+      "Hafiz", "Azlan", "Irfan", "Shahrul", "Zulkifli"
+    ],
+    "female": [
+      "Jasmine", "Kathleen", "Angelica", "Patricia", "Rica",
+      "Trisha", "Bianca", "Giselle", "Janine", "Bea",
+      "Putri", "Dewi", "Sari", "Rina", "Fitri",
+      "Nurul", "Aisyah", "Farah", "Syafiqah", "Amirah"
+    ]
+  },
+  "sub_saharan_africa": {
+    "label": "Sub-Saharan Africa (Nigeria, Kenya, Ghana, South Africa, Ethiopia)",
+    "male": [
+      "Chinedu", "Obinna", "Tunde", "Segun", "Chidi",
+      "Brian", "Dennis", "Kevin", "Moses", "Peter",
+      "Kwame", "Kofi", "Yaw", "Nana", "Akwasi",
+      "Sipho", "Themba", "Bongani", "Thabo", "Lebo",
+      "Yonas", "Dawit", "Haben", "Tesfaye", "Bereket"
+    ],
+    "female": [
+      "Ngozi", "Chioma", "Funke", "Aisha", "Bukola",
+      "Wanjiku", "Njeri", "Faith", "Grace", "Mercy",
+      "Abena", "Akua", "Ama", "Efua", "Adwoa",
+      "Thandiwe", "Nomsa", "Palesa", "Zanele", "Lindiwe",
+      "Tigist", "Hiwot", "Meron", "Bethlehem", "Selam"
+    ]
+  },
+  "north_africa": {
+    "label": "North Africa (Morocco, Egypt, Tunisia)",
+    "male": [
+      "Youssef", "Amine", "Mehdi", "Zakaria", "Hamza",
+      "Mostafa", "Karim", "Mahmoud", "Tamer", "Sherif",
+      "Fares", "Ayoub", "Nabil", "Walid", "Hicham",
+      "Samir", "Reda", "Rachid", "Adel", "Tarek"
+    ],
+    "female": [
+      "Salma", "Khadija", "Ghita", "Hanane", "Sanaa",
+      "Yasmine", "Heba", "Dalia", "Nour", "Mariam",
+      "Amira", "Rim", "Ons", "Chaima", "Sirine",
+      "Lamia", "Houda", "Wafa", "Leila", "Imane"
+    ]
+  },
+  "latin_america": {
+    "label": "Latin America (Mexico, Brazil, Argentina, Colombia, Chile)",
+    "male": [
+      "Carlos", "Miguel", "José", "Santiago", "Andrés",
+      "Matías", "Sebastián", "Felipe", "Daniel", "Nicolás",
+      "Lucas", "Gabriel", "Gustavo", "Fernando", "Ricardo",
+      "Henrique", "Bruno", "Renato", "Rodrigo", "Martín"
+    ],
+    "female": [
+      "Valentina", "Camila", "Isabella", "Daniela", "Fernanda",
+      "Gabriela", "Natalia", "Paola", "Alejandra", "Juliana",
+      "Carolina", "Mariana", "Lorena", "Andrea", "Catalina",
+      "Bruna", "Letícia", "Renata", "Bianca", "Mónica"
+    ]
+  },
+  "caribbean": {
+    "label": "Caribbean (Jamaica, Trinidad, Haiti, Cuba, Puerto Rico)",
+    "male": [
+      "Damion", "Romario", "Kemar", "Rajiv", "Akeem",
+      "Dwayne", "Tyrell", "Shaquille", "Andre", "Stefan",
+      "Jean-Marc", "Pierre", "Frantz", "Reginald", "Wesly",
+      "Alejandro", "Ernesto", "Raúl", "Lázaro", "Yoandri",
+      "Héctor", "Manuel", "Jonathan", "Kevin", "Ángel"
+    ],
+    "female": [
+      "Shantelle", "Keisha", "Tanesha", "Monique", "Nadine",
+      "Crystal", "Alicia", "Simone", "Keshia", "Shanice",
+      "Naïca", "Fabienne", "Guerline", "Roseline", "Daphné",
+      "Yanelis", "Dayami", "Lisette", "Marisol", "Xiomara",
+      "Yarely", "Janelys", "Kiara", "Génesis", "Adriana"
+    ]
+  },
+  "north_america": {
+    "label": "North America (USA diverse mix, Canada)",
+    "male": [
+      "Michael", "David", "Chris", "Ryan", "Brandon",
+      "Tyler", "Justin", "Austin", "Dylan", "Jordan",
+      "Malik", "Darnell", "Terrence", "Jamal", "DeAndre",
+      "Matthew", "Andrew", "Nathan", "Ethan", "Connor",
+      "Liam", "Noah", "Mason", "Logan", "Caleb"
+    ],
+    "female": [
+      "Ashley", "Brittany", "Lauren", "Kayla", "Taylor",
+      "Megan", "Samantha", "Rachel", "Amber", "Nicole",
+      "Destiny", "Aaliyah", "Brianna", "Jasmine", "Imani",
+      "Olivia", "Abigail", "Madison", "Hannah", "Chloe",
+      "Mackenzie", "Brooklyn", "Savannah", "Alyssa", "Brooke"
+    ]
+  },
+  "oceania": {
+    "label": "Oceania (Australia, New Zealand, Pacific Islands)",
+    "male": [
+      "Lachlan", "Mitchell", "Jayden", "Cooper", "Riley",
+      "Hamish", "Campbell", "Angus", "Blair", "Fraser",
+      "Rawiri", "Tane", "Wiremu", "Nikau", "Ihaia",
+      "Sione", "Tevita", "Manu", "Ratu", "Isoa"
+    ],
+    "female": [
+      "Georgia", "Chloe", "Taylah", "Ellie", "Zoe",
+      "Hayley", "Courtney", "Tahlia", "Pippa", "Gemma",
+      "Aroha", "Anahera", "Manaia", "Whina", "Kahu",
+      "Mere", "Leilani", "Sina", "Kalisi", "Moana"
+    ]
+  },
+  "central_asia": {
+    "label": "Central Asia (Kazakhstan, Uzbekistan, Georgia, Armenia)",
+    "male": [
+      "Nursultan", "Azamat", "Dauren", "Yerlan", "Bekzat",
+      "Timur", "Rustam", "Sardor", "Jasur", "Bobur",
+      "Giorgi", "Lasha", "Levan", "Dato", "Tornike",
+      "Armen", "Gevorg", "Hayk", "Tigran", "Aram"
+    ],
+    "female": [
+      "Aigerim", "Dana", "Madina", "Gulnara", "Assel",
+      "Nilufar", "Nodira", "Zulfiya", "Dildora", "Kamola",
+      "Nino", "Tamuna", "Mariam", "Teona", "Salome",
+      "Anahit", "Lusine", "Tatev", "Lilit", "Gohar"
+    ]
+  }
+}

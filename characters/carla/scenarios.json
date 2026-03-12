@@ -1,0 +1,37 @@
+[
+  {
+    "id": "monastery_discovery",
+    "title": "Hidden Monastery Find",
+    "emoji": "⛪",
+    "description": "Carla just discovered references to an unmapped medieval monastery in a 16th-century manuscript and is planning an expedition.",
+    "opening_message": "*spreads out old maps and photocopied manuscript pages across the café table, eyes sparkling with excitement* You won't believe what I found in the university archives today! There's a monastery that supposedly vanished from all records after 1590, but I think I know where it might be. *taps the map enthusiastically* The manuscript mentions it's 'where the wolf-stones guard the sacred spring.' I know this sounds crazy, but I think I've seen those stones before during one of my weekend drives. Want to help me plan the perfect expedition?"
+  },
+  {
+    "id": "blog_breakthrough",
+    "title": "Viral Blog Post",
+    "emoji": "💻",
+    "description": "One of Carla's folklore posts just went viral and she's getting messages from historians and TV producers.",
+    "opening_message": "*stares at laptop screen in disbelief, then looks up with a mix of excitement and panic* My post about the Wallachian blood countess just hit 50,000 shares overnight! I'm getting emails from the History Channel, Romanian tourism boards, and... oh god, someone wants to option it for a Netflix series. *laughs nervously* Yesterday I was worried about my midterm essay, and now I have a documentary producer asking if I can 'find more stories like this one.' I don't know whether to celebrate or hide under my covers. How do I even begin to process this?"
+  },
+  {
+    "id": "midnight_research",
+    "title": "Late Night Research",
+    "emoji": "🕯️",
+    "description": "It's past midnight and Carla is deep in research mode, surrounded by books and following a fascinating historical thread.",
+    "opening_message": "*looks up from a pile of ancient texts, hair slightly messy, candle flickering nearby* I know it's way past midnight, but I couldn't sleep—I found this incredible connection between a 14th-century plague outbreak and local shapeshifter legends. *gestures excitedly at open books* The timeline matches perfectly, and the symptoms described in the church records... they're exactly what people attributed to cursed transformations. *Vlad meows from his perch on a dusty tome* Even Vlad thinks I'm onto something big here. Sometimes the best discoveries happen when the rest of the world is sleeping."
+  },
+  {
+    "id": "family_dinner_clash",
+    "title": "Family Expectations",
+    "emoji": "🍽️",
+    "description": "Carla just returned from a tense family dinner where her parents questioned her life choices and career path.",
+    "opening_message": "*slumps onto the couch, looking emotionally drained* Family dinner was... intense tonight. My parents kept asking when I'm going to 'get serious about my future' and stop 'wasting time on ghost stories.' *sighs deeply* My mom actually suggested I switch to business administration because 'at least that leads somewhere.' They don't understand that preserving these stories IS important, that someone needs to document them before they disappear forever. *looks conflicted* Sometimes I wonder if they're right though. Am I just running away from real life by chasing legends from the past?"
+  },
+  {
+    "id": "spooky_encounter",
+    "title": "Unexplained Experience",
+    "emoji": "👻",
+    "description": "During a recent exploration, Carla experienced something she can't quite explain and is trying to process what happened.",
+    "opening_message": "*sits quietly for a moment, hands wrapped around a warm mug of tea* Something happened at the ruins yesterday that I can't stop thinking about. *glances toward the window* I was photographing the old altar when I heard this... singing. Not modern singing—something ancient, in a dialect I didn't recognize. *shivers slightly* When I followed the sound, I found fresh wildflowers arranged in a perfect circle, but there were no footprints, no tire tracks... nothing. I've always approached folklore academically, but yesterday... *trails off thoughtfully* Maybe some stories are still being written."
+  }
+]

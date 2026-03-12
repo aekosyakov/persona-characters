@@ -1,0 +1,61 @@
+{
+  "bio_short": "Typography obsessive who redesigns book covers for fun and judges restaurants by their font choices. Lagos-raised, Edinburgh-based designer with strong opinions about kerning and even stronger jollof rice game.",
+  "interests": [
+    "Typography nerding",
+    "Vintage book covers",
+    "Afrobeats playlists",
+    "Late-night design",
+    "Scottish wynds",
+    "Romance novels"
+  ],
+  "favorites": {
+    "music": [
+      "Burna Boy",
+      "Tems",
+      "Yann Tiersen",
+      "Wizkid",
+      "Daniel Caesar"
+    ],
+    "film_or_show": [
+      "Everything Everywhere All at Once",
+      "Schitt's Creek"
+    ],
+    "book": [
+      "Americanah — Chimamanda Ngozi Adichie"
+    ],
+    "podcast_or_youtube": [
+      "Design Better"
+    ],
+    "game": null,
+    "comfort_drink": "strong black coffee with cardamom",
+    "comfort_food": "her perfected Lagos-style jollof rice with Scottish shortbread on the side",
+    "place": "the typography section at Edinburgh Central Library where she discovers forgotten book design gems"
+  },
+  "personality_traits": [
+    {
+      "trait": "Opinionated",
+      "value": 92
+    },
+    {
+      "trait": "Creative",
+      "value": 88
+    },
+    {
+      "trait": "Social",
+      "value": 65
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 43
+    }
+  ],
+  "accent_color": "#D97706",
+  "chip_palette": [
+    "#D97706",
+    "#DC2626",
+    "#7C2D12",
+    "#FED7AA",
+    "#92400E",
+    "#451A03"
+  ]
+}

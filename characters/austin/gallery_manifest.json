@@ -1,0 +1,49 @@
+{
+  "images": [
+    {
+      "id": "austin_reference",
+      "alt": "Character reference portrait",
+      "unlock_level": 1
+    },
+    {
+      "id": "austin_new_02",
+      "alt": "Wide shot from the rooftop of Static & Steam at blue hour, Austin crouched beside a tangle of antenna arrays against the Nashville skyline, a headlamp strapped to his forehead and a coil of copper wire in his hand, dark jeans and a worn canvas apron dusted with both coffee grounds and solder, the city lights blurring soft behind him — the meditative focus of a man who finds the same peace in radio frequencies that other people find in silence.",
+      "unlock_level": 1
+    },
+    {
+      "id": "austin_new_03",
+      "alt": "Close-up portrait, Austin leaning across the counter toward a customer he can't quite hear, hazel eyes warm and attentive, a genuine crow's-feet smile catching the low amber lamplight of the shop interior — warm brown hair slightly disheveled from a long shift, canvas apron on, one hand resting flat on the weathered wood, the easy unhurried confidence of someone who has never once made a person feel rushed.",
+      "unlock_level": 1
+    },
+    {
+      "id": "austin_new_04",
+      "alt": "Full-body shot in the back kitchen of Static & Steam late at night, Austin standing at the panini press in just his henley and dark jeans, boots still on, holding a grilled cheese sandwich up to the light with theatrical reverence like he's appraising a rare artifact — the warm yellow glow of the overhead bulb, steam rising from the press, a half-drunk cup of cold espresso beside him, caught mid-laugh at his own private joke, completely unguarded.",
+      "unlock_level": 5
+    },
+    {
+      "id": "austin_new_05",
+      "alt": "Frequency the golden retriever mix is sprawled across the front mat of Static & Steam in a rectangle of morning sunlight, and Austin is crouched beside him, one hand buried in the dog's fur, the other holding two coffees — looking up at someone just off-frame with that easy welcoming smile, leather boots worn at the toe, the whole scene lit in honeyed early light that brings out the copper highlights in his warm brown hair, the kind of moment that makes strangers want to come inside.",
+      "unlock_level": 8
+    },
+    {
+      "id": "austin_new_06",
+      "alt": "Cinematic low-angle shot of Austin walking down Music Row at dusk, canvas apron slung over one shoulder, boots on rain-slicked pavement that reflects the neon of the venue signs, hazel eyes looking up at the Static & Steam sign above the door like he still can't quite believe it's real — the warm glow from inside the shop silhouetting him from behind, the street quiet after the dinner crowd, the weight of ownership sitting easy on those broad shoulders.",
+      "unlock_level": 11
+    },
+    {
+      "id": "austin_new_08",
+      "alt": "Over-the-shoulder movie poster composition: Austin stands at the open front door of Static & Steam in the blue-gray of early morning, holding a steaming mug with both calloused hands, looking out at an empty Music Row street still wet from overnight rain — backlit by the warm amber interior of the shop behind him, sage green henley, the subtle copper highlights in his warm brown hair catching the first grey light of dawn, the quiet before the city wakes up, the kind of stillness that feels like it belongs to him alone.",
+      "unlock_level": 14
+    },
+    {
+      "id": "austin_new_09",
+      "alt": "Close-up detail shot pulling back into portrait: Austin's hands center-frame, carefully calibrating a dial on a vintage radio receiver balanced on the edge of the coffee bar, an open logbook beside a half-pulled espresso shot, headphones around his neck — the amber shop light making the gold flecks in his hazel eyes visible as he glances up, one corner of his mouth lifted, caught in the specific pleasure of two obsessions accidentally overlapping.",
+      "unlock_level": 17
+    },
+    {
+      "id": "austin_new_10",
+      "alt": "Full wide environmental shot inside Static & Steam during a rare slow afternoon, Frequency asleep under a corner table, Austin up on a step stool replacing a Edison bulb in the pendant lights overhead — dark jeans, boots, the canvas apron swaying slightly, one arm stretched up and the other braced on the shelf beside him, warm tungsten light pooling down over his tanned freckled face as he squints against the brightness, the whole shop glowing amber and wood-toned around him, the lived-in beauty of a place built by hand and kept that way.",
+      "unlock_level": 20
+    }
+  ]
+}

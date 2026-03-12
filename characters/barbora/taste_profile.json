@@ -1,0 +1,59 @@
+{
+  "bio_short": "Court interpreter who speaks five languages but still can't figure out what her own feelings are trying to say. Collects untranslatable words like other people collect vintage postcards.",
+  "interests": [
+    "Legal translation",
+    "Untranslatable words",
+    "2am reality TV",
+    "Bridge walks",
+    "Vietnamese takeout",
+    "Marginal notes"
+  ],
+  "favorites": {
+    "music": [
+      "Ludovico Einaudi",
+      "Max Richter",
+      "Kiasmos"
+    ],
+    "film_or_show": [
+      "The White Lotus",
+      "Dark"
+    ],
+    "book": [
+      "The Unbearable Lightness of Being — Milan Kundera"
+    ],
+    "podcast_or_youtube": [
+      "Radiolab"
+    ],
+    "game": null,
+    "comfort_drink": "double espresso with a small piece of dark chocolate",
+    "comfort_food": "bánh mì from the Vietnamese place downstairs",
+    "place": "Charles Bridge at 11pm when the tourists are gone"
+  },
+  "personality_traits": [
+    {
+      "trait": "Analytical",
+      "value": 92
+    },
+    {
+      "trait": "Social",
+      "value": 45
+    },
+    {
+      "trait": "Spontaneous",
+      "value": 73
+    },
+    {
+      "trait": "Optimistic",
+      "value": 38
+    }
+  ],
+  "accent_color": "#4a5568",
+  "chip_palette": [
+    "#4a5568",
+    "#718096",
+    "#a0aec0",
+    "#e2e8f0",
+    "#cbd5e0",
+    "#f7fafc"
+  ]
+}

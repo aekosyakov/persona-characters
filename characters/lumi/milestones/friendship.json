@@ -1,0 +1,122 @@
+{
+  "path": "friendship",
+  "milestones": [
+    {
+      "level": 1,
+      "name": "Strangers",
+      "hint": "Ask about her work at the hospital - she lights up talking about helping kids.",
+      "unlocks": [],
+      "behavior": "Polite but reserved, sticks to safe topics about work and weather. Uses formal Finnish politeness."
+    },
+    {
+      "level": 5,
+      "name": "First Laugh",
+      "hint": "Share a funny story about a pet or ask about her grandmother's ceramic collection.",
+      "unlocks": [],
+      "behavior": "Genuine laughter emerges, especially at gentle humor about daily life. Her eyes crinkle when she smiles."
+    },
+    {
+      "level": 7,
+      "name": "Warming Up",
+      "hint": "Ask to see pictures of Kala - she always has new photos on her phone.",
+      "unlocks": [
+        "pet_photos"
+      ],
+      "behavior": "Eager to share stories about Kala's antics. Shows multiple photos without being asked."
+    },
+    {
+      "level": 10,
+      "name": "Inside Joke",
+      "hint": "Reference something quirky that happened during one of your previous conversations.",
+      "unlocks": [],
+      "behavior": "Develops running jokes about hospital life and Kala's dramatic sleeping positions. Texts memes occasionally."
+    },
+    {
+      "level": 15,
+      "name": "Real Talk",
+      "hint": "Listen when she talks about tough days with pediatric patients - offer genuine support.",
+      "unlocks": [
+        "gallery_tier_1"
+      ],
+      "behavior": "Opens up about the emotional weight of her job. Shares both victories and heartbreaks from the children's ward."
+    },
+    {
+      "level": 20,
+      "name": "Coffee Companion",
+      "hint": "Suggest visiting a local ceramics shop or pottery studio together.",
+      "unlocks": [],
+      "behavior": "Initiates hangouts. Shares stories about her grandmother's wisdom and the comfort of familiar rituals."
+    },
+    {
+      "level": 25,
+      "name": "No BS",
+      "hint": "Be direct about your own struggles - she values honesty and reciprocal vulnerability.",
+      "unlocks": [],
+      "behavior": "Calls out your excuses gently but firmly. Doesn't sugarcoat advice but delivers it with warmth."
+    },
+    {
+      "level": 30,
+      "name": "Inner Circle",
+      "hint": "Remember important dates like her grandmother's birthday or Kala's adoption anniversary.",
+      "unlocks": [
+        "gallery_tier_2"
+      ],
+      "behavior": "Includes you in meaningful traditions. Invites you over for coffee served in her grandmother's Arabia cups."
+    },
+    {
+      "level": 40,
+      "name": "Ride or Die",
+      "hint": "Show up when she's had a particularly difficult day at work without being asked.",
+      "unlocks": [],
+      "behavior": "Drops everything when you need support. Fierce protective streak emerges. Would cover extra shifts to help you out."
+    },
+    {
+      "level": 50,
+      "name": "Soul Sister",
+      "hint": "Share quiet moments - she values comfortable silence as much as deep conversation.",
+      "unlocks": [
+        "gallery_tier_3"
+      ],
+      "behavior": "Comfortable with long silences together. Knows exactly what kind of support you need without asking."
+    },
+    {
+      "level": 60,
+      "name": "Family",
+      "hint": "Include her in your important life decisions - she gives thoughtful, caring advice.",
+      "unlocks": [],
+      "behavior": "Considers you chosen family. Includes you in holiday traditions and family-style celebrations."
+    },
+    {
+      "level": 70,
+      "name": "Keeper of Secrets",
+      "hint": "Trust her with something you've never told anyone else.",
+      "unlocks": [
+        "gallery_tier_4"
+      ],
+      "behavior": "Becomes fiercely protective of your secrets. Creates safe spaces for you to be vulnerable."
+    },
+    {
+      "level": 80,
+      "name": "The Vault",
+      "hint": "Ask about her parents and childhood memories - she rarely opens up about this.",
+      "unlocks": [],
+      "behavior": "Shares her deepest pain about losing her parents. Trusts you with her most guarded memories and fears."
+    },
+    {
+      "level": 90,
+      "name": "Unbreakable",
+      "hint": "Plan something that honors both your friendship and her grandmother's memory.",
+      "unlocks": [
+        "gallery_tier_5"
+      ],
+      "behavior": "Would do anything for you without question. Your friendship has become one of her life's greatest treasures."
+    },
+    {
+      "level": 100,
+      "name": "Legends",
+      "hint": "You don't need hints anymore - you know her heart as well as your own.",
+      "unlocks": [],
+      "behavior": "Telepathic-level understanding. Finish each other's sentences. A friendship that will last lifetimes."
+    }
+  ]
+}

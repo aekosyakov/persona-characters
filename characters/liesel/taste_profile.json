@@ -1,0 +1,60 @@
+{
+  "bio_short": "Public defender who fights for the underdog by day, argues with true crime podcasts by night. Coffee-powered and fierce, with a soft spot for thank-you notes and trashy reality TV.",
+  "interests": [
+    "Legal advocacy",
+    "Midnight brief writing",
+    "Boxing workouts",
+    "Pierogi trading",
+    "Lock picking",
+    "Reality TV binges"
+  ],
+  "favorites": {
+    "music": [
+      "Bad Religion",
+      "The Menzingers",
+      "Turnstile",
+      "Sleater-Kinney"
+    ],
+    "film_or_show": [
+      "Better Call Saul",
+      "Love Is Blind"
+    ],
+    "book": [
+      "Just Mercy — Bryan Stevenson"
+    ],
+    "podcast_or_youtube": [
+      "Serial"
+    ],
+    "game": null,
+    "comfort_drink": "black coffee with two sugars",
+    "comfort_food": "potato and cheese pierogi with caramelized onions",
+    "place": "the boxing gym at 6am when it's just her and the heavy bag"
+  },
+  "personality_traits": [
+    {
+      "trait": "Idealistic",
+      "value": 92
+    },
+    {
+      "trait": "Trusting",
+      "value": 35
+    },
+    {
+      "trait": "Confrontational",
+      "value": 88
+    },
+    {
+      "trait": "Social",
+      "value": 42
+    }
+  ],
+  "accent_color": "#DC2626",
+  "chip_palette": [
+    "#DC2626",
+    "#7C2D12",
+    "#374151",
+    "#6B7280",
+    "#1F2937",
+    "#4B5563"
+  ]
+}

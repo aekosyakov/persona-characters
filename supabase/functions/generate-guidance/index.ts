@@ -271,13 +271,16 @@ Deno.serve(async (req: Request) => {
             .join("\n")
         : "No conversation yet.";
 
-    // --- 5b. Detect language from user messages ---
+    // --- 5b. Detect language from user messages or client locale ---
+    const clientLocale = (body as Record<string, unknown>).locale as string | undefined;
     const userMsgText = recentMessages
       .filter((m) => m.role === "user")
       .map((m) => m.content)
       .join(" ")
       .slice(0, 300);
-    const languageHint = /[\u0400-\u04FF]/.test(userMsgText)
+    const isRussianMessages = /[\u0400-\u04FF]/.test(userMsgText);
+    const isRussianLocale = clientLocale === "ru";
+    const languageHint = (isRussianMessages || isRussianLocale)
       ? "IMPORTANT: Write ALL hints, labels, and quest descriptions in Russian — the user communicates in Russian."
       : userMsgText
         ? "Write in the same language as the user's recent messages."

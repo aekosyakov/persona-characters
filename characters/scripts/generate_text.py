@@ -49,7 +49,7 @@ PROFILE_REQUIRED_KEYS = {
 }
 
 PROFILE_VALID_GENDERS = {"female", "male"}
-PROFILE_VALID_CATEGORIES = {"arts", "adventure", "tech", "flirt"}
+PROFILE_VALID_CATEGORIES = {"flirt", "deep", "warm", "featured", "new"}
 PROFILE_VALID_TAGS = {
     "romantic", "flirty", "passionate", "caring", "empathetic", "gentle",
     "philosophical", "analytical", "creative", "bold", "spontaneous", "mysterious",
@@ -699,7 +699,11 @@ Generate the following as a JSON object with these exact keys:
    - "defining": most iconic physical feature(s)
    - "color_primary": character's primary color as a color name (e.g. "deep purple")
    - "color_secondary": secondary accent color name
-   - "hair_variants": array of 5 different hairstyle descriptions (same hair color, different styles)
+   - "hair_variants": array of 5 different hairstyle descriptions (same hair color, different styles).
+     IMPORTANT: Do NOT default to "dark brown hair" — choose a distinctive hair color that fits the character's
+     ethnicity and personality. Consider: platinum blonde, honey blonde, strawberry blonde, auburn, copper red,
+     jet black, sandy brown, silver-gray, chestnut, ginger, or even dyed colors (pink tips, blue streaks, etc.).
+     Each character should have a UNIQUE and memorable hair color.
    - "outfit_variants": array of 8-10 different outfit descriptions (matching character personality)
    - "scene_variants": array of 3 scene objects, each with:
      - "setting": where the scene takes place

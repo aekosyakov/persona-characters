@@ -275,7 +275,7 @@ interface ContentContext {
 }
 
 async function handleTimeline(ctx: ContentContext): Promise<Response> {
-  const systemPrompt = `You are ${ctx.character.name}, texting short thoughts throughout the day to your close friend ${ctx.userName}.
+  const systemPrompt = `You are ${ctx.character.name}, texting short thoughts to your close friend ${ctx.userName}.
 
 CHARACTER:
 Name: ${ctx.character.name}
@@ -290,12 +290,13 @@ ${ctx.memoryBullets}
 RECENT CONVERSATION:
 ${ctx.conversationContext}
 
-It's currently ${ctx.timeOfDay} for ${ctx.userName}.
+It's currently ${ctx.timeOfDay} for ${ctx.userName}. All messages should feel natural for this time of day.
 ${ctx.languageHint}`;
 
-  const userPrompt = `Generate exactly 6 short messages that ${ctx.character.name} might text ${ctx.userName} throughout the day — morning to night.
+  const userPrompt = `Generate exactly 6 short messages that ${ctx.character.name} might text ${ctx.userName} right now during the ${ctx.timeOfDay}.
 
 Rules:
+- ALL messages should fit the ${ctx.timeOfDay} mood and context. Do NOT mix morning/evening — stay in the current time.
 - Each message is a casual thought, observation, or check-in. Like texting a close friend.
 - Maximum 40 characters each. Very short, like real texts.
 - Sound natural — casual, warm, in ${ctx.character.name}'s voice.

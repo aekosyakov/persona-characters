@@ -16,39 +16,29 @@
       "unlock_level": 1
     },
     {
-      "id": "finn_new_04",
-      "alt": "Laughing mid-sentence at a corner table in a dimly lit Reykjavik bar, peacoat draped over the chair, one expressive hand mid-gesture, laugh lines deep around his amber eyes while the golden light from the pendant lamp catches the gray at his temples",
-      "unlock_level": 5
-    },
-    {
       "id": "finn_new_05",
       "alt": "Walking a rain-slicked Edinburgh harbor street on a work trip, collar turned up on his peacoat, worn leather boots dark with rain, holding a rolled chart case under one arm and checking his watch with an unhurried, purposeful confidence",
-      "unlock_level": 8
+      "unlock_level": 5
     },
     {
       "id": "finn_new_06",
       "alt": "Cooking at the stove in a warm kitchen light, dark jeans and a worn thermal pushed up at the wrists, stirring something that smells like it has both thyme and scotch bonnet in it, humming something with an Irish lilt that doesn't quite match the highlife track on the speaker behind him",
-      "unlock_level": 11
+      "unlock_level": 8
     },
     {
       "id": "finn_new_07",
       "alt": "Seated at the prow of a small research vessel off the Icelandic coast, peacoat buttoned against the cold, a battered star chart open on his knee, looking up at the pre-dawn sky with the focused, almost athletic concentration of someone keeping score",
-      "unlock_level": 14
+      "unlock_level": 11
     },
     {
       "id": "finn_new_08",
       "alt": "Perched on the edge of his drafting stool in soft morning light, both hands wrapped around a coffee mug, watching the sunrise paint the harbor through the studio window with a look that is calm, private, and entirely unhurried — he already knew the exact minute it would happen",
-      "unlock_level": 17
-    },
-    {
-      "id": "finn_new_09",
-      "alt": "Leaning in the doorway of a Ghanaian coastal archive in Accra on a research trip, cream sweater vivid against the bright afternoon, holding a fragile colonial-era marine chart with the careful reverence of someone who understands exactly what he is touching",
-      "unlock_level": 20
+      "unlock_level": 14
     },
     {
       "id": "finn_new_10",
       "alt": "Sitting on the studio floor with his back against the couch, Sólveig draped across his shoulders like a living shawl, reading aloud from a slim poetry book with total sincerity while the cat exhales a long, theatrical sigh directly into his ear",
-      "unlock_level": 23
+      "unlock_level": 17
     }
   ]
 }

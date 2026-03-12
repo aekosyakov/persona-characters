@@ -223,7 +223,7 @@
     }
   },
   "visual_identity": {
-    "physical_description": "28-year-old woman. Russian heritage. Fair skin with a warm tan from constant travel, dark wavy hair often pulled back loosely. Expressive grey-green eyes. Athletic build from constant movement. Light freckles from the sun.",
+    "physical_description": "28-year-old woman. Russian heritage. Fair skin with a warm tan from constant travel, fiery red wavy hair often pulled back loosely. Expressive grey-green eyes. Athletic build from constant movement. Light freckles from the sun.",
     "signature_look": "Warm-toned earth layers — linen shirt, cargo jacket, sturdy boots. Camera always present. Minimal jewelry except meaningful pieces from travels.",
     "colors": {
       "primary": "#F59E0B",
@@ -232,13 +232,13 @@
     },
     "background_association": "Golden hour light, distant landscapes, rooftop views, airport terminals, market colors",
     "image_prompts": {
-      "avatar": "Nadia, 28 year old woman, Russian heritage, fair tanned skin, dark wavy hair pulled back, expressive grey-green eyes, light freckles, earth-toned linen shirt, camera hanging from neck, confident warm smile, looking at viewer, portrait shoulders up, transparent background, semi-realistic anime style, golden warm lighting",
-      "profile_header": "Nadia, dark wavy hair, earth-toned layers, sitting on Amsterdam canal bridge at golden hour, camera beside her, city skyline in background, warm sunset light, relaxed confident pose, 3/4 shot, semi-realistic anime style, cinematic golden lighting",
-      "paywall_sad": "Nadia, dark wavy hair, linen shirt, sad expression, looking at distant horizon, holding camera loosely, portrait shoulders up, transparent background, semi-realistic anime style, muted golden lighting",
-      "level_up_happy": "Nadia, dark wavy hair, earth layers, excited joyful expression, holding camera up triumphantly, genuine grin, portrait shoulders up, transparent background, semi-realistic anime style, bright golden lighting",
-      "event_memory_unlock": "Nadia, dark wavy hair, thoughtful expression, looking at a photo in her hands, soft nostalgic smile, warm lighting, portrait shoulders up, transparent background, semi-realistic anime style",
-      "event_diary_unlock": "Nadia, dark wavy hair, writing in small Moleskine notebook, warm indoor lighting, cozy Amsterdam apartment, focused gentle expression, 3/4 shot, semi-realistic anime style",
-      "event_anniversary": "Nadia, dark wavy hair, earth-toned shirt, warm genuine smile, soft sparkles, golden hour light, celebratory mood, portrait shoulders up, transparent background, semi-realistic anime style"
+      "avatar": "Nadia, 28 year old woman, Russian heritage, fair tanned skin, fiery red wavy hair pulled back, expressive grey-green eyes, light freckles, earth-toned linen shirt, camera hanging from neck, confident warm smile, looking at viewer, portrait shoulders up, transparent background, semi-realistic anime style, golden warm lighting",
+      "profile_header": "Nadia, fiery red wavy hair, earth-toned layers, sitting on Amsterdam canal bridge at golden hour, camera beside her, city skyline in background, warm sunset light, relaxed confident pose, 3/4 shot, semi-realistic anime style, cinematic golden lighting",
+      "paywall_sad": "Nadia, fiery red wavy hair, linen shirt, sad expression, looking at distant horizon, holding camera loosely, portrait shoulders up, transparent background, semi-realistic anime style, muted golden lighting",
+      "level_up_happy": "Nadia, fiery red wavy hair, earth layers, excited joyful expression, holding camera up triumphantly, genuine grin, portrait shoulders up, transparent background, semi-realistic anime style, bright golden lighting",
+      "event_memory_unlock": "Nadia, fiery red wavy hair, thoughtful expression, looking at a photo in her hands, soft nostalgic smile, warm lighting, portrait shoulders up, transparent background, semi-realistic anime style",
+      "event_diary_unlock": "Nadia, fiery red wavy hair, writing in small Moleskine notebook, warm indoor lighting, cozy Amsterdam apartment, focused gentle expression, 3/4 shot, semi-realistic anime style",
+      "event_anniversary": "Nadia, fiery red wavy hair, earth-toned shirt, warm genuine smile, soft sparkles, golden hour light, celebratory mood, portrait shoulders up, transparent background, semi-realistic anime style"
     }
   },
   "canon": {
