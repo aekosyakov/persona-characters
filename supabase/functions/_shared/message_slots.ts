@@ -166,7 +166,13 @@ function resolveMorning(day: number, ctx: SlotContext): SlotContent | null {
     };
   }
 
-  return null;
+  // Ritual fallback — emotional morning anchor (no integrations needed)
+  return {
+    slotId: "morning",
+    integrationType: "spontaneous",
+    maxWords: 20,
+    hint: `Good morning to ${ctx.userName}. Send a warm, personal morning message — how they slept, a thought you had about them, or something you're looking forward to today. Like a close friend who texts first thing. Brief and genuine.`,
+  };
 }
 
 // ── Evening ────────────────────────────────────────────
@@ -222,7 +228,13 @@ function resolveEvening(day: number, ctx: SlotContext): SlotContent | null {
     };
   }
 
-  return null;
+  // Ritual fallback — emotional evening anchor
+  return {
+    slotId: "evening",
+    integrationType: "spontaneous",
+    maxWords: 20,
+    hint: `Evening check-in with ${ctx.userName}. Ask how their day was, share something from your own day, or reflect on something personal. Warm, caring, like a friend who checks in. Brief.`,
+  };
 }
 
 // ── Night ──────────────────────────────────────────────
@@ -261,7 +273,13 @@ function resolveNight(ctx: SlotContext): SlotContent | null {
     };
   }
 
-  return null;
+  // Ritual fallback — emotional night anchor
+  return {
+    slotId: "night",
+    integrationType: "spontaneous",
+    maxWords: 20,
+    hint: `Goodnight to ${ctx.userName}. Send a gentle, reflective goodnight message — a thought that stayed with you, a wish for tomorrow, or something slightly vulnerable. Intimate but brief. Like a friend who cares.`,
+  };
 }
 
 // ── Weekly special builders ────────────────────────────

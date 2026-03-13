@@ -1,11 +1,17 @@
 /**
  * Proactive Resolver — determines which character should send proactive messages
- * and enforces rate limits, dedup, and quiet hours.
+ * and enforces rate limits, dedup, quiet hours, and min-gap rules.
  *
- * Primary Companion = Integration Narrator:
- * - If Primary is set: only Primary sends proactive messages
+ * Character selection:
+ * - 70% of messages → Primary Companion
+ * - 30% of messages → Secondary characters (relationship level ≥ 3)
  * - If no Primary (exploration phase): last_active_character_id is used
- * - Rate limits: 3/day (3 slots, excludes reminders), 25/week, 1 per integration type/day
+ *
+ * Rate limits:
+ * - 5/day (excludes reminders) — raised from 3 to support rituals + random + reactions
+ * - 35/week
+ * - Min 2h gap between any proactive messages for same user
+ * - 1 per integration type per day (skippable via options)
  * - Dedup: same data_key = 12h cooldown
  * - Quiet hours: 23:00-08:00 user local time
  */
@@ -18,6 +24,18 @@ export interface ProactiveDecision {
   reason: string;
 }
 
+/** Daily message limit (excludes reminders). */
+const DAILY_LIMIT = 5;
+
+/** Weekly message limit. */
+const WEEKLY_LIMIT = 35;
+
+/** Minimum gap between proactive messages for the same user (2 hours). */
+const MIN_GAP_MS = 2 * 60 * 60 * 1000;
+
+/** Probability of selecting a secondary character instead of primary. */
+const SECONDARY_CHANCE = 0.30;
+
 /**
  * Determine whether a proactive message should be sent and to which character.
  */
@@ -26,7 +44,7 @@ export async function resolveProactive(
   userId: string,
   integrationType: string,
   dataKey: string | null = null,
-  options: { skipTypeLimit?: boolean } = {}
+  options: { skipTypeLimit?: boolean; skipGapCheck?: boolean } = {}
 ): Promise<ProactiveDecision> {
   // 1. Get user profile with primary companion info
   const { data: profile, error: profileError } = await supabase
@@ -41,12 +59,24 @@ export async function resolveProactive(
     return { characterId: null, allowed: false, reason: "profile_not_found" };
   }
 
-  // 2. Determine which character sends
-  const characterId =
-    profile.primary_character_id || profile.last_active_character_id;
+  // 2. Determine which character sends (primary vs secondary)
+  let characterId = profile.primary_character_id || profile.last_active_character_id;
 
   if (!characterId) {
     return { characterId: null, allowed: false, reason: "no_character" };
+  }
+
+  // 30% chance to pick a secondary character (if primary is set)
+  if (profile.primary_character_id && Math.random() < SECONDARY_CHANCE) {
+    const secondary = await pickSecondaryCharacter(
+      supabase,
+      userId,
+      profile.primary_character_id
+    );
+    if (secondary) {
+      characterId = secondary;
+    }
+    // If no secondary available, fall back to primary (characterId unchanged)
   }
 
   // 3. Check quiet hours (23:00-08:00 user local time)
@@ -54,19 +84,27 @@ export async function resolveProactive(
     return { characterId, allowed: false, reason: "quiet_hours" };
   }
 
-  // 4. Check daily rate limit (max 3/day — morning, evening, night slots)
+  // 4. Check minimum gap (2h between any proactive messages)
+  if (!options.skipGapCheck) {
+    const lastSentAt = await getLastSentAt(supabase, userId);
+    if (lastSentAt && Date.now() - lastSentAt < MIN_GAP_MS) {
+      return { characterId, allowed: false, reason: "min_gap" };
+    }
+  }
+
+  // 5. Check daily rate limit
   const todayCount = await getDayCount(supabase, userId);
-  if (todayCount >= 3) {
+  if (todayCount >= DAILY_LIMIT) {
     return { characterId, allowed: false, reason: "daily_limit" };
   }
 
-  // 5. Check weekly rate limit (max 25/week)
+  // 6. Check weekly rate limit
   const weekCount = await getWeekCount(supabase, userId);
-  if (weekCount >= 25) {
+  if (weekCount >= WEEKLY_LIMIT) {
     return { characterId, allowed: false, reason: "weekly_limit" };
   }
 
-  // 6. Check dedup (same data point in last 12h)
+  // 7. Check dedup (same data point in last 12h)
   if (dataKey) {
     const isDuplicate = await checkDedup(
       supabase,
@@ -79,9 +117,7 @@ export async function resolveProactive(
     }
   }
 
-  // 7. Check integration type limit (max 1 per type per day)
-  // Achievement exception: bypasses type limit
-  // Slot-based messages: skip type limit (slots have their own dedup)
+  // 8. Check integration type limit (max 1 per type per day)
   if (integrationType !== "achievement" && !options.skipTypeLimit) {
     const typeCount = await getTypeDayCount(supabase, userId, integrationType);
     if (typeCount >= 1) {
@@ -110,7 +146,57 @@ export async function logProactiveMessage(
   });
 }
 
-// --- Internal helpers ---
+// --- Character selection ---
+
+/**
+ * Pick a secondary character for the user (relationship level ≥ 3, not primary).
+ * Uses round-robin: picks the one with the oldest last proactive message.
+ */
+async function pickSecondaryCharacter(
+  supabase: SupabaseClient,
+  userId: string,
+  primaryCharacterId: string
+): Promise<string | null> {
+  // Get all secondary characters (level ≥ 3, not primary)
+  const { data: relationships } = await supabase
+    .from("relationships")
+    .select("character_id")
+    .eq("user_id", userId)
+    .gte("level", 3)
+    .neq("character_id", primaryCharacterId);
+
+  if (!relationships || relationships.length === 0) return null;
+
+  const secondaryIds = relationships.map(
+    (r: { character_id: string }) => r.character_id
+  );
+
+  // Round-robin: pick the secondary with the oldest (or no) recent proactive message
+  const { data: recentLogs } = await supabase
+    .from("proactive_message_log")
+    .select("character_id, sent_at")
+    .eq("user_id", userId)
+    .in("character_id", secondaryIds)
+    .order("sent_at", { ascending: false });
+
+  const lastSentMap = new Map<string, number>();
+  for (const log of recentLogs ?? []) {
+    if (!lastSentMap.has(log.character_id)) {
+      lastSentMap.set(log.character_id, new Date(log.sent_at).getTime());
+    }
+  }
+
+  // Sort: characters with no recent message first, then by oldest last message
+  secondaryIds.sort((a: string, b: string) => {
+    const aTime = lastSentMap.get(a) ?? 0;
+    const bTime = lastSentMap.get(b) ?? 0;
+    return aTime - bTime;
+  });
+
+  return secondaryIds[0];
+}
+
+// --- Rate limiting helpers ---
 
 function isQuietHours(timezone: string | null): boolean {
   try {
@@ -127,6 +213,24 @@ function isQuietHours(timezone: string | null): boolean {
   } catch {
     return false;
   }
+}
+
+async function getLastSentAt(
+  supabase: SupabaseClient,
+  userId: string
+): Promise<number | null> {
+  const { data } = await supabase
+    .from("proactive_message_log")
+    .select("sent_at")
+    .eq("user_id", userId)
+    .neq("integration_type", "reminder")
+    .order("sent_at", { ascending: false })
+    .limit(1);
+
+  if (data && data.length > 0) {
+    return new Date(data[0].sent_at).getTime();
+  }
+  return null;
 }
 
 async function getDayCount(

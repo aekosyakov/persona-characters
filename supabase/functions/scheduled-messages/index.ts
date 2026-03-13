@@ -118,19 +118,31 @@ Deno.serve(async (req: Request) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    // ── 1. Get all users with at least 1 enabled integration ──
+    // ── 1. Get all users eligible for proactive messages ──
+    // Include ALL users with a primary companion (not just those with integrations).
+    // Users without integrations get ritual messages (emotional daily anchors).
 
+    const { data: eligibleProfiles } = await supabase
+      .from("profiles")
+      .select("id")
+      .not("primary_character_id", "is", null)
+      .not("fcm_token", "is", null);
+
+    // Also include users with integrations but no primary (exploration phase)
     const { data: integrationUsers } = await supabase
       .from("user_integrations")
       .select("user_id")
       .eq("enabled", true);
 
-    const userIdsWithIntegrations = [
-      ...new Set((integrationUsers ?? []).map((r: { user_id: string }) => r.user_id)),
+    const allUserIds = [
+      ...new Set([
+        ...(eligibleProfiles ?? []).map((r: { id: string }) => r.id),
+        ...(integrationUsers ?? []).map((r: { user_id: string }) => r.user_id),
+      ]),
     ];
 
-    if (userIdsWithIntegrations.length === 0) {
-      console.log("No users with enabled integrations — nothing to do");
+    if (allUserIds.length === 0) {
+      console.log("No eligible users — nothing to do");
       return respond(supabase, { processed: 0, sent: 0, errors: 0, skipped: 0, reminders_sent: 0 });
     }
 
@@ -142,7 +154,7 @@ Deno.serve(async (req: Request) => {
     let skipped = 0;
     let remindersSent = 0;
 
-    for (const userId of userIdsWithIntegrations) {
+    for (const userId of allUserIds) {
       try {
         // Get profile for timezone + primary character
         const { data: profile } = await supabase
@@ -164,7 +176,7 @@ Deno.serve(async (req: Request) => {
         }
 
         // Resolve primary character through the proactive resolver
-        const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true });
+        const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true, skipGapCheck: true });
         if (!decision.allowed || !decision.characterId) {
           if (decision.reason !== "quiet_hours") {
             // quiet_hours is expected — don't log it
