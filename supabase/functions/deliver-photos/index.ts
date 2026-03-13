@@ -197,9 +197,16 @@ Deno.serve(async (req: Request) => {
     let delivered = 0;
     let skipped = 0;
     let errors = 0;
+    const photoDeliveredUsers = new Set<string>(); // max 1 per user per run
 
     for (const row of pendingRows as PendingDelivery[]) {
       if (delivered >= MAX_DELIVERIES_PER_RUN) break;
+
+      // Max 1 photo per user per run
+      if (photoDeliveredUsers.has(row.user_id)) {
+        skipped++;
+        continue;
+      }
 
       const profile = profileMap.get(row.user_id);
       if (!profile) {
@@ -387,6 +394,7 @@ Deno.serve(async (req: Request) => {
         }
 
         delivered++;
+        photoDeliveredUsers.add(row.user_id);
         console.log(`Delivered photo ${row.image_id} to ${row.user_id} (${charName})`);
       } catch (pairError) {
         console.error(`Error delivering ${row.id}:`, pairError);
@@ -397,11 +405,14 @@ Deno.serve(async (req: Request) => {
     console.log(`deliver-photos: ${delivered} photos delivered, ${skipped} skipped, ${errors} errors`);
 
     // =================================================================
-    // SECRET DELIVERY — same timing checks, shared 4hr spacing with photos
+    // SECRET DELIVERY — same timing checks, shared 4hr spacing with photos.
+    // Max 1 secret per USER per cron run to prevent notification spam
+    // when multiple characters have pending secrets.
     // =================================================================
     let secretsDelivered = 0;
     let secretsSkipped = 0;
     let secretsErrors = 0;
+    const secretDeliveredUsers = new Set<string>(); // max 1 per user per run
 
     const { data: pendingSecrets, error: secretsError } = await supabase
       .from("secret_unlocks")
@@ -422,6 +433,12 @@ Deno.serve(async (req: Request) => {
       unlocked_at: string;
     }>) {
       if (secretsDelivered >= MAX_DELIVERIES_PER_RUN) break;
+
+      // Max 1 secret per user per run — prevents notification spam
+      if (secretDeliveredUsers.has(row.user_id)) {
+        secretsSkipped++;
+        continue;
+      }
 
       const profile = profileMap.get(row.user_id);
       if (!profile) {
@@ -619,6 +636,7 @@ Deno.serve(async (req: Request) => {
         }
 
         secretsDelivered++;
+        secretDeliveredUsers.add(row.user_id);
         console.log(`Delivered secret #${row.secret_number} to ${row.user_id} (${charName})`);
       } catch (secretErr) {
         console.error(`Error delivering secret ${row.id}:`, secretErr);
