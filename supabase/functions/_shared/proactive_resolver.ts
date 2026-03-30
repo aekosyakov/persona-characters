@@ -44,7 +44,7 @@ export async function resolveProactive(
   userId: string,
   integrationType: string,
   dataKey: string | null = null,
-  options: { skipTypeLimit?: boolean; skipGapCheck?: boolean } = {}
+  options: { skipTypeLimit?: boolean; skipGapCheck?: boolean; signalPriority?: number } = {}
 ): Promise<ProactiveDecision> {
   // 1. Get user profile with primary companion info
   const { data: profile, error: profileError } = await supabase
@@ -67,6 +67,7 @@ export async function resolveProactive(
   }
 
   // 30% chance to pick a secondary character (if primary is set)
+  let isSecondary = false;
   if (profile.primary_character_id && Math.random() < SECONDARY_CHANCE) {
     const secondary = await pickSecondaryCharacter(
       supabase,
@@ -75,8 +76,37 @@ export async function resolveProactive(
     );
     if (secondary) {
       characterId = secondary;
+      isSecondary = true;
     }
     // If no secondary available, fall back to primary (characterId unchanged)
+  }
+
+  // 2b. Secondary character restrictions (spec D1):
+  // - P1 (calendar) and P2 (music patterns) are primary-only
+  // - Secondary limited to 1 message/day per secondary character
+  if (isSecondary && options.signalPriority != null && options.signalPriority <= 2) {
+    return { characterId, allowed: false, reason: "secondary_priority_restricted" };
+  }
+
+  if (isSecondary) {
+    const secondaryToday = await getCharacterDayCount(supabase, userId, characterId);
+    if (secondaryToday >= 1) {
+      return { characterId, allowed: false, reason: "secondary_daily_limit" };
+    }
+
+    // Topic intercept cooldown: max 1 per 3 days per secondary character
+    const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+    const { count: recentIntercepts } = await supabase
+      .from("proactive_message_log")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .like("data_key", "intercept:%")
+      .gte("sent_at", threeDaysAgo);
+
+    if ((recentIntercepts ?? 0) > 0 && dataKey?.startsWith("intercept:")) {
+      return { characterId, allowed: false, reason: "intercept_cooldown" };
+    }
   }
 
   // 3. Check quiet hours (23:00-08:00 user local time)
@@ -159,7 +189,7 @@ async function pickSecondaryCharacter(
 ): Promise<string | null> {
   // Get all secondary characters (level ≥ 3, not primary)
   const { data: relationships } = await supabase
-    .from("relationships")
+    .from("relationship_levels")
     .select("character_id")
     .eq("user_id", userId)
     .gte("level", 3)
@@ -298,6 +328,26 @@ async function getTypeDayCount(
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
     .eq("integration_type", integrationType)
+    .gte("sent_at", today.toISOString());
+
+  return count ?? 0;
+}
+
+/** Count proactive messages sent TODAY by a specific character to a user. */
+async function getCharacterDayCount(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<number> {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const { count } = await supabase
+    .from("proactive_message_log")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .neq("integration_type", "reminder")
     .gte("sent_at", today.toISOString());
 
   return count ?? 0;

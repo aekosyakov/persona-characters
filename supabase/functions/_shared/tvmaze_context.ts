@@ -4,6 +4,7 @@
 // No external API calls — reads from user_watchlist + show_episodes_cache.
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { formatSpoilerForPrompt, type SpoilerState } from "./spoiler_state.ts";
 
 interface WatchlistShow {
   tvmaze_show_id: number;
@@ -14,6 +15,7 @@ interface WatchlistShow {
   current_season: number | null;
   current_episode: number | null;
   spoiler_level: string;
+  spoiler_state: SpoilerState;
 }
 
 interface EpisodeCache {
@@ -36,6 +38,7 @@ export interface TvContext {
     network: string | null;
     genres: string[];
     spoiler_level: string;
+    spoiler_state: SpoilerState;
     user_progress: string | null;
     next_episode: string | null;
     last_aired: string | null;
@@ -53,7 +56,7 @@ export async function getTvContext(
   const { data: watchlist } = await supabase
     .from("user_watchlist")
     .select(
-      "tvmaze_show_id, show_name, show_status, network, genres, current_season, current_episode, spoiler_level",
+      "tvmaze_show_id, show_name, show_status, network, genres, current_season, current_episode, spoiler_level, spoiler_state",
     )
     .eq("user_id", userId)
     .eq("is_active", true);
@@ -128,6 +131,7 @@ export async function getTvContext(
       network: w.network,
       genres: w.genres,
       spoiler_level: w.spoiler_level,
+      spoiler_state: (w.spoiler_state as SpoilerState) ?? "released",
       user_progress: userProgress,
       next_episode: nextEpisode,
       last_aired: lastAired,
@@ -159,6 +163,9 @@ export function formatTvForPrompt(ctx: TvContext): string {
     if (show.last_aired) {
       lines.push(`  → ${show.last_aired}`);
     }
+
+    // Spoiler state machine instructions (critical for trust)
+    lines.push(`  ⚠ ${formatSpoilerForPrompt(show.name, show.spoiler_state)}`);
   }
 
   return lines.join("\n");

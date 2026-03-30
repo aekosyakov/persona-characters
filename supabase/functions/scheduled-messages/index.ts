@@ -29,6 +29,10 @@ import {
   type SlotContext,
   type MusicData,
 } from "../_shared/message_slots.ts";
+import { buildPriorityQueue, type YouTubeDerivedInterest, type TopicIntercept } from "../_shared/integration_triggers.ts";
+import { autoTransitionSpoilerStates } from "../_shared/spoiler_state.ts";
+import { getUserWeather, buildWeatherModifier } from "../_shared/user_weather.ts";
+import { detectMoodPattern, wasP2SentThisWeek } from "../_shared/music_patterns.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -267,6 +271,11 @@ Deno.serve(async (req: Request) => {
           hasYt ? getYouTubeContext(supabase, userId) : Promise.resolve(null),
         ]);
 
+        // Auto-transition TV spoiler states (released → likely_watched after 48h)
+        if (hasTv) {
+          autoTransitionSpoilerStates(supabase, userId).catch(() => {});
+        }
+
         let musicData: MusicData | null = null;
         if (musicRow) {
           const cd = (musicRow as any).context_data as Record<string, unknown>;
@@ -328,15 +337,119 @@ Deno.serve(async (req: Request) => {
           userName: profile.display_name ?? "friend",
         };
 
-        // ── 4. Resolve slot content ──
+        // ── 4. Resolve slot content (priority queue → fallback to ritual slot) ──
 
-        const content = resolveSlotContent(activeSlot, dayOfWeek, slotCtx);
-        if (!content) {
-          console.log(`No content for ${userId} slot=${activeSlot} day=${dayOfWeek}`);
-          continue;
+        // Try priority queue first — integration signals sorted by importance
+        const isPrimary = characterId === profile.primary_character_id;
+
+        // Music pattern detection (P2) — 7-day mood trend
+        let musicPattern = null;
+        let musicPatternSentThisWeek = false;
+        if (musicData) {
+          try {
+            [musicPattern, musicPatternSentThisWeek] = await Promise.all([
+              detectMoodPattern(supabase, userId),
+              wasP2SentThisWeek(supabase, userId),
+            ]);
+          } catch { /* non-critical */ }
         }
 
-        console.log(`Slot ${content.slotId} for ${userId}/${characterId}: ${content.integrationType}`);
+        // YouTube derived interests (P4)
+        let youtubeInterests: YouTubeDerivedInterest[] = [];
+        if (hasYt) {
+          try {
+            const { data: interests } = await supabase
+              .from("youtube_derived_interests")
+              .select("topic, confidence, cooldown_until, times_used")
+              .eq("user_id", userId);
+            youtubeInterests = (interests ?? []) as YouTubeDerivedInterest[];
+          } catch { /* non-critical */ }
+        }
+
+        // Topic intercepts for secondary characters (24h-7d old topics from primary)
+        let topicIntercepts: TopicIntercept[] = [];
+        if (!isPrimary) {
+          try {
+            const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+            const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+            const { data: topics } = await supabase
+              .from("shared_topic_context")
+              .select("topic, source_character_id, integration_type")
+              .eq("user_id", userId)
+              .neq("source_character_id", characterId) // not from this character
+              .gte("created_at", weekAgo)
+              .lte("created_at", dayAgo)
+              .order("created_at", { ascending: false })
+              .limit(3);
+
+            topicIntercepts = (topics ?? []).map((t: { topic: string; source_character_id: string; integration_type: string }) => ({
+              topic: t.topic,
+              sourceCharacterId: t.source_character_id,
+              integrationType: t.integration_type,
+            }));
+          } catch { /* non-critical */ }
+        }
+
+        const priorityQueue = buildPriorityQueue({
+          calendar: calCtx,
+          tv: tvCtx,
+          music: musicData,
+          localHour,
+          isPrimary,
+          musicPattern,
+          musicPatternSentThisWeek,
+          youtubeInterests,
+          topicIntercepts,
+        });
+
+        let content: SlotContent;
+        let signalDataKey: string | null = null; // for dedup — signal-specific key overrides slot key
+        if (priorityQueue.length > 0) {
+          const topSignal = priorityQueue[0];
+          signalDataKey = topSignal.dataKey;
+
+          // Check dedup: was this exact signal already sent (any character, any slot)?
+          const { count: alreadySent } = await supabase
+            .from("proactive_message_log")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId)
+            .eq("data_key", topSignal.dataKey)
+            .gte("sent_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+
+          if ((alreadySent ?? 0) > 0) {
+            // This signal was already sent in last 24h (by any character, any slot) — skip to ritual
+            signalDataKey = null;
+            // Fall through to ritual slot below
+          }
+
+          if (signalDataKey) {
+            // Attach weather modifier to top signal (P5: never standalone)
+            let weatherHint = "";
+            try {
+              const userWeather = await getUserWeather(supabase, userId);
+              if (userWeather) {
+                const modifier = buildWeatherModifier(userWeather, topSignal.type);
+                if (modifier) weatherHint = " " + modifier;
+              }
+            } catch { /* weather is non-critical */ }
+
+            content = {
+              slotId: activeSlot,
+              integrationType: topSignal.integrationType,
+              maxWords: 25,
+              hint: topSignal.hint + weatherHint,
+            };
+            console.log(`Priority P${topSignal.priority} (${topSignal.type}) for ${userId}/${characterId}`);
+          } else {
+            // Signal already sent in last 24h — fallback to ritual
+            content = resolveSlotContent(activeSlot, dayOfWeek, slotCtx);
+            console.log(`Signal dedup (${topSignal.dataKey}), ritual ${content.slotId} for ${userId}/${characterId}`);
+          }
+        } else {
+          // No priority signals — ritual slot
+          content = resolveSlotContent(activeSlot, dayOfWeek, slotCtx);
+          console.log(`Ritual slot ${content.slotId} for ${userId}/${characterId}: ${content.integrationType}`);
+        }
 
         // ── 5. Generate message via Claude Haiku ──
 
@@ -402,6 +515,8 @@ Rules:
 - Sound natural, casual, warm. Like texting a close friend.
 - NEVER make summaries or briefings. NEVER start with "I see..." or "I noticed..."
 - You NOTICE things. You don't REPORT things.
+- NEVER invent events, people, or stories. ONLY reference things from the context above.
+- NEVER fabricate memories about the user or yourself.
 - Reference specific details from the context naturally.
 - Max 1 emoji (optional). No quotation marks.
 - Do NOT start with "Hey" or greetings every time — vary your openings.
@@ -493,8 +608,18 @@ Message:`;
           userId,
           characterId,
           content.integrationType,
-          slotDataKey(content.slotId, dateStr),
+          signalDataKey ?? slotDataKey(content.slotId, dateStr),
         );
+
+        // Log topic for multi-character intercept (fire-and-forget)
+        if (content.integrationType !== "spontaneous") {
+          supabase.from("shared_topic_context").insert({
+            user_id: userId,
+            topic: messageContent.slice(0, 100),
+            source_character_id: characterId,
+            integration_type: content.integrationType,
+          }).then(() => {}).catch(() => {});
+        }
 
         // ── 8. Push notification ──
 

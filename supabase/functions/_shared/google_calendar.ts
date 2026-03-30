@@ -49,19 +49,40 @@ export async function getCalendarContext(
   userId: string,
 ): Promise<CalendarContext | null> {
   try {
-    // 1. Get tokens
-    const { data: tokenData } = await supabase
+    // 1. Get the Google token that has calendar scope.
+    // User may have multiple Google accounts — find the one linked to google_calendar integration.
+    const { data: integration } = await supabase
+      .from("user_integrations")
+      .select("google_email")
+      .eq("user_id", userId)
+      .eq("integration_type", "google_calendar")
+      .eq("enabled", true)
+      .maybeSingle();
+
+    let tokenQuery = supabase
       .from("google_tokens")
       .select("*")
       .eq("user_id", userId)
-      .eq("is_active", true)
-      .single();
+      .eq("is_active", true);
 
-    if (!tokenData) return null;
+    // If we know which Google account, use it directly
+    if (integration?.google_email) {
+      tokenQuery = tokenQuery.eq("google_email", integration.google_email);
+    }
 
-    // Check that calendar scope is present
-    const scopes: string[] = tokenData.scopes ?? [];
-    if (!scopes.some((s: string) => s.includes("calendar"))) return null;
+    const { data: tokenRows } = await tokenQuery;
+
+    // Find the token with calendar scope
+    const tokenData = (tokenRows ?? []).find((t: { scopes: string[] }) =>
+      (t.scopes ?? []).some((s: string) => s.includes("calendar")),
+    );
+
+    console.log(`[google_calendar] Token lookup: integration_email=${integration?.google_email ?? "none"}, tokenRows=${(tokenRows ?? []).length}, matched=${!!tokenData}`);
+
+    if (!tokenData) {
+      console.error(`[google_calendar] No token with calendar scope found for user ${userId}`);
+      return null;
+    }
 
     // 2. Check cache
     const today = new Date().toISOString().split("T")[0];
@@ -124,7 +145,7 @@ export async function getCalendarContext(
         await supabase
           .from("google_tokens")
           .update({ is_active: false })
-          .eq("user_id", userId);
+          .eq("id", tokenData.id);
       }
       return null;
     }
@@ -199,7 +220,7 @@ async function refreshGoogleToken(
     await supabase
       .from("google_tokens")
       .update(updateFields)
-      .eq("user_id", userId);
+      .eq("id", tokenData.id);
 
     return data.access_token;
   } catch (err) {

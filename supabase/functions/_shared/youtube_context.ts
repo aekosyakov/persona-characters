@@ -31,19 +31,33 @@ export async function getYouTubeContext(
   userId: string,
 ): Promise<YouTubeContext | null> {
   try {
-    // 1. Get Google tokens (shared with Calendar)
-    const { data: tokenData } = await supabase
+    // 1. Get the Google token that has YouTube scope.
+    // User may have multiple Google accounts — find the one linked to youtube integration.
+    const { data: integration } = await supabase
+      .from("user_integrations")
+      .select("google_email")
+      .eq("user_id", userId)
+      .eq("integration_type", "youtube")
+      .eq("enabled", true)
+      .maybeSingle();
+
+    let tokenQuery = supabase
       .from("google_tokens")
       .select("*")
       .eq("user_id", userId)
-      .eq("is_active", true)
-      .single();
+      .eq("is_active", true);
+
+    if (integration?.google_email) {
+      tokenQuery = tokenQuery.eq("google_email", integration.google_email);
+    }
+
+    const { data: tokenRows } = await tokenQuery;
+
+    const tokenData = (tokenRows ?? []).find((t: { scopes: string[] }) =>
+      (t.scopes ?? []).some((s: string) => s.includes("youtube")),
+    );
 
     if (!tokenData) return null;
-
-    // Check youtube scope
-    const scopes: string[] = tokenData.scopes ?? [];
-    if (!scopes.some((s: string) => s.includes("youtube"))) return null;
 
     // 2. Check cache (24h)
     const { data: cached } = await supabase
@@ -138,7 +152,7 @@ async function refreshToken(
       await supabase
         .from("google_tokens")
         .update({ is_active: false })
-        .eq("user_id", userId);
+        .eq("id", tokenData.id);
       return null;
     }
 
@@ -156,7 +170,7 @@ async function refreshToken(
     await supabase
       .from("google_tokens")
       .update(updateFields)
-      .eq("user_id", userId);
+      .eq("id", tokenData.id);
 
     return data.access_token;
   } catch (err) {
@@ -197,11 +211,13 @@ async function fetchAllSubscriptions(
     });
 
     if (!res.ok) {
-      console.error(`[youtube_context] Subs fetch error: ${res.status}`);
+      const errBody = await res.text();
+      console.error(`[youtube_context] Subs fetch error: ${res.status} ${errBody}`);
       break;
     }
 
     const data = await res.json();
+    console.log(`[youtube_context] Subs page: ${(data.items ?? []).length} items, totalResults=${data.pageInfo?.totalResults}`);
     allSubs.push(...(data.items ?? []));
     pageToken = data.nextPageToken ?? "";
   } while (pageToken && allSubs.length < 200);
@@ -223,11 +239,13 @@ async function fetchLikedVideos(
   });
 
   if (!res.ok) {
-    console.error(`[youtube_context] Liked fetch error: ${res.status}`);
+    const errBody = await res.text();
+    console.error(`[youtube_context] Liked fetch error: ${res.status} ${errBody}`);
     return [];
   }
 
   const data = await res.json();
+  console.log(`[youtube_context] Liked videos: ${(data.items ?? []).length} items, totalResults=${data.pageInfo?.totalResults}`);
   return data.items ?? [];
 }
 

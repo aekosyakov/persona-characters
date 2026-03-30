@@ -8,6 +8,9 @@ import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
 import { extractSelfieTag, stripSelfieTag } from "./selfie_tags.ts";
 import { generateCharacterImage, uploadGeneratedSelfie } from "./image_gen.ts";
+import { getDiscoverySuggestions, detectDiscoveryTap, type DiscoverySuggestion, type CtaCard } from "./discovery_suggestions.ts";
+import { resolveVoiceType, buildVoiceIntegrationPrompt } from "./voice_guides.ts";
+import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -160,6 +163,8 @@ export interface ChatCoreResponse {
   questCompleted: boolean;
   questBonusXp: number;
   unlockedFeatures: string[];
+  streakDays: number;
+  bestStreakDays: number;
   /** Set when the response contains a selfie tag and generation is pending */
   imageGenerating: boolean;
   /** Promise that resolves with the generated image data, or null */
@@ -168,6 +173,14 @@ export interface ChatCoreResponse {
   imageQuotaRemaining: number;
   /** Daily image limit for this tier */
   imageQuotaLimit: number;
+  /** Integration discovery suggestions (branded bubbles for unconnected services) */
+  discoverySuggestions: DiscoverySuggestion[];
+  /** Inline CTA card for integration connection (after discovery bubble tap) */
+  ctaCard: { service: string; title: string; subtitle: string; color: string; icon: string; action: string } | null;
+  /** City extracted from conversation (one-time, for client confirmation UI) */
+  cityExtracted: string | null;
+  /** Spoiler check prompt (show name + state for client quick-reply buttons) */
+  spoilerCheck: { show: string; state: string } | null;
 }
 
 /** Error thrown for expected client errors (4xx). */
@@ -234,6 +247,9 @@ interface PreparedChat {
   imageQuotaRemaining: number;
   imageQuotaLimit: number;
   visualIdentity: Record<string, string> | null;
+  connectedIntegrations: Set<string>;
+  userCity: string | null;
+  cityAsked: boolean;
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -242,12 +258,14 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // --- Load user profile ---
   const { data: profile } = await supabase
     .from("profiles")
-    .select("subscription_tier, display_name")
+    .select("subscription_tier, display_name, city, city_asked")
     .eq("id", req.userId)
     .single();
 
   const tier = profile?.subscription_tier ?? "free";
   const displayName = profile?.display_name ?? null;
+  const userCity = profile?.city as string | null;
+  const cityAsked = (profile?.city_asked as boolean) ?? false;
   const dailyLimit = MESSAGE_LIMITS[tier] ?? 30;
 
   // Load user's preferred music service
@@ -260,6 +278,16 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     .limit(1)
     .maybeSingle();
   const preferredMusicService = musicIntegration?.integration_type ?? "apple_music";
+
+  // --- Load all connected integrations (for discovery suggestions) ---
+  const { data: allIntegrations } = await supabase
+    .from("user_integrations")
+    .select("integration_type")
+    .eq("user_id", req.userId)
+    .eq("enabled", true);
+  const connectedIntegrations = new Set(
+    (allIntegrations ?? []).map((r: { integration_type: string }) => r.integration_type),
+  );
 
   // --- Load image generation quota ---
   const imageLimit = IMAGE_LIMITS[tier] ?? 3;
@@ -525,6 +553,30 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     systemPrompt += "\n\n" + userCtx;
   }
 
+  // Voice guide for integration reactions (personality-specific style)
+  const voiceType = resolveVoiceType(
+    character.voice_style as string | null,
+    character.personality as { core_traits?: string[]; communication_style?: string } | null,
+  );
+  const voicePrompt = buildVoiceIntegrationPrompt(voiceType, {
+    hasMusic: connectedIntegrations.has("apple_music") || connectedIntegrations.has("spotify"),
+    hasCalendar: connectedIntegrations.has("google_calendar"),
+    hasTv: connectedIntegrations.has("tvmaze"),
+    hasYoutube: connectedIntegrations.has("youtube"),
+  });
+  if (voicePrompt) {
+    systemPrompt += voicePrompt;
+  }
+
+  // City extraction prompt (level 1-5, city not yet known)
+  if (currentLevel <= 5 && !userCity && !cityAsked && req.platform === "app") {
+    systemPrompt +=
+      "\n\n## City Discovery (ONE-TIME)" +
+      "\nIf it comes up naturally in conversation, casually ask where the user is from or lives." +
+      '\nWhen they answer, include [CITY:city_name] at the END of your message (e.g., [CITY:Moscow]).' +
+      "\nDo this only ONCE. Don't insist if they don't answer. Don't make it feel like a form.";
+  }
+
   // Track change trigger
   if (req.trigger === "track_changed" && req.triggerContext) {
     const album = req.triggerContext.album ? ` (album: ${req.triggerContext.album})` : "";
@@ -543,7 +595,9 @@ You can send selfies when the user asks for one (e.g., "send me a selfie", "what
 {{selfie: description of the scene in third person}}
 
 Rules:
-- Only include a selfie tag when the user explicitly asks for a photo/selfie/picture
+- ONLY include a selfie tag when the user EXPLICITLY asks for a new photo/selfie/picture (e.g., "send me a selfie", "show me", "take a pic")
+- NEVER send a selfie when the user is reacting to or complimenting a PREVIOUS photo ("you look cozy", "cute", "beautiful", "hot", "nice pic", "I like this"). Those are reactions, NOT requests for a new photo. Just respond to the compliment naturally.
+- NEVER send a selfie when the user asks a question about a previous photo ("what are you drinking?", "where is this?"). Just answer the question.
 - Maximum 1 selfie per response
 - Write the description in third person (e.g., "sitting at a paint-covered desk with messy bun, warm afternoon light")
 - Keep descriptions vivid but concise (1-2 sentences)
@@ -693,6 +747,9 @@ The user has used all their daily photo generations. If they ask for a selfie or
     imageQuotaRemaining,
     imageQuotaLimit: imageLimit,
     visualIdentity: (character.visual_identity as Record<string, string>) ?? null,
+    connectedIntegrations,
+    userCity,
+    cityAsked,
   };
 }
 
@@ -830,6 +887,95 @@ async function postProcess(
     suggestions = [];
   }
 
+  // --- Discovery suggestions (integration onboarding bubbles) ---
+  let discoverySuggestions: DiscoverySuggestion[] = [];
+  let ctaCard: CtaCard | null = null;
+  if (isAppPlatform && content && !trigger) {
+    try {
+      discoverySuggestions = await getDiscoverySuggestions(supabase, {
+        userId,
+        userMessage: content,
+        connectedIntegrations: prepared.connectedIntegrations,
+      });
+    } catch {
+      // Non-critical — don't break chat if discovery fails
+    }
+
+    // Detect if user tapped a discovery bubble → return CTA card for inline connection
+    ctaCard = detectDiscoveryTap(content);
+  }
+
+  // --- City extraction from LLM response ---
+  let cityExtracted: string | null = null;
+  const cityMatch = fullAssistantMessage.match(/\[CITY:([^\]]+)\]/);
+  if (cityMatch) {
+    cityExtracted = cityMatch[1].trim();
+    fullAssistantMessage = fullAssistantMessage.replace(/\s*\[CITY:[^\]]+\]/, "").trim();
+
+    // Fire-and-forget: update profile with city
+    // TODO: geocode city to lat/lon for weather. For now, store name only.
+    supabase
+      .from("profiles")
+      .update({ city: cityExtracted, city_asked: true })
+      .eq("id", userId)
+      .then(() => {})
+      .catch(() => {});
+  }
+
+  // --- Spoiler state transitions (user confirms/denies watching) ---
+  // Check if user's message confirms watching a show that's in likely_watched state
+  if (content && !trigger) {
+    try {
+      const confirmation = detectWatchConfirmation(content);
+      if (confirmation) {
+        const { data: likelyShows } = await supabase
+          .from("user_watchlist")
+          .select("show_name, spoiler_state")
+          .eq("user_id", userId)
+          .eq("is_active", true)
+          .eq("spoiler_state", "likely_watched");
+
+        if (likelyShows && likelyShows.length > 0) {
+          // Transition the first likely_watched show (most recent ask)
+          const showName = likelyShows[0].show_name;
+          const newState = confirmation === "confirmed" ? "confirmed" : "likely_watched";
+          if (newState === "confirmed") {
+            transitionSpoilerState(supabase, userId, showName, "confirmed").catch(() => {});
+          }
+        }
+      }
+    } catch {
+      // Non-critical
+    }
+  }
+
+  // --- Spoiler check (detect if character asked about a TV show) ---
+  let spoilerCheck: { show: string; state: string } | null = null;
+  if (isAppPlatform) {
+    try {
+      const { data: watchlist } = await supabase
+        .from("user_watchlist")
+        .select("show_name, spoiler_state")
+        .eq("user_id", userId)
+        .eq("is_active", true)
+        .eq("spoiler_state", "likely_watched");
+
+      if (watchlist) {
+        for (const show of watchlist) {
+          if (fullAssistantMessage.toLowerCase().includes(show.show_name.toLowerCase())) {
+            spoilerCheck = {
+              show: show.show_name,
+              state: show.spoiler_state,
+            };
+            break;
+          }
+        }
+      }
+    } catch {
+      // Non-critical
+    }
+  }
+
   // --- Save messages ---
   // Include platform column for analytics (defaults to 'app' in DB)
   const platformCol = platform !== "app" ? { platform } : {};
@@ -859,7 +1005,9 @@ async function postProcess(
   await supabase
     .from("conversations")
     .update({
-      last_message_preview: fullAssistantMessage.slice(0, 100),
+      last_message_preview: fullAssistantMessage.trim().length > 0
+        ? fullAssistantMessage.slice(0, 100)
+        : imageGenerating ? "[Photo]" : fullAssistantMessage.slice(0, 100),
       last_message_at: now.toISOString(),
       message_count: newMessageCount,
     })
@@ -976,6 +1124,14 @@ async function postProcess(
       console.error("XP increment failed:", xpError);
     }
   }
+
+  // Update streak (timezone-aware, called on every user message)
+  const { data: streakResult } = await supabase.rpc("update_streak", {
+    p_user_id: userId,
+    p_character_id: characterId,
+  });
+  const streakDays = streakResult?.[0]?.streak_days ?? 0;
+  const bestStreakDays = streakResult?.[0]?.best_streak_days ?? 0;
 
   // Read back updated relationship data
   const { data: updatedRel } = await supabase
@@ -1198,10 +1354,16 @@ async function postProcess(
     questCompleted,
     questBonusXp,
     unlockedFeatures,
+    streakDays,
+    bestStreakDays,
     imageGenerating,
     imagePromise,
     imageQuotaRemaining,
     imageQuotaLimit,
+    discoverySuggestions,
+    ctaCard,
+    cityExtracted,
+    spoilerCheck,
   };
 }
 

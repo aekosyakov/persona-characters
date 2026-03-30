@@ -169,12 +169,22 @@ Deno.serve(async (req: Request) => {
                 quest_completed: result.questCompleted,
                 quest_bonus_xp: result.questBonusXp,
                 unlocked_features: result.unlockedFeatures.length > 0 ? result.unlockedFeatures : undefined,
+                streak_days: result.streakDays,
+                best_streak_days: result.bestStreakDays,
                 processed_text: result.processedText,
                 suggestions: result.suggestions.length > 0 ? result.suggestions : undefined,
                 // Image generation fields
                 image_generating: result.imageGenerating || undefined,
                 image_quota_remaining: result.imageQuotaRemaining,
                 image_quota_limit: result.imageQuotaLimit,
+                // Integration discovery suggestions (branded bubbles for unconnected services)
+                discovery_suggestions: result.discoverySuggestions.length > 0 ? result.discoverySuggestions : undefined,
+                // Inline CTA card for integration connection (after discovery bubble tap)
+                cta_card: result.ctaCard ?? undefined,
+                // City extracted from conversation (one-time, for client confirmation)
+                city_extracted: result.cityExtracted ?? undefined,
+                // Spoiler check prompt (show name + state for quick-reply buttons)
+                spoiler_check: result.spoilerCheck ?? undefined,
               })}\n\n`
             )
           );

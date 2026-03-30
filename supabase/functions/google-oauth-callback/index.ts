@@ -45,7 +45,11 @@ Deno.serve(async (req) => {
     );
   }
 
-  const userId = state;
+  // State format: "user_id" (legacy) or "user_id:requested_service"
+  // requested_service = "google_calendar" | "youtube" | "both"
+  const stateParts = state.split(":");
+  const userId = stateParts[0];
+  const requestedService = stateParts[1] || null; // null = legacy (enable all by scopes)
 
   try {
     // 1. Exchange authorization code for tokens
@@ -75,9 +79,24 @@ Deno.serve(async (req) => {
       console.warn("[google-oauth-callback] No refresh_token received. Did you pass access_type=offline&prompt=consent?");
     }
 
-    // 2. Get user's Google email for display
+    // 2. Get user's Google email — try multiple methods
     let googleEmail: string | null = null;
-    if (tokens.access_token) {
+
+    // Method 1: Parse from id_token (JWT) if present — no extra API call needed
+    if (tokens.id_token) {
+      try {
+        const parts = tokens.id_token.split(".");
+        if (parts.length === 3) {
+          const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
+          googleEmail = payload.email || null;
+        }
+      } catch {
+        // id_token parse failed, try next method
+      }
+    }
+
+    // Method 2: Call userinfo API (requires openid/email scope — may not work)
+    if (!googleEmail && tokens.access_token) {
       try {
         const userInfoRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
           headers: { Authorization: `Bearer ${tokens.access_token}` },
@@ -85,32 +104,83 @@ Deno.serve(async (req) => {
         const userInfo = await userInfoRes.json();
         googleEmail = userInfo.email || null;
       } catch {
-        // Non-critical, continue without email
+        // Non-critical
       }
     }
 
-    // 3. Store tokens in Supabase
+    // Method 3: Try tokeninfo v3 endpoint
+    if (!googleEmail && tokens.access_token) {
+      try {
+        const tokenInfoRes = await fetch(
+          `https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${tokens.access_token}`,
+        );
+        const tokenInfo = await tokenInfoRes.json();
+        googleEmail = tokenInfo.email || null;
+      } catch {
+        // Non-critical
+      }
+    }
+
+    // Method 4: Try people API (works with any Google token)
+    if (!googleEmail && tokens.access_token) {
+      try {
+        const peopleRes = await fetch(
+          "https://people.googleapis.com/v1/people/me?personFields=emailAddresses",
+          { headers: { Authorization: `Bearer ${tokens.access_token}` } },
+        );
+        const people = await peopleRes.json();
+        googleEmail = people.emailAddresses?.[0]?.value || null;
+      } catch {
+        // Non-critical
+      }
+    }
+
+    // Method 5: Extract from state if client passed it (format: userId:service:email)
+    if (!googleEmail && stateParts.length >= 3) {
+      googleEmail = stateParts.slice(2).join(":"); // email might contain ":"? unlikely but safe
+    }
+
+    console.log(`[google-oauth-callback] Email resolution: ${googleEmail ?? "FAILED"}, methods tried: id_token, userinfo, tokeninfo, people, state`);
+
+    // 3. Store tokens in Supabase — per Google account (user can use different accounts for Calendar vs YouTube)
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    const scopes = tokens.scope ? tokens.scope.split(" ") : [];
+    const newScopes = tokens.scope ? tokens.scope.split(" ") : [];
+    const email = googleEmail || "unknown";
     const expiresAt = new Date(
       Date.now() + (tokens.expires_in || 3600) * 1000,
     ).toISOString();
 
+    // Check for existing token for THIS google account
+    const { data: existingToken } = await supabase
+      .from("google_tokens")
+      .select("scopes, refresh_token")
+      .eq("user_id", userId)
+      .eq("google_email", email)
+      .maybeSingle();
+
+    // Merge scopes (same account may have calendar + youtube)
+    const existingScopes: string[] = (existingToken?.scopes as string[]) ?? [];
+    const mergedScopes = [...new Set([...existingScopes, ...newScopes])];
+
+    // Keep existing refresh_token if new one wasn't provided (Google only sends it on first consent)
+    const refreshToken = tokens.refresh_token || existingToken?.refresh_token || null;
+
+    // Upsert by (user_id, google_email) — each Google account gets its own row
     const { error: upsertError } = await supabase
       .from("google_tokens")
       .upsert(
         {
           user_id: userId,
           access_token: tokens.access_token,
-          refresh_token: tokens.refresh_token,
+          refresh_token: refreshToken,
           token_expires_at: expiresAt,
-          scopes,
-          google_email: googleEmail,
+          scopes: mergedScopes,
+          google_email: email,
           is_active: true,
           updated_at: new Date().toISOString(),
         },
-        { onConflict: "user_id" },
+        { onConflict: "user_id,google_email" },
       );
 
     if (upsertError) {
@@ -121,13 +191,21 @@ Deno.serve(async (req) => {
       );
     }
 
-    // 4. Upsert user_integrations so user_context.ts picks it up
+    // 4. Upsert user_integrations — ONLY for the requested service.
+    // Store google_email so context providers know which token to use.
+    const scopeHasCalendar = newScopes.some((s: string) => s.includes("calendar"));
+    const scopeHasYoutube = newScopes.some((s: string) => s.includes("youtube"));
+
     const enabledIntegrations: string[] = [];
-    if (scopes.some((s: string) => s.includes("calendar"))) {
+
+    if (requestedService === "google_calendar" && scopeHasCalendar) {
       enabledIntegrations.push("google_calendar");
-    }
-    if (scopes.some((s: string) => s.includes("youtube"))) {
+    } else if (requestedService === "youtube" && scopeHasYoutube) {
       enabledIntegrations.push("youtube");
+    } else if (!requestedService) {
+      // Legacy: no requested_service in state → enable all by scopes (backward compat)
+      if (scopeHasCalendar) enabledIntegrations.push("google_calendar");
+      if (scopeHasYoutube) enabledIntegrations.push("youtube");
     }
 
     for (const intType of enabledIntegrations) {
@@ -136,6 +214,7 @@ Deno.serve(async (req) => {
           user_id: userId,
           integration_type: intType,
           enabled: true,
+          google_email: email,
           context_data: {},
           updated_at: new Date().toISOString(),
         },
@@ -144,7 +223,7 @@ Deno.serve(async (req) => {
     }
 
     console.log(
-      `[google-oauth-callback] Success for user=${userId}, scopes=[${scopes.join(",")}], email=${googleEmail}`,
+      `[google-oauth-callback] Success for user=${userId}, email=${email}, service=${requestedService ?? "all"}, scopes=[${mergedScopes.join(",")}]`,
     );
 
     // 5. Redirect back to app

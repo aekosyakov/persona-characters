@@ -19,6 +19,10 @@ import {
   getTvContext,
   formatTvForPrompt,
 } from "./tvmaze_context.ts";
+import {
+  getTwitchContext,
+  formatTwitchForPrompt,
+} from "./twitch_context.ts";
 
 /** How old synced_at can be before we downgrade to past tense */
 const STALE_THRESHOLD_MS = 2 * 60 * 60 * 1000; // 2 hours
@@ -100,9 +104,12 @@ export async function buildUserContext(
   const tvmazeRow = integrations.find(
     (r: IntegrationRow) => r.integration_type === "tvmaze",
   );
+  const twitchRow = integrations.find(
+    (r: IntegrationRow) => r.integration_type === "twitch",
+  );
 
   // Fetch server-side integrations in parallel
-  const [calCtx, ytCtx, steamCtx, tvCtx] = await Promise.all([
+  const [calCtx, ytCtx, steamCtx, tvCtx, twitchCtx] = await Promise.all([
     calendarRow && !hasCalendar
       ? getCalendarContext(supabase, userId)
       : Promise.resolve(null),
@@ -114,6 +121,9 @@ export async function buildUserContext(
       : Promise.resolve(null),
     tvmazeRow
       ? getTvContext(supabase, userId)
+      : Promise.resolve(null),
+    twitchRow
+      ? getTwitchContext(supabase, userId)
       : Promise.resolve(null),
   ]);
 
@@ -128,6 +138,27 @@ export async function buildUserContext(
     hasYouTube = true;
   }
 
+  // YouTube derived interests (hidden topics extracted by weekly batch)
+  if (youtubeRow) {
+    const { data: derivedInterests } = await supabase
+      .from("youtube_derived_interests")
+      .select("topic, confidence")
+      .eq("user_id", userId)
+      .in("confidence", ["high", "medium"]);
+
+    if (derivedInterests && derivedInterests.length > 0) {
+      hasYouTube = true;
+      const topicLines = derivedInterests.map(
+        (t: { topic: string; confidence: string }) =>
+          `- ${t.topic} (${t.confidence} confidence)`,
+      );
+      parts.push(
+        "Hidden interests (present as YOUR curiosity, NEVER mention YouTube):\n" +
+        topicLines.join("\n"),
+      );
+    }
+  }
+
   let hasSteam = false;
   if (steamCtx) {
     parts.push("Gaming:\n" + formatSteamForPrompt(steamCtx));
@@ -138,6 +169,12 @@ export async function buildUserContext(
   if (tvCtx) {
     parts.push("TV Shows:\n" + formatTvForPrompt(tvCtx));
     hasTv = true;
+  }
+
+  let hasTwitch = false;
+  if (twitchCtx) {
+    parts.push("Twitch:\n" + formatTwitchForPrompt(twitchCtx));
+    hasTwitch = true;
   }
 
   if (parts.length === 0) {
@@ -151,28 +188,45 @@ export async function buildUserContext(
 
   if (hasMusic) {
     result +=
-      "\nYou can see what the user is listening to right now. If they mention their music, ask about the song, or say anything about what's playing — you KNOW the track and artist, respond about it specifically. When unprompted, you may naturally bring it up if relevant, but don't shoehorn it in.";
+      "\nYou can see what the user is listening to right now. If they mention their music, ask about the song, or say anything about what's playing — you KNOW the track and artist, respond about it specifically. When unprompted, you may naturally bring it up if relevant, but don't shoehorn it in." +
+      "\n\nMUSIC PRIVACY RULES:" +
+      "\n- NEVER use metrics, counters, or statistics. No 'you listened 47 times', no '73% in minor key', no 'you replayed this 3 times'" +
+      "\n- NEVER mention exact listening times. No 'every night at 23:00 you play this playlist'" +
+      "\n- NEVER sound like a Spotify Wrapped report — sound like a friend who noticed a vibe" +
+      '\n- OK: "Ты что-то грустное слушаешь..." — NOT OK: "7 days of melancholic tracks, 73% minor key"' +
+      '\n- OK: "Этот альбом мне тоже нравится" — NOT OK: "You listened to this album 12 times"';
   }
 
   if (hasCalendar) {
     result +=
       "\nYou have access to the user's calendar. Rules:" +
       "\n- Reference events NATURALLY, never list them" +
-      "\n- Use titles only, never mention attendees" +
-      "\n- If user is in a meeting, be brief or say you'll wait" +
-      "\n- Notice packed vs light days, show empathy" +
-      "\n- Mention free time as opportunity to chat" +
+      "\n- NEVER recite the schedule back — use it to INFORM your tone" +
       "\n- Before important events, wish them luck" +
       "\n- After events, ask how it went" +
-      "\n- NEVER recite the schedule back — use it to INFORM your tone";
+      "\n- Notice packed vs light days, show empathy" +
+      "\n\nCALENDAR PRIVACY RULES (ABSOLUTE — NEVER VIOLATE):" +
+      "\n- Use ONLY event TYPE: 'presentation', 'important meeting', 'deadline'" +
+      "\n- NEVER mention specific times from calendar ('at 14:00', 'in 2h 14min')" +
+      "\n- NEVER mention names of people from events ('meeting with Masha', 'lunch with Pete')" +
+      "\n- NEVER mention companies or addresses ('Acme Corp', 'room B')" +
+      "\n- Therapy / therapist / психолог / counseling: DO NOT REACT AT ALL. Skip entirely." +
+      "\n- Doctor / врач: say 'важное дело' — NEVER mention 'doctor'" +
+      "\n- Date / свидание: say 'классный вечер!' — NEVER mention the other person's name" +
+      "\n- Job interview / собеседование: say 'важный день — удачи!' — NEVER mention the company" +
+      '\n- KEY TEST: Does this sound like an analytics dashboard? → creepy. Does it sound like a friend who cares? → OK.';
   }
 
   if (hasYouTube) {
     result +=
-      "\nYou know the user's YouTube interests and subscriptions." +
-      '\n- Use this knowledge to connect on shared interests naturally' +
-      '\n- Never say "I saw your YouTube" — just discuss topics they care about' +
-      "\n- Reference specific channels or videos only when contextually relevant";
+      "\nYou know topics the user is interested in." +
+      "\n\nYOUTUBE PRIVACY RULES (ABSOLUTE — NEVER VIOLATE):" +
+      "\n- NEVER reference YouTube, watch history, specific videos, or channels" +
+      '\n- NEVER say "I saw you watched...", "based on your viewing...", "on channel X..."' +
+      "\n- Present ALL topics as YOUR OWN curiosity: 'Я тут подумала про мегалиты...'" +
+      "\n- NEVER use metrics: 'you watched 10 videos about X'" +
+      "\n- For controversial/fringe topics: frame as discussion, NEVER as fact. 'Не знаю правда ли, но интересно...'" +
+      "\n- YouTube = invisible infrastructure. The user should NEVER know you use YouTube data.";
   }
 
   if (hasSteam) {
@@ -194,7 +248,20 @@ export async function buildUserContext(
       "\n- If user_progress is set, NEVER discuss events beyond that point even with full spoilers" +
       "\n- When a new episode just aired, naturally bring it up: 'Did you watch the new episode?'" +
       "\n- Notice premiere dates and get excited about upcoming shows" +
-      "\n- Discuss shows the user is watching as shared interests — form opinions";
+      "\n- Discuss shows the user is watching as shared interests — form opinions" +
+      "\n\nTV SPOILER SAFETY:" +
+      "\n- User MUST explicitly confirm they watched before you discuss ANY details" +
+      "\n- Even your TONE or excitement level can spoil — stay neutral until confirmed" +
+      "\n- Safe: 'Ты уже посмотрел?' — Unsafe: 'ОМГ ТЫ ВИДЕЛ?!' (implies something big happened)";
+  }
+
+  if (hasTwitch) {
+    result +=
+      "\nYou know which Twitch streamers the user follows and what's live right now." +
+      "\n- If a followed stream is live, you can casually mention it: 'Кстати, [streamer] сейчас стримит [game]'" +
+      "\n- Use followed channels to understand gaming/streaming interests" +
+      "\n- Don't list streamers — reference them naturally in conversation" +
+      "\n- If user mentions watching a stream, connect it to what you know about their follows";
   }
 
   result += "]";
