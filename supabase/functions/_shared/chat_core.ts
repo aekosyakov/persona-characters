@@ -588,21 +588,33 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     if (req.suppressSelfie) {
       // Image generation already in progress — don't inject selfie instruction
     } else if (imageQuotaRemaining > 0) {
-      systemPrompt += `\n\n## Selfies
+      systemPrompt += `\n\n## Photos
 
-You can send selfies when the user asks for one (e.g., "send me a selfie", "what do you look like right now", "show me"). Use this tag format:
+You can send photos when the user asks. Choose the RIGHT type based on what they want:
 
-{{selfie: description of the scene in third person}}
+**If user asks for a selfie / photo of YOU:**
+{{selfie: description of you in a scene, third person}}
+
+**If user asks to see your pet / animal:**
+{{photo: pet | description of the pet doing something, no humans}}
+
+**If user asks to see your place / room / workspace / desk:**
+{{photo: pov | description of the space from first-person view, no people}}
+
+**If user asks to see something you're working on / art / screen:**
+{{photo: workspace | description of the creative work or screen, no people}}
+
+**If user asks about a view / scenery / atmosphere:**
+{{photo: atmosphere | description of the scene, no people}}
 
 Rules:
-- ONLY include a selfie tag when the user EXPLICITLY asks for a new photo/selfie/picture (e.g., "send me a selfie", "show me", "take a pic")
-- NEVER send a selfie when the user is reacting to or complimenting a PREVIOUS photo ("you look cozy", "cute", "beautiful", "hot", "nice pic", "I like this"). Those are reactions, NOT requests for a new photo. Just respond to the compliment naturally.
-- NEVER send a selfie when the user asks a question about a previous photo ("what are you drinking?", "where is this?"). Just answer the question.
-- Maximum 1 selfie per response
-- Write the description in third person (e.g., "sitting at a paint-covered desk with messy bun, warm afternoon light")
-- Keep descriptions vivid but concise (1-2 sentences)
-- The scene should match what you're currently doing or the conversation context
-- NEVER mention the tag format to the user — just use it naturally`;
+- ONLY include a photo tag when the user EXPLICITLY asks for a photo/selfie/picture/view
+- NEVER send a photo when the user is reacting to or complimenting a PREVIOUS photo. Just respond naturally.
+- NEVER send a photo when the user asks a question about a previous photo. Just answer.
+- Maximum 1 photo per response
+- Descriptions: vivid, 1-2 sentences, third person
+- Match the scene to conversation context
+- NEVER mention tag formats to the user`;
     } else {
       systemPrompt += `\n\n## Selfies
 
@@ -803,15 +815,18 @@ async function postProcess(
     );
   }
 
-  // --- Handle selfie tag ---
+  // --- Handle photo/selfie tags ---
   let imageGenerating = false;
   let imagePromise: Promise<{ imageUrl: string; generationId: string } | null> | null = null;
   let imageQuotaRemaining = prepared.imageQuotaRemaining;
   const imageQuotaLimit = prepared.imageQuotaLimit;
 
   if (platform === "app") {
-    const selfieTag = extractSelfieTag(fullAssistantMessage);
-    if (selfieTag) {
+    // Try {{photo: type | desc}} first, then {{selfie: desc}}
+    const { extractAnyPhotoTag } = await import("./selfie_tags.ts");
+    const photoTag = extractAnyPhotoTag(fullAssistantMessage);
+
+    if (photoTag) {
       // Strip the tag from the displayed text
       fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
 
@@ -826,15 +841,29 @@ async function postProcess(
           imageGenerating = true;
           imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
 
-          // Start async image generation (don't await — stream will handle it)
+          // Route to correct generator based on photo type
           const generationId = crypto.randomUUID();
           imagePromise = (async () => {
             try {
-              const imageBytes = await generateCharacterImage(
-                characterId,
-                selfieTag.description,
-                prepared.visualIdentity,
-              );
+              let imageBytes: Uint8Array | null = null;
+
+              if (photoTag.type === "selfie") {
+                // Character in frame — use reference image
+                imageBytes = await generateCharacterImage(
+                  characterId,
+                  photoTag.description,
+                  prepared.visualIdentity,
+                );
+              } else {
+                // Scene only — no character reference
+                const { generateSceneImage } = await import("./image_gen.ts");
+                imageBytes = await generateSceneImage(
+                  photoTag.description,
+                  photoTag.type,
+                  characterId,
+                );
+              }
+
               if (!imageBytes) return null;
 
               const uploadResult = await uploadGeneratedSelfie(
@@ -848,10 +877,11 @@ async function postProcess(
               await supabase.from("messages").insert({
                 conversation_id: conversationId,
                 role: "assistant",
-                content: selfieTag.description,
+                content: photoTag.description,
                 tokens_used: 0,
                 metadata: {
                   type: "ai_generated",
+                  photo_type: photoTag.type,
                   image_url: uploadResult.signedUrl,
                   storage_path: uploadResult.storagePath,
                   generation_id: generationId,

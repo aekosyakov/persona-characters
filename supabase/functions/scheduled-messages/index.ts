@@ -21,18 +21,13 @@ import { resolveProactive, logProactiveMessage } from "../_shared/proactive_reso
 import { getCalendarContext } from "../_shared/google_calendar.ts";
 import { getTvContext } from "../_shared/tvmaze_context.ts";
 import { getYouTubeContext } from "../_shared/youtube_context.ts";
-import {
-  getActiveSlot,
-  resolveSlotContent,
-  slotDataKey,
-  type SlotContent,
-  type SlotContext,
-  type MusicData,
-} from "../_shared/message_slots.ts";
+import { type MusicData } from "../_shared/message_slots.ts"; // only MusicData type needed
 import { buildPriorityQueue, type YouTubeDerivedInterest, type TopicIntercept } from "../_shared/integration_triggers.ts";
 import { autoTransitionSpoilerStates } from "../_shared/spoiler_state.ts";
 import { getUserWeather, buildWeatherModifier } from "../_shared/user_weather.ts";
 import { detectMoodPattern, wasP2SentThisWeek } from "../_shared/music_patterns.ts";
+import { getOrCreatePlan, isTimeToSend, type DailyPlan } from "../_shared/daily_plan.ts";
+import { resolveReason, type MessageReason } from "../_shared/reason_resolver.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -163,27 +158,69 @@ Deno.serve(async (req: Request) => {
         // Get profile for timezone + primary character
         const { data: profile } = await supabase
           .from("profiles")
-          .select("primary_character_id, last_active_character_id, timezone, display_name, fcm_token, notification_preferences, subscription_tier")
+          .select("primary_character_id, last_active_character_id, timezone, display_name, fcm_token, notification_preferences, subscription_tier, primary_assigned_at, engagement_score")
           .eq("id", userId)
           .single();
 
         if (!profile) continue;
 
         const localHour = getLocalHour(profile.timezone);
-        const dayOfWeek = getLocalDayOfWeek(profile.timezone);
         const dateStr = getLocalDateStr(profile.timezone);
 
-        // Check if we're in an active slot
-        const activeSlot = getActiveSlot(localHour);
-        if (!activeSlot) {
-          continue; // not in any slot window
+        // ── V3: Plan-based system (replaces fixed slots) ──
+        console.log(`V3: processing ${userId}, tz=${profile.timezone}, hour=${localHour}`);
+
+        // Calculate days since user last messaged (use last_message_at from conversations)
+        const { data: lastConv } = await supabase
+          .from("conversations")
+          .select("last_message_at")
+          .eq("user_id", userId)
+          .order("last_message_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        const daysSinceLastMessage = lastConv?.last_message_at
+          ? Math.floor((Date.now() - new Date(lastConv.last_message_at).getTime()) / (24 * 60 * 60 * 1000))
+          : 999;
+
+        // Days since primary was assigned (for onboarding)
+        const daysSincePrimary = profile.primary_assigned_at
+          ? Math.floor((Date.now() - new Date(profile.primary_assigned_at).getTime()) / (24 * 60 * 60 * 1000))
+          : 30; // assume established if no assignment date
+
+        // Get or create today's plan
+        const plan = await getOrCreatePlan(
+          supabase,
+          userId,
+          profile.timezone ?? "UTC",
+          (profile as unknown as { engagement_score: number }).engagement_score ?? 0.7,
+          daysSinceLastMessage,
+          daysSincePrimary,
+        );
+
+        console.log(`V3 plan: user=${userId.slice(0,8)}, budget=${plan?.budget}, sent=${plan?.sentCount}, times=${JSON.stringify(plan?.sendTimes?.map(t => t.toISOString()))}`);
+
+        if (!plan) {
+          console.log(`V3: plan is NULL for ${userId.slice(0,8)}`);
+          continue;
+        }
+        if (plan.budget === 0) {
+          console.log(`V3: silent day for ${userId.slice(0,8)}`);
+          continue;
+        }
+
+        // Check if it's time to send
+        const now = new Date();
+        const timeCheck = isTimeToSend(plan, now);
+        console.log(`V3 timing: user=${userId.slice(0,8)}, now=${now.toISOString()}, isTime=${timeCheck}`);
+        if (!timeCheck) {
+          continue; // not yet time
         }
 
         // Resolve primary character through the proactive resolver
-        const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true, skipGapCheck: true });
+        const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true, skipGapCheck: false });
         if (!decision.allowed || !decision.characterId) {
           if (decision.reason !== "quiet_hours") {
-            // quiet_hours is expected — don't log it
             console.log(`Proactive blocked for ${userId}: ${decision.reason}`);
           }
           skipped++;
@@ -191,33 +228,6 @@ Deno.serve(async (req: Request) => {
         }
 
         const characterId = decision.characterId;
-
-        // Check slot dedup — was this slot already sent today?
-        const baseKey = slotDataKey(activeSlot, dateStr);
-        const { count: slotSentCount } = await supabase
-          .from("proactive_message_log")
-          .select("id", { count: "exact", head: true })
-          .eq("user_id", userId)
-          .like("data_key", `slot:%:${dateStr}`)
-          .eq("data_key", baseKey);
-
-        if ((slotSentCount ?? 0) > 0) {
-          continue; // already sent this slot today
-        }
-
-        // Also check: did we already send ANY slot-based message in last 3 hours?
-        // This prevents double-sends when cron overlaps slot boundaries.
-        const threeHoursAgo = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
-        const { count: recentSlotCount } = await supabase
-          .from("proactive_message_log")
-          .select("id", { count: "exact", head: true })
-          .eq("user_id", userId)
-          .like("data_key", "slot:%")
-          .gte("sent_at", threeHoursAgo);
-
-        if ((recentSlotCount ?? 0) > 0) {
-          continue; // too soon after last slot message
-        }
 
         // Get conversation for this character
         const { data: conv } = await supabase
@@ -231,10 +241,21 @@ Deno.serve(async (req: Request) => {
           continue; // need at least one exchange
         }
 
-        // Don't interrupt active chats (< 2h since last message)
-        if (conv.last_message_at) {
-          const lastMsgAge = Date.now() - new Date(conv.last_message_at).getTime();
-          if (lastMsgAge < 2 * 60 * 60 * 1000) continue;
+        // Don't interrupt active chats (< 2h since last message in ANY conversation)
+        const { data: anyRecentConv } = await supabase
+          .from("conversations")
+          .select("last_message_at")
+          .eq("user_id", userId)
+          .order("last_message_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (anyRecentConv?.last_message_at) {
+          const lastMsgAge = Date.now() - new Date(anyRecentConv.last_message_at).getTime();
+          if (lastMsgAge < 2 * 60 * 60 * 1000) {
+            console.log(`V3: skip ${userId.slice(0,8)} — active chat ${Math.round(lastMsgAge/60000)}min ago`);
+            continue;
+          }
         }
 
         // Skip if recent photo delivery
@@ -310,39 +331,31 @@ Deno.serve(async (req: Request) => {
             : null;
         }
 
-        // Get today's scheduled messages to avoid repeating topics
-        const todayStart = new Date();
-        todayStart.setHours(0, 0, 0, 0);
-        const { data: todayScheduled } = await supabase
+        // Get recent scheduled messages (last 3 days, all characters) to avoid repeating topics
+        const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+        const { data: recentScheduled } = await supabase
           .from("scheduled_message_log")
-          .select("content")
+          .select("content, sent_at, character_id")
           .eq("user_id", userId)
-          .eq("character_id", characterId)
-          .gte("sent_at", todayStart.toISOString())
+          .gte("sent_at", threeDaysAgo)
           .order("sent_at", { ascending: false })
-          .limit(5);
+          .limit(30);
 
         let alreadySentToday: string | null = null;
-        if (todayScheduled?.length) {
-          alreadySentToday = "Messages you ALREADY sent today (do NOT repeat these topics or phrases — say something COMPLETELY DIFFERENT):\n" +
-            todayScheduled.map((m: { content: string }) => `- "${m.content.slice(0, 100)}"`).join("\n");
+        if (recentScheduled?.length) {
+          const lines = recentScheduled.map((m: { content: string; sent_at: string; character_id: string }) => {
+            const isToday = new Date(m.sent_at).toDateString() === new Date().toDateString();
+            const tag = isToday ? "TODAY" : "RECENT";
+            return `- [${tag}] "${m.content.slice(0, 100)}"`;
+          });
+          alreadySentToday = `Messages ALREADY sent to this user (last 3 days). You MUST avoid ALL these topics, phrases, pets, songs, artists, and themes:\n${lines.join("\n")}`;
         }
 
-        const slotCtx: SlotContext = {
-          calendar: calCtx,
-          tv: tvCtx,
-          music: musicData,
-          youtube: ytCtx,
-          recentTopics,
-          userName: profile.display_name ?? "friend",
-        };
+        // ── 4. Resolve REASON for this message (v3: reason-driven, not slot-driven) ──
 
-        // ── 4. Resolve slot content (priority queue → fallback to ritual slot) ──
-
-        // Try priority queue first — integration signals sorted by importance
         const isPrimary = characterId === profile.primary_character_id;
 
-        // Music pattern detection (P2) — 7-day mood trend
+        // Build priority queue (P1-P5 integration signals)
         let musicPattern = null;
         let musicPatternSentThisWeek = false;
         if (musicData) {
@@ -354,7 +367,6 @@ Deno.serve(async (req: Request) => {
           } catch { /* non-critical */ }
         }
 
-        // YouTube derived interests (P4)
         let youtubeInterests: YouTubeDerivedInterest[] = [];
         if (hasYt) {
           try {
@@ -366,7 +378,6 @@ Deno.serve(async (req: Request) => {
           } catch { /* non-critical */ }
         }
 
-        // Topic intercepts for secondary characters (24h-7d old topics from primary)
         let topicIntercepts: TopicIntercept[] = [];
         if (!isPrimary) {
           try {
@@ -376,12 +387,11 @@ Deno.serve(async (req: Request) => {
               .from("shared_topic_context")
               .select("topic, source_character_id, integration_type")
               .eq("user_id", userId)
-              .neq("source_character_id", characterId) // not from this character
+              .neq("source_character_id", characterId)
               .gte("created_at", weekAgo)
               .lte("created_at", dayAgo)
               .order("created_at", { ascending: false })
               .limit(3);
-
             topicIntercepts = (topics ?? []).map((t: { topic: string; source_character_id: string; integration_type: string }) => ({
               topic: t.topic,
               sourceCharacterId: t.source_character_id,
@@ -390,7 +400,8 @@ Deno.serve(async (req: Request) => {
           } catch { /* non-critical */ }
         }
 
-        const priorityQueue = buildPriorityQueue({
+        // Filter out signals already sent in 72h
+        let priorityQueue = buildPriorityQueue({
           calendar: calCtx,
           tv: tvCtx,
           music: musicData,
@@ -402,54 +413,52 @@ Deno.serve(async (req: Request) => {
           topicIntercepts,
         });
 
-        let content: SlotContent;
-        let signalDataKey: string | null = null; // for dedup — signal-specific key overrides slot key
+        // Dedup: remove signals already sent in last 72h
         if (priorityQueue.length > 0) {
-          const topSignal = priorityQueue[0];
-          signalDataKey = topSignal.dataKey;
-
-          // Check dedup: was this exact signal already sent (any character, any slot)?
-          const { count: alreadySent } = await supabase
+          const threeDaysAgo = new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString();
+          const { data: recentKeys } = await supabase
             .from("proactive_message_log")
-            .select("id", { count: "exact", head: true })
+            .select("data_key")
             .eq("user_id", userId)
-            .eq("data_key", topSignal.dataKey)
-            .gte("sent_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
-
-          if ((alreadySent ?? 0) > 0) {
-            // This signal was already sent in last 24h (by any character, any slot) — skip to ritual
-            signalDataKey = null;
-            // Fall through to ritual slot below
-          }
-
-          if (signalDataKey) {
-            // Attach weather modifier to top signal (P5: never standalone)
-            let weatherHint = "";
-            try {
-              const userWeather = await getUserWeather(supabase, userId);
-              if (userWeather) {
-                const modifier = buildWeatherModifier(userWeather, topSignal.type);
-                if (modifier) weatherHint = " " + modifier;
-              }
-            } catch { /* weather is non-critical */ }
-
-            content = {
-              slotId: activeSlot,
-              integrationType: topSignal.integrationType,
-              maxWords: 25,
-              hint: topSignal.hint + weatherHint,
-            };
-            console.log(`Priority P${topSignal.priority} (${topSignal.type}) for ${userId}/${characterId}`);
-          } else {
-            // Signal already sent in last 24h — fallback to ritual
-            content = resolveSlotContent(activeSlot, dayOfWeek, slotCtx);
-            console.log(`Signal dedup (${topSignal.dataKey}), ritual ${content.slotId} for ${userId}/${characterId}`);
-          }
-        } else {
-          // No priority signals — ritual slot
-          content = resolveSlotContent(activeSlot, dayOfWeek, slotCtx);
-          console.log(`Ritual slot ${content.slotId} for ${userId}/${characterId}: ${content.integrationType}`);
+            .gte("sent_at", threeDaysAgo);
+          const sentKeys = new Set((recentKeys ?? []).map((r: { data_key: string }) => r.data_key));
+          priorityQueue = priorityQueue.filter((s) => !sentKeys.has(s.dataKey));
         }
+
+        // Get already-sent reason types today (for variety in low-priority reasons)
+        const { data: todayReasons } = await supabase
+          .from("proactive_message_log")
+          .select("integration_type")
+          .eq("user_id", userId)
+          .gte("sent_at", new Date(new Date().setHours(0, 0, 0, 0)).toISOString());
+        const alreadySentTypes = (todayReasons ?? []).map((r: { integration_type: string }) => r.integration_type);
+
+        // Resolve the REASON for this message
+        const reason: MessageReason = resolveReason(
+          priorityQueue,
+          daysSinceLastMessage,
+          plan.sentCount + 1,
+          alreadySentTypes,
+        );
+
+        // Attach weather modifier if we have a reason
+        let weatherHint = "";
+        try {
+          const userWeather = await getUserWeather(supabase, userId);
+          if (userWeather) {
+            const modifier = buildWeatherModifier(userWeather, reason.type);
+            if (modifier) weatherHint = " " + modifier;
+          }
+        } catch { /* non-critical */ }
+
+        // Build content object (compatible with existing prompt builder)
+        const content = {
+          integrationType: reason.integrationType,
+          maxWords: 25,
+          hint: reason.hint + weatherHint,
+        };
+
+        console.log(`V3: ${reason.type} (${reason.priority}) for ${userId}/${characterId}, budget ${plan.sentCount + 1}/${plan.budget}`);
 
         // ── 5. Generate message via Claude Haiku ──
 
@@ -501,26 +510,57 @@ Deno.serve(async (req: Request) => {
           ? "Things you know about them:\n" + memories.data!.map((m: { content: string }) => `- ${m.content}`).join("\n")
           : "";
 
-        const timeOfDay = getTimeOfDay(localHour);
+        const userName = profile.display_name ?? "friend";
+
+        // Decide if this message should have a photo (max 1 photo/day)
+        const photoReasonTypes = ["slice_of_life", "follow_up", "recommendation"];
+        const { count: photosToday } = await supabase
+          .from("proactive_message_log")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", userId)
+          .like("data_key", "photo:%")
+          .gte("sent_at", new Date(new Date().setHours(0, 0, 0, 0)).toISOString());
+
+        const canAttachPhoto = (photosToday ?? 0) === 0;
+        const shouldAttachPhoto = canAttachPhoto && (
+          reason.type === "slice_of_life" ||  // always for slice of life
+          (photoReasonTypes.includes(reason.type) && Math.random() < 0.3)  // 30% for others
+        );
+
+        const photoInstruction = shouldAttachPhoto
+          ? `\n\nPHOTO: You want to share a visual moment. After your message, add ONE photo tag:
+- {{photo: pov | description}} — something you're seeing right now (coffee, view, screen)
+- {{photo: pet | description}} — your pet doing something cute (if you have one)
+- {{photo: atmosphere | description}} — mood/scene (sunset, rain, cozy room)
+- {{photo: workspace | description}} — your creative workspace/desk
+- {{selfie: description}} — you in the scene (use sparingly, max 30% of photos)
+
+Pick the type that fits your message naturally. Description should be vivid, 1-2 sentences, in third person.`
+          : "";
+
         const prompt = `You are ${character.name}. Personality:
 ${charContext}
 
-It's ${timeOfDay} for ${slotCtx.userName}.
-${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}${alreadySentToday ? alreadySentToday + "\n\n" : ""}CONTEXT FOR THIS MESSAGE:
+${ambientCtx ? ambientCtx + "\n" : ""}${userCtx ? userCtx + "\n" : ""}${memorySummary ? memorySummary + "\n" : ""}${alreadySentToday ? alreadySentToday + "\n\n" : ""}REASON you're texting ${userName} right now:
 ${content.hint}
 
-Write ONE text message to ${slotCtx.userName}. Like you just thought of them and texted.
+Write ONE text message to ${userName}. You had a thought and texted — this is NOT a scheduled notification.
+
 Rules:
-- Maximum ${content.maxWords} words. Be brief like a real text message.
-- Sound natural, casual, warm. Like texting a close friend.
+- Maximum ${content.maxWords} words. Brief like a real text.
+- This is an IMPULSE to text, not a routine check-in.
+- NEVER write "good morning", "how was your day", "good night", "hope you slept well" — that's bot behavior.
 - NEVER make summaries or briefings. NEVER start with "I see..." or "I noticed..."
-- You NOTICE things. You don't REPORT things.
 - NEVER invent events, people, or stories. ONLY reference things from the context above.
 - NEVER fabricate memories about the user or yourself.
-- Reference specific details from the context naturally.
 - Max 1 emoji (optional). No quotation marks.
-- Do NOT start with "Hey" or greetings every time — vary your openings.
-${languageHint}
+- Vary your openings — no "Hey" or greetings every time.
+
+ANTI-REPETITION (CRITICAL):
+- If "Messages ALREADY sent" is listed above — COMPLETELY DIFFERENT topic.
+- Do NOT mention the same pet, song, artist, game, or activity.
+- Variety is key.
+${languageHint}${photoInstruction}
 
 Message:`;
 
@@ -532,7 +572,7 @@ Message:`;
             "anthropic-version": "2023-06-01",
           },
           body: JSON.stringify({
-            model: "claude-haiku-4-5-20251001",
+            model: "claude-sonnet-4-6",
             max_tokens: 200,
             messages: [{ role: "user", content: prompt }],
           }),
@@ -561,16 +601,62 @@ Message:`;
           messageContent = messageContent.slice(1, -1);
         }
 
+        // ── 5b. Extract and generate photo if present ──
+
+        let photoImageUrl: string | null = null;
+        let photoMetadata: Record<string, string> | null = null;
+
+        if (shouldAttachPhoto) {
+          const { extractAnyPhotoTag, stripSelfieTag: stripPhotoTag } = await import("../_shared/selfie_tags.ts");
+          const photoTag = extractAnyPhotoTag(messageContent);
+
+          if (photoTag) {
+            messageContent = stripPhotoTag(messageContent);
+            console.log(`V3 photo: ${photoTag.type} — "${photoTag.description.slice(0, 80)}"`);
+
+            try {
+              const { generateSceneImage, uploadGeneratedSelfie } = await import("../_shared/image_gen.ts");
+              const imageBytes = await generateSceneImage(
+                photoTag.description,
+                photoTag.type,
+                characterId,
+              );
+
+              if (imageBytes) {
+                const uploadResult = await uploadGeneratedSelfie(
+                  imageBytes,
+                  userId,
+                  characterId,
+                  supabase,
+                );
+                if (uploadResult) {
+                  photoImageUrl = uploadResult.signedUrl;
+                  photoMetadata = {
+                    type: "photo",
+                    photo_type: photoTag.type,
+                    image_url: uploadResult.signedUrl,
+                    storage_path: uploadResult.storagePath,
+                  };
+                  console.log(`V3 photo generated: ${photoTag.type} for ${userId.slice(0,8)}`);
+                }
+              }
+            } catch (photoErr) {
+              console.error("V3 photo generation failed:", photoErr);
+              // Non-critical — send message without photo
+            }
+          }
+        }
+
         // ── 6. Insert message + update conversation ──
 
         const { error: msgErr } = await supabase.from("messages").insert({
           conversation_id: conv.id,
           role: "assistant",
           content: messageContent,
-          metadata: {
+          metadata: photoMetadata ?? {
             type: "spontaneous",
-            source: "haiku",
-            slot: content.slotId,
+            source: "sonnet",
+            reason: reason.type,
             integration: content.integrationType,
           },
         });
@@ -608,11 +694,22 @@ Message:`;
           userId,
           characterId,
           content.integrationType,
-          signalDataKey ?? slotDataKey(content.slotId, dateStr),
+          reason.dataKey,
         );
 
+        // Log photo for daily dedup (max 1 photo/day)
+        if (photoMetadata) {
+          await logProactiveMessage(supabase, userId, characterId, "spontaneous", `photo:${new Date().toISOString().slice(0, 10)}`);
+        }
+
+        // Increment plan sent_count
+        if (plan) {
+          const { markSent } = await import("../_shared/daily_plan.ts");
+          await markSent(supabase, userId, plan.planDate);
+        }
+
         // Log topic for multi-character intercept (fire-and-forget)
-        if (content.integrationType !== "spontaneous") {
+        if (content.integrationType !== "spontaneous" && content.integrationType !== "curiosity" && content.integrationType !== "slice_of_life") {
           supabase.from("shared_topic_context").insert({
             user_id: userId,
             topic: messageContent.slice(0, 100),

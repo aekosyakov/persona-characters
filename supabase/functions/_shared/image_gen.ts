@@ -17,11 +17,14 @@ const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/
 const GENERATION_TIMEOUT_MS = 45_000;
 const MAX_RETRIES = 1;
 
-/** Style directive — must match characters/_shared/style_directive.json */
-const STYLE_SHORT =
-  "Pixar-style 3D render, smooth stylized skin, cinematic lighting, warm tones, " +
-  "expressive eyes, soft bokeh, polished animated film quality, single character only, " +
-  "NOT a grid, NOT multiple panels";
+import {
+  PIXAR_STYLE_SUFFIX,
+  STYLE_DIRECTIVES as UGC_STYLES,
+  SAFETY_SUFFIX,
+} from "./avatar_prompts.ts";
+
+/** Default style directive for curated characters */
+const STYLE_SHORT = PIXAR_STYLE_SUFFIX;
 
 interface VisualIdentity {
   physical_description?: string;
@@ -56,6 +59,7 @@ const REFERENCE_INSTRUCTION =
 function buildScenePrompt(
   sceneDescription: string,
   visualIdentity: VisualIdentity | null,
+  styleOverride?: string | null,
 ): string {
   const phys = visualIdentity?.physical_description ?? "";
   const look = visualIdentity?.signature_look ?? "";
@@ -71,7 +75,7 @@ function buildScenePrompt(
     identityStr,
     sceneDescription,
     look ? `Wearing: ${look}` : "",
-    `${STYLE_SHORT}, upper body focus, rich detailed environment, warm appealing lighting, 3:4 portrait orientation.`,
+    `${styleOverride || STYLE_SHORT}, upper body focus, rich detailed environment, warm appealing lighting, 3:4 portrait orientation.`,
     "Clean flawless skin, no scars, no scratches, no wounds, no blemishes.",
     "Correct anatomy: exactly 2 arms, 2 hands with 5 fingers each.",
   ].filter(Boolean);
@@ -88,6 +92,17 @@ export async function generateCharacterImage(
   sceneDescription: string,
   visualIdentity: VisualIdentity | null,
 ): Promise<Uint8Array | null> {
+  // For UGC characters, fetch generation_style to use correct art style
+  let styleOverride: string | null = null;
+  if (characterId.includes("-")) {
+    try {
+      const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const { data } = await sb.from("characters").select("generation_style").eq("id", characterId).maybeSingle();
+      const gs = data?.generation_style as string | null;
+      if (gs && UGC_STYLES[gs]) styleOverride = UGC_STYLES[gs];
+    } catch { /* use default */ }
+  }
+
   // Fetch the BEST reference image — try first gallery image, then avatar
   const referenceBase64 = await fetchBestReferenceImage(characterId);
 
@@ -96,7 +111,7 @@ export async function generateCharacterImage(
   }
 
   // Build scene prompt (identity + scene, NO hair description to avoid conflicts)
-  const scenePrompt = buildScenePrompt(sceneDescription, visualIdentity);
+  const scenePrompt = buildScenePrompt(sceneDescription, visualIdentity, styleOverride);
 
   // Combine reference instruction + scene prompt (same structure as generate_gallery.py)
   const fullPrompt = referenceBase64
@@ -126,17 +141,95 @@ export async function generateCharacterImage(
 }
 
 /**
+ * Generates a scene-only image — NO character in frame.
+ * For POV shots, pet photos, atmosphere, workspace scenes.
+ * Uses Gemini without reference image.
+ */
+export async function generateSceneImage(
+  sceneDescription: string,
+  sceneType: "pov" | "pet" | "atmosphere" | "workspace" | "selfie",
+  characterId?: string,
+): Promise<Uint8Array | null> {
+  // For selfie type, delegate to existing character image gen
+  if (sceneType === "selfie" && characterId) {
+    return generateCharacterImage(characterId, sceneDescription, null);
+  }
+
+  const style = STYLE_SHORT;
+  const noPeopleClause = sceneType === "pet"
+    ? "no humans in frame, focus on the animal, cute and detailed"
+    : "no people in frame";
+
+  const prompt = [
+    sceneDescription,
+    `${style}, ${noPeopleClause}, atmospheric lighting, 3:4 portrait orientation.`,
+    "Rich detailed environment, warm appealing lighting, like a beautiful still from a Pixar movie.",
+    SAFETY_SUFFIX,
+  ].join(". ");
+
+  console.log(`Scene image gen (${sceneType}): ${prompt.slice(0, 150)}...`);
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const result = await callGeminiImageGen(prompt, null);
+      if (result) return result;
+    } catch (err) {
+      const errStr = String(err);
+      if (errStr.includes("429") || errStr.includes("RESOURCE_EXHAUSTED")) {
+        if (attempt < MAX_RETRIES) {
+          console.log("Gemini rate limited (scene), retrying in 5s...");
+          await new Promise((r) => setTimeout(r, 5000));
+          continue;
+        }
+      }
+      console.error(`Scene image gen failed (attempt ${attempt + 1}):`, err);
+    }
+  }
+
+  return null;
+}
+
+/**
  * Fetches the best reference image for a character.
  * Priority: first gallery image > avatar > chat_avatar
  * Gallery images are higher quality and the same ones used by generate_gallery.py.
  */
 async function fetchBestReferenceImage(characterId: string): Promise<string | null> {
-  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+  // UGC characters have UUID ids (contain hyphens), curated have slugs
+  const isUgc = characterId.includes("-");
 
-  // Try paths in priority order
+  if (isUgc) {
+    // UGC: go directly to ugc-avatars public bucket
+    try {
+      const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/ugc-avatars/${characterId}/selected.png`;
+      console.log(`Fetching UGC reference: ${publicUrl}`);
+      const response = await fetch(publicUrl, {
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (response.ok) {
+        const buffer = await response.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        if (bytes.length >= 10_000) {
+          let binary = "";
+          for (let i = 0; i < bytes.length; i += 8192) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+          }
+          console.log(`Using UGC reference for ${characterId} (${Math.round(bytes.length / 1024)}KB)`);
+          return btoa(binary);
+        }
+      }
+    } catch (err) {
+      console.error(`UGC reference fetch failed for ${characterId}:`, err);
+    }
+    console.error(`No valid reference image found for UGC ${characterId}`);
+    return null;
+  }
+
+  // Curated: try character-images private bucket
+  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
   const candidates = [
-    `${characterId}/avatar.jpg`,       // Main avatar (high quality, same as gallery reference)
-    `${characterId}/chat_avatar.jpg`,   // Chat avatar (fallback)
+    `${characterId}/avatar.jpg`,
+    `${characterId}/chat_avatar.jpg`,
   ];
 
   for (const remotePath of candidates) {
@@ -155,11 +248,7 @@ async function fetchBestReferenceImage(characterId: string): Promise<string | nu
       const buffer = await response.arrayBuffer();
       const bytes = new Uint8Array(buffer);
 
-      // Skip tiny/broken images (< 10KB likely a placeholder)
-      if (bytes.length < 10_000) {
-        console.warn(`Reference image too small (${bytes.length} bytes): ${remotePath}`);
-        continue;
-      }
+      if (bytes.length < 10_000) continue;
 
       let binary = "";
       for (let i = 0; i < bytes.length; i += 8192) {

@@ -24,14 +24,14 @@ export interface ProactiveDecision {
   reason: string;
 }
 
-/** Daily message limit (excludes reminders). */
-const DAILY_LIMIT = 5;
+/** Daily message limit (excludes reminders). Max 2 from budget + 1 buffer for events. */
+const DAILY_LIMIT = 3;
 
-/** Weekly message limit. */
-const WEEKLY_LIMIT = 35;
+/** Weekly message limit. ~2/day avg = 14, buffer to 18. */
+const WEEKLY_LIMIT = 18;
 
-/** Minimum gap between proactive messages for the same user (2 hours). */
-const MIN_GAP_MS = 2 * 60 * 60 * 1000;
+/** Minimum gap between proactive messages for the same user (4 hours). */
+const MIN_GAP_MS = 4 * 60 * 60 * 1000;
 
 /** Probability of selecting a secondary character instead of primary. */
 const SECONDARY_CHANCE = 0.30;
