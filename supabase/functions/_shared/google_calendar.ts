@@ -38,6 +38,7 @@ export interface CalendarContext {
   busyLevel: "light" | "moderate" | "packed";
   nextEvent: { title: string; minutesUntil: number } | null;
   mood: MoodContext | null;
+  userTimezone: string | null;
 }
 
 // ────────────────────────────────────────────
@@ -48,16 +49,27 @@ export async function getCalendarContext(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<CalendarContext | null> {
+  const _log = async (message: string, data?: Record<string, unknown>) => {
+    try { await supabase.from("debug_log").insert({ tag: "CALENDAR", message, data: data ?? null }); } catch {}
+  };
+
   try {
+    await _log("ENTRY", { userId });
+
     // 1. Get the Google token that has calendar scope.
     // User may have multiple Google accounts — find the one linked to google_calendar integration.
-    const { data: integration } = await supabase
+    const { data: integration, error: integrationErr } = await supabase
       .from("user_integrations")
       .select("google_email")
       .eq("user_id", userId)
       .eq("integration_type", "google_calendar")
       .eq("enabled", true)
       .maybeSingle();
+
+    await _log("integration_lookup", {
+      google_email: integration?.google_email ?? null,
+      error: integrationErr?.message ?? null,
+    });
 
     let tokenQuery = supabase
       .from("google_tokens")
@@ -70,7 +82,14 @@ export async function getCalendarContext(
       tokenQuery = tokenQuery.eq("google_email", integration.google_email);
     }
 
-    const { data: tokenRows } = await tokenQuery;
+    const { data: tokenRows, error: tokenErr } = await tokenQuery;
+
+    await _log("token_query", {
+      rowCount: (tokenRows ?? []).length,
+      error: tokenErr?.message ?? null,
+      emails: (tokenRows ?? []).map((t: { google_email?: string }) => t.google_email),
+      scopes: (tokenRows ?? []).map((t: { google_email?: string; scopes?: string[] }) => ({ email: t.google_email, scopes: t.scopes })),
+    });
 
     // Find the token with calendar scope
     const tokenData = (tokenRows ?? []).find((t: { scopes: string[] }) =>
@@ -80,6 +99,7 @@ export async function getCalendarContext(
     console.log(`[google_calendar] Token lookup: integration_email=${integration?.google_email ?? "none"}, tokenRows=${(tokenRows ?? []).length}, matched=${!!tokenData}`);
 
     if (!tokenData) {
+      await _log("NO_TOKEN", { userId, reason: "No token with calendar scope" });
       console.error(`[google_calendar] No token with calendar scope found for user ${userId}`);
       return null;
     }
@@ -96,22 +116,40 @@ export async function getCalendarContext(
     if (cached) {
       const age = Date.now() - new Date(cached.fetched_at).getTime();
       if (age < CACHE_TTL_MS) {
+        await _log("cache_hit", { ageMs: age, eventCount: (cached.events_json ?? []).length });
         return processRawEvents(cached.events_json);
       }
+      await _log("cache_stale", { ageMs: age });
+    } else {
+      await _log("cache_miss", { today });
     }
 
     // 3. Ensure fresh access token
     let accessToken = tokenData.access_token as string;
     const expiresAt = new Date(tokenData.token_expires_at).getTime();
-    if (Date.now() > expiresAt - 60_000) {
+    const needsRefresh = Date.now() > expiresAt - 60_000;
+    await _log("token_check", {
+      tokenId: tokenData.id,
+      google_email: tokenData.google_email,
+      expiresAt: tokenData.token_expires_at,
+      needsRefresh,
+    });
+
+    if (needsRefresh) {
       // Expired or about to expire — refresh
       const refreshed = await refreshGoogleToken(
         supabase,
         tokenData.refresh_token,
+        tokenData.id,
         userId,
+        _log,
       );
-      if (!refreshed) return null;
+      if (!refreshed) {
+        await _log("token_refresh_failed", { userId });
+        return null;
+      }
       accessToken = refreshed;
+      await _log("token_refreshed_ok", { userId });
     }
 
     // 4. Fetch events from Google Calendar API
@@ -134,8 +172,11 @@ export async function getCalendarContext(
       headers: { Authorization: `Bearer ${accessToken}` },
     });
 
+    await _log("api_call", { status: eventsRes.status, ok: eventsRes.ok });
+
     if (!eventsRes.ok) {
       const body = await eventsRes.text();
+      await _log("api_error", { status: eventsRes.status, body: body.slice(0, 500) });
       console.error(
         `[google_calendar] API error ${eventsRes.status}: ${body}`,
       );
@@ -152,6 +193,7 @@ export async function getCalendarContext(
 
     const { items } = await eventsRes.json();
     const rawEvents = items ?? [];
+    await _log("api_success", { eventCount: rawEvents.length });
 
     // 5. Cache for 15 minutes
     await supabase.from("calendar_context_cache").upsert(
@@ -164,8 +206,17 @@ export async function getCalendarContext(
       { onConflict: "user_id, context_date" },
     );
 
-    return processRawEvents(rawEvents);
+    const result = processRawEvents(rawEvents);
+    await _log("RETURN", {
+      todayEvents: result.todayEvents.length,
+      tomorrowEvents: result.tomorrowEvents.length,
+      busyLevel: result.busyLevel,
+      isInMeeting: result.isInMeeting,
+      mood: result.mood?.mood ?? null,
+    });
+    return result;
   } catch (err) {
+    await _log("ERROR", { error: String(err), stack: (err as Error)?.stack?.slice(0, 500) });
     console.error("[google_calendar] Error:", err);
     return null;
   }
@@ -177,17 +228,21 @@ export async function getCalendarContext(
 
 async function refreshGoogleToken(
   supabase: SupabaseClient,
-  refreshToken: string,
+  refreshTokenStr: string,
+  tokenId: string,
   userId: string,
+  _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
 ): Promise<string | null> {
   try {
+    await _log("refresh_start", { tokenId, hasClientId: !!GOOGLE_CLIENT_ID, hasClientSecret: !!GOOGLE_CLIENT_SECRET });
+
     const res = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         client_id: GOOGLE_CLIENT_ID,
         client_secret: GOOGLE_CLIENT_SECRET,
-        refresh_token: refreshToken,
+        refresh_token: refreshTokenStr,
         grant_type: "refresh_token",
       }),
     });
@@ -195,13 +250,16 @@ async function refreshGoogleToken(
     const data = await res.json();
 
     if (data.error) {
+      await _log("refresh_error", { error: data.error, description: data.error_description });
       console.error("[google_calendar] Token refresh error:", data.error);
       await supabase
         .from("google_tokens")
         .update({ is_active: false })
-        .eq("user_id", userId);
+        .eq("id", tokenId);
       return null;
     }
+
+    await _log("refresh_success", { expiresIn: data.expires_in, hasNewRefreshToken: !!data.refresh_token });
 
     // Update stored access token
     const updateFields: Record<string, unknown> = {
@@ -220,10 +278,11 @@ async function refreshGoogleToken(
     await supabase
       .from("google_tokens")
       .update(updateFields)
-      .eq("id", tokenData.id);
+      .eq("id", tokenId);
 
     return data.access_token;
   } catch (err) {
+    await _log("refresh_exception", { error: String(err), stack: (err as Error)?.stack?.slice(0, 500) });
     console.error("[google_calendar] Token refresh failed:", err);
     return null;
   }
@@ -235,16 +294,29 @@ async function refreshGoogleToken(
 
 interface GoogleEvent {
   summary?: string;
-  start?: { dateTime?: string; date?: string };
-  end?: { dateTime?: string; date?: string };
+  start?: { dateTime?: string; date?: string; timeZone?: string };
+  end?: { dateTime?: string; date?: string; timeZone?: string };
   status?: string;
 }
 
 function processRawEvents(items: GoogleEvent[]): CalendarContext {
   const now = new Date();
   const nowMs = now.getTime();
-  const todayStr = now.toISOString().split("T")[0];
-  const tomorrowStr = addDays(now, 1).toISOString().split("T")[0];
+
+  // Extract user's timezone from first timed event (Google returns it)
+  const userTz = items.find(i => i.start?.timeZone)?.start?.timeZone ?? null;
+
+  // Calculate today/tomorrow in the user's timezone (not UTC)
+  let todayStr: string;
+  let tomorrowStr: string;
+  if (userTz) {
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: userTz }); // en-CA = YYYY-MM-DD
+    todayStr = fmt.format(now);
+    tomorrowStr = fmt.format(addDays(now, 1));
+  } else {
+    todayStr = now.toISOString().split("T")[0];
+    tomorrowStr = addDays(now, 1).toISOString().split("T")[0];
+  }
 
   const todayEvents: CalendarEvent[] = [];
   const tomorrowEvents: CalendarEvent[] = [];
@@ -290,10 +362,11 @@ function processRawEvents(items: GoogleEvent[]): CalendarContext {
     ? Math.round((upcoming.startMs - nowMs) / 60_000)
     : null;
 
-  // Free evening (no events after 18:00)
+  // Free evening (no events after 18:00 in user's timezone)
   const eveningEvents = todayEvents.filter((e) => {
     if (e.isAllDay) return false;
-    return new Date(e.startMs).getHours() >= 18;
+    const hour = getHourInTz(e.startMs, userTz);
+    return hour >= 18;
   });
 
   // Busy level (excluding all-day events)
@@ -316,6 +389,7 @@ function processRawEvents(items: GoogleEvent[]): CalendarContext {
       ? { title: upcoming.title, minutesUntil: minutesUntil! }
       : null,
     mood: null,
+    userTimezone: userTz,
   };
 
   calCtx.mood = deriveMood(calCtx, now);
@@ -375,8 +449,12 @@ const CELEBRATION_KEYWORDS = [
 ];
 
 function deriveMood(ctx: CalendarContext, now: Date): MoodContext | null {
-  const hour = now.getHours();
-  const isWeekend = [0, 6].includes(now.getDay());
+  const hour = getHourInTz(now.getTime(), ctx.userTimezone);
+  const weekdayName = new Intl.DateTimeFormat("en", {
+    weekday: "short",
+    timeZone: ctx.userTimezone ?? undefined,
+  }).format(now);
+  const isWeekend = weekdayName === "Sat" || weekdayName === "Sun";
 
   // Don't suggest music when in a meeting
   if (ctx.isInMeeting) return null;
@@ -468,20 +546,13 @@ function deriveMood(ctx: CalendarContext, now: Date): MoodContext | null {
 
 export function formatCalendarForPrompt(ctx: CalendarContext): string {
   const now = new Date();
-  const dayNames = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  const dayName = dayNames[now.getDay()];
+  const tz = ctx.userTimezone ?? undefined;
+  const dayName = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: tz }).format(now);
   const timeStr = now.toLocaleTimeString("en", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
+    timeZone: tz,
   });
 
   const lines: string[] = [];
@@ -568,10 +639,17 @@ function addDays(d: Date, n: number): Date {
 }
 
 function formatTime(isoStr: string): string {
-  const d = new Date(isoStr);
-  return d.toLocaleTimeString("en", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+  // Extract HH:MM directly from ISO string — it's already in the user's local timezone
+  // e.g. "2026-04-06T15:00:00+02:00" → "15:00"
+  const match = isoStr.match(/T(\d{2}:\d{2})/);
+  return match ? match[1] : "??:??";
+}
+
+function getHourInTz(ms: number, tz: string | null): number {
+  if (tz) {
+    return parseInt(
+      new Intl.DateTimeFormat("en", { hour: "numeric", hour12: false, timeZone: tz }).format(new Date(ms)),
+    );
+  }
+  return new Date(ms).getHours();
 }

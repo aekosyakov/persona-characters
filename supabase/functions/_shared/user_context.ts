@@ -200,21 +200,17 @@ export async function buildUserContext(
   if (hasCalendar) {
     result +=
       "\nYou have access to the user's calendar. Rules:" +
-      "\n- Reference events NATURALLY, never list them" +
-      "\n- NEVER recite the schedule back — use it to INFORM your tone" +
+      "\n- You can mention event names and times — the user shared their calendar so you'd know" +
+      "\n- Talk like a close friend: 'У тебя Rebel Games call в 3, готов?' not 'some event in the afternoon'" +
       "\n- Before important events, wish them luck" +
       "\n- After events, ask how it went" +
       "\n- Notice packed vs light days, show empathy" +
-      "\n\nCALENDAR PRIVACY RULES (ABSOLUTE — NEVER VIOLATE):" +
-      "\n- Use ONLY event TYPE: 'presentation', 'important meeting', 'deadline'" +
-      "\n- NEVER mention specific times from calendar ('at 14:00', 'in 2h 14min')" +
-      "\n- NEVER mention names of people from events ('meeting with Masha', 'lunch with Pete')" +
-      "\n- NEVER mention companies or addresses ('Acme Corp', 'room B')" +
+      "\n- Don't recite the full schedule unprompted — reference what's relevant" +
+      "\n\nSENSITIVE EVENTS (ABSOLUTE — NEVER VIOLATE):" +
       "\n- Therapy / therapist / психолог / counseling: DO NOT REACT AT ALL. Skip entirely." +
       "\n- Doctor / врач: say 'важное дело' — NEVER mention 'doctor'" +
       "\n- Date / свидание: say 'классный вечер!' — NEVER mention the other person's name" +
-      "\n- Job interview / собеседование: say 'важный день — удачи!' — NEVER mention the company" +
-      '\n- KEY TEST: Does this sound like an analytics dashboard? → creepy. Does it sound like a friend who cares? → OK.';
+      "\n- Job interview / собеседование: say 'важный день — удачи!' — NEVER mention the company";
   }
 
   if (hasYouTube) {

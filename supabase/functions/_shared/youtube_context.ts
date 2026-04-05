@@ -30,16 +30,27 @@ export async function getYouTubeContext(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<YouTubeContext | null> {
+  const _log = async (message: string, data?: Record<string, unknown>) => {
+    try { await supabase.from("debug_log").insert({ tag: "YOUTUBE", message, data: data ?? null }); } catch {}
+  };
+
   try {
+    await _log("ENTRY", { userId });
+
     // 1. Get the Google token that has YouTube scope.
     // User may have multiple Google accounts — find the one linked to youtube integration.
-    const { data: integration } = await supabase
+    const { data: integration, error: integrationErr } = await supabase
       .from("user_integrations")
       .select("google_email")
       .eq("user_id", userId)
       .eq("integration_type", "youtube")
       .eq("enabled", true)
       .maybeSingle();
+
+    await _log("integration_lookup", {
+      google_email: integration?.google_email ?? null,
+      error: integrationErr?.message ?? null,
+    });
 
     let tokenQuery = supabase
       .from("google_tokens")
@@ -51,13 +62,23 @@ export async function getYouTubeContext(
       tokenQuery = tokenQuery.eq("google_email", integration.google_email);
     }
 
-    const { data: tokenRows } = await tokenQuery;
+    const { data: tokenRows, error: tokenErr } = await tokenQuery;
+
+    await _log("token_query", {
+      rowCount: (tokenRows ?? []).length,
+      error: tokenErr?.message ?? null,
+      emails: (tokenRows ?? []).map((t: { google_email?: string }) => t.google_email),
+      scopes: (tokenRows ?? []).map((t: { google_email?: string; scopes?: string[] }) => ({ email: t.google_email, scopes: t.scopes })),
+    });
 
     const tokenData = (tokenRows ?? []).find((t: { scopes: string[] }) =>
       (t.scopes ?? []).some((s: string) => s.includes("youtube")),
     );
 
-    if (!tokenData) return null;
+    if (!tokenData) {
+      await _log("NO_TOKEN", { userId, reason: "No token with youtube scope" });
+      return null;
+    }
 
     // 2. Check cache (24h)
     const { data: cached } = await supabase
@@ -69,28 +90,54 @@ export async function getYouTubeContext(
     if (cached) {
       const age = Date.now() - new Date(cached.fetched_at).getTime();
       if (age < CACHE_TTL_MS) {
+        await _log("cache_hit", { ageMs: age });
         return cached.context_json as YouTubeContext;
       }
+      await _log("cache_stale", { ageMs: age });
+    } else {
+      await _log("cache_miss", {});
     }
 
     // 3. Ensure fresh access token
     let accessToken = tokenData.access_token as string;
     const expiresAt = new Date(tokenData.token_expires_at).getTime();
-    if (Date.now() > expiresAt - 60_000) {
-      const refreshed = await refreshToken(
+    const needsRefresh = Date.now() > expiresAt - 60_000;
+    await _log("token_check", {
+      tokenId: tokenData.id,
+      google_email: tokenData.google_email,
+      expiresAt: tokenData.token_expires_at,
+      needsRefresh,
+    });
+
+    if (needsRefresh) {
+      const refreshed = await refreshYouTubeToken(
         supabase,
         tokenData.refresh_token,
+        tokenData.id,
         userId,
+        _log,
       );
-      if (!refreshed) return null;
+      if (!refreshed) {
+        await _log("token_refresh_failed", { userId });
+        return null;
+      }
       accessToken = refreshed;
+      await _log("token_refreshed_ok", { userId });
     }
 
     // 4. Fetch subscriptions (paginated, max 200)
-    const subs = await fetchAllSubscriptions(accessToken);
+    const subs = await fetchAllSubscriptions(accessToken, _log);
 
     // 5. Fetch recently liked videos (last 50)
-    const liked = await fetchLikedVideos(accessToken, 50);
+    const liked = await fetchLikedVideos(accessToken, 50, _log);
+
+    await _log("api_results", { subsCount: subs.length, likedCount: liked.length });
+
+    // Don't cache empty results (likely API error like 403 "API not enabled")
+    if (subs.length === 0 && liked.length === 0) {
+      await _log("SKIP_CACHE", { reason: "No data returned — possible API error" });
+      return null;
+    }
 
     // 6. Derive categories from subscription topics
     const categories = deriveCategories(subs);
@@ -118,8 +165,15 @@ export async function getYouTubeContext(
       { onConflict: "user_id" },
     );
 
+    await _log("RETURN", {
+      topCategories: context.topCategories,
+      recentLikedCount: context.recentLiked.length,
+      subscriptionCount: context.subscriptionHighlights.length,
+      interestProfile: context.interestProfile,
+    });
     return context;
   } catch (err) {
+    await _log("ERROR", { error: String(err), stack: (err as Error)?.stack?.slice(0, 500) });
     console.error("[youtube_context] Error:", err);
     return null;
   }
@@ -129,32 +183,39 @@ export async function getYouTubeContext(
 // Token refresh (shared logic with Calendar)
 // ────────────────────────────────────────────
 
-async function refreshToken(
+async function refreshYouTubeToken(
   supabase: SupabaseClient,
-  refreshToken: string,
+  refreshTokenStr: string,
+  tokenId: string,
   userId: string,
+  _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
 ): Promise<string | null> {
   try {
+    await _log("refresh_start", { tokenId, hasClientId: !!GOOGLE_CLIENT_ID, hasClientSecret: !!GOOGLE_CLIENT_SECRET });
+
     const res = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         client_id: GOOGLE_CLIENT_ID,
         client_secret: GOOGLE_CLIENT_SECRET,
-        refresh_token: refreshToken,
+        refresh_token: refreshTokenStr,
         grant_type: "refresh_token",
       }),
     });
 
     const data = await res.json();
     if (data.error) {
+      await _log("refresh_error", { error: data.error, description: data.error_description });
       console.error("[youtube_context] Token refresh error:", data.error);
       await supabase
         .from("google_tokens")
         .update({ is_active: false })
-        .eq("id", tokenData.id);
+        .eq("id", tokenId);
       return null;
     }
+
+    await _log("refresh_success", { expiresIn: data.expires_in, hasNewRefreshToken: !!data.refresh_token });
 
     const updateFields: Record<string, unknown> = {
       access_token: data.access_token,
@@ -170,10 +231,11 @@ async function refreshToken(
     await supabase
       .from("google_tokens")
       .update(updateFields)
-      .eq("id", tokenData.id);
+      .eq("id", tokenId);
 
     return data.access_token;
   } catch (err) {
+    await _log("refresh_exception", { error: String(err), stack: (err as Error)?.stack?.slice(0, 500) });
     console.error("[youtube_context] Token refresh failed:", err);
     return null;
   }
@@ -195,11 +257,14 @@ interface YouTubeItem {
 
 async function fetchAllSubscriptions(
   accessToken: string,
+  _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
 ): Promise<YouTubeItem[]> {
   const allSubs: YouTubeItem[] = [];
   let pageToken = "";
+  let pageNum = 0;
 
   do {
+    pageNum++;
     const url =
       "https://www.googleapis.com/youtube/v3/subscriptions" +
       "?part=snippet&mine=true&maxResults=50" +
@@ -212,6 +277,7 @@ async function fetchAllSubscriptions(
 
     if (!res.ok) {
       const errBody = await res.text();
+      await _log("subs_api_error", { status: res.status, body: errBody.slice(0, 500), page: pageNum });
       console.error(`[youtube_context] Subs fetch error: ${res.status} ${errBody}`);
       break;
     }
@@ -222,12 +288,14 @@ async function fetchAllSubscriptions(
     pageToken = data.nextPageToken ?? "";
   } while (pageToken && allSubs.length < 200);
 
+  await _log("subs_fetched", { totalSubs: allSubs.length, pages: pageNum });
   return allSubs;
 }
 
 async function fetchLikedVideos(
   accessToken: string,
   limit: number,
+  _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
 ): Promise<YouTubeItem[]> {
   const url =
     "https://www.googleapis.com/youtube/v3/videos" +
@@ -240,11 +308,13 @@ async function fetchLikedVideos(
 
   if (!res.ok) {
     const errBody = await res.text();
+    await _log("liked_api_error", { status: res.status, body: errBody.slice(0, 500) });
     console.error(`[youtube_context] Liked fetch error: ${res.status} ${errBody}`);
     return [];
   }
 
   const data = await res.json();
+  await _log("liked_fetched", { count: (data.items ?? []).length });
   console.log(`[youtube_context] Liked videos: ${(data.items ?? []).length} items, totalResults=${data.pageInfo?.totalResults}`);
   return data.items ?? [];
 }

@@ -159,9 +159,10 @@ Deno.serve(async (req) => {
       .eq("google_email", email)
       .maybeSingle();
 
-    // Merge scopes (same account may have calendar + youtube)
-    const existingScopes: string[] = (existingToken?.scopes as string[]) ?? [];
-    const mergedScopes = [...new Set([...existingScopes, ...newScopes])];
+    // Use actual scopes from the new token (with include_granted_scopes=true,
+    // Google returns ALL previously granted scopes in the new token).
+    // Don't blindly merge DB scopes — they may not match the actual access token.
+    const mergedScopes = newScopes.length > 0 ? newScopes : ((existingToken?.scopes as string[]) ?? []);
 
     // Keep existing refresh_token if new one wasn't provided (Google only sends it on first consent)
     const refreshToken = tokens.refresh_token || existingToken?.refresh_token || null;
