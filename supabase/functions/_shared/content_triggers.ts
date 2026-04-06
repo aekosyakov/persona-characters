@@ -48,7 +48,6 @@ export interface ContentQueueInput {
   tvShows: {
     name: string;
     nextEpisodeDate?: string;
-    episodesBehind?: number;
   }[] | null;
 
   twitchLive: {
@@ -97,9 +96,6 @@ export function buildContentQueue(input: ContentQueueInput): ContentSignal[] {
   if (input.tvShows && input.tvShows.length > 0) {
     const tvDigest = checkTvWeeklyDigest(input);
     if (tvDigest) signals.push(tvDigest);
-
-    const catchup = checkCatchupNudge(input);
-    if (catchup) signals.push(catchup);
   }
 
   // Twitch triggers
@@ -290,38 +286,6 @@ function checkTvWeeklyDigest(input: ContentQueueInput): ContentSignal | null {
     dataKey: dedupKey,
     maxWords: 100,
     maxTokens: 400,
-    requiresTrackTags: false,
-  };
-}
-
-function checkCatchupNudge(input: ContentQueueInput): ContentSignal | null {
-  const { tvShows, recentDeliveries } = input;
-  if (!tvShows) return null;
-
-  // Max 1 catch-up nudge per day
-  if (countDelivered(recentDeliveries, "catchup_nudge", 1) >= 1) return null;
-
-  // Find shows where user is 3+ episodes behind
-  const behind = tvShows.filter((s) => (s.episodesBehind ?? 0) >= 3);
-  if (behind.length === 0) return null;
-
-  // Pick the one with most episodes behind
-  behind.sort((a, b) => (b.episodesBehind ?? 0) - (a.episodesBehind ?? 0));
-  const show = behind[0];
-
-  const showKey = show.name.toLowerCase().replace(/\s+/g, "_");
-  if (wasDelivered(recentDeliveries, "catchup_nudge", `catchup:${showKey}`, 14)) return null;
-
-  return {
-    contentType: "catchup_nudge",
-    integrationType: "catchup_nudge",
-    priority: 4,
-    hint: `The user hasn't watched ${show.name} in a while — they're about ${show.episodesBehind} episodes behind.\n` +
-      `Gently mention it without spoilers. Frame as anticipation, not nagging.\n` +
-      `Brief and casual.`,
-    dataKey: `catchup:${showKey}`,
-    maxWords: 40,
-    maxTokens: 200,
     requiresTrackTags: false,
   };
 }

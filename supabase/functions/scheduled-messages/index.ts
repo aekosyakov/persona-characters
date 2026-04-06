@@ -875,7 +875,7 @@ Message:`;
         const contentMusicData = contentMusicRow ? (contentMusicRow as { context_data: Record<string, unknown> }).context_data : null;
 
         // TV shows with episode info
-        let tvShowsForContent: { name: string; nextEpisodeDate?: string; episodesBehind?: number }[] | null = null;
+        let tvShowsForContent: { name: string; nextEpisodeDate?: string }[] | null = null;
         if (integrations.some((r: { integration_type: string }) => r.integration_type === "tvmaze")) {
           const { data: watchlist } = await supabase
             .from("user_watchlist")
@@ -896,7 +896,6 @@ Message:`;
             return {
               name: w.show_name,
               nextEpisodeDate: cache?.next_episode_date ?? undefined,
-              episodesBehind: 0, // TODO: calculate from episodes_json
             };
           });
         }
