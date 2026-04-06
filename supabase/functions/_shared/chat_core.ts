@@ -238,7 +238,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     try { await supabase.from("debug_log").insert({ tag: "prepareChat", message: msg, data: data ?? null }); } catch { /* ignore */ }
   };
 
-  await _pLog("START", { userId: req.userId?.slice(0,8), charId: req.characterId, convId: req.conversationId?.slice(0,8) });
+  await _pLog("START", { userId: req.userId?.slice(0,8), charId: req.characterId, convId: req.conversationId?.slice(0,8), trigger: req.trigger ?? null, hasTriggerCtx: !!req.triggerContext });
 
   // --- Load user profile ---
   const { data: profile, error: profileErr } = await supabase
@@ -603,15 +603,29 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
       "\nDo this only ONCE. Don't insist if they don't answer. Don't make it feel like a form.";
   }
 
-  // Track change trigger — record to listening history (fire-and-forget)
-  if (req.trigger === "track_changed" && req.triggerContext?.title && req.triggerContext?.artist) {
-    import("./music_patterns.ts").then(({ recordTrack }) =>
-      recordTrack(supabase, req.userId, {
-        title: req.triggerContext!.title,
-        artist: req.triggerContext!.artist,
-        album: req.triggerContext!.album,
-      })
-    ).catch(() => { /* non-critical */ });
+  // Record now_playing to listening history on every chat message (fire-and-forget)
+  // Client updates now_playing via direct upsert but doesn't send track_changed trigger,
+  // so we record from integration data instead.
+  if (musicIntegration) {
+    const { data: musicFull } = await supabase
+      .from("user_integrations")
+      .select("context_data")
+      .eq("user_id", req.userId)
+      .eq("integration_type", musicIntegration.integration_type)
+      .maybeSingle();
+    const musicCtx = musicFull?.context_data as { now_playing?: { title: string; artist: string; album?: string }; is_playing?: boolean; synced_at?: string } | undefined;
+    if (musicCtx?.now_playing?.title && musicCtx?.now_playing?.artist && musicCtx?.is_playing) {
+      const syncedAt = musicCtx.synced_at ? new Date(musicCtx.synced_at).getTime() : 0;
+      if (Date.now() - syncedAt < 5 * 60 * 1000) {
+        import("./music_patterns.ts").then(({ recordTrack }) =>
+          recordTrack(supabase, req.userId, {
+            title: musicCtx.now_playing!.title,
+            artist: musicCtx.now_playing!.artist,
+            album: musicCtx.now_playing!.album,
+          })
+        ).catch(() => { /* non-critical */ });
+      }
+    }
   }
 
   // Track change trigger — system prompt
