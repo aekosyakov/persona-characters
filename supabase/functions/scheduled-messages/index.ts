@@ -26,7 +26,7 @@ import { buildPriorityQueue, type YouTubeDerivedInterest, type TopicIntercept } 
 import { autoTransitionSpoilerStates } from "../_shared/spoiler_state.ts";
 import { getUserWeather, buildWeatherModifier } from "../_shared/user_weather.ts";
 import { detectMoodPattern, wasP2SentThisWeek } from "../_shared/music_patterns.ts";
-import { getOrCreatePlan, isTimeToSend, markSent, type DailyPlan } from "../_shared/daily_plan.ts";
+import { getOrCreatePlan, isTimeToSend, type DailyPlan } from "../_shared/daily_plan.ts";
 import { resolveReason, type MessageReason } from "../_shared/reason_resolver.ts";
 import { PROACTIVE } from "../_shared/config.ts";
 
@@ -226,15 +226,19 @@ Deno.serve(async (req: Request) => {
 
         if (!plan) {
           await _smLog("SKIP_null_plan", { user: userId.slice(0,8) });
-          continue; // no plan at all — skip everything including content
+          continue;
+        }
+        if (plan.budget === 0) {
+          continue; // silent day, no need to log
         }
 
-        // ── SOCIAL MESSAGE (guarded — doesn't block content) ──
-        const socialTimeToSend = plan.budget > 0 && isTimeToSend(plan, new Date());
-        await _smLog("timing", { user: userId.slice(0,8), now: new Date().toISOString(), isTime: socialTimeToSend, sendTimes: plan.sendTimes.map(t => t.toISOString()), sentCount: plan.sentCount, budget: plan.budget });
-
-        if (socialTimeToSend) {
-        // social block start
+        // Check if it's time to send
+        const now = new Date();
+        const timeCheck = isTimeToSend(plan, now);
+        await _smLog("timing", { user: userId.slice(0,8), now: now.toISOString(), isTime: timeCheck, sendTimes: plan.sendTimes.map(t => t.toISOString()), sentCount: plan.sentCount });
+        if (!timeCheck) {
+          continue; // not yet time
+        }
 
         // Resolve primary character through the proactive resolver
         const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true, skipGapCheck: false });
@@ -777,23 +781,20 @@ Message:`;
         }
 
         sent++;
-      } // end if (socialTimeToSend)
+      } catch (userError) {
+        console.error(`Error processing user ${userId}:`, userError);
+        errors++;
+      }
 
       // ═══════════════════════════════════════════════════════
       // CONTENT PROACTIVE MESSAGE (separate from social)
       // ═══════════════════════════════════════════════════════
       try {
-        const _cLog = async (msg: string, data?: Record<string, unknown>) => {
-          try { await supabase.from("debug_log").insert({ tag: "CONTENT_MSG", message: msg, data: data ?? null }); } catch {}
-        };
-
-        if (!PROACTIVE.CONTENT_ENABLED) { continue; }
-        if (!plan || plan.contentBudget === 0) { continue; }
-
-        await _cLog("CHECK", { user: userId.slice(0,8), contentBudget: plan.contentBudget, contentSent: plan.contentSentCount, contentTimes: plan.contentSendTimes.map(t => t.toISOString()) });
+        if (!PROACTIVE.CONTENT_ENABLED) continue;
+        if (!plan || plan.contentBudget === 0) continue;
 
         const contentTimeCheck = isTimeToSend(plan, new Date(), "content");
-        if (!contentTimeCheck) { await _cLog("NOT_TIME", { user: userId.slice(0,8) }); continue; }
+        if (!contentTimeCheck) continue;
 
         // Check combined gap — no proactive (social or content) within 1h
         const { data: recentAny } = await supabase
@@ -941,7 +942,6 @@ Message:`;
           recentDeliveries: (recentDeliveries ?? []) as { content_type: string; dedup_key: string; delivered_at: string }[],
         });
 
-        await _cLog("QUEUE", { user: userId.slice(0,8), queueLen: contentQueue.length, types: contentQueue.map(s => s.contentType) });
         if (contentQueue.length === 0) continue;
 
         const contentSignal = contentQueue[0]; // highest priority
@@ -1094,11 +1094,6 @@ Message:`;
         sent++;
       } catch (contentError) {
         console.error(`Content error for user ${userId}:`, contentError);
-      }
-
-      } catch (userError) {
-        console.error(`Error processing user ${userId}:`, userError);
-        errors++;
       }
     }
 

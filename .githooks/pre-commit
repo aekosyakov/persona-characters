@@ -24,7 +24,7 @@ ERRORS=0
 
 for f in $CHANGED_TS; do
   # Lint each file
-  if ! "$DENO" lint --no-lock "$f" 2>&1; then
+  if ! "$DENO" lint --quiet "$f" 2>&1; then
     echo "❌ Lint failed: $f"
     ERRORS=$((ERRORS + 1))
   fi
