@@ -67,6 +67,15 @@ export interface ContentQueueInput {
     timesUsed: number;
   }[] | null;
 
+  // Nearby concerts (from Ticketmaster)
+  nearbyConcerts: {
+    name: string;
+    artist: string;
+    date: string;
+    venue: string;
+    city: string;
+  }[] | null;
+
   // Already delivered content (for dedup)
   recentDeliveries: {
     content_type: string;
@@ -114,6 +123,12 @@ export function buildContentQueue(input: ContentQueueInput): ContentSignal[] {
   if (input.calendarWeek) {
     const weekPreview = checkWeekPreview(input);
     if (weekPreview) signals.push(weekPreview);
+  }
+
+  // Concert triggers
+  if (input.nearbyConcerts && input.nearbyConcerts.length > 0) {
+    const concert = checkConcertAlert(input);
+    if (concert) signals.push(concert);
   }
 
   // YouTube triggers
@@ -408,6 +423,44 @@ function checkWeekPreview(input: ContentQueueInput): ContentSignal | null {
       `If there are free days, suggest something fun based on their interests.\n` +
       `Casual tone, like a friend who glanced at their calendar.`,
     dataKey: dedupKey,
+    maxWords: 80,
+    maxTokens: 400,
+    requiresTrackTags: false,
+  };
+}
+
+// ── Concert Triggers ──────────────────────────────────
+
+function checkConcertAlert(input: ContentQueueInput): ContentSignal | null {
+  const { nearbyConcerts, recentDeliveries } = input;
+  if (!nearbyConcerts || nearbyConcerts.length === 0) return null;
+
+  // Max 1 concert alert per week
+  if (countDelivered(recentDeliveries, "concert_alert", 7) >= 1) return null;
+
+  // Pick the earliest upcoming concert
+  const concert = nearbyConcerts[0];
+  const concertKey = `${concert.artist.toLowerCase().replace(/\s+/g, "_")}:${concert.date}`;
+
+  // Don't repeat same concert
+  if (wasDelivered(recentDeliveries, "concert_alert", concertKey, 30)) return null;
+
+  const otherConcerts = nearbyConcerts.slice(1, 3);
+  const othersLine = otherConcerts.length > 0
+    ? `\nAlso nearby: ${otherConcerts.map((c) => `${c.artist} at ${c.venue}, ${c.city} (${c.date})`).join("; ")}`
+    : "";
+
+  return {
+    contentType: "concert_alert",
+    integrationType: "concert_alert",
+    priority: 3,
+    hint: `There's a concert the user might like nearby!\n` +
+      `${concert.name} at ${concert.venue}, ${concert.city} on ${concert.date}.\n` +
+      `The user listens to ${concert.artist}.${othersLine}\n\n` +
+      `Mention it casually — like you just found out about it.\n` +
+      `Be excited if it's an artist you'd like too.\n` +
+      `Brief, like texting a friend about a show.`,
+    dataKey: concertKey,
     maxWords: 80,
     maxTokens: 400,
     requiresTrackTags: false,

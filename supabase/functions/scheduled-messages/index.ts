@@ -960,6 +960,13 @@ Message:`;
           } catch { /* not critical */ }
         }
 
+        // Nearby concerts (Ticketmaster)
+        let nearbyConcerts = null;
+        try {
+          const { findNearbyConcerts } = await import("../_shared/concert_context.ts");
+          nearbyConcerts = await findNearbyConcerts(supabase, userId);
+        } catch { /* not critical */ }
+
         const contentQueue = buildContentQueue({
           localHour: contentLocalHour,
           localDayOfWeek: contentLocalDow,
@@ -974,6 +981,7 @@ Message:`;
           twitchTopGames,
           steamGames,
           youtubeTopics,
+          nearbyConcerts,
           recentDeliveries: (recentDeliveries ?? []) as { content_type: string; dedup_key: string; delivered_at: string }[],
         });
 
