@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+#
+# Pre-commit hook: lint all changed edge functions with deno
+#
+set -euo pipefail
+
+DENO="$HOME/.deno/bin/deno"
+
+# Skip if deno not installed
+if ! command -v "$DENO" &>/dev/null; then
+  exit 0
+fi
+
+# Find changed .ts files in supabase/functions/
+CHANGED_TS=$(git diff --cached --name-only --diff-filter=ACM | grep '^supabase/functions/.*\.ts$' || true)
+
+if [[ -z "$CHANGED_TS" ]]; then
+  exit 0
+fi
+
+echo "🔍 Checking edge functions..."
+
+ERRORS=0
+
+for f in $CHANGED_TS; do
+  # Lint each file
+  if ! "$DENO" lint --no-lock "$f" 2>&1; then
+    echo "❌ Lint failed: $f"
+    ERRORS=$((ERRORS + 1))
+  fi
+done
+
+if [[ $ERRORS -gt 0 ]]; then
+  echo ""
+  echo "❌ $ERRORS file(s) have lint errors. Fix them before committing."
+  echo "   To skip: git commit --no-verify"
+  exit 1
+fi
+
+echo "✅ All edge functions passed lint"
