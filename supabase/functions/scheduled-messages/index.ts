@@ -196,8 +196,14 @@ Deno.serve(async (req: Request) => {
           : 30; // assume established if no assignment date
 
         // Get or create today's plan
-        // Check if user has content-eligible integrations (music, TV, Twitch, YouTube, calendar)
-        const hasContentIntegrations = integrations.some((r: { integration_type: string }) =>
+        // Load integrations early (needed for content budget + social context)
+        const { data: integrations } = await supabase
+          .from("user_integrations")
+          .select("integration_type, context_data, updated_at, google_email")
+          .eq("user_id", userId)
+          .eq("enabled", true);
+
+        const hasContentIntegrations = (integrations ?? []).some((r: { integration_type: string }) =>
           ["apple_music", "spotify", "tvmaze", "twitch", "youtube", "google_calendar"].includes(r.integration_type),
         );
 
@@ -286,12 +292,7 @@ Deno.serve(async (req: Request) => {
         processed++;
 
         // ── 3. Fetch integration contexts in parallel ──
-
-        const { data: integrations } = await supabase
-          .from("user_integrations")
-          .select("integration_type, context_data, updated_at")
-          .eq("user_id", userId)
-          .eq("enabled", true);
+        // (integrations already loaded above for content budget check)
 
         const intTypes = new Set((integrations ?? []).map((r: { integration_type: string }) => r.integration_type));
         const hasCal = intTypes.has("google_calendar");
