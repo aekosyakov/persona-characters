@@ -1,36 +1,60 @@
 // supabase/functions/_shared/concert_context.ts
 //
-// Fetches upcoming concerts near user's city for their top artists.
+// Fetches upcoming events near user's city.
 // Uses Ticketmaster Discovery API.
-// Results cached in user_integrations or fetched on demand.
+//
+// User picks categories in the app (stored in user_integrations):
+//   music, sports, arts (maps to Ticketmaster segments)
+// Music events also cross-ref with top_artists for personalized alerts.
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const TICKETMASTER_API_KEY = Deno.env.get("TICKETMASTER_API_KEY");
 const TICKETMASTER_BASE = "https://app.ticketmaster.com/discovery/v2/events.json";
 
+// Ticketmaster segment names for each user-facing category
+const CATEGORY_TO_SEGMENT: Record<string, string> = {
+  music: "Music",
+  sports: "Sports",
+  arts: "Arts & Theatre",
+};
+
+export interface NearbyEvent {
+  name: string;
+  artist: string;       // artist or performer name
+  category: string;     // "music" | "sports" | "arts"
+  genre: string;        // "Rock", "Hockey", "Fine Art", etc.
+  date: string;         // YYYY-MM-DD
+  venue: string;
+  city: string;
+  ticketUrl?: string;
+  isTopArtist: boolean; // true if artist matches user's top_artists
+}
+
+// Keep old interface for backward compat with content_triggers
 export interface ConcertEvent {
   name: string;
   artist: string;
-  date: string;        // YYYY-MM-DD
+  date: string;
   venue: string;
   city: string;
   ticketUrl?: string;
 }
 
 /**
- * Find upcoming concerts near the user for their top artists.
- * Returns up to 5 concerts within radiusKm, sorted by date.
- * Returns null if no API key, no city, or no top_artists.
+ * Find upcoming events near the user based on their selected categories.
+ * Categories stored in user_integrations (integration_type = 'ticketmaster').
+ * Music events cross-referenced with top_artists.
+ * Returns up to 8 events within radiusKm, sorted by date.
  */
-export async function findNearbyConcerts(
+export async function findNearbyEvents(
   supabase: SupabaseClient,
   userId: string,
   radiusKm = 100,
-): Promise<ConcertEvent[] | null> {
+): Promise<NearbyEvent[] | null> {
   if (!TICKETMASTER_API_KEY) return null;
 
-  // Get user city + top_artists
+  // Get user city
   const { data: profile } = await supabase
     .from("profiles")
     .select("city_lat, city_lon")
@@ -39,6 +63,18 @@ export async function findNearbyConcerts(
 
   if (!profile?.city_lat || !profile?.city_lon) return null;
 
+  // Get user's selected categories (default: music only)
+  const { data: tmInt } = await supabase
+    .from("user_integrations")
+    .select("context_data")
+    .eq("user_id", userId)
+    .eq("integration_type", "ticketmaster")
+    .maybeSingle();
+
+  const tmCtx = (tmInt?.context_data ?? {}) as Record<string, unknown>;
+  const categories = (tmCtx.categories as string[]) ?? ["music"];
+
+  // Get top_artists for music cross-ref
   const { data: musicInt } = await supabase
     .from("user_integrations")
     .select("context_data")
@@ -47,85 +83,105 @@ export async function findNearbyConcerts(
     .maybeSingle();
 
   const topArtists = ((musicInt?.context_data as Record<string, unknown>)?.top_artists as string[]) ?? [];
-  if (topArtists.length === 0) return null;
+  const topArtistsLower = new Set(topArtists.map((a) => a.toLowerCase()));
 
   const latlong = `${profile.city_lat},${profile.city_lon}`;
-  const allEvents: ConcertEvent[] = [];
+  const allEvents: NearbyEvent[] = [];
+  const seenKeys = new Set<string>();
 
-  // Query top 5 artists (limit API calls)
-  for (const artist of topArtists.slice(0, 5)) {
+  const addEvent = (evt: Record<string, unknown>, category: string, searchArtist?: string) => {
+    // deno-lint-ignore no-explicit-any
+    const e = evt as any;
+    const dateStr = e.dates?.start?.localDate ?? "";
+    const venue = e._embedded?.venues?.[0];
+    const artistName = searchArtist ?? e._embedded?.attractions?.[0]?.name ?? e.name;
+    const genre = e.classifications?.[0]?.genre?.name ?? "";
+    const key = `${e.name}:${dateStr}`;
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+
+    allEvents.push({
+      name: e.name,
+      artist: artistName,
+      category,
+      genre,
+      date: dateStr,
+      venue: venue?.name ?? "",
+      city: venue?.city?.name ?? "",
+      ticketUrl: e.url,
+      isTopArtist: topArtistsLower.has(artistName.toLowerCase()),
+    });
+  };
+
+  // 1. Music: search by top_artists first (personalized)
+  if (categories.includes("music") && topArtists.length > 0) {
+    for (const artist of topArtists.slice(0, 5)) {
+      try {
+        const params = new URLSearchParams({
+          apikey: TICKETMASTER_API_KEY,
+          classificationName: "Music",
+          keyword: artist,
+          latlong,
+          radius: String(radiusKm),
+          unit: "km",
+          size: "3",
+          sort: "date,asc",
+        });
+        const res = await fetch(`${TICKETMASTER_BASE}?${params}`);
+        if (!res.ok) continue;
+        const data = await res.json();
+        for (const evt of data?._embedded?.events ?? []) {
+          addEvent(evt, "music", artist);
+        }
+      } catch { /* skip */ }
+    }
+  }
+
+  // 2. General events per category
+  for (const cat of categories) {
+    const segment = CATEGORY_TO_SEGMENT[cat];
+    if (!segment) continue;
     try {
       const params = new URLSearchParams({
         apikey: TICKETMASTER_API_KEY,
-        classificationName: "music",
-        keyword: artist,
+        classificationName: segment,
         latlong,
         radius: String(radiusKm),
         unit: "km",
-        size: "3",
+        size: "5",
         sort: "date,asc",
       });
-
       const res = await fetch(`${TICKETMASTER_BASE}?${params}`);
       if (!res.ok) continue;
-
       const data = await res.json();
-      const events = data?._embedded?.events ?? [];
-
-      for (const evt of events) {
-        const venue = evt._embedded?.venues?.[0];
-        allEvents.push({
-          name: evt.name,
-          artist,
-          date: evt.dates?.start?.localDate ?? "",
-          venue: venue?.name ?? "",
-          city: venue?.city?.name ?? "",
-          ticketUrl: evt.url,
-        });
+      for (const evt of data?._embedded?.events ?? []) {
+        addEvent(evt, cat);
       }
-    } catch {
-      // Skip failed artist, continue with others
-    }
+    } catch { /* skip */ }
   }
 
-  // Also search general music events nearby (no artist filter)
-  try {
-    const genParams = new URLSearchParams({
-      apikey: TICKETMASTER_API_KEY,
-      classificationName: "music",
-      latlong,
-      radius: String(radiusKm),
-      unit: "km",
-      size: "5",
-      sort: "date,asc",
-    });
+  // Sort: top_artist matches first, then by date
+  allEvents.sort((a, b) => {
+    if (a.isTopArtist !== b.isTopArtist) return a.isTopArtist ? -1 : 1;
+    return a.date.localeCompare(b.date);
+  });
 
-    const genRes = await fetch(`${TICKETMASTER_BASE}?${genParams}`);
-    if (genRes.ok) {
-      const genData = await genRes.json();
-      const genEvents = genData?._embedded?.events ?? [];
-      for (const evt of genEvents) {
-        const venue = evt._embedded?.venues?.[0];
-        const artistName = evt._embedded?.attractions?.[0]?.name ?? evt.name;
-        // Avoid duplicates
-        const isDupe = allEvents.some((e) => e.name === evt.name && e.date === evt.dates?.start?.localDate);
-        if (!isDupe) {
-          allEvents.push({
-            name: evt.name,
-            artist: artistName,
-            date: evt.dates?.start?.localDate ?? "",
-            venue: venue?.name ?? "",
-            city: venue?.city?.name ?? "",
-            ticketUrl: evt.url,
-          });
-        }
-      }
-    }
-  } catch {
-    // Non-critical
-  }
+  return allEvents.length > 0 ? allEvents.slice(0, 8) : null;
+}
 
-  // Sort by date, return top 5
-  allEvents.sort((a, b) => a.date.localeCompare(b.date));
-  return allEvents.length > 0 ? allEvents.slice(0, 5) : null;
+/**
+ * Backward-compatible wrapper for content_triggers.
+ * Returns only music concerts (ConcertEvent format).
+ */
+export async function findNearbyConcerts(
+  supabase: SupabaseClient,
+  userId: string,
+  radiusKm = 100,
+): Promise<ConcertEvent[] | null> {
+  const events = await findNearbyEvents(supabase, userId, radiusKm);
+  if (!events) return null;
+  const concerts = events
+    .filter((e) => e.category === "music")
+    .map((e) => ({ name: e.name, artist: e.artist, date: e.date, venue: e.venue, city: e.city, ticketUrl: e.ticketUrl }));
+  return concerts.length > 0 ? concerts : null;
 }
