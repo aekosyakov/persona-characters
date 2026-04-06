@@ -127,7 +127,7 @@ export async function recordTrack(
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId);
 
-  if ((totalTracks ?? 0) >= 5 && (totalTracks ?? 0) % 5 === 0) {
+  if ((totalTracks ?? 0) >= 5) {
     deriveTopArtists(supabase, userId).catch(() => { /* non-critical */ });
   }
 }
@@ -141,51 +141,64 @@ export async function deriveTopArtists(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<string[] | null> {
-  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const _log = async (msg: string, data?: Record<string, unknown>) => {
+    try { await supabase.from("debug_log").insert({ tag: "MUSIC", message: msg, data: data ?? null }); } catch { /* ignore */ }
+  };
 
-  const { data: history } = await supabase
-    .from("music_listening_history")
-    .select("artist")
-    .eq("user_id", userId)
-    .gte("recorded_at", thirtyDaysAgo)
-    .order("recorded_at", { ascending: false })
-    .limit(50);
+  try {
+    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
 
-  if (!history || history.length < 5) return null;
-
-  // Count artist frequency
-  const counts = new Map<string, number>();
-  for (const row of history) {
-    const artist = (row as { artist: string }).artist;
-    counts.set(artist, (counts.get(artist) ?? 0) + 1);
-  }
-
-  // Sort by frequency, take top 8
-  const topArtists = [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8)
-    .map(([artist]) => artist);
-
-  // Update context_data with top_artists (merge, don't overwrite)
-  const { data: existing } = await supabase
-    .from("user_integrations")
-    .select("context_data")
-    .eq("user_id", userId)
-    .in("integration_type", ["apple_music", "spotify"])
-    .limit(1)
-    .maybeSingle();
-
-  if (existing) {
-    const ctx = (existing.context_data ?? {}) as Record<string, unknown>;
-    ctx.top_artists = topArtists;
-    await supabase
-      .from("user_integrations")
-      .update({ context_data: ctx })
+    const { data: history, error: histErr } = await supabase
+      .from("music_listening_history")
+      .select("artist")
       .eq("user_id", userId)
-      .in("integration_type", ["apple_music", "spotify"]);
-  }
+      .gte("recorded_at", thirtyDaysAgo)
+      .order("recorded_at", { ascending: false })
+      .limit(50);
 
-  return topArtists;
+    await _log("derive_history", { user: userId.slice(0, 8), count: history?.length ?? 0, error: histErr?.message ?? null });
+
+    if (!history || history.length < 5) return null;
+
+    // Count artist frequency
+    const counts = new Map<string, number>();
+    for (const row of history) {
+      const artist = (row as { artist: string }).artist;
+      counts.set(artist, (counts.get(artist) ?? 0) + 1);
+    }
+
+    // Sort by frequency, take top 8
+    const topArtists = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([artist]) => artist);
+
+    await _log("derive_top", { user: userId.slice(0, 8), topArtists });
+
+    // Update context_data with top_artists on each music integration row
+    const { data: musicRows, error: intErr } = await supabase
+      .from("user_integrations")
+      .select("id, context_data")
+      .eq("user_id", userId)
+      .eq("integration_type", "apple_music");
+
+    await _log("derive_rows", { user: userId.slice(0, 8), rowCount: musicRows?.length ?? 0, error: intErr?.message ?? null });
+
+    for (const row of musicRows ?? []) {
+      const ctx = ((row as { context_data: unknown }).context_data ?? {}) as Record<string, unknown>;
+      ctx.top_artists = topArtists;
+      const { error: updErr } = await supabase
+        .from("user_integrations")
+        .update({ context_data: ctx })
+        .eq("id", (row as { id: string }).id);
+      await _log("derive_update", { user: userId.slice(0, 8), rowId: (row as { id: string }).id, error: updErr?.message ?? null });
+    }
+
+    return topArtists;
+  } catch (err) {
+    await _log("derive_ERROR", { user: userId.slice(0, 8), error: err instanceof Error ? err.message : String(err) });
+    return null;
+  }
 }
 
 /**

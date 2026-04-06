@@ -219,7 +219,7 @@ Deno.serve(async (req: Request) => {
         integrations = intData ?? [];
 
         const hasContentIntegrations = integrations.some((r: { integration_type: string }) =>
-          ["apple_music", "spotify", "tvmaze", "twitch", "youtube", "google_calendar"].includes(r.integration_type),
+          ["apple_music", "tvmaze", "twitch", "youtube", "google_calendar"].includes(r.integration_type),
         );
 
         plan = await getOrCreatePlan(
@@ -322,7 +322,7 @@ Deno.serve(async (req: Request) => {
           const hasTv = intTypes.has("tvmaze");
           const hasYt = intTypes.has("youtube");
           const musicRow = integrations.find(
-            (r: { integration_type: string }) => r.integration_type === "apple_music" || r.integration_type === "spotify",
+            (r: { integration_type: string }) => r.integration_type === "apple_music",
           );
 
           const [calCtx, tvCtx, _ytCtx] = await Promise.all([
@@ -871,7 +871,7 @@ Message:`;
         const contentWeekStr = getWeekStr(contentLocalDateStr);
 
         // Gather integration data for content triggers
-        const contentMusicRow = integrations.find((r: { integration_type: string }) => r.integration_type === "apple_music" || r.integration_type === "spotify");
+        const contentMusicRow = integrations.find((r: { integration_type: string }) => r.integration_type === "apple_music");
         const contentMusicData = contentMusicRow ? (contentMusicRow as { context_data: Record<string, unknown> }).context_data : null;
 
         // TV shows with episode info

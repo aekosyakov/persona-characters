@@ -261,7 +261,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     .select("integration_type")
     .eq("user_id", req.userId)
     .eq("enabled", true)
-    .in("integration_type", ["apple_music", "spotify", "youtube_music", "yandex_music"])
+    .in("integration_type", ["apple_music", "youtube_music", "yandex_music"])
     .limit(1)
     .maybeSingle();
   const preferredMusicService = musicIntegration?.integration_type ?? "apple_music";
@@ -585,7 +585,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     character.personality as { core_traits?: string[]; communication_style?: string } | null,
   );
   const voicePrompt = buildVoiceIntegrationPrompt(voiceType, {
-    hasMusic: connectedIntegrations.has("apple_music") || connectedIntegrations.has("spotify"),
+    hasMusic: connectedIntegrations.has("apple_music"),
     hasCalendar: connectedIntegrations.has("google_calendar"),
     hasTv: connectedIntegrations.has("tvmaze"),
     hasYoutube: connectedIntegrations.has("youtube"),
@@ -617,13 +617,21 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     if (musicCtx?.now_playing?.title && musicCtx?.now_playing?.artist && musicCtx?.is_playing) {
       const syncedAt = musicCtx.synced_at ? new Date(musicCtx.synced_at).getTime() : 0;
       if (Date.now() - syncedAt < 5 * 60 * 1000) {
-        import("./music_patterns.ts").then(({ recordTrack }) =>
-          recordTrack(supabase, req.userId, {
+        import("./music_patterns.ts").then(async ({ recordTrack, deriveTopArtists }) => {
+          await recordTrack(supabase, req.userId, {
             title: musicCtx.now_playing!.title,
             artist: musicCtx.now_playing!.artist,
             album: musicCtx.now_playing!.album,
-          })
-        ).catch(() => { /* non-critical */ });
+          });
+          // Derive top artists after recording
+          const { count } = await supabase
+            .from("music_listening_history")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", req.userId);
+          if ((count ?? 0) >= 5) {
+            await deriveTopArtists(supabase, req.userId);
+          }
+        }).catch(() => { /* non-critical */ });
       }
     }
   }
