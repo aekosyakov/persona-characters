@@ -8,6 +8,7 @@
 //   send_times: random times in 8:00-22:00 local, min 4h gap
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { DAILY_PLAN } from "./config.ts";
 
 // ── Types ──────────────────────────────────────────────
 
@@ -17,6 +18,9 @@ export interface DailyPlan {
   budget: number;
   sendTimes: Date[];
   sentCount: number;
+  contentBudget: number;
+  contentSendTimes: Date[];
+  contentSentCount: number;
 }
 
 // ── Budget Rolling ─────────────────────────────────────
@@ -42,55 +46,130 @@ export function rollBudget(
   daysSinceLastMessage: number,
   daysSincePrimaryAssigned: number,
 ): number {
-  // Onboarding: first 7 days → always 2
-  if (daysSincePrimaryAssigned >= 0 && daysSincePrimaryAssigned <= 7) {
+  const S = DAILY_PLAN.SILENCE;
+  const T = DAILY_PLAN.ENGAGEMENT_TIERS;
+
+  // Onboarding: first N days → always 2
+  if (daysSincePrimaryAssigned >= 0 && daysSincePrimaryAssigned <= DAILY_PLAN.ONBOARDING_DAYS) {
     return 2;
   }
 
   // Silence overrides
-  if (daysSinceLastMessage >= 14) {
-    // 14+ days: 1 per week (1/7 chance per day)
-    return Math.random() < 1 / 7 ? 1 : 0;
+  if (daysSinceLastMessage >= S.DORMANT_START) {
+    return Math.random() < S.DORMANT_CHANCE ? 1 : 0;
   }
-  if (daysSinceLastMessage >= 8) {
-    // 8-14 days: 1 every 3-5 days
-    return Math.random() < 1 / 4 ? 1 : 0;
+  if (daysSinceLastMessage >= S.DISENGAGED_START) {
+    return Math.random() < S.DISENGAGED_CHANCE ? 1 : 0;
   }
-  if (daysSinceLastMessage >= 4) {
-    // 4-7 days: full silence
+  if (daysSinceLastMessage >= S.FULL_SILENCE_START) {
     return 0;
   }
-  if (daysSinceLastMessage === 3) {
-    // Day 3: one check-in
+  if (daysSinceLastMessage === S.CHECK_IN_DAY) {
     return 1;
   }
 
   // Normal budget roll based on engagement
   const rand = Math.random();
 
-  if (engagementScore >= 0.7) {
-    // Engaged: 10% silent, 40% one, 50% two
-    if (rand < 0.10) return 0;
-    if (rand < 0.50) return 1;
+  if (engagementScore >= T.engaged.threshold) {
+    if (rand < T.engaged.silent) return 0;
+    if (rand < T.engaged.silent + T.engaged.one) return 1;
     return 2;
   }
-  if (engagementScore >= 0.4) {
-    // Standard: 20% silent, 45% one, 35% two
-    if (rand < 0.20) return 0;
-    if (rand < 0.65) return 1;
+  if (engagementScore >= T.standard.threshold) {
+    if (rand < T.standard.silent) return 0;
+    if (rand < T.standard.silent + T.standard.one) return 1;
     return 2;
   }
-  if (engagementScore >= 0.1) {
-    // Disengaged: 40% silent, 45% one, 15% two
-    if (rand < 0.40) return 0;
-    if (rand < 0.85) return 1;
+  if (engagementScore >= T.disengaged.threshold) {
+    if (rand < T.disengaged.silent) return 0;
+    if (rand < T.disengaged.silent + T.disengaged.one) return 1;
     return 2;
   }
 
-  // Dormant: 70% silent, 25% one, 5% two
-  if (rand < 0.70) return 0;
-  if (rand < 0.95) return 1;
+  // Dormant
+  if (rand < T.dormant.silent) return 0;
+  if (rand < T.dormant.silent + T.dormant.one) return 1;
   return 2;
+}
+
+/**
+ * Roll today's content message budget.
+ * Content = value-driven messages (playlists, fun facts, TV digests, etc.)
+ * Separate from social budget. Returns 0 or 1 (start conservative).
+ */
+export function rollContentBudget(
+  engagementScore: number,
+  daysSinceLastMessage: number,
+  hasContentIntegrations: boolean,
+): number {
+  // No content integrations → no content messages
+  if (!hasContentIntegrations) return 0;
+
+  // Silent users don't get content either
+  if (daysSinceLastMessage >= DAILY_PLAN.SILENCE.FULL_SILENCE_START) return 0;
+
+  const T = DAILY_PLAN.CONTENT_ENGAGEMENT_TIERS;
+  const rand = Math.random();
+
+  if (engagementScore >= T.engaged.threshold) {
+    return rand < T.engaged.silent ? 0 : 1;
+  }
+  if (engagementScore >= T.standard.threshold) {
+    return rand < T.standard.silent ? 0 : 1;
+  }
+  if (engagementScore >= T.disengaged.threshold) {
+    return rand < T.disengaged.silent ? 0 : 1;
+  }
+  return rand < T.dormant.silent ? 0 : 1;
+}
+
+/**
+ * Pick content send times, spaced from social send times.
+ * Content needs 2h gap from other content, 1h gap from social.
+ */
+export function pickContentSendTimes(
+  contentBudget: number,
+  timezone: string,
+  socialSendTimes: Date[],
+): Date[] {
+  if (contentBudget === 0) return [];
+
+  const now = new Date();
+  const tz = timezone || "UTC";
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const localDateStr = formatter.format(now);
+
+  const wh = DAILY_PLAN.WAKING_HOURS;
+  const windowStart = localToUtc(`${localDateStr}T${String(wh.start).padStart(2, "0")}:00:00`, tz);
+  const windowEnd = localToUtc(`${localDateStr}T${String(wh.end).padStart(2, "0")}:00:00`, tz);
+
+  const threshold = now.getTime() + 15 * 60 * 1000;
+  const effectiveStart = Math.max(windowStart.getTime(), threshold);
+  const remainingMs = windowEnd.getTime() - effectiveStart;
+
+  if (remainingMs < 60 * 60 * 1000) return []; // less than 1h left
+
+  // Try up to 20 random times, pick first that doesn't conflict with social
+  const combinedGapMs = 1 * 60 * 60 * 1000; // 1h from social
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const candidate = new Date(effectiveStart + Math.floor(Math.random() * remainingMs));
+    const candidateMs = candidate.getTime();
+
+    // Check 1h gap from all social send times
+    const tooClose = socialSendTimes.some(
+      (st) => Math.abs(candidateMs - st.getTime()) < combinedGapMs,
+    );
+    if (!tooClose) return [candidate];
+  }
+
+  // Fallback: just pick a random time (better than nothing)
+  return [new Date(effectiveStart + Math.floor(Math.random() * remainingMs))];
 }
 
 // ── Time Picking ───────────────────────────────────────
@@ -116,13 +195,14 @@ export function pickSendTimes(
   });
   const localDateStr = formatter.format(now); // YYYY-MM-DD
 
-  // Build available window: 8:00 - 22:00 local
+  // Build available window: waking hours local
   // Convert local times to UTC for storage
-  const windowStart = localToUtc(`${localDateStr}T08:00:00`, timezone);
-  const windowEnd = localToUtc(`${localDateStr}T22:00:00`, timezone);
+  const wh = DAILY_PLAN.WAKING_HOURS;
+  const windowStart = localToUtc(`${localDateStr}T${String(wh.start).padStart(2, "0")}:00:00`, timezone);
+  const windowEnd = localToUtc(`${localDateStr}T${String(wh.end).padStart(2, "0")}:00:00`, timezone);
 
   const windowMs = windowEnd.getTime() - windowStart.getTime();
-  const minGapMs = 4 * 60 * 60 * 1000; // 4 hours
+  const minGapMs = DAILY_PLAN.MIN_GAP_MS;
 
   if (budget === 1) {
     // One message: random time in full window
@@ -176,6 +256,7 @@ export async function getOrCreatePlan(
   engagementScore: number,
   daysSinceLastMessage: number,
   daysSincePrimaryAssigned: number,
+  hasContentIntegrations = false,
 ): Promise<DailyPlan | null> {
   // Get today's date in user timezone
   const tz = timezone || "UTC";
@@ -202,6 +283,9 @@ export async function getOrCreatePlan(
       budget: existing.budget,
       sendTimes: (existing.send_times as string[]).map((t) => new Date(t)),
       sentCount: existing.sent_count,
+      contentBudget: existing.content_budget ?? 0,
+      contentSendTimes: ((existing.content_send_times as string[]) ?? []).map((t) => new Date(t)),
+      contentSentCount: existing.content_sent_count ?? 0,
     };
   }
 
@@ -218,6 +302,8 @@ export async function getOrCreatePlan(
   // Create new plan using fresh score
   const budget = rollBudget(freshScore, daysSinceLastMessage, daysSincePrimaryAssigned);
   const sendTimes = pickSendTimes(budget, tz);
+  const contentBudget = rollContentBudget(freshScore, daysSinceLastMessage, hasContentIntegrations);
+  const contentSendTimes = pickContentSendTimes(contentBudget, tz, sendTimes);
 
   // INSERT with ON CONFLICT DO NOTHING (race condition safe)
   await supabase.from("daily_proactive_plan").upsert(
@@ -227,6 +313,9 @@ export async function getOrCreatePlan(
       budget,
       send_times: sendTimes.map((t) => t.toISOString()),
       sent_count: 0,
+      content_budget: contentBudget,
+      content_send_times: contentSendTimes.map((t) => t.toISOString()),
+      content_sent_count: 0,
     },
     { onConflict: "user_id,plan_date", ignoreDuplicates: true },
   );
@@ -247,6 +336,9 @@ export async function getOrCreatePlan(
     budget: created.budget,
     sendTimes: (created.send_times as string[]).map((t) => new Date(t)),
     sentCount: created.sent_count,
+    contentBudget: created.content_budget ?? 0,
+    contentSendTimes: ((created.content_send_times as string[]) ?? []).map((t) => new Date(t)),
+    contentSentCount: created.content_sent_count ?? 0,
   };
 }
 
@@ -254,21 +346,16 @@ export async function getOrCreatePlan(
  * Check if now is within 15 minutes of a planned send time
  * that hasn't been sent yet.
  */
-export function isTimeToSend(plan: DailyPlan, now: Date): boolean {
-  if (plan.sentCount >= plan.budget) return false;
+export function isTimeToSend(plan: DailyPlan, now: Date, category: "social" | "content" = "social"): boolean {
+  const budget = category === "content" ? plan.contentBudget : plan.budget;
+  const sentCount = category === "content" ? plan.contentSentCount : plan.sentCount;
+  const sendTimes = category === "content" ? plan.contentSendTimes : plan.sendTimes;
 
-  const windowMs = 15 * 60 * 1000; // 15 min window
+  if (sentCount >= budget) return false;
 
-  // Check each unsent time slot
-  for (let i = plan.sentCount; i < plan.sendTimes.length; i++) {
-    const sendTime = plan.sendTimes[i];
-    const diff = now.getTime() - sendTime.getTime();
-
-    // Time is in the past (within window) or just arrived
-    if (diff >= 0 && diff <= windowMs) return true;
-
-    // Time is slightly past the window — still send (cron might have been delayed)
-    if (diff > windowMs && diff <= 30 * 60 * 1000) return true;
+  for (let i = sentCount; i < sendTimes.length; i++) {
+    const diff = now.getTime() - sendTimes[i].getTime();
+    if (diff >= 0) return true;
   }
 
   return false;
@@ -281,18 +368,20 @@ export async function markSent(
   supabase: SupabaseClient,
   userId: string,
   planDate: string,
+  category: "social" | "content" = "social",
 ): Promise<void> {
-  // Read current, increment, write back
+  const countField = category === "content" ? "content_sent_count" : "sent_count";
+
   const { data } = await supabase
     .from("daily_proactive_plan")
-    .select("sent_count")
+    .select(countField)
     .eq("user_id", userId)
     .eq("plan_date", planDate)
     .single();
 
   await supabase
     .from("daily_proactive_plan")
-    .update({ sent_count: (data?.sent_count ?? 0) + 1 })
+    .update({ [countField]: ((data as Record<string, number>)?.[countField] ?? 0) + 1 })
     .eq("user_id", userId)
     .eq("plan_date", planDate);
 }
@@ -309,7 +398,7 @@ export async function calculateEngagementScore(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<number> {
-  const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+  const fourteenDaysAgo = new Date(Date.now() - DAILY_PLAN.ENGAGEMENT_LOOKBACK_MS).toISOString();
 
   // Count proactive messages sent in last 14 days
   const { count: proactiveSent } = await supabase
@@ -356,7 +445,7 @@ export async function calculateEngagementScore(
   if (!userMessages || userMessages.length === 0) return 0.0;
 
   // For each proactive, check if user responded within 6h
-  const sixHoursMs = 6 * 60 * 60 * 1000;
+  const sixHoursMs = DAILY_PLAN.RESPONSE_WINDOW_MS;
   let answered = 0;
 
   for (const p of proactiveDates) {

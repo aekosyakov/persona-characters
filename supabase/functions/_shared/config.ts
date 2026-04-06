@@ -1,0 +1,424 @@
+// supabase/functions/_shared/config.ts
+//
+// Centralized configuration for all edge functions.
+// EVERY tunable constant lives here. No more hunting through 15 files.
+//
+// Usage:  import { LIMITS, PRICING, PROACTIVE, ... } from "../_shared/config.ts";
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SUBSCRIPTION TIER LIMITS
+// ═══════════════════════════════════════════════════════════════════════════
+
+/** Message limits per subscription tier.
+ *  Free = TOTAL lifetime (demo mode), not per day.
+ *  Plus/Pro = per day.
+ */
+export const MESSAGE_LIMITS: Record<string, number> = {
+  free: 30,          // TOTAL lifetime (demo) — across all characters
+  plus: 50,          // per day (decoy tier)
+  unlimited: 999999, // unlimited (Pro — target tier)
+};
+
+/** Image generation limits per subscription tier.
+ *  Free = TOTAL lifetime (1 demo photo).
+ *  Plus/Pro = per day.
+ *  Model: Gemini 3 Pro @ $0.134/photo.
+ */
+export const IMAGE_LIMITS: Record<string, number> = {
+  free: 1,       // TOTAL lifetime (1 demo photo)
+  plus: 3,       // per day
+  unlimited: 10, // per day (Pro)
+};
+
+/** Character level cap per subscription tier */
+export const LEVEL_CAP: Record<string, number> = {
+  free: 50,
+  plus: 100,
+  unlimited: 100,
+};
+
+/** Memory cap per subscription tier */
+export const MEMORY_CAP: Record<string, number> = {
+  free: 15,
+  plus: 200,
+  unlimited: 200,
+};
+
+/** Max UGC characters a user can CREATE per tier */
+export const UGC_LIMITS: Record<string, number> = {
+  free: 3,
+  plus: 10,
+  unlimited: 100,
+};
+
+/** Model selection per subscription tier */
+export const MODEL_FOR_TIER: Record<string, string> = {
+  free: "claude-sonnet-4-6",
+  plus: "claude-sonnet-4-6",
+  unlimited: "claude-sonnet-4-6",
+};
+
+/** Max tokens per response, by tier */
+export const MAX_TOKENS: Record<string, number> = {
+  free: 512,
+  plus: 1024,
+  unlimited: 1024,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PRICING (shown in paywall errors)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const PRICING = {
+  plus: {
+    monthly: "$14.99/mo",
+    yearly: "$99.99/yr",
+    features: [
+      "50 messages/day",
+      "3 photos/day",
+      "Create up to 5 characters",
+      "Publish your characters",
+      "All integrations",
+    ],
+  },
+  pro: {
+    monthly: "$29.99/mo",
+    yearly: "$199.99/yr",
+    features: [
+      "Unlimited messages",
+      "10 photos/day",
+      "No watermark",
+      "Voice & calls",
+      "Create up to 20 characters",
+      "Exclusive scenes",
+    ],
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PROACTIVE MESSAGE SYSTEM
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const PROACTIVE = {
+  /** Max proactive messages per day (social + content combined). Safety cap. */
+  DAILY_LIMIT: 8,
+  /** Max proactive messages per week. Safety cap. */
+  WEEKLY_LIMIT: 56,
+  /** Minimum gap between social proactive messages for same user (ms) */
+  MIN_GAP_MS: 4 * 60 * 60 * 1000, // 4 hours
+  /** Probability of selecting secondary character instead of primary */
+  SECONDARY_CHANCE: 0.30,
+  /** Max words in a proactive message */
+  MAX_WORDS: 25,
+  /** Lookback for anti-repetition context (ms) */
+  ANTI_REPEAT_WINDOW_MS: 7 * 24 * 60 * 60 * 1000, // 7 days
+  /** Max recent scheduled messages for anti-repetition */
+  ANTI_REPEAT_LIMIT: 50,
+  /** Recent conversation messages for context */
+  RECENT_CONVERSATION_LIMIT: 5,
+  /** Intercept cooldown for secondary characters (ms) */
+  SECONDARY_INTERCEPT_COOLDOWN_MS: 3 * 24 * 60 * 60 * 1000, // 3 days
+  /** Topic intercept: minimum age (ms) */
+  TOPIC_INTERCEPT_MIN_AGE_MS: 24 * 60 * 60 * 1000, // 1 day
+  /** Topic intercept: maximum age (ms) */
+  TOPIC_INTERCEPT_MAX_AGE_MS: 7 * 24 * 60 * 60 * 1000, // 7 days
+  /** Max topic intercepts per secondary character */
+  TOPIC_INTERCEPT_LIMIT: 3,
+  /** Dedup window for same data_key (ms) */
+  DEDUP_WINDOW_MS: 72 * 60 * 60 * 1000, // 72 hours
+
+  // ── Content proactive messages ──────────────────────
+  /** Kill switch for content messages */
+  CONTENT_ENABLED: true,
+  /** Max content messages per day (separate from social budget) */
+  CONTENT_DAILY_LIMIT: 1,
+  /** Minimum gap between content messages (ms) */
+  CONTENT_MIN_GAP_MS: 2 * 60 * 60 * 1000, // 2 hours
+  /** Minimum gap between ANY proactive (social or content) (ms) */
+  COMBINED_MIN_GAP_MS: 1 * 60 * 60 * 1000, // 1 hour
+  /** Max tokens for Claude content generation */
+  CONTENT_MAX_TOKENS: 400,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DAILY PLAN (budget + timing)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const DAILY_PLAN = {
+  /** Minimum gap between send times (ms) */
+  MIN_GAP_MS: 4 * 60 * 60 * 1000, // 4 hours
+  /** Window to check if it's time to send (ms) */
+  SEND_WINDOW_MS: 15 * 60 * 1000, // 15 minutes
+  /** Late cron tolerance (ms) */
+  LATE_CRON_TOLERANCE_MS: 30 * 60 * 1000, // 30 minutes
+  /** Engagement score lookback period (ms) */
+  ENGAGEMENT_LOOKBACK_MS: 14 * 24 * 60 * 60 * 1000, // 14 days
+  /** Proactive response detection window (ms) */
+  RESPONSE_WINDOW_MS: 6 * 60 * 60 * 1000, // 6 hours
+  /** Waking hours range (local time) */
+  WAKING_HOURS: { start: 8, end: 22 },
+  /** Onboarding period (days) — always send 2 messages */
+  ONBOARDING_DAYS: 7,
+
+  /** Silence thresholds (days since last user message) */
+  SILENCE: {
+    /** Full silence: 4-7 days → 0 messages */
+    FULL_SILENCE_START: 4,
+    FULL_SILENCE_END: 7,
+    /** Check-in: exactly 3 days → 1 message */
+    CHECK_IN_DAY: 3,
+    /** Disengaged: 8-14 days → 1 every 3-5 days (1/4 chance) */
+    DISENGAGED_START: 8,
+    DISENGAGED_END: 14,
+    DISENGAGED_CHANCE: 1 / 4,
+    /** Dormant: 14+ days → 1 per week (1/7 chance) */
+    DORMANT_START: 14,
+    DORMANT_CHANCE: 1 / 7,
+  },
+
+  /** Engagement score tiers — [silent%, one%, two%] */
+  ENGAGEMENT_TIERS: {
+    engaged:    { threshold: 0.7, silent: 0.10, one: 0.40, two: 0.50 },
+    standard:   { threshold: 0.4, silent: 0.20, one: 0.45, two: 0.35 },
+    disengaged: { threshold: 0.1, silent: 0.40, one: 0.45, two: 0.15 },
+    dormant:    { threshold: 0.0, silent: 0.70, one: 0.25, two: 0.05 },
+  },
+
+  /** Content message engagement tiers — more generous since content = value */
+  CONTENT_ENGAGEMENT_TIERS: {
+    engaged:    { threshold: 0.7, silent: 0.05, one: 0.95 },
+    standard:   { threshold: 0.4, silent: 0.15, one: 0.85 },
+    disengaged: { threshold: 0.1, silent: 0.50, one: 0.50 },
+    dormant:    { threshold: 0.0, silent: 0.90, one: 0.10 },
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CHAT CORE
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const CHAT = {
+  /** Session gap threshold (ms) — gap before counting as new session */
+  SESSION_GAP_MS: 30 * 60 * 1000, // 30 minutes
+  /** Days between memory nudges per character */
+  MEMORY_NUDGE_COOLDOWN_DAYS: 3,
+  /** Number of suggestions to generate */
+  SUGGESTION_COUNT: 6,
+  /** Max suggestion length (chars) */
+  MAX_SUGGESTION_LENGTH: 60,
+  /** Memory extraction frequency (every N messages) */
+  MEMORY_EXTRACT_EVERY_N: 5,
+  /** Guidance refresh frequency (every N messages) */
+  GUIDANCE_REFRESH_EVERY_N: 5,
+  /** Max input message length */
+  MAX_MESSAGE_LENGTH: 10_000,
+  /** Conversation history to include in memory extraction */
+  MEMORY_EXTRACT_LAST_N: 10,
+  /** Ephemeral memory retention (days) */
+  EPHEMERAL_MEMORY_AGE_DAYS: 7,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PHOTO DELIVERY (deliver-photos cron)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const PHOTO_DELIVERY = {
+  /** User must be inactive this long before we deliver (ms) */
+  INACTIVITY_THRESHOLD_MS: 45 * 60 * 1000, // 45 minutes
+  /** Minimum delay after level-up before delivering (ms) */
+  MIN_DELIVERY_DELAY_MS: 60 * 60 * 1000, // 1 hour
+  /** Minimum spacing between deliveries (ms) */
+  DELIVERY_SPACING_MS: 4 * 60 * 60 * 1000, // 4 hours
+  /** Quiet hours (local time) — no deliveries */
+  QUIET_HOUR_START: 23,
+  QUIET_HOUR_END: 8,
+  /** Safety limit for deliveries per cron run */
+  MAX_DELIVERIES_PER_RUN: 50,
+  /** Probability of random message with delivery */
+  RANDOM_MESSAGE_PROBABILITY: 0.30,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// IMAGE GENERATION
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const IMAGE_GEN = {
+  /** Model for character/scene photos */
+  GEMINI_MODEL: "gemini-3-pro-image-preview",
+  /** Model for UGC avatar generation */
+  UGC_GEMINI_MODEL: "gemini-3.1-flash-image-preview",
+  /** Timeout for image generation (ms) */
+  GENERATION_TIMEOUT_MS: 45_000,
+  /** Timeout for UGC image generation (ms) */
+  UGC_GENERATION_TIMEOUT_MS: 30_000,
+  /** Max retries for image generation */
+  MAX_RETRIES: 1,
+  /** Minimum valid image size (bytes) */
+  MIN_IMAGE_BYTES: 10_000,
+  /** Portrait aspect ratio */
+  ASPECT_RATIO: "3:4",
+  /** Signed URL expiry for selfies (seconds) */
+  SIGNED_URL_EXPIRY_SEC: 3600, // 1 hour
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DISCOVERY SUGGESTIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const DISCOVERY = {
+  /** Max backoff exponent for ignore cooldown */
+  MAX_BACKOFF_EXPONENT: 3,
+  /** Base cooldown unit (ms) — doubles each ignore: 1d, 2d, 4d, 8d */
+  COOLDOWN_BASE_MS: 24 * 60 * 60 * 1000, // 1 day
+  /** Default bubble color */
+  DEFAULT_BUBBLE_COLOR: "#E8668A",
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INTEGRATION CONTEXT
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const INTEGRATIONS = {
+  /** Calendar context cache TTL (ms) */
+  CALENDAR_CACHE_TTL_MS: 15 * 60 * 1000, // 15 minutes
+  /** YouTube context cache TTL (ms) */
+  YOUTUBE_CACHE_TTL_MS: 24 * 60 * 60 * 1000, // 24 hours
+  /** User context staleness threshold (ms) */
+  CONTEXT_STALE_THRESHOLD_MS: 2 * 60 * 60 * 1000, // 2 hours
+  /** Music freshness window (ms) */
+  MUSIC_FRESHNESS_MS: 6 * 60 * 60 * 1000, // 6 hours
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SPOILER STATE MACHINE
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const SPOILER = {
+  /** Time after episode airs before auto-transition to likely_watched (ms) */
+  AUTO_TRANSITION_CUTOFF_MS: 48 * 60 * 60 * 1000, // 48 hours
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MUSIC PATTERNS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const MUSIC = {
+  /** Lookback window for mood pattern detection (ms) */
+  PATTERN_LOOKBACK_MS: 7 * 24 * 60 * 60 * 1000, // 7 days
+  /** Max tracks to analyze */
+  MAX_TRACKS: 50,
+  /** Minimum classifiable tracks required */
+  MIN_CLASSIFIABLE_TRACKS: 5,
+  /** Minimum tracks for mood pattern */
+  MIN_PATTERN_TRACKS: 4,
+  /** Reuse cooldown for pattern (ms) */
+  PATTERN_REUSE_COOLDOWN_MS: 7 * 24 * 60 * 60 * 1000, // 7 days
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MESSENGER / TELEGRAM
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const MESSENGER = {
+  /** Rate limit window (ms) */
+  RATE_LIMIT_WINDOW_MS: 60_000, // 1 minute
+  /** Max messages per rate limit window */
+  RATE_LIMIT_MAX: 10,
+  /** Standalone session timeout (ms) */
+  STANDALONE_SESSION_TIMEOUT_MS: 30 * 60 * 1000, // 30 minutes
+  /** Standalone daily message limit */
+  STANDALONE_DAILY_LIMIT: 20,
+  /** Chat timeout (ms) */
+  CHAT_TIMEOUT_MS: 25_000,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// HEALTH CHECK
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const HEALTH = {
+  /** Admin email for alerts */
+  ADMIN_EMAILS: ["macstudiotester@gmail.com"],
+  /** Number of failures before alert */
+  FAILURE_THRESHOLD: 3,
+  /** Cooldown between FCM alerts (hours) */
+  FCM_ALERT_COOLDOWN_HOURS: 4,
+  /** Hours to send detailed reports (MSK) */
+  DETAILED_REPORT_HOURS: [8, 20],
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// XP & PROGRESSION
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const XP = {
+  /** Base XP by level range */
+  BASE: { early: 5, mid: 3, late: 2 },
+  /** Level thresholds for base XP */
+  THRESHOLDS: { early: 10, mid: 25 },
+  /** Effort bonus for messages > 100 chars */
+  EFFORT_BONUS: 2,
+  /** Effort threshold (chars) */
+  EFFORT_THRESHOLD: 100,
+  /** Daily streak bonus */
+  STREAK_BONUS: 5,
+  /** Engagement milestone bonus (at message 10 and 12) */
+  ENGAGEMENT_BONUS: 3,
+  /** Engagement milestone messages */
+  ENGAGEMENT_MILESTONES: [10, 12],
+  /** XP for trigger-based interactions */
+  TRIGGER_XP: 1,
+  /** Default quest bonus XP */
+  DEFAULT_QUEST_BONUS: 5,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// COMMUNITY FEED
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const FEED = {
+  /** Default page size */
+  DEFAULT_PAGE_SIZE: 20,
+  /** Maximum page size */
+  MAX_PAGE_SIZE: 50,
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TIME OF DAY (widget, slots)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const TIME_OF_DAY = {
+  MORNING: { start: 5, end: 12 },
+  AFTERNOON: { start: 12, end: 17 },
+  EVENING: { start: 17, end: 21 },
+  // Night = everything else
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SLOT RANGES (legacy, used by message_slots.ts)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const SLOT_RANGES = {
+  morning: { start: 8, end: 10 },
+  evening: { start: 17, end: 19 },
+  night: { start: 21, end: 23 },
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// HOME FEED
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const HOME_FEED = {
+  /** Character status cache TTL range (ms) — random between min and max */
+  STATUS_CACHE_TTL_MIN_MS: 30 * 60 * 1000,  // 30 minutes
+  STATUS_CACHE_TTL_MAX_MS: 90 * 60 * 1000,  // 90 minutes
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DEFAULTS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const DEFAULTS = {
+  /** Default accent color for UGC characters */
+  UGC_ACCENT_COLOR: "#7f77dd",
+};
