@@ -617,6 +617,161 @@ export function formatCalendarForPrompt(ctx: CalendarContext): string {
 }
 
 // ────────────────────────────────────────────
+// Week preview (next 7 days)
+// ────────────────────────────────────────────
+
+export interface WeekDaySummary {
+  date: string;        // YYYY-MM-DD
+  dayName: string;     // "Monday", "Tuesday", ...
+  eventCount: number;
+  events: { title: string; time: string }[];
+  busyLevel: "free" | "light" | "moderate" | "packed";
+}
+
+export interface CalendarWeekContext {
+  days: WeekDaySummary[];
+  busiestDay: string;
+  lightestDay: string;
+  totalEvents: number;
+  userTimezone: string | null;
+}
+
+/**
+ * Fetch next 7 days of calendar events for week preview.
+ * Reuses the same token logic as getCalendarContext.
+ */
+export async function getCalendarWeekContext(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<CalendarWeekContext | null> {
+  try {
+    // 1. Get token (same logic as getCalendarContext)
+    const { data: integration } = await supabase
+      .from("user_integrations")
+      .select("google_email")
+      .eq("user_id", userId)
+      .eq("integration_type", "google_calendar")
+      .eq("enabled", true)
+      .maybeSingle();
+
+    let tokenQuery = supabase
+      .from("google_tokens")
+      .select("*")
+      .eq("user_id", userId)
+      .eq("is_active", true);
+
+    if (integration?.google_email) {
+      tokenQuery = tokenQuery.eq("google_email", integration.google_email);
+    }
+
+    const { data: tokenRows } = await tokenQuery;
+    const tokenData = (tokenRows ?? []).find((t: { scopes: string[] }) =>
+      (t.scopes ?? []).some((s: string) => s.includes("calendar")),
+    );
+
+    if (!tokenData) return null;
+
+    // 2. Refresh if needed
+    let accessToken = tokenData.access_token as string;
+    const expiresAt = new Date(tokenData.token_expires_at).getTime();
+    if (Date.now() > expiresAt - 60_000) {
+      const refreshed = await refreshGoogleToken(
+        supabase,
+        tokenData.refresh_token,
+        tokenData.id,
+        userId,
+        async () => {}, // no-op logger for week context
+      );
+      if (!refreshed) return null;
+      accessToken = refreshed;
+    }
+
+    // 3. Fetch 7 days of events
+    const now = new Date();
+    const weekStart = startOfDay(addDays(now, 1)); // tomorrow
+    const weekEnd = endOfDay(addDays(now, 7));      // 7 days out
+
+    const eventsUrl =
+      "https://www.googleapis.com/calendar/v3/calendars/primary/events?" +
+      new URLSearchParams({
+        timeMin: weekStart.toISOString(),
+        timeMax: weekEnd.toISOString(),
+        singleEvents: "true",
+        orderBy: "startTime",
+        fields: "items(summary,start,end,status)",
+        maxResults: "50",
+      });
+
+    const res = await fetch(eventsUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+
+    if (!res.ok) return null;
+
+    const { items } = await res.json();
+    const events: GoogleEvent[] = items ?? [];
+
+    // Extract timezone
+    const userTz = events.find(i => i.start?.timeZone)?.start?.timeZone ?? null;
+
+    // 4. Group by day
+    const dayMap = new Map<string, { title: string; time: string }[]>();
+    for (let d = 1; d <= 7; d++) {
+      const date = addDays(now, d);
+      const dateStr = userTz
+        ? new Intl.DateTimeFormat("en-CA", { timeZone: userTz }).format(date)
+        : date.toISOString().split("T")[0];
+      dayMap.set(dateStr, []);
+    }
+
+    for (const ev of events) {
+      if (ev.status === "cancelled") continue;
+      const startStr = ev.start?.dateTime ?? ev.start?.date ?? "";
+      const endStr = ev.end?.dateTime ?? ev.end?.date ?? "";
+      const dateKey = startStr.split("T")[0];
+      const isAllDay = !ev.start?.dateTime;
+
+      if (dayMap.has(dateKey)) {
+        dayMap.get(dateKey)!.push({
+          title: ev.summary || "Busy",
+          time: isAllDay ? "All day" : `${formatTime(startStr)}-${formatTime(endStr)}`,
+        });
+      }
+    }
+
+    // 5. Build summaries
+    const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const days: WeekDaySummary[] = [];
+    let busiestDay = "";
+    let busiestCount = -1;
+    let lightestDay = "";
+    let lightestCount = 999;
+    let totalEvents = 0;
+
+    for (const [dateStr, evts] of dayMap) {
+      const date = new Date(dateStr + "T12:00:00");
+      const dayName = userTz
+        ? new Intl.DateTimeFormat("en", { weekday: "long", timeZone: userTz }).format(date)
+        : dayNames[date.getDay()];
+
+      const count = evts.length;
+      totalEvents += count;
+
+      const busyLevel = count === 0 ? "free" : count <= 2 ? "light" : count <= 4 ? "moderate" : "packed";
+
+      days.push({ date: dateStr, dayName, eventCount: count, events: evts, busyLevel });
+
+      if (count > busiestCount) { busiestCount = count; busiestDay = dayName; }
+      if (count < lightestCount) { lightestCount = count; lightestDay = dayName; }
+    }
+
+    return { days, busiestDay, lightestDay, totalEvents, userTimezone: userTz };
+  } catch {
+    return null;
+  }
+}
+
+// ────────────────────────────────────────────
 // Date helpers
 // ────────────────────────────────────────────
 

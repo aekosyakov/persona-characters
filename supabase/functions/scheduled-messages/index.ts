@@ -913,9 +913,15 @@ Message:`;
 
         // Calendar context (may already be fetched for social)
         let calCtxForContent = null;
+        let calWeekCtx = null;
         if (integrations.some((r: { integration_type: string }) => r.integration_type === "google_calendar")) {
           try {
             calCtxForContent = await getCalendarContext(supabase, userId);
+            // Fetch week context on Sundays for week preview
+            if (localDayOfWeek === 0 && localHour >= 17) {
+              const { getCalendarWeekContext } = await import("../_shared/google_calendar.ts");
+              calWeekCtx = await getCalendarWeekContext(supabase, userId);
+            }
           } catch { /* not critical */ }
         }
 
@@ -926,6 +932,7 @@ Message:`;
           weekStr,
           musicData: musicData as Record<string, unknown> | null,
           calendarContext: calCtxForContent,
+          calendarWeek: calWeekCtx,
           tvShows: tvShowsForContent,
           twitchLive,
           twitchTopGames,

@@ -38,6 +38,13 @@ export interface ContentQueueInput {
     busyLevel: string;
   } | null;
 
+  calendarWeek: {
+    days: { dayName: string; eventCount: number; busyLevel: string }[];
+    busiestDay: string;
+    lightestDay: string;
+    totalEvents: number;
+  } | null;
+
   tvShows: {
     name: string;
     nextEpisodeDate?: string;
@@ -105,6 +112,12 @@ export function buildContentQueue(input: ContentQueueInput): ContentSignal[] {
   if (input.calendarContext) {
     const freeEvening = checkFreeEvening(input);
     if (freeEvening) signals.push(freeEvening);
+  }
+
+  // Week preview (Sunday evening)
+  if (input.calendarWeek) {
+    const weekPreview = checkWeekPreview(input);
+    if (weekPreview) signals.push(weekPreview);
   }
 
   // YouTube triggers
@@ -397,6 +410,43 @@ function checkFreeEvening(input: ContentQueueInput): ContentSignal | null {
     maxWords: 60,
     maxTokens: 300,
     requiresTrackTags: suggestion.includes("playlist"),
+  };
+}
+
+// ── Calendar Week Triggers ──────────────────────────────
+
+function checkWeekPreview(input: ContentQueueInput): ContentSignal | null {
+  const { localDayOfWeek, localHour, calendarWeek, weekStr, recentDeliveries } = input;
+
+  // Sunday, 17-21 local
+  if (localDayOfWeek !== 0 || localHour < 17 || localHour > 21) return null;
+  if (!calendarWeek || calendarWeek.totalEvents === 0) return null;
+
+  const dedupKey = `week_preview:${weekStr}`;
+  if (wasDelivered(recentDeliveries, "week_preview", dedupKey, 7)) return null;
+
+  // Build summary
+  const dayLines = calendarWeek.days
+    .filter((d) => d.eventCount > 0)
+    .map((d) => `${d.dayName}: ${d.eventCount} event${d.eventCount > 1 ? "s" : ""} (${d.busyLevel})`)
+    .join(", ");
+
+  const freeDays = calendarWeek.days.filter((d) => d.eventCount === 0).map((d) => d.dayName);
+
+  return {
+    contentType: "week_preview",
+    integrationType: "week_preview",
+    priority: 3,
+    hint: `Preview the user's upcoming week:\n${dayLines}\n` +
+      (freeDays.length > 0 ? `Free days: ${freeDays.join(", ")}.\n` : "") +
+      `Busiest: ${calendarWeek.busiestDay}. Lightest: ${calendarWeek.lightestDay}.\n` +
+      `Summarize their week briefly — busy/chill, which days to watch out for.\n` +
+      `If there are free days, suggest something fun based on their interests.\n` +
+      `Casual tone, like a friend who glanced at their calendar.`,
+    dataKey: dedupKey,
+    maxWords: 80,
+    maxTokens: 400,
+    requiresTrackTags: false,
   };
 }
 
