@@ -84,6 +84,18 @@ export async function recordTrack(
   userId: string,
   track: { title: string; artist: string; album?: string },
 ): Promise<void> {
+  // Dedup: skip if same track recorded in last 3 minutes
+  const threeMinAgo = new Date(Date.now() - 3 * 60 * 1000).toISOString();
+  const { count: recentSame } = await supabase
+    .from("music_listening_history")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("track_title", track.title)
+    .eq("artist", track.artist)
+    .gte("recorded_at", threeMinAgo);
+
+  if ((recentSame ?? 0) > 0) return;
+
   // Insert new track
   await supabase.from("music_listening_history").insert({
     user_id: userId,
@@ -108,6 +120,72 @@ export async function recordTrack(
         }
       });
   });
+
+  // Derive top_artists every 5th track (fire-and-forget)
+  const { count: totalTracks } = await supabase
+    .from("music_listening_history")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+
+  if ((totalTracks ?? 0) >= 5 && (totalTracks ?? 0) % 5 === 0) {
+    deriveTopArtists(supabase, userId).catch(() => { /* non-critical */ });
+  }
+}
+
+/**
+ * Derive top artists from listening history and update user_integrations.context_data.
+ * Called after recording a track. Only updates if history has 5+ tracks.
+ * Returns the top artists list (or null if not enough data).
+ */
+export async function deriveTopArtists(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<string[] | null> {
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+
+  const { data: history } = await supabase
+    .from("music_listening_history")
+    .select("artist")
+    .eq("user_id", userId)
+    .gte("recorded_at", thirtyDaysAgo)
+    .order("recorded_at", { ascending: false })
+    .limit(50);
+
+  if (!history || history.length < 5) return null;
+
+  // Count artist frequency
+  const counts = new Map<string, number>();
+  for (const row of history) {
+    const artist = (row as { artist: string }).artist;
+    counts.set(artist, (counts.get(artist) ?? 0) + 1);
+  }
+
+  // Sort by frequency, take top 8
+  const topArtists = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([artist]) => artist);
+
+  // Update context_data with top_artists (merge, don't overwrite)
+  const { data: existing } = await supabase
+    .from("user_integrations")
+    .select("context_data")
+    .eq("user_id", userId)
+    .in("integration_type", ["apple_music", "spotify"])
+    .limit(1)
+    .maybeSingle();
+
+  if (existing) {
+    const ctx = (existing.context_data ?? {}) as Record<string, unknown>;
+    ctx.top_artists = topArtists;
+    await supabase
+      .from("user_integrations")
+      .update({ context_data: ctx })
+      .eq("user_id", userId)
+      .in("integration_type", ["apple_music", "spotify"]);
+  }
+
+  return topArtists;
 }
 
 /**

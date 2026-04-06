@@ -603,7 +603,18 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
       "\nDo this only ONCE. Don't insist if they don't answer. Don't make it feel like a form.";
   }
 
-  // Track change trigger
+  // Track change trigger — record to listening history (fire-and-forget)
+  if (req.trigger === "track_changed" && req.triggerContext?.title && req.triggerContext?.artist) {
+    import("./music_patterns.ts").then(({ recordTrack }) =>
+      recordTrack(supabase, req.userId, {
+        title: req.triggerContext!.title,
+        artist: req.triggerContext!.artist,
+        album: req.triggerContext!.album,
+      })
+    ).catch(() => { /* non-critical */ });
+  }
+
+  // Track change trigger — system prompt
   if (req.trigger === "track_changed" && req.triggerContext) {
     const album = req.triggerContext.album ? ` (album: ${req.triggerContext.album})` : "";
     systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${req.triggerContext.title}" by ${req.triggerContext.artist}${album}.
@@ -889,7 +900,7 @@ async function postProcess(
     authHeader,
   } = prepared;
 
-  const _levelFor = (f: string) =>
+  const levelFor = (f: string) =>
     featureLevels?.find((r) => r.feature === f)?.unlock_level ?? 999;
 
   // --- Resolve track tags ---
