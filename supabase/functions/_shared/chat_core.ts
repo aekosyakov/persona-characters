@@ -6,11 +6,22 @@ import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-
 import { buildAmbientContext } from "./ambient_context.ts";
 import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
-import { extractSelfieTag, stripSelfieTag } from "./selfie_tags.ts";
-import { generateCharacterImage, uploadGeneratedSelfie } from "./image_gen.ts";
+import { extractSelfieTag as _extractSelfieTag, extractAnyPhotoTag, stripSelfieTag } from "./selfie_tags.ts";
+import { generateCharacterImage, generateSceneImage, uploadGeneratedSelfie } from "./image_gen.ts";
 import { getDiscoverySuggestions, detectDiscoveryTap, type DiscoverySuggestion, type CtaCard } from "./discovery_suggestions.ts";
 import { resolveVoiceType, buildVoiceIntegrationPrompt } from "./voice_guides.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
+import {
+  MESSAGE_LIMITS as _MSG_LIMITS,
+  IMAGE_LIMITS as _IMG_LIMITS,
+  LEVEL_CAP as _LEVEL_CAP,
+  MEMORY_CAP as _MEMORY_CAP,
+  MODEL_FOR_TIER as _MODEL_FOR_TIER,
+  MAX_TOKENS,
+  CHAT,
+  PRICING,
+  XP as _XP,
+} from "./config.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -20,49 +31,16 @@ const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 // Constants
 // ---------------------------------------------------------------------------
 
-/** Message limits per subscription tier */
-export const MESSAGE_LIMITS: Record<string, number> = {
-  free: 30,
-  plus: 100,
-  unlimited: 999999,
-};
+// Re-export from config so consumers importing from chat_core still work
+export const MESSAGE_LIMITS = _MSG_LIMITS;
+export const IMAGE_LIMITS = _IMG_LIMITS;
+const MODEL_FOR_TIER = _MODEL_FOR_TIER;
+const LEVEL_CAP = _LEVEL_CAP;
+const MEMORY_CAP = _MEMORY_CAP;
 
-/** Daily image generation limits per subscription tier */
-export const IMAGE_LIMITS: Record<string, number> = {
-  free: 3,
-  plus: 10,
-  unlimited: 20,
-};
-
-/** Model selection per subscription tier */
-const MODEL_FOR_TIER: Record<string, string> = {
-  free: "claude-sonnet-4-6",
-  plus: "claude-sonnet-4-6",
-  unlimited: "claude-sonnet-4-6",
-};
-
-/** Level cap per subscription tier */
-const LEVEL_CAP: Record<string, number> = {
-  free: 50,
-  plus: 100,
-  unlimited: 100,
-};
-
-/** Max active characters for free users */
-const FREE_CHARACTER_LIMIT = 3;
-
-/** Memory cap per subscription tier */
-const MEMORY_CAP: Record<string, number> = {
-  free: 15,
-  plus: 200,
-  unlimited: 200,
-};
-
-/** Minimum days between memory nudges per character */
-const MEMORY_NUDGE_COOLDOWN_DAYS = 3;
-
-/** Session gap threshold in milliseconds (30 minutes) */
-const SESSION_GAP_MS = 30 * 60 * 1000;
+// Derived from config
+const MEMORY_NUDGE_COOLDOWN_DAYS = CHAT.MEMORY_NUDGE_COOLDOWN_DAYS;
+const SESSION_GAP_MS = CHAT.SESSION_GAP_MS;
 
 /** Universal response style rules -- same for every character */
 const RESPONSE_STYLE_RULES = `## How You Respond — CRITICAL RULES
@@ -255,12 +233,21 @@ interface PreparedChat {
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   const supabase = createServiceClient();
 
+  // DB logging helper for prepareChat
+  const _pLog = async (msg: string, data?: Record<string, unknown>) => {
+    try { await supabase.from("debug_log").insert({ tag: "prepareChat", message: msg, data: data ?? null }); } catch { /* ignore */ }
+  };
+
+  await _pLog("START", { userId: req.userId?.slice(0,8), charId: req.characterId, convId: req.conversationId?.slice(0,8) });
+
   // --- Load user profile ---
-  const { data: profile } = await supabase
+  const { data: profile, error: profileErr } = await supabase
     .from("profiles")
     .select("subscription_tier, display_name, city, city_asked")
     .eq("id", req.userId)
     .single();
+
+  await _pLog("profile_loaded", { tier: profile?.subscription_tier, err: profileErr?.message });
 
   const tier = profile?.subscription_tier ?? "free";
   const displayName = profile?.display_name ?? null;
@@ -290,20 +277,47 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   );
 
   // --- Load image generation quota ---
-  const imageLimit = IMAGE_LIMITS[tier] ?? 3;
+  const imageLimit = IMAGE_LIMITS[tier] ?? 1;
   let imageQuotaRemaining = imageLimit;
 
-  // Check for active booster first
-  const { data: activeBooster } = await supabase
+  // Free tier: 1 photo TOTAL (demo), check if already used
+  if (tier === "free") {
+    const { data: demoProfile } = await supabase
+      .from("profiles")
+      .select("demo_photo_sent")
+      .eq("id", req.userId)
+      .single();
+
+    imageQuotaRemaining = demoProfile?.demo_photo_sent ? 0 : 1;
+  }
+
+  // Check for active boosters: time-based (unlimited) or count-based (packs)
+  const { data: timeBooster } = await supabase
     .from("image_boosters")
     .select("id")
     .eq("user_id", req.userId)
     .gt("expires_at", new Date().toISOString())
+    .is("remaining_count", null)
     .limit(1)
     .maybeSingle();
 
-  if (activeBooster) {
-    imageQuotaRemaining = 999; // unlimited during booster
+  const { data: countBooster } = await supabase
+    .from("image_boosters")
+    .select("id, remaining_count")
+    .eq("user_id", req.userId)
+    .gt("remaining_count", 0)
+    .limit(1)
+    .maybeSingle();
+
+  if (timeBooster) {
+    imageQuotaRemaining = 999; // unlimited during time-based booster
+  } else if (countBooster) {
+    // Pack photos + daily limit
+    const { data: usageCount } = await supabase.rpc("get_daily_image_usage", {
+      p_user_id: req.userId,
+    });
+    const dailyRemaining = Math.max(0, imageLimit - (usageCount ?? 0));
+    imageQuotaRemaining = dailyRemaining + (countBooster.remaining_count ?? 0);
   } else {
     const { data: usageCount } = await supabase.rpc("get_daily_image_usage", {
       p_user_id: req.userId,
@@ -315,6 +329,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   let conversationId = req.conversationId;
   let characterId = req.characterId;
   let isNewConversation = false;
+  let currentMessageCount = 0; // track for demo photo trigger
 
   if (conversationId) {
     const { data: conv, error: convError } = await supabase
@@ -328,54 +343,65 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
       throw new ChatCoreError(404, { error: "Conversation not found" });
     }
     characterId = conv.character_id;
+    currentMessageCount = conv.message_count ?? 0;
   } else if (!characterId) {
     throw new ChatCoreError(400, { error: "Either conversation_id or character_id is required" });
   }
 
-  // --- Character limit enforcement for free users ---
+  // Free users can chat with ANY character from catalog.
+  // UGC creation limits are enforced in generate-character endpoint, not here.
+
+  // --- Claim message slot (free = lifetime total, paid = daily) ---
   if (tier === "free") {
-    const { data: existingRel } = await supabase
-      .from("relationship_levels")
-      .select("id")
-      .eq("user_id", req.userId)
-      .eq("character_id", characterId)
-      .maybeSingle();
-
-    if (!existingRel) {
-      const { count } = await supabase
-        .from("relationship_levels")
-        .select("character_id", { count: "exact", head: true })
-        .eq("user_id", req.userId);
-
-      if ((count ?? 0) >= FREE_CHARACTER_LIMIT) {
-        throw new ChatCoreError(403, {
-          error: "character_limit",
-          limit: FREE_CHARACTER_LIMIT,
-          tier,
-        });
-      }
-    }
-  }
-
-  // --- Claim daily message slot ---
-  const { data: claimed, error: claimError } = await supabase.rpc(
-    "claim_daily_message",
-    { p_user_id: req.userId, p_limit: dailyLimit }
-  );
-
-  if (claimError || !claimed) {
-    throw new ChatCoreError(429, {
-      error: "Daily message limit reached",
-      limit: dailyLimit,
-      tier,
+    // Demo mode: 30 messages TOTAL, not per day
+    const { data: canSend, error: freeErr } = await supabase.rpc("check_free_message_limit", {
+      p_user_id: req.userId,
+      p_limit: MESSAGE_LIMITS.free,
     });
+
+    await _pLog("free_check", { canSend, err: freeErr?.message, limit: MESSAGE_LIMITS.free });
+
+    if (freeErr) {
+      console.error("[prepareChat] check_free_message_limit RPC failed:", freeErr);
+    }
+
+    if (canSend === false) {
+      throw new ChatCoreError(403, {
+        error: "demo_limit",
+        type: "messages",
+        total_sent: MESSAGE_LIMITS.free,
+        paywall: {
+          plus_price: PRICING.plus.monthly,
+          pro_price: PRICING.pro.monthly,
+          plus_features: PRICING.plus.features,
+          pro_features: PRICING.pro.features,
+        },
+      });
+    }
+  } else {
+    // Plus/Pro: daily message limit
+    await _pLog("paid_claim", { tier, dailyLimit });
+    const { data: claimed, error: claimError } = await supabase.rpc(
+      "claim_daily_message",
+      { p_user_id: req.userId, p_limit: dailyLimit }
+    );
+
+    await _pLog("paid_claim_result", { claimed, err: claimError?.message });
+
+    if (claimError || !claimed) {
+      throw new ChatCoreError(429, {
+        error: "Daily message limit reached",
+        limit: dailyLimit,
+        tier,
+      });
+    }
   }
 
   // --- Load feature unlock levels ---
   const { data: featureLevels } = await supabase
     .from("feature_unlock_levels")
     .select("feature, unlock_level");
-  const levelFor = (f: string) =>
+  const _levelFor = (f: string) =>
     featureLevels?.find((r: { feature: string; unlock_level: number }) => r.feature === f)?.unlock_level ?? 999;
 
   // --- Find or create conversation ---
@@ -580,20 +606,69 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // Track change trigger
   if (req.trigger === "track_changed" && req.triggerContext) {
     const album = req.triggerContext.album ? ` (album: ${req.triggerContext.album})` : "";
-    systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${req.triggerContext.title}" by ${req.triggerContext.artist}${album}. Briefly acknowledge the new song in 1-2 sentences. Be natural, vary your reactions — sometimes excited, sometimes curious, sometimes chill. Keep it SHORT. Do NOT ask follow-up questions every time.]`;
+    systemPrompt += `\n\n[TRACK CHANGE: The user just switched to "${req.triggerContext.title}" by ${req.triggerContext.artist}${album}.
+
+REACT in ONE of these ways (rotate — check the conversation history for previous [Now playing:] messages and NEVER repeat the same reaction type twice in a row):
+
+1. **Fun fact** — Share a specific, surprising fact about this artist or song. Recording trivia, a wild backstory, a connection to another artist, an obscure detail. Frame it as something YOU know. 1-3 sentences.
+2. **Vibe comment** — React to the mood/energy, not the song title. What does it make you feel, what does it remind you of, what moment does it fit? 1 sentence.
+3. **Skip** — Say nothing about the track. Just continue the conversation naturally as if no song changed. Use this if there have been 2+ track reactions recently.
+4. **Personal connection** — Connect the song to something about YOU (your day, a memory, a place). 1 sentence.
+5. **Hot take** — A bold opinion about the song, artist, album, or genre. Can be positive or negative. 1 sentence.
+
+RULES:
+- NEVER just say "great song!" or "love this one!" — that's boring.
+- Fun facts must be SPECIFIC (not "Hendrix was influential" — instead "Hendrix recorded this in one take while the tape was running backwards").
+- If you don't know a fact, pick a different reaction type. Do NOT make up facts.
+- Keep it SHORT. Max 2 sentences unless it's a genuinely interesting fun fact.
+- Do NOT ask follow-up questions every time.]`;
   }
+
+  // Check last photo generation time for outfit continuity logic
+  let lastPhotoMinutesAgo: number | null = null;
+  if (req.platform === "app") {
+    try {
+      const { data: lastPhoto } = await supabase
+        .from("photo_generation_log")
+        .select("created_at")
+        .eq("user_id", req.userId)
+        .eq("character_id", characterId)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (lastPhoto?.created_at) {
+        lastPhotoMinutesAgo = Math.floor((Date.now() - new Date(lastPhoto.created_at).getTime()) / 60000);
+      }
+    } catch { /* non-critical */ }
+  }
+
+  const outfitHint = lastPhotoMinutesAgo !== null && lastPhotoMinutesAgo < 30
+    ? "You JUST sent a photo recently — keep the same outfit/look you described last time."
+    : "Wear something DIFFERENT from your usual look — vary your style! Different outfit, different vibe.";
 
   // Selfie generation instruction -- only for app platform
   if (req.platform === "app") {
     if (req.suppressSelfie) {
       // Image generation already in progress — don't inject selfie instruction
+    } else if (tier === "free" && imageQuotaRemaining > 0 && currentMessageCount >= 4 && currentMessageCount <= 8) {
+      // Demo mode: auto-trigger ONE impressive photo at ~message 5
+      systemPrompt += `\n\n## DEMO PHOTO — SEND NOW
+This is a free user on message ${currentMessageCount}. Send them ONE incredible photo to show what you can do.
+Pick the most visually stunning option:
+{{selfie: vivid, cinematic scene — you looking amazing, describe your specific outfit and setting in detail}}
+OR
+{{photo: pet | your pet doing something adorable and irresistible}}
+OR
+{{photo: atmosphere | breathtaking view from your window}}
+
+This is their ONLY free photo — make it unforgettable. Include the tag in your response.`;
     } else if (imageQuotaRemaining > 0) {
       systemPrompt += `\n\n## Photos
 
 You can send photos when the user asks. Choose the RIGHT type based on what they want:
 
 **If user asks for a selfie / photo of YOU:**
-{{selfie: description of you in a scene, third person}}
+{{selfie: detailed third-person description — MUST include specific outfit/clothing AND scene/setting}}
 
 **If user asks to see your pet / animal:**
 {{photo: pet | description of the pet doing something, no humans}}
@@ -607,14 +682,21 @@ You can send photos when the user asks. Choose the RIGHT type based on what they
 **If user asks about a view / scenery / atmosphere:**
 {{photo: atmosphere | description of the scene, no people}}
 
-Rules:
+Selfie outfit rules:
+- ${outfitHint}
+- ALWAYS describe what you're wearing in the {{selfie:}} tag — specific clothes, colors, accessories
+- Examples: "wearing a cropped leather jacket over a vintage band tee and ripped jeans", "in a cozy oversized knit sweater with messy bun", "dressed in a sleek black turtleneck at a dimly lit bar"
+- NEVER just say "casual outfit" or "usual clothes" — be specific and vivid
+
+General rules:
 - ONLY include a photo tag when the user EXPLICITLY asks for a photo/selfie/picture/view
 - NEVER send a photo when the user is reacting to or complimenting a PREVIOUS photo. Just respond naturally.
 - NEVER send a photo when the user asks a question about a previous photo. Just answer.
 - Maximum 1 photo per response
 - Descriptions: vivid, 1-2 sentences, third person
 - Match the scene to conversation context
-- NEVER mention tag formats to the user`;
+- NEVER mention tag formats to the user
+- ALWAYS write a short conversational message BEFORE the photo tag — never send ONLY a tag with no text`;
     } else {
       systemPrompt += `\n\n## Selfies
 
@@ -716,7 +798,7 @@ The user has used all their daily photo generations. If they ask for a selfie or
   }
 
   const model = MODEL_FOR_TIER[tier] ?? "claude-haiku-4-5-20251001";
-  const maxTokens = tier === "free" ? 512 : 1024;
+  const maxTokens = MAX_TOKENS[tier] ?? MAX_TOKENS.free;
 
   // Get current conversation message_count + last_message_at for XP calculations
   const { data: convData } = await supabase
@@ -774,6 +856,14 @@ async function postProcess(
   fullAssistantMessage: string,
   tokensUsed: number,
 ): Promise<ChatCoreResponse> {
+  const _dbLog = async (tag: string, msg: string, data?: Record<string, unknown>) => {
+    try {
+      await prepared.supabase.from("debug_log").insert({ tag, message: msg, data: data ?? null });
+    } catch { /* never fail on logging */ }
+  };
+
+  await _dbLog("postProcess", "START", { char: prepared.characterId, user: prepared.userId.slice(0,8), tier: prepared.tier, msgLen: fullAssistantMessage.length });
+
   const {
     supabase,
     userId,
@@ -799,10 +889,11 @@ async function postProcess(
     authHeader,
   } = prepared;
 
-  const levelFor = (f: string) =>
+  const _levelFor = (f: string) =>
     featureLevels?.find((r) => r.feature === f)?.unlock_level ?? 999;
 
   // --- Resolve track tags ---
+  await _dbLog("postProcess", "track_tags");
   const isAppPlatform = platform === "app";
 
   if (isAppPlatform) {
@@ -816,6 +907,7 @@ async function postProcess(
   }
 
   // --- Handle photo/selfie tags ---
+  await _dbLog("postProcess", "photo_tags");
   let imageGenerating = false;
   let imagePromise: Promise<{ imageUrl: string; generationId: string } | null> | null = null;
   let imageQuotaRemaining = prepared.imageQuotaRemaining;
@@ -823,8 +915,9 @@ async function postProcess(
 
   if (platform === "app") {
     // Try {{photo: type | desc}} first, then {{selfie: desc}}
-    const { extractAnyPhotoTag } = await import("./selfie_tags.ts");
     const photoTag = extractAnyPhotoTag(fullAssistantMessage);
+
+    await _dbLog("PHOTO", `tag found: ${!!photoTag}, type: ${photoTag?.type ?? 'none'}, quotaRemaining: ${imageQuotaRemaining}, tier: ${tier}, char: ${characterId}`);
 
     if (photoTag) {
       // Strip the tag from the displayed text
@@ -832,14 +925,35 @@ async function postProcess(
 
       // Try to claim an image generation slot
       if (imageQuotaRemaining > 0) {
-        const { data: imageClaimed } = await supabase.rpc("claim_daily_image", {
+        const { data: imageClaimed, error: claimErr } = await supabase.rpc("claim_daily_image", {
           p_user_id: userId,
           p_limit: imageQuotaLimit,
         });
 
+        await _dbLog("PHOTO", `claim result: claimed=${imageClaimed}, error=${claimErr?.message ?? 'none'}`);
+
         if (imageClaimed) {
           imageGenerating = true;
           imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
+
+          // Mark demo photo as sent for free users
+          if (tier === "free") {
+            supabase.from("profiles")
+              .update({ demo_photo_sent: true })
+              .eq("id", userId)
+              .then(() => {}).catch(() => {});
+          }
+
+          // Log photo generation for analytics
+          supabase.from("photo_generation_log").insert({
+            user_id: userId,
+            character_id: characterId,
+            photo_type: photoTag.type,
+            trigger: tier === "free" ? "demo" : "user_request",
+            tier,
+            quota_remaining: imageQuotaRemaining,
+            conversation_id: conversationId,
+          }).then(() => {}).catch(() => {});
 
           // Route to correct generator based on photo type
           const generationId = crypto.randomUUID();
@@ -847,22 +961,23 @@ async function postProcess(
             try {
               let imageBytes: Uint8Array | null = null;
 
+              await _dbLog("PHOTO", `generating ${photoTag.type} for ${characterId}, desc: "${photoTag.description.slice(0, 60)}"`);
+
               if (photoTag.type === "selfie") {
-                // Character in frame — use reference image
                 imageBytes = await generateCharacterImage(
                   characterId,
                   photoTag.description,
                   prepared.visualIdentity,
                 );
               } else {
-                // Scene only — no character reference
-                const { generateSceneImage } = await import("./image_gen.ts");
                 imageBytes = await generateSceneImage(
                   photoTag.description,
                   photoTag.type,
                   characterId,
                 );
               }
+
+              await _dbLog("PHOTO", `generation result: ${imageBytes ? `${imageBytes.length} bytes` : 'NULL (failed)'}`);
 
               if (!imageBytes) return null;
 
@@ -871,9 +986,11 @@ async function postProcess(
                 userId,
                 characterId,
               );
+
+              await _dbLog("PHOTO", `upload result: ${uploadResult ? 'OK' : 'FAILED'}`);
+
               if (!uploadResult) return null;
 
-              // Save image message to database
               await supabase.from("messages").insert({
                 conversation_id: conversationId,
                 role: "assistant",
@@ -885,21 +1002,34 @@ async function postProcess(
                   image_url: uploadResult.signedUrl,
                   storage_path: uploadResult.storagePath,
                   generation_id: generationId,
+                  share_data: {
+                    character_id: characterId,
+                    tagline: "sent me this today",
+                    cta: "Create your own AI friend",
+                    app_url: "https://persona.ai",
+                  },
+                  watermark: tier === "free",
                 },
               });
 
+              await _dbLog("PHOTO", `complete: ${uploadResult.signedUrl.slice(0, 60)}`);
               return { imageUrl: uploadResult.signedUrl, generationId };
             } catch (err) {
-              console.error("Image generation pipeline failed:", err);
+              console.error("[PHOTO] PIPELINE CRASHED:", err);
               return null;
             }
           })();
         }
+      } else {
+        await _dbLog("PHOTO", `quota exhausted — tag stripped, sending text only`);
       }
     }
   }
 
+  await _dbLog("postProcess", "after_photo_section");
+
   // --- Extract reply suggestions ---
+  await _dbLog("postProcess", "suggestions");
   let suggestions: string[] = [];
   const sugIdx = fullAssistantMessage.indexOf("<<SUGGESTIONS>>");
   if (sugIdx !== -1) {
@@ -918,6 +1048,7 @@ async function postProcess(
   }
 
   // --- Discovery suggestions (integration onboarding bubbles) ---
+  await _dbLog("postProcess", "discovery");
   let discoverySuggestions: DiscoverySuggestion[] = [];
   let ctaCard: CtaCard | null = null;
   if (isAppPlatform && content && !trigger) {
@@ -936,6 +1067,7 @@ async function postProcess(
   }
 
   // --- City extraction from LLM response ---
+  await _dbLog("postProcess", "city_extraction");
   let cityExtracted: string | null = null;
   const cityMatch = fullAssistantMessage.match(/\[CITY:([^\]]+)\]/);
   if (cityMatch) {
@@ -953,6 +1085,7 @@ async function postProcess(
   }
 
   // --- Spoiler state transitions (user confirms/denies watching) ---
+  await _dbLog("postProcess", "spoiler_state");
   // Check if user's message confirms watching a show that's in likely_watched state
   if (content && !trigger) {
     try {
@@ -980,6 +1113,7 @@ async function postProcess(
   }
 
   // --- Spoiler check (detect if character asked about a TV show) ---
+  await _dbLog("postProcess", "spoiler_check");
   let spoilerCheck: { show: string; state: string } | null = null;
   if (isAppPlatform) {
     try {
@@ -1007,6 +1141,7 @@ async function postProcess(
   }
 
   // --- Save messages ---
+  await _dbLog("postProcess", "save_messages");
   // Include platform column for analytics (defaults to 'app' in DB)
   const platformCol = platform !== "app" ? { platform } : {};
 
@@ -1021,14 +1156,18 @@ async function postProcess(
     });
   }
 
-  await supabase.from("messages").insert({
-    conversation_id: conversationId,
-    role: "assistant",
-    content: fullAssistantMessage,
-    tokens_used: tokensUsed,
-    metadata: trigger ? { type: "trigger", trigger } : null,
-    ...platformCol,
-  });
+  // Don't save empty assistant message when photo tag was stripped
+  // (the photo message is saved separately inside imagePromise)
+  if (fullAssistantMessage.trim().length > 0) {
+    await supabase.from("messages").insert({
+      conversation_id: conversationId,
+      role: "assistant",
+      content: fullAssistantMessage,
+      tokens_used: tokensUsed,
+      metadata: trigger ? { type: "trigger", trigger } : null,
+      ...platformCol,
+    });
+  }
 
   // --- Update conversation metadata ---
   const now = new Date();
@@ -1360,6 +1499,8 @@ async function postProcess(
     .eq("id", userId)
     .then(() => {})
     .catch((err: Error) => console.error("last_active_at update failed:", err));
+
+  await _dbLog("postProcess", "DONE", { char: characterId, imgGen: imageGenerating, level: newLevel, xp: newXp });
 
   return {
     conversationId,

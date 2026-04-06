@@ -64,7 +64,7 @@ deploy_one() {
   # ── 1. Deno lint ──
   if command -v "$DENO" &>/dev/null; then
     echo -e "${YELLOW}→ Lint...${NC}"
-    if ! "$DENO" lint --no-lock "$fn_path" 2>&1 | head -20; then
+    if ! "$DENO" lint "$fn_path" 2>&1 | head -20; then
       echo -e "${RED}✗ Lint failed for $fn${NC}"
       read -p "Deploy anyway? [y/N] " -n 1 -r
       echo
@@ -76,7 +76,7 @@ deploy_one() {
     # ── 2. Type check (warnings only) ──
     echo -e "${YELLOW}→ Type check...${NC}"
     local tc_output
-    tc_output=$("$DENO" check --no-lock "$fn_path" 2>&1 || true)
+    tc_output=$("$DENO" check "$fn_path" 2>&1 || true)
     local tc_errors=$(echo "$tc_output" | grep -c "ERROR" || true)
     if [[ $tc_errors -gt 0 ]]; then
       echo -e "${YELLOW}⚠ $tc_errors type warnings (most are supabase-js generics, not blocking)${NC}"
