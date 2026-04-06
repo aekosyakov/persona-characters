@@ -1107,14 +1107,30 @@ async function postProcess(
     cityExtracted = cityMatch[1].trim();
     fullAssistantMessage = fullAssistantMessage.replace(/\s*\[CITY:[^\]]+\]/, "").trim();
 
-    // Fire-and-forget: update profile with city
-    // TODO: geocode city to lat/lon for weather. For now, store name only.
-    supabase
-      .from("profiles")
-      .update({ city: cityExtracted, city_asked: true })
-      .eq("id", userId)
-      .then(() => {})
-      .catch(() => {});
+    // Fire-and-forget: geocode city → lat/lon, then update profile
+    (async () => {
+      try {
+        const geoRes = await fetch(
+          `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(cityExtracted!)}&format=json&limit=1`,
+          { headers: { "User-Agent": "PersonaAI/1.0 (persona-characters)" } },
+        );
+        const geoData = await geoRes.json();
+        const lat = geoData?.[0]?.lat ? parseFloat(geoData[0].lat) : null;
+        const lon = geoData?.[0]?.lon ? parseFloat(geoData[0].lon) : null;
+        // Use Nominatim's display_name for cleaner city (e.g. "Utrecht" instead of "Utrect")
+        const cleanCity = geoData?.[0]?.display_name?.split(",")?.[0]?.trim() || cityExtracted;
+        await supabase
+          .from("profiles")
+          .update({ city: cleanCity, city_lat: lat, city_lon: lon, city_asked: true })
+          .eq("id", userId);
+      } catch {
+        // Geocoding failed — store city name only
+        await supabase
+          .from("profiles")
+          .update({ city: cityExtracted, city_asked: true })
+          .eq("id", userId);
+      }
+    })();
   }
 
   // --- Spoiler state transitions (user confirms/denies watching) ---
