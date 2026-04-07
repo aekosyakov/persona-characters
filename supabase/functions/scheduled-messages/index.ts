@@ -960,6 +960,18 @@ Message:`;
           } catch { /* not critical */ }
         }
 
+        // Music listening history (for recap fallback)
+        let musicHistory = null;
+        try {
+          const { data: mh } = await supabase
+            .from("music_listening_history")
+            .select("track_title, artist, recorded_at")
+            .eq("user_id", userId)
+            .order("recorded_at", { ascending: false })
+            .limit(20);
+          if (mh && mh.length >= 3) musicHistory = mh;
+        } catch { /* not critical */ }
+
         // Nearby concerts (Ticketmaster)
         let nearbyConcerts = null;
         try {
@@ -982,6 +994,7 @@ Message:`;
           steamGames,
           youtubeTopics,
           nearbyConcerts,
+          musicHistory,
           recentDeliveries: (recentDeliveries ?? []) as { content_type: string; dedup_key: string; delivered_at: string }[],
         });
 

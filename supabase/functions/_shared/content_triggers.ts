@@ -76,6 +76,13 @@ export interface ContentQueueInput {
     city: string;
   }[] | null;
 
+  // Music listening history (for recap/pattern fallbacks)
+  musicHistory: {
+    track_title: string;
+    artist: string;
+    recorded_at: string;
+  }[] | null;
+
   // Already delivered content (for dedup)
   recentDeliveries: {
     content_type: string;
@@ -129,6 +136,12 @@ export function buildContentQueue(input: ContentQueueInput): ContentSignal[] {
   if (input.nearbyConcerts && input.nearbyConcerts.length > 0) {
     const concert = checkConcertAlert(input);
     if (concert) signals.push(concert);
+  }
+
+  // Fallback: music recap (always works if history exists)
+  if (input.musicHistory && input.musicHistory.length >= 3) {
+    const recap = checkMusicRecap(input);
+    if (recap) signals.push(recap);
   }
 
   // YouTube triggers
@@ -463,6 +476,46 @@ function checkConcertAlert(input: ContentQueueInput): ContentSignal | null {
     dataKey: concertKey,
     maxWords: 80,
     maxTokens: 400,
+    requiresTrackTags: false,
+  };
+}
+
+// ── Music Recap (daily fallback) ──────────────────────
+
+function checkMusicRecap(input: ContentQueueInput): ContentSignal | null {
+  const { musicHistory, localDateStr, recentDeliveries } = input;
+  if (!musicHistory || musicHistory.length < 3) return null;
+
+  // Max 1 recap per 2 days
+  if (countDelivered(recentDeliveries, "music_recap", 2) >= 1) return null;
+
+  // Unique artists from recent history
+  const artists = [...new Set(musicHistory.map((t) => t.artist))];
+  const tracks = musicHistory.slice(0, 6);
+
+  // Find repeat listens (same artist 2+ times)
+  const artistCounts = new Map<string, number>();
+  for (const t of musicHistory) {
+    artistCounts.set(t.artist, (artistCounts.get(t.artist) ?? 0) + 1);
+  }
+  const repeats = [...artistCounts.entries()].filter(([, c]) => c >= 2).map(([a]) => a);
+
+  const trackList = tracks.map((t) => `"${t.track_title}" — ${t.artist}`).join("\n");
+
+  return {
+    contentType: "music_recap",
+    integrationType: "music_recap",
+    priority: 4,
+    hint: `Here's what the user has been listening to recently:\n${trackList}\n\n` +
+      `${artists.length} different artists.` +
+      (repeats.length > 0 ? ` Repeat artists: ${repeats.join(", ")}.` : "") +
+      `\n\nShare an observation about their recent listening — a pattern, a mood shift,` +
+      ` a contrast, or something that caught your attention.` +
+      `\nDon't list the songs back. React to the VIBE.` +
+      `\nBrief, personal, like you've been paying attention.`,
+    dataKey: `music_recap:${localDateStr}`,
+    maxWords: 60,
+    maxTokens: 300,
     requiresTrackTags: false,
   };
 }
