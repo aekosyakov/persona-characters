@@ -201,7 +201,9 @@ BASE FIELDS (always include):
   "take": "1 sentence. casual, punchy, in character.",
   "cards": [{"emoji": "one emoji", "title": "2-4 words", "body": "2 lines separated by \\n, max 25 words each"}],
   "whisper": "1 sentence. ends with ?",
-  "stats": [{"value": "number or 1 word", "label": "max 2 words"}]
+  "stats": [{"value": "number or 1 word", "label": "max 2 words"}],
+  "chat_hook": {"question": "a provocative question about the data that invites discussion", "options": ["option1", "option2", "option3"]},
+  "cta_text": "contextual call-to-action for the chat button, e.g. 'расскажи мне про свой ночной плейлист'"
 }
 
 ${getTypeSpecificSchema(integrationType)}
@@ -210,6 +212,8 @@ HARD LIMITS:
 - Exactly 2 cards. Card body: 2 lines, max 25 words each.
 - Stats: exactly 3. Label max 2 words.
 - Take: 1 sentence. Whisper: 1 sentence.
+- chat_hook.question: provocative, personal, about a contrast or choice you noticed. 2-3 short options.
+- cta_text: specific to what you found interesting, not generic. Max 6 words.
 - All text in ${language}. Casual, lowercase.
 - ${mode === "flirt" ? "Subtle romantic undertone." : ""}
 - Cards about WHO the user is, not WHAT the data says.
@@ -217,7 +221,7 @@ HARD LIMITS:
 
 BANNED: "я могу ошибаться", "у меня есть теория", "у меня ощущение", "похоже ты из тех"
 
-TONE — vary across take/cards/whisper: teasing, conspiratorial, direct, playful, tender`.trim();
+TONE — vary across take/cards/whisper/chat_hook: teasing, conspiratorial, direct, playful, tender`.trim();
 }
 
 // ── Main Handler ───────────────────────────────────────
@@ -338,7 +342,7 @@ Deno.serve(async (req: Request) => {
       },
       body: JSON.stringify({
         model: "claude-sonnet-4-6",
-        max_tokens: 800,
+        max_tokens: 1200,
         messages: [{ role: "user", content: prompt }],
       }),
     });
