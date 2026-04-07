@@ -457,7 +457,17 @@ export async function calculateEngagementScore(
     if (hasResponse) answered++;
   }
 
-  const score = Math.round((answered / totalSent) * 100) / 100;
+  // Base: proactive response rate
+  const responseRate = answered / totalSent;
+
+  // Boost: overall activity (user messages per day, capped at 1.0)
+  const daySpan = Math.max(1, (Date.now() - new Date(fourteenDaysAgo).getTime()) / (24 * 60 * 60 * 1000));
+  const msgsPerDay = (userMessages?.length ?? 0) / daySpan;
+  // 10+ msgs/day = max activity boost (0.3), 0 msgs = no boost
+  const activityBoost = Math.min(0.3, msgsPerDay / 10 * 0.3);
+
+  // Combined: 70% response rate + 30% activity
+  const score = Math.round(Math.min(1, responseRate + activityBoost) * 100) / 100;
   return Math.max(0, Math.min(1, score));
 }
 
