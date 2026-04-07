@@ -112,6 +112,47 @@ async function getIntegrationData(supabase: Supabase, userId: string, type: stri
   }
 }
 
+// ── Type-Specific JSON Schema ──────────────────────────
+
+function getTypeSpecificSchema(type: string): string {
+  switch (type) {
+    case "music":
+      return `EXTRA FIELDS for music (add to root JSON):
+"listening_bars": [{"hour": "06", "value": 5}, {"hour": "09", "value": 10}, ...] — 8 bars for hours 06,09,12,15,18,21,00,03. Value = estimated % of listening at that hour based on recorded_at timestamps. Highlight peak hours.
+"day_mood": "1 word mood summary of their recent listening (e.g. nostalgic, chaotic, chill, intense)"
+"recommendations": [{"track": "song name", "artist": "artist name", "why": "3-5 words why"}] — exactly 5 tracks YOU would recommend based on their taste. Real songs only.`;
+
+    case "youtube":
+      return `EXTRA FIELDS for youtube (add to root JSON):
+"worlds": [{"label": "category name", "count": number, "pct": number, "color": "hex"}] — group subscriptions into 4-5 thematic worlds. pct must sum to 100. Colors: tech=#FF0000, history=#E8A838, music=#E84393, russian=#8B5CF6, other=rgba(255,255,255,0.15).
+"language_split": {"primary": "english", "primary_pct": 70, "secondary": "russian", "secondary_pct": 30} — estimate from channel names/content.
+"recommendations": [{"name": "channel name", "why": "3-5 words"}] — 2-3 channels they'd like.`;
+
+    case "tv_shows":
+      return `EXTRA FIELDS for tv_shows (add to root JSON):
+"groups": [{"emoji": "one emoji", "title": "2-3 words", "shows": ["show1", "show2"]}] — group shows into 2-3 thematic clusters (e.g. dark, comfort, guilty pleasure). Each show appears in exactly one group.
+"genres": [{"label": "genre", "count": number, "color": "hex"}] — aggregate genres from data. Colors: crime=#EF4444, comedy=#34D399, history=#E8A838, romance=#E84393.
+"recommendations": [{"name": "show name", "why": "3-5 words"}] — 2 shows they'd like.`;
+
+    case "twitch":
+      return `EXTRA FIELDS for twitch (add to root JSON):
+"recommendations": [{"name": "streamer name", "why": "3-5 words"}] — 2-3 streamers they'd like based on their follows.`;
+
+    case "reminders":
+      return `EXTRA FIELDS for reminders (add to root JSON):
+"overdue_count": number — count of items past their due date.
+"completion_rate": "X/Y" — completed vs total.`;
+
+    case "events":
+      return `EXTRA FIELDS for events (add to root JSON):
+"pick": {"name": "event name", "date": "date", "venue": "venue", "why": "1 sentence why YOU chose this for them"} — your personal recommendation from the events list.
+"recommendations": [{"name": "event", "date": "date", "venue": "venue"}] — 2-3 other events nearby.`;
+
+    default:
+      return "";
+  }
+}
+
 // ── Prompt Builder ─────────────────────────────────────
 
 function buildPrompt(opts: {
@@ -153,49 +194,30 @@ ${feedbackCtx}
 
 Language: ${language}
 
-Analyze this data and respond ONLY with valid JSON (no markdown, no backticks):
+Analyze this data and respond ONLY with valid JSON (no markdown, no backticks).
 
+BASE FIELDS (always include):
 {
-  "take": "1 sentence. casual, punchy, in character. react to what you see — not a generic opener.",
-  "cards": [
-    {
-      "emoji": "one emoji",
-      "title": "2-4 words. about WHO they are",
-      "body": "EXACTLY 2 lines separated by \\n. line 1: the observation (what you noticed). line 2: what it says about them. MAX 25 words per line."
-    }
-  ],
-  "whisper": "1 sentence. the most personal thing you noticed. ends with ?",
-  "stats": [
-    {
-      "value": "number or 1 word",
-      "label": "MAX 2 words. character-flavored."
-    }
-  ]
+  "take": "1 sentence. casual, punchy, in character.",
+  "cards": [{"emoji": "one emoji", "title": "2-4 words", "body": "2 lines separated by \\n, max 25 words each"}],
+  "whisper": "1 sentence. ends with ?",
+  "stats": [{"value": "number or 1 word", "label": "max 2 words"}]
 }
 
+${getTypeSpecificSchema(integrationType)}
+
 HARD LIMITS:
-- Exactly 2 cards. Not 3.
-- Card body: EXACTLY 2 lines, max 25 words each. If longer — cut it.
-- Stats: exactly 3. Label max 2 words (e.g. "на репите", "миров", "следишь").
-- Take: 1 sentence only.
-- Whisper: 1 sentence only.
+- Exactly 2 cards. Card body: 2 lines, max 25 words each.
+- Stats: exactly 3. Label max 2 words.
+- Take: 1 sentence. Whisper: 1 sentence.
 - All text in ${language}. Casual, lowercase.
 - ${mode === "flirt" ? "Subtle romantic undertone." : ""}
+- Cards about WHO the user is, not WHAT the data says.
+- Each card: DIFFERENT observation angle.
 
-CONTENT:
-- Cards about WHO the user is, not WHAT the data says. Never list data back.
-- Find ONE contrast/surprise per card. Not a summary.
-- Each card must have a DIFFERENT observation angle.
+BANNED: "я могу ошибаться", "у меня есть теория", "у меня ощущение", "похоже ты из тех"
 
-BANNED PHRASES (instant fail if used):
-"я могу ошибаться", "у меня есть теория", "у меня ощущение", "похоже ты из тех", "это говорит о тебе больше чем ты думаешь"
-
-TONE — use a DIFFERENT one for take vs cards vs whisper:
-- teasing: "серьёзно?", "ну ты даёшь"
-- conspiratorial: "между нами", "тут есть секрет"
-- direct: just state it, no hedging
-- playful: joke about a contrast
-- tender: quiet personal observation`.trim();
+TONE — vary across take/cards/whisper: teasing, conspiratorial, direct, playful, tender`.trim();
 }
 
 // ── Main Handler ───────────────────────────────────────
