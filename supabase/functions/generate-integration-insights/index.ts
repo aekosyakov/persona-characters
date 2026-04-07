@@ -156,41 +156,46 @@ Language: ${language}
 Analyze this data and respond ONLY with valid JSON (no markdown, no backticks):
 
 {
-  "take": "your opening line. casual, 1-2 sentences, in character. set the tone — you looked at the data and have thoughts.",
+  "take": "1 sentence. casual, punchy, in character. react to what you see — not a generic opener.",
   "cards": [
     {
       "emoji": "one emoji",
-      "title": "2-4 word title. about WHO they are, not WHAT the data says",
-      "body": "2-3 short lines separated by \\n. about the USER's personality/habits/patterns. never diagnose — observe."
+      "title": "2-4 words. about WHO they are",
+      "body": "EXACTLY 2 lines separated by \\n. line 1: the observation (what you noticed). line 2: what it says about them. MAX 25 words per line."
     }
   ],
-  "whisper": "one closing thought. italic feel. personal. ends with ? or soft invitation.",
+  "whisper": "1 sentence. the most personal thing you noticed. ends with ?",
   "stats": [
     {
-      "value": "number or short word",
-      "label": "character-flavored label, not analytics jargon"
+      "value": "number or 1 word",
+      "label": "MAX 2 words. character-flavored."
     }
   ]
 }
 
-RULES:
-- 2-3 cards maximum.
-- Cards about WHO the user is, not WHAT the data contains.
-- Find: contrasts, patterns, surprises, guilty pleasures, contradictions, time habits.
-- Stats: exactly 3 items. Short values. Character-flavored labels.
-- Whisper: one sentence. Most personal observation.
+HARD LIMITS:
+- Exactly 2 cards. Not 3.
+- Card body: EXACTLY 2 lines, max 25 words each. If longer — cut it.
+- Stats: exactly 3. Label max 2 words (e.g. "на репите", "миров", "следишь").
+- Take: 1 sentence only.
+- Whisper: 1 sentence only.
 - All text in ${language}. Casual, lowercase.
-- ${mode === "flirt" ? "Add subtle romantic undertone." : ""}
-- NEVER use clinical/psychological terms.
+- ${mode === "flirt" ? "Subtle romantic undertone." : ""}
 
-TONE — vary these across take, cards, and whisper. NEVER repeat the same framing twice:
-- curious: "мне кажется", "а что если", "интересно что"
-- teasing: "ну ты даёшь", "серьёзно?", "не ожидала"
-- conspiratorial: "между нами", "я кое-что заметила", "тут есть секрет"
-- direct: just state the observation without hedging
-- playful: joke about a contrast or surprise in the data
-- tender: "это говорит о тебе больше чем ты думаешь"
-Do NOT use "я могу ошибаться" or "у меня есть теория" — these are banned phrases.`.trim();
+CONTENT:
+- Cards about WHO the user is, not WHAT the data says. Never list data back.
+- Find ONE contrast/surprise per card. Not a summary.
+- Each card must have a DIFFERENT observation angle.
+
+BANNED PHRASES (instant fail if used):
+"я могу ошибаться", "у меня есть теория", "у меня ощущение", "похоже ты из тех", "это говорит о тебе больше чем ты думаешь"
+
+TONE — use a DIFFERENT one for take vs cards vs whisper:
+- teasing: "серьёзно?", "ну ты даёшь"
+- conspiratorial: "между нами", "тут есть секрет"
+- direct: just state it, no hedging
+- playful: joke about a contrast
+- tender: quiet personal observation`.trim();
 }
 
 // ── Main Handler ───────────────────────────────────────
