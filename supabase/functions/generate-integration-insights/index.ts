@@ -120,23 +120,23 @@ function getTypeSpecificSchema(type: string): string {
       return `EXTRA FIELDS for music (add to root JSON):
 "listening_bars": [{"hour": "06", "value": 5}, {"hour": "09", "value": 10}, ...] — 8 bars for hours 06,09,12,15,18,21,00,03. Value = estimated % of listening at that hour based on recorded_at timestamps. Highlight peak hours.
 "day_mood": "1 word mood summary of their recent listening (e.g. nostalgic, chaotic, chill, intense)"
-"recommendations": [{"track": "song name", "artist": "artist name", "why": "3-5 words why"}] — exactly 5 tracks YOU would recommend based on their taste. Real songs only.`;
+"recommendations": [{"track": "song name", "artist": "artist name", "why": "3-5 words why"}] — 5-8 tracks YOU would recommend based on their taste. Real songs only. MINIMUM 5.`;
 
     case "youtube":
       return `EXTRA FIELDS for youtube (add to root JSON):
 "worlds": [{"label": "category name", "count": number, "pct": number, "color": "hex"}] — group subscriptions into 4-5 thematic worlds. pct must sum to 100. Colors: tech=#FF0000, history=#E8A838, music=#E84393, russian=#8B5CF6, other=rgba(255,255,255,0.15).
 "language_split": {"primary": "english", "primary_pct": 70, "secondary": "russian", "secondary_pct": 30} — estimate from channel names/content.
-"recommendations": [{"name": "channel name", "why": "3-5 words"}] — 2-3 channels they'd like.`;
+"recommendations": [{"name": "channel name", "why": "3-5 words"}] — 3-5 channels they'd like. MINIMUM 3.`;
 
     case "tv_shows":
       return `EXTRA FIELDS for tv_shows (add to root JSON):
 "groups": [{"emoji": "one emoji", "title": "2-3 words", "shows": ["show1", "show2"]}] — group shows into 2-3 thematic clusters (e.g. dark, comfort, guilty pleasure). Each show appears in exactly one group.
 "genres": [{"label": "genre", "count": number, "color": "hex"}] — aggregate genres from data. Colors: crime=#EF4444, comedy=#34D399, history=#E8A838, romance=#E84393.
-"recommendations": [{"name": "show name", "why": "3-5 words"}] — 2 shows they'd like.`;
+"recommendations": [{"name": "show name", "why": "3-5 words"}] — 3-5 shows they'd like. MINIMUM 3.`;
 
     case "twitch":
       return `EXTRA FIELDS for twitch (add to root JSON):
-"recommendations": [{"name": "streamer name", "why": "3-5 words"}] — 2-3 streamers they'd like based on their follows.`;
+"recommendations": [{"name": "streamer name", "why": "3-5 words"}] — 3-5 streamers they'd like. MINIMUM 3.`;
 
     case "reminders":
       return `EXTRA FIELDS for reminders (add to root JSON):
@@ -146,7 +146,7 @@ function getTypeSpecificSchema(type: string): string {
     case "events":
       return `EXTRA FIELDS for events (add to root JSON):
 "pick": {"name": "event name", "date": "date", "venue": "venue", "why": "1 sentence why YOU chose this for them"} — your personal recommendation from the events list.
-"recommendations": [{"name": "event", "date": "date", "venue": "venue"}] — 2-3 other events nearby.`;
+"recommendations": [{"name": "event", "date": "date", "venue": "venue"}] — 3-5 other events nearby. MINIMUM 3.`;
 
     default:
       return "";
