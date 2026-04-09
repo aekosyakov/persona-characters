@@ -9,7 +9,7 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 const GOOGLE_CLIENT_ID = Deno.env.get("GOOGLE_CLIENT_ID") ?? "";
 const GOOGLE_CLIENT_SECRET = Deno.env.get("GOOGLE_CLIENT_SECRET") ?? "";
 
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 
 // ────────────────────────────────────────────
 // Public types
@@ -19,6 +19,8 @@ export interface YouTubeContext {
   topCategories: string[];
   recentLiked: { title: string; channel: string }[];
   subscriptionHighlights: string[];
+  subscriptionAvatars: { name: string; avatarUrl: string }[];
+  totalSubscriptions: number;
   interestProfile: string;
 }
 
@@ -31,7 +33,7 @@ export async function getYouTubeContext(
   userId: string,
 ): Promise<YouTubeContext | null> {
   const _log = async (message: string, data?: Record<string, unknown>) => {
-    try { await supabase.from("debug_log").insert({ tag: "YOUTUBE", message, data: data ?? null }); } catch {}
+    try { await supabase.from("debug_log").insert({ tag: "YOUTUBE", message, data: data ?? null }); } catch { /* ignore */ }
   };
 
   try {
@@ -149,9 +151,17 @@ export async function getYouTubeContext(
         title: v.snippet?.title ?? "Unknown",
         channel: v.snippet?.channelTitle ?? "Unknown",
       })),
+      totalSubscriptions: subs.length,
       subscriptionHighlights: subs
         .slice(0, 20)
         .map((s) => s.snippet?.title ?? "Unknown"),
+      subscriptionAvatars: subs
+        .filter((s) => s.snippet?.thumbnails?.default?.url)
+        .slice(0, 20)
+        .map((s) => ({
+          name: s.snippet?.title ?? "Unknown",
+          avatarUrl: s.snippet!.thumbnails!.default!.url!,
+        })),
       interestProfile: buildInterestSummary(categories, subs, liked),
     };
 
@@ -187,7 +197,7 @@ async function refreshYouTubeToken(
   supabase: SupabaseClient,
   refreshTokenStr: string,
   tokenId: string,
-  userId: string,
+  _userId: string,
   _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
 ): Promise<string | null> {
   try {
@@ -252,6 +262,7 @@ interface YouTubeItem {
     resourceId?: { channelId?: string };
     categoryId?: string;
     description?: string;
+    thumbnails?: { default?: { url?: string }; medium?: { url?: string } };
   };
 }
 
@@ -268,7 +279,7 @@ async function fetchAllSubscriptions(
     const url =
       "https://www.googleapis.com/youtube/v3/subscriptions" +
       "?part=snippet&mine=true&maxResults=50" +
-      "&fields=items(snippet(title,resourceId)),nextPageToken" +
+      "&fields=items(snippet(title,resourceId,thumbnails/default)),nextPageToken" +
       (pageToken ? `&pageToken=${pageToken}` : "");
 
     const res = await fetch(url, {
@@ -324,7 +335,7 @@ async function fetchLikedVideos(
 // ────────────────────────────────────────────
 
 // YouTube category IDs → human-readable labels
-const CATEGORY_MAP: Record<string, string> = {
+const _CATEGORY_MAP: Record<string, string> = {
   "1": "Film & Animation",
   "2": "Autos & Vehicles",
   "10": "Music",

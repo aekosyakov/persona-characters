@@ -27,6 +27,7 @@ interface ChatRequest {
   trigger?: string;
   trigger_context?: Record<string, string>;
   suppress_selfie?: boolean;
+  integration_context?: { type: string; data: string };
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -69,6 +70,7 @@ Deno.serve(async (req: Request) => {
       trigger,
       trigger_context: triggerContext,
       suppress_selfie: suppressSelfie,
+      integration_context: integrationContext,
     } = (await req.json()) as ChatRequest;
 
     if ((!content || content.trim().length === 0) && !imageUrl && !trigger) {
@@ -92,6 +94,7 @@ Deno.serve(async (req: Request) => {
       streaming: true,
       authHeader,
       suppressSelfie: suppressSelfie ?? false,
+      integrationContext: integrationContext,
     });
 
     // --- 4. Build SSE response stream ---
@@ -190,9 +193,12 @@ Deno.serve(async (req: Request) => {
           );
 
           // If image generation is pending, keep the stream open
+          console.log(`[STREAM] imageGenerating=${result.imageGenerating}, hasPromise=${!!result.imagePromise}`); // keep console too
           if (result.imageGenerating && result.imagePromise) {
             try {
+              console.log(`[STREAM] waiting for image promise...`); // keep console too
               const imageResult = await result.imagePromise;
+              console.log(`[STREAM] image promise resolved: ${imageResult ? 'OK' : 'NULL'}`); // keep console too
               if (imageResult) {
                 controller.enqueue(
                   encoder.encode(
@@ -229,6 +235,18 @@ Deno.serve(async (req: Request) => {
           controller.close();
         } catch (err) {
           console.error("Stream error:", err);
+          // Log to DB so we can actually see the error
+          try {
+            const sb = (await import("https://esm.sh/@supabase/supabase-js@2")).createClient(
+              Deno.env.get("SUPABASE_URL")!,
+              Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+            );
+            await sb.from("debug_log").insert({
+              tag: "STREAM_CRASH",
+              message: String(err),
+              data: { stack: (err as Error)?.stack?.slice(0, 500) ?? null },
+            });
+          } catch { /* logging itself failed */ }
           controller.enqueue(
             encoder.encode(
               `data: ${JSON.stringify({ type: "error", error: "Stream interrupted" })}\n\n`
@@ -252,6 +270,16 @@ Deno.serve(async (req: Request) => {
       return errorResponse(err.status, err.body);
     }
     console.error("Unhandled error:", err);
+    try {
+      const sb = (await import("https://esm.sh/@supabase/supabase-js@2")).createClient(
+        Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      );
+      await sb.from("debug_log").insert({
+        tag: "UNHANDLED_500",
+        message: String(err),
+        data: { stack: (err as Error)?.stack?.slice(0, 500) ?? null },
+      });
+    } catch { /* never fail on logging */ }
     return errorResponse(500, { error: "Internal server error" });
   }
 });

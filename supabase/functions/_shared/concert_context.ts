@@ -28,6 +28,7 @@ export interface NearbyEvent {
   venue: string;
   city: string;
   ticketUrl?: string;
+  imageUrl?: string;    // event image from Ticketmaster
   isTopArtist: boolean; // true if artist matches user's top_artists
 }
 
@@ -100,6 +101,12 @@ export async function findNearbyEvents(
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
 
+    // Pick best image: prefer 16:9 ratio, ~640px wide
+    const images = (e.images ?? []) as Array<{ url: string; width: number; ratio: string }>;
+    const img = images.find((i) => i.ratio === "16_9" && i.width >= 500 && i.width <= 800)
+      ?? images.find((i) => i.ratio === "16_9")
+      ?? images[0];
+
     allEvents.push({
       name: e.name,
       artist: artistName,
@@ -109,6 +116,7 @@ export async function findNearbyEvents(
       venue: venue?.name ?? "",
       city: venue?.city?.name ?? "",
       ticketUrl: e.url,
+      imageUrl: img?.url,
       isTopArtist: topArtistsLower.has(artistName.toLowerCase()),
     });
   };

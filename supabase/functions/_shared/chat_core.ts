@@ -116,6 +116,8 @@ export interface ChatCoreRequest {
   authHeader?: string;
   /** When true, suppress the selfie system prompt (e.g. image generation already in progress) */
   suppressSelfie?: boolean;
+  /** Hidden context from integration popups (e.g. music taste data for "suggest playlist" button) */
+  integrationContext?: { type: string; data: string };
 }
 
 export interface ChatCoreResponse {
@@ -579,6 +581,11 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     systemPrompt += "\n\n" + userCtx;
   }
 
+  // Integration context from popup buttons (hidden from user, visible to character)
+  if (req.integrationContext?.data) {
+    systemPrompt += `\n\n## Context for This Message\n\nThe user tapped a button from their ${req.integrationContext.type} integration popup. Here is their real data — use it to answer:\n${req.integrationContext.data}\n\nIMPORTANT: You DO have this data. Do NOT say "I don't have your listening history" or similar. Use the data above directly.`;
+  }
+
   // Voice guide for integration reactions (personality-specific style)
   const voiceType = resolveVoiceType(
     character.voice_style as string | null,
@@ -622,6 +629,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
             title: musicCtx.now_playing!.title,
             artist: musicCtx.now_playing!.artist,
             album: musicCtx.now_playing!.album,
+            artworkUrl: musicCtx.now_playing!.artworkUrl,
           });
           // Derive top artists after recording
           const { count } = await supabase

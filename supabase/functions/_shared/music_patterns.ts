@@ -8,6 +8,22 @@
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// ── iTunes Artwork Lookup ─────────────────────────────
+
+async function fetchItunesArtwork(artist: string, title: string): Promise<string | null> {
+  try {
+    const query = encodeURIComponent(`${artist} ${title}`);
+    const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&limit=1`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const url = data.results?.[0]?.artworkUrl100 as string | undefined;
+    // Upgrade to 300x300 for better quality
+    return url ? url.replace("100x100", "300x300") : null;
+  } catch {
+    return null;
+  }
+}
+
 // ── Types ──────────────────────────────────────────────
 
 export interface MoodPattern {
@@ -82,7 +98,7 @@ function classifyTrackMood(track: HistoryRow): string | null {
 export async function recordTrack(
   supabase: SupabaseClient,
   userId: string,
-  track: { title: string; artist: string; album?: string },
+  track: { title: string; artist: string; album?: string; artworkUrl?: string },
 ): Promise<void> {
   // Dedup: skip if same track recorded in last 3 minutes
   const threeMinAgo = new Date(Date.now() - 3 * 60 * 1000).toISOString();
@@ -96,12 +112,19 @@ export async function recordTrack(
 
   if ((recentSame ?? 0) > 0) return;
 
+  // Resolve artwork: client-provided or iTunes Search API
+  let artworkUrl = track.artworkUrl ?? null;
+  if (!artworkUrl) {
+    artworkUrl = await fetchItunesArtwork(track.artist, track.title);
+  }
+
   // Insert new track
   await supabase.from("music_listening_history").insert({
     user_id: userId,
     track_title: track.title,
     artist: track.artist,
     album: track.album ?? null,
+    artwork_url: artworkUrl,
   });
 
   // Cleanup: keep only 50 most recent (fire-and-forget)

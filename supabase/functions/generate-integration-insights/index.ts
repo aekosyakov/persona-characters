@@ -1,10 +1,11 @@
 // supabase/functions/generate-integration-insights/index.ts
 //
-// Generates Claude-powered insights for integration popups.
-// Called lazily (user opens popup) or daily by cron.
+// Integration popup API. Two-layer response:
+//   data  — real API data, computed fresh every request
+//   voice — Claude personality commentary, cached 24h
 //
 // POST { user_id, character_id, integration_type, force? }
-// Returns: { take, cards[], whisper, stats[] }
+// Returns: { data: {...}, voice: {...} }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -18,32 +19,491 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+// deno-lint-ignore no-explicit-any
+type Supabase = any;
+
 // ── Helpers ────────────────────────────────────────────
 
 async function hashData(data: unknown): Promise<string> {
-  const encoder = new TextEncoder();
-  const hashBuffer = await crypto.subtle.digest("SHA-256", encoder.encode(JSON.stringify(data)));
-  return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(data)));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function jsonResponse(body: unknown, status = 200): Response {
+function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 }
 
-// ── Data Fetching (real tables) ────────────────────────
+// ── Data Layer ─────────────────────────────────────────
+// Real API data. Never touches Claude. Fresh on every request.
 
-// deno-lint-ignore no-explicit-any
-type Supabase = any;
+function buildDataLayer(rawData: unknown, type: string): Record<string, unknown> {
+  switch (type) {
+    case "music": {
+      const d = rawData as Record<string, unknown>;
+      const tracks = (d.tracks ?? []) as Array<Record<string, unknown>>;
+      const artists = new Set(tracks.map((t) => t.artist as string).filter(Boolean));
+      const moods = new Set(tracks.flatMap((t) => (t.mood_tags as string[]) ?? []));
+      const artworks = tracks
+        .filter((t) => t.artwork_url)
+        .reduce((acc, t) => {
+          const key = t.album ?? t.track_title;
+          if (!acc.some((a: Record<string, unknown>) => (a.album ?? a.track) === key)) {
+            acc.push({ track: t.track_title, artist: t.artist, album: t.album, url: t.artwork_url });
+          }
+          return acc;
+        }, [] as Array<Record<string, unknown>>)
+        .slice(0, 20);
+      return {
+        top_artists: d.top_artists ?? [],
+        now_playing: d.now_playing ?? null,
+        track_count: tracks.length,
+        unique_artist_count: artists.size,
+        unique_mood_count: moods.size,
+        album_art: artworks,
+      };
+    }
+
+    case "youtube": {
+      const d = rawData as Record<string, unknown>;
+      const cats = d.topCategories as string[] | undefined;
+      return {
+        subscription_avatars: d.subscriptionAvatars ?? [],
+        subscription_count: (d.totalSubscriptions as number) ?? 0,
+        category_count: cats?.length ?? 0,
+        top_categories: cats ?? [],
+      };
+    }
+
+    case "twitch": {
+      const d = rawData as Record<string, unknown>;
+      const liveNow = (d.liveNow ?? []) as Array<Record<string, unknown>>;
+      const followed = (d.followedChannels ?? []) as Array<Record<string, unknown>>;
+      const upcoming = (d.upcomingStreams ?? []) as Array<Record<string, unknown>>;
+      return {
+        is_anyone_live: liveNow.length > 0,
+        live_streams: liveNow.map((s) => ({
+          name: s.name, game: s.game ?? s.gameName, title: s.title,
+          viewers: s.viewers, started_at: s.started_at ?? s.startedAt,
+          url: `https://twitch.tv/${s.name}`,
+        })),
+        schedule: upcoming.map((s) => ({
+          name: s.channelName, start_time: s.startTime,
+          category: s.category, title: s.title, is_recurring: s.isRecurring,
+        })),
+        followed_channels: followed.map((c) => ({
+          name: c.name, game: c.game ?? null,
+        })),
+        followed_count: followed.length,
+        top_games: d.topGames ?? [],
+      };
+    }
+
+    case "events": {
+      const events = rawData as Array<Record<string, unknown>> | null;
+      if (!Array.isArray(events)) return { events: [] };
+      return {
+        events: events.map((e) => ({
+          name: e.name, artist: e.artist, date: e.date,
+          venue: e.venue, city: e.city, category: e.category,
+          genre: e.genre, ticket_url: e.ticketUrl, image_url: e.imageUrl, is_top_artist: e.isTopArtist,
+        })),
+        event_count: events.length,
+      };
+    }
+
+    case "tv_shows": {
+      const shows = rawData as Array<Record<string, unknown>> | null;
+      return {
+        shows: shows ?? [],
+        show_count: Array.isArray(shows) ? shows.length : 0,
+      };
+    }
+
+    case "reminders": {
+      return { raw: rawData };
+    }
+
+    default:
+      return {};
+  }
+}
+
+// ── Recommendation Avatar Resolution ───────────────────
+
+const TWITCH_CLIENT_ID = Deno.env.get("TWITCH_CLIENT_ID") ?? "";
+const TWITCH_CLIENT_SECRET = Deno.env.get("TWITCH_CLIENT_SECRET") ?? "";
+
+async function resolveRecommendationAvatars(
+  voice: Record<string, unknown>,
+  type: string,
+  supabase: Supabase,
+  userId: string,
+): Promise<void> {
+  const recs = voice.recommendations as Array<Record<string, unknown>> | undefined;
+  if (!Array.isArray(recs) || recs.length === 0) return;
+
+  if (type === "youtube") {
+    // Get user's active Google token, refresh if expired
+    const { data: tokenRow } = await supabase
+      .from("google_tokens")
+      .select("id, access_token, refresh_token, token_expires_at")
+      .eq("user_id", userId)
+      .eq("is_active", true)
+      .order("token_expires_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (!tokenRow) return;
+
+    let accessToken = tokenRow.access_token as string;
+    const expiresAt = new Date(tokenRow.token_expires_at).getTime();
+    if (Date.now() > expiresAt - 60_000) {
+      // Refresh expired token
+      try {
+        const GOOGLE_CLIENT_ID = Deno.env.get("GOOGLE_CLIENT_ID") ?? "";
+        const GOOGLE_CLIENT_SECRET = Deno.env.get("GOOGLE_CLIENT_SECRET") ?? "";
+        const res = await fetch("https://oauth2.googleapis.com/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            client_id: GOOGLE_CLIENT_ID,
+            client_secret: GOOGLE_CLIENT_SECRET,
+            refresh_token: tokenRow.refresh_token,
+            grant_type: "refresh_token",
+          }),
+        });
+        if (!res.ok) { console.error("[avatar] Google token refresh failed:", res.status); return; }
+        const data = await res.json();
+        accessToken = data.access_token;
+        await supabase.from("google_tokens").update({
+          access_token: data.access_token,
+          token_expires_at: new Date(Date.now() + (data.expires_in || 3600) * 1000).toISOString(),
+        }).eq("id", tokenRow.id);
+      } catch (e) { console.error("[avatar] Token refresh error:", e); return; }
+    }
+
+    // Step 1: Search each rec to get channelId + thumbnail
+    const channelIds: string[] = [];
+    for (const rec of recs) {
+      try {
+        const q = encodeURIComponent(rec.name as string);
+        const res = await fetch(
+          `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${q}&type=channel&maxResults=1&fields=items(id/channelId,snippet/thumbnails/default)`,
+          { headers: { Authorization: `Bearer ${accessToken}` } },
+        );
+        if (!res.ok) {
+          console.error(`[avatar] YouTube search ${res.status} for "${rec.name}"`);
+          if (res.status === 403) break;
+          continue;
+        }
+        const data = await res.json();
+        const item = data.items?.[0];
+        if (item) {
+          const chId = item.id?.channelId;
+          const thumb = item.snippet?.thumbnails?.default?.url;
+          if (thumb) rec.avatar_url = thumb;
+          if (chId) { rec.channel_id = chId; channelIds.push(chId); }
+        }
+      } catch (e) { console.error(`[avatar] YouTube error for "${rec.name}":`, e); }
+    }
+
+    // Step 2: Batch fetch subscriber counts (1 API call for all)
+    if (channelIds.length > 0) {
+      try {
+        const ids = channelIds.join(",");
+        const res = await fetch(
+          `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${ids}&fields=items(id,statistics/subscriberCount)`,
+          { headers: { Authorization: `Bearer ${accessToken}` } },
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const statsMap = new Map<string, string>();
+          for (const item of data.items ?? []) {
+            statsMap.set(item.id, item.statistics?.subscriberCount ?? "0");
+          }
+          for (const rec of recs) {
+            const count = statsMap.get(rec.channel_id as string);
+            if (count) rec.subscriber_count = parseInt(count);
+          }
+        }
+      } catch (e) { console.error("[avatar] YouTube stats batch error:", e); }
+    }
+  }
+
+  if (type === "twitch") {
+    // Get app access token for Twitch
+    try {
+      const tokenRes = await fetch("https://id.twitch.tv/oauth2/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: TWITCH_CLIENT_ID,
+          client_secret: TWITCH_CLIENT_SECRET,
+          grant_type: "client_credentials",
+        }),
+      });
+      if (!tokenRes.ok) return;
+      const { access_token } = await tokenRes.json();
+
+      // Batch fetch: up to 100 logins
+      const logins = recs.map((r) => `login=${encodeURIComponent((r.name as string).toLowerCase().replace(/[^a-z0-9_]/g, ""))}`).join("&");
+      const usersRes = await fetch(
+        `https://api.twitch.tv/helix/users?${logins}`,
+        { headers: { Authorization: `Bearer ${access_token}`, "Client-Id": TWITCH_CLIENT_ID } },
+      );
+      if (!usersRes.ok) return;
+      const usersData = await usersRes.json();
+      const avatarMap = new Map<string, string>();
+      for (const u of usersData.data ?? []) {
+        avatarMap.set(u.login.toLowerCase(), u.profile_image_url);
+        avatarMap.set(u.display_name.toLowerCase(), u.profile_image_url);
+      }
+      for (const rec of recs) {
+        const clean = (rec.name as string).toLowerCase().replace(/[^a-z0-9_]/g, "");
+        const url = avatarMap.get(clean) ?? avatarMap.get((rec.name as string).toLowerCase());
+        if (url) rec.avatar_url = url;
+      }
+    } catch (e) { console.error("[avatar] Twitch error:", e); }
+  }
+
+  if (type === "music") {
+    // iTunes Search for track artwork
+    await Promise.all(recs.map(async (rec) => {
+      try {
+        const q = encodeURIComponent(`${rec.artist} ${rec.track}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&limit=1`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const url = data.results?.[0]?.artworkUrl100;
+        if (url) rec.avatar_url = url.replace("100x100", "300x300");
+      } catch { /* skip */ }
+    }));
+  }
+}
+
+// ── Angle Detection ────────────────────────────────────
+// Pre-compute specific observations from data. Each trait gets one.
+
+interface Angle {
+  type: string;     // repeat, night_session, marathon, deep_cut, language, time_specific
+  detail: string;   // human-readable observation
+  trait: string;    // which trait this is best for
+}
+
+function computeAngles(rawData: unknown, type: string): Angle[] {
+  if (type === "music") return computeMusicAngles(rawData);
+  if (type === "youtube") return computeYoutubeAngles(rawData);
+  return [];
+}
+
+function computeMusicAngles(rawData: unknown): Angle[] {
+  const d = rawData as Record<string, unknown>;
+  const tracks = (d.tracks ?? []) as Array<Record<string, unknown>>;
+  if (tracks.length === 0) return [];
+  const angles: Angle[] = [];
+
+  // Repeats
+  for (let i = 0; i < tracks.length - 1; i++) {
+    if (tracks[i].track_title === tracks[i + 1].track_title) {
+      const t1 = new Date(tracks[i].recorded_at as string);
+      const t2 = new Date(tracks[i + 1].recorded_at as string);
+      const diffMin = Math.round(Math.abs(t1.getTime() - t2.getTime()) / 60000);
+      angles.push({
+        type: "repeat",
+        detail: `${tracks[i].track_title} by ${tracks[i].artist} — listened ${diffMin < 5 ? "back to back" : `twice, ${diffMin}min apart`}`,
+        trait: "supportive",
+      });
+      break;
+    }
+  }
+
+  // Genre whiplash (adjacent tracks with very different artists)
+  for (let i = 0; i < tracks.length - 1; i++) {
+    const a1 = tracks[i].artist as string;
+    const a2 = tracks[i + 1].artist as string;
+    if (a1 !== a2) {
+      angles.push({
+        type: "whiplash",
+        detail: `${tracks[i].track_title} (${a1}) followed by ${tracks[i + 1].track_title} (${a2}) — back to back`,
+        trait: "chaotic",
+      });
+      break;
+    }
+  }
+
+  // Track count pattern
+  const totalTracks = tracks.length;
+  const uniqueArtists = new Set(tracks.map((t) => t.artist as string)).size;
+  if (totalTracks > 10) {
+    angles.push({
+      type: "volume",
+      detail: `${totalTracks} tracks from ${uniqueArtists} different artists`,
+      trait: "intellectual",
+    });
+  }
+
+  // Deep cut (artist that appears only once)
+  const artistCounts = new Map<string, number>();
+  for (const t of tracks) artistCounts.set(t.artist as string, (artistCounts.get(t.artist as string) ?? 0) + 1);
+  const singles = [...artistCounts.entries()].filter(([, c]) => c === 1);
+  if (singles.length > 0) {
+    // Pick the most obscure-looking one (longest name or non-English)
+    const pick = singles.sort((a, b) => b[0].length - a[0].length)[0];
+    const track = tracks.find((t) => t.artist === pick[0]);
+    angles.push({
+      type: "deep_cut",
+      detail: `${track?.track_title} by ${pick[0]} — listened once, single appearance in history`,
+      trait: "mysterious",
+    });
+  }
+
+  // Language variety
+  const hasRussian = tracks.some((t) => /[а-яА-ЯёЁ]/.test((t.artist as string) + (t.track_title as string)));
+  const hasFrench = tracks.some((t) => /thylacine|NTO|isaac delusion|stromae/i.test(t.artist as string));
+  if (hasRussian && hasFrench) {
+    const ruArtists = [...new Set(tracks.filter((t) => /[а-яА-ЯёЁ]/.test((t.artist as string) + (t.track_title as string))).map((t) => t.artist))].slice(0, 2);
+    angles.push({
+      type: "language",
+      detail: `3+ languages in playlist: Russian (${ruArtists.join(", ")}), French (electronic), English`,
+      trait: "intellectual",
+    });
+  }
+
+  // Provocative: single genre outlier
+  const genreGroups = new Map<string, string[]>();
+  for (const t of tracks) {
+    const artist = t.artist as string;
+    if (!genreGroups.has(artist)) genreGroups.set(artist, []);
+    genreGroups.get(artist)!.push(t.track_title as string);
+  }
+  const multiTrack = [...genreGroups.entries()].filter(([, t]) => t.length >= 2);
+  if (multiTrack.length > 0) {
+    const [artist, trks] = multiTrack[0];
+    angles.push({
+      type: "fan",
+      detail: `${artist} — ${trks.length} tracks in recent history. A real fan.`,
+      trait: "provocative",
+    });
+  }
+
+  // Chill vibe cluster
+  const chillArtists = tracks.filter((t) =>
+    /moby|thylacine|NTO|boogie belgique|röyksopp|robosonic/i.test(t.artist as string)
+  );
+  if (chillArtists.length >= 2) {
+    const names = [...new Set(chillArtists.map((t) => t.artist as string))].slice(0, 3);
+    angles.push({
+      type: "vibe_cluster",
+      detail: `Chill/electronic cluster: ${names.join(", ")}`,
+      trait: "chill",
+    });
+  }
+
+  return angles;
+}
+
+function computeYoutubeAngles(rawData: unknown): Angle[] {
+  const d = rawData as Record<string, unknown>;
+  const subs = (d.subscriptionHighlights ?? []) as string[];
+  const liked = (d.recentLiked ?? []) as Array<Record<string, unknown>>;
+  const total = (d.totalSubscriptions as number) ?? 0;
+  const angles: Angle[] = [];
+
+  // Repeat channel in liked
+  const channelCounts = new Map<string, number>();
+  for (const v of liked) {
+    const ch = v.channel as string;
+    channelCounts.set(ch, (channelCounts.get(ch) ?? 0) + 1);
+  }
+  const repeated = [...channelCounts.entries()].filter(([, c]) => c >= 2);
+  if (repeated.length > 0) {
+    angles.push({
+      type: "favorite_channel",
+      detail: `${repeated[0][0]} — ${repeated[0][1]} liked videos. Clearly a favorite.`,
+      trait: "supportive",
+    });
+  }
+
+  // Category cluster
+  const hasHistory = subs.some((s) => /history|chronicle|granite|pyramid|civilization|expedition/i.test(s));
+  if (hasHistory) {
+    const histSubs = subs.filter((s) => /history|chronicle|granite|pyramid|civilization|expedition|научн/i.test(s));
+    angles.push({
+      type: "obsession",
+      detail: `${histSubs.length} history/archaeology channels: ${histSubs.slice(0, 3).join(", ")}`,
+      trait: "intellectual",
+    });
+  }
+
+  // Specific liked video
+  if (liked.length > 0) {
+    const quirky = liked.find((v) => !/history|pyramid|code|claude/i.test(v.title as string)) ?? liked[0];
+    angles.push({
+      type: "specific_like",
+      detail: `Liked: "${(quirky.title as string).slice(0, 60)}" from ${quirky.channel}`,
+      trait: "mysterious",
+    });
+  }
+
+  // Outlier subscription
+  const gaming = subs.filter((s) => /gaming|game|skill/i.test(s));
+  if (gaming.length === 1 && total > 20) {
+    angles.push({
+      type: "outlier",
+      detail: `${total} subscriptions, only 1 gaming channel: ${gaming[0]}`,
+      trait: "provocative",
+    });
+  }
+
+  // Russian vs English split
+  const russian = subs.filter((s) => /[а-яА-ЯёЁ]/.test(s));
+  if (russian.length >= 2) {
+    angles.push({
+      type: "language",
+      detail: `${russian.length} Russian channels among ${total} total: ${russian.slice(0, 3).join(", ")}`,
+      trait: "chaotic",
+    });
+  }
+
+  // Total count
+  if (total > 50) {
+    angles.push({
+      type: "volume",
+      detail: `${total} subscriptions total`,
+      trait: "chill",
+    });
+  }
+
+  return angles;
+}
+
+// Strip ephemeral + surveillance fields before sending to Claude
+function stripEphemeral(rawData: unknown, type: string): unknown {
+  if (type === "music" && rawData && typeof rawData === "object") {
+    const { now_playing: _, ...rest } = rawData as Record<string, unknown>;
+    // Remove timestamps from tracks — no time-stalking
+    if (Array.isArray(rest.tracks)) {
+      rest.tracks = (rest.tracks as Array<Record<string, unknown>>).map(({ recorded_at: _ts, ...t }) => t);
+    }
+    return rest;
+  }
+  if (type === "twitch" && rawData && typeof rawData === "object") {
+    const { liveNow: _, ...rest } = rawData as Record<string, unknown>;
+    return rest;
+  }
+  return rawData;
+}
+
+// ── Raw Data Fetching ──────────────────────────────────
 
 async function getIntegrationData(supabase: Supabase, userId: string, type: string): Promise<unknown> {
   switch (type) {
     case "music": {
       const { data: history } = await supabase
         .from("music_listening_history")
-        .select("track_title, artist, album, mood_tags, recorded_at")
+        .select("track_title, artist, album, mood_tags, recorded_at, artwork_url")
         .eq("user_id", userId)
         .order("recorded_at", { ascending: false })
         .limit(50);
@@ -69,7 +529,9 @@ async function getIntegrationData(supabase: Supabase, userId: string, type: stri
         .select("context_json")
         .eq("user_id", userId)
         .maybeSingle();
-      return cache?.context_json ?? null;
+      if (cache?.context_json) return cache.context_json;
+      const { getYouTubeContext } = await import("../_shared/youtube_context.ts");
+      return await getYouTubeContext(supabase, userId);
     }
 
     case "reminders": {
@@ -90,7 +552,9 @@ async function getIntegrationData(supabase: Supabase, userId: string, type: stri
         .order("fetched_at", { ascending: false })
         .limit(1)
         .maybeSingle();
-      return cache?.context_json ?? null;
+      if (cache?.context_json) return cache.context_json;
+      const { getTwitchContext } = await import("../_shared/twitch_context.ts");
+      return await getTwitchContext(supabase, userId);
     }
 
     case "tv_shows": {
@@ -112,48 +576,52 @@ async function getIntegrationData(supabase: Supabase, userId: string, type: stri
   }
 }
 
-// ── Type-Specific JSON Schema ──────────────────────────
+// ── Voice Layer (Claude) ───────────────────────────────
+// Personality commentary only. Never restructures real data.
 
-function getTypeSpecificSchema(type: string): string {
+function getVoiceSchema(type: string): string {
   switch (type) {
     case "music":
-      return `EXTRA FIELDS for music (add to root JSON):
-"listening_bars": [{"hour": "06", "value": 5}, {"hour": "09", "value": 10}, ...] — 8 bars for hours 06,09,12,15,18,21,00,03. Value = estimated % of listening at that hour based on recorded_at timestamps. Highlight peak hours.
-"day_mood": "1 word mood summary of their recent listening (e.g. nostalgic, chaotic, chill, intense)"
-"recommendations": [{"track": "song name", "artist": "artist name", "why": "3-5 words why"}] — 5-8 tracks YOU would recommend based on their taste. Real songs only. MINIMUM 5.`;
+      return `
+"day_mood": {"emoji": "one emoji", "artists": "2-3 key artists", "vibe": "1-2 word mood"} — daytime listening vibe.
+"night_mood": {"emoji": "one emoji", "artists": "2-3 key artists", "vibe": "1-2 word mood"} — nighttime listening vibe.
+"recommendations": [{"track": "song name", "artist": "artist name", "why": "3-5 words"}] — 5-8 tracks. Real songs. MINIMUM 5.`;
 
     case "youtube":
-      return `EXTRA FIELDS for youtube (add to root JSON):
-"worlds": [{"label": "category name", "count": number, "pct": number, "color": "hex"}] — group subscriptions into 4-5 thematic worlds. pct must sum to 100. Colors: tech=#FF0000, history=#E8A838, music=#E84393, russian=#8B5CF6, other=rgba(255,255,255,0.15).
-"language_split": {"primary": "english", "primary_pct": 70, "secondary": "russian", "secondary_pct": 30} — estimate from channel names/content.
-"recommendations": [{"name": "channel name", "why": "3-5 words"}] — 3-5 channels they'd like. MINIMUM 3.`;
+      return `
+"worlds": [{"label": "category", "count": number, "pct": number, "color": "hex"}] — 4-5 thematic worlds. pct sums to 100. Colors: tech=#FF0000, history=#E8A838, music=#E84393, russian=#8B5CF6, other=rgba(255,255,255,0.15).
+"language_split": {"primary": "lang", "primary_pct": N, "secondary": "lang", "secondary_pct": N} — estimated from channel names.
+"recommendations": [{"name": "channel", "why": "3-5 words"}] — 5-8 channels. MINIMUM 5. Mix of popular and niche.`;
 
     case "tv_shows":
-      return `EXTRA FIELDS for tv_shows (add to root JSON):
-"groups": [{"emoji": "one emoji", "title": "2-3 words", "shows": ["show1", "show2"]}] — group shows into 2-3 thematic clusters (e.g. dark, comfort, guilty pleasure). Each show appears in exactly one group.
-"genres": [{"label": "genre", "count": number, "color": "hex"}] — aggregate genres from data. Colors: crime=#EF4444, comedy=#34D399, history=#E8A838, romance=#E84393.
-"recommendations": [{"name": "show name", "why": "3-5 words"}] — 3-5 shows they'd like. MINIMUM 3.`;
+      return `
+"groups": [{"emoji": "one emoji", "title": "2-3 words", "shows": ["show1", "show2"]}] — 2-3 thematic clusters.
+"genres": [{"label": "genre", "count": number, "color": "hex"}] — aggregate genres. Colors: crime=#EF4444, comedy=#34D399, history=#E8A838, romance=#E84393.
+"recommendations": [{"name": "show", "why": "3-5 words"}] — 5-8 shows. MINIMUM 5.`;
 
     case "twitch":
-      return `EXTRA FIELDS for twitch (add to root JSON):
-"recommendations": [{"name": "streamer name", "why": "3-5 words"}] — 3-5 streamers they'd like. MINIMUM 3.`;
-
-    case "reminders":
-      return `EXTRA FIELDS for reminders (add to root JSON):
-"overdue_count": number — count of items past their due date.
-"completion_rate": "X/Y" — completed vs total.`;
+      return `
+"live_comment": "1 sentence about who's live right now — personal observation" — OR null if nobody is live.
+"offline_comment": "1-2 sentences — comment on their twitch taste when nobody is live" — OR null if someone is live.
+"following_enriched": [{"name": "channel", "cat": "category/game", "highlight": true/false}] — enrich followed channels with categories from data context. highlight 1-2 most interesting.
+"schedule_comments": [{"name": "channel", "comment": "short personal note about this streamer"}] — 1 sentence per scheduled streamer. Max 3.
+"recommendations": [{"name": "streamer", "why": "3-5 words"}] — 5-8 streamers. MINIMUM 5.`;
 
     case "events":
-      return `EXTRA FIELDS for events (add to root JSON):
-"pick": {"name": "event name", "date": "date", "venue": "venue", "why": "1 sentence why YOU chose this for them"} — your personal recommendation from the events list.
-"recommendations": [{"name": "event", "date": "date", "venue": "venue"}] — 3-5 other events nearby. MINIMUM 3.`;
+      return `
+"event_pick_index": number — index (0-based) of YOUR personal pick from the events list in the data.
+"event_pick_reason": "1-2 sentences why you picked this event for them — personal, in character."
+"recommendations": [{"name": "event type or genre", "why": "3-5 words"}] — 2-3 general event recommendations beyond the data.`;
+
+    case "reminders":
+      return `
+"overdue_count": number — count of overdue items.
+"completion_rate": "X/Y" — completed vs total.`;
 
     default:
       return "";
   }
 }
-
-// ── Prompt Builder ─────────────────────────────────────
 
 function buildPrompt(opts: {
   rawData: unknown;
@@ -166,8 +634,21 @@ function buildPrompt(opts: {
   version: number;
   previousInsights: unknown;
   feedback: { reaction: string; insight_title: string }[];
+  siblingTakes: string;
+  coreTrait: string;
+  assignedAngle: Angle | null;
 }): string {
-  const { rawData, characterName, systemPrompt, level, mode, integrationType, language, version, previousInsights, feedback } = opts;
+  const { rawData, characterName, systemPrompt, level, mode, integrationType, language, version, previousInsights, feedback, siblingTakes, coreTrait, assignedAngle } = opts;
+
+  const traitToFocus: Record<string, string> = {
+    supportive: "Focus on EMOTIONS and MOOD. What were they feeling? Pick a late-night track, a sad song, a repeat. Ask how they were doing. Example: 'moby everloving в час ночи — всё хорошо?'",
+    intellectual: "Focus on PATTERNS and NUMBERS. Counts, streaks, time gaps, skip rates. Example: '16 треков за 30 минут — skip-марафон или целый плейлист?'",
+    mysterious: "Focus on ONE specific deep-cut track/channel nobody would notice. Example: 'NTO — in the mood for noune. откуда ты его вообще знаешь?'",
+    chaotic: "Focus on the WEIRDEST juxtaposition or time. Example: 'vivaldi в час ночи, limp bizkit в полвторого — что за ночь была?'",
+    provocative: "Focus on CALLING THEM OUT on something specific. Example: 'so what в 10 утра — ты не спал или это будильник такой?'",
+    chill: "Focus on VIBE and ATMOSPHERE. Group by mood, not genre. Example: 'boogie belgique, thylacine, NTO — вечерний дрейф, красиво'",
+  };
+  const styleGuide = traitToFocus[coreTrait] ?? traitToFocus["chill"];
 
   const charCtx = `You are ${characterName}.\n${(systemPrompt ?? "").slice(0, 400)}\nCommunication style: casual, lowercase, intimate. You're a companion, not an assistant.`;
 
@@ -186,7 +667,7 @@ function buildPrompt(opts: {
 ${relCtx}
 
 Here is the user's ${integrationType} data:
-${JSON.stringify(rawData, null, 2)}
+${JSON.stringify(stripEphemeral(rawData, integrationType), null, 2)}
 
 ${prevCtx}
 
@@ -194,34 +675,74 @@ ${feedbackCtx}
 
 Language: ${language}
 
-Analyze this data and respond ONLY with valid JSON (no markdown, no backticks).
+IMPORTANT: The client receives real API data separately (events, streams, schedules, avatars, counts).
+Your job is ONLY personality commentary. Do NOT restructure or reformat real data like dates, venues, ticket URLs, stream times — the client already has those.
 
-BASE FIELDS (always include):
+${siblingTakes ? `Your takes for OTHER integrations (DO NOT repeat the same structure, phrasing, or formula):\n${siblingTakes}\nWrite something STRUCTURALLY DIFFERENT — different sentence pattern, different angle.\n` : ""}
+Your response will be CACHED for 24 hours. Rules:
+- Do NOT mention times, hours, "в час ночи", "утром", "at 4pm" — you are NOT tracking when they listen. No surveillance.
+- Do NOT mention now_playing or "right now" tracks
+- Focus on WHAT they listen to, not WHEN
+
+Respond ONLY with valid JSON (no markdown, no backticks).
+
+Your personality: ${coreTrait}.
+${styleGuide}
+${assignedAngle ? `\nYOUR ASSIGNED ANGLE for the take: "${assignedAngle.detail}"\nYour take MUST be about this specific observation. Do not ignore it and pick something else.` : ""}
+
+TAKE WRITING GUIDE — pick a SPECIFIC detail, not a broad summary:
+Good music takes (examples):
+- "children of the night два раза подряд — застрял или искал что-то?"
+- "16 треков за полчаса 6 апреля — плейлист или skip-марафон?"
+- "NTO, thylacine, isaac delusion — тайный роман с французской электроникой"
+- "so what в 10 утра — это завтрак или ты ещё не ложился?"
+Good youtube takes:
+- "два видео про великую пирамиду за день — что конкретно ищешь?"
+- "89 подписок и один канал про игры. один."
+- "hever castle, chatsworth, шато — планируешь переезд?"
+- "ты лайкнул e-ink экран — скажи что уже заказал"
+Good twitch takes:
+- "6 подписок — ты или очень избирательный, или только начал"
+- "match143 каждую неделю с одними и теми же — своя компания"
+- "ни одного стримера с миллионом зрителей — уважаю"
+Good tv_shows takes:
+- "teen titans go и jesse watters — это один человек?"
+- "hannah swensen на hallmark — кто тебя на это подсадил?"
+- "svengoolie — ты реально смотришь или оно фоном играет?"
+Good events takes:
+- "lord of the lost в melkweg — мелкая площадка, они будут в метре"
+- "hot wheels backstage tour — для ребёнка или для себя?"
+- "три города за две недели — ты не сидишь на месте"
+Good reminders takes:
+- "папиросы в списке покупок — серьёзно?"
+- "4 пункта в shopping и ни один не вычеркнут"
+BAD takes (generic):
+- "[A] и [B] — ты либо гений, либо..." ← boring formula
+- "у тебя разносторонние вкусы" ← too broad
+- listing 3+ items + generic reaction ← lazy
+
+Zoom into ONE specific thing. A track, a channel, a show, a number, a pattern. Not a summary.
+
 {
-  "take": "1 sentence. casual, punchy, in character.",
+  "take": "1 sentence. casual, punchy, in character. USE THE STYLE ABOVE.",
   "cards": [{"emoji": "one emoji", "title": "2-4 words", "body": "2 lines separated by \\n, max 25 words each"}],
   "whisper": "1 sentence. ends with ?",
   "stats": [{"value": "number or 1 word", "label": "max 2 words"}],
-  "chat_hook": {"question": "a provocative question about the data that invites discussion", "options": ["option1", "option2", "option3"]},
-  "cta_text": "contextual call-to-action for the chat button, e.g. 'расскажи мне про свой ночной плейлист'"
+  "chat_hook": {"question": "provocative question about the data", "options": ["opt1", "opt2", "opt3"]},
+  "cta_text": "message from USER to YOU, max 6 words. This text becomes the user's chat message when they tap it. Must be first-person (мой/my, not твой/your). Examples: 'что думаешь про мой плейлист?', 'оцени мой вкус в музыке', 'what do you think of my taste?', 'обсудим мой youtube?', 'куда мне сходить?'. NOT from character's perspective."
 }
-
-${getTypeSpecificSchema(integrationType)}
+${getVoiceSchema(integrationType)}
 
 HARD LIMITS:
 - Exactly 2 cards. Card body: 2 lines, max 25 words each.
 - Stats: exactly 3. Label max 2 words.
-- Take: 1 sentence. Whisper: 1 sentence.
-- chat_hook.question: provocative, personal, about a contrast or choice you noticed. 2-3 short options.
-- cta_text: specific to what you found interesting, not generic. Max 6 words.
+- chat_hook: ONLY "question" and "options" keys.
+- cta_text: ROOT-LEVEL, not inside chat_hook. Max 6 words.
 - All text in ${language}. Casual, lowercase.
 - ${mode === "flirt" ? "Subtle romantic undertone." : ""}
 - Cards about WHO the user is, not WHAT the data says.
-- Each card: DIFFERENT observation angle.
 
-BANNED: "я могу ошибаться", "у меня есть теория", "у меня ощущение", "похоже ты из тех"
-
-TONE — vary across take/cards/whisper/chat_hook: teasing, conspiratorial, direct, playful, tender`.trim();
+TONE — vary: teasing, conspiratorial, direct, playful, tender`.trim();
 }
 
 // ── Main Handler ───────────────────────────────────────
@@ -235,12 +756,26 @@ Deno.serve(async (req: Request) => {
     const { user_id, character_id, integration_type, force } = await req.json();
 
     if (!user_id || !character_id || !integration_type) {
-      return jsonResponse({ error: "Missing required fields" }, 400);
+      return json({ error: "Missing required fields" }, 400);
     }
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    // ── 1. Check cache ──
+    // ── 1. Force: clear context caches so raw data re-fetches from APIs ──
+    if (force && (integration_type === "youtube" || integration_type === "twitch")) {
+      const cacheTable = integration_type === "youtube" ? "youtube_context_cache" : "twitch_context_cache";
+      await supabase.from(cacheTable).delete().eq("user_id", user_id);
+    }
+
+    // ── 3. Fetch raw data (always — needed for data layer) ──
+    const rawData = await getIntegrationData(supabase, user_id, integration_type);
+    const dataLayer = buildDataLayer(rawData, integration_type);
+
+    if (!rawData || (Array.isArray(rawData) && rawData.length === 0)) {
+      return json({ error: "No data for this integration" }, 404);
+    }
+
+    // ── 2. Check voice cache ──
     const { data: cached } = await supabase
       .from("integration_insights")
       .select("id, insights_json, generated_at, expires_at, data_hash, version, previous_insights_json")
@@ -250,33 +785,27 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
 
     if (!force && cached && new Date(cached.expires_at) > new Date()) {
-      return jsonResponse(cached.insights_json);
+      return json({ data: dataLayer, voice: cached.insights_json });
     }
 
-    // ── 2. Get raw data ──
-    const rawData = await getIntegrationData(supabase, user_id, integration_type);
-    if (!rawData || (Array.isArray(rawData) && rawData.length === 0)) {
-      return jsonResponse({ error: "No data for this integration" }, 404);
-    }
-
-    // ── 3. Check data hash — skip if unchanged ──
+    // ── 3. Check data hash — skip Claude if data unchanged ──
     const dataHash = await hashData(rawData);
     if (!force && cached?.data_hash === dataHash) {
       await supabase
         .from("integration_insights")
         .update({ expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() })
         .eq("id", cached.id);
-      return jsonResponse(cached.insights_json);
+      return json({ data: dataLayer, voice: cached.insights_json });
     }
 
     // ── 4. Load character + relationship ──
     const { data: character } = await supabase
       .from("characters")
-      .select("name, system_prompt")
+      .select("name, system_prompt, ugc_params")
       .eq("id", character_id)
       .single();
 
-    if (!character) return jsonResponse({ error: "Character not found" }, 404);
+    if (!character) return json({ error: "Character not found" }, 404);
 
     const { data: relationship } = await supabase
       .from("relationship_levels")
@@ -307,7 +836,7 @@ Deno.serve(async (req: Request) => {
       if (/[а-яА-ЯёЁ]/.test(text)) language = "ru";
     }
 
-    // ── 6. Get feedback on previous insights ──
+    // ── 6. Get feedback ──
     const feedback: { reaction: string; insight_title: string }[] = [];
     if (cached?.id) {
       const { data: fb } = await supabase
@@ -319,7 +848,23 @@ Deno.serve(async (req: Request) => {
       if (fb) feedback.push(...fb);
     }
 
-    // ── 7. Build prompt + call Claude ──
+    // ── 7. Fetch sibling takes (other integrations) to avoid repetition ──
+    const { data: siblings } = await supabase
+      .from("integration_insights")
+      .select("integration_type, insights_json->take")
+      .eq("user_id", user_id)
+      .eq("character_id", character_id)
+      .neq("integration_type", integration_type);
+    const siblingTakes = (siblings ?? [])
+      .map((s: { integration_type: string; take: string }) => `${s.integration_type}: "${s.take}"`)
+      .join("\n");
+
+    // ── 8. Compute angles and pick one for this character's trait ──
+    const coreTrait = ((character.ugc_params as Record<string, unknown>)?.core_trait as string) ?? "chill";
+    const allAngles = computeAngles(rawData, integration_type);
+    const myAngle = allAngles.find((a) => a.trait === coreTrait) ?? allAngles[0] ?? null;
+
+    // ── 9. Call Claude for voice layer ──
     const prompt = buildPrompt({
       rawData,
       characterName: character.name,
@@ -331,6 +876,9 @@ Deno.serve(async (req: Request) => {
       version: (cached?.version ?? 0) + 1,
       previousInsights: cached?.previous_insights_json ?? cached?.insights_json ?? null,
       feedback,
+      siblingTakes,
+      coreTrait,
+      assignedAngle: myAngle,
     });
 
     const claudeRes = await fetch("https://api.anthropic.com/v1/messages", {
@@ -350,41 +898,41 @@ Deno.serve(async (req: Request) => {
     if (!claudeRes.ok) {
       const err = await claudeRes.text();
       console.error("Claude API error:", err);
-      // Return stale cache if available
-      if (cached?.insights_json) return jsonResponse(cached.insights_json);
-      return jsonResponse({ error: "Generation failed" }, 500);
+      if (cached?.insights_json) return json({ data: dataLayer, voice: cached.insights_json });
+      return json({ error: "Generation failed" }, 500);
     }
 
     const claudeResult = await claudeRes.json();
     const responseText = claudeResult.content?.[0]?.text ?? "";
 
-    // ── 8. Parse + validate ──
-    let insights;
+    // ── 8. Parse voice ──
+    let voice;
     try {
-      const clean = responseText.replace(/```json\n?|```\n?/g, "").trim();
-      insights = JSON.parse(clean);
+      voice = JSON.parse(responseText.replace(/```json\n?|```\n?/g, "").trim());
     } catch {
       console.error("Parse error:", responseText.slice(0, 300));
-      if (cached?.insights_json) return jsonResponse(cached.insights_json);
-      return jsonResponse({ error: "Parse error" }, 500);
+      if (cached?.insights_json) return json({ data: dataLayer, voice: cached.insights_json });
+      return json({ error: "Parse error" }, 500);
     }
 
-    if (!insights.take || !insights.cards || !insights.whisper || !insights.stats) {
-      console.error("Invalid structure:", JSON.stringify(insights).slice(0, 300));
-      if (cached?.insights_json) return jsonResponse(cached.insights_json);
-      return jsonResponse({ error: "Invalid structure" }, 500);
+    if (!voice.take || !voice.cards || !voice.whisper || !voice.stats) {
+      console.error("Invalid structure:", JSON.stringify(voice).slice(0, 300));
+      if (cached?.insights_json) return json({ data: dataLayer, voice: cached.insights_json });
+      return json({ error: "Invalid structure" }, 500);
     }
 
-    // ── 9. Cache ──
+    // ── 9b. Resolve recommendation avatars (best-effort) ──
+    await resolveRecommendationAvatars(voice, integration_type, supabase, user_id);
+
+    // ── 10. Cache voice ──
     const newVersion = (cached?.version ?? 0) + 1;
-
     await supabase
       .from("integration_insights")
       .upsert({
         user_id,
         character_id,
         integration_type,
-        insights_json: insights,
+        insights_json: voice,
         data_hash: dataHash,
         version: newVersion,
         previous_insights_json: cached?.insights_json ?? null,
@@ -394,9 +942,9 @@ Deno.serve(async (req: Request) => {
         onConflict: "user_id,character_id,integration_type",
       });
 
-    return jsonResponse(insights);
+    return json({ data: dataLayer, voice });
   } catch (err) {
     console.error("Unhandled error:", err);
-    return jsonResponse({ error: "Internal error" }, 500);
+    return json({ error: "Internal error" }, 500);
   }
 });

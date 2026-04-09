@@ -15,11 +15,20 @@ const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 // ── Types ──────────────────────────────────────────────
 
+export interface UpcomingStream {
+  channelName: string;
+  title: string;
+  category: string;
+  startTime: string; // ISO
+  isRecurring: boolean;
+}
+
 export interface TwitchContext {
   username: string;
   followedChannels: Array<{ name: string; game?: string }>;
-  liveNow: Array<{ name: string; game: string; title: string; viewers: number }>;
+  liveNow: Array<{ name: string; game: string; title: string; viewers: number; started_at?: string }>;
   topGames: string[]; // derived from followed channels' categories
+  upcomingStreams: UpcomingStream[];
 }
 
 interface TwitchToken {
@@ -85,7 +94,11 @@ export async function getTwitchContext(
     const live = await fetchFollowedStreams(accessToken, twitchUserId);
     console.log(`[twitch_context] Live followed streams: ${live.length}`);
 
-    // 6. Derive top games from followed channels
+    // 6. Fetch schedules for top followed channels (parallel, best-effort)
+    const upcoming = await fetchUpcomingSchedules(accessToken, followed.slice(0, 8));
+    console.log(`[twitch_context] Upcoming scheduled streams: ${upcoming.length}`);
+
+    // 7. Derive top games from followed channels
     const gameCounts = new Map<string, number>();
     for (const stream of [...followed, ...live]) {
       const game = stream.game || stream.gameName;
@@ -98,7 +111,7 @@ export async function getTwitchContext(
       .slice(0, 5)
       .map(([game]) => game);
 
-    // 7. Build context
+    // 8. Build context
     const context: TwitchContext = {
       username: (tokenData.twitch_username as string) ?? "Unknown",
       followedChannels: followed.slice(0, 20).map((ch) => ({
@@ -110,11 +123,13 @@ export async function getTwitchContext(
         game: s.gameName,
         title: s.title,
         viewers: s.viewers,
+        ...(s.startedAt ? { started_at: s.startedAt } : {}),
       })),
       topGames,
+      upcomingStreams: upcoming,
     };
 
-    // 8. Cache
+    // 9. Cache
     await supabase.from("twitch_context_cache").upsert(
       {
         user_id: userId,
@@ -152,6 +167,14 @@ export function formatTwitchForPrompt(ctx: TwitchContext): string {
 
   if (ctx.topGames.length > 0) {
     parts.push(`Top games/categories: ${ctx.topGames.join(", ")}`);
+  }
+
+  if (ctx.upcomingStreams?.length > 0) {
+    const streams = ctx.upcomingStreams
+      .slice(0, 3)
+      .map((s) => `${s.channelName} — ${s.category || s.title} at ${s.startTime}`)
+      .join(", ");
+    parts.push(`Upcoming scheduled: ${streams}`);
   }
 
   return parts.join("\n");
@@ -208,6 +231,7 @@ async function refreshTwitchToken(
 
 interface FollowedChannel {
   name: string;
+  broadcasterId: string;
   game?: string;
 }
 
@@ -216,6 +240,7 @@ interface LiveStream {
   gameName: string;
   title: string;
   viewers: number;
+  startedAt?: string;
 }
 
 async function fetchFollowedChannels(
@@ -239,9 +264,60 @@ async function fetchFollowedChannels(
   }
 
   const data = await res.json();
-  return (data.data ?? []).map((ch: { broadcaster_name: string }) => ({
+  return (data.data ?? []).map((ch: { broadcaster_id: string; broadcaster_name: string }) => ({
     name: ch.broadcaster_name,
+    broadcasterId: ch.broadcaster_id,
   }));
+}
+
+async function fetchUpcomingSchedules(
+  accessToken: string,
+  channels: FollowedChannel[],
+): Promise<UpcomingStream[]> {
+  const now = new Date();
+  const weekFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const results: UpcomingStream[] = [];
+
+  // Fetch in parallel, best-effort (many streamers have no schedule)
+  const fetches = channels.map(async (ch) => {
+    try {
+      const params = new URLSearchParams({
+        broadcaster_id: ch.broadcasterId,
+        start_time: now.toISOString(),
+        first: "5",
+      });
+      const res = await fetch(
+        `https://api.twitch.tv/helix/schedule?${params}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Client-Id": TWITCH_CLIENT_ID,
+          },
+        },
+      );
+      if (!res.ok) return; // 404 = no schedule set, that's fine
+
+      const data = await res.json();
+      const segments = data?.data?.segments ?? [];
+      for (const seg of segments) {
+        const start = new Date(seg.start_time);
+        if (start > weekFromNow || seg.canceled_until) continue;
+        results.push({
+          channelName: ch.name,
+          title: seg.title || "",
+          category: seg.category?.name || "",
+          startTime: seg.start_time,
+          isRecurring: seg.is_recurring ?? false,
+        });
+      }
+    } catch { /* skip */ }
+  });
+
+  await Promise.all(fetches);
+
+  // Sort by start time, return top 5
+  results.sort((a, b) => a.startTime.localeCompare(b.startTime));
+  return results.slice(0, 5);
 }
 
 async function fetchFollowedStreams(
@@ -266,11 +342,12 @@ async function fetchFollowedStreams(
 
   const data = await res.json();
   return (data.data ?? []).map(
-    (s: { user_name: string; game_name: string; title: string; viewer_count: number }) => ({
+    (s: { user_name: string; game_name: string; title: string; viewer_count: number; started_at?: string }) => ({
       name: s.user_name,
       gameName: s.game_name,
       title: s.title,
       viewers: s.viewer_count,
+      startedAt: s.started_at,
     }),
   );
 }
