@@ -103,14 +103,56 @@ function buildDataLayer(rawData: unknown, type: string): Record<string, unknown>
 
     case "events": {
       const events = rawData as Array<Record<string, unknown>> | null;
-      if (!Array.isArray(events)) return { events: [] };
+      if (!Array.isArray(events)) return { events: [], event_count: 0, stats: {} };
+
+      const now = new Date();
+      const weekEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const thisWeekend = events.filter((e) => {
+        const d = new Date(e.date as string);
+        return d <= weekEnd;
+      });
+
+      // Genre breakdown
+      const genres = new Map<string, number>();
+      for (const e of events) {
+        const cat = (e.category as string) || "other";
+        genres.set(cat, (genres.get(cat) ?? 0) + 1);
+      }
+
+      // Venue stats
+      const venues = new Set(events.map((e) => e.venue as string));
+      const cities = new Set(events.map((e) => e.city as string));
+
+      // Top artist matches
+      const topArtistMatches = events.filter((e) => e.isTopArtist);
+
+      // Price range across all events
+      const prices = events
+        .filter((e) => e.priceMin != null)
+        .map((e) => ({ min: e.priceMin as number, max: e.priceMax as number, currency: e.currency as string }));
+      const priceRange = prices.length > 0 ? {
+        min: Math.min(...prices.map((p) => p.min)),
+        max: Math.max(...prices.map((p) => p.max)),
+        currency: prices[0].currency,
+      } : null;
+
       return {
         events: events.map((e) => ({
           name: e.name, artist: e.artist, date: e.date,
           venue: e.venue, city: e.city, category: e.category,
-          genre: e.genre, ticket_url: e.ticketUrl, image_url: e.imageUrl, is_top_artist: e.isTopArtist,
+          genre: e.genre, ticket_url: e.ticketUrl, image_url: e.imageUrl,
+          is_top_artist: e.isTopArtist,
+          price_min: e.priceMin ?? null, price_max: e.priceMax ?? null, currency: e.currency ?? null,
         })),
         event_count: events.length,
+        this_week: thisWeekend.length,
+        stats: {
+          genre_breakdown: Object.fromEntries(genres),
+          venue_count: venues.size,
+          city_count: cities.size,
+          top_artist_matches: topArtistMatches.length,
+          price_range: priceRange,
+        },
       };
     }
 

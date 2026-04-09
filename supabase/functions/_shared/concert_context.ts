@@ -29,6 +29,9 @@ export interface NearbyEvent {
   city: string;
   ticketUrl?: string;
   imageUrl?: string;    // event image from Ticketmaster
+  priceMin?: number;    // minimum ticket price
+  priceMax?: number;    // maximum ticket price
+  currency?: string;    // e.g. "EUR", "USD"
   isTopArtist: boolean; // true if artist matches user's top_artists
 }
 
@@ -107,6 +110,10 @@ export async function findNearbyEvents(
       ?? images.find((i) => i.ratio === "16_9")
       ?? images[0];
 
+    // Price range
+    const priceRanges = (e.priceRanges ?? []) as Array<{ min: number; max: number; currency: string }>;
+    const price = priceRanges[0];
+
     allEvents.push({
       name: e.name,
       artist: artistName,
@@ -117,6 +124,9 @@ export async function findNearbyEvents(
       city: venue?.city?.name ?? "",
       ticketUrl: e.url,
       imageUrl: img?.url,
+      priceMin: price?.min,
+      priceMax: price?.max,
+      currency: price?.currency,
       isTopArtist: topArtistsLower.has(artistName.toLowerCase()),
     });
   };
