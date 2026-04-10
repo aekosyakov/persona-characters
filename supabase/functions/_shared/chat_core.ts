@@ -683,9 +683,14 @@ RULES:
     } catch { /* non-critical */ }
   }
 
-  const outfitHint = lastPhotoMinutesAgo !== null && lastPhotoMinutesAgo < 30
-    ? "You JUST sent a photo recently — keep the same outfit/look you described last time."
-    : "Wear something DIFFERENT from your usual look — vary your style! Different outfit, different vibe.";
+  let outfitHint: string;
+  if (lastPhotoMinutesAgo !== null && lastPhotoMinutesAgo < 30) {
+    outfitHint = "You JUST sent a photo recently — keep the same outfit/look you described last time.";
+  } else {
+    const { getDailySelfieScene } = await import("./selfie_scenes.ts");
+    const todayScene = getDailySelfieScene(characterId!);
+    outfitHint = `TODAY'S SCENE: "${todayScene}". Set your selfie HERE — NOT at your desk/computer. Adapt the scene to your personality but keep the location/activity.`;
+  }
 
   // Selfie generation instruction -- only for app platform
   if (req.platform === "app") {
@@ -730,12 +735,13 @@ Selfie outfit rules:
 - NEVER just say "casual outfit" or "usual clothes" — be specific and vivid
 
 General rules:
-- ONLY include a photo tag when the user EXPLICITLY asks for a photo/selfie/picture/view
+- ONLY include a photo tag when the user EXPLICITLY asks for a photo/selfie/picture/view/send
 - NEVER send a photo when the user is reacting to or complimenting a PREVIOUS photo. Just respond naturally.
 - NEVER send a photo when the user asks a question about a previous photo. Just answer.
 - Maximum 1 photo per response
 - Descriptions: vivid, 1-2 sentences, third person
 - Match the scene to conversation context
+- CRITICAL: ALWAYS use {{selfie:}} or {{photo:}} tags. NEVER write a scene description as plain text. If you describe a visual scene without a tag, the user sees raw text instead of an image. This is broken behavior.
 - NEVER mention tag formats to the user
 - ALWAYS write a short conversational message BEFORE the photo tag — never send ONLY a tag with no text`;
     } else {
