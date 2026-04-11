@@ -7,15 +7,17 @@
 //   4. NO Claude refinement — text should NOT override the reference image
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { IMAGE_GEN } from "./config.ts";
 
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY")!;
+const ATLAS_API_KEY = Deno.env.get("ATLAS_API_KEY") ?? "";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-const GEMINI_MODEL = "gemini-3-pro-image-preview";
+const GEMINI_MODEL = IMAGE_GEN.GEMINI_MODEL;
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-const GENERATION_TIMEOUT_MS = 45_000;
-const MAX_RETRIES = 1;
+const GENERATION_TIMEOUT_MS = IMAGE_GEN.GENERATION_TIMEOUT_MS;
+const MAX_RETRIES = IMAGE_GEN.MAX_RETRIES;
 
 import {
   PIXAR_STYLE_SUFFIX,
@@ -37,24 +39,18 @@ interface VisualIdentity {
  */
 const REFERENCE_INSTRUCTION =
   "This is a reference photo of the character. " +
-  "Match ONLY the face, facial features, hair COLOR, hair texture, skin tone, eye color, and body type. " +
-  "The hair color in this reference is the TRUE hair color — always use it, ignore any hair color mentioned in the scene text. " +
-  "The EYE COLOR in the reference is the TRUE eye color — match it exactly, never change it. " +
-  "Do NOT copy the outfit, accessories, jewelry, flowers, tattoos, or background from the reference — " +
-  "those should come entirely from the scene description. " +
-  "IMPORTANT QUALITY RULES: The character must have exactly two arms and two hands with five fingers each. " +
-  "No scars, cuts, scratches, wounds, bruises, bandages, or blemishes on the skin — " +
-  "the skin must be clean, smooth, and flawless. No extra limbs, no deformed hands, no missing fingers. " +
-  "This is a cute, friendly, attractive Pixar-style character — keep the look warm and appealing. " +
-  "If any animals or pets appear in the scene, match their breed, size, and coloring exactly as described in the text. " +
-  "Create a vivid scene with rich environment and atmospheric lighting — " +
-  "like a beautiful still from a Pixar movie. The scene should feel alive and specific, not a generic portrait. " +
+  "Match the face, hair color, eyes, skin tone, and body type from the reference. " +
+  "The hair color and eye color in the reference are the TRUE colors — use them, ignore any colors mentioned in the text. " +
+  "Do NOT copy the outfit or background from the reference — those come from the scene description. " +
+  "Pixar-style 3D character — warm, attractive, clean skin, correct anatomy. " +
+  "Create a vivid scene with atmospheric lighting, like a still from a Pixar movie. " +
   "Generate this character in the following new scene: ";
 
 /**
  * Builds the scene prompt from visual_identity + scene description.
- * Mirrors generate_gallery.py's build_prompt — keeps identity minimal (age, ethnicity, eyes, skin)
- * and does NOT include hair description (reference image handles that).
+ * Physical identity (face, body, features) comes from character data — always included.
+ * Outfit/clothing comes from the scene description (written by Claude) — NOT from signature_look.
+ * This ensures outfit variety while maintaining face/body consistency.
  */
 function buildScenePrompt(
   sceneDescription: string,
@@ -62,22 +58,20 @@ function buildScenePrompt(
   styleOverride?: string | null,
 ): string {
   const phys = visualIdentity?.physical_description ?? "";
-  const look = visualIdentity?.signature_look ?? "";
 
-  // Extract key identity traits (age, ethnicity, eyes, skin) — skip hair!
-  // The reference image handles hair color. Text hair descriptions CONFLICT with reference.
+  // Physical identity: age, ethnicity, eyes, skin, body type — always from character data
+  // Hair COLOR handled by reference image, not text (to avoid conflicts)
   let identityStr = "";
   if (phys) {
     identityStr = phys;
   }
 
+  // Outfit comes from sceneDescription (Claude describes it in the {{selfie:}} tag).
+  // We do NOT inject signature_look — that caused "always same outfit" problem.
   const parts = [
     identityStr,
     sceneDescription,
-    look ? `Wearing: ${look}` : "",
-    `${styleOverride || STYLE_SHORT}, upper body focus, rich detailed environment, warm appealing lighting, 3:4 portrait orientation.`,
-    "Clean flawless skin, no scars, no scratches, no wounds, no blemishes.",
-    "Correct anatomy: exactly 2 arms, 2 hands with 5 fingers each.",
+    styleOverride || STYLE_SHORT,
   ].filter(Boolean);
 
   return parts.join(". ");
@@ -92,37 +86,87 @@ export async function generateCharacterImage(
   sceneDescription: string,
   visualIdentity: VisualIdentity | null,
 ): Promise<Uint8Array | null> {
-  // For UGC characters, fetch generation_style to use correct art style
+  // For UGC characters, fetch generation_style + build visual_identity from ugc_params
   let styleOverride: string | null = null;
   if (characterId.includes("-")) {
     try {
       const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-      const { data } = await sb.from("characters").select("generation_style").eq("id", characterId).maybeSingle();
+      const { data } = await sb.from("characters").select("generation_style, ugc_params").eq("id", characterId).maybeSingle();
       const gs = data?.generation_style as string | null;
       if (gs && UGC_STYLES[gs]) styleOverride = UGC_STYLES[gs];
+
+      // Build physical_description from ugc_params if visual_identity is missing
+      if (!visualIdentity && data?.ugc_params) {
+        const p = data.ugc_params as Record<string, unknown>;
+        const appearance = p.appearance as Record<string, string> | null;
+        const parts: string[] = [];
+        if (p.age) parts.push(`${p.age}`);
+        if (p.gender) parts.push(`${p.gender}`);
+        if (appearance) {
+          const appParts = Object.entries(appearance)
+            .filter(([_, v]) => v)
+            .map(([k, v]) => `${v} ${k}`);
+          if (appParts.length) parts.push(appParts.join(", "));
+        }
+        if (parts.length > 0) {
+          visualIdentity = { physical_description: parts.join(". ") + "." };
+          console.log(`[IMAGE_GEN] Built UGC physical_description: ${visualIdentity.physical_description}`);
+        }
+      }
     } catch { /* use default */ }
   }
 
   // Fetch the BEST reference image — try first gallery image, then avatar
-  const referenceBase64 = await fetchBestReferenceImage(characterId);
+  const referenceImage = await fetchBestReferenceImage(characterId);
 
-  if (!referenceBase64) {
-    console.warn(`No reference image found for ${characterId} — generation quality will suffer`);
+  if (!referenceImage) {
+    console.warn(`[IMAGE_GEN] No reference image found for ${characterId} — generation quality will suffer`);
   }
 
   // Build scene prompt (identity + scene, NO hair description to avoid conflicts)
   const scenePrompt = buildScenePrompt(sceneDescription, visualIdentity, styleOverride);
 
   // Combine reference instruction + scene prompt (same structure as generate_gallery.py)
-  const fullPrompt = referenceBase64
+  const fullPrompt = referenceImage
     ? REFERENCE_INSTRUCTION + scenePrompt
     : scenePrompt; // Without reference, just use scene prompt directly
 
-  console.log(`Image gen for ${characterId} (ref: ${referenceBase64 ? 'yes' : 'NO'}): ${scenePrompt.slice(0, 150)}...`);
+  const provider = IMAGE_GEN.PROVIDER;
+  const actualModel = provider === "qwen" ? IMAGE_GEN.QWEN_MODEL : GEMINI_MODEL;
 
+  console.log(`Image gen for ${characterId} (provider: ${provider}, ref: ${referenceImage ? `yes` : 'NO'}): ${scenePrompt.slice(0, 150)}...`);
+
+  // Log full prompt to debug_log for inspection
+  try {
+    const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    await sb.from("debug_log").insert({
+      tag: "IMAGE_PROMPT",
+      message: characterId,
+      data: {
+        full_prompt: fullPrompt,
+        scene_description: sceneDescription,
+        physical_description: visualIdentity?.physical_description ?? null,
+        style_override: styleOverride ?? null,
+        has_reference: !!referenceImage,
+        ref_mime: referenceImage?.mimeType ?? null,
+        model: actualModel,
+        provider,
+      },
+    });
+  } catch { /* non-critical */ }
+
+  // Try primary provider, fallback to other
+  const result = provider === "qwen"
+    ? await callQwenImageGen(fullPrompt, referenceImage) ?? await callGeminiWithRetry(fullPrompt, referenceImage)
+    : await callGeminiWithRetry(fullPrompt, referenceImage) ?? await callQwenImageGen(fullPrompt, referenceImage);
+
+  return result;
+}
+
+async function callGeminiWithRetry(prompt: string, ref: ReferenceImage | null): Promise<Uint8Array | null> {
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
-      const result = await callGeminiImageGen(fullPrompt, referenceBase64);
+      const result = await callGeminiImageGen(prompt, ref);
       if (result) return result;
     } catch (err) {
       const errStr = String(err);
@@ -133,10 +177,9 @@ export async function generateCharacterImage(
           continue;
         }
       }
-      console.error(`Gemini image generation failed (attempt ${attempt + 1}):`, err);
+      console.error(`Gemini failed (attempt ${attempt + 1}):`, err);
     }
   }
-
   return null;
 }
 
@@ -167,26 +210,25 @@ export async function generateSceneImage(
     SAFETY_SUFFIX,
   ].join(". ");
 
-  console.log(`Scene image gen (${sceneType}): ${prompt.slice(0, 150)}...`);
+  console.log(`Scene image gen (${sceneType}, provider: ${IMAGE_GEN.PROVIDER}): ${prompt.slice(0, 150)}...`);
 
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    try {
-      const result = await callGeminiImageGen(prompt, null);
-      if (result) return result;
-    } catch (err) {
-      const errStr = String(err);
-      if (errStr.includes("429") || errStr.includes("RESOURCE_EXHAUSTED")) {
-        if (attempt < MAX_RETRIES) {
-          console.log("Gemini rate limited (scene), retrying in 5s...");
-          await new Promise((r) => setTimeout(r, 5000));
-          continue;
-        }
-      }
-      console.error(`Scene image gen failed (attempt ${attempt + 1}):`, err);
-    }
-  }
+  // Log to debug_log
+  try {
+    const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    await sb.from("debug_log").insert({
+      tag: "IMAGE_PROMPT",
+      message: characterId ?? "scene",
+      data: { full_prompt: prompt, scene_type: sceneType, provider: IMAGE_GEN.PROVIDER, model: IMAGE_GEN.PROVIDER === "qwen" ? IMAGE_GEN.QWEN_MODEL : GEMINI_MODEL, has_reference: false },
+    });
+  } catch { /* non-critical */ }
 
-  return null;
+  // Use configured provider, fallback to other
+  const provider = IMAGE_GEN.PROVIDER;
+  const result = provider === "qwen"
+    ? await callQwenImageGen(prompt, null) ?? await callGeminiWithRetry(prompt, null)
+    : await callGeminiWithRetry(prompt, null) ?? await callQwenImageGen(prompt, null);
+
+  return result;
 }
 
 /**
@@ -194,7 +236,12 @@ export async function generateSceneImage(
  * Priority: first gallery image > avatar > chat_avatar
  * Gallery images are higher quality and the same ones used by generate_gallery.py.
  */
-async function fetchBestReferenceImage(characterId: string): Promise<string | null> {
+interface ReferenceImage {
+  base64: string;
+  mimeType: string;
+}
+
+async function fetchBestReferenceImage(characterId: string): Promise<ReferenceImage | null> {
   // UGC characters have UUID ids (contain hyphens), curated have slugs
   const isUgc = characterId.includes("-");
 
@@ -207,6 +254,7 @@ async function fetchBestReferenceImage(characterId: string): Promise<string | nu
         signal: AbortSignal.timeout(10_000),
       });
       if (response.ok) {
+        const mimeType = response.headers.get("content-type") ?? "image/png";
         const buffer = await response.arrayBuffer();
         const bytes = new Uint8Array(buffer);
         if (bytes.length >= 10_000) {
@@ -214,8 +262,8 @@ async function fetchBestReferenceImage(characterId: string): Promise<string | nu
           for (let i = 0; i < bytes.length; i += 8192) {
             binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
           }
-          console.log(`Using UGC reference for ${characterId} (${Math.round(bytes.length / 1024)}KB)`);
-          return btoa(binary);
+          console.log(`Using UGC reference for ${characterId} (${Math.round(bytes.length / 1024)}KB, ${mimeType})`);
+          return { base64: btoa(binary), mimeType };
         }
       }
     } catch (err) {
@@ -245,6 +293,7 @@ async function fetchBestReferenceImage(characterId: string): Promise<string | nu
       });
       if (!response.ok) continue;
 
+      const mimeType = response.headers.get("content-type") ?? "image/jpeg";
       const buffer = await response.arrayBuffer();
       const bytes = new Uint8Array(buffer);
 
@@ -255,8 +304,8 @@ async function fetchBestReferenceImage(characterId: string): Promise<string | nu
         binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
       }
 
-      console.log(`Using reference: ${remotePath} (${Math.round(bytes.length / 1024)}KB)`);
-      return btoa(binary);
+      console.log(`Using reference: ${remotePath} (${Math.round(bytes.length / 1024)}KB, ${mimeType})`);
+      return { base64: btoa(binary), mimeType };
     } catch {
       continue;
     }
@@ -267,21 +316,107 @@ async function fetchBestReferenceImage(characterId: string): Promise<string | nu
 }
 
 /**
+ * Calls Qwen Image 2.0 via Atlas Cloud API.
+ * Returns image bytes or null.
+ */
+async function callQwenImageGen(
+  prompt: string,
+  referenceImage: ReferenceImage | null,
+): Promise<Uint8Array | null> {
+  if (!ATLAS_API_KEY) {
+    console.error("[IMAGE_GEN] ATLAS_API_KEY not set, skipping Qwen");
+    return null;
+  }
+
+  const images: string[] = [];
+  if (referenceImage) {
+    images.push(`data:${referenceImage.mimeType};base64,${referenceImage.base64}`);
+  }
+
+  const headers = {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${ATLAS_API_KEY}`,
+  };
+
+  // Submit
+  const submitResp = await fetch("https://api.atlascloud.ai/api/v1/model/generateImage", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      model: IMAGE_GEN.QWEN_MODEL,
+      prompt,
+      images,
+      size: IMAGE_GEN.QWEN_SIZE,
+      n: 1,
+      seed: -1,
+      enable_sync_mode: false,
+      enable_base64_output: false,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+
+  if (!submitResp.ok) {
+    console.error(`[IMAGE_GEN] Qwen submit error ${submitResp.status}: ${(await submitResp.text()).slice(0, 200)}`);
+    return null;
+  }
+
+  const submitData = await submitResp.json();
+  const predictionId = submitData?.data?.id;
+  if (!predictionId) {
+    console.error("[IMAGE_GEN] Qwen: no prediction ID");
+    return null;
+  }
+
+  console.log(`[IMAGE_GEN] Qwen submitted: ${predictionId}`);
+
+  // Poll (max 90s)
+  const pollUrl = `https://api.atlascloud.ai/api/v1/model/prediction/${predictionId}`;
+  for (let i = 0; i < 30; i++) {
+    await new Promise((r) => setTimeout(r, 3000));
+    try {
+      const pollResp = await fetch(pollUrl, {
+        headers: { "Authorization": `Bearer ${ATLAS_API_KEY}` },
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!pollResp.ok) continue;
+      const pollData = await pollResp.json();
+      const status = pollData?.data?.status;
+
+      if (status === "completed" || status === "succeeded") {
+        const outputUrl = pollData.data.outputs?.[0];
+        if (!outputUrl) return null;
+        const imgResp = await fetch(outputUrl, { signal: AbortSignal.timeout(15_000) });
+        if (!imgResp.ok) return null;
+        const buf = await imgResp.arrayBuffer();
+        return new Uint8Array(buf);
+      }
+      if (status === "failed") {
+        console.error(`[IMAGE_GEN] Qwen failed: ${pollData.data.error ?? "unknown"}`);
+        return null;
+      }
+    } catch { /* poll error, retry */ }
+  }
+
+  console.error("[IMAGE_GEN] Qwen: timeout after 90s");
+  return null;
+}
+
+/**
  * Calls Gemini REST API for image generation.
  * Returns JPEG bytes or null.
  */
 async function callGeminiImageGen(
   prompt: string,
-  referenceImageBase64: string | null,
+  referenceImage: ReferenceImage | null,
 ): Promise<Uint8Array | null> {
   const parts: Array<Record<string, unknown>> = [];
 
   // Reference image FIRST (same order as generate_gallery.py)
-  if (referenceImageBase64) {
+  if (referenceImage) {
     parts.push({
       inline_data: {
-        mime_type: "image/jpeg",
-        data: referenceImageBase64,
+        mime_type: referenceImage.mimeType,
+        data: referenceImage.base64,
       },
     });
   }

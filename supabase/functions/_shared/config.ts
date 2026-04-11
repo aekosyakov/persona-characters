@@ -243,7 +243,12 @@ export const PHOTO_DELIVERY = {
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const IMAGE_GEN = {
-  /** Model for character/scene photos */
+  /** Primary provider: "qwen" | "gemini" */
+  PROVIDER: "qwen" as "qwen" | "gemini",
+  /** Qwen model via Atlas Cloud */
+  QWEN_MODEL: "qwen/qwen-image-2.0/edit",
+  QWEN_SIZE: "768*1024", // 3:4 portrait
+  /** Gemini model (fallback) */
   GEMINI_MODEL: "gemini-3-pro-image-preview",
   /** Model for UGC avatar generation */
   UGC_GEMINI_MODEL: "gemini-3.1-flash-image-preview",

@@ -902,6 +902,7 @@ async function postProcess(
   prepared: PreparedChat,
   fullAssistantMessage: string,
   tokensUsed: number,
+  earlyPhotoPromise?: Promise<Uint8Array | null> | null,
 ): Promise<ChatCoreResponse> {
   const _dbLog = async (tag: string, msg: string, data?: Record<string, unknown>) => {
     try {
@@ -1005,26 +1006,33 @@ async function postProcess(
           // Route to correct generator based on photo type
           const generationId = crypto.randomUUID();
           imagePromise = (async () => {
+            const t0 = Date.now();
             try {
               let imageBytes: Uint8Array | null = null;
 
-              await _dbLog("PHOTO", `generating ${photoTag.type} for ${characterId}, desc: "${photoTag.description.slice(0, 60)}"`);
-
-              if (photoTag.type === "selfie") {
-                imageBytes = await generateCharacterImage(
-                  characterId,
-                  photoTag.description,
-                  prepared.visualIdentity,
-                );
+              // Use early-started generation if available (started during streaming)
+              if (earlyPhotoPromise) {
+                await _dbLog("PHOTO_TIMING", `AWAITING early gen ${photoTag.type} for ${characterId} (started during stream)`);
+                imageBytes = await earlyPhotoPromise;
               } else {
-                imageBytes = await generateSceneImage(
-                  photoTag.description,
-                  photoTag.type,
-                  characterId,
-                );
+                await _dbLog("PHOTO_TIMING", `START gen ${photoTag.type} for ${characterId} (post-stream)`);
+                if (photoTag.type === "selfie") {
+                  imageBytes = await generateCharacterImage(
+                    characterId,
+                    photoTag.description,
+                    prepared.visualIdentity,
+                  );
+                } else {
+                  imageBytes = await generateSceneImage(
+                    photoTag.description,
+                    photoTag.type,
+                    characterId,
+                  );
+                }
               }
 
-              await _dbLog("PHOTO", `generation result: ${imageBytes ? `${imageBytes.length} bytes` : 'NULL (failed)'}`);
+              const t1 = Date.now();
+              await _dbLog("PHOTO_TIMING", `GEN done: ${((t1 - t0) / 1000).toFixed(1)}s, ${imageBytes ? `${imageBytes.length} bytes` : 'NULL'}`);
 
               if (!imageBytes) return null;
 
@@ -1034,7 +1042,8 @@ async function postProcess(
                 characterId,
               );
 
-              await _dbLog("PHOTO", `upload result: ${uploadResult ? 'OK' : 'FAILED'}`);
+              const t2 = Date.now();
+              await _dbLog("PHOTO_TIMING", `UPLOAD done: ${((t2 - t1) / 1000).toFixed(1)}s, total so far: ${((t2 - t0) / 1000).toFixed(1)}s`);
 
               if (!uploadResult) return null;
 
@@ -1707,6 +1716,11 @@ export async function processChatStreaming(
   const decoder = new TextDecoder();
   let buffer = "";
 
+  // Early photo detection: start generation while still streaming text
+  let earlyPhotoPromise: Promise<Uint8Array | null> | null = null;
+  let _earlyPhotoTag: { type: string; description: string } | null = null;
+  let photoDetected = false;
+
   const transformStream = new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controller) {
       // Pass through the raw chunk
@@ -1734,12 +1748,36 @@ export async function processChatStreaming(
           // Skip unparseable lines
         }
       }
+
+      // Early photo detection — start generation ASAP while text still streams
+      // Only if quota available (actual claim happens in postProcess)
+      if (!photoDetected && prepared.imageQuotaRemaining > 0 && fullAssistantMessage.includes("}}")) {
+        const tag = extractAnyPhotoTag(fullAssistantMessage);
+        if (tag) {
+          photoDetected = true;
+          _earlyPhotoTag = tag;
+          console.log(`[EARLY_PHOTO] Detected ${tag.type} tag mid-stream, starting generation now`);
+          if (tag.type === "selfie") {
+            earlyPhotoPromise = generateCharacterImage(
+              prepared.characterId,
+              tag.description,
+              prepared.visualIdentity,
+            );
+          } else {
+            earlyPhotoPromise = generateSceneImage(
+              tag.description,
+              tag.type as "pov" | "pet" | "atmosphere" | "workspace" | "selfie",
+              prepared.characterId,
+            );
+          }
+        }
+      }
     },
 
     async flush() {
-      // Stream is done -- run post-processing
+      // Stream is done -- run post-processing (photo gen already started if tag was found)
       try {
-        const result = await postProcess(prepared, fullAssistantMessage, tokensUsed);
+        const result = await postProcess(prepared, fullAssistantMessage, tokensUsed, earlyPhotoPromise);
         resolvePostProcess(result);
       } catch (err) {
         rejectPostProcess(err);
