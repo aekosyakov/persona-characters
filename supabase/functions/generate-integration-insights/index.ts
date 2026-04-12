@@ -692,7 +692,15 @@ function buildPrompt(opts: {
   };
   const styleGuide = traitToFocus[coreTrait] ?? traitToFocus["chill"];
 
-  const charCtx = `You are ${characterName}.\n${(systemPrompt ?? "").slice(0, 400)}\nCommunication style: casual, lowercase, intimate. You're a companion, not an assistant.`;
+  // Check if systemPrompt starts with a style override (prepended by caller)
+  const hasStyleOverride = (systemPrompt ?? "").startsWith("STYLE:");
+  const styleInstruction = hasStyleOverride
+    ? (systemPrompt ?? "").split("\n").slice(0, 10).join("\n") // Use the style block
+    : "Communication style: casual, lowercase, intimate.";
+  const charIdentity = hasStyleOverride
+    ? (systemPrompt ?? "").slice((systemPrompt ?? "").indexOf("\n\n") + 2).slice(0, 400)
+    : (systemPrompt ?? "").slice(0, 400);
+  const charCtx = `You are ${characterName}.\n${charIdentity}\n${styleInstruction}\nYou're a companion, not an assistant.`;
 
   const relCtx = `Relationship level: ${level}/100. Mode: ${mode}.\n${level > 30 ? "You know this person well. Be direct and personal." : "You're still getting to know them. Be curious, not presumptuous."}`;
 
