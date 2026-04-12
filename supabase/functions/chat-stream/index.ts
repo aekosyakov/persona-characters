@@ -28,6 +28,7 @@ interface ChatRequest {
   trigger_context?: Record<string, string>;
   suppress_selfie?: boolean;
   integration_context?: { type: string; data: string };
+  photo_request?: { category: string; subcategory: string; scene_hint: string };
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -71,6 +72,7 @@ Deno.serve(async (req: Request) => {
       trigger_context: triggerContext,
       suppress_selfie: suppressSelfie,
       integration_context: integrationContext,
+      photo_request: photoRequest,
     } = (await req.json()) as ChatRequest;
 
     if ((!content || content.trim().length === 0) && !imageUrl && !trigger) {
@@ -95,6 +97,7 @@ Deno.serve(async (req: Request) => {
       authHeader,
       suppressSelfie: suppressSelfie ?? false,
       integrationContext: integrationContext,
+      photoRequest: photoRequest,
     });
 
     // --- 4. Build SSE response stream ---

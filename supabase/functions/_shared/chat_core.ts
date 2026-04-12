@@ -6,7 +6,7 @@ import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-
 import { buildAmbientContext } from "./ambient_context.ts";
 import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
-import { extractSelfieTag as _extractSelfieTag, extractAnyPhotoTag, stripSelfieTag } from "./selfie_tags.ts";
+import { extractSelfieTag as _extractSelfieTag, extractAnyPhotoTag, stripSelfieTag, detectLeakedDescription } from "./selfie_tags.ts";
 import { generateCharacterImage, generateSceneImage, uploadGeneratedSelfie } from "./image_gen.ts";
 import { getDiscoverySuggestions, detectDiscoveryTap, type DiscoverySuggestion, type CtaCard } from "./discovery_suggestions.ts";
 import { resolveVoiceType, buildVoiceIntegrationPrompt } from "./voice_guides.ts";
@@ -41,6 +41,37 @@ const MEMORY_CAP = _MEMORY_CAP;
 // Derived from config
 const MEMORY_NUDGE_COOLDOWN_DAYS = CHAT.MEMORY_NUDGE_COOLDOWN_DAYS;
 const SESSION_GAP_MS = CHAT.SESSION_GAP_MS;
+
+/**
+ * Adds cache_control breakpoint to conversation history for prompt caching.
+ * Marks the second-to-last message so everything before it gets cached.
+ * TTL: 5 minutes — covers rapid back-and-forth in a chat session.
+ */
+function addCacheBreakpoint(
+  messages: Array<{ role: string; content: string | unknown[] }>,
+): Array<{ role: string; content: unknown }> {
+  if (messages.length < 4) return messages; // too short to benefit from caching
+
+  const breakpointIdx = messages.length - 2; // second-to-last
+  return messages.map((msg, i) => {
+    if (i !== breakpointIdx) return msg;
+    // Convert content to array format with cache_control on last block
+    if (typeof msg.content === "string") {
+      return {
+        role: msg.role,
+        content: [{ type: "text", text: msg.content, cache_control: { type: "ephemeral" } }],
+      };
+    }
+    // Already array (e.g. image + text) — add cache_control to last block
+    const blocks = msg.content as Array<Record<string, unknown>>;
+    return {
+      role: msg.role,
+      content: blocks.map((b, j) =>
+        j === blocks.length - 1 ? { ...b, cache_control: { type: "ephemeral" } } : b
+      ),
+    };
+  });
+}
 
 /** Universal response style rules -- same for every character */
 const RESPONSE_STYLE_RULES = `## How You Respond — CRITICAL RULES
@@ -89,9 +120,9 @@ Rules for suggestions:
 - MUST be in the same language as YOUR response
 - Context-aware: relate to your message or conversation topic
 - Mix: 2 reactions/emotions, 2 follow-up questions, 2 playful or unexpected
-- NEVER write topic labels or third-person descriptions (BAD: "Memory transition", "Night session", "Ask about...")
+- Do NOT suggest asking for photos, selfies, music, or videos — those are handled separately
+- NEVER write topic labels or third-person descriptions
 - NEVER write things YOU would say — these are the USER's replies
-- GOOD examples: "Серьёзно?!", "А что дальше было?", "Расскажи подробнее", "Хочу попробовать", "Это так круто"
 - No generic filler ("Tell me more", "That's cool", "Interesting", "Wow")
 - Never repeat suggestions from recent messages
 - ALWAYS include this block, even for short replies`;
@@ -118,12 +149,14 @@ export interface ChatCoreRequest {
   suppressSelfie?: boolean;
   /** Hidden context from integration popups (e.g. music taste data for "suggest playlist" button) */
   integrationContext?: { type: string; data: string };
+  /** Photo menu request — forces photo generation with scene_hint */
+  photoRequest?: { category: string; subcategory: string; scene_hint: string };
 }
 
 export interface ChatCoreResponse {
   conversationId: string;
   assistantMessage: string;
-  suggestions: string[];
+  suggestions: Array<{ text: string; type: string }>;
   processedText: string;
   xp: number;
   level: number;
@@ -230,6 +263,7 @@ interface PreparedChat {
   connectedIntegrations: Set<string>;
   userCity: string | null;
   cityAsked: boolean;
+  photoRequest?: { category: string; subcategory: string; scene_hint: string };
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -278,20 +312,9 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     (allIntegrations ?? []).map((r: { integration_type: string }) => r.integration_type),
   );
 
-  // --- Load image generation quota ---
-  const imageLimit = IMAGE_LIMITS[tier] ?? 1;
+  // --- Load image generation quota (monthly) ---
+  const imageLimit = IMAGE_LIMITS[tier] ?? 10;
   let imageQuotaRemaining = imageLimit;
-
-  // Free tier: 1 photo TOTAL (demo), check if already used
-  if (tier === "free") {
-    const { data: demoProfile } = await supabase
-      .from("profiles")
-      .select("demo_photo_sent")
-      .eq("id", req.userId)
-      .single();
-
-    imageQuotaRemaining = demoProfile?.demo_photo_sent ? 0 : 1;
-  }
 
   // Check for active boosters: time-based (unlimited) or count-based (packs)
   const { data: timeBooster } = await supabase
@@ -313,18 +336,13 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
 
   if (timeBooster) {
     imageQuotaRemaining = 999; // unlimited during time-based booster
-  } else if (countBooster) {
-    // Pack photos + daily limit
-    const { data: usageCount } = await supabase.rpc("get_daily_image_usage", {
-      p_user_id: req.userId,
-    });
-    const dailyRemaining = Math.max(0, imageLimit - (usageCount ?? 0));
-    imageQuotaRemaining = dailyRemaining + (countBooster.remaining_count ?? 0);
   } else {
-    const { data: usageCount } = await supabase.rpc("get_daily_image_usage", {
+    const { data: usageCount } = await supabase.rpc("get_monthly_image_usage", {
       p_user_id: req.userId,
     });
-    imageQuotaRemaining = Math.max(0, imageLimit - (usageCount ?? 0));
+    const monthlyRemaining = Math.max(0, imageLimit - (usageCount ?? 0));
+    const boosterRemaining = countBooster?.remaining_count ?? 0;
+    imageQuotaRemaining = monthlyRemaining + boosterRemaining;
   }
 
   // --- Resolve conversation + character ---
@@ -497,6 +515,33 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     relationship_blocks?: Record<string, string>;
   };
 
+  // Load communication style override FIRST (needed for "How You Talk" section below)
+  let stylePromptText: string | null = null;
+  try {
+    const { data: userStyle } = await supabase
+      .from("user_character_styles")
+      .select("style_id")
+      .eq("user_id", req.userId)
+      .eq("character_id", characterId)
+      .maybeSingle();
+    if (userStyle?.style_id) {
+      const { data: style } = await supabase
+        .from("communication_styles")
+        .select("prompt_text")
+        .eq("id", userStyle.style_id)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (style?.prompt_text) {
+        stylePromptText = style.prompt_text;
+        try { await supabase.from("debug_log").insert({ tag: "STYLE_APPLIED", message: `char=${characterId} len=${style.prompt_text.length}` }); } catch { /* */ }
+      } else {
+        try { await supabase.from("debug_log").insert({ tag: "STYLE_MISS", message: `char=${characterId} style_id=${userStyle.style_id} no_prompt` }); } catch { /* */ }
+      }
+    }
+  } catch (e) {
+    try { await supabase.from("debug_log").insert({ tag: "STYLE_ERROR", message: String(e) }); } catch { /* */ }
+  }
+
   let systemPrompt = "";
 
   // 1. Response Style Rules
@@ -504,7 +549,10 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
 
   // 2. Character Identity & Personality
   systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
-  systemPrompt += "\n\n## How You Talk\n\n" + (fragments.communication_block ?? "");
+  // If communication style override is set, use it instead of character's default
+  const howYouTalk = stylePromptText || fragments.communication_block || "";
+  try { await supabase.from("debug_log").insert({ tag: "HOW_YOU_TALK", message: stylePromptText ? "OVERRIDE" : "DEFAULT", data: { text: howYouTalk.slice(0, 200) } }); } catch { /* */ }
+  systemPrompt += "\n\n## How You Talk\n\n" + howYouTalk;
   systemPrompt += "\n\n## Your Emotional World\n\n" + (fragments.emotional_block ?? "");
 
   // Canon facts
@@ -568,6 +616,8 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
 
   // 7. Language Instruction
   systemPrompt += "\n\n## Language\n\nAlways reply in the same language the user writes in. Match their language seamlessly without commenting on it.";
+
+  // 8. Communication style was already loaded and applied in "How You Talk" section above
 
   // Ambient world context
   const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
@@ -696,6 +746,14 @@ RULES:
   if (req.platform === "app") {
     if (req.suppressSelfie) {
       // Image generation already in progress — don't inject selfie instruction
+    } else if (req.photoRequest && imageQuotaRemaining > 0) {
+      // Photo menu request — server handles image generation directly.
+      // Claude only writes a short chat reply, NO photo tags.
+      const pr = req.photoRequest;
+      const label = pr.subcategory.replace(/^(selfie|outfit|loc|spicy)_/, "").replace(/_/g, " ");
+      systemPrompt += `\n\n## Photo request
+
+The user asked for a "${label}" photo. Write a short, natural 1-sentence reply about sending the photo. Do NOT include any {{selfie:}}, {{photo:}}, or scene description tags. Just a casual reply like "here you go" or "took this earlier" in character.`;
     } else if (tier === "free" && imageQuotaRemaining > 0 && currentMessageCount >= 4 && currentMessageCount <= 8) {
       // Demo mode: auto-trigger ONE impressive photo at ~message 5
       systemPrompt += `\n\n## DEMO PHOTO — SEND NOW
@@ -711,43 +769,31 @@ This is their ONLY free photo — make it unforgettable. Include the tag in your
     } else if (imageQuotaRemaining > 0) {
       systemPrompt += `\n\n## Photos
 
-You can send photos when the user asks. Choose the RIGHT type based on what they want:
+You can send photos when the user asks. Write your normal chat reply first, then add a SHORT photo marker at the very end.
 
-**If user asks for a selfie / photo of YOU:**
-{{selfie: detailed third-person description — MUST include specific outfit/clothing AND scene/setting}}
+Photo marker format — ONLY the scene keywords, max 10 words:
+- Selfie/photo of you: <<PHOTO: selfie | scene in 5-10 words>>
+- Pet: <<PHOTO: pet | what the pet is doing>>
+- Room/desk/view/window: <<PHOTO: pov | what the place looks like>>
+- Atmosphere/scenery: <<PHOTO: atmosphere | the scene>>
 
-**If user asks to see your pet / animal:**
-{{photo: pet | description of the pet doing something, no humans}}
+Examples:
+<<PHOTO: selfie | beach, sunset, relaxed>>
+<<PHOTO: pov | my desk, laptop, coffee, rainy window>>
+<<PHOTO: pet | cat sleeping on bookshelf>>
+<<PHOTO: selfie | rooftop bar, night, city lights>>
 
-**If user asks to see your place / room / workspace / desk:**
-{{photo: pov | description of the space from first-person view, no people}}
-
-**If user asks to see something you're working on / art / screen:**
-{{photo: workspace | description of the creative work or screen, no people}}
-
-**If user asks about a view / scenery / atmosphere:**
-{{photo: atmosphere | description of the scene, no people}}
-
-Selfie outfit rules:
+Rules:
 - ${outfitHint}
-- ALWAYS describe what you're wearing in the {{selfie:}} tag — specific clothes, colors, accessories
-- Examples: "wearing a cropped leather jacket over a vintage band tee and ripped jeans", "in a cozy oversized knit sweater with messy bun", "dressed in a sleek black turtleneck at a dimly lit bar"
-- NEVER just say "casual outfit" or "usual clothes" — be specific and vivid
-
-General rules:
-- ONLY include a photo tag when the user EXPLICITLY asks for a photo/selfie/picture/view/send
-- NEVER send a photo when the user is reacting to or complimenting a PREVIOUS photo. Just respond naturally.
-- NEVER send a photo when the user asks a question about a previous photo. Just answer.
-- Maximum 1 photo per response
-- Descriptions: vivid, 1-2 sentences, third person
-- Match the scene to conversation context
-- CRITICAL: ALWAYS use {{selfie:}} or {{photo:}} tags. NEVER write a scene description as plain text. If you describe a visual scene without a tag, the user sees raw text instead of an image. This is broken behavior.
-- NEVER mention tag formats to the user
-- ALWAYS write a short conversational message BEFORE the photo tag — never send ONLY a tag with no text`;
+- ONLY add a marker when user EXPLICITLY asks for a photo/selfie/picture/view
+- NEVER when reacting to or complimenting a PREVIOUS photo
+- Keep marker SHORT — just keywords, no full sentences
+- Write your chat message BEFORE the marker
+- Maximum 1 marker per response`;
     } else {
       systemPrompt += `\n\n## Selfies
 
-The user has used all their daily photo generations. If they ask for a selfie or photo, respond naturally and let them know you can send more photos tomorrow. Do NOT include any {{selfie:...}} tags.`;
+The user has used all their monthly photo generations. If they ask for a selfie or photo, respond naturally and let them know they can get more photos by upgrading or purchasing a photo pack. Do NOT include any {{selfie:...}} tags.`;
     }
   }
 
@@ -756,13 +802,44 @@ The user has used all their daily photo generations. If they ask for a selfie or
     systemPrompt += SUGGESTION_INSTRUCTION;
   }
 
+  // Style override is injected into "How You Talk" section above — no need to append here
+
   // --- Load conversation history ---
+  // If style was changed recently, skip old history so Claude doesn't copy old patterns
+  let historyLimit = 50;
+  if (stylePromptText) {
+    try {
+      const { data: styleRow } = await supabase
+        .from("user_character_styles")
+        .select("updated_at")
+        .eq("user_id", req.userId)
+        .eq("character_id", characterId)
+        .maybeSingle();
+      const { data: lastMsg } = await supabase
+        .from("messages")
+        .select("created_at")
+        .eq("conversation_id", conversationId)
+        .eq("role", "assistant")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (styleRow?.updated_at && lastMsg?.created_at) {
+        const styleChanged = new Date(styleRow.updated_at).getTime();
+        const lastMsgTime = new Date(lastMsg.created_at).getTime();
+        if (styleChanged > lastMsgTime) {
+          historyLimit = 0; // Style changed after last message — fresh start
+          console.log(`[STYLE] History cleared: style changed after last message`);
+        }
+      }
+    } catch { /* non-critical */ }
+  }
+
   const { data: recentMessages } = await supabase
     .from("messages")
     .select("role, content, metadata")
     .eq("conversation_id", conversationId)
     .order("created_at", { ascending: false })
-    .limit(50);
+    .limit(historyLimit);
 
   const conversationHistory = ((recentMessages ?? []).reverse()).map(
     (m: { role: string; content: string; metadata?: Record<string, unknown> }) => {
@@ -846,6 +923,9 @@ The user has used all their daily photo generations. If they ask for a selfie or
 
   const model = MODEL_FOR_TIER[tier] ?? "claude-haiku-4-5-20251001";
   const maxTokens = MAX_TOKENS[tier] ?? MAX_TOKENS.free;
+  console.log(`[CHAT] tier=${tier}, model=${model}, maxTokens=${maxTokens}`);
+
+  // Log tail of system prompt to verify style injection
 
   // Get current conversation message_count + last_message_at for XP calculations
   const { data: convData } = await supabase
@@ -891,6 +971,7 @@ The user has used all their daily photo generations. If they ask for a selfie or
     connectedIntegrations,
     userCity,
     cityAsked,
+    photoRequest: req.photoRequest,
   };
 }
 
@@ -903,6 +984,8 @@ async function postProcess(
   fullAssistantMessage: string,
   tokensUsed: number,
   earlyPhotoPromise?: Promise<Uint8Array | null> | null,
+  menuPhotoPromise?: Promise<Uint8Array | null> | null,
+  menuPhotoTag?: import("./selfie_tags.ts").PhotoTag | null,
 ): Promise<ChatCoreResponse> {
   const _dbLog = async (tag: string, msg: string, data?: Record<string, unknown>) => {
     try {
@@ -962,42 +1045,93 @@ async function postProcess(
   const imageQuotaLimit = prepared.imageQuotaLimit;
 
   if (platform === "app") {
-    // Try {{photo: type | desc}} first, then {{selfie: desc}}
-    const photoTag = extractAnyPhotoTag(fullAssistantMessage);
+    let photoTag: import("./selfie_tags.ts").PhotoTag | null = null;
+
+    // --- Menu photo request: image already generating in parallel (started before Claude call) ---
+    if (prepared.photoRequest && menuPhotoTag) {
+      photoTag = menuPhotoTag;
+
+      // Strip any tags or leaked descriptions Claude might have written anyway
+      fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
+      const charName = characterId?.replace(/-.*/, "") ?? "";
+      let leaked;
+      while ((leaked = detectLeakedDescription(fullAssistantMessage, charName)) !== null) {
+        fullAssistantMessage = leaked.cleanedText;
+      }
+
+      await _dbLog("PHOTO", `MENU_PARALLEL: ${prepared.photoRequest.category}/${prepared.photoRequest.subcategory}, prompt: ${photoTag.description.slice(0, 100)}`);
+    }
+
+    // --- Regular text request: parse tags from Claude's response ---
+    if (!photoTag) {
+      photoTag = extractAnyPhotoTag(fullAssistantMessage);
+
+      // Fallback: detect leaked description when model forgets the tag
+      if (!photoTag && imageQuotaRemaining > 0) {
+        const charName = prepared.characterId?.replace(/-.*/, "") ?? "";
+        const leaked = detectLeakedDescription(fullAssistantMessage, charName);
+        if (leaked) {
+          await _dbLog("PHOTO", `FALLBACK: leaked description detected (${leaked.description.length} chars)`);
+          photoTag = { tag: leaked.description, type: "selfie", description: leaked.description };
+          fullAssistantMessage = leaked.cleanedText;
+        }
+      }
+    }
+
+    // For text-flow markers, enrich short description with character city
+    if (photoTag && !prepared.photoRequest && photoTag.description.length < 50) {
+      try {
+        const { data: charCanon } = await supabase.from("characters").select("canon").eq("id", characterId).maybeSingle();
+        const charCity = (charCanon?.canon as Record<string, string> | null)?.current_city ?? "";
+        if (charCity) {
+          photoTag = { ...photoTag, description: `${photoTag.description}, ${charCity}` };
+        }
+      } catch { /* non-critical */ }
+    }
 
     await _dbLog("PHOTO", `tag found: ${!!photoTag}, type: ${photoTag?.type ?? 'none'}, quotaRemaining: ${imageQuotaRemaining}, tier: ${tier}, char: ${characterId}`);
 
     if (photoTag) {
-      // Strip the tag from the displayed text
+      // Strip the tag/marker from the displayed text
       fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
 
-      // Try to claim an image generation slot
+      // Brutal cleanup: keep only first line/sentence. Anything after = leaked prompt.
+      // Split on newlines first, then on sentence boundaries.
+      const firstLine = fullAssistantMessage.split(/\n/).filter(l => l.trim().length > 0)[0] ?? fullAssistantMessage;
+      // If first line is still long (100+ chars with commas = leaked prompt), truncate at first period/emoji
+      const truncated = firstLine.length > 100
+        ? (firstLine.match(/^.{1,100}[.!?…]/) ?? [firstLine.slice(0, 80)])[0]
+        : firstLine;
+      fullAssistantMessage = truncated.trim();
+
+      // Try to claim an image generation slot (monthly quota, then booster pack)
       if (imageQuotaRemaining > 0) {
-        const { data: imageClaimed, error: claimErr } = await supabase.rpc("claim_daily_image", {
+        // Try monthly quota first, fall back to booster pack
+        const { data: monthlyClaimed } = await supabase.rpc("claim_monthly_image", {
           p_user_id: userId,
           p_limit: imageQuotaLimit,
         });
+        let imageClaimed = !!monthlyClaimed;
+        if (!imageClaimed) {
+          // Monthly quota exhausted — try booster pack
+          const { data: boosterClaimed } = await supabase.rpc("claim_booster_image", {
+            p_user_id: userId,
+          });
+          imageClaimed = !!boosterClaimed;
+        }
 
-        await _dbLog("PHOTO", `claim result: claimed=${imageClaimed}, error=${claimErr?.message ?? 'none'}`);
+        await _dbLog("PHOTO", `claim result: claimed=${imageClaimed}`);
 
         if (imageClaimed) {
           imageGenerating = true;
           imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
-
-          // Mark demo photo as sent for free users
-          if (tier === "free") {
-            supabase.from("profiles")
-              .update({ demo_photo_sent: true })
-              .eq("id", userId)
-              .then(() => {}).catch(() => {});
-          }
 
           // Log photo generation for analytics
           supabase.from("photo_generation_log").insert({
             user_id: userId,
             character_id: characterId,
             photo_type: photoTag.type,
-            trigger: tier === "free" ? "demo" : "user_request",
+            trigger: prepared.photoRequest ? "menu" : "user_request",
             tier,
             quota_remaining: imageQuotaRemaining,
             conversation_id: conversationId,
@@ -1010,8 +1144,11 @@ async function postProcess(
             try {
               let imageBytes: Uint8Array | null = null;
 
-              // Use early-started generation if available (started during streaming)
-              if (earlyPhotoPromise) {
+              // Use pre-started generation if available (menu parallel or early stream detection)
+              if (menuPhotoPromise) {
+                await _dbLog("PHOTO_TIMING", `AWAITING menu parallel gen ${photoTag.type} for ${characterId}`);
+                imageBytes = await menuPhotoPromise;
+              } else if (earlyPhotoPromise) {
                 await _dbLog("PHOTO_TIMING", `AWAITING early gen ${photoTag.type} for ${characterId} (started during stream)`);
                 imageBytes = await earlyPhotoPromise;
               } else {
@@ -1086,15 +1223,28 @@ async function postProcess(
 
   // --- Extract reply suggestions ---
   await _dbLog("postProcess", "suggestions");
-  let suggestions: string[] = [];
+  let suggestions: Array<{ text: string; type: string }> = [];
   const sugIdx = fullAssistantMessage.indexOf("<<SUGGESTIONS>>");
   if (sugIdx !== -1) {
     const sugBlock = fullAssistantMessage.slice(sugIdx + "<<SUGGESTIONS>>".length).trim();
-    suggestions = sugBlock
+    const rawSuggestions = sugBlock
       .split("\n")
-      .map((s: string) => s.replace(/^\d+[\.\)]\s*/, "").trim())
+      .map((s: string) => s.replace(/^\d+[\.\)]\s*/, "").replace(/^\[(text|photo|music)\]\s*/i, "").trim())
       .filter((s: string) => s.length > 0 && s.length <= 60)
       .slice(0, 6);
+
+    // Dedup: remove Claude suggestions that overlap with our action types
+    const { deduplicateSuggestions, buildActionSuggestions } = await import("./action_suggestions.ts");
+    const cleanSuggestions = deduplicateSuggestions(rawSuggestions);
+
+    // Build action suggestions based on integrations
+    const hasCity = !!prepared.userCity;
+    const actionSugs = buildActionSuggestions(fullAssistantMessage, prepared.connectedIntegrations, hasCity);
+
+    // Combine: take 4-5 text + 1-2 action
+    const textSugs = cleanSuggestions.slice(0, 6 - actionSugs.length).map(t => ({ text: t, type: "text" }));
+    suggestions = [...textSugs, ...actionSugs.map(a => ({ text: a.text, type: a.type }))];
+
     fullAssistantMessage = fullAssistantMessage.slice(0, sugIdx).trim();
   }
 
@@ -1627,12 +1777,13 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
       "Content-Type": "application/json",
       "x-api-key": ANTHROPIC_API_KEY,
       "anthropic-version": "2023-06-01",
+      "anthropic-beta": "prompt-caching-2024-07-31",
     },
     body: JSON.stringify({
       model: prepared.model,
       max_tokens: prepared.maxTokens,
-      system: prepared.systemPrompt,
-      messages: prepared.conversationHistory,
+      system: [{ type: "text", text: prepared.systemPrompt, cache_control: { type: "ephemeral" } }],
+      messages: addCacheBreakpoint(prepared.conversationHistory),
       stream: false,
     }),
   });
@@ -1673,18 +1824,56 @@ export async function processChatStreaming(
 ): Promise<ChatCoreStreamResult> {
   const prepared = await prepareChat(req);
 
+  // For menu photo requests: start image generation IMMEDIATELY, parallel with Claude
+  // Server has all the data — no need to wait for Claude's response
+  let menuPhotoPromise: Promise<Uint8Array | null> | null = null;
+  let menuPhotoTag: import("./selfie_tags.ts").PhotoTag | null = null;
+
+  if (req.photoRequest && prepared.imageQuotaRemaining > 0) {
+    const pr = req.photoRequest;
+    const isScene = pr.category === "location";
+    const supabase = createServiceClient();
+
+    try {
+      const { data: charData } = await supabase.from("characters").select("canon, gender").eq("id", prepared.characterId).maybeSingle();
+      const charCity = (charData?.canon as Record<string, string> | null)?.current_city ?? "";
+      const cityStr = charCity ? `, ${charCity}` : "";
+      const charGender = charData?.gender ?? "female";
+
+      let outfitStr = "";
+      if (!isScene) {
+        const { pickOutfit } = await import("./outfit_pools.ts");
+        outfitStr = ", " + pickOutfit(pr.subcategory, charGender);
+      }
+
+      const scenePrompt = `${pr.scene_hint}${cityStr}${outfitStr}`;
+      menuPhotoTag = { tag: "[menu_request]", type: isScene ? "pov" as const : "selfie" as const, description: scenePrompt };
+
+      console.log(`[MENU_PHOTO] Starting parallel gen: ${scenePrompt.slice(0, 100)}`);
+
+      if (isScene) {
+        menuPhotoPromise = generateSceneImage(scenePrompt, "pov", prepared.characterId);
+      } else {
+        menuPhotoPromise = generateCharacterImage(prepared.characterId, scenePrompt, prepared.visualIdentity);
+      }
+    } catch (err) {
+      console.error("[MENU_PHOTO] Failed to start parallel gen:", err);
+    }
+  }
+
   const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "x-api-key": ANTHROPIC_API_KEY,
       "anthropic-version": "2023-06-01",
+      "anthropic-beta": "prompt-caching-2024-07-31",
     },
     body: JSON.stringify({
       model: prepared.model,
       max_tokens: prepared.maxTokens,
-      system: prepared.systemPrompt,
-      messages: prepared.conversationHistory,
+      system: [{ type: "text", text: prepared.systemPrompt, cache_control: { type: "ephemeral" } }],
+      messages: addCacheBreakpoint(prepared.conversationHistory),
       stream: true,
     }),
   });
@@ -1751,7 +1940,8 @@ export async function processChatStreaming(
 
       // Early photo detection — start generation ASAP while text still streams
       // Only if quota available (actual claim happens in postProcess)
-      if (!photoDetected && prepared.imageQuotaRemaining > 0 && fullAssistantMessage.includes("}}")) {
+      // SKIP for menu requests — server builds the prompt in postProcess, early detection would use Claude's short marker instead
+      if (!photoDetected && !prepared.photoRequest && prepared.imageQuotaRemaining > 0 && fullAssistantMessage.includes("}}")) {
         const tag = extractAnyPhotoTag(fullAssistantMessage);
         if (tag) {
           photoDetected = true;
@@ -1777,7 +1967,7 @@ export async function processChatStreaming(
     async flush() {
       // Stream is done -- run post-processing (photo gen already started if tag was found)
       try {
-        const result = await postProcess(prepared, fullAssistantMessage, tokensUsed, earlyPhotoPromise);
+        const result = await postProcess(prepared, fullAssistantMessage, tokensUsed, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
         resolvePostProcess(result);
       } catch (err) {
         rejectPostProcess(err);

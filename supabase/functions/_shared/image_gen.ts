@@ -22,7 +22,7 @@ const MAX_RETRIES = IMAGE_GEN.MAX_RETRIES;
 import {
   PIXAR_STYLE_SUFFIX,
   STYLE_DIRECTIVES as UGC_STYLES,
-  SAFETY_SUFFIX,
+  SAFETY_SUFFIX as _SAFETY_SUFFIX,
 } from "./avatar_prompts.ts";
 
 /** Default style directive for curated characters */
@@ -98,18 +98,28 @@ export async function generateCharacterImage(
       // Build physical_description from ugc_params if visual_identity is missing
       if (!visualIdentity && data?.ugc_params) {
         const p = data.ugc_params as Record<string, unknown>;
-        const appearance = p.appearance as Record<string, string> | null;
         const parts: string[] = [];
-        if (p.age) parts.push(`${p.age}`);
-        if (p.gender) parts.push(`${p.gender}`);
-        if (appearance) {
-          const appParts = Object.entries(appearance)
-            .filter(([_, v]) => v)
-            .map(([k, v]) => `${v} ${k}`);
-          if (appParts.length) parts.push(appParts.join(", "));
+
+        // v3 params — DON'T add physical description text, let reference image drive appearance.
+        // Text like "male, elegant" overrides the reference and produces wrong ethnicity/skin.
+        // Only pass detail (glasses, tattoo etc) which Qwen might miss from reference.
+        if (p.age_vibe || p.visual_vibe) {
+          if (p.detail) parts.push(`${p.detail}`);
+        } else {
+          // Legacy v2 params (appearance object with hair/eye/skin)
+          if (p.age) parts.push(`${p.age}`);
+          if (p.gender) parts.push(`${p.gender}`);
+          const appearance = p.appearance as Record<string, string> | null;
+          if (appearance) {
+            const appParts = Object.entries(appearance)
+              .filter(([_, v]) => v)
+              .map(([k, v]) => `${v} ${k}`);
+            if (appParts.length) parts.push(appParts.join(", "));
+          }
         }
+
         if (parts.length > 0) {
-          visualIdentity = { physical_description: parts.join(". ") + "." };
+          visualIdentity = { physical_description: parts.join(", ") + "." };
           console.log(`[IMAGE_GEN] Built UGC physical_description: ${visualIdentity.physical_description}`);
         }
       }
@@ -198,16 +208,14 @@ export async function generateSceneImage(
     return generateCharacterImage(characterId, sceneDescription, null);
   }
 
-  const style = STYLE_SHORT;
   const noPeopleClause = sceneType === "pet"
     ? "no humans in frame, focus on the animal, cute and detailed"
-    : "no people in frame";
+    : "absolutely no people, no characters, no figures in frame — only environment";
 
   const prompt = [
     sceneDescription,
-    `${style}, ${noPeopleClause}, atmospheric lighting, 3:4 portrait orientation.`,
-    "Rich detailed environment, warm appealing lighting, like a beautiful still from a Pixar movie.",
-    SAFETY_SUFFIX,
+    `Pixar-style 3D render, stylized environment, cinematic lighting, warm tones, soft bokeh, ${noPeopleClause}, 3:4 portrait orientation`,
+    "Rich detailed environment, warm appealing lighting, like a beautiful background from a Pixar movie. NOT a photograph, NOT photorealistic — stylized animated 3D render.",
   ].join(". ");
 
   console.log(`Scene image gen (${sceneType}, provider: ${IMAGE_GEN.PROVIDER}): ${prompt.slice(0, 150)}...`);
@@ -247,6 +255,8 @@ async function fetchBestReferenceImage(characterId: string): Promise<ReferenceIm
 
   if (isUgc) {
     // UGC: go directly to ugc-avatars public bucket
+    // Try PNG first (Gemini output), then WebP (older uploads)
+    // IMPORTANT: Qwen doesn't support webp as reference — must use image/png or image/jpeg
     try {
       const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/ugc-avatars/${characterId}/selected.png`;
       console.log(`Fetching UGC reference: ${publicUrl}`);
@@ -254,9 +264,31 @@ async function fetchBestReferenceImage(characterId: string): Promise<ReferenceIm
         signal: AbortSignal.timeout(10_000),
       });
       if (response.ok) {
-        const mimeType = response.headers.get("content-type") ?? "image/png";
+        const actualMime = response.headers.get("content-type") ?? "image/png";
         const buffer = await response.arrayBuffer();
-        const bytes = new Uint8Array(buffer);
+        let bytes = new Uint8Array(buffer);
+        let mimeType = actualMime;
+
+        // Qwen can't use webp as reference — convert to PNG via OffscreenCanvas
+        if (actualMime.includes("webp")) {
+          console.log(`UGC reference is webp, converting to PNG...`);
+          try {
+            const blob = new Blob([bytes], { type: "image/webp" });
+            const imageBitmap = await createImageBitmap(blob);
+            const canvas = new OffscreenCanvas(imageBitmap.width, imageBitmap.height);
+            const ctx = canvas.getContext("2d")!;
+            ctx.drawImage(imageBitmap, 0, 0);
+            const pngBlob = await canvas.convertToBlob({ type: "image/png" });
+            const pngBuffer = await pngBlob.arrayBuffer();
+            bytes = new Uint8Array(pngBuffer);
+            mimeType = "image/png";
+            console.log(`Converted webp→png: ${Math.round(bytes.length / 1024)}KB`);
+          } catch (convErr) {
+            console.error(`webp→png conversion failed:`, convErr);
+            mimeType = "image/png"; // try sending as-is with png mime
+          }
+        }
+
         if (bytes.length >= 10_000) {
           let binary = "";
           for (let i = 0; i < bytes.length; i += 8192) {

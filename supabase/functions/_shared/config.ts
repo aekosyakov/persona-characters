@@ -19,15 +19,14 @@ export const MESSAGE_LIMITS: Record<string, number> = {
   unlimited: 999999, // unlimited (Pro — target tier)
 };
 
-/** Image generation limits per subscription tier.
- *  Free = TOTAL lifetime (1 demo photo).
- *  Plus/Pro = per day.
- *  Model: Gemini 3 Pro @ $0.134/photo.
+/** Image generation limits per subscription tier (MONTHLY).
+ *  All tiers = per calendar month.
+ *  Model: Qwen Image 2.0 @ $0.028/photo.
  */
 export const IMAGE_LIMITS: Record<string, number> = {
-  free: 1,       // TOTAL lifetime (1 demo photo)
-  plus: 3,       // per day
-  unlimited: 10, // per day (Pro)
+  free: 10,       // per month
+  plus: 100,      // per month
+  unlimited: 250, // per month (Pro)
 };
 
 /** Character level cap per subscription tier */
@@ -53,16 +52,16 @@ export const UGC_LIMITS: Record<string, number> = {
 
 /** Model selection per subscription tier */
 export const MODEL_FOR_TIER: Record<string, string> = {
-  free: "claude-sonnet-4-6",
-  plus: "claude-sonnet-4-6",
-  unlimited: "claude-sonnet-4-6",
+  free: "claude-haiku-4-5-20251001",
+  plus: "claude-haiku-4-5-20251001",
+  unlimited: "claude-sonnet-4-6", // Sonnet for Pro — test style adherence
 };
 
 /** Max tokens per response, by tier */
 export const MAX_TOKENS: Record<string, number> = {
-  free: 512,
-  plus: 1024,
-  unlimited: 1024,
+  free: 200,
+  plus: 200,
+  unlimited: 200,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
