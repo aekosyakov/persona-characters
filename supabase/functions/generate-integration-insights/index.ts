@@ -856,6 +856,26 @@ Deno.serve(async (req: Request) => {
       .eq("character_id", character_id)
       .maybeSingle();
 
+    // ── 4b. Load communication style override ──
+    let styleOverride = "";
+    try {
+      const { data: userStyle } = await supabase
+        .from("user_character_styles")
+        .select("style_id")
+        .eq("user_id", user_id)
+        .eq("character_id", character_id)
+        .maybeSingle();
+      if (userStyle?.style_id) {
+        const { data: style } = await supabase
+          .from("communication_styles")
+          .select("prompt_text")
+          .eq("id", userStyle.style_id)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (style?.prompt_text) styleOverride = "\n\n" + style.prompt_text;
+      }
+    } catch { /* ignore */ }
+
     // ── 5. Detect language ──
     const { data: convs } = await supabase
       .from("conversations")
@@ -910,7 +930,7 @@ Deno.serve(async (req: Request) => {
     const prompt = buildPrompt({
       rawData,
       characterName: character.name,
-      systemPrompt: character.system_prompt ?? "",
+      systemPrompt: (character.system_prompt ?? "") + styleOverride,
       level: relationship?.level ?? 1,
       mode: relationship?.mode ?? "friend",
       integrationType: integration_type,
