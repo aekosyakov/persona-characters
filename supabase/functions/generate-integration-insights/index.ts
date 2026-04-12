@@ -930,7 +930,7 @@ Deno.serve(async (req: Request) => {
     const prompt = buildPrompt({
       rawData,
       characterName: character.name,
-      systemPrompt: (character.system_prompt ?? "") + styleOverride,
+      systemPrompt: styleOverride ? (styleOverride + "\n\n" + (character.system_prompt ?? "")) : (character.system_prompt ?? ""),
       level: relationship?.level ?? 1,
       mode: relationship?.mode ?? "friend",
       integrationType: integration_type,
