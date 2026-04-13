@@ -11,6 +11,8 @@
   "categories": [
     "deep"
   ],
+  "mood_categories": ["spicy", "deep"],
+  "cta_text": "If you can handle the truth",
   "tags": [
     "analytical",
     "confident"

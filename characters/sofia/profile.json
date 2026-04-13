@@ -12,6 +12,8 @@
     "deep",
     "warm"
   ],
+  "mood_categories": ["deep", "comfort"],
+  "cta_text": "See what she's painting",
   "tags": [
     "romantic",
     "philosophical"

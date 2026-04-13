@@ -12,6 +12,8 @@
     "warm",
     "flirt"
   ],
+  "mood_categories": ["chill", "flirt"],
+  "cta_text": "Hear her latest story",
   "tags": [
     "bold",
     "confident"

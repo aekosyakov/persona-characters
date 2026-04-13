@@ -12,6 +12,8 @@
     "flirt",
     "warm"
   ],
+  "mood_categories": ["deep", "chill"],
+  "cta_text": "Hear his perspective",
   "tags": [
     "philosophical",
     "analytical"

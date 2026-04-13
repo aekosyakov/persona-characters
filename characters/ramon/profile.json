@@ -13,6 +13,8 @@
     "deep",
     "new"
   ],
+  "mood_categories": ["comfort", "deep"],
+  "cta_text": "See his hidden art world",
   "tags": [
     "creative",
     "caring"

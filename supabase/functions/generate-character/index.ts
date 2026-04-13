@@ -434,7 +434,7 @@ async function handleV3Create(
     .select("name");
 
   const existingNames = (existingChars ?? []).map((c: { name: string }) => c.name);
-  const nameResult = await generateName(existingNames);
+  const nameResult = await generateName(existingNames, body.gender);
   const charName = nameResult.name;
 
   // Name moderation

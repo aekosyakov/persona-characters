@@ -13,6 +13,8 @@
     "warm",
     "new"
   ],
+  "mood_categories": ["deep", "chill"],
+  "cta_text": "See tomorrow's Africa",
   "tags": [
     "creative",
     "philosophical"

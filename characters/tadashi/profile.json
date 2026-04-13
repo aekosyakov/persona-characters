@@ -12,6 +12,8 @@
     "new",
     "deep"
   ],
+  "mood_categories": ["comfort", "chill"],
+  "cta_text": "Share a quiet moment",
   "tags": [
     "caring",
     "wise"

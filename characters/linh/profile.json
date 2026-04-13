@@ -13,6 +13,8 @@
     "new",
     "flirt"
   ],
+  "mood_categories": ["deep", "comfort"],
+  "cta_text": "Read between the lines",
   "tags": [
     "analytical",
     "creative"

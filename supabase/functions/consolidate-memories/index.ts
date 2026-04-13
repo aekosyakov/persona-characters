@@ -8,6 +8,7 @@
 // Auth: service-role only.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { MEMORY_CAP, CHAT } from "../_shared/config.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -20,11 +21,11 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const MAX_FREE_MEMORIES = 15;
-const MAX_PREMIUM_MEMORIES = 200;
+const MAX_FREE_MEMORIES = MEMORY_CAP.free;
+const MAX_PREMIUM_MEMORIES = MEMORY_CAP.unlimited;
 
 // Memories older than this are candidates for ephemeral cleanup
-const EPHEMERAL_AGE_DAYS = 7;
+const EPHEMERAL_AGE_DAYS = CHAT.EPHEMERAL_MEMORY_AGE_DAYS;
 
 interface MemoryRow {
   id: string;

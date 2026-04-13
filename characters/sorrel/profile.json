@@ -13,6 +13,8 @@
     "flirt",
     "new"
   ],
+  "mood_categories": ["chaos", "comfort"],
+  "cta_text": "Meet the wildest animals",
   "tags": [
     "caring",
     "spontaneous"

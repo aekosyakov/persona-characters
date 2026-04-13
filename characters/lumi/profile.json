@@ -12,6 +12,8 @@
     "warm",
     "new"
   ],
+  "mood_categories": ["comfort", "chill"],
+  "cta_text": "Healing starts here",
   "tags": [
     "caring",
     "wise"

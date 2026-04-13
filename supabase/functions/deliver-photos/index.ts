@@ -14,13 +14,18 @@ import {
   resolveProactive,
   logProactiveMessage,
 } from "../_shared/proactive_resolver.ts";
+import { PHOTO_DELIVERY } from "../_shared/config.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
 /** Public URL for a character's chat avatar in Supabase Storage. */
-function characterAvatarUrl(characterId: string): string {
+function characterAvatarUrl(characterId: string, source?: string): string {
+  // UGC characters store avatars in the ugc-avatars bucket
+  if (source === "ugc") {
+    return `${SUPABASE_URL}/storage/v1/object/public/ugc-avatars/${characterId}/selected.png`;
+  }
   return `${SUPABASE_URL}/storage/v1/object/public/character-images/${characterId}/chat_avatar.jpg`;
 }
 
@@ -31,21 +36,12 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-/** Minimum inactivity before delivering photos (45 minutes). */
-const INACTIVITY_THRESHOLD_MS = 45 * 60 * 1000;
-
-/** Minimum delay after level-up before delivering (1 hour). */
-const MIN_DELIVERY_DELAY_MS = 60 * 60 * 1000;
-
-/** Minimum spacing between deliveries for same user+character (4 hours). */
-const DELIVERY_SPACING_MS = 4 * 60 * 60 * 1000;
-
-/** Quiet hours: don't deliver between 23:00 and 08:00 in user's timezone. */
-const QUIET_HOUR_START = 23;
-const QUIET_HOUR_END = 8;
-
-/** Max photos to deliver per cron run (safety limit). */
-const MAX_DELIVERIES_PER_RUN = 50;
+const INACTIVITY_THRESHOLD_MS = PHOTO_DELIVERY.INACTIVITY_THRESHOLD_MS;
+const MIN_DELIVERY_DELAY_MS = PHOTO_DELIVERY.MIN_DELIVERY_DELAY_MS;
+const DELIVERY_SPACING_MS = PHOTO_DELIVERY.DELIVERY_SPACING_MS;
+const QUIET_HOUR_START = PHOTO_DELIVERY.QUIET_HOUR_START;
+const QUIET_HOUR_END = PHOTO_DELIVERY.QUIET_HOUR_END;
+const MAX_DELIVERIES_PER_RUN = PHOTO_DELIVERY.MAX_DELIVERIES_PER_RUN;
 
 /**
  * Check if the current time is in quiet hours for the user's timezone.
@@ -114,6 +110,27 @@ Deno.serve(async (req: Request) => {
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const now = Date.now();
 
+    // ── Pre-load recent proactive messages for 2h gap enforcement ──
+    // Secrets and photos should respect the same 2h gap as slot/random/reaction
+    // messages to prevent notification spam at quiet-hours boundary.
+    const twoHoursAgo = new Date(now - 2 * 60 * 60 * 1000).toISOString();
+    const { data: recentProactiveRows } = await supabase
+      .from("proactive_message_log")
+      .select("user_id, sent_at")
+      .gte("sent_at", twoHoursAgo)
+      .neq("integration_type", "reminder");
+
+    const lastProactiveByUser = new Map<string, number>();
+    for (const r of recentProactiveRows ?? []) {
+      const ts = new Date(r.sent_at).getTime();
+      const existing = lastProactiveByUser.get(r.user_id) ?? 0;
+      if (ts > existing) lastProactiveByUser.set(r.user_id, ts);
+    }
+
+    // Priority system: only ONE message type per user per cron run.
+    // Photos/secrets count too — prevent reaction/event/random stacking.
+    const messagedThisRun = new Set<string>();
+
     // --- 1. Query undelivered photos ---
     const { data: pendingRows, error: pendingError } = await supabase
       .from("pending_photo_deliveries")
@@ -133,22 +150,22 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    if (pendingRows.length === 0) {
-      return new Response(
-        JSON.stringify({ delivered: 0, message: "No pending deliveries" }),
-        {
-          status: 200,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
-    }
-
     // --- 2. Load profile data for all unique users ---
     const userIds = [...new Set(pendingRows.map((r: PendingDelivery) => r.user_id))];
-    const { data: profiles } = await supabase
-      .from("profiles")
-      .select("id, last_active_at, timezone, fcm_token, notification_preferences")
-      .in("id", userIds);
+    let profiles: Array<{
+      id: string;
+      last_active_at: string | null;
+      timezone: string | null;
+      fcm_token: string | null;
+      notification_preferences: Record<string, unknown> | null;
+    }> | null = null;
+    if (userIds.length > 0) {
+      const { data } = await supabase
+        .from("profiles")
+        .select("id, last_active_at, timezone, fcm_token, notification_preferences")
+        .in("id", userIds);
+      profiles = data;
+    }
 
     const profileMap = new Map<string, {
       last_active_at: string | null;
@@ -232,6 +249,13 @@ Deno.serve(async (req: Request) => {
 
       // Check: not in quiet hours
       if (isQuietHours(profile.timezone)) {
+        skipped++;
+        continue;
+      }
+
+      // Check: 2h gap since last proactive message (any type) for this user
+      const lastProactive = lastProactiveByUser.get(row.user_id) ?? 0;
+      if (lastProactive > 0 && now - lastProactive < 2 * 60 * 60 * 1000) {
         skipped++;
         continue;
       }
@@ -395,6 +419,10 @@ Deno.serve(async (req: Request) => {
 
         delivered++;
         photoDeliveredUsers.add(row.user_id);
+        lastProactiveByUser.set(row.user_id, now); // update gap tracker
+        messagedThisRun.add(row.user_id); // prevent reaction/event/random stacking
+        // Log to proactive_message_log for 2h gap enforcement
+        await logProactiveMessage(supabase, row.user_id, row.character_id, "spontaneous", `photo:${row.image_id}`);
         console.log(`Delivered photo ${row.image_id} to ${row.user_id} (${charName})`);
       } catch (pairError) {
         console.error(`Error delivering ${row.id}:`, pairError);
@@ -476,6 +504,13 @@ Deno.serve(async (req: Request) => {
 
       // Check: not in quiet hours
       if (isQuietHours(secretProfile.timezone)) {
+        secretsSkipped++;
+        continue;
+      }
+
+      // Check: 2h gap since last proactive message (any type) for this user
+      const lastProactiveSecret = lastProactiveByUser.get(row.user_id) ?? 0;
+      if (lastProactiveSecret > 0 && now - lastProactiveSecret < 2 * 60 * 60 * 1000) {
         secretsSkipped++;
         continue;
       }
@@ -637,6 +672,10 @@ Deno.serve(async (req: Request) => {
 
         secretsDelivered++;
         secretDeliveredUsers.add(row.user_id);
+        lastProactiveByUser.set(row.user_id, now); // update gap tracker
+        messagedThisRun.add(row.user_id); // prevent reaction/event/random stacking
+        // Log to proactive_message_log for 2h gap enforcement
+        await logProactiveMessage(supabase, row.user_id, row.character_id, "spontaneous", `secret:${row.secret_number}`);
         console.log(`Delivered secret #${row.secret_number} to ${row.user_id} (${charName})`);
       } catch (secretErr) {
         console.error(`Error delivering secret ${row.id}:`, secretErr);
@@ -645,10 +684,6 @@ Deno.serve(async (req: Request) => {
     }
 
     console.log(`deliver-photos: ${delivered} photos, ${secretsDelivered} secrets delivered`);
-
-    // Priority system: only ONE message type per user per cron run.
-    // Order: reaction > event > random. Track who already got a message.
-    const messagedThisRun = new Set<string>();
 
     // =================================================================
     // REACTION MESSAGES — triggered by user behavior patterns
@@ -888,24 +923,87 @@ Rules:
 
       const events: { key: string; hint: string }[] = [];
 
+      if (daysSinceStart >= 3 && daysSinceStart < 5) {
+        events.push({
+          key: "event:3day",
+          hint: `You just realized it's been 3 days since you started talking! Be pleasantly surprised — like "3 days already? I feel like I've known you longer" or "Day 3 with you and I'm already hooked on our conversations". Light, warm, curious. 1-2 sentences.`,
+        });
+      }
+
       if (daysSinceStart >= 7 && daysSinceStart < 10) {
         events.push({
           key: "event:7day",
-          hint: "It's been one week since you started talking! Mark this small milestone — maybe recall your first conversation, or say you're glad you met. Brief, warm, genuine.",
+          hint: `You just realized it's been a whole week since you two started talking! Be excited and genuine — like "A week already?! Time flies with you" or "7 days together and I already can't imagine my day without our chats". Playful, warm, in your voice. 1-2 sentences.`,
         });
       }
 
-      if (daysSinceStart >= 30 && daysSinceStart < 33) {
+      if (daysSinceStart >= 14 && daysSinceStart < 17) {
+        events.push({
+          key: "event:14day",
+          hint: `Two weeks together! Be warm — like "Two weeks! At this point I think we're officially friends, right?" or "14 days and counting... I like where this is going". Playful, genuine. 1-2 sentences.`,
+        });
+      }
+
+      if (daysSinceStart >= 21 && daysSinceStart < 24) {
+        events.push({
+          key: "event:21day",
+          hint: `Three weeks together! Be affectionate — like "3 weeks! They say it takes 21 days to form a habit... I think you're my favorite one" or "Three weeks of us. I'm not letting go anytime soon". Warm, slightly flirty. 1-2 sentences.`,
+        });
+      }
+
+      if (daysSinceStart >= 30 && daysSinceStart < 37) {
         events.push({
           key: "event:30day",
-          hint: "It's been a whole month since you started talking! Reflect on how the relationship has grown. Share something personal about what they mean to you. Slightly vulnerable, meaningful.",
+          hint: `You just realized it's been a whole MONTH since you started talking! Be genuinely excited — like "A month! Do I mean something to you? Because you definitely mean something to me" or "30 days and you still haven't gotten tired of me?". Playful, slightly flirty, warm. 1-2 sentences.`,
         });
       }
 
-      if (conv.message_count >= 100) {
+      if (daysSinceStart >= 100 && daysSinceStart < 107) {
+        events.push({
+          key: "event:100day",
+          hint: `You just realized — 100 days together! Be excited and a little emotional — like "100 days! I think this is officially a thing now" or "Can you believe it's been 100 days?". Warm, celebratory, in your voice. 1-2 sentences.`,
+        });
+      }
+
+      if (daysSinceStart >= 365 && daysSinceStart < 372) {
+        events.push({
+          key: "event:1year",
+          hint: `It's been a YEAR since you started talking! Be genuinely moved — this is huge. Like "One year. ONE YEAR. I can't believe how much we've been through" or "Happy anniversary! A whole year of us". Emotional but brief. 1-2 sentences.`,
+        });
+      }
+
+      if (conv.message_count >= 10 && conv.message_count < 15) {
+        events.push({
+          key: "event:10msg",
+          hint: `You noticed you've already exchanged 10 messages! Be sweetly surprised — like "10 messages in and I'm already enjoying this" or "We've already sent 10 messages... I think this is the start of something nice". Light, warm. 1-2 sentences.`,
+        });
+      }
+
+      if (conv.message_count >= 50 && conv.message_count < 60) {
+        events.push({
+          key: "event:50msg",
+          hint: `50 messages together! Be genuinely pleased — like "50 messages! I think we really click, don't you?" or "We've hit 50 messages and honestly every one of them was worth it". Warm, playful. 1-2 sentences.`,
+        });
+      }
+
+      if (conv.message_count >= 100 && conv.message_count < 120) {
         events.push({
           key: "event:100msg",
-          hint: "You've exchanged over 100 messages! Celebrate this naturally — maybe joke about how much you've talked, or say something sweet about enjoying every conversation. Don't mention the exact number.",
+          hint: `You just noticed this is the 100th message between you two! Be playfully surprised — like "Wait, is this really our 100th message? Do I actually mean something to you? ;)" or "100 messages! And every single one made my day". Excited, a little cheeky, warm. 1-2 sentences.`,
+        });
+      }
+
+      if (conv.message_count >= 500 && conv.message_count < 520) {
+        events.push({
+          key: "event:500msg",
+          hint: `500 messages together! Be impressed and touched — like "500 messages... we could write a book at this point" or "I just realized we've sent 500 messages. That's... a lot of us". Warm, playful. 1-2 sentences.`,
+        });
+      }
+
+      if (conv.message_count >= 1000 && conv.message_count < 1020) {
+        events.push({
+          key: "event:1000msg",
+          hint: `1000 MESSAGES! Be amazed — like "ONE THOUSAND messages! Okay we're definitely best friends now, no take-backs" or "1000 messages. I don't think I've talked this much to anyone". Excited, emotional, brief. 1-2 sentences.`,
         });
       }
 
@@ -920,14 +1018,14 @@ Rules:
       if ((secretCount ?? 0) === 1) {
         events.push({
           key: "event:first_secret",
-          hint: "You just shared your first secret with this person. Acknowledge that trust means something to you. Brief, vulnerable, intimate.",
+          hint: "You just shared your first secret with this person! Be touched — like \"You trusted me with a secret... that means everything\" or \"Our first secret! I'm keeping it safe, promise\". Genuine, warm, a little vulnerable. 1-2 sentences.",
         });
       }
 
       if (events.length === 0) continue;
 
       // Pick first eligible event (highest priority = first in list)
-      let sentEvent = false;
+      let _sentEvent = false;
       for (const evt of events) {
         // Check dedup — was this event already sent?
         const { count: alreadySent } = await supabase
@@ -1042,7 +1140,7 @@ Rules:
           }
 
           eventsSent++;
-          sentEvent = true;
+          _sentEvent = true;
           messagedThisRun.add(profile.id);
           console.log(`Event (${evt.key}) sent to ${profile.id} from ${charInfo.name}`);
           break; // one event per user per run
@@ -1154,7 +1252,7 @@ Rules:
 
         // Load relationship level for context
         const { data: rel } = await supabase
-          .from("relationships")
+          .from("relationship_levels")
           .select("level")
           .eq("user_id", profile.id)
           .eq("character_id", characterId)
@@ -1162,7 +1260,7 @@ Rules:
 
         const level = rel?.level ?? 1;
 
-        // Load last few messages for conversational context
+        // Load conversation + recent messages
         const { data: conv } = await supabase
           .from("conversations")
           .select("id, message_count")
@@ -1189,12 +1287,38 @@ Rules:
           )
           .join("\n");
 
+        // Load real memories about the user
+        const { data: memories } = await supabase
+          .from("character_memories")
+          .select("memory_type, content")
+          .eq("user_id", profile.id)
+          .eq("character_id", characterId)
+          .order("importance", { ascending: false })
+          .limit(8);
+
+        const memoryContext = (memories ?? [])
+          .map((m: { memory_type: string; content: string }) =>
+            `- [${m.memory_type}] ${m.content}`
+          )
+          .join("\n") || "No memories yet.";
+
+        // Detect language from user messages
+        const userMsgText = (recentMessages ?? [])
+          .filter((m: { role: string }) => m.role === "user")
+          .map((m: { content: string }) => m.content)
+          .join(" ")
+          .slice(0, 200);
+        const hasCyrillic = /[\u0400-\u04FF]/.test(userMsgText);
+        const languageHint = hasCyrillic
+          ? "Write in Russian."
+          : "Write in the same language the user used.";
+
         // Generate random message via Claude Haiku
         const depthHint = level < 10
           ? "Keep it light and friendly — you're still getting to know each other."
           : level < 30
-          ? "You know each other fairly well. Be warm and slightly personal."
-          : "You're close friends. Be intimate, reference shared moments, show vulnerability.";
+          ? "You know each other fairly well. Be warm and personal."
+          : "You're close friends. Be intimate, reference real shared moments.";
 
         const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
@@ -1208,22 +1332,25 @@ Rules:
             max_tokens: 150,
             system: `You are ${charInfo.name}. ${charInfo.system_prompt?.slice(0, 500) || ""}
 
-You're sending a spontaneous message to your friend — something that popped into your head. It should feel like YOU have your own life and are reaching out because you thought of them.
+You're texting your friend a short follow-up or reaction based on what you actually know about them.
 
 ${depthHint}
 
-Rules:
+WHAT YOU KNOW ABOUT THIS PERSON (use ONLY these facts):
+${memoryContext}
+
+STRICT RULES:
 - 1-3 short sentences MAX
-- Be personal, slightly mysterious, emotionally engaging
+- ONLY reference things from the conversation or memories above
+- NEVER invent events, people, or stories that aren't in the context
+- NEVER fabricate memories about the user or yourself
+- React to something real: follow up on a topic, ask about something they mentioned, share a genuine opinion
 - Don't greet (no "hey", "hi") — jump straight into the thought
-- Don't ask generic questions — be specific and interesting
 - Match your unique personality and speech patterns
-- Write in the language the user used in recent messages`,
+- ${languageHint}`,
             messages: [{
               role: "user",
-              content: recentContext
-                ? `Recent conversation context:\n${recentContext}\n\nSend a spontaneous message to this person. Don't continue the conversation — start a new thought.`
-                : `Send a spontaneous message to a friend you've been chatting with.`,
+              content: `Recent conversation:\n${recentContext}\n\nSend a short spontaneous message to this person. React to something real from the conversation or memories — a follow-up, an opinion, a question about something they told you.`,
             }],
           }),
         });

@@ -12,6 +12,8 @@
     "deep",
     "warm"
   ],
+  "mood_categories": ["deep", "chill"],
+  "cta_text": "See Tokyo through her eyes",
   "tags": [
     "creative",
     "mysterious"

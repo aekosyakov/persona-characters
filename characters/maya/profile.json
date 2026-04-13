@@ -12,6 +12,8 @@
     "flirt",
     "warm"
   ],
+  "mood_categories": ["chill", "comfort"],
+  "cta_text": "Dive in together",
   "tags": [
     "caring",
     "empathetic"

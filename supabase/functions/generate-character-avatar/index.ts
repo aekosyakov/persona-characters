@@ -14,7 +14,7 @@ import {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-const TOTAL_VARIANTS = 1;
+const TOTAL_VARIANTS = 3;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -53,8 +53,8 @@ interface AvatarGenRequest {
   name: string;
   gender: string;
   age?: string;
-  appearance: Record<string, string>;
-  outfit: string;
+  appearance?: Record<string, string>;
+  outfit?: string;
   accent_color: string;
   traits?: string[];
   structured_interests?: Array<{category_id: string; subcategories: string[]}>;
@@ -66,6 +66,11 @@ interface AvatarGenRequest {
   preset?: string;
   modifiers?: string[];
   interests?: Array<{ id: string; subs: string[] }>;
+  skin_tone?: string;
+  hair_color?: string;
+  // camelCase variants (legacy)
+  skinTone?: string;
+  hairColor?: string;
 }
 
 Deno.serve(async (req: Request) => {
@@ -106,7 +111,7 @@ Deno.serve(async (req: Request) => {
       characterId: body.character_id,
       name: body.name,
       style: body.style,
-      gender: body.gender || "woman",
+      gender: body.gender || "female",
       age: body.age || "adult",
       appearance: body.appearance || {},
       outfit: body.outfit || "Casual",

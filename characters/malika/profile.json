@@ -13,6 +13,8 @@
     "deep",
     "new"
   ],
+  "mood_categories": ["spicy", "deep"],
+  "cta_text": "Handle her hot takes",
   "tags": [
     "creative",
     "passionate"

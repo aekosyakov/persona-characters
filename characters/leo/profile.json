@@ -29,5 +29,7 @@
   "categories": [
     "flirt",
     "warm"
-  ]
+  ],
+  "mood_categories": ["comfort", "flirt"],
+  "cta_text": "Feel safe with someone real"
 }

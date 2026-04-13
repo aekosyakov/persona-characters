@@ -2,6 +2,7 @@
 // Background memory extraction from recent conversation messages
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { MEMORY_CAP } from "../_shared/config.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -15,8 +16,8 @@ const corsHeaders = {
 };
 
 /** Tier-aware memory caps */
-const MAX_FREE_MEMORIES = 15;
-const MAX_PREMIUM_MEMORIES = 200;
+const MAX_FREE_MEMORIES = MEMORY_CAP.free;
+const MAX_PREMIUM_MEMORIES = MEMORY_CAP.unlimited;
 
 interface ExtractRequest {
   conversation_id: string;
@@ -304,18 +305,18 @@ Respond ONLY with a valid JSON object in this exact format (no markdown, no expl
     // --- 9. Filter out duplicates and validate ---
     // Helper: extract significant words (3+ chars, lowercased, no stopwords)
     const stopwords = new Set(["you", "your", "the", "and", "are", "was", "were", "has", "have", "had", "that", "this", "with", "for", "from", "not", "but", "about", "been", "being", "very", "really", "also", "when", "which", "who", "whom"]);
-    function significantWords(text: string): Set<string> {
+    const significantWords = (text: string): Set<string> => {
       return new Set(
         text.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/)
           .filter(w => w.length >= 3 && !stopwords.has(w))
       );
-    }
-    function wordOverlap(a: Set<string>, b: Set<string>): number {
+    };
+    const wordOverlap = (a: Set<string>, b: Set<string>): number => {
       if (a.size === 0 || b.size === 0) return 0;
       let overlap = 0;
       for (const w of a) { if (b.has(w)) overlap++; }
       return overlap / Math.min(a.size, b.size);
-    }
+    };
 
     // Pre-compute word sets for existing memories
     const existingWordSets = (existingMemories ?? []).map(

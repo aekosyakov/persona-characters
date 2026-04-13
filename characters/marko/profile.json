@@ -13,6 +13,8 @@
     "warm",
     "new"
   ],
+  "mood_categories": ["comfort", "flirt"],
+  "cta_text": "Grab a coffee with him",
   "tags": [
     "caring",
     "passionate"

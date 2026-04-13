@@ -9,6 +9,8 @@
   "gender": "male",
   "primary_category": "warm",
   "categories": [],
+  "mood_categories": ["chill", "deep"],
+  "cta_text": "Map the unknown together",
   "tags": [
     "wise",
     "confident"

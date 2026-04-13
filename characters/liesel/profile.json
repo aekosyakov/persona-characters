@@ -12,6 +12,8 @@
     "new",
     "warm"
   ],
+  "mood_categories": ["spicy", "deep"],
+  "cta_text": "Fight for what matters",
   "tags": [
     "passionate",
     "bold"

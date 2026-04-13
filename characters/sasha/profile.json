@@ -12,6 +12,8 @@
     "warm",
     "flirt"
   ],
+  "mood_categories": ["chaos", "flirt"],
+  "cta_text": "Hit the slopes together",
   "tags": [
     "bold",
     "spontaneous"

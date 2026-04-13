@@ -13,6 +13,8 @@
     "new",
     "featured"
   ],
+  "mood_categories": ["comfort", "chill"],
+  "cta_text": "Pull up a chair",
   "tags": [
     "caring",
     "wise"

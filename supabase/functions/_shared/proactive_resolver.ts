@@ -17,6 +17,7 @@
  */
 
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { PROACTIVE } from "./config.ts";
 
 export interface ProactiveDecision {
   characterId: string | null;
@@ -24,17 +25,10 @@ export interface ProactiveDecision {
   reason: string;
 }
 
-/** Daily message limit (excludes reminders). Max 2 from budget + 1 buffer for events. */
-const DAILY_LIMIT = 3;
-
-/** Weekly message limit. ~2/day avg = 14, buffer to 18. */
-const WEEKLY_LIMIT = 18;
-
-/** Minimum gap between proactive messages for the same user (4 hours). */
-const MIN_GAP_MS = 4 * 60 * 60 * 1000;
-
-/** Probability of selecting a secondary character instead of primary. */
-const SECONDARY_CHANCE = 0.30;
+const DAILY_LIMIT = PROACTIVE.DAILY_LIMIT;
+const WEEKLY_LIMIT = PROACTIVE.WEEKLY_LIMIT;
+const MIN_GAP_MS = PROACTIVE.MIN_GAP_MS;
+const SECONDARY_CHANCE = PROACTIVE.SECONDARY_CHANCE;
 
 /**
  * Determine whether a proactive message should be sent and to which character.

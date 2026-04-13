@@ -13,6 +13,8 @@
     "warm",
     "new"
   ],
+  "mood_categories": ["deep", "comfort"],
+  "cta_text": "Chase legends together",
   "tags": [
     "passionate",
     "creative"

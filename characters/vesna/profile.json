@@ -13,6 +13,8 @@
     "flirt",
     "new"
   ],
+  "mood_categories": ["spicy", "deep"],
+  "cta_text": "If you can keep up",
   "tags": [
     "analytical",
     "confident"

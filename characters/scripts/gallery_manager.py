@@ -45,6 +45,23 @@ try:
 except ImportError:
     pass
 
+def _claude_create_with_retry(client, max_retries=5, **kwargs):
+    """Call client.messages.create with retry on 429/529 (rate-limit / overloaded)."""
+    import anthropic
+    for attempt in range(max_retries):
+        try:
+            return client.messages.create(**kwargs)
+        except (anthropic.RateLimitError, anthropic.APIStatusError) as e:
+            status = getattr(e, "status_code", 0)
+            if status not in (429, 529) and not isinstance(e, anthropic.RateLimitError):
+                raise
+            wait = min(2 ** attempt * 5, 60)
+            print(f"    API {'rate-limited' if status == 429 else 'overloaded'} (attempt {attempt+1}/{max_retries}), retrying in {wait}s...")
+            time.sleep(wait)
+    # Last attempt — let it raise naturally
+    return client.messages.create(**kwargs)
+
+
 SPECIAL_ROLES = [
     "paywall_sad",
     "level_up_happy",
@@ -316,37 +333,18 @@ def _load_persisted_concepts():
 _load_persisted_concepts()
 
 # Names that Claude Sonnet over-generates — force variety
-_OVERUSED_AI_NAMES = [
-    "Ezra", "Priya", "Callum", "Solène", "Kai", "Amara", "Rowan", "Sage",
-    "Mika", "Kira", "Nico", "Freya", "Idris", "Zuri", "Ines", "Soren",
-    "Adaeze", "Tobias", "Hana", "Dario", "Kenji", "Astrid", "Emeka",
-    "Anika", "Lucien", "Thiago", "Yara", "Rhys", "Noor", "Elara",
-    "Tomás", "Tomas", "Celeste", "Ingrid", "Darius", "Rafael", "Theo",
-    "Dmitri", "Elan", "Yuki", "Meera", "Finn", "Zara",
-]
+# Loaded from shared JSON so both Studio and UGC systems can reference them
+def _load_shared_json(filename):
+    path = CHARACTERS_DIR / "_shared" / filename
+    if path.exists():
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+_OVERUSED_AI_NAMES = _load_shared_json("overused_names.json")
 
 # Occupations/archetypes that Sonnet generates EVERY time — ban these patterns
-_OVERUSED_ARCHETYPES = [
-    "marine biologist", "marine archaeologist", "marine cartographer",
-    "underwater sound recordist", "deep-sea", "freediving",
-    "forensic botanist", "forensic",
-    "stop-motion animator", "stop-motion",
-    "capoeira instructor", "capoeira",
-    "olfactory", "perfume", "scent",
-    "biomedical illustrator",
-    "glaciologist", "ice sculpt",
-    "neon sign", "glassblowing",
-    "fermentation", "sourdough",
-    "textile installation",
-    "ethnomusicologist",
-    "oral historian",
-    "movement therapist",
-    "sound recordist",
-    "private archivist",
-    "composites engineer",
-    "memory athlete",
-    "ceramic sound",
-]
+_OVERUSED_ARCHETYPES = _load_shared_json("overused_archetypes.json")
 
 # Random variety injectors — one is picked each generation for freshness
 import random as _random
@@ -584,7 +582,8 @@ Return JSON array of 10 objects:
 Return ONLY valid JSON array, no markdown."""
 
     print("  Step 1: Generating identities...")
-    response = client.messages.create(
+    response = _claude_create_with_retry(
+        client,
         model="claude-sonnet-4-6",
         max_tokens=6000,
         temperature=1.0,
@@ -685,7 +684,8 @@ Return a JSON array of 10 objects, each with: "name", "bio_short", "interests", 
 Return ONLY valid JSON array, no markdown."""
 
     print("  Step 2: Generating taste profiles...")
-    response = client.messages.create(
+    response = _claude_create_with_retry(
+        client,
         model="claude-sonnet-4-6",
         max_tokens=8000,
         temperature=1.0,

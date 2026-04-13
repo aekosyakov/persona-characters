@@ -30,5 +30,7 @@
     "deep",
     "flirt"
   ],
+  "mood_categories": ["deep", "flirt"],
+  "cta_text": "Feel the music",
   "is_featured": true
 }

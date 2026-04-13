@@ -13,6 +13,8 @@
     "warm",
     "new"
   ],
+  "mood_categories": ["flirt", "chaos"],
+  "cta_text": "Fly away together",
   "tags": [
     "caring",
     "spontaneous"

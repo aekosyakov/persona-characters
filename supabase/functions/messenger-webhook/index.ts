@@ -9,6 +9,7 @@ import {
   MESSAGE_LIMITS,
   createServiceClient,
 } from "../_shared/chat_core.ts";
+import { MESSENGER } from "../_shared/config.ts";
 import {
   sendTelegramMessage,
   sendTelegramPhoto,
@@ -19,8 +20,8 @@ import {
   type InlineKeyboardButton,
 } from "../_shared/telegram.ts";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const _SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const _SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const TELEGRAM_WEBHOOK_SECRET = Deno.env.get("TELEGRAM_WEBHOOK_SECRET") ?? "";
 
 // ---------------------------------------------------------------------------
@@ -28,8 +29,8 @@ const TELEGRAM_WEBHOOK_SECRET = Deno.env.get("TELEGRAM_WEBHOOK_SECRET") ?? "";
 // ---------------------------------------------------------------------------
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 10;
+const RATE_LIMIT_WINDOW_MS = MESSENGER.RATE_LIMIT_WINDOW_MS;
+const RATE_LIMIT_MAX = MESSENGER.RATE_LIMIT_MAX;
 
 // Periodic cleanup of stale entries (every 5 minutes)
 setInterval(() => {
@@ -107,7 +108,7 @@ async function getCharacterEmoji(supabase: ReturnType<typeof createClient>, char
 // Main handler
 // ---------------------------------------------------------------------------
 
-Deno.serve(async (req: Request) => {
+Deno.serve((req) => {
   const url = new URL(req.url);
   const pathSegments = url.pathname.split("/").filter(Boolean);
 
@@ -264,7 +265,7 @@ async function handleMessage(msg: TelegramMessage): Promise<void> {
   try {
     // Call chat_core with a 25-second timeout
     const timeoutPromise = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error("TIMEOUT")), 25_000)
+      setTimeout(() => reject(new Error("TIMEOUT")), MESSENGER.CHAT_TIMEOUT_MS)
     );
 
     let result;
@@ -281,19 +282,20 @@ async function handleMessage(msg: TelegramMessage): Promise<void> {
       ]);
     } catch (err) {
       if (err instanceof ChatCoreError) {
-        if (err.status === 429) {
-          // Daily limit reached
-          const limit = (err.body.limit as number) ?? 30;
+        if (err.status === 403 && err.body.error === "demo_limit") {
+          // Free tier: lifetime demo exhausted
           await sendTelegramMessage(
             chatId,
-            `You've used all your messages for today (${limit}/${limit}).\n\nCome back tomorrow or upgrade to Plus for ${MESSAGE_LIMITS["plus"]} messages/day!\n\nMore info in the app \u2192 Settings \u2192 Subscription`
+            `Your free demo is over (${MESSAGE_LIMITS["free"]} messages used).\n\nUpgrade to Plus for ${MESSAGE_LIMITS["plus"]} messages/day or Pro for unlimited!\n\nOpen the app → Settings → Subscription`
           );
           return;
         }
-        if (err.status === 403 && err.body.error === "character_limit") {
+        if (err.status === 429) {
+          // Paid tier: daily limit reached
+          const limit = (err.body.limit as number) ?? 50;
           await sendTelegramMessage(
             chatId,
-            `Free accounts can chat with ${err.body.limit} characters.\nUpgrade to Plus to unlock all characters!\n\nOpen the app \u2192 Settings \u2192 Subscription`
+            `You've used all your messages for today (${limit}/${limit}).\n\nCome back tomorrow or upgrade to Pro for unlimited messages!\n\nMore info in the app → Settings → Subscription`
           );
           return;
         }
@@ -1120,8 +1122,8 @@ async function getCharacterBotConfig(
   return data;
 }
 
-const STANDALONE_SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
-const STANDALONE_DAILY_LIMIT = 20;
+const STANDALONE_SESSION_TIMEOUT_MS = MESSENGER.STANDALONE_SESSION_TIMEOUT_MS;
+const STANDALONE_DAILY_LIMIT = MESSENGER.STANDALONE_DAILY_LIMIT;
 
 async function handleCharacterBot(req: Request, characterId: string): Promise<Response> {
   const supabase = createServiceClient();
@@ -1254,7 +1256,7 @@ async function handleLinkedCharacterMessage(
 
   try {
     const timeoutPromise = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error("TIMEOUT")), 25_000)
+      setTimeout(() => reject(new Error("TIMEOUT")), MESSENGER.CHAT_TIMEOUT_MS)
     );
 
     let result;
@@ -1271,19 +1273,19 @@ async function handleLinkedCharacterMessage(
       ]);
     } catch (err) {
       if (err instanceof ChatCoreError) {
-        if (err.status === 429) {
-          const limit = (err.body.limit as number) ?? 30;
+        if (err.status === 403 && err.body.error === "demo_limit") {
           await sendTelegramMessage(
             chatId,
-            `You've used all your messages for today (${limit}/${limit}).\n\nCome back tomorrow or upgrade to Plus for ${MESSAGE_LIMITS["plus"]} messages/day!\n\nMore info in the app \u2192 Settings \u2192 Subscription`,
+            `Your free demo is over (${MESSAGE_LIMITS["free"]} messages used).\n\nUpgrade to Plus for ${MESSAGE_LIMITS["plus"]} messages/day or Pro for unlimited!\n\nOpen the app → Settings → Subscription`,
             undefined, botToken,
           );
           return;
         }
-        if (err.status === 403 && err.body.error === "character_limit") {
+        if (err.status === 429) {
+          const limit = (err.body.limit as number) ?? 50;
           await sendTelegramMessage(
             chatId,
-            `Free accounts can chat with ${err.body.limit} characters.\nUpgrade to Plus to unlock all characters!\n\nOpen the app \u2192 Settings \u2192 Subscription`,
+            `You've used all your messages for today (${limit}/${limit}).\n\nCome back tomorrow or upgrade to Pro for unlimited messages!\n\nMore info in the app → Settings → Subscription`,
             undefined, botToken,
           );
           return;
@@ -1479,7 +1481,7 @@ async function handleUnlinkedCharacterMessage(
         max_tokens: 400,
         messages: apiMessages,
       }),
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(MESSENGER.CHAT_TIMEOUT_MS),
     });
 
     if (!aiRes.ok) {
@@ -1764,7 +1766,7 @@ async function handleCharacterBotStart(
   telegramUserId: string,
   characterId: string,
   botToken: string,
-  msg: TelegramMessage,
+  _msg: TelegramMessage,
 ): Promise<void> {
   const { data: character } = await supabase
     .from("characters")
@@ -1940,7 +1942,7 @@ async function handleCharacterBotCallback(
 
 function buildStandaloneContext(
   characterId: string,
-  characterName: string,
+  _characterName: string,
   sessionCount: number,
   dailyMessageCount: number,
 ): string {

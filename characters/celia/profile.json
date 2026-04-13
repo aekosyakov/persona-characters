@@ -12,6 +12,8 @@
     "new",
     "warm"
   ],
+  "mood_categories": ["comfort", "chill"],
+  "cta_text": "Design something new",
   "tags": [
     "creative",
     "caring"

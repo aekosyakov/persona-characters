@@ -13,6 +13,8 @@
     "flirt",
     "new"
   ],
+  "mood_categories": ["deep", "spicy"],
+  "cta_text": "Lost in translation",
   "tags": [
     "sophisticated",
     "philosophical"

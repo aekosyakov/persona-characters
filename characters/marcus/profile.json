@@ -12,6 +12,8 @@
     "flirt",
     "deep"
   ],
+  "mood_categories": ["deep", "flirt"],
+  "cta_text": "Listen to his latest set",
   "tags": [
     "wise",
     "motivating"

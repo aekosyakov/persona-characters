@@ -26,6 +26,7 @@ import {
   MOOD_TRIPLES,
   SAFETY_SUFFIX as _SAFETY_SUFFIX,
 } from "./avatar_prompts.ts";
+import { pickOutfit } from "./outfit_pools.ts";
 
 // Re-alias for backward compatibility within this file
 const _MOOD_OPTIONS = MOOD_TRIPLES;
@@ -252,7 +253,7 @@ const AGE_VIBE_DESCRIPTORS: Record<string, string> = {
   mature: "mature appearance, 30+ years old, distinguished and self-assured",
 };
 
-const STYLE_CLOTHING: Record<string, string> = {
+const _STYLE_CLOTHING: Record<string, string> = {
   casual: "casual relaxed clothing, t-shirt or comfortable layers",
   polished: "polished put-together outfit, clean lines, sophisticated",
   street: "street style clothing, urban fashion, sneakers and layers",
@@ -273,7 +274,7 @@ const DETAIL_DESCRIPTORS: Record<string, string> = {
   buzz_cut: "short buzz cut hairstyle",
 };
 
-const PRESET_EXPRESSIONS: Record<string, string[]> = {
+const _PRESET_EXPRESSIONS: Record<string, string[]> = {
   supportive: ["warm gentle smile", "kind compassionate eyes", "open welcoming expression"],
   intellectual: ["thoughtful contemplative expression", "slightly furrowed brow", "curious engaged gaze"],
   flirty: ["playful knowing smile", "confident alluring gaze", "subtle head tilt"],
@@ -311,19 +312,16 @@ function buildV3AvatarPrompt(params: UgcAvatarParams, sceneIndex: number): strin
   // --- Visual identity descriptors ---
   const vibeDesc = VIBE_DESCRIPTORS[params.visualVibe || "soft"] || VIBE_DESCRIPTORS.soft;
   const ageDesc = AGE_VIBE_DESCRIPTORS[params.ageVibe || "mid20s"] || AGE_VIBE_DESCRIPTORS.mid20s;
-  const clothingDesc = STYLE_CLOTHING[params.visualStyle || "casual"] || STYLE_CLOTHING.casual;
   const detailDesc = params.detail ? DETAIL_DESCRIPTORS[params.detail] || "" : "";
 
   // --- Skin tone + hair color (new v3 fields) ---
   const skinDesc = params.skinTone ? `${params.skinTone} skin tone` : "";
   const hairDesc = params.hairColor ? `${params.hairColor} hair` : "";
 
-  // --- Expression from preset ---
-  const presetId = params.preset || "chill";
-  const expressions = PRESET_EXPRESSIONS[presetId] || PRESET_EXPRESSIONS.chill;
-  const expression = expressions[sceneIndex % expressions.length];
+  // --- Random outfit + pose (like selfie system) ---
+  const outfitPose = pickOutfit("selfie_default", params.gender);
 
-  // --- Scene from interests ---
+  // --- Scene from interests (random per variant) ---
   // deno-lint-ignore no-explicit-any
   const interestIds = (params.structuredInterests ?? []).map((i: any) =>
     typeof i === "string" ? i : (i.category_id ?? i.id ?? "")
@@ -332,8 +330,7 @@ function buildV3AvatarPrompt(params: UgcAvatarParams, sceneIndex: number): strin
   const topCat = interestIds[0];
   if (topCat) {
     const pool = SCENE_POOLS[topCat] ?? SCENE_POOLS._default;
-    const hash = topCat.split("").reduce((h: number, c: string) => ((h << 5) - h + c.charCodeAt(0)) | 0, 0);
-    scene = pool[Math.abs(hash + sceneIndex) % pool.length];
+    scene = pool[Math.floor(Math.random() * pool.length)];
   }
 
   // --- Accent color hint ---
@@ -357,27 +354,26 @@ function buildV3AvatarPrompt(params: UgcAvatarParams, sceneIndex: number): strin
   }
   const interestModStr = interestMods.length > 0 ? `. ${interestMods.join(", ")}` : "";
 
-  if (sceneIndex === 0) {
-    console.log("[v3-avatar] Prompt build:", JSON.stringify({
-      characterId: params.characterId,
-      visualVibe: params.visualVibe,
-      ageVibe: params.ageVibe,
-      visualStyle: params.visualStyle,
-      detail: params.detail,
-      preset: params.preset,
-      scene,
-      accent: accentName,
-    }));
-  }
+  console.log(`[v3-avatar] variant=${sceneIndex}:`, JSON.stringify({
+    characterId: params.characterId,
+    visualVibe: params.visualVibe,
+    ageVibe: params.ageVibe,
+    detail: params.detail,
+    preset: params.preset,
+    scene,
+    outfit: outfitPose.slice(0, 80),
+    accent: accentName,
+  }));
 
   // --- Assemble prompt ---
   const physicalParts = [skinDesc, hairDesc].filter(Boolean).join(", ");
   const physicalStr = physicalParts ? ` ${physicalParts}.` : "";
 
+  const genderLabel = params.gender === "nonBinary" ? "androgynous" : params.gender;
+
   return [
-    `A ${params.gender} character with ${vibeDesc}. ${ageDesc}.${physicalStr}`,
-    `${expression}. In ${scene}.`,
-    `${clothingDesc}.`,
+    `A ${genderLabel} character with ${vibeDesc}. ${ageDesc}.${physicalStr}`,
+    `${outfitPose}. In ${scene}.`,
     detailDesc ? `${detailDesc}.` : "",
     interestModStr ? interestModStr + "." : "",
     colorHint,

@@ -12,6 +12,8 @@
     "warm",
     "flirt"
   ],
+  "mood_categories": ["chaos", "flirt"],
+  "cta_text": "Light up the night together",
   "tags": [
     "creative",
     "spontaneous"

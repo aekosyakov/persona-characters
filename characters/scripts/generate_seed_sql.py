@@ -354,7 +354,12 @@ _V4_COLUMNS = [
     "bio_short", "interests", "favorites", "personality_traits", "accent_color", "chip_palette",
 ]
 
-_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS + _V4_COLUMNS
+# V5 columns (from profile.json — home redesign)
+_V5_COLUMNS = [
+    "cta_text", "mood_categories",
+]
+
+_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS + _V4_COLUMNS + _V5_COLUMNS
 
 
 def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
@@ -562,6 +567,16 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append("  '[]'::jsonb")  # personality_traits
         values.append("  NULL")  # accent_color
         values.append("  '[]'::jsonb")  # chip_palette
+
+    # ── V5 values (home redesign — from profile.json) ──
+    cta_text = profile.get("cta_text", "")
+    values.append(f"  {sql_string(cta_text) if cta_text else 'NULL'}")  # cta_text
+
+    mood_categories = profile.get("mood_categories", [])
+    if mood_categories:
+        values.append(f"  {sql_array(mood_categories)}")  # mood_categories
+    else:
+        values.append("  '{}'")  # mood_categories
 
     lines.append(",\n".join(values))
 

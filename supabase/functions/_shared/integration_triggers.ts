@@ -193,6 +193,8 @@ export function buildPriorityQueue(input: PriorityQueueInput): PrioritySignal[] 
         `Another character recently talked to the user about: "${intercept.topic}". ` +
         `You can reference this topic IN YOUR OWN VOICE — don't repeat what was said. ` +
         `React differently: if the original was analytical, be emotional; if warm, be playful. ` +
+        `IMPORTANT: Stay in YOUR own world. If the topic mentions a city or place that isn't yours, ` +
+        `react from YOUR location/perspective. Don't pretend you're somewhere you're not. ` +
         `Brief, natural, like you also had a thought about it.`,
       dataKey: `intercept:${intercept.topic.slice(0, 30).toLowerCase().replace(/\s+/g, "_")}`,
     });

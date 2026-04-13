@@ -12,6 +12,8 @@
     "flirt",
     "warm"
   ],
+  "mood_categories": ["chaos", "flirt"],
+  "cta_text": "Challenge her to a game",
   "tags": [
     "sophisticated",
     "analytical"

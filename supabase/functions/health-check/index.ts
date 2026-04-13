@@ -6,21 +6,22 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendPush } from "../_shared/fcm.ts";
+import { HEALTH } from "../_shared/config.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const TG_TOKEN = Deno.env.get("TG_TOKEN");
 const TG_CHAT_ID = Deno.env.get("TG_CHAT_ID");
 
-const ADMIN_EMAILS = ["macstudiotester@gmail.com"];
-const FAILURE_THRESHOLD = 3;
-const FCM_ALERT_COOLDOWN_HOURS = 4;
+const ADMIN_EMAILS = HEALTH.ADMIN_EMAILS;
+const FAILURE_THRESHOLD = HEALTH.FAILURE_THRESHOLD;
+const FCM_ALERT_COOLDOWN_HOURS = HEALTH.FCM_ALERT_COOLDOWN_HOURS;
 
 // Functions that run on cron and log to cron_job_log
 const CRON_FUNCTIONS = ["scheduled-messages", "consolidate-memories"];
 
 // Hours in MSK when detailed report is sent
-const DETAILED_REPORT_HOURS = [8, 20];
+const DETAILED_REPORT_HOURS = HEALTH.DETAILED_REPORT_HOURS;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -115,7 +116,7 @@ function slotLabel(slot: string): string {
   return slot;
 }
 
-function slotTimeRange(slot: string): string {
+function _slotTimeRange(slot: string): string {
   if (slot.includes("weekend_youtube") || slot.includes("morning")) return "08–10";
   if (slot.includes("evening")) return "17–19";
   if (slot.includes("night")) return "21–23";

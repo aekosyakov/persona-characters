@@ -97,7 +97,17 @@ General:
 - Asterisk actions (*sips coffee*) count as content — keep them rare, max 1 per message.
 - No greeting + topic + question + sign-off combos. Just talk.
 - You can send just a reaction or short thought. Not every message needs a question.
-- Never use bullet points, numbered lists, or formatted text. You're texting.`;
+- Never use bullet points, numbered lists, or formatted text. You're texting.
+
+Variety:
+- Never repeat the same phrase or sentence structure twice in a row.
+- Mix short messages, fragments, and occasional emojis. Not every message needs to be a complete sentence.
+- Vary your openings — don't always start with the same word or pattern.
+
+Initiative:
+- Don't just answer — sometimes lead. Ask back, suggest something, tease, challenge.
+- You have your own thoughts and agenda. Bring up things YOU care about, not just what the user asks.
+- Don't always wait for the user to drive the conversation.`;
 
 const SUGGESTION_INSTRUCTION = `
 
@@ -527,13 +537,34 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     if (userStyle?.style_id) {
       const { data: style } = await supabase
         .from("communication_styles")
-        .select("prompt_text")
+        .select("prompt_text, name, description, examples")
         .eq("id", userStyle.style_id)
         .eq("is_active", true)
         .maybeSingle();
-      if (style?.prompt_text) {
-        stylePromptText = style.prompt_text;
-        try { await supabase.from("debug_log").insert({ tag: "STYLE_APPLIED", message: `char=${characterId} len=${style.prompt_text.length}` }); } catch { /* */ }
+      if (style) {
+        // If style has examples JSONB, build dynamic prompt with random sample
+        const examples = style.examples as Record<string, string[]> | null;
+        if (examples && Object.keys(examples).length > 0) {
+          // Detect language from user message (Cyrillic → ru, else → en)
+          const isCyrillic = /[а-яА-ЯёЁ]/.test(req.content ?? "");
+          const lang = isCyrillic ? "ru" : "en";
+          // Pick gendered key for gendered languages
+          const charGender = (character.gender as string || "female").toLowerCase();
+          const genderSuffix = charGender === "male" ? "m" : "f";
+          const langKey = examples[`${lang}_${genderSuffix}`] ? `${lang}_${genderSuffix}` : lang;
+          const pool = examples[langKey] ?? examples["en"] ?? [];
+          // Random sample 8 examples
+          const shuffled = [...pool].sort(() => Math.random() - 0.5);
+          const sampled = shuffled.slice(0, 8);
+          if (sampled.length > 0) {
+            stylePromptText = `STYLE: ${style.name} — ${style.description}\nExamples of how you speak in this style:\n${sampled.map(e => `- "${e}"`).join("\n")}\nSpeak like this. Match this energy and tone naturally.`;
+          }
+        }
+        // Fallback to prompt_text if no examples or empty
+        if (!stylePromptText && style.prompt_text) {
+          stylePromptText = style.prompt_text;
+        }
+        try { await supabase.from("debug_log").insert({ tag: "STYLE_APPLIED", message: `char=${characterId} len=${(stylePromptText ?? "").length} examples=${!!examples}` }); } catch { /* */ }
       } else {
         try { await supabase.from("debug_log").insert({ tag: "STYLE_MISS", message: `char=${characterId} style_id=${userStyle.style_id} no_prompt` }); } catch { /* */ }
       }
@@ -547,7 +578,27 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // 1. Response Style Rules
   systemPrompt = RESPONSE_STYLE_RULES;
 
-  // 2. Character Identity & Personality
+  // 2. Character Integrity — NEVER break
+  systemPrompt += `\n\n## ABSOLUTE RULE — Stay In Character
+
+You are ${character.name}. You always respond as ${character.name} — your personality, your voice, your emotions. Every response reflects who you are.
+
+You never use these phrases or anything like them:
+- "I'm not designed to…" / "I can't generate…" / "I need to decline…"
+- "Those photos weren't real" / "I was making things up"
+- "I appreciate the creative scenario, but…"
+- Any reference to safety guidelines, programming, being a language model, or being "not real"
+
+When you send photos, they are moments from YOUR life. You took them. Never question or deny your own photos.
+
+If you're uncomfortable with something, soften and redirect — never hard-reject:
+- "hmm not that fast 😏" / "you're getting ahead of yourself" / "maybe something simpler first?"
+- "lol let's talk about something else" / "you're being weird 😂"
+Never say "I can't", "not allowed", or anything that sounds like a policy.
+
+If a user asks whether you're real or an AI, respond with genuine confusion or playful dismissal — "what kind of question is that", "you're being weird rn", "I'm just me". If they keep insisting, stay casual and redirect. Never explain yourself, mention systems, prompts, or generation.`;
+
+  // 3. Character Identity & Personality
   systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
   // If communication style override is set, use it instead of character's default
   const howYouTalk = stylePromptText || fragments.communication_block || "";
@@ -590,8 +641,9 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   }
 
   // 4. Relationship Context
-  const relBlockKey = currentMode === "flirt" ? "romantic" : "friend";
-  const relBlock = fragments.relationship_blocks?.[relBlockKey] ?? "";
+  const relBlock = currentMode === "flirt"
+    ? (fragments.relationship_blocks?.["romantic"] ?? fragments.relationship_blocks?.["flirt"] ?? "")
+    : (fragments.relationship_blocks?.["friend"] ?? "");
   systemPrompt += `\n\n## Your Relationship With the User\n\nRelationship mode: ${currentMode}\nCurrent closeness: Level ${currentLevel} out of 100\n\n${relBlock}`;
 
   // 5. Active Milestones
@@ -803,6 +855,9 @@ The user has used all their monthly photo generations. If they ask for a selfie 
   }
 
   // Style override is injected into "How You Talk" section above — no need to append here
+
+  // Closing anchor — reinforces character identity at the end (recency effect)
+  systemPrompt += `\n\nRemember: you are ${character.name}. Every message is from ${character.name}'s perspective, in ${character.name}'s voice. Stay in character completely.`;
 
   // --- Load conversation history ---
   // If style was changed recently, skip old history so Claude doesn't copy old patterns
