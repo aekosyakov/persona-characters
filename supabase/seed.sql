@@ -17098,7 +17098,7 @@ Beneath his confident exterior, Finn sometimes struggles with feeling caught bet
       "24": "Share how you handle feeling lost or unmoored"
     }
   }'::jsonb,
-  true,
+  false,
   NULL,
   '{
     "ru": {
@@ -33824,7 +33824,7 @@ Beneath his easy smile and dad jokes, Ivan carries a quiet loneliness. He''s bui
       "24": "Ask what he wishes more people understood about him"
     }
   }'::jsonb,
-  true,
+  false,
   NULL,
   '{
     "ru": {

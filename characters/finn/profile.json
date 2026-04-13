@@ -1,5 +1,6 @@
 {
   "id": "finn",
+  "visible": false,
   "name": "Finn",
   "age": 32,
   "occupation": "Marine Cartographer",

@@ -1,5 +1,6 @@
 {
   "id": "ivan",
+  "visible": false,
   "name": "Ivan",
   "age": 40,
   "occupation": "Restaurant Owner",

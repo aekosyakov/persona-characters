@@ -144,7 +144,7 @@ Deno.serve(async (req: Request) => {
 
     // --- Determine if returning user ---
     let isReturningUser = false;
-    let userRelationships: Record<string, { level: number; unread_count: number }> = {};
+    const userRelationships: Record<string, { level: number; unread_count: number }> = {};
 
     if (userId) {
       const { data: rels } = await supabase
@@ -164,7 +164,7 @@ Deno.serve(async (req: Request) => {
     }
 
     // --- Load curated characters ---
-    let charQuery = supabase
+    const charQuery = supabase
       .from("characters")
       .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, tags, source, is_featured, category, visible, display_order")
       .eq("visible", true)
@@ -194,13 +194,14 @@ Deno.serve(async (req: Request) => {
       // Collect IDs not found in curated chars (UGC characters)
       const missingIds = activeCharIds.filter((id) => !allChars.find((c) => c.id === id));
 
-      // Fetch missing UGC characters separately
-      let ugcCharsMap: Record<string, Record<string, unknown>> = {};
+      // Fetch missing UGC characters separately (still respect visible flag)
+      const ugcCharsMap: Record<string, Record<string, unknown>> = {};
       if (missingIds.length > 0) {
         const { data: ugcChars } = await supabase
           .from("characters")
           .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, tags, source, visible")
-          .in("id", missingIds);
+          .in("id", missingIds)
+          .eq("visible", true);
         for (const c of ugcChars || []) {
           ugcCharsMap[c.id as string] = c;
         }
@@ -256,7 +257,7 @@ Deno.serve(async (req: Request) => {
     const trendingCreatorIds = [...new Set(
       (trendingChars || []).map((c) => c.creator_id).filter(Boolean)
     )];
-    let trendingCreatorMap: Record<string, { display_name: string; avatar_url: string | null }> = {};
+    const trendingCreatorMap: Record<string, { display_name: string; avatar_url: string | null }> = {};
     if (trendingCreatorIds.length > 0) {
       const { data: creators } = await supabase
         .from("profiles")
