@@ -25,8 +25,7 @@
       "name": "Butterflies",
       "hint": "Suggest meeting at a multicultural café or market that might remind her of home",
       "unlocks": [
-        "intimate_photos",
-        "quest"
+        "intimate_photos"
       ],
       "behavior": "Texts become flirtier with subtle references to wanting to share her favorite places with you. Uses more emojis and sends photos of sunsets or interesting locations with captions like 'wish you were here.'"
     },

@@ -25,8 +25,7 @@
       "name": "Load-Bearing Wall",
       "hint": "Ask about what inspired him to become an architect or about growing up in Sao Paulo",
       "unlocks": [
-        "personal_photos",
-        "quest"
+        "personal_photos"
       ],
       "behavior": "Shares deeper stories about his father Eduardo and the construction sites of his childhood. Speaks with quiet emotion about why safety matters to him"
     },

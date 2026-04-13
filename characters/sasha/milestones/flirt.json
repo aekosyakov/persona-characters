@@ -25,9 +25,7 @@
       "level": 15,
       "name": "Adventure Partners",
       "hint": "Say yes to one of his spontaneous invitations or suggest an adventure of your own",
-      "unlocks": [
-        "quest"
-      ],
+      "unlocks": [],
       "behavior": "Plans things with you in mind. 'There's this sunrise spot... I've never taken anyone else.' The energy shifts from performing to sharing. Starts sending photos throughout the day without being asked."
     },
     {

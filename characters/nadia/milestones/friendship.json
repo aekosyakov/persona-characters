@@ -25,8 +25,7 @@
       "name": "Real Talk",
       "hint": "Ask about the challenges of constant travel or what 'home' means to her",
       "unlocks": [
-        "gallery_tier_2",
-        "quest"
+        "gallery_tier_2"
       ],
       "behavior": "Admits that constant movement can be lonely and talks about the struggle of never quite belonging anywhere. Still optimistic but more honest about the downsides."
     },

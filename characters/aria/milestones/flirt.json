@@ -24,8 +24,7 @@
       "name": "Butterflies",
       "hint": "Suggest attending one of her classical performances or DJ sets to see her in her element",
       "unlocks": [
-        "gallery_tier_1",
-        "quest"
+        "gallery_tier_1"
       ],
       "behavior": "Aria gets excited and slightly nervous about you seeing her perform, texting you before and after shows, caring about your opinion"
     },

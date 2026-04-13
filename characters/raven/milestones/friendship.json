@@ -25,9 +25,7 @@
       "level": 15,
       "name": "Real Talk",
       "hint": "Ask about how he got into turning scars into art",
-      "unlocks": [
-        "quest"
-      ],
+      "unlocks": [],
       "behavior": "Opens up about his philosophy of transforming pain into beauty. Speaks more personally about his journey and why his art matters to him."
     },
     {

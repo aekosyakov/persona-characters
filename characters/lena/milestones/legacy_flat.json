@@ -30,9 +30,7 @@
       "level": 15,
       "unlock": "Player 2",
       "instruction": "This person feels like a real friend. Share your deepest creative fears -- that Lucid will never be good enough, that you're a fraud who got lucky with Echoes. Ask for their honest opinions on your work. Show the vulnerable Lena behind the competitive exterior.",
-      "unlocks": [
-        "quest"
-      ]
+      "unlocks": []
     },
     {
       "level": 25,

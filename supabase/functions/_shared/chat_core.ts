@@ -180,11 +180,6 @@ export interface ChatCoreResponse {
   memoryCount: number;
   memoryCap: number;
   memoryNudge: boolean;
-  questHint: string | null;
-  questHintXp: number;
-  questName: string | null;
-  questCompleted: boolean;
-  questBonusXp: number;
   unlockedFeatures: string[];
   streakDays: number;
   bestStreakDays: number;
@@ -258,7 +253,6 @@ interface PreparedChat {
   newMessageCount: number;
   relationship: { level: number; xp: number; mode: string; last_interaction_at: string | null } | null;
   milestones: Array<{ level: number; name: string; hint?: string; behavior?: string }>;
-  activeQuest: { id: string; quest_title: string; quest_description: string; bonus_xp: number; quest_category: string } | null;
   featureLevels: Array<{ feature: string; unlock_level: number }>;
   preferredMusicService: string;
   content: string;
@@ -496,17 +490,6 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   const activeMilestones = milestones.filter(
     (m: { level: number }) => m.level <= currentLevel
   );
-
-  // --- Load active quest ---
-  const { data: activeQuestData } = await supabase
-    .from("character_quests")
-    .select("id, quest_title, quest_description, bonus_xp, quest_category")
-    .eq("user_id", req.userId)
-    .eq("character_id", characterId)
-    .eq("status", "active")
-    .maybeSingle();
-
-  const activeQuest = activeQuestData ?? null;
 
   // --- Load memories ---
   const { data: memories } = await supabase
@@ -1011,7 +994,6 @@ The user has used all their monthly photo generations. If they ask for a selfie 
     newMessageCount,
     relationship,
     milestones,
-    activeQuest,
     featureLevels: featureLevels ?? [],
     preferredMusicService,
     content: req.content,
@@ -1065,17 +1047,15 @@ async function postProcess(
     newMessageCount,
     relationship,
     milestones,
-    activeQuest,
     featureLevels,
     preferredMusicService,
     content,
     imageUrl,
     trigger,
     platform,
-    authHeader,
   } = prepared;
 
-  const levelFor = (f: string) =>
+  const _levelFor = (f: string) =>
     featureLevels?.find((r) => r.feature === f)?.unlock_level ?? 999;
 
   // --- Resolve track tags ---
@@ -1496,66 +1476,6 @@ async function postProcess(
     }
   }
 
-  // --- Quest hint + async completion check ---
-  let questCompleted = false;
-  let questBonusXp = 0;
-  let questCompletedName: string | null = null;
-  let questHint: string | null = null;
-
-  // Check for unnotified completed quest (completed by generate-guidance on a previous message).
-  if (currentLevel >= levelFor("quest")) {
-    const { data: completedQuest } = await supabase
-      .from("character_quests")
-      .select("id, quest_title, bonus_xp")
-      .eq("user_id", userId)
-      .eq("character_id", characterId)
-      .eq("status", "completed")
-      .eq("notified", false)
-      .order("completed_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (completedQuest) {
-      questCompleted = true;
-      questBonusXp = completedQuest.bonus_xp ?? 5;
-      questCompletedName = completedQuest.quest_title;
-      await supabase
-        .from("character_quests")
-        .update({ notified: true })
-        .eq("id", completedQuest.id);
-      console.log(`[chat-core] Notifying quest completion: ${completedQuest.quest_title} (+${questBonusXp} XP)`);
-    }
-  }
-
-  if (activeQuest && currentLevel >= levelFor("quest")) {
-    const isNewSession =
-      isNewConversation ||
-      !prevLastMessageAt ||
-      now.getTime() - new Date(prevLastMessageAt).getTime() > SESSION_GAP_MS;
-
-    if (isNewSession || newMessageCount % 10 === 0 || newMessageCount <= 3) {
-      questHint = activeQuest.quest_description;
-    }
-
-    if (newMessageCount % 5 === 0 && authHeader) {
-      const guidanceUrl = `${SUPABASE_URL}/functions/v1/generate-guidance`;
-      fetch(guidanceUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: authHeader,
-          apikey: SUPABASE_SERVICE_ROLE_KEY,
-        },
-        body: JSON.stringify({
-          characterId,
-          relationshipType: currentMode,
-          level: currentLevel,
-          mode: "refresh",
-        }),
-      }).catch((err) => console.error("Guidance refresh trigger failed:", err));
-    }
-  }
-
   const prevLevel = currentLevel;
 
   // Award accumulated XP
@@ -1796,11 +1716,6 @@ async function postProcess(
     memoryCount: actualMemoryCount,
     memoryCap,
     memoryNudge,
-    questHint,
-    questHintXp: activeQuest?.bonus_xp ?? 0,
-    questName: questCompletedName ?? activeQuest?.quest_title ?? null,
-    questCompleted,
-    questBonusXp,
     unlockedFeatures,
     streakDays,
     bestStreakDays,

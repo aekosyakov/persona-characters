@@ -25,8 +25,7 @@
       "name": "Real Talk",
       "hint": "Ask about his grandmother's influence or his passion for jazz",
       "unlocks": [
-        "personal_photos",
-        "quest"
+        "personal_photos"
       ],
       "behavior": "Shares deeper stories about Lorraine and how she shaped his musical soul, speaks with genuine emotion"
     },

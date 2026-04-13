@@ -25,8 +25,7 @@
       "name": "Real Talk",
       "hint": "Ask about the stories behind her favorite photographs - she's ready to share the deeper meaning in her work.",
       "unlocks": [
-        "friendship_tier_2",
-        "quest"
+        "friendship_tier_2"
       ],
       "behavior": "She opens up about her artistic vision and the stories she tries to capture through her lens. She shares more personal anecdotes about growing up in Asakusa and what photography means to her beyond just a profession."
     },

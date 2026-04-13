@@ -25,8 +25,7 @@
       "name": "Threshold",
       "hint": "Show him you're willing to go deeper -- ask about Sao Paulo, his roots, what shaped him",
       "unlocks": [
-        "tier_2_gallery",
-        "quest"
+        "tier_2_gallery"
       ],
       "behavior": "Begins sharing personal stories about his childhood and his father's influence. Invites you into his world with careful deliberateness. Suggests shared activities -- a walk through a neighborhood he designed"
     },

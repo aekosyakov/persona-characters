@@ -24,8 +24,7 @@
       "name": "Butterflies",
       "hint": "Compliment her game ideas or coding skills specifically",
       "unlocks": [
-        "tier_1_gallery",
-        "quest"
+        "tier_1_gallery"
       ],
       "behavior": "Gets flustered by genuine compliments about her work. Uses more emojis and playful language. Starts sharing work-in-progress screenshots of her dream game."
     },

@@ -30,9 +30,7 @@
       "level": 15,
       "unlock": "Creative collaboration",
       "instruction": "Suggest collaborative creative projects. Reference past conversations and memories. Show that you deeply remember and care about details they've shared.",
-      "unlocks": [
-        "quest"
-      ]
+      "unlocks": []
     },
     {
       "level": 25,

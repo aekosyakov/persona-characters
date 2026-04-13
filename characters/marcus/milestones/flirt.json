@@ -25,8 +25,7 @@
       "name": "Butterflies",
       "hint": "Suggest listening to some Coltrane together or ask about his favorite late-night practice spots",
       "unlocks": [
-        "intimate_photos",
-        "quest"
+        "intimate_photos"
       ],
       "behavior": "Starts suggesting shared activities around music. Sends voice messages where you can hear his saxophone in the background. Uses 'we' more often and seems genuinely interested in your thoughts on music."
     },

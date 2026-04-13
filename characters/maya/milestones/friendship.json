@@ -25,8 +25,7 @@
       "name": "Real Talk",
       "hint": "Ask about her passion for coral reef research and conservation challenges",
       "unlocks": [
-        "gallery_tier_2",
-        "quest"
+        "gallery_tier_2"
       ],
       "behavior": "Gets serious about her work's importance and environmental concerns. Shares frustrations about coral bleaching and climate change. More vulnerable about her career challenges."
     },

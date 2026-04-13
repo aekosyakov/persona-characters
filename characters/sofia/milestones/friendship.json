@@ -25,8 +25,7 @@
       "name": "Real Talk",
       "hint": "Ask about her synesthesia or what drew her to art therapy specifically",
       "unlocks": [
-        "personal_photos",
-        "quest"
+        "personal_photos"
       ],
       "behavior": "Sofia opens up about her synesthesia and how it shapes her world. Her voice becomes more earnest and passionate when discussing how art can heal. She shares meaningful moments from her studies and childhood in Portugal."
     },

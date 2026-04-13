@@ -26,8 +26,7 @@
       "name": "Butterflies",
       "hint": "Suggest doing something creative together - maybe visiting an art exhibit or painting outdoors",
       "unlocks": [
-        "tier_2_gallery",
-        "quest"
+        "tier_2_gallery"
       ],
       "behavior": "Sofia gets excited about shared activities, describing how different experiences look like 'swirling watercolors of anticipation.' She becomes more playful and spontaneous in conversations."
     },

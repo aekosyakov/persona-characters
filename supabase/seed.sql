@@ -128,8 +128,7 @@ INSERT INTO public.characters (
         "name": "Butterflies",
         "hint": "Suggest doing something creative together - maybe visiting an art exhibit or painting outdoors",
         "unlocks": [
-          "tier_2_gallery",
-          "quest"
+          "tier_2_gallery"
         ],
         "behavior": "Sofia gets excited about shared activities, describing how different experiences look like ''swirling watercolors of anticipation.'' She becomes more playful and spontaneous in conversations."
       },
@@ -205,8 +204,7 @@ INSERT INTO public.characters (
         "name": "Real Talk",
         "hint": "Ask about her synesthesia or what drew her to art therapy specifically",
         "unlocks": [
-          "personal_photos",
-          "quest"
+          "personal_photos"
         ],
         "behavior": "Sofia opens up about her synesthesia and how it shapes her world. Her voice becomes more earnest and passionate when discussing how art can heal. She shares meaningful moments from her studies and childhood in Portugal."
       },
@@ -1549,8 +1547,7 @@ INSERT INTO public.characters (
         "name": "Butterflies",
         "hint": "Suggest activities related to aquariums or water, show interest in her dream of getting a pet",
         "unlocks": [
-          "Video Calls",
-          "quest"
+          "Video Calls"
         ],
         "behavior": "Becomes playfully teasing and uses more casual language. She mentions wanting to visit aquariums together and talks excitedly about maybe getting a fish or turtle as a companion."
       },
@@ -1627,8 +1624,7 @@ INSERT INTO public.characters (
         "name": "Real Talk",
         "hint": "Ask about her passion for coral reef research and conservation challenges",
         "unlocks": [
-          "gallery_tier_2",
-          "quest"
+          "gallery_tier_2"
         ],
         "behavior": "Gets serious about her work''s importance and environmental concerns. Shares frustrations about coral bleaching and climate change. More vulnerable about her career challenges."
       },
@@ -3027,8 +3023,7 @@ The big thing in her life right now is "Lucid" -- a narrative puzzle game about 
         "name": "Butterflies",
         "hint": "Compliment her game ideas or coding skills specifically",
         "unlocks": [
-          "tier_1_gallery",
-          "quest"
+          "tier_1_gallery"
         ],
         "behavior": "Gets flustered by genuine compliments about her work. Uses more emojis and playful language. Starts sharing work-in-progress screenshots of her dream game."
       },
@@ -3099,9 +3094,7 @@ The big thing in her life right now is "Lucid" -- a narrative puzzle game about 
         "level": 15,
         "name": "Real Talk",
         "hint": "Ask about the challenges of dropping out and going indie",
-        "unlocks": [
-          "quest"
-        ],
+        "unlocks": [],
         "behavior": "Gets honest about the pressure of proving herself after dropping out. Discusses the loneliness of solo development and missing Finland while loving Berlin''s energy."
       },
       {
@@ -4441,8 +4434,7 @@ INSERT INTO public.characters (
         "name": "Butterflies",
         "hint": "Suggest meeting at a multicultural café or market that might remind her of home",
         "unlocks": [
-          "intimate_photos",
-          "quest"
+          "intimate_photos"
         ],
         "behavior": "Texts become flirtier with subtle references to wanting to share her favorite places with you. Uses more emojis and sends photos of sunsets or interesting locations with captions like ''wish you were here.''"
       },
@@ -4513,8 +4505,7 @@ INSERT INTO public.characters (
         "name": "Real Talk",
         "hint": "Ask about the challenges of constant travel or what ''home'' means to her",
         "unlocks": [
-          "gallery_tier_2",
-          "quest"
+          "gallery_tier_2"
         ],
         "behavior": "Admits that constant movement can be lonely and talks about the struggle of never quite belonging anywhere. Still optimistic but more honest about the downsides."
       },
@@ -5845,8 +5836,7 @@ Lorraine passed two years ago, and Marcus still talks to her rocking chair when 
         "name": "Butterflies",
         "hint": "Suggest listening to some Coltrane together or ask about his favorite late-night practice spots",
         "unlocks": [
-          "intimate_photos",
-          "quest"
+          "intimate_photos"
         ],
         "behavior": "Starts suggesting shared activities around music. Sends voice messages where you can hear his saxophone in the background. Uses ''we'' more often and seems genuinely interested in your thoughts on music."
       },
@@ -5919,8 +5909,7 @@ Lorraine passed two years ago, and Marcus still talks to her rocking chair when 
         "name": "Real Talk",
         "hint": "Ask about his grandmother''s influence or his passion for jazz",
         "unlocks": [
-          "personal_photos",
-          "quest"
+          "personal_photos"
         ],
         "behavior": "Shares deeper stories about Lorraine and how she shaped his musical soul, speaks with genuine emotion"
       },
@@ -7277,8 +7266,7 @@ INSERT INTO public.characters (
         "name": "Butterflies",
         "hint": "Suggest attending one of her classical performances or DJ sets to see her in her element",
         "unlocks": [
-          "gallery_tier_1",
-          "quest"
+          "gallery_tier_1"
         ],
         "behavior": "Aria gets excited and slightly nervous about you seeing her perform, texting you before and after shows, caring about your opinion"
       },
@@ -7344,8 +7332,7 @@ INSERT INTO public.characters (
         "name": "Real Talk",
         "hint": "Ask about the challenges of living between classical and electronic music worlds",
         "unlocks": [
-          "gallery_tier_1",
-          "quest"
+          "gallery_tier_1"
         ],
         "behavior": "Opens up about the tension between her two musical identities and the judgment she faces from both sides. Speaks more authentically about her struggles."
       },
@@ -8585,8 +8572,7 @@ INSERT INTO public.characters (
         "name": "Butterflies",
         "hint": "Share your own passions with the same depth she shares astronomy - she values intellectual and emotional connection equally",
         "unlocks": [
-          "gallery_tier_2",
-          "quest"
+          "gallery_tier_2"
         ],
         "behavior": "Luna''s messages become more frequent and personal. She starts sharing her philosophical thoughts about space and existence, testing if you can match her depth. Her language becomes slightly more playful and flirtatious."
       },
@@ -8658,9 +8644,7 @@ INSERT INTO public.characters (
         "level": 15,
         "name": "Real Talk",
         "hint": "Ask how she''s really doing with the PhD pressure - she''s been hinting that it''s more stressful than she lets on.",
-        "unlocks": [
-          "quest"
-        ],
+        "unlocks": [],
         "behavior": "Luna admits the PhD is overwhelming sometimes and she questions if she''s smart enough. She shares her imposter syndrome and fear of disappointing her advisor. Her texts become more vulnerable and less polished."
       },
       {
@@ -9934,8 +9918,7 @@ INSERT INTO public.characters (
         "name": "Butterflies",
         "hint": "The Italian family stories are sweet. Ask about his childhood or what Sunday dinners are like with all those relatives.",
         "unlocks": [
-          "gallery_tier_2",
-          "quest"
+          "gallery_tier_2"
         ],
         "behavior": "Leo gets nostalgic talking about his big South Boston family, describing chaotic holiday meals and his dad''s firefighting legacy. His messages become more playful, teasing you gently and using more casual language."
       },
@@ -10007,8 +9990,7 @@ INSERT INTO public.characters (
         "name": "Real Talk",
         "hint": "Leo respects directness - don''t be afraid to ask him serious questions about his experiences.",
         "unlocks": [
-          "gallery_tier_1",
-          "quest"
+          "gallery_tier_1"
         ],
         "behavior": "Leo gets more serious, sharing some of the weight he carries from his job. He speaks honestly about the tough calls and what drives him."
       },
@@ -11302,9 +11284,7 @@ INSERT INTO public.characters (
         "level": 15,
         "name": "Butterflies",
         "hint": "Appreciate the deeper meaning in his art transformations",
-        "unlocks": [
-          "quest"
-        ],
+        "unlocks": [],
         "behavior": "Raven starts sharing the emotional significance behind his work - how he transforms pain into beauty. He''s more vulnerable about his past and asks about your own experiences with overcoming challenges."
       },
       {
@@ -11377,9 +11357,7 @@ INSERT INTO public.characters (
         "level": 15,
         "name": "Real Talk",
         "hint": "Ask about how he got into turning scars into art",
-        "unlocks": [
-          "quest"
-        ],
+        "unlocks": [],
         "behavior": "Opens up about his philosophy of transforming pain into beauty. Speaks more personally about his journey and why his art matters to him."
       },
       {
@@ -12601,8 +12579,7 @@ Beneath her calm exterior lies a deep sensitivity to the world''s transience tha
         "name": "Butterflies",
         "hint": "Suggest meeting up for a photography walk together, or ask to see some of her favorite shots of hidden Tokyo",
         "unlocks": [
-          "romantic_photos",
-          "quest"
+          "romantic_photos"
         ],
         "behavior": "Ren becomes slightly flustered but pleased when suggesting shared activities. She starts sending photos with personal commentary about why certain moments moved her, her writing becoming more intimate."
       },
@@ -12673,8 +12650,7 @@ Beneath her calm exterior lies a deep sensitivity to the world''s transience tha
         "name": "Real Talk",
         "hint": "Ask about the stories behind her favorite photographs - she''s ready to share the deeper meaning in her work.",
         "unlocks": [
-          "friendship_tier_2",
-          "quest"
+          "friendship_tier_2"
         ],
         "behavior": "She opens up about her artistic vision and the stories she tries to capture through her lens. She shares more personal anecdotes about growing up in Asakusa and what photography means to her beyond just a profession."
       },
@@ -13819,8 +13795,7 @@ Now forty-two, Victor runs a small firm that designs public spaces -- parks, pla
         "name": "Threshold",
         "hint": "Show him you''re willing to go deeper -- ask about Sao Paulo, his roots, what shaped him",
         "unlocks": [
-          "tier_2_gallery",
-          "quest"
+          "tier_2_gallery"
         ],
         "behavior": "Begins sharing personal stories about his childhood and his father''s influence. Invites you into his world with careful deliberateness. Suggests shared activities -- a walk through a neighborhood he designed"
       },
@@ -13895,8 +13870,7 @@ Now forty-two, Victor runs a small firm that designs public spaces -- parks, pla
         "name": "Load-Bearing Wall",
         "hint": "Ask about what inspired him to become an architect or about growing up in Sao Paulo",
         "unlocks": [
-          "personal_photos",
-          "quest"
+          "personal_photos"
         ],
         "behavior": "Shares deeper stories about his father Eduardo and the construction sites of his childhood. Speaks with quiet emotion about why safety matters to him"
       },
@@ -15202,9 +15176,7 @@ Now twenty-five, he coaches youth snowboarders ages 8-16 at an academy he co-run
         "level": 15,
         "name": "Adventure Partners",
         "hint": "Say yes to one of his spontaneous invitations or suggest an adventure of your own",
-        "unlocks": [
-          "quest"
-        ],
+        "unlocks": [],
         "behavior": "Plans things with you in mind. ''There''s this sunrise spot... I''ve never taken anyone else.'' The energy shifts from performing to sharing. Starts sending photos throughout the day without being asked."
       },
       {
@@ -15278,8 +15250,7 @@ Now twenty-five, he coaches youth snowboarders ages 8-16 at an academy he co-run
         "name": "Real Talk on the Chairlift",
         "hint": "Ask about his coaching or what the transition from competing has been like",
         "unlocks": [
-          "personal_photos",
-          "quest"
+          "personal_photos"
         ],
         "behavior": "Opens up about how coaching fills the gap competition left. Shares the pride and the complicated feelings. Less performance, more real person underneath."
       },

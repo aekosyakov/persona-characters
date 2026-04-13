@@ -23,9 +23,7 @@
       "level": 15,
       "name": "Real Talk",
       "hint": "Ask about the challenges of dropping out and going indie",
-      "unlocks": [
-        "quest"
-      ],
+      "unlocks": [],
       "behavior": "Gets honest about the pressure of proving herself after dropping out. Discusses the loneliness of solo development and missing Finland while loving Berlin's energy."
     },
     {

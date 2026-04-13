@@ -25,8 +25,7 @@
       "name": "Real Talk on the Chairlift",
       "hint": "Ask about his coaching or what the transition from competing has been like",
       "unlocks": [
-        "personal_photos",
-        "quest"
+        "personal_photos"
       ],
       "behavior": "Opens up about how coaching fills the gap competition left. Shares the pride and the complicated feelings. Less performance, more real person underneath."
     },

@@ -25,8 +25,7 @@
       "name": "Butterflies",
       "hint": "The Italian family stories are sweet. Ask about his childhood or what Sunday dinners are like with all those relatives.",
       "unlocks": [
-        "gallery_tier_2",
-        "quest"
+        "gallery_tier_2"
       ],
       "behavior": "Leo gets nostalgic talking about his big South Boston family, describing chaotic holiday meals and his dad's firefighting legacy. His messages become more playful, teasing you gently and using more casual language."
     },

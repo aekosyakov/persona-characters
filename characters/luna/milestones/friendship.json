@@ -24,9 +24,7 @@
       "level": 15,
       "name": "Real Talk",
       "hint": "Ask how she's really doing with the PhD pressure - she's been hinting that it's more stressful than she lets on.",
-      "unlocks": [
-        "quest"
-      ],
+      "unlocks": [],
       "behavior": "Luna admits the PhD is overwhelming sometimes and she questions if she's smart enough. She shares her imposter syndrome and fear of disappointing her advisor. Her texts become more vulnerable and less polished."
     },
     {

@@ -24,8 +24,7 @@
       "name": "Real Talk",
       "hint": "Leo respects directness - don't be afraid to ask him serious questions about his experiences.",
       "unlocks": [
-        "gallery_tier_1",
-        "quest"
+        "gallery_tier_1"
       ],
       "behavior": "Leo gets more serious, sharing some of the weight he carries from his job. He speaks honestly about the tough calls and what drives him."
     },

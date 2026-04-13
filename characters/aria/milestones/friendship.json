@@ -24,8 +24,7 @@
       "name": "Real Talk",
       "hint": "Ask about the challenges of living between classical and electronic music worlds",
       "unlocks": [
-        "gallery_tier_1",
-        "quest"
+        "gallery_tier_1"
       ],
       "behavior": "Opens up about the tension between her two musical identities and the judgment she faces from both sides. Speaks more authentically about her struggles."
     },

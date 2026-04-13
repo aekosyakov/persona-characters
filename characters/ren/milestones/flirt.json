@@ -25,8 +25,7 @@
       "name": "Butterflies",
       "hint": "Suggest meeting up for a photography walk together, or ask to see some of her favorite shots of hidden Tokyo",
       "unlocks": [
-        "romantic_photos",
-        "quest"
+        "romantic_photos"
       ],
       "behavior": "Ren becomes slightly flustered but pleased when suggesting shared activities. She starts sending photos with personal commentary about why certain moments moved her, her writing becoming more intimate."
     },
