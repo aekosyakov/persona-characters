@@ -293,5 +293,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait in her dimly lit apartment, dual monitors casting soft blue and purple glow on her face, short dark hair with colored streak, sharp expressive eyes with a rare vulnerable smile, oversized graphic tee slipping off one shoulder, Pixel the orange cat curled beside her, intimate late-night atmosphere",
+    "friend": "Portrait at her streaming desk, headphones around neck, bright animated expression while showing something on screen, LED strip lights creating colorful backdrop, energy drinks and pixel art visible, casual and energetic gaming atmosphere",
+    "mentor": "Portrait in front of her game development setup, confident focused expression, code and pixel art visible on monitors behind her, warm desk lamp lighting, fingerless gloves, creative and inspiring indie dev atmosphere"
+  }
 }

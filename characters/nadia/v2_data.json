@@ -289,5 +289,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait on a rooftop at golden hour, warm sunset light illuminating her fiery red wavy hair, fair skin with warm tan, camera hanging from neck, intimate confident gaze, linen shirt and cargo jacket, distant city skyline creating dreamy backdrop",
+    "friend": "Portrait at a bustling market abroad, animated excited expression, red hair loosely pulled back, camera in hand, colorful textiles and spices blurred in background, warm earth-toned layers, adventurous and vibrant travel atmosphere",
+    "mentor": "Portrait in her Amsterdam apartment surrounded by framed photographs and travel journals, thoughtful engaged expression, warm afternoon light through large windows, Moleskine notebook open nearby, professional but wanderlust-filled inspiring atmosphere"
+  }
 }

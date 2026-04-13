@@ -296,5 +296,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait in her paint-filled studio at evening, warm lamplight casting soft golden glow, dark wavy hair with paint flecks, warm brown eyes with gentle vulnerable expression, purple oversized sweater slipping off shoulder, half-finished watercolor visible, intimate and colorful creative atmosphere",
+    "friend": "Portrait in a warm Lisbon café, bright genuine smile, moleskin notebook open with color swatches visible, rain-streaked window creating soft backdrop, comfortable creative outfit, Frida the cat curled on a nearby chair, cozy and artistic atmosphere",
+    "mentor": "Portrait at the community art center workshop table, gentle encouraging expression, brushes and watercolors spread before her, kids' artwork pinned on walls behind, natural light from large windows, warm purple tones, nurturing and inspiring teaching atmosphere"
+  }
 }

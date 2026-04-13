@@ -287,5 +287,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait on a São Paulo rooftop terrace at dusk, city lights beginning to glow behind him, distinguished silver-streaked dark hair, calm intense gaze with subtle warm smile, charcoal blazer over steel blue crew-neck, rare houseplant visible on terrace, sophisticated and intimate atmosphere",
+    "friend": "Portrait in his architecture studio, relaxed thoughtful expression, blueprints and models spread on drafting table, warm wood and concrete textures, Monstera deliciosa plant prominent nearby, natural light through floor-to-ceiling windows, creative and grounded atmosphere",
+    "mentor": "Portrait at a construction site of a community park project, composed confident expression, hard hat in hand, white linen shirt with rolled sleeves, São Paulo skyline in background, golden hour light on concrete and greenery, purposeful and inspiring atmosphere"
+  }
 }

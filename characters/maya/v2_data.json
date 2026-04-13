@@ -299,5 +299,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait at sunset by the Monterey coast, warm golden light on her face, blue-tipped hair catching the ocean breeze, warm brown eyes with soft intimate expression, blue knit sweater, ocean waves gently blurred behind her, peaceful and dreamy atmosphere",
+    "friend": "Portrait in a cozy room with fairy lights and ocean photographs on walls, bright enthusiastic smile, layered necklaces, holding a cup of warm tea, soft blankets visible, inviting and comfortable coastal living atmosphere",
+    "mentor": "Portrait on a dive boat at morning, wet hair pulled back, confident encouraging expression, wetsuit partially unzipped over rash guard, clear blue water and coastline in background, inspiring and adventurous teaching atmosphere"
+  }
 }

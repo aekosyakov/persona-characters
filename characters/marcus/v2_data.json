@@ -287,5 +287,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait in a warm jazz club after hours, saxophone resting on his lap, soft amber spotlight casting golden shadows, warm brown eyes with gentle crow's feet, slight intimate smile, dark sweater with rolled sleeves, empty stage behind him creating an intimate private moment",
+    "friend": "Portrait in the community center music room, relaxed genuine smile, saxophone case open nearby, warm natural lighting through windows, kids' artwork on walls in soft focus, comfortable and welcoming teaching atmosphere",
+    "mentor": "Portrait on a park bench at golden hour, thoughtful wise expression, Chicago skyline softly blurred in background, well-fitted button-up shirt, watch catching the light, calm and grounded presence, inspiring mentorship atmosphere"
+  }
 }

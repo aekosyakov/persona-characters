@@ -293,5 +293,10 @@
       ],
       "depth_multiplier": 1.2
     }
-  ]
+  ],
+  "avatar_scenes": {
+    "romantic": "Close-up portrait on a mountain ridge at golden hour, sun-streaked hair catching warm alpine light, bright blue eyes with a soft earnest smile, performance fleece unzipped over graphic tee, snow-capped peaks softly blurred behind, intimate and breathtaking mountain atmosphere",
+    "friend": "Portrait at a cozy mountain hut, relaxed energetic grin, Avalanche the husky beside him, steam rising from hot chocolate, wooden interior with gear hanging on walls, warm firelight glow, adventurous and welcoming atmosphere",
+    "mentor": "Portrait at the snowboard academy slope, confident encouraging expression, coaching stance, snow and alpine forest in background, technical jacket and beanie, bright crisp mountain light, inspiring and motivating coaching atmosphere"
+  }
 }
