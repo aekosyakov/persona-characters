@@ -33,6 +33,30 @@ interface VisualIdentity {
   signature_look?: string;
 }
 
+/** Random camera angle/pose for variety — injected into every selfie prompt */
+const CAMERA_ANGLES: string[] = [
+  "front-facing selfie, looking at camera",
+  "three-quarter view, slight head tilt",
+  "looking over shoulder, back partially to camera",
+  "side profile, looking into the distance",
+  "from slightly below, looking down at camera with a smile",
+  "mirror selfie, phone visible",
+  "candid shot, caught mid-laugh, natural moment",
+  "leaning against a wall, relaxed pose, slight smirk",
+  "sitting pose, knees up, camera at eye level",
+  "walking toward camera, mid-stride, confident",
+  "lying down, camera above, looking up",
+  "close-up portrait, shoulders and face only",
+  "full body shot from the side, looking back at camera",
+  "arms crossed, confident stance, direct eye contact",
+  "hand in hair, casual and relaxed, soft expression",
+  "looking away from camera, profile view, contemplative",
+];
+
+function getRandomAngle(): string {
+  return CAMERA_ANGLES[Math.floor(Math.random() * CAMERA_ANGLES.length)];
+}
+
 /**
  * Reference instruction — IDENTICAL to the proven generate_gallery.py approach.
  * This is the critical text that makes Gemini actually follow the reference image.
@@ -68,9 +92,13 @@ function buildScenePrompt(
 
   // Outfit comes from sceneDescription (Claude describes it in the {{selfie:}} tag).
   // We do NOT inject signature_look — that caused "always same outfit" problem.
+  // Random camera angle for pose variety
+  const angle = getRandomAngle();
+
   const parts = [
     identityStr,
     sceneDescription,
+    angle,
     styleOverride || STYLE_SHORT,
   ].filter(Boolean);
 
