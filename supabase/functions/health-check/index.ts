@@ -437,6 +437,7 @@ Deno.serve(async (req: Request) => {
     });
 
     try { await supabase.rpc("cleanup_cron_job_log"); } catch { /* ignore */ }
+    try { await supabase.rpc("refresh_chatters_count"); } catch { /* ignore */ }
 
     return new Response(
       JSON.stringify({

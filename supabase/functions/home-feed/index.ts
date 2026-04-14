@@ -43,6 +43,7 @@ interface CharacterCard {
   level: number | null;
   unread_count: number | null;
   likes_count: number | null;
+  chatters_count: number;
   creator: { display_name: string; avatar_url: string | null } | null;
 }
 
@@ -109,6 +110,7 @@ async function buildCard(
     level: userRelationship?.level ?? null,
     unread_count: userRelationship?.unread_count ?? null,
     likes_count: (char.likes_count as number) ?? null,
+    chatters_count: (char.chatters_count as number) ?? 0,
     creator: creator ?? null,
   };
 }
@@ -168,7 +170,7 @@ Deno.serve(async (req: Request) => {
     // --- Load curated characters ---
     const charQuery = supabase
       .from("characters")
-      .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, tags, source, is_featured, category, visible, display_order")
+      .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, chatters_count, tags, source, is_featured, category, visible, display_order")
       .eq("visible", true)
       .or("source.is.null,source.neq.ugc")
       .order("display_order", { ascending: true });
@@ -201,7 +203,7 @@ Deno.serve(async (req: Request) => {
       if (missingIds.length > 0) {
         const { data: ugcChars } = await supabase
           .from("characters")
-          .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, tags, source, visible")
+          .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, chatters_count, tags, source, visible")
           .in("id", missingIds)
           .eq("visible", true);
         for (const c of ugcChars || []) {
@@ -247,7 +249,7 @@ Deno.serve(async (req: Request) => {
     // Trending: characters with most followers/engagement (UGC)
     const { data: trendingChars } = await supabase
       .from("characters")
-      .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, tags, source, visible, likes_count, creator_id")
+      .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, chatters_count, tags, source, visible, likes_count, creator_id")
       .eq("source", "ugc")
       .eq("is_public", true)
       .eq("moderation_status", "approved")
@@ -284,7 +286,7 @@ Deno.serve(async (req: Request) => {
     // New characters: recently added
     const { data: newChars } = await supabase
       .from("characters")
-      .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, tags, source, visible")
+      .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, chatters_count, tags, source, visible")
       .eq("visible", true)
       .or("source.is.null,source.neq.ugc")
       .order("created_at", { ascending: false })
@@ -300,7 +302,7 @@ Deno.serve(async (req: Request) => {
     if (userId) {
       const { data: myChars } = await supabase
         .from("characters")
-        .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, tags, source, visible")
+        .select("id, name, tagline, cta_text, accent_color, color_primary, avatar_url, mood_categories, personality_type, chatters_count, tags, source, visible")
         .eq("creator_id", userId)
         .eq("source", "ugc")
         .order("created_at", { ascending: false })
