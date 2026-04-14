@@ -46,6 +46,24 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+/** Derive personality_type from traits/preset for UGC characters */
+function derivePersonalityType(traits: string[], preset: string | null): string {
+  const t = new Set(traits.map(s => s.toLowerCase()));
+  if (t.has("mysterious") || t.has("intense") || t.has("brooding") || t.has("enigmatic")) return "mysterious";
+  if (t.has("provocative") || t.has("bold") || t.has("rebellious") || t.has("daring") || t.has("fierce")) return "provocative";
+  if (t.has("intellectual") || t.has("analytical") || t.has("philosophical") || t.has("witty") || t.has("nerdy")) return "intellectual";
+  if (t.has("chaotic") || t.has("spontaneous") || t.has("creative") || t.has("energetic") || t.has("impulsive")) return "chaotic";
+  if (t.has("supportive") || t.has("caring") || t.has("nurturing") || t.has("gentle") || t.has("warm")) return "supportive";
+  if (t.has("chill") || t.has("calm") || t.has("relaxed") || t.has("laid-back") || t.has("easygoing")) return "chill";
+  // Fallback from preset
+  if (preset === "mysterious" || preset === "brooding") return "mysterious";
+  if (preset === "bold" || preset === "rebel") return "provocative";
+  if (preset === "nerd" || preset === "bookworm") return "intellectual";
+  if (preset === "creative" || preset === "chaotic") return "chaotic";
+  if (preset === "softie" || preset === "caretaker") return "supportive";
+  return "chill"; // safe default
+}
+
 function errorResponse(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -535,6 +553,7 @@ async function handleV3Create(
 
     // Home feed
     mood_categories: moodCategories,
+    personality_type: derivePersonalityType(traits, body.preset),
     cta_text: ctaText,
 
     // UGC columns
@@ -875,6 +894,7 @@ async function handleLegacyCreate(
     chip_palette: profileData.chip_palette,
 
     mood_categories: assignMoodCategories(body.traits),
+    personality_type: derivePersonalityType(body.traits, null),
     cta_text: legacyCtaText(body.name.trim(), body.traits),
 
     source: "ugc",

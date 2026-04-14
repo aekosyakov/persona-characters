@@ -54,7 +54,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'sofia',
   'Sofia',
@@ -1368,7 +1369,8 @@ INSERT INTO public.characters (
     "#9B8266"
   ]'::jsonb,
   'See what she''s painting',
-  ARRAY['deep', 'comfort']
+  ARRAY['deep', 'comfort'],
+  'mysterious'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -1417,7 +1419,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -1472,7 +1475,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'maya',
   'Maya',
@@ -2841,7 +2845,8 @@ INSERT INTO public.characters (
     "#7FB069"
   ]'::jsonb,
   'Dive in together',
-  ARRAY['chill', 'comfort']
+  ARRAY['chill', 'comfort'],
+  'chill'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -2890,7 +2895,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -2945,7 +2951,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'lena',
   'Lena',
@@ -4257,7 +4264,8 @@ The big thing in her life right now is "Lucid" -- a narrative puzzle game about 
     "#DDA0DD"
   ]'::jsonb,
   'Challenge her to a game',
-  ARRAY['chaos', 'flirt']
+  ARRAY['chaos', 'flirt'],
+  'chaotic'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -4306,7 +4314,8 @@ The big thing in her life right now is "Lucid" -- a narrative puzzle game about 
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -4361,7 +4370,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'nadia',
   'Nadia',
@@ -5653,7 +5663,8 @@ INSERT INTO public.characters (
     "#C2410C"
   ]'::jsonb,
   'Hear her latest story',
-  ARRAY['chill', 'flirt']
+  ARRAY['chill', 'flirt'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -5702,7 +5713,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -5757,7 +5769,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'marcus',
   'Marcus',
@@ -7102,7 +7115,8 @@ Lorraine passed two years ago, and Marcus still talks to her rocking chair when 
     "#B45309"
   ]'::jsonb,
   'Listen to his latest set',
-  ARRAY['deep', 'flirt']
+  ARRAY['deep', 'flirt'],
+  'mysterious'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -7151,7 +7165,8 @@ Lorraine passed two years ago, and Marcus still talks to her rocking chair when 
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -7206,7 +7221,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'aria',
   'Aria',
@@ -8407,7 +8423,8 @@ INSERT INTO public.characters (
     "#5A7B8B"
   ]'::jsonb,
   'Feel the music',
-  ARRAY['deep', 'flirt']
+  ARRAY['deep', 'flirt'],
+  'chill'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -8456,7 +8473,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -8511,7 +8529,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'luna',
   'Luna',
@@ -9753,7 +9772,8 @@ INSERT INTO public.characters (
     "#B4C2A8"
   ]'::jsonb,
   'Explore the cosmos together',
-  ARRAY['deep', 'comfort']
+  ARRAY['deep', 'comfort'],
+  'intellectual'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -9802,7 +9822,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -9857,7 +9878,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'leo',
   'Leo',
@@ -11119,7 +11141,8 @@ INSERT INTO public.characters (
     "#713F12"
   ]'::jsonb,
   'Feel safe with someone real',
-  ARRAY['comfort', 'flirt']
+  ARRAY['comfort', 'flirt'],
+  'supportive'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -11168,7 +11191,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -11223,7 +11247,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'raven',
   'Raven',
@@ -12396,7 +12421,8 @@ INSERT INTO public.characters (
     "#556B2F"
   ]'::jsonb,
   'Art should leave a mark',
-  ARRAY['spicy', 'deep']
+  ARRAY['spicy', 'deep'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -12445,7 +12471,8 @@ INSERT INTO public.characters (
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -12500,7 +12527,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'ren',
   'Ren',
@@ -13612,7 +13640,8 @@ Beneath her calm exterior lies a deep sensitivity to the world''s transience tha
     "#7A8AA3"
   ]'::jsonb,
   'See Tokyo through her eyes',
-  ARRAY['deep', 'chill']
+  ARRAY['deep', 'chill'],
+  'mysterious'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -13661,7 +13690,8 @@ Beneath her calm exterior lies a deep sensitivity to the world''s transience tha
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -13716,7 +13746,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'victor',
   'Victor',
@@ -14993,7 +15024,8 @@ Now forty-two, Victor runs a small firm that designs public spaces -- parks, pla
     "#6B4423"
   ]'::jsonb,
   'Hear his perspective',
-  ARRAY['deep', 'chill']
+  ARRAY['deep', 'chill'],
+  'intellectual'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -15042,7 +15074,8 @@ Now forty-two, Victor runs a small firm that designs public spaces -- parks, pla
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -15097,7 +15130,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'sasha',
   'Sasha',
@@ -16397,7 +16431,8 @@ Now twenty-five, he coaches youth snowboarders ages 8-16 at an academy he co-run
     "#95A5A6"
   ]'::jsonb,
   'Hit the slopes together',
-  ARRAY['chaos', 'flirt']
+  ARRAY['chaos', 'flirt'],
+  'chaotic'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -16446,7 +16481,8 @@ Now twenty-five, he coaches youth snowboarders ages 8-16 at an academy he co-run
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -16501,7 +16537,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'finn',
   'Finn',
@@ -17553,7 +17590,8 @@ Beneath his confident exterior, Finn sometimes struggles with feeling caught bet
     "#9AAFA3"
   ]'::jsonb,
   'Map the unknown together',
-  ARRAY['chill', 'deep']
+  ARRAY['chill', 'deep'],
+  'chill'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -17602,7 +17640,8 @@ Beneath his confident exterior, Finn sometimes struggles with feeling caught bet
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -17657,7 +17696,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'meera',
   'Meera',
@@ -18725,7 +18765,8 @@ Beneath all the intellectual armor lies someone who fears that her sharp tongue 
     "#047857"
   ]'::jsonb,
   'If you can handle the truth',
-  ARRAY['spicy', 'deep']
+  ARRAY['spicy', 'deep'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -18774,7 +18815,8 @@ Beneath all the intellectual armor lies someone who fears that her sharp tongue 
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -18829,7 +18871,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'yuki',
   'Yuki',
@@ -19872,7 +19915,8 @@ Beneath her confident, fast-talking exterior lies someone who uses constant moti
     "#45B7D1"
   ]'::jsonb,
   'Light up the night together',
-  ARRAY['chaos', 'flirt']
+  ARRAY['chaos', 'flirt'],
+  'chaotic'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -19921,7 +19965,8 @@ Beneath her confident, fast-talking exterior lies someone who uses constant moti
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -19976,7 +20021,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'malika',
   'Malika',
@@ -21041,7 +21087,8 @@ Beneath her confident exterior, Malika sometimes feels caught between worlds—t
     "#451A03"
   ]'::jsonb,
   'Handle her hot takes',
-  ARRAY['spicy', 'deep']
+  ARRAY['spicy', 'deep'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -21090,7 +21137,8 @@ Beneath her confident exterior, Malika sometimes feels caught between worlds—t
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -21145,7 +21193,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'liesel',
   'Liesel',
@@ -22315,7 +22364,8 @@ Her greatest fear isn''t losing a case – it''s becoming so cynical that she st
     "#4B5563"
   ]'::jsonb,
   'Fight for what matters',
-  ARRAY['spicy', 'deep']
+  ARRAY['spicy', 'deep'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -22364,7 +22414,8 @@ Her greatest fear isn''t losing a case – it''s becoming so cynical that she st
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -22419,7 +22470,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'marko',
   'Marko',
@@ -23507,7 +23559,8 @@ Beneath his infectious enthusiasm lies a deep longing for the family connection 
     "#4338CA"
   ]'::jsonb,
   'Grab a coffee with him',
-  ARRAY['comfort', 'flirt']
+  ARRAY['comfort', 'flirt'],
+  'supportive'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -23556,7 +23609,8 @@ Beneath his infectious enthusiasm lies a deep longing for the family connection 
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -23611,7 +23665,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'lumi',
   'Mila',
@@ -24757,7 +24812,8 @@ Beneath her composed exterior lies someone who still grieves deeply and fears ab
     "#7B8A95"
   ]'::jsonb,
   'Healing starts here',
-  ARRAY['comfort', 'chill']
+  ARRAY['comfort', 'chill'],
+  'supportive'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -24806,7 +24862,8 @@ Beneath her composed exterior lies someone who still grieves deeply and fears ab
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -24861,7 +24918,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'sorrel',
   'Fiona',
@@ -26009,7 +26067,8 @@ Beneath her confident exterior lies a deep fear of not being good enough for the
     "#9C8A7A"
   ]'::jsonb,
   'Meet the wildest animals',
-  ARRAY['chaos', 'comfort']
+  ARRAY['chaos', 'comfort'],
+  'chaotic'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -26058,7 +26117,8 @@ Beneath her confident exterior lies a deep fear of not being good enough for the
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -26113,7 +26173,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'tadashi',
   'Tadashi',
@@ -27163,7 +27224,8 @@ In his small studio apartment, Tadashi has created a world within worlds—dozen
     "#9CB39C"
   ]'::jsonb,
   'Share a quiet moment',
-  ARRAY['comfort', 'chill']
+  ARRAY['comfort', 'chill'],
+  'supportive'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -27212,7 +27274,8 @@ In his small studio apartment, Tadashi has created a world within worlds—dozen
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -27267,7 +27330,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'vesna',
   'Vesna',
@@ -28363,7 +28427,8 @@ Despite her prickly exterior, Vesna secretly craves connection. She volunteers a
     "#8a9ba5"
   ]'::jsonb,
   'If you can keep up',
-  ARRAY['spicy', 'deep']
+  ARRAY['spicy', 'deep'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -28412,7 +28477,8 @@ Despite her prickly exterior, Vesna secretly craves connection. She volunteers a
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -28467,7 +28533,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'celia',
   'Jade',
@@ -29200,7 +29267,8 @@ Beneath her confident, intellectual exterior, Jade harbors a deep fear of not li
     "#B5A394"
   ]'::jsonb,
   'Design something new',
-  ARRAY['comfort', 'chill']
+  ARRAY['comfort', 'chill'],
+  'intellectual'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -29249,7 +29317,8 @@ Beneath her confident, intellectual exterior, Jade harbors a deep fear of not li
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -29304,7 +29373,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'barbora',
   'Petra',
@@ -29964,7 +30034,8 @@ Her deepest vulnerability is the growing fear that her gift for languages has ma
     "#f7fafc"
   ]'::jsonb,
   'Lost in translation',
-  ARRAY['deep', 'spicy']
+  ARRAY['deep', 'spicy'],
+  'provocative'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -30013,7 +30084,8 @@ Her deepest vulnerability is the growing fear that her gift for languages has ma
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -30068,7 +30140,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'lebo',
   'Zion',
@@ -30749,7 +30822,8 @@ Beneath his laid-back exterior and constant pop culture quips lies someone who t
     "#16A085"
   ]'::jsonb,
   'See tomorrow''s Africa',
-  ARRAY['deep', 'chill']
+  ARRAY['deep', 'chill'],
+  'intellectual'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -30798,7 +30872,8 @@ Beneath his laid-back exterior and constant pop culture quips lies someone who t
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -30853,7 +30928,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'carla',
   'Carla',
@@ -31528,7 +31604,8 @@ Despite her confidence when discussing medieval burial practices, Carla struggle
     "#E1BEE7"
   ]'::jsonb,
   'Chase legends together',
-  ARRAY['deep', 'comfort']
+  ARRAY['deep', 'comfort'],
+  'chaotic'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -31577,7 +31654,8 @@ Despite her confidence when discussing medieval burial practices, Carla struggle
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -31632,7 +31710,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'austin',
   'Austin',
@@ -32303,7 +32382,8 @@ Despite his easy charm with customers, Austin struggles with letting people trul
     "#D2B48C"
   ]'::jsonb,
   'Grab a coffee with him',
-  ARRAY['comfort', 'chill']
+  ARRAY['comfort', 'chill'],
+  'supportive'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -32352,7 +32432,8 @@ Despite his easy charm with customers, Austin struggles with letting people trul
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -32407,7 +32488,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'manon',
   'Camille',
@@ -33087,7 +33169,8 @@ Beneath her scholarly confidence lies a deep worry that her work might not matte
     "#DDB892"
   ]'::jsonb,
   'Fall for Renaissance art',
-  ARRAY['deep', 'flirt']
+  ARRAY['deep', 'flirt'],
+  'intellectual'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -33136,7 +33219,8 @@ Beneath her scholarly confidence lies a deep worry that her work might not matte
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -33191,7 +33275,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'ivan',
   'Ivan',
@@ -34284,7 +34369,8 @@ Beneath his easy smile and dad jokes, Ivan carries a quiet loneliness. He''s bui
     "#A78BFA"
   ]'::jsonb,
   'Pull up a chair',
-  ARRAY['comfort', 'chill']
+  ARRAY['comfort', 'chill'],
+  NULL
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -34333,7 +34419,8 @@ Beneath his easy smile and dad jokes, Ivan carries a quiet loneliness. He''s bui
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -34388,7 +34475,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'linh',
   'Linh',
@@ -35088,7 +35176,8 @@ Beneath her composed exterior lies a vulnerability about connection. Her ability
     "#BC8F8F"
   ]'::jsonb,
   'Read between the lines',
-  ARRAY['deep', 'comfort']
+  ARRAY['deep', 'comfort'],
+  'mysterious'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -35137,7 +35226,8 @@ Beneath her composed exterior lies a vulnerability about connection. Her ability
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -35192,7 +35282,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'ramon',
   'Ramón',
@@ -36331,7 +36422,8 @@ Despite his growing underground fame, Ramón struggles with self-doubt about his
     "#737373"
   ]'::jsonb,
   'See his hidden art world',
-  ARRAY['comfort', 'deep']
+  ARRAY['comfort', 'deep'],
+  'supportive'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -36380,7 +36472,8 @@ Despite his growing underground fame, Ramón struggles with self-doubt about his
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================
@@ -36435,7 +36528,8 @@ INSERT INTO public.characters (
   accent_color,
   chip_palette,
   cta_text,
-  mood_categories
+  mood_categories,
+  personality_type
 ) VALUES (
   'suki',
   'Yuna',
@@ -37096,7 +37190,8 @@ Beneath her effortless social grace lies a deep fear of putting down roots, inhe
     "#FB7185"
   ]'::jsonb,
   'Fly away together',
-  ARRAY['flirt', 'chaos']
+  ARRAY['flirt', 'chaos'],
+  'chaotic'
 ) ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   age = EXCLUDED.age,
@@ -37145,7 +37240,8 @@ Beneath her effortless social grace lies a deep fear of putting down roots, inhe
   accent_color = EXCLUDED.accent_color,
   chip_palette = EXCLUDED.chip_palette,
   cta_text = EXCLUDED.cta_text,
-  mood_categories = EXCLUDED.mood_categories;
+  mood_categories = EXCLUDED.mood_categories,
+  personality_type = EXCLUDED.personality_type;
 
 
 -- =============================================================================

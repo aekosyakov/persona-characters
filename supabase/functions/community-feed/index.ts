@@ -81,7 +81,7 @@ Deno.serve(async (req: Request) => {
         id, name, age, gender, generation_style,
         bio_short, interests, accent_color, chip_palette,
         followers_count, likes_count, popularity_score, created_at,
-        creator_id, personality_traits, tags,
+        creator_id, personality_traits, personality_type, tags,
         mood_categories, cta_text
       `)
       .eq("source", "ugc")
@@ -180,7 +180,7 @@ Deno.serve(async (req: Request) => {
 
     // Get creator profiles (display_name, avatar_url)
     const creatorIds = [...new Set(pageCharacters.map((c) => c.creator_id).filter(Boolean))];
-    let creatorMap: Record<string, { display_name: string; avatar_url: string | null }> = {};
+    const creatorMap: Record<string, { display_name: string; avatar_url: string | null }> = {};
 
     if (creatorIds.length > 0) {
       const { data: creators } = await supabase

@@ -359,7 +359,12 @@ _V5_COLUMNS = [
     "cta_text", "mood_categories",
 ]
 
-_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS + _V4_COLUMNS + _V5_COLUMNS
+# V6 columns
+_V6_COLUMNS = [
+    "personality_type",
+]
+
+_ALL_COLUMNS = _V1_COLUMNS + _V2_COLUMNS + _V3_COLUMNS + _V4_COLUMNS + _V5_COLUMNS + _V6_COLUMNS
 
 
 def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
@@ -577,6 +582,17 @@ def generate_character_sql(char_data: dict, char_order: list[str]) -> str:
         values.append(f"  {sql_array(mood_categories)}")  # mood_categories
     else:
         values.append("  '{}'")  # mood_categories
+
+    # --- V6: personality_type (derived from communication_block) ---
+    personality_type = profile.get("personality_type", "")
+    if not personality_type and v2:
+        # Extract from communication_block "Personality type: X —"
+        comm = (v2.get("system_prompt_fragments") or {}).get("communication_block", "")
+        import re
+        m = re.search(r'Personality type:\s*(\w+)', comm)
+        if m:
+            personality_type = m.group(1).lower()
+    values.append(f"  {sql_string(personality_type) if personality_type else 'NULL'}")  # personality_type
 
     lines.append(",\n".join(values))
 
