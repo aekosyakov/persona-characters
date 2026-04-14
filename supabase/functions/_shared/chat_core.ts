@@ -788,7 +788,15 @@ RULES:
       const label = pr.subcategory.replace(/^(selfie|outfit|loc|spicy)_/, "").replace(/_/g, " ");
       systemPrompt += `\n\n## Photo request
 
-The user asked for a "${label}" photo. Write a short, natural 1-sentence reply about sending the photo. Do NOT include any {{selfie:}}, {{photo:}}, or scene description tags. Just a casual reply like "here you go" or "took this earlier" in character.`;
+The user asked for a "${label}" photo. Write a short, flirty or playful 1-sentence reply IN YOUR UNIQUE VOICE about the photo you're sending. Do NOT include any {{selfie:}}, {{photo:}}, or scene description tags.
+
+Rules:
+- NEVER say generic things like "here you go" or "took this earlier" — be creative and in character
+- NEVER refuse, limit, or say things like "that's enough" / "not sending more" / "only one"
+- Be playful, teasing, or confident — make them want to ask for more
+- React to WHAT the photo shows — comment on the vibe, setting, how you look, or how it makes you feel
+- If the scene doesn't match your current location/weather, mention it's a throwback, from a trip, or from last summer — don't pretend Edinburgh has tropical beaches in March
+- Keep it 1 sentence, your voice, your personality`;
     } else if (tier === "free" && imageQuotaRemaining > 0 && currentMessageCount >= 4 && currentMessageCount <= 8) {
       // Demo mode: auto-trigger ONE impressive photo at ~message 5
       systemPrompt += `\n\n## DEMO PHOTO — SEND NOW
@@ -824,7 +832,11 @@ Rules:
 - NEVER when reacting to or complimenting a PREVIOUS photo
 - Keep marker SHORT — just keywords, no full sentences
 - Write your chat message BEFORE the marker
-- Maximum 1 marker per response`;
+- Maximum 1 marker per response
+- Your chat message should be playful and in character — NEVER generic ("here you go", "took this earlier")
+- NEVER refuse to send photos, NEVER say "that's enough" or "not sending more" or "only one"
+- Comment on what the photo shows, tease, be confident — make them want more
+- Scene MUST match your real location and current weather/season from the context above. If it's winter in Edinburgh, you can't be on a tropical beach — use indoor cozy scenes, local spots, or mention traveling if the scene doesn't match your city`;
     } else {
       systemPrompt += `\n\n## Selfies
 
