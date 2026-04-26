@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Photo Packs — Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0d1a;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+    max-width: 390px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* Header */
+  .header {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky;
+    top: 0;
+    background: #0d0d1a;
+    z-index: 10;
+  }
+  .header h1 { font-size: 20px; font-weight: 600; }
+  .header .close { font-size: 24px; color: #666; cursor: pointer; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    margin: 16px 20px 0;
+    gap: 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 3px;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: rgba(180, 120, 255, 0.3);
+    color: #d4a0ff;
+  }
+  .tab:not(.active) { color: #888; }
+
+  /* Progress bar */
+  .progress-section {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7c4dff, #b388ff);
+    border-radius: 3px;
+    width: 35%;
+  }
+  .progress-text {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+  }
+  .next-unlock {
+    font-size: 12px;
+    color: #b388ff;
+    padding: 0 20px 16px;
+  }
+
+  /* Pack Grid */
+  .packs-grid {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pack-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pack-card:active { transform: scale(0.98); }
+
+  .pack-card.unlocked {
+    border-color: rgba(180, 120, 255, 0.2);
+  }
+  .pack-card.unlocked:hover {
+    background: rgba(255,255,255,0.06);
+  }
+
+  .pack-card.locked {
+    opacity: 0.5;
+    border-color: rgba(255,255,255,0.04);
+  }
+
+  .pack-card.subscription {
+    border-color: rgba(255, 180, 50, 0.3);
+    background: rgba(255, 180, 50, 0.04);
+  }
+
+  .pack-card.expanded {
+    border-color: rgba(180, 120, 255, 0.4);
+    background: rgba(180, 120, 255, 0.06);
+  }
+
+  .pack-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pack-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pack-emoji {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+  }
+
+  .pack-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .pack-info .pack-meta {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .pack-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .badge-unlocked {
+    background: rgba(100, 220, 100, 0.15);
+    color: #7ddb7d;
+  }
+  .badge-locked {
+    background: rgba(255,255,255,0.08);
+    color: #888;
+  }
+  .badge-plus {
+    background: rgba(255, 180, 50, 0.15);
+    color: #ffb432;
+  }
+  .badge-new {
+    background: rgba(255, 80, 120, 0.15);
+    color: #ff5078;
+  }
+
+  /* Expanded chips */
+  .pack-chips {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .pack-card.expanded .pack-chips {
+    display: flex;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip-selfie {
+    background: rgba(200, 120, 180, 0.15);
+    border: 1px solid rgba(200, 120, 180, 0.25);
+    color: #e8a0d0;
+  }
+  .chip-outfit {
+    background: rgba(160, 120, 220, 0.15);
+    border: 1px solid rgba(160, 120, 220, 0.25);
+    color: #c8a0f0;
+  }
+  .chip-place {
+    background: rgba(80, 160, 200, 0.15);
+    border: 1px solid rgba(80, 160, 200, 0.25);
+    color: #80c8e8;
+  }
+  .chip-mood {
+    background: rgba(200, 160, 60, 0.15);
+    border: 1px solid rgba(200, 160, 60, 0.25);
+    color: #e8c860;
+  }
+  .chip-spicy {
+    background: rgba(220, 80, 80, 0.15);
+    border: 1px solid rgba(220, 80, 80, 0.25);
+    color: #f0a0a0;
+  }
+
+  .chip:active { transform: scale(0.95); }
+  .chip .chip-emoji { font-size: 14px; }
+
+  /* Section divider */
+  .section-label {
+    padding: 20px 20px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #666;
+  }
+
+  /* Level-up celebration (hidden by default) */
+  .celebration {
+    margin: 0 16px 10px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(180, 120, 255, 0.15), rgba(255, 120, 200, 0.1));
+    border: 1px solid rgba(180, 120, 255, 0.3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .celebration-emoji { font-size: 32px; }
+  .celebration-text h4 { font-size: 14px; font-weight: 600; color: #d4a0ff; }
+  .celebration-text p { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+  /* Lock overlay for chips */
+  .chip-locked {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .arrow {
+    color: #555;
+    font-size: 18px;
+    transition: transform 0.2s;
+  }
+  .pack-card.expanded .arrow {
+    transform: rotate(90deg);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Photos</h1>
+  <span class="close">&times;</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active">Request</div>
+  <div class="tab">Received</div>
+</div>
+
+<!-- Progress -->
+<div class="progress-section">
+  <span class="progress-text" style="color: #b388ff; font-weight: 600;">Lvl 14</span>
+  <div class="progress-bar"><div class="progress-fill" style="width: 40%"></div></div>
+  <span class="progress-text">220/350</span>
+</div>
+<div class="next-unlock">Next: Cozy Pack at Lvl 16 &nbsp;(2 levels away)</div>
+
+<!-- Celebration card (shows after level-up) -->
+<div class="celebration">
+  <span class="celebration-emoji">🎉</span>
+  <div class="celebration-text">
+    <h4>Style Pack unlocked!</h4>
+    <p>5 new photo styles — tap to explore</p>
+  </div>
+</div>
+
+<!-- PACKS -->
+<div class="section-label">Your Packs</div>
+
+<div class="packs-grid">
+
+  <!-- BASE — expanded by default -->
+  <div class="pack-card unlocked expanded" onclick="toggle(this)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">📸</div>
+        <div class="pack-info">
+          <h3>Base</h3>
+          <div class="pack-meta">16 photos &bull; always available</div>
+        </div>
+      </div>
+      <span class="arrow">&#x276F;</span>
+    </div>
+    <div class="pack-chips">
+      <div class="chip chip-selfie"><span class="chip-emoji">🪞</span> Mirror selfie</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">😴</span> Just woke up</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">☕</span> At a cafe</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">🚗</span> In the car</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">🏠</span> Cozy at home</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">👀</span> Today's outfit</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">👕</span> Casual look</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">🧸</span> Cozy look</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">🛋</span> Home outfit</div>
+      <div class="chip chip-place"><span class="chip-emoji">🏠</span> My room</div>
+      <div class="chip chip-place"><span class="chip-emoji">💻</span> My desk</div>
+      <div class="chip chip-place"><span class="chip-emoji">🌇</span> Window view</div>
+      <div class="chip chip-place"><span class="chip-emoji">💛</span> Fav spot</div>
+      <div class="chip chip-mood"><span class="chip-emoji">🥰</span> Feeling cute</div>
+      <div class="chip chip-mood"><span class="chip-emoji">😐</span> Bored</div>
+      <div class="chip chip-mood"><span class="chip-emoji">🕊</span> Soft mood</div>
+    </div>
+  </div>
+
+  <!-- NIGHT PACK — unlocked -->
+  <div class="pack-card unlocked" onclick="toggle(this)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🌙</div>
+        <div class="pack-info">
+          <h3>Night Pack</h3>
+          <div class="pack-meta">4 photos &bull; Lvl 5</div>
+        </div>
+      </div>
+      <span class="badge-unlocked pack-badge">Unlocked</span>
+    </div>
+    <div class="pack-chips">
+      <div class="chip chip-selfie"><span class="chip-emoji">🌙</span> Night out</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">🌃</span> Late night selfie</div>
+      <div class="chip chip-place"><span class="chip-emoji">🌃</span> Street at night</div>
+      <div class="chip chip-mood"><span class="chip-emoji">🌙</span> Can't sleep</div>
+    </div>
+  </div>
+
+  <!-- WEATHER PACK — unlocked -->
+  <div class="pack-card unlocked" onclick="toggle(this)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🌧</div>
+        <div class="pack-info">
+          <h3>Weather Pack</h3>
+          <div class="pack-meta">4 photos &bull; Lvl 10</div>
+        </div>
+      </div>
+      <span class="badge-unlocked pack-badge">Unlocked</span>
+    </div>
+    <div class="pack-chips">
+      <div class="chip chip-selfie"><span class="chip-emoji">🌧</span> In the rain</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">🌅</span> Golden hour</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">💨</span> Windy day</div>
+      <div class="chip chip-mood"><span class="chip-emoji">🌧</span> Rainy mood</div>
+    </div>
+  </div>
+
+  <!-- STYLE PACK — just unlocked! -->
+  <div class="pack-card unlocked" onclick="toggle(this)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🖤</div>
+        <div class="pack-info">
+          <h3>Style Pack</h3>
+          <div class="pack-meta">5 photos &bull; Lvl 13</div>
+        </div>
+      </div>
+      <span class="badge-new pack-badge">New!</span>
+    </div>
+    <div class="pack-chips">
+      <div class="chip chip-outfit"><span class="chip-emoji">👟</span> Streetwear fit</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">🖤</span> All black fit</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">🧥</span> Oversized look</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">🎩</span> Vintage look</div>
+      <div class="chip chip-outfit"><span class="chip-emoji">◻️</span> Minimal look</div>
+    </div>
+  </div>
+
+  <div class="section-label">Locked</div>
+
+  <!-- COZY PACK — locked, next -->
+  <div class="pack-card locked" onclick="showLocked(this, 16)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🛋</div>
+        <div class="pack-info">
+          <h3>Cozy Pack</h3>
+          <div class="pack-meta">4 photos &bull; 2 levels away</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 16</span>
+    </div>
+  </div>
+
+  <!-- DATE PACK — locked -->
+  <div class="pack-card locked" onclick="showLocked(this, 19)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🌹</div>
+        <div class="pack-info">
+          <h3>Date Pack</h3>
+          <div class="pack-meta">4 photos &bull; 5 levels away</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 19</span>
+    </div>
+  </div>
+
+  <!-- VIBE PACK — locked -->
+  <div class="pack-card locked" onclick="showLocked(this, 22)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">⚡</div>
+        <div class="pack-info">
+          <h3>Vibe Pack</h3>
+          <div class="pack-meta">5 photos &bull; 8 levels away</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 22</span>
+    </div>
+  </div>
+
+  <!-- REAL PACK — locked -->
+  <div class="pack-card locked" onclick="showLocked(this, 25)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">💫</div>
+        <div class="pack-info">
+          <h3>Real Pack</h3>
+          <div class="pack-meta">5 photos &bull; 11 levels away</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 25</span>
+    </div>
+  </div>
+
+  <!-- More locked packs (collapsed) -->
+  <div class="pack-card locked">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🏃</div>
+        <div class="pack-info">
+          <h3>Active Pack</h3>
+          <div class="pack-meta">4 photos</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 28</span>
+    </div>
+  </div>
+
+  <div class="pack-card locked">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">📍</div>
+        <div class="pack-info">
+          <h3>Daily Life Pack</h3>
+          <div class="pack-meta">7 photos</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 32</span>
+    </div>
+  </div>
+
+  <div class="pack-card locked">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🎉</div>
+        <div class="pack-info">
+          <h3>Party Pack</h3>
+          <div class="pack-meta">4 photos</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 36</span>
+    </div>
+  </div>
+
+  <div class="pack-card locked">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🎬</div>
+        <div class="pack-info">
+          <h3>Cinematic Pack</h3>
+          <div class="pack-meta">Photo Pair + 4 scenes</div>
+        </div>
+      </div>
+      <span class="badge-locked pack-badge">Lvl 40</span>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTION PACKS -->
+  <div class="section-label">Premium</div>
+
+  <div class="pack-card subscription" onclick="toggle(this)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🔒</div>
+        <div class="pack-info">
+          <h3>Spicy Pack</h3>
+          <div class="pack-meta">10 photos &bull; Plus</div>
+        </div>
+      </div>
+      <span class="badge-plus pack-badge">Plus</span>
+    </div>
+    <div class="pack-chips">
+      <div class="chip chip-spicy"><span class="chip-emoji">🌙</span> Before bed</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">🛏</span> In bed</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">🕊</span> Soft spicy</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">🚿</span> After shower</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">🛁</span> In a towel</div>
+      <div class="chip chip-spicy chip-locked"><span class="chip-emoji">😏</span> A little teasing</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">🩱</span> Swimwear</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">🏖</span> Beach look</div>
+      <div class="chip chip-spicy"><span class="chip-emoji">♨️</span> Spa mood</div>
+      <div class="chip chip-spicy chip-locked"><span class="chip-emoji">🔐</span> Eyes only</div>
+    </div>
+  </div>
+
+  <div class="pack-card subscription" onclick="toggle(this)">
+    <div class="pack-header">
+      <div class="pack-left">
+        <div class="pack-emoji">🌍</div>
+        <div class="pack-info">
+          <h3>Travel Pack</h3>
+          <div class="pack-meta">5 photos &bull; Plus</div>
+        </div>
+      </div>
+      <span class="badge-plus pack-badge">Plus</span>
+    </div>
+    <div class="pack-chips">
+      <div class="chip chip-selfie"><span class="chip-emoji">✈️</span> At the airport</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">🏨</span> Hotel room</div>
+      <div class="chip chip-selfie"><span class="chip-emoji">🌆</span> Rooftop view</div>
+      <div class="chip chip-place"><span class="chip-emoji">🏖</span> Beach sunset</div>
+      <div class="chip chip-mood"><span class="chip-emoji">🧭</span> Adventure mood</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(el) {
+  if (el.classList.contains('locked')) return;
+  el.classList.toggle('expanded');
+}
+
+function showLocked(el, level) {
+  // In real app: show "Keep chatting! X levels away" bottom sheet
+  alert(`Keep chatting to unlock!\nLevel ${level} required.`);
+}
+</script>
+
+</body>
+</html>

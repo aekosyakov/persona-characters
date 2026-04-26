@@ -12,6 +12,8 @@ SLUG_MAP = {
     "sarcastic": "sarcastic",
     "supportive": "supportive",
     "intimate": "intimate",
+    "intellectual": "intellectual",
+    "mysterious": "mysterious",
     "chaotic": "chaotic",
     "provocative": "provocative",
     "chill": "chill",
@@ -24,6 +26,16 @@ SLUG_MAP = {
     "noir": "noir",
     "pirate": "pirate",
     "vampire": "vampire",
+    "poet": "poet",
+    "boss": "boss",
+    "cowboy": "cowboy",
+    "detective": "detective",
+    "mafia": "mafia",
+    "mentor": "mentor",
+    "nerd": "nerd",
+    "rockstar": "rockstar",
+    "royalty": "royalty",
+    "samurai": "samurai",
 }
 
 def generate_sql():

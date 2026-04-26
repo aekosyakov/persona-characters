@@ -1,0 +1,107 @@
+# Persona Characters — Project Instructions
+
+## Deploying to Remote Supabase
+
+When asked to "update remote", "deploy to supabase", "push character data", or anything about getting data to the remote database:
+
+```bash
+./scripts/deploy_remote.sh --seed-only    # character data only (most common)
+./scripts/deploy_remote.sh                # migrations + seed
+./scripts/deploy_remote.sh --dry-run      # preview
+```
+
+The script auto-derives DATABASE_URL from SUPABASE_URL + SUPABASE_DATABASE_PASSWORD in .env.
+
+**Do NOT use `supabase db reset`** — that's local only and wipes the DB.
+**Do NOT use `supabase db push`** alone — that only pushes migrations, not seed data.
+
+**BEFORE doing ANYTHING to remote Supabase, read `HOW_TO_UPDATE_SUPABASE_DB_FOR_CLAUDE.md`.**
+**ALWAYS deploy edge functions with `--no-verify-jwt`. ALWAYS test chat after changes.**
+
+### What to deploy when
+
+| What changed | Command |
+|---|---|
+| Character JSON (profiles, milestones, scenarios) | `./scripts/deploy_remote.sh --seed-only` |
+| Gallery images added/removed | `python characters/scripts/fix_gallery_levels.py` then `./scripts/deploy_remote.sh --seed-only` + re-seed gallery_photo_levels |
+| New migration files | `./scripts/deploy_remote.sh` (full) |
+| Edge functions | `supabase functions deploy <name> --no-verify-jwt` |
+| Character images | `python characters/scripts/pipeline.py deploy --character <id>` |
+
+### Alternative: MCP workflow
+If the script can't be run, use `execute_sql` MCP tool to run seed.sql content directly against the remote project.
+
+## Doc Maintenance Rule
+
+**After every commit**, check if these docs still match reality and update them if not:
+- `README.md` — character count, migration count, edge function list, commands
+- `characters/scripts/README.md` — script list, pipeline phases, data flow
+- `AGENTS.md` — deploy commands, project structure
+
+Things that drift: character count, migration count, edge function names, script names, deleted/added files. Quick scan, fix silently, don't ask.
+
+## Project Structure
+
+- `characters/{id}/` — 16 character directories (profile.json, milestones/, v2_data.json, taste_profile.json, gallery_manifest.json, etc.)
+- `characters/_shared/` — Shared config (categories.json with 5 vibe categories, level_curve.json, saved_concepts, etc.)
+- `characters/scripts/` — Python pipeline (pipeline.py, generate_text.py, generate_seed_sql.py, concept_manager.py, seed_gallery_photo_levels.py, fix_gallery_levels.py, gallery_manager.py, etc.)
+- `scripts/deploy_remote.sh` — Remote deploy script
+- `supabase/seed.sql` — Generated SQL (idempotent upserts)
+- `supabase/seed_gallery_photo_levels.sql` — Generated gallery unlock levels
+- `supabase/migrations/` — 80 SQL migrations
+- `supabase/functions/` — 14 edge functions (chat-stream, consolidate-memories, deliver-photos, extract-memories, generate-diary-entry, generate-guidance, get-music-opinion, google-oauth-callback, health-check, messenger-webhook, resolve-steam-id, scheduled-messages, tvmaze-watchlist, widget-content)
+
+## Taste Profile System
+
+Each character has `taste_profile.json` with structured cultural data for the profile card:
+- `bio_short` — 2-sentence bio for About tab
+- `interests` — 6 chips (2 profession + 2 lifestyle + 2 quirky)
+- `favorites` — music (real artists), film_or_show, book, podcast_or_youtube, game, comfort_drink, comfort_food, place
+- `personality_traits` — 4 bars with % values
+- `accent_color` — hex for profile accent
+- `chip_palette` — 6 hex colors for interest chips
+
+Generate/regenerate: `python characters/scripts/generate_text.py generate-taste-profile --characters all --force`
+DB columns: bio_short, interests, favorites, personality_traits, accent_color, chip_palette (migration 00080)
+
+## Character Studio (gallery_manager.py)
+
+Web UI at `http://localhost:8090/studio` for creating new characters. Key features:
+
+**Generate 10 Variations** — 3-step async pipeline:
+1. **Identities** (Codex Sonnet): names, demographics, appearance, occupation
+2. **Taste profiles** (Codex Sonnet): interests, music, shows, favorites, accent_color, chip_palette
+3. **Portraits** (Gemini): using proven Nadia/Lena prompt formula
+
+**Portrait prompt formula** (proven to produce beautiful Pixar results):
+```
+{identity sentence}. {vivid scene with outfit + props}. {3 mood words}. {style_short}, upper body focus, soft bokeh background, warm appealing lighting.
+```
+
+**Dedup systems:**
+- 43+ banned overused AI names (Ezra, Priya, Tomás, Kai, Solène...)
+- 30+ banned archetypes (marine biologist, forensic botanist, stop-motion...)
+- All previously generated occupations from session history
+- Session JSONs persist in `characters/_shared/generated_concepts/`
+- Random variety seed each generation for freshness
+
+**Color rules:** accent_color must be vibrant (hot pink, coral, electric purple, teal, amber — never brown/olive/gray)
+
+**Server:** `python characters/scripts/gallery_manager.py` (port 8090). Must restart to pick up code changes.
+
+## Gallery System
+
+- Unified gallery per character — all images (friendship + romance) in one list
+- Per-image unlock levels: first 3 free (Lv 1), then Lv 5, 8, 11, 14, ... (step 3)
+- No flirt_only filtering — all images shown regardless of mode
+- Tiers (tier1–tier4) exist for backend content_tier gating only
+- Run `fix_gallery_levels.py` after adding/removing images to reassign levels
+
+## Relationship System
+
+- Mode-based: `friend` | `flirt` — client-side toggle, not separate DB relationships
+- One relationship row per user×character with `mode` column
+- Level never resets on mode switch, shared memory
+- Milestones: `flirt.json` + `friendship.json` per character (no mentor)
+- Vibe categories: flirt, deep, warm (assignable); featured, new (automatic/editorial)
+- Old profession categories (arts, adventure, tech) replaced by vibe categories
