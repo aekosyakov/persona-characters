@@ -22,6 +22,16 @@ import {
   resolvePhotoSubcategory,
   resolveOutfit,
 } from "./photo_request_resolver.ts";
+import {
+  decideHistoryLimit,
+  buildConversationHistory,
+} from "./chat_history.ts";
+import {
+  detectMessageLanguage,
+  genderSuffixFor,
+  pickExamplesPool,
+  sampleExamples,
+} from "./style_examples.ts";
 
 /**
  * Poll the placeholder messages row created by processPhotoTags until
@@ -453,14 +463,16 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
         .eq("slug", pType)
         .maybeSingle();
       if (pStyle?.examples) {
-        const isCyrillic = /[а-яА-ЯёЁ]/.test(req.content ?? "");
-        const lang = isCyrillic ? "ru" : "en";
-        const charGender = (character.gender as string || "female").toLowerCase();
-        const genderSuffix = charGender === "male" ? "m" : "f";
-        const examples = pStyle.examples as Record<string, string[]>;
-        const langKey = examples[`${lang}_${genderSuffix}`] ? `${lang}_${genderSuffix}` : lang;
-        const pool = examples[langKey] ?? examples["en"] ?? [];
-        const sampled = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
+        // language/gender detection + Fisher-Yates sample pinned in
+        // style_examples.test.ts.
+        const lang = detectMessageLanguage(req.content);
+        const gender = genderSuffixFor(character.gender as string | null);
+        const pool = pickExamplesPool(
+          pStyle.examples as Record<string, string[]>,
+          lang,
+          gender,
+        );
+        const sampled = sampleExamples(pool, 8);
         if (sampled.length > 0) {
           personalityPromptText = `Your personality type is ${pStyle.name}: ${pStyle.description}\n\nThis shapes WHAT you notice, what you ask back, what you validate vs challenge, what you pivot to. Examples of how this personality reasons:\n${sampled.map(e => `- "${e}"`).join("\n")}\n\nThis is about your THINKING, not your voice. Tone and lens (if active) handle HOW you phrase things. Here, focus on the REACTION shape — what your personality chooses to say.`;
         }
@@ -493,21 +505,22 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
 
       try { await supabase.from("debug_log").insert({ tag: "STYLE_LOAD", message: `tone=${toneStyle?.name ?? '-'} roleplay=${roleplayStyle?.name ?? '-'}` }); } catch { /* ignore */ }
 
-      // Detect language + gender once for both style lookups
-      const isCyrillic = /[а-яА-ЯёЁ]/.test(req.content ?? "");
-      const lang = isCyrillic ? "ru" : "en";
-      const charGender = (character.gender as string || "female").toLowerCase();
-      const genderSuffix = charGender === "male" ? "m" : "f";
+      // Detect language + gender once for both style lookups — pinned by
+      // style_examples.test.ts.
+      const lang = detectMessageLanguage(req.content);
+      const genderSuffix = genderSuffixFor(character.gender as string | null);
 
       // Helper: pool + samples for a given style
       const samplesFor = (style: StyleRow | null, sysCount: number, restyleCount: number) => {
         if (!style?.examples) return { system: [] as string[], restyle: [] as string[] };
-        const examples = style.examples as Record<string, string[]>;
-        const langKey = examples[`${lang}_${genderSuffix}`] ? `${lang}_${genderSuffix}` : lang;
-        const pool = examples[langKey] ?? examples["en"] ?? [];
+        const pool = pickExamplesPool(
+          style.examples as Record<string, string[]>,
+          lang,
+          genderSuffix,
+        );
         return {
-          system: [...pool].sort(() => Math.random() - 0.5).slice(0, sysCount),
-          restyle: [...pool].sort(() => Math.random() - 0.5).slice(0, restyleCount),
+          system: sampleExamples(pool, sysCount),
+          restyle: sampleExamples(pool, restyleCount),
         };
       };
 
@@ -522,10 +535,12 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
             .eq("slug", pType)
             .maybeSingle();
           if (baseStyle?.examples) {
-            const baseExamples = baseStyle.examples as Record<string, string[]>;
-            const langKey = baseExamples[`${lang}_${genderSuffix}`] ? `${lang}_${genderSuffix}` : lang;
-            const basePool = baseExamples[langKey] ?? baseExamples["en"] ?? [];
-            baseVoiceExamples = [...basePool].sort(() => Math.random() - 0.5).slice(0, 10);
+            const basePool = pickExamplesPool(
+              baseStyle.examples as Record<string, string[]>,
+              lang,
+              genderSuffix,
+            );
+            baseVoiceExamples = sampleExamples(basePool, 10);
           }
         } catch { /* non-critical */ }
       }
@@ -737,7 +752,11 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
   });
 
   // --- Load conversation history ---
-  // If style was changed recently, skip old history so Claude doesn't copy old patterns
+  // The decide-vs-fetch split lives in chat_history.ts; rules pinned by
+  // chat_history.test.ts. Cutover: if user changed communication style
+  // AFTER the last assistant message, load 0 rows so Claude doesn't echo
+  // the old voice. Transform: photo/secret/spontaneous metadata wrap
+  // self-describing prose so Claude reads its own action history.
   let historyLimit = 50;
   if (stylePromptText) {
     try {
@@ -755,13 +774,13 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle();
-      if (styleRow?.updated_at && lastMsg?.created_at) {
-        const styleChanged = new Date(styleRow.updated_at).getTime();
-        const lastMsgTime = new Date(lastMsg.created_at).getTime();
-        if (styleChanged > lastMsgTime) {
-          historyLimit = 0; // Style changed after last message — fresh start
-          console.log(`[STYLE] History cleared: style changed after last message`);
-        }
+      historyLimit = decideHistoryLimit({
+        hasActiveStyle: true,
+        styleUpdatedAt: styleRow?.updated_at ?? null,
+        lastAssistantMessageAt: lastMsg?.created_at ?? null,
+      });
+      if (historyLimit === 0) {
+        console.log(`[STYLE] History cleared: style changed after last message`);
       }
     } catch { /* non-critical */ }
   }
@@ -773,26 +792,8 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     .order("created_at", { ascending: false })
     .limit(historyLimit);
 
-  const conversationHistory = ((recentMessages ?? []).reverse()).map(
-    (m: { role: string; content: string; metadata?: Record<string, unknown> }) => {
-      let msgContent = m.content;
-      if (m.role === "assistant" && m.metadata?.type === "photo") {
-        msgContent = `[You sent a photo with caption: "${m.content}"]`;
-      } else if (m.role === "assistant" && m.metadata?.type === "secret") {
-        msgContent = `[You shared a personal secret: "${m.content}"]`;
-      } else if (m.role === "assistant" && m.metadata?.type === "spontaneous") {
-        msgContent = `[You sent a spontaneous message: "${m.content}"]`;
-      } else if (m.role === "user" && m.metadata?.type === "user_photo") {
-        msgContent =
-          m.content && m.content !== "[Photo]"
-            ? `[User sent a photo with caption: "${m.content}"]`
-            : `[User sent a photo]`;
-      }
-      return {
-        role: m.role as "user" | "assistant",
-        content: msgContent,
-      };
-    }
+  const conversationHistory = buildConversationHistory(
+    recentMessages as Parameters<typeof buildConversationHistory>[0],
   );
 
   // Add the new user message (with optional image for vision)
