@@ -72,7 +72,15 @@ export function transformHistoryMessage(m: HistoryRow): ChatTurn {
   const meta = m.metadata ?? {};
   const role = m.role === "assistant" ? "assistant" : "user";
 
-  if (m.role === "assistant" && meta.type === "photo") {
+  // Two paths save assistant photos with different metadata.type values:
+  //   "photo"        — proactive (scheduled-messages)
+  //   "ai_generated" — chat-stream placeholder inserted by photo_pipeline
+  // Both must be wrapped, otherwise the placeholder content "[photo]"
+  // leaks into Claude's history as a literal pattern, and the next turn
+  // Claude pattern-matches and prefixes its reply with "[photo]" too —
+  // a self-reinforcing loop that produced selfies on every chat turn for
+  // unlimited-tier users (lena+alexdepijp, 26 Apr).
+  if (m.role === "assistant" && (meta.type === "photo" || meta.type === "ai_generated")) {
     return { role, content: `[You sent a photo with caption: "${m.content}"]` };
   }
   if (m.role === "assistant" && meta.type === "secret") {

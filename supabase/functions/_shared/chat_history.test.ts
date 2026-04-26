@@ -127,6 +127,27 @@ Deno.test("transformHistoryMessage: assistant photo wrapped so Claude knows it s
   assertEquals(r.content, '[You sent a photo with caption: "ловлю закат с крыши"]');
 });
 
+Deno.test("transformHistoryMessage: assistant photo with type='ai_generated' (chat path) ALSO wrapped", () => {
+  // BUG (2026-04-26, lena+alexdepijp): photo_pipeline saves chat-photo
+  // placeholders with metadata.type="ai_generated" (not "photo"), so this
+  // wrap path didn't fire. Claude saw raw "[photo]" as the assistant's
+  // previous turn, pattern-matched, and started prefixing every reply
+  // with "[photo]" — bare-form fallback in photo_intent then forced
+  // selfie gen. Result: selfie on every chat turn, self-reinforcing.
+  // The wrap MUST cover both metadata.type values.
+  const r = transformHistoryMessage({
+    role: "assistant",
+    content: "[photo]",
+    metadata: { type: "ai_generated", photo_type: "selfie", image_url: "..." },
+  });
+  assertEquals(r.role, "assistant");
+  assertEquals(
+    r.content,
+    '[You sent a photo with caption: "[photo]"]',
+    "chat-stream placeholder must be wrapped — otherwise Claude pattern-matches '[photo]' and prefixes future replies",
+  );
+});
+
 Deno.test("transformHistoryMessage: assistant secret wrapped", () => {
   const r = transformHistoryMessage({
     role: "assistant",
