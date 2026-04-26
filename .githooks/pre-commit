@@ -1,40 +1,86 @@
 #!/usr/bin/env bash
 #
-# Pre-commit hook: lint all changed edge functions with deno
+# Pre-commit hook: lint changed edge functions + run the full Deno test
+# suite in supabase/functions/_shared/. Tests catch regressions ONLY if
+# they actually run before code lands; this hook is the gate.
 #
+# Skips silently when deno isn't installed (e.g. on a fresh clone before
+# setup). To bypass intentionally: git commit --no-verify
 set -euo pipefail
 
 DENO="$HOME/.deno/bin/deno"
 
-# Skip if deno not installed
 if ! command -v "$DENO" &>/dev/null; then
   exit 0
 fi
 
-# Find changed .ts files in supabase/functions/
+# ---------------------------------------------------------------------------
+# 1. Lint changed edge function files
+# ---------------------------------------------------------------------------
+
 CHANGED_TS=$(git diff --cached --name-only --diff-filter=ACM | grep '^supabase/functions/.*\.ts$' || true)
 
-if [[ -z "$CHANGED_TS" ]]; then
+if [[ -n "$CHANGED_TS" ]]; then
+  echo "🔍 Linting edge functions..."
+  LINT_ERRORS=0
+  for f in $CHANGED_TS; do
+    if ! "$DENO" lint --quiet "$f" 2>&1; then
+      echo "❌ Lint failed: $f"
+      LINT_ERRORS=$((LINT_ERRORS + 1))
+    fi
+  done
+  if [[ $LINT_ERRORS -gt 0 ]]; then
+    echo ""
+    echo "❌ $LINT_ERRORS file(s) have lint errors. Fix them before committing."
+    echo "   To skip: git commit --no-verify"
+    exit 1
+  fi
+  echo "✅ All edge functions passed lint"
+fi
+
+# ---------------------------------------------------------------------------
+# 2. Run the Deno test suite
+#
+# Run unconditionally (not gated on staged files) because regression tests
+# in _shared/ depend on production code that lives in many places — a
+# change to supabase/functions/foo/index.ts can break tests in
+# _shared/photo_pipeline.test.ts, and we want to catch that here, not in
+# prod.
+#
+# Run quietly to keep the pre-commit output legible; on failure we re-run
+# loudly so the developer sees which test broke.
+# ---------------------------------------------------------------------------
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+TEST_DIR="$REPO_ROOT/supabase/functions/_shared"
+
+if [[ ! -d "$TEST_DIR" ]]; then
   exit 0
 fi
 
-echo "🔍 Checking edge functions..."
+# Skip tests if no .test.ts file in the suite — defensive against a misconfig
+if ! ls "$TEST_DIR"/*.test.ts >/dev/null 2>&1; then
+  exit 0
+fi
 
-ERRORS=0
+echo "🧪 Running Deno test suite (regression tests)..."
 
-for f in $CHANGED_TS; do
-  # Lint each file
-  if ! "$DENO" lint --quiet "$f" 2>&1; then
-    echo "❌ Lint failed: $f"
-    ERRORS=$((ERRORS + 1))
-  fi
-done
-
-if [[ $ERRORS -gt 0 ]]; then
+if ! "$DENO" test --quiet --allow-env "$TEST_DIR" >/tmp/persona-pre-commit-tests.log 2>&1; then
   echo ""
-  echo "❌ $ERRORS file(s) have lint errors. Fix them before committing."
-  echo "   To skip: git commit --no-verify"
+  echo "❌ Tests failed. Failing output:"
+  echo ""
+  # Re-run loudly so the developer sees which tests broke + the diff.
+  "$DENO" test --allow-env "$TEST_DIR" || true
+  echo ""
+  echo "❌ Fix the regression(s) before committing."
+  echo "   To skip (only in emergencies): git commit --no-verify"
   exit 1
 fi
 
-echo "✅ All edge functions passed lint"
+# Pull the passing line out of the log for visibility ("ok | N passed | 0 failed").
+PASS_LINE=$(grep -oE 'ok \| [0-9]+ passed \| [0-9]+ failed' /tmp/persona-pre-commit-tests.log | tail -1 || true)
+if [[ -n "$PASS_LINE" ]]; then
+  echo "✅ $PASS_LINE"
+else
+  echo "✅ Tests passed"
+fi
