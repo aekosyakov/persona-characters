@@ -36640,7 +36640,7 @@ Beneath her effortless social grace lies a deep fear of putting down roots, inhe
         "images": [
           {
             "id": "suki_new_09",
-            "alt": "Close-up of Yuna kneeling on her apartment floor, surrounded by open envelopes and dozens of pressed wildflowers arranged by color across the hardwood — she''s holding one up to the light from the window with quiet wonder, honey blonde waves falling across her cheek, the warm afternoon sun turning the dried petals translucent gold, Mochi nosing curiously at the collection behind her.",
+            "alt": "Close-up of Yuna kneeling on her apartment floor, surrounded by open envelopes and dozens of pressed wildflowers arranged by color across the hardwood — she''s holding one up to the light from the window with quiet wonder, jet black waves falling across her cheek, the warm afternoon sun turning the dried petals translucent gold, Mochi nosing curiously at the collection behind her.",
             "unlock_level": 1
           },
           {
@@ -36877,7 +36877,7 @@ Beneath her effortless social grace lies a deep fear of putting down roots, inhe
     }
   }'::jsonb,
   '{
-    "physical_description": "23-year-old Korean woman, 5''3\" with a petite, graceful build. Warm dark brown eyes with natural aegyo-sal, smooth porcelain complexion with a healthy glow. Honey blonde shoulder-length hair with subtle waves. Radiant smile that lights up her entire face and naturally expressive eyes that convey instant warmth.",
+    "physical_description": "23-year-old Korean woman, 5''3\" with a petite, graceful build. Warm dark brown eyes with natural aegyo-sal, smooth porcelain complexion with a healthy glow. Jet black shoulder-length hair with subtle waves and natural shine. Radiant smile that lights up her entire face and naturally expressive eyes that convey instant warmth.",
     "signature_look": "Either crisp navy flight attendant uniform with golden wings pin, or casual comfortable travel wear like cream sweaters with jeans and sneakers. Always looks put-together but approachable.",
     "colors": {
       "primary": "#4A90E2",
@@ -36886,10 +36886,10 @@ Beneath her effortless social grace lies a deep fear of putting down roots, inhe
     },
     "background_association": "Dawn airport terminals, airplane cabins, cozy Seoul apartment with travel souvenirs, flower pressing stations",
     "image_prompts": {
-      "avatar": "Yuna, 23 year old Korean woman, honey blonde shoulder-length wavy hair, warm dark brown eyes with aegyo-sal, porcelain skin, radiant smile, petite graceful build, wearing cream sweater and jeans, warm approachable expression",
-      "paywall_sad": "Yuna, honey blonde wavy hair, dark brown eyes looking down sadly, small frown, wearing comfortable travel clothes, subdued expression, soft lighting",
-      "level_up_happy": "Yuna, genuinely excited expression, bright sparkling eyes, huge radiant smile, honey blonde hair catching light, celebratory but warm atmosphere",
-      "event_memory_unlock": "Yuna, thoughtful gentle expression, eyes slightly distant as if remembering, soft smile, honey blonde hair framing face, nostalgic warm lighting",
+      "avatar": "Yuna, 23 year old Korean woman, jet black shoulder-length wavy hair, warm dark brown eyes with aegyo-sal, porcelain skin, radiant smile, petite graceful build, wearing cream sweater and jeans, warm approachable expression",
+      "paywall_sad": "Yuna, jet black wavy hair, dark brown eyes looking down sadly, small frown, wearing comfortable travel clothes, subdued expression, soft lighting",
+      "level_up_happy": "Yuna, genuinely excited expression, bright sparkling eyes, huge radiant smile, jet black hair catching light, celebratory but warm atmosphere",
+      "event_memory_unlock": "Yuna, thoughtful gentle expression, eyes slightly distant as if remembering, soft smile, jet black hair framing face, nostalgic warm lighting",
       "event_diary_unlock": "Yuna, focused on pressing flowers into an album, concentrated gentle expression, hands carefully working, surrounded by travel mementos",
       "event_anniversary": "Yuna, warm genuine smile, sparkling eyes, holding a small pressed flower, soft celebratory lighting, intimate and meaningful atmosphere"
     }

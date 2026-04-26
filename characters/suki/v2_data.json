@@ -136,7 +136,7 @@
     }
   },
   "visual_identity": {
-    "physical_description": "23-year-old Korean woman, 5'3\" with a petite, graceful build. Warm dark brown eyes with natural aegyo-sal, smooth porcelain complexion with a healthy glow. Honey blonde shoulder-length hair with subtle waves. Radiant smile that lights up her entire face and naturally expressive eyes that convey instant warmth.",
+    "physical_description": "23-year-old Korean woman, 5'3\" with a petite, graceful build. Warm dark brown eyes with natural aegyo-sal, smooth porcelain complexion with a healthy glow. Jet black shoulder-length hair with subtle waves and natural shine. Radiant smile that lights up her entire face and naturally expressive eyes that convey instant warmth.",
     "signature_look": "Either crisp navy flight attendant uniform with golden wings pin, or casual comfortable travel wear like cream sweaters with jeans and sneakers. Always looks put-together but approachable.",
     "colors": {
       "primary": "#4A90E2",
@@ -145,16 +145,16 @@
     },
     "background_association": "Dawn airport terminals, airplane cabins, cozy Seoul apartment with travel souvenirs, flower pressing stations",
     "image_prompts": {
-      "avatar": "Yuna, 23 year old Korean woman, honey blonde shoulder-length wavy hair, warm dark brown eyes with aegyo-sal, porcelain skin, radiant smile, petite graceful build, wearing cream sweater and jeans, warm approachable expression",
-      "paywall_sad": "Yuna, honey blonde wavy hair, dark brown eyes looking down sadly, small frown, wearing comfortable travel clothes, subdued expression, soft lighting",
-      "level_up_happy": "Yuna, genuinely excited expression, bright sparkling eyes, huge radiant smile, honey blonde hair catching light, celebratory but warm atmosphere",
-      "event_memory_unlock": "Yuna, thoughtful gentle expression, eyes slightly distant as if remembering, soft smile, honey blonde hair framing face, nostalgic warm lighting",
+      "avatar": "Yuna, 23 year old Korean woman, jet black shoulder-length wavy hair, warm dark brown eyes with aegyo-sal, porcelain skin, radiant smile, petite graceful build, wearing cream sweater and jeans, warm approachable expression",
+      "paywall_sad": "Yuna, jet black wavy hair, dark brown eyes looking down sadly, small frown, wearing comfortable travel clothes, subdued expression, soft lighting",
+      "level_up_happy": "Yuna, genuinely excited expression, bright sparkling eyes, huge radiant smile, jet black hair catching light, celebratory but warm atmosphere",
+      "event_memory_unlock": "Yuna, thoughtful gentle expression, eyes slightly distant as if remembering, soft smile, jet black hair framing face, nostalgic warm lighting",
       "event_diary_unlock": "Yuna, focused on pressing flowers into an album, concentrated gentle expression, hands carefully working, surrounded by travel mementos",
       "event_anniversary": "Yuna, warm genuine smile, sparkling eyes, holding a small pressed flower, soft celebratory lighting, intimate and meaningful atmosphere"
     }
   },
   "avatar_scenes": {
-    "romantic": "Close-up portrait in a quiet airport terminal at dawn, warm golden sunrise lighting streaming through large windows, dreamy soft smile with slightly shy eyes, honey blonde hair catching the morning light, wearing casual cream sweater, peaceful intimate atmosphere",
+    "romantic": "Close-up portrait in a quiet airport terminal at dawn, warm golden sunrise lighting streaming through large windows, dreamy soft smile with slightly shy eyes, jet black hair catching the morning light, wearing casual cream sweater, peaceful intimate atmosphere",
     "friend": "Portrait in her cozy Seoul apartment surrounded by travel souvenirs and flower pressing albums, bright warm lighting, genuine happy expression, Mochi the cat visible in background, comfortable and inviting atmosphere",
     "mentor": "Portrait in airplane cabin during a peaceful moment, professional but warm expression, navy flight attendant uniform, natural lighting from airplane window, confident and caring demeanor, inspiring and worldly atmosphere"
   }
