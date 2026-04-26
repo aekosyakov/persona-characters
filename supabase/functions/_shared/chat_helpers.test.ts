@@ -15,72 +15,127 @@ import {
 } from "./chat_helpers.ts";
 
 // ─────────────────────────────────────────────────────────────────────────
-// parseSuggestionLine — strip numbering + action prefixes
+// parseSuggestionLine — strip numbering + lift [type] tag into result
 // ─────────────────────────────────────────────────────────────────────────
 
+Deno.test("parseSuggestionLine: untagged line defaults to text type", () => {
+  assertEquals(parseSuggestionLine("что в плейлисте?"), {
+    text: "что в плейлисте?",
+    type: "text",
+  });
+});
+
 Deno.test("parseSuggestionLine: strips '1. ' numbered prefix", () => {
-  assertEquals(parseSuggestionLine("1. что в плейлисте?"), "что в плейлисте?");
+  assertEquals(parseSuggestionLine("1. что в плейлисте?"), {
+    text: "что в плейлисте?",
+    type: "text",
+  });
 });
 
 Deno.test("parseSuggestionLine: strips '2) ' parenthesised prefix", () => {
-  assertEquals(parseSuggestionLine("2) send another"), "send another");
+  assertEquals(parseSuggestionLine("2) send another"), {
+    text: "send another",
+    type: "text",
+  });
 });
 
-Deno.test("parseSuggestionLine: strips [photo] action-type prefix", () => {
-  // BUG: when Claude prepended `[photo] selfie request` the chip rendered
-  // as literal `[photo] selfie request` because we forgot to strip it.
-  assertEquals(parseSuggestionLine("[photo] send a selfie"), "send a selfie");
+Deno.test("parseSuggestionLine: lifts [photo] tag into typed result", () => {
+  // BUG: previously [photo] was just stripped; the chip lost its type and
+  // rendered without the camera icon even when phrased as a photo request.
+  // Now the tag is captured so the client can render the right icon.
+  assertEquals(parseSuggestionLine("[photo] send a selfie"), {
+    text: "send a selfie",
+    type: "photo",
+  });
 });
 
-Deno.test("parseSuggestionLine: strips [music] prefix case-insensitive", () => {
-  assertEquals(parseSuggestionLine("[Music] play something"), "play something");
+Deno.test("parseSuggestionLine: tag is case-insensitive on extraction", () => {
+  assertEquals(parseSuggestionLine("[Music] play something"), {
+    text: "play something",
+    type: "music",
+  });
 });
 
-Deno.test("parseSuggestionLine: leaves clean text unchanged", () => {
-  assertEquals(parseSuggestionLine("just a normal suggestion"), "just a normal suggestion");
+Deno.test("parseSuggestionLine: handles all action types", () => {
+  assertEquals(parseSuggestionLine("[youtube] any recs?").type, "youtube");
+  assertEquals(parseSuggestionLine("[twitch] who's live?").type, "twitch");
+  assertEquals(parseSuggestionLine("[events] concerts?").type, "events");
+  assertEquals(parseSuggestionLine("[tv] что посмотреть?").type, "tv");
+  assertEquals(parseSuggestionLine("[text] как дела?").type, "text");
 });
 
-Deno.test("parseSuggestionLine: idempotent — doesn't re-strip on second call", () => {
-  const once = parseSuggestionLine("1. [photo] send pic");
-  assertEquals(once, "send pic");
-  assertEquals(parseSuggestionLine(once), "send pic");
+Deno.test("parseSuggestionLine: unknown tag stays in body, type defaults to text", () => {
+  // Defensive: if Claude invents a tag we don't whitelist, don't crash —
+  // treat the whole line as plain text. The chip just won't have an icon.
+  assertEquals(parseSuggestionLine("[mystery] what now"), {
+    text: "[mystery] what now",
+    type: "text",
+  });
+});
+
+Deno.test("parseSuggestionLine: numbering AND tag stack correctly", () => {
+  assertEquals(parseSuggestionLine("1. [photo] send pic"), {
+    text: "send pic",
+    type: "photo",
+  });
 });
 
 // ─────────────────────────────────────────────────────────────────────────
 // filterSuggestions — drop truncation artifacts
 // ─────────────────────────────────────────────────────────────────────────
 
+// Helper for the typed filterSuggestions tests below — wrap a plain string
+// list into the new TypedSuggestion shape so the bug-shape tests still apply.
+const t = (text: string) => ({ text, type: "text" as const });
+
 Deno.test("filterSuggestions: drops 'я т' fragment from max_tokens truncation", () => {
   // BUG: Claude's pass-1 hit max_tokens=150 mid-suggestion, the last line
   // arrived as "я т" (literally 3 chars). Old filter `s.length > 0` let it
   // through and the user saw a tiny lonely chip with "я т" on it.
   const raw = [
-    "что в плейлисте?",
-    "когда ты поняла",
-    "я т", // truncated artifact
+    t("что в плейлисте?"),
+    t("когда ты поняла"),
+    t("я т"), // truncated artifact
   ];
-  assertEquals(filterSuggestions(raw), ["что в плейлисте?", "когда ты поняла"]);
+  const filtered = filterSuggestions(raw);
+  assertEquals(filtered.length, 2);
+  assertEquals(filtered[0].text, "что в плейлисте?");
+  assertEquals(filtered[1].text, "когда ты поняла");
 });
 
 Deno.test("filterSuggestions: keeps legit terse 4-char replies (4 is the boundary)", () => {
   // 4 = SUGGESTION_MIN_LEN. Anything shorter is almost certainly a stub.
   // 4-char Russian words like "круто", "ого!", "не-а" must survive.
-  assertEquals(filterSuggestions(["ого!", "круто", "не-а"]).length, 3);
+  assertEquals(filterSuggestions([t("ого!"), t("круто"), t("не-а")]).length, 3);
 });
 
 Deno.test("filterSuggestions: drops 3-char fragment", () => {
-  assertEquals(filterSuggestions(["abc"]), []);
+  assertEquals(filterSuggestions([t("abc")]), []);
 });
 
 Deno.test("filterSuggestions: drops Claude rambling >80 chars", () => {
   const long = "a".repeat(81);
-  assertEquals(filterSuggestions([long]), []);
+  assertEquals(filterSuggestions([t(long)]), []);
 });
 
 Deno.test("filterSuggestions: caps at 6 entries", () => {
-  const eight = ["one one", "two two", "three three", "four four",
-    "five five", "six six", "seven seven", "eight eight"];
+  const eight = [
+    t("one one"), t("two two"), t("three three"), t("four four"),
+    t("five five"), t("six six"), t("seven seven"), t("eight eight"),
+  ];
   assertEquals(filterSuggestions(eight).length, 6);
+});
+
+Deno.test("filterSuggestions: preserves type tag through filtering", () => {
+  const mixed = [
+    { text: "send a selfie", type: "photo" as const },
+    { text: "any recs?", type: "youtube" as const },
+    { text: "abc", type: "text" as const }, // dropped
+  ];
+  const out = filterSuggestions(mixed);
+  assertEquals(out.length, 2);
+  assertEquals(out[0].type, "photo");
+  assertEquals(out[1].type, "youtube");
 });
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -117,8 +172,28 @@ Deno.test("extractSuggestionsBlock: parses 6 suggestions, strips numbering", () 
 6. хочу больше`;
   const r = extractSuggestionsBlock(input);
   assertEquals(r.suggestions.length, 6);
-  assertEquals(r.suggestions[0], "что нового?");
-  assertEquals(r.suggestions[5], "хочу больше");
+  assertEquals(r.suggestions[0].text, "что нового?");
+  assertEquals(r.suggestions[5].text, "хочу больше");
+  // Untagged → all default to text type.
+  assertEquals(r.suggestions.every((s) => s.type === "text"), true);
+});
+
+Deno.test("extractSuggestionsBlock: parses tagged production-shape block", () => {
+  // The shape Claude is now instructed to emit: each line `[type] body`.
+  const input = `вот ответ
+<<SUGGESTIONS>>
+[text] что нового?
+[photo] скинь селфи
+[music] что слушаешь?
+[tv] что посмотреть?
+[youtube] есть видосы хорошие?
+[events] концерты в городе?`;
+  const r = extractSuggestionsBlock(input);
+  assertEquals(r.suggestions.length, 6);
+  assertEquals(r.suggestions.map((s) => s.type), [
+    "text", "photo", "music", "tv", "youtube", "events",
+  ]);
+  assertEquals(r.suggestions[1].text, "скинь селфи");
 });
 
 Deno.test("extractSuggestionsBlock: drops 'я т' truncation in real prod-shape input", () => {
@@ -131,7 +206,7 @@ Deno.test("extractSuggestionsBlock: drops 'я т' truncation in real prod-shape 
 я т`;
   const r = extractSuggestionsBlock(input);
   assertEquals(r.suggestions.length, 2);
-  assertEquals(r.suggestions.includes("я т"), false);
+  assertEquals(r.suggestions.some((s) => s.text === "я т"), false);
 });
 
 // ─────────────────────────────────────────────────────────────────────────

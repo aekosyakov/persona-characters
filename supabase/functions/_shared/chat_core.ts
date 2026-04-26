@@ -1086,24 +1086,15 @@ async function postProcess(
   await _dbLog("postProcess", "after_photo_section");
 
   // --- Extract reply suggestions ---
-  // Parsing/filtering live in chat_helpers.ts (extractSuggestionsBlock) and
-  // are unit tested — see chat_helpers.test.ts. This branch is just glue:
-  // pull the block out, dedup against our action chips, build the final
-  // chip list with action suggestions appended.
+  // Each line in the <<SUGGESTIONS>> block is `[type] body` — Claude tags
+  // the action type semantically (no regex on body text). Server trusts the
+  // tag verbatim; the client renders the matching icon per type.
   await _dbLog("postProcess", "suggestions");
   let suggestions: Array<{ text: string; type: string }> = [];
   const sugResult = extractSuggestionsBlock(fullAssistantMessage);
   if (sugResult.hadBlock) {
     fullAssistantMessage = sugResult.cleanedMessage;
-
-    const { deduplicateSuggestions, buildActionSuggestions } = await import("./action_suggestions.ts");
-    const cleanSuggestions = deduplicateSuggestions(sugResult.suggestions);
-
-    const hasCity = !!prepared.userCity;
-    const actionSugs = buildActionSuggestions(fullAssistantMessage, prepared.connectedIntegrations, hasCity);
-
-    const textSugs = cleanSuggestions.slice(0, 6 - actionSugs.length).map((t) => ({ text: t, type: "text" }));
-    suggestions = [...textSugs, ...actionSugs.map((a) => ({ text: a.text, type: a.type }))];
+    suggestions = sugResult.suggestions.map((s) => ({ text: s.text, type: s.type }));
   }
 
   // For non-app platforms, strip any stray suggestion markers

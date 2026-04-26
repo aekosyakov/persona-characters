@@ -58,21 +58,36 @@ export const SUGGESTION_INSTRUCTION = `
 After your message, add exactly 6 short suggestions the USER could type back to you.
 These are things the USER would say — written in first person, as a real text message.
 
+Tag EACH suggestion with its action type so the client can render the right
+icon. Use exactly one tag per line, lowercase, in square brackets, BEFORE the
+text. The tag is part of the line — never put it on its own line.
+
+Available tags (pick the most specific match):
+- [photo]   — user asks YOU to send a photo or selfie ("скинь селфи", "send a pic")
+- [music]   — user asks about YOUR listening / wants a track recommendation
+- [youtube] — user asks for YouTube channel / video recommendations
+- [twitch]  — user asks about Twitch streams / streamers
+- [events]  — user asks about concerts / live events near them
+- [tv]      — user asks for TV show / series recommendations
+- [text]    — anything else (reactions, questions, follow-ups, banter)
+
+Format:
+
 <<SUGGESTIONS>>
-suggestion 1
-suggestion 2
-suggestion 3
-suggestion 4
-suggestion 5
-suggestion 6
+[text] suggestion 1
+[text] suggestion 2
+[photo] suggestion 3
+[text] suggestion 4
+[tv] suggestion 5
+[music] suggestion 6
 
 Rules for suggestions:
 - Written as the USER speaking, first person ("I", "my", "me"), casual like a text
 - Max 6 words each, ideally 3-4
 - MUST be in the same language as YOUR response
 - Context-aware: relate to your message or conversation topic
-- Mix: 2 reactions/emotions, 2 follow-up questions, 2 playful or unexpected
-- Do NOT suggest asking for photos, selfies, music, or videos — those are handled separately
+- Mix: at least 2-3 [text] reactions/questions; the rest can be action types when natural
+- Pick the MOST SPECIFIC tag — "что посмотреть" is [tv], "посоветуй песню" is [music], not [text]
 - NEVER write topic labels or third-person descriptions
 - NEVER write things YOU would say — these are the USER's replies
 - No generic filler ("Tell me more", "That's cool", "Interesting", "Wow")

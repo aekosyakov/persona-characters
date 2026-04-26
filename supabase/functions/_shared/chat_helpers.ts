@@ -7,7 +7,9 @@
 //
 // Each function pins a specific bug shape we shipped at least once:
 //   parseSuggestionLine → numbered prefixes / [photo] action types leaked
-//                         into chip text
+//                         into chip text; suggestions weren't tagged with
+//                         their action type so the client showed every chip
+//                         icon-less even when phrased like "send a selfie"
 //   filterSuggestions   → Claude pass-1 hit max_tokens, last suggestion was
 //                         a 2-3 char fragment ("я т") that surfaced as a
 //                         standalone chip
@@ -28,21 +30,49 @@ const SUGGESTION_MIN_LEN = 4;
 const SUGGESTION_MAX_LEN = 80;
 const SUGGESTION_MAX_COUNT = 6;
 
-/** Strip the leading numbering Claude sometimes adds ("1. ", "2) ") and the
- *  inline action-type prefix ("[photo] ", "[music] ", "[text] ") so the chip
- *  text is just the suggestion. Idempotent. */
-export function parseSuggestionLine(line: string): string {
-  return line
-    .replace(/^\d+[\.\)]\s*/, "")
-    .replace(/^\[(text|photo|music)\]\s*/i, "")
-    .trim();
+/** All suggestion types Claude is allowed to tag. Keep in sync with the
+ *  `## Reply Suggestions` section in system_prompt_builder.ts and with the
+ *  client's chip-icon mapping. */
+export const SUGGESTION_TYPES = [
+  "text",
+  "photo",
+  "music",
+  "youtube",
+  "twitch",
+  "events",
+  "tv",
+] as const;
+export type SuggestionType = typeof SUGGESTION_TYPES[number];
+
+export interface TypedSuggestion {
+  text: string;
+  type: SuggestionType;
 }
 
-/** Apply the length filter that drops max_tokens-truncation artifacts.
- *  Returns at most SUGGESTION_MAX_COUNT entries. */
-export function filterSuggestions(raw: string[]): string[] {
+const TAG_PATTERN = /^\[(text|photo|music|youtube|twitch|events|tv)\]\s*/i;
+const NUMBER_PATTERN = /^\d+[\.\)]\s*/;
+
+/** Parse one line from the <<SUGGESTIONS>> block. Strips Claude's optional
+ *  numbering ("1. ", "2) ") and lifts the `[type]` tag into the returned
+ *  object. Untagged lines fall back to `type: "text"` — never reclassify
+ *  using regex on the body text; if Claude didn't tag, treat as plain text.
+ *  Idempotent on the text portion. */
+export function parseSuggestionLine(line: string): TypedSuggestion {
+  const noNumber = line.replace(NUMBER_PATTERN, "");
+  const tagMatch = noNumber.match(TAG_PATTERN);
+  if (tagMatch) {
+    const type = tagMatch[1].toLowerCase() as SuggestionType;
+    const text = noNumber.replace(TAG_PATTERN, "").trim();
+    return { text, type };
+  }
+  return { text: noNumber.trim(), type: "text" };
+}
+
+/** Length-filter the parsed suggestions and cap to the chip count. Drops
+ *  truncation artifacts (too short) and Claude rambling (too long). */
+export function filterSuggestions(raw: TypedSuggestion[]): TypedSuggestion[] {
   return raw
-    .filter((s) => s.length >= SUGGESTION_MIN_LEN && s.length <= SUGGESTION_MAX_LEN)
+    .filter((s) => s.text.length >= SUGGESTION_MIN_LEN && s.text.length <= SUGGESTION_MAX_LEN)
     .slice(0, SUGGESTION_MAX_COUNT);
 }
 
@@ -51,14 +81,13 @@ export function filterSuggestions(raw: string[]): string[] {
  * Returns:
  *   `cleanedMessage` — text with the marker + everything after it removed,
  *                      so the chat bubble doesn't show "<<SUGGESTIONS>>".
- *   `suggestions`    — parsed + filtered suggestion strings (≤6, ≥4 chars,
- *                      stripped of numeric prefixes and `[type]` markers).
- *   `hadBlock`       — whether Claude wrote the marker at all (used to
- *                      decide whether to fall back to action suggestions).
+ *   `suggestions`    — typed suggestions (≤6, ≥4 chars, type extracted from
+ *                      Claude's `[tag] body` format).
+ *   `hadBlock`       — whether Claude wrote the marker at all.
  */
 export function extractSuggestionsBlock(text: string): {
   cleanedMessage: string;
-  suggestions: string[];
+  suggestions: TypedSuggestion[];
   hadBlock: boolean;
 } {
   const idx = text.indexOf("<<SUGGESTIONS>>");
