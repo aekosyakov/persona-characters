@@ -121,24 +121,48 @@ Deno.serve(async (req: Request) => {
     // Entry-point log — MUST appear, otherwise function is crashing on import
     await supabase.from("debug_log").insert({ tag: "SCHED_MSG", message: "ENTRY", data: { ts: new Date().toISOString() } });
 
+    // ── 0. Force/test mode ──
+    // Body { force: true, user_ids: [...] } limits the run to those users
+    // and bypasses timing gates (quiet hours, min-gap, send-time match,
+    // daily budget). Used for verifying the photo path during ops checks
+    // and end-to-end smoke tests. No effect on production cron calls.
+    let forceMode = false;
+    let forceUserIds: string[] = [];
+    try {
+      const bodyText = await req.text();
+      if (bodyText) {
+        const body = JSON.parse(bodyText);
+        if (body?.force === true && Array.isArray(body.user_ids)) {
+          forceMode = true;
+          forceUserIds = body.user_ids.filter((s: unknown) => typeof s === "string");
+        }
+      }
+    } catch { /* ignore — empty/invalid body falls through to cron mode */ }
+
     // ── 1. Get all users eligible for proactive messages ──
-    const { data: eligibleProfiles } = await supabase
-      .from("profiles")
-      .select("id")
-      .not("primary_character_id", "is", null)
-      .not("fcm_token", "is", null);
+    let allUserIds: string[];
+    if (forceMode) {
+      allUserIds = forceUserIds;
+      await supabase.from("debug_log").insert({ tag: "SCHED_MSG", message: "FORCE_MODE", data: { count: allUserIds.length, users: allUserIds.map((u) => u.slice(0, 8)) } });
+    } else {
+      const { data: eligibleProfiles } = await supabase
+        .from("profiles")
+        .select("id")
+        .not("primary_character_id", "is", null)
+        .not("fcm_token", "is", null);
 
-    const { data: integrationUsers } = await supabase
-      .from("user_integrations")
-      .select("user_id")
-      .eq("enabled", true);
+      const { data: integrationUsers } = await supabase
+        .from("user_integrations")
+        .select("user_id")
+        .eq("enabled", true);
 
-    const allUserIds = [
-      ...new Set([
-        ...(eligibleProfiles ?? []).map((r: { id: string }) => r.id),
-        ...(integrationUsers ?? []).map((r: { user_id: string }) => r.user_id),
-      ]),
-    ];
+      allUserIds = [
+        ...new Set([
+          ...(eligibleProfiles ?? []).map((r: { id: string }) => r.id),
+          ...(integrationUsers ?? []).map((r: { user_id: string }) => r.user_id),
+        ]),
+      ];
+    }
 
     await supabase.from("debug_log").insert({ tag: "SCHED_MSG", message: "USERS", data: { count: allUserIds.length } });
 
@@ -258,17 +282,30 @@ Deno.serve(async (req: Request) => {
       try {
         // do...while(false) allows "break" to exit social-only without skipping content
         do {
-          if (plan.budget === 0 || plan.sentCount >= plan.budget) break;
+          if (!forceMode && (plan.budget === 0 || plan.sentCount >= plan.budget)) break;
 
-          // Check if it's time to send
-          const now = new Date();
-          const timeCheck = isTimeToSend(plan, now);
-          await _smLog("timing", { user: userId.slice(0, 8), now: now.toISOString(), isTime: timeCheck, sendTimes: plan.sendTimes.map((t) => t.toISOString()), sentCount: plan.sentCount });
-          if (!timeCheck) break;
+          // Check if it's time to send (skipped in forceMode — used for ops smoke tests)
+          if (!forceMode) {
+            const now = new Date();
+            const timeCheck = isTimeToSend(plan, now);
+            await _smLog("timing", { user: userId.slice(0, 8), now: now.toISOString(), isTime: timeCheck, sendTimes: plan.sendTimes.map((t) => t.toISOString()), sentCount: plan.sentCount });
+            if (!timeCheck) break;
+          }
 
-          // Resolve primary character through the proactive resolver
-          const decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true, skipGapCheck: false });
-          await _smLog("proactive_decision", { user: userId.slice(0, 8), allowed: decision.allowed, reason: decision.reason, char: decision.characterId?.slice(0, 8) });
+          // Resolve primary character through the proactive resolver. forceMode
+          // sends to the configured primary directly (skip secondary roll, skip
+          // quiet-hour and gap checks) so the test always exercises the same
+          // path the user is asking us to verify.
+          let decision: { allowed: boolean; characterId: string | null; reason: string };
+          if (forceMode) {
+            const charId = profile.primary_character_id ?? profile.last_active_character_id;
+            decision = charId
+              ? { allowed: true, characterId: charId, reason: "force_mode" }
+              : { allowed: false, characterId: null, reason: "force_mode_no_character" };
+          } else {
+            decision = await resolveProactive(supabase, userId, "spontaneous", null, { skipTypeLimit: true, skipGapCheck: false });
+          }
+          await _smLog("proactive_decision", { user: userId.slice(0, 8), allowed: decision.allowed, reason: decision.reason, char: decision.characterId?.slice(0, 8), force: forceMode });
           if (!decision.allowed || !decision.characterId) {
             skipped++;
             break;
@@ -295,7 +332,7 @@ Deno.serve(async (req: Request) => {
             .limit(1)
             .maybeSingle();
 
-          if (anyRecentConv?.last_message_at) {
+          if (!forceMode && anyRecentConv?.last_message_at) {
             const lastMsgAge = Date.now() - new Date(anyRecentConv.last_message_at).getTime();
             if (lastMsgAge < 2 * 60 * 60 * 1000) {
               console.log(`V3: skip ${userId.slice(0, 8)} — active chat ${Math.round(lastMsgAge / 60000)}min ago`);
@@ -303,15 +340,17 @@ Deno.serve(async (req: Request) => {
             }
           }
 
-          // Skip if recent photo delivery
-          const { count: recentPhotoCount } = await supabase
-            .from("pending_photo_deliveries")
-            .select("id", { count: "exact", head: true })
-            .eq("user_id", userId)
-            .eq("character_id", characterId)
-            .or(`delivered_at.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},delivered.eq.false`);
+          // Skip if recent photo delivery (bypassed in forceMode for testing)
+          if (!forceMode) {
+            const { count: recentPhotoCount } = await supabase
+              .from("pending_photo_deliveries")
+              .select("id", { count: "exact", head: true })
+              .eq("user_id", userId)
+              .eq("character_id", characterId)
+              .or(`delivered_at.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},delivered.eq.false`);
 
-          if ((recentPhotoCount ?? 0) > 0) break;
+            if ((recentPhotoCount ?? 0) > 0) break;
+          }
 
           processed++;
 
@@ -804,25 +843,27 @@ Message:`;
       // ═══════════════════════════════════════════════════════
       try {
         if (!PROACTIVE.CONTENT_ENABLED) continue;
-        if (!plan || plan.contentBudget === 0 || plan.contentSentCount >= plan.contentBudget) continue;
+        if (!forceMode && (!plan || plan.contentBudget === 0 || plan.contentSentCount >= plan.contentBudget)) continue;
 
-        const contentTimeCheck = isTimeToSend(plan, new Date(), "content");
-        await _smLog("CONTENT_time", { user: userId.slice(0, 8), isTime: contentTimeCheck, contentSendTimes: plan.contentSendTimes?.map((t) => t.toISOString()), contentSentCount: plan.contentSentCount });
-        if (!contentTimeCheck) continue;
+        if (!forceMode) {
+          const contentTimeCheck = isTimeToSend(plan, new Date(), "content");
+          await _smLog("CONTENT_time", { user: userId.slice(0, 8), isTime: contentTimeCheck, contentSendTimes: plan.contentSendTimes?.map((t) => t.toISOString()), contentSentCount: plan.contentSentCount });
+          if (!contentTimeCheck) continue;
 
-        // Check combined gap — no proactive (social or content) within 1h
-        const { data: recentAny } = await supabase
-          .from("proactive_message_log")
-          .select("sent_at")
-          .eq("user_id", userId)
-          .order("sent_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
+          // Check combined gap — no proactive (social or content) within 1h
+          const { data: recentAny } = await supabase
+            .from("proactive_message_log")
+            .select("sent_at")
+            .eq("user_id", userId)
+            .order("sent_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
 
-        if (recentAny?.sent_at) {
-          const gapMs = Date.now() - new Date(recentAny.sent_at).getTime();
-          await _smLog("CONTENT_gap", { user: userId.slice(0, 8), gapMs, threshold: PROACTIVE.COMBINED_MIN_GAP_MS });
-          if (gapMs < PROACTIVE.COMBINED_MIN_GAP_MS) continue;
+          if (recentAny?.sent_at) {
+            const gapMs = Date.now() - new Date(recentAny.sent_at).getTime();
+            await _smLog("CONTENT_gap", { user: userId.slice(0, 8), gapMs, threshold: PROACTIVE.COMBINED_MIN_GAP_MS });
+            if (gapMs < PROACTIVE.COMBINED_MIN_GAP_MS) continue;
+          }
         }
 
         // Don't interrupt active chats (< 2h since last message)
@@ -834,7 +875,7 @@ Message:`;
           .limit(1)
           .maybeSingle();
 
-        if (recentContentChat?.last_message_at) {
+        if (!forceMode && recentContentChat?.last_message_at) {
           const lastMsgAge = Date.now() - new Date(recentContentChat.last_message_at).getTime();
           if (lastMsgAge < 2 * 60 * 60 * 1000) {
             await _smLog("CONTENT_skip_active", { user: userId.slice(0, 8), ageMin: Math.round(lastMsgAge / 60000) });
@@ -998,17 +1039,19 @@ Message:`;
         const primaryCharId = profile.primary_character_id;
         if (!primaryCharId) continue;
 
-        // Skip if pending photo delivery for primary character
-        const { count: contentPhotoCount } = await supabase
-          .from("pending_photo_deliveries")
-          .select("id", { count: "exact", head: true })
-          .eq("user_id", userId)
-          .eq("character_id", primaryCharId)
-          .or(`delivered_at.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},delivered.eq.false`);
+        // Skip if pending photo delivery for primary character (bypassed in forceMode)
+        if (!forceMode) {
+          const { count: contentPhotoCount } = await supabase
+            .from("pending_photo_deliveries")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId)
+            .eq("character_id", primaryCharId)
+            .or(`delivered_at.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},delivered.eq.false`);
 
-        if ((contentPhotoCount ?? 0) > 0) {
-          await _smLog("CONTENT_skip_photo", { user: userId.slice(0, 8) });
-          continue;
+          if ((contentPhotoCount ?? 0) > 0) {
+            await _smLog("CONTENT_skip_photo", { user: userId.slice(0, 8) });
+            continue;
+          }
         }
 
         const { data: contentChar } = await supabase
