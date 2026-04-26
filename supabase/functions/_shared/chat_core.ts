@@ -18,6 +18,10 @@ import {
   refundDailySlotIfPaid,
   AnthropicError,
 } from "./anthropic_chat.ts";
+import {
+  resolvePhotoSubcategory,
+  resolveOutfit,
+} from "./photo_request_resolver.ts";
 
 /**
  * Poll the placeholder messages row created by processPhotoTags until
@@ -662,47 +666,32 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     outfitHint = `TODAY'S SCENE: "${todayScene}". Set your selfie HERE — NOT at your desk/computer. Adapt the scene to your personality but keep the location/activity.`;
   }
 
-  // Resolve randomized scene_hint once (side effect: saves to photoRequest for processChatStreaming).
-  // Suggestion-bar chips send `subcategory: "selfie_default"` which is NOT a real id in
-  // PHOTO_MENU — falling through here used to leave _resolvedSceneHint undefined, and the
-  // template literal downstream produced literal "undefined" in the Gemini prompt, which
-  // caused the model to copy the reference outfit on every photo. Fall back to a random
-  // real selfie subcategory so the scene pool actually fires.
+  // Resolve randomized scene_hint + outfit ONCE here. Both rules now live
+  // in photo_request_resolver.ts (see photo_request_resolver.test.ts for
+  // the pinned regressions: "selfie_default" → real id, scene_hint never
+  // empty/undefined, outfit-once-flows-to-both-image-and-caption).
   if (req.photoRequest && !req.photoRequest._resolvedSceneHint) {
     try {
-      const { findSubcategory: findSub, PHOTO_MENU } = await import("./photo_menu.ts");
-      let found = findSub(req.photoRequest.subcategory);
-      if (!found?.sub.scene_hint) {
-        const cat = PHOTO_MENU.find((c) => c.id === (req.photoRequest!.category || "selfie"))
-          ?? PHOTO_MENU.find((c) => c.id === "selfie");
-        const subs = cat?.subcategories ?? [];
-        if (subs.length > 0) {
-          const pickedId = subs[Math.floor(Math.random() * subs.length)].id;
-          found = findSub(pickedId);
-          // Persist the resolved subcategory so menuPhotoTag/system prompt see the same one
-          req.photoRequest.subcategory = pickedId;
-        }
-      }
-      if (found?.sub.scene_hint) req.photoRequest._resolvedSceneHint = found.sub.scene_hint;
+      const resolved = resolvePhotoSubcategory({
+        category: req.photoRequest.category,
+        subcategory: req.photoRequest.subcategory,
+      });
+      // Persist the (possibly remapped) subcategory so menuPhotoTag /
+      // system prompt see the same one downstream.
+      req.photoRequest.subcategory = resolved.subcategory;
+      req.photoRequest._resolvedSceneHint = resolved.sceneHint;
     } catch { /* use original */ }
   }
 
-  // Resolve outfit ONCE here so the image generator and the caption see the
-  // same outfit. Without this, the image gets a random outfit (e.g. green
-  // blazer + orange dress) while Claude is told only the scene_hint and ends
-  // up making up a different outfit in the caption (e.g. "black jeans, white
-  // shirt"). Skip for `place` (no person) and `more` (subcategory not yet
-  // resolved at this point — handled later in the request block).
-  if (
-    req.photoRequest
-    && !req.photoRequest._resolvedOutfit
-    && req.photoRequest.category !== "place"
-    && req.photoRequest.subcategory !== "more"
-  ) {
+  if (req.photoRequest && !req.photoRequest._resolvedOutfit) {
     try {
-      const { pickOutfit } = await import("./outfit_pools.ts");
       const charGender = (character.gender as string || "female").toLowerCase();
-      req.photoRequest._resolvedOutfit = pickOutfit(req.photoRequest.subcategory, charGender);
+      const outfit = resolveOutfit(
+        req.photoRequest.subcategory,
+        req.photoRequest.category,
+        charGender,
+      );
+      if (outfit) req.photoRequest._resolvedOutfit = outfit;
     } catch { /* non-fatal — caption falls back to scene-only */ }
   }
 
