@@ -57,11 +57,16 @@ export const MODEL_FOR_TIER: Record<string, string> = {
   unlimited: "claude-haiku-4-5-20251001", // Haiku for all — style handled by restyle pass
 };
 
-/** Max tokens per response, by tier */
+/** Max tokens per response, by tier.
+ *  Pass-1 must fit BOTH the chat reply (typically 100–300 chars) AND the
+ *  trailing `<<SUGGESTIONS>>` block (6 lines × ~50 chars). On Russian
+ *  Cyrillic — ~2 tokens/char — that's ≈ 400–600 tokens. The previous 150
+ *  was hitting the ceiling mid-suggestion and producing fragments like
+ *  "я т" as standalone chips. 500 leaves headroom for poetic styles. */
 export const MAX_TOKENS: Record<string, number> = {
-  free: 150,
-  plus: 150,
-  unlimited: 150,
+  free: 500,
+  plus: 500,
+  unlimited: 500,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════

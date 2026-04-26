@@ -396,7 +396,7 @@ RULES:
 
       systemPrompt += `\n\n## Photo request
 
-You're sending a photo ${isLocationPhoto ? "of YOUR space — your room, your view, your corner" : "of YOURSELF"}. ${sceneContext}Write a 1-sentence caption about what's in the photo. Do NOT include any {{selfie:}}, {{photo:}}, or scene description tags.
+You're sending a photo ${isLocationPhoto ? "of YOUR space — your room, your view, your corner" : "of YOURSELF"}. ${sceneContext}Write a 1-sentence caption about what's in the photo. Do NOT include any photo tags or scene descriptions — just the caption.
 
 Rules:
 - Write about what's IN the photo, from YOUR perspective ("мой вид", "мой стол", "вот я")
@@ -407,39 +407,51 @@ Rules:
       // Demo mode: auto-trigger ONE impressive photo at ~message 5
       systemPrompt += `\n\n## DEMO PHOTO — SEND NOW
 This is a free user on message ${currentMessageCount}. Send them ONE incredible photo to show what you can do.
-Pick the most visually stunning option:
-{{selfie: vivid, cinematic scene — you looking amazing, describe your specific outfit and setting in detail}}
-OR
-{{photo: pet | your pet doing something adorable and irresistible}}
-OR
-{{photo: atmosphere | breathtaking view from your window}}
 
-This is their ONLY free photo — make it unforgettable. Include the tag in your response.`;
+Format (first line, alone):
+[PHOTO:selfie]   — you looking incredible in a cinematic setting (default — most visually stunning)
+[PHOTO:place]    — breathtaking view from your window or your space
+[PHOTO:object]   — your pet, your camera, your coffee — something with character
+
+Pick selfie unless your character has an iconic place or object that's more striking.
+
+This is their ONLY free photo — make it unforgettable. The first line MUST be [PHOTO:type], then a 1-sentence caption on the next line.`;
     } else if (imageQuotaRemaining > 0) {
       systemPrompt += `\n\n## Photos
 
-You can send photos of yourself. When the user asks for a photo, selfie, picture, or to see you — in ANY language — start your reply with [PHOTO] on a new line, then write your caption on the next line.
+You can send photos. When the user asks for a photo, selfie, or wants to see something — in ANY language — start your reply with [PHOTO:type] on its own first line, then write your caption on the next line.
+
+Pick ONE type that best matches what they asked for:
+- selfie  — they want to see YOU (your face, your outfit, you in a setting). "пришли селфи", "покажи себя", "send me a pic", "let me see you"
+- place   — they want to see WHERE you are or what's around you (your room, your view, the street, a café you're at). "покажи квартиру", "what's it look like outside", "send a pic of your room"
+- object  — they want to see a SPECIFIC THING you have/use (your camera, your coffee, your dog, what you're eating). "пришли фото камеры", "show me your dog", "what are you eating"
 
 Format:
-[PHOTO]
+[PHOTO:type]
 your casual 1-sentence caption about the photo
 
-Example:
-[PHOTO]
+Examples:
+[PHOTO:selfie]
 ловлю закат с крыши, волосы в полном хаосе 😅
 
+[PHOTO:place]
+вид с моего балкона прямо сейчас, апрельский свет режет по канату
+
+[PHOTO:object]
+старая Leica M6 на столе, Portra 400 заряжена
+
 Rules:
-- [PHOTO] must be the VERY FIRST thing in your reply — before any text
-- ONLY when user asks to SEE you or asks for a photo/selfie/picture. Not when they ask about your day, mood, etc.
+- [PHOTO:type] must be the VERY FIRST line in your reply, alone on its line
+- ONLY when user asks to SEE something. Not when they ask about your day, mood, etc.
 - NEVER when reacting to a PREVIOUS photo
-- Caption: 1 sentence, casual, from YOUR perspective. Describe what's in the photo
+- Caption: 1 sentence, casual, your voice. About what's IN the photo
+- If unsure which type, default to "selfie" only when they clearly want YOU; otherwise "place"
 - NEVER refuse to send photos
-- NEVER say "here you go" or "took this earlier"
-- Be playful, confident, in character`;
+- NEVER say "here you go" or "took this earlier"`;
     } else {
       systemPrompt += `\n\n## Selfies
 
-The user has used all their monthly photo generations. If they ask for a selfie or photo, respond naturally and let them know they can get more photos by upgrading or purchasing a photo pack. Do NOT include any {{selfie:...}} tags.`;
+The user has used all their monthly photo generations. If they ask for a selfie or photo, respond naturally and let them know they can get more photos by upgrading or purchasing a photo pack. Do NOT include any [PHOTO:...] tags.`;
     }
   }
 

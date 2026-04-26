@@ -193,34 +193,41 @@ export async function executeRestylePipeline(
     .map((b: { text: string }) => b.text)
     .join("") ?? "";
   const pass1Tokens = pass1Body.usage?.output_tokens ?? 0;
+  const pass1StopReason = pass1Body.stop_reason as string | undefined;
   const t1 = Date.now();
-  console.log(`[RESTYLE] Pass 1 done: ${pass1Text.length} chars, ${pass1Tokens} tokens, ${t1 - t0}ms`);
+  console.log(`[RESTYLE] Pass 1 done: ${pass1Text.length} chars, ${pass1Tokens} tokens, stop=${pass1StopReason}, ${t1 - t0}ms`);
 
-  // Extract [PHOTO] flag and photo tags BEFORE restyling — restyle only the text part
-  const hasPhotoFlag = /\[PHOTO\]/i.test(pass1Text);
-  const photoTagRegex = /<<PHOTO:\s*[^>]+>>|{{selfie:[\s\S]+?}}|{{photo:[\s\S]+?}}/g;
-  const photoTags = pass1Text.match(photoTagRegex) ?? [];
-  let textToRestyle = pass1Text
-    .replace(/\s*\[PHOTO\]\s*/gi, " ")  // strip [PHOTO] flag from anywhere
-    .replace(photoTagRegex, "")          // strip legacy tags
+  // Log full pass1 text + stop_reason — without slice() this time, so the
+  // truncation question ("did Claude cut at max_tokens or did our code do it?")
+  // is provable from data, not theorized.
+  try {
+    await prepared.supabase.from("debug_log").insert({
+      tag: "PASS1_DONE",
+      message: `RESTYLE stop=${pass1StopReason ?? "?"} tokens=${pass1Tokens} maxTokens=${prepared.maxTokens}`,
+      data: {
+        stop_reason: pass1StopReason,
+        output_tokens: pass1Tokens,
+        max_tokens: prepared.maxTokens,
+        full_text_length: pass1Text.length,
+        full_text: pass1Text,
+        path: "restyle-pass1",
+        style: rs.styleName,
+      },
+    });
+  } catch { /* logging never fails the handler */ }
+
+  // Extract [PHOTO:type] (or bare legacy [PHOTO]) flag BEFORE restyling so the
+  // chat text alone gets restyled and the flag survives untouched.
+  // The legacy `{{selfie:}}` / `{{photo:}}` / `<<PHOTO:>>` parsers are gone —
+  // photo intent travels through the [PHOTO:type] channel only. The English-
+  // scene-description sniffer that sat below them was the same dead heuristic
+  // class as detectLeakedDescription (false-positive prone, not needed once
+  // Claude declares the type itself).
+  const photoFlagMatch = pass1Text.match(/\[PHOTO(?::\w+)?\]/i);
+  const photoTags: string[] = []; // legacy tags no longer emitted
+  const textToRestyle = pass1Text
+    .replace(/\s*\[PHOTO(?::\w+)?\]\s*/gi, " ")
     .trim();
-
-  // Strip leaked scene descriptions — English prose after \n that looks like an image prompt
-  // These appear when Claude writes the scene description as plain text instead of using tags
-  // Strip leaked scene descriptions only for MENU photo requests (not spontaneous text-flow)
-  if (prepared.photoRequest) {
-    textToRestyle = textToRestyle
-      .split("\n")
-      .filter(line => {
-        const trimmed = line.trim();
-        if (!trimmed) return false;
-        // Detect English scene descriptions: lowercase English, 3+ commas, no Cyrillic, 60+ chars
-        const isEnglishScene = trimmed.length > 60 && /^[a-z]/.test(trimmed) && (trimmed.match(/,/g)?.length ?? 0) >= 3 && !/[а-яА-ЯёЁ]/.test(trimmed);
-        return !isEnglishScene;
-      })
-      .join("\n")
-      .trim();
-  }
 
   // (Pre-start photo gen optimization removed — image gen now runs in
   //  generate-photo edge function, fired by processPhotoTags via fetch.
@@ -375,7 +382,10 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     } catch { /* ignore */ }
 
     // Recombine
-    let finalMessage = (hasPhotoFlag ? "[PHOTO]\n" : "") + restyledMessage.trim();
+    // Preserve the original typed flag (e.g. [PHOTO:place]) so photo_pipeline
+    // routes correctly. Bare [PHOTO] still works as a legacy fallback.
+    const photoFlag = photoFlagMatch ? `${photoFlagMatch[0]}\n` : "";
+    let finalMessage = photoFlag + restyledMessage.trim();
     if (suggestionsBlock) finalMessage += "\n\n" + suggestionsBlock;
     if (photoTags.length > 0) finalMessage += "\n" + photoTags.join("\n");
 
@@ -477,7 +487,10 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     async flush() {
       clearTimeout(pass2Timeout);
       // Recombine: [PHOTO] flag + restyled text + original photo tags + suggestions
-      let finalMessage = (hasPhotoFlag ? "[PHOTO]\n" : "") + restyledMessage.trim();
+      // Preserve the original typed flag (e.g. [PHOTO:place]) so photo_pipeline
+    // routes correctly. Bare [PHOTO] still works as a legacy fallback.
+    const photoFlag = photoFlagMatch ? `${photoFlagMatch[0]}\n` : "";
+    let finalMessage = photoFlag + restyledMessage.trim();
       if (suggestionsBlock) finalMessage += "\n\n" + suggestionsBlock;
       if (photoTags.length > 0) finalMessage += "\n" + photoTags.join("\n");
       const totalTokens = pass1Tokens + restyleTokens;

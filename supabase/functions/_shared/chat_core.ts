@@ -7,6 +7,11 @@ import { buildAmbientContext } from "./ambient_context.ts";
 import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
 import { processPhotoTags } from "./photo_pipeline.ts";
+import {
+  extractSuggestionsBlock,
+  extractCityTag,
+  collapseNewlinesForBubbles,
+} from "./chat_helpers.ts";
 
 /**
  * Poll the placeholder messages row created by processPhotoTags until
@@ -1041,35 +1046,24 @@ async function postProcess(
   await _dbLog("postProcess", "after_photo_section");
 
   // --- Extract reply suggestions ---
+  // Parsing/filtering live in chat_helpers.ts (extractSuggestionsBlock) and
+  // are unit tested — see chat_helpers.test.ts. This branch is just glue:
+  // pull the block out, dedup against our action chips, build the final
+  // chip list with action suggestions appended.
   await _dbLog("postProcess", "suggestions");
   let suggestions: Array<{ text: string; type: string }> = [];
-  const sugIdx = fullAssistantMessage.indexOf("<<SUGGESTIONS>>");
-  if (sugIdx !== -1) {
-    const sugBlock = fullAssistantMessage.slice(sugIdx + "<<SUGGESTIONS>>".length).trim();
-    const rawSuggestions = sugBlock
-      .split("\n")
-      .map((s: string) => s.replace(/^\d+[\.\)]\s*/, "").replace(/^\[(text|photo|music)\]\s*/i, "").trim())
-      // Drop fragments shorter than 4 chars — when pass-1 hits max_tokens
-      // it cuts off mid-suggestion, leaving stubs like "я т" that surface
-      // as standalone client chips. ≥4 keeps legit terse replies (e.g. "да",
-      // "не-а", "ого!") while filtering truncation artifacts.
-      .filter((s: string) => s.length >= 4 && s.length <= 80)
-      .slice(0, 6);
+  const sugResult = extractSuggestionsBlock(fullAssistantMessage);
+  if (sugResult.hadBlock) {
+    fullAssistantMessage = sugResult.cleanedMessage;
 
-    // Dedup: remove Claude suggestions that overlap with our action types
     const { deduplicateSuggestions, buildActionSuggestions } = await import("./action_suggestions.ts");
-    const cleanSuggestions = deduplicateSuggestions(rawSuggestions);
+    const cleanSuggestions = deduplicateSuggestions(sugResult.suggestions);
 
-    // Slice off suggestions block BEFORE building action suggestions (so it doesn't match keywords in suggestions)
-    fullAssistantMessage = fullAssistantMessage.slice(0, sugIdx).trim();
-
-    // Build action suggestions based on integrations (using clean text without suggestions block)
     const hasCity = !!prepared.userCity;
     const actionSugs = buildActionSuggestions(fullAssistantMessage, prepared.connectedIntegrations, hasCity);
 
-    // Combine: take 4-5 text + 1-2 action
-    const textSugs = cleanSuggestions.slice(0, 6 - actionSugs.length).map(t => ({ text: t, type: "text" }));
-    suggestions = [...textSugs, ...actionSugs.map(a => ({ text: a.text, type: a.type }))];
+    const textSugs = cleanSuggestions.slice(0, 6 - actionSugs.length).map((t) => ({ text: t, type: "text" }));
+    suggestions = [...textSugs, ...actionSugs.map((a) => ({ text: a.text, type: a.type }))];
   }
 
   // For non-app platforms, strip any stray suggestion markers
@@ -1102,12 +1096,15 @@ async function postProcess(
   }
 
   // --- City extraction from LLM response ---
+  // Parsing lives in chat_helpers.ts:extractCityTag — pinned by the
+  // "chat bubble never contains [CITY:" invariant test. The strip happens
+  // unconditionally so geocode failure doesn't leak the tag to the user
+  // (that was the original bug).
   await _dbLog("postProcess", "city_extraction");
-  let cityExtracted: string | null = null;
-  const cityMatch = fullAssistantMessage.match(/\[CITY:([^\]]+)\]/);
-  if (cityMatch) {
-    cityExtracted = cityMatch[1].trim();
-    fullAssistantMessage = fullAssistantMessage.replace(/\s*\[CITY:[^\]]+\]/, "").trim();
+  const cityResult = extractCityTag(fullAssistantMessage);
+  const cityExtracted: string | null = cityResult.city;
+  if (cityExtracted) {
+    fullAssistantMessage = cityResult.cleanedMessage;
 
     // Fire-and-forget: geocode city → lat/lon, then update profile
     (async () => {
@@ -1202,16 +1199,14 @@ async function postProcess(
   // Include platform column for analytics (defaults to 'app' in DB)
   const platformCol = platform !== "app" ? { platform } : {};
 
-  // Collapse newlines — client splits on \n into separate bubbles
-  // For poetic styles (haiku, poet, samurai): keep single \n for verse line breaks
-  // For all other styles: replace ALL \n with spaces to force single bubble
-  const isPoetic = prepared.styleRestyle &&
-    /haiku|poet|samurai/i.test(prepared.styleRestyle.styleName);
-  if (isPoetic) {
-    fullAssistantMessage = fullAssistantMessage.replace(/\n{2,}/g, "\n");
-  } else {
-    fullAssistantMessage = fullAssistantMessage.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim();
-  }
+  // Bubble-splitting whitespace policy lives in chat_helpers.ts:
+  // collapseNewlinesForBubbles — pinned by tests for both branches
+  // (poetic preserves \n for verse breaks, non-poetic collapses to a single
+  // bubble so casual replies don't fragment into 3 stuttery chunks).
+  fullAssistantMessage = collapseNewlinesForBubbles(
+    fullAssistantMessage,
+    prepared.styleRestyle?.styleName,
+  );
 
   // Don't save empty assistant message when photo tag was stripped
   // (photo placeholder is INSERTed inside processPhotoTags — generate-photo

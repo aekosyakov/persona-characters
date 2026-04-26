@@ -115,8 +115,9 @@ function buildScenePrompt(
     identityStr = phys;
   }
 
-  // Outfit comes from sceneDescription (Claude describes it in the {{selfie:}} tag).
-  // We do NOT inject signature_look — that caused "always same outfit" problem.
+  // Outfit comes from sceneDescription (built server-side from PHOTO_MENU
+  // pool + outfit_pools by photo_pipeline / chat_core). We do NOT inject
+  // signature_look — that caused the "always same outfit" problem.
   // Random camera angle for pose variety
   const angle = getRandomAngle();
 

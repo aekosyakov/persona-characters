@@ -1,0 +1,144 @@
+// Run with: deno test supabase/functions/_shared/photo_intent.test.ts
+//
+// These tests pin the contract of the [PHOTO:type] router so the regression
+// chain we walked through in production (caption-as-scene → "selfie_default"
+// → Russian-keyword regex → Frank-Ocean false positive) cannot come back
+// quietly. Each named test below is one of the historical bug shapes — if
+// the test ever fails, we shipped that bug again.
+
+import { assertEquals, assertNotEquals } from "jsr:@std/assert@1";
+import { extractPhotoIntent, stripPhotoFlag } from "./photo_intent.ts";
+
+// ─────────────────────────────────────────────────────────────────────────
+// extractPhotoIntent — the only path photo intent travels through now
+// ─────────────────────────────────────────────────────────────────────────
+
+Deno.test("extractPhotoIntent: [PHOTO:selfie] routes to selfie/selfie", () => {
+  const r = extractPhotoIntent("[PHOTO:selfie]\nкаптион");
+  assertEquals(r?.rawType, "selfie");
+  assertEquals(r?.categoryId, "selfie");
+  assertEquals(r?.genType, "selfie");
+});
+
+Deno.test("extractPhotoIntent: [PHOTO:place] routes to place/atmosphere — no person", () => {
+  const r = extractPhotoIntent("[PHOTO:place]\nвид с балкона");
+  assertEquals(r?.rawType, "place");
+  assertEquals(r?.categoryId, "place");
+  assertEquals(r?.genType, "atmosphere");
+});
+
+Deno.test("extractPhotoIntent: [PHOTO:object] routes to place/pov — close-up of a thing", () => {
+  const r = extractPhotoIntent("[PHOTO:object]\nстарая Leica");
+  assertEquals(r?.rawType, "object");
+  assertEquals(r?.categoryId, "place");
+  assertEquals(r?.genType, "pov");
+});
+
+Deno.test("extractPhotoIntent: [PHOTO:pov] is an alias for object", () => {
+  const r = extractPhotoIntent("[PHOTO:pov]\nсо стола");
+  assertEquals(r?.genType, "pov");
+});
+
+Deno.test("extractPhotoIntent: bare [PHOTO] (legacy) defaults to selfie", () => {
+  const r = extractPhotoIntent("[PHOTO]\nкаптион");
+  assertEquals(r?.rawType, "");
+  assertEquals(r?.categoryId, "selfie");
+  assertEquals(r?.genType, "selfie");
+});
+
+Deno.test("extractPhotoIntent: unknown type falls through to selfie (sane default)", () => {
+  // If the prompt ever drifts and Claude writes [PHOTO:zoom_in] we want a
+  // selfie, not a crash or a phantom photo of nothing.
+  const r = extractPhotoIntent("[PHOTO:zoom_in]\nch");
+  assertEquals(r?.rawType, "zoom_in");
+  assertEquals(r?.genType, "selfie");
+});
+
+Deno.test("extractPhotoIntent: case-insensitive — [photo:Place] still routes", () => {
+  const r = extractPhotoIntent("[photo:Place]\nкаптион");
+  assertEquals(r?.genType, "atmosphere");
+});
+
+Deno.test("extractPhotoIntent: tag NOT on first line still detected", () => {
+  // Restyle pass2 occasionally drops a leading newline. We don't want the
+  // photo to silently disappear if the tag ends up on line 2.
+  const r = extractPhotoIntent("\n[PHOTO:place]\nкаптион");
+  assertEquals(r?.genType, "atmosphere");
+});
+
+Deno.test("extractPhotoIntent: returns null for plain text — no phantom photos", () => {
+  // The Frank-Ocean regression: Claude writes a normal Russian reply with a
+  // music link in it. No [PHOTO] flag → no photo. The old detectLeakedDescription
+  // heuristic would have lit up "ocean" here and triggered a selfie.
+  const r = extractPhotoIntent(
+    "[Pink Noise - Frank Ocean](https://music.apple.com/album/pink-noise/123) " +
+    "да, я так к тебе отношусь — это пугает сильнее, чем любой рассвет 🖤",
+  );
+  assertEquals(r, null);
+});
+
+Deno.test("extractPhotoIntent: returns null for empty text", () => {
+  assertEquals(extractPhotoIntent(""), null);
+});
+
+Deno.test("extractPhotoIntent: typed form wins over bare form when both present", () => {
+  // Defensive: if Claude somehow writes both `[PHOTO]` and `[PHOTO:place]`
+  // we honour the typed one — it's the more specific signal.
+  const r = extractPhotoIntent("[PHOTO]\n[PHOTO:place]\nstuff");
+  assertEquals(r?.rawType, "place");
+});
+
+Deno.test("extractPhotoIntent: tag literal preserved verbatim for restyle re-attach", () => {
+  // restyle_pipeline strips the flag for pass2 then concatenates it back.
+  // If we lose the typed form here, the photo type silently downgrades to
+  // selfie after restyle.
+  const r = extractPhotoIntent("[PHOTO:place]\nкаптион");
+  assertEquals(r?.tag, "[PHOTO:place]");
+});
+
+// ─────────────────────────────────────────────────────────────────────────
+// stripPhotoFlag — used before saving the chat bubble
+// ─────────────────────────────────────────────────────────────────────────
+
+Deno.test("stripPhotoFlag: removes typed flag and trims", () => {
+  const cleaned = stripPhotoFlag("[PHOTO:place]\nвид с балкона");
+  assertEquals(cleaned, "вид с балкона");
+});
+
+Deno.test("stripPhotoFlag: removes bare flag", () => {
+  const cleaned = stripPhotoFlag("[PHOTO]\nкаптион");
+  assertEquals(cleaned, "каптион");
+});
+
+Deno.test("stripPhotoFlag: idempotent — no flag, returns same content", () => {
+  const cleaned = stripPhotoFlag("just a normal message");
+  assertEquals(cleaned, "just a normal message");
+});
+
+Deno.test("stripPhotoFlag: removes flag from anywhere in text", () => {
+  const cleaned = stripPhotoFlag("hello [PHOTO:selfie] there");
+  assertEquals(cleaned, "hello there");
+});
+
+Deno.test("stripPhotoFlag: collapses double spaces created by removal", () => {
+  // `hello [PHOTO] world` → `hello   world` after removal — should collapse.
+  const cleaned = stripPhotoFlag("hello [PHOTO] world");
+  assertEquals(cleaned, "hello world");
+});
+
+Deno.test("stripPhotoFlag: chat bubble never contains the marker", () => {
+  // End-to-end invariant: whatever stripPhotoFlag returns must not contain
+  // any form of the flag. This is what the user actually sees in the chat.
+  const inputs = [
+    "[PHOTO:selfie]\nyo",
+    "[PHOTO]\nyo",
+    "yo [PHOTO:place] yo",
+    "yo\n[PHOTO]\nyo",
+    "[photo:Object]\nyo",
+  ];
+  for (const input of inputs) {
+    const cleaned = stripPhotoFlag(input);
+    assertNotEquals(/\[PHOTO/i.test(cleaned), true,
+      `stripped output still contains a [PHOTO marker for input: ${JSON.stringify(input)}`);
+  }
+});

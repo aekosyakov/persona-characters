@@ -3,9 +3,10 @@
 // Handles: tag detection, quota claiming, image generation, upload, and captioning.
 
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { extractAnyPhotoTag, stripSelfieTag, detectLeakedDescription, type PhotoTag } from "./selfie_tags.ts";
+import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
 import { findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
+import { extractPhotoIntent } from "./photo_intent.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -49,6 +50,119 @@ export interface PhotoPipelineResult {
 }
 
 // ---------------------------------------------------------------------------
+// Dependency interface — every external I/O the pipeline performs goes
+// through this. Production wiring is in `defaultDeps()` below; tests pass
+// fakes so the *real* processPhotoTags function (not a parallel copy) can be
+// exercised end-to-end with deterministic returns. Without this seam the
+// only way to test the pipeline was to spin up a real Supabase project.
+// ---------------------------------------------------------------------------
+
+export interface PhotoPipelineDeps {
+  /** Try to claim a photo gen slot — monthly first, booster as fallback.
+   *  Returns true if claimed. Production wraps the two `claim_*_image` RPCs. */
+  claimImageSlot: (userId: string, monthlyLimit: number) => Promise<boolean>;
+  /** Insert the placeholder messages row. Returns the inserted row id, or
+   *  null on failure (caller flips imageGenerating=false). */
+  insertPlaceholder: (row: PlaceholderRow) => Promise<string | null>;
+  /** Fire-and-forget analytics insert into `photo_generation_log`. */
+  logAnalytics: (row: AnalyticsRow) => void;
+  /** Fire-and-forget HTTP call to generate-photo. Production also wraps
+   *  EdgeRuntime.waitUntil so the worker doesn't kill the fetch. */
+  firePhotoGen: (payload: GenPhotoPayload) => void;
+  /** Unique generation id. Production = crypto.randomUUID. */
+  genId: () => string;
+}
+
+export interface PlaceholderRow {
+  conversation_id: string;
+  role: "assistant";
+  content: string;
+  tokens_used: 0;
+  metadata: {
+    type: "ai_generated";
+    photo_type: PhotoTag["type"];
+    subcategory: string | null;
+    generation_id: string;
+    pending: true;
+    watermark: boolean;
+  };
+}
+
+export interface AnalyticsRow {
+  user_id: string;
+  character_id: string;
+  photo_type: PhotoTag["type"];
+  trigger: "menu" | "user_request";
+  tier: string;
+  quota_remaining: number;
+  conversation_id: string;
+}
+
+export interface GenPhotoPayload {
+  message_id: string;
+  character_id: string;
+  user_id: string;
+  conversation_id: string;
+  tier: string;
+  generation_id: string;
+  photo_tag: PhotoTag;
+  visual_identity: Record<string, string> | null;
+  photo_request_subcategory: string | null;
+}
+
+/** Production wiring of the deps interface. Lives next to the interface so
+ *  the contract and the implementation can't drift. */
+export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
+  return {
+    claimImageSlot: async (userId, monthlyLimit) => {
+      const { data: monthlyClaimed } = await supabase.rpc("claim_monthly_image", {
+        p_user_id: userId,
+        p_limit: monthlyLimit,
+      });
+      if (monthlyClaimed) return true;
+      const { data: boosterClaimed } = await supabase.rpc("claim_booster_image", {
+        p_user_id: userId,
+      });
+      return !!boosterClaimed;
+    },
+    insertPlaceholder: async (row) => {
+      const { data, error } = await supabase
+        .from("messages")
+        .insert(row)
+        .select("id")
+        .single();
+      if (error || !data) return null;
+      return (data as { id: string }).id;
+    },
+    logAnalytics: (row) => {
+      // Fire-and-forget. PostgrestBuilder is a thenable, not a real Promise —
+      // wrap in Promise.resolve() so .catch() is available.
+      Promise.resolve(supabase.from("photo_generation_log").insert(row)).catch(() => {});
+    },
+    firePhotoGen: (payload) => {
+      const photoFetch = fetch(`${SUPABASE_URL}/functions/v1/generate-photo`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        },
+        body: JSON.stringify(payload),
+      }).then((res) => {
+        if (!res.ok) console.error(`generate-photo returned ${res.status}`);
+      }).catch((err) => {
+        console.error("Failed to fire generate-photo:", err);
+      });
+      // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
+      if (typeof EdgeRuntime !== "undefined") {
+        // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
+        EdgeRuntime.waitUntil(photoFetch);
+      }
+    },
+    genId: () => crypto.randomUUID(),
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Main entry point
 // ---------------------------------------------------------------------------
 
@@ -56,7 +170,9 @@ export async function processPhotoTags(
   input: PhotoPipelineInput,
   fullAssistantMessage: string,
   log: (msg: string, data?: unknown) => Promise<void>,
+  deps?: PhotoPipelineDeps,
 ): Promise<PhotoPipelineResult> {
+  const d = deps ?? defaultDeps(input.supabase);
   const {
     supabase,
     userId,
@@ -96,32 +212,33 @@ export async function processPhotoTags(
   if (photoRequest && menuPhotoTag) {
     photoTag = menuPhotoTag;
 
-    // Strip any tags or leaked descriptions Claude might have written anyway
+    // Strip any legacy {{selfie:}}/<<PHOTO:>> tags Claude might have written
+    // anyway. The keyword-based "leaked description" cleanup is gone — see
+    // selfie_tags.ts for why.
     fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
-    const charName = characterId?.replace(/-.*/, "") ?? "";
-    let leaked;
-    while ((leaked = detectLeakedDescription(fullAssistantMessage, charName)) !== null) {
-      fullAssistantMessage = leaked.cleanedText;
-    }
 
     await log(`MENU_PARALLEL: ${photoRequest.category}/${photoRequest.subcategory}, prompt: ${photoTag.description.slice(0, 100)}`);
   }
 
-  // --- [PHOTO] flag detection: Haiku writes [PHOTO] when user asks for a photo ---
-  if (!photoTag && imageQuotaRemaining > 0) {
-    const hasPhotoFlagAnywhere = /\[PHOTO\]/i.test(fullAssistantMessage);
-    if (hasPhotoFlagAnywhere) {
-      fullAssistantMessage = fullAssistantMessage.replace(/\s*\[PHOTO\]\s*/gi, " ").trim();
+  // --- [PHOTO:type] flag detection — Claude tells us the intent itself ---
+  // Claude is in the loop and already understands the user's request in any
+  // language and any phrasing, so we ask Claude to declare the type and
+  // trust it. The parsing/routing live in photo_intent.ts and are unit
+  // tested (photo_intent.test.ts) — this branch is just glue.
+  //
+  // We also strip the flag from the visible bubble even when the quota is
+  // exhausted — otherwise the user sees the literal "[PHOTO:selfie]" marker
+  // leak through. Claim/insert/fire is gated on quota separately below.
+  if (!photoTag) {
+    const intent = extractPhotoIntent(fullAssistantMessage);
+    if (intent) {
+      fullAssistantMessage = fullAssistantMessage
+        .replace(/\s*\[PHOTO(?::\w+)?\]\s*/gi, " ")
+        .trim();
+    }
+    if (intent && imageQuotaRemaining > 0) {
 
-      // Detect intent from the user's actual message: place/POV vs selfie.
-      // "пришли фото камеры" / "покажи квартиру" → place scene without person.
-      const userMsg = (content ?? "").toLowerCase();
-      const placeRegex =
-        /\b(квартир|комнат|кухн|спальн|ванн|балкон|вид из|окн|стол|рабоч|студи|камер|объектив|город|улиц|двор|апартамент|room|apartment|kitchen|bedroom|bathroom|balcony|view|window|desk|workspace|studio|camera|lens|street)\w*/u;
-      const isPlace = placeRegex.test(userMsg);
-
-      const targetCategoryId = isPlace ? "place" : "selfie";
-      const cat = PHOTO_MENU.find((c) => c.id === targetCategoryId)
+      const cat = PHOTO_MENU.find((c) => c.id === intent.categoryId)
         ?? PHOTO_MENU.find((c) => c.id === "selfie");
       const subs = cat?.subcategories ?? [];
       const pickedId = subs.length > 0
@@ -131,36 +248,24 @@ export async function processPhotoTags(
       const sceneHint = found?.sub.scene_hint ?? "casual setting, natural light";
 
       photoTag = {
-        tag: "[PHOTO]",
-        type: isPlace ? "atmosphere" : "selfie",
+        tag: intent.tag,
+        type: intent.genType,
         description: sceneHint,
-        // Resolved id — used downstream so pickOutfit() uses the matching pool
-        // instead of the bogus `selfie_default` key.
+        // Resolved subcategory id — used downstream so pickOutfit() hits the
+        // matching pool instead of the bogus `selfie_default` key.
         subcategory: pickedId,
       } as PhotoTag & { subcategory: string };
-      await log(`[PHOTO] flag detected — sub: ${pickedId}, type: ${isPlace ? "place" : "selfie"}, scene: "${sceneHint.slice(0, 60)}"`);
+      await log(
+        `[PHOTO] flag — claudeType="${intent.rawType}" → category=${intent.categoryId}/genType=${intent.genType}, sub=${pickedId}, scene="${sceneHint.slice(0, 60)}"`,
+      );
     }
   }
 
-
-  // --- Legacy: parse <<PHOTO:>> / {{selfie:}} tags from Claude's response ---
-  if (!photoTag) {
-    photoTag = extractAnyPhotoTag(fullAssistantMessage);
-    if (photoTag) {
-      fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
-    }
-
-    // Fallback: detect leaked description when model forgets the tag
-    if (!photoTag && imageQuotaRemaining > 0) {
-      const charName = characterId?.replace(/-.*/, "") ?? "";
-      const leaked = detectLeakedDescription(fullAssistantMessage, charName);
-      if (leaked) {
-        await log(`FALLBACK: leaked description detected (${leaked.description.length} chars)`);
-        photoTag = { tag: leaked.description, type: "selfie", description: leaked.description };
-        fullAssistantMessage = leaked.cleanedText;
-      }
-    }
-  }
+  // (Legacy `{{selfie:}}` / `{{photo:}}` / `<<PHOTO:>>` parser removed —
+  //  the only path now is [PHOTO:type] above, with Claude declaring the
+  //  type itself. The leaked-description heuristic that backed it up was a
+  //  zombie from the old prompt format and only created false positives on
+  //  music links like "Frank Ocean" → matched "ocean".)
 
   // For text-flow photo requests, enrich with city + outfit (menu path already has these)
   if (photoTag && !photoRequest) {
@@ -193,28 +298,14 @@ export async function processPhotoTags(
 
     // Try to claim an image generation slot (monthly quota, then booster pack)
     if (imageQuotaRemaining > 0) {
-      // Try monthly quota first, fall back to booster pack
-      const { data: monthlyClaimed } = await supabase.rpc("claim_monthly_image", {
-        p_user_id: userId,
-        p_limit: imageQuotaLimit,
-      });
-      let imageClaimed = !!monthlyClaimed;
-      if (!imageClaimed) {
-        // Monthly quota exhausted — try booster pack
-        const { data: boosterClaimed } = await supabase.rpc("claim_booster_image", {
-          p_user_id: userId,
-        });
-        imageClaimed = !!boosterClaimed;
-      }
-
+      const imageClaimed = await d.claimImageSlot(userId, imageQuotaLimit);
       await log(`claim result: claimed=${imageClaimed}`);
 
       if (imageClaimed) {
         imageGenerating = true;
         imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
 
-        // Log photo generation for analytics
-        supabase.from("photo_generation_log").insert({
+        d.logAnalytics({
           user_id: userId,
           character_id: characterId,
           photo_type: photoTag.type,
@@ -222,87 +313,54 @@ export async function processPhotoTags(
           tier,
           quota_remaining: imageQuotaRemaining,
           conversation_id: conversationId,
-        }).then(() => {}).catch(() => {});
+        });
 
         // ─── Async photo path ────────────────────────────────
-        // We INSERT a placeholder message row NOW (so the chat history shows
-        // a "photo loading" bubble immediately and survives reconnect), then
-        // fire generate-photo on its own worker. The chat-stream worker is
-        // freed in <50ms instead of being held for ~30-70s of image gen.
-        // Client subscribes to messages via Realtime; generate-photo UPDATEs
-        // this same row when the image is ready.
-        const generationId = crypto.randomUUID();
-        const { data: placeholder, error: phErr } = await supabase
-          .from("messages")
-          .insert({
-            conversation_id: conversationId,
-            role: "assistant",
-            content: "[photo]",
-            tokens_used: 0,
-            metadata: {
-              type: "ai_generated",
-              photo_type: photoTag.type,
-              subcategory: photoRequest?.subcategory ?? null,
-              generation_id: generationId,
-              pending: true,
-              watermark: tier === "free",
-            },
-          })
-          .select("id")
-          .single();
+        // INSERT a placeholder messages row, then fire generate-photo on its
+        // own worker. The chat-stream worker is freed in <50ms instead of
+        // being held for ~30-70s of image gen. Client subscribes to messages
+        // via Realtime; generate-photo UPDATEs this same row when the image
+        // is ready.
+        const generationId = d.genId();
+        const placeholderId = await d.insertPlaceholder({
+          conversation_id: conversationId,
+          role: "assistant",
+          content: "[photo]",
+          tokens_used: 0,
+          metadata: {
+            type: "ai_generated",
+            photo_type: photoTag.type,
+            subcategory: photoRequest?.subcategory ?? null,
+            generation_id: generationId,
+            pending: true,
+            watermark: tier === "free",
+          },
+        });
 
-        if (phErr || !placeholder) {
-          await log(`placeholder INSERT failed: ${phErr?.message ?? "unknown"}`);
+        if (!placeholderId) {
+          await log(`placeholder INSERT failed`);
           imageGenerating = false;
         } else {
-          pendingMessageId = placeholder.id as string;
+          pendingMessageId = placeholderId;
           pendingGenerationId = generationId;
           await log(`placeholder=${pendingMessageId}, firing generate-photo (no await)`);
 
-          // Note that menuPhotoPromise / earlyPhotoPromise from the OLD
-          // pre-start optimization are intentionally ignored here: those
-          // ran on THIS worker. The new model runs gen on its own worker,
-          // and parallelism with Claude is preserved by firing this fetch
-          // before chat-stream awaits Claude's final state.
+          // Drop legacy pre-start promises on the floor (they ran on the OLD
+          // single-worker model; the new model runs gen on its own worker).
           if (menuPhotoPromise) menuPhotoPromise.catch(() => {});
           if (earlyPhotoPromise) earlyPhotoPromise.catch(() => {});
 
-          // EdgeRuntime.waitUntil keeps the chat-stream worker alive long
-          // enough for the fetch to actually go out. Without it, when the
-          // worker returns its SSE response Deno may cancel the unawaited
-          // fetch promise — the request never reaches generate-photo and
-          // the placeholder row stays "pending" forever (we saw exactly
-          // this: stuck "Sending photo…" placeholders in the DB with no
-          // matching log entry on generate-photo).
-          const photoFetch = fetch(`${SUPABASE_URL}/functions/v1/generate-photo`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-            },
-            body: JSON.stringify({
-              message_id: pendingMessageId,
-              character_id: characterId,
-              user_id: userId,
-              conversation_id: conversationId,
-              tier,
-              generation_id: generationId,
-              photo_tag: photoTag,
-              visual_identity: visualIdentity,
-              photo_request_subcategory: photoRequest?.subcategory ?? null,
-            }),
-          }).then((res) => {
-            if (!res.ok) {
-              console.error(`generate-photo returned ${res.status}`);
-            }
-          }).catch((err) => {
-            console.error("Failed to fire generate-photo:", err);
+          d.firePhotoGen({
+            message_id: pendingMessageId,
+            character_id: characterId,
+            user_id: userId,
+            conversation_id: conversationId,
+            tier,
+            generation_id: generationId,
+            photo_tag: photoTag,
+            visual_identity: visualIdentity,
+            photo_request_subcategory: photoRequest?.subcategory ?? null,
           });
-          // @ts-ignore: EdgeRuntime is provided by Supabase Edge Runtime
-          if (typeof EdgeRuntime !== "undefined") {
-            // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
-            EdgeRuntime.waitUntil(photoFetch);
-          }
         }
       }
     } else {

@@ -39,12 +39,26 @@ interface RecentTrack {
   played_at?: string;
 }
 
+interface MusicRecommendation {
+  track: string;
+  artist: string;
+  artwork_url?: string;
+}
+
 interface MusicContextData {
   now_playing?: NowPlaying;
   recent_tracks?: RecentTrack[];
   top_artists?: string[];
+  /** "Track - Artist" strings, populated from Apple Music heavy rotation. */
+  top_tracks?: string[];
+  /** Names of the user's playlists (Apple Music library). */
+  playlist_names?: string[];
+  /** Apple Music personal recommendations. */
+  recommendations?: MusicRecommendation[];
   is_playing?: boolean;
   synced_at?: string;
+  /** ISO timestamp of last enrichment fetch (top/playlists/recs). */
+  enriched_at?: string;
 }
 
 interface IntegrationRow {
@@ -342,6 +356,22 @@ function formatMusicContext(data: MusicContextData): string | null {
   if (data.top_artists && data.top_artists.length > 0) {
     const top = data.top_artists.slice(0, 4);
     parts.push(`Favorite artists include ${top.join(", ")}.`);
+  }
+
+  // Top tracks from library (heavy rotation)
+  if (data.top_tracks && data.top_tracks.length > 0) {
+    const top = data.top_tracks.slice(0, 3);
+    parts.push(`Most played tracks: ${top.join("; ")}.`);
+  }
+
+  // Playlists — names hint at vibes/themes the user curates
+  if (data.playlist_names && data.playlist_names.length > 0) {
+    const names = data.playlist_names
+      .filter((n) => n && n.length > 0)
+      .slice(0, 5);
+    if (names.length > 0) {
+      parts.push(`Has playlists named: ${names.join(", ")}.`);
+    }
   }
 
   if (parts.length === 0) {
