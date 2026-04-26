@@ -140,6 +140,19 @@ export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
       Promise.resolve(supabase.from("photo_generation_log").insert(row)).catch(() => {});
     },
     firePhotoGen: (payload) => {
+      // Diagnostic logging — every step of the fire-and-forget path writes
+      // to debug_log so we can prove from data which stage drops the
+      // request when generate-photo doesn't get an ENTRY log.
+      const log = (msg: string, data?: Record<string, unknown>) => {
+        Promise.resolve(
+          supabase.from("debug_log").insert({
+            tag: "FIRE_PHOTO",
+            message: msg,
+            data: { messageId: payload.message_id, ...(data ?? {}) },
+          }),
+        ).catch(() => {});
+      };
+      log("about to fetch generate-photo");
       const photoFetch = fetch(`${SUPABASE_URL}/functions/v1/generate-photo`, {
         method: "POST",
         headers: {
@@ -148,12 +161,16 @@ export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
         },
         body: JSON.stringify(payload),
       }).then((res) => {
+        log(`fetch responded ${res.status}`);
         if (!res.ok) console.error(`generate-photo returned ${res.status}`);
       }).catch((err) => {
+        log(`fetch threw`, { err: String(err) });
         console.error("Failed to fire generate-photo:", err);
       });
       // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
-      if (typeof EdgeRuntime !== "undefined") {
+      const hasEdgeRuntime = typeof EdgeRuntime !== "undefined";
+      log(`EdgeRuntime present: ${hasEdgeRuntime}`);
+      if (hasEdgeRuntime) {
         // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
         EdgeRuntime.waitUntil(photoFetch);
       }

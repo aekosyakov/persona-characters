@@ -32,6 +32,7 @@ import {
   pickExamplesPool,
   sampleExamples,
 } from "./style_examples.ts";
+import { buildStyleRestyleData } from "./style_restyle_builder.ts";
 
 /**
  * Poll the placeholder messages row created by processPhotoTags until
@@ -516,6 +517,14 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
       // style_examples.test.ts.
       const lang = detectMessageLanguage(req.content);
       const genderSuffix = genderSuffixFor(character.gender as string | null);
+      // charGender is the lowercase gender string passed downstream into
+      // styleRestyleData.characterGender (used by restyle prompt for
+      // gendered conjugation hints). Removed inadvertently during the
+      // Phase-4 refactor — its absence caused a ReferenceError that the
+      // outer catch swallowed, so styleRestyleData stayed null and the
+      // entire restyle pipeline silently skipped (long prose instead of
+      // poetic restyle). Pinned by chat_core.style.test.ts now.
+      const charGender = (character.gender as string || "female").toLowerCase();
 
       // Helper: pool + samples for a given style
       const samplesFor = (style: StyleRow | null, sysCount: number, restyleCount: number) => {
@@ -583,16 +592,19 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
         }
       }
 
-      // TONE → restyle pass2: applied as register transformation on draft
-      // If only roleplay is set (no tone), still run restyle with roleplay examples — keeps legacy behavior
-      // If tone is set, restyle uses tone examples; roleplay info flows in via lensName for blend-rule prompt
+      // TONE → restyle pass2: applied as register transformation on draft.
+      // Builder is pure (style_restyle_builder.ts) and pinned by
+      // style_restyle_builder.test.ts — explicit args mean a future
+      // refactor that drops a binding fails at TypeScript compile time
+      // instead of throwing a ReferenceError that the catch swallows
+      // (the Phase-4 charGender regression).
       const restyleSource: StyleRow | null = toneStyle || roleplayStyle;
       if (restyleSource) {
         const rs = samplesFor(restyleSource, 8, 12);
-        styleRestyleData = {
-          styleName: restyleSource.name,
-          styleDescription: restyleSource.description,
-          examplePool: rs.restyle,
+        styleRestyleData = buildStyleRestyleData({
+          toneStyle,
+          roleplayStyle,
+          restyleExamples: rs.restyle,
           characterVoice: fragments.communication_block || "",
           baseVoiceExamples,
           characterInterests: interestParts.join(", "),
@@ -600,11 +612,7 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
           userGender,
           characterName: (character.name as string) || (character.display_name as string) || characterId,
           personalityType: (character.personality_type as string) || undefined,
-          toneName: toneStyle?.name,
-          toneDescription: toneStyle?.description,
-          lensName: roleplayStyle?.name,
-          lensDescription: roleplayStyle?.description,
-        };
+        });
       }
       try { await supabase.from("debug_log").insert({ tag: "STYLE_APPLIED", message: `char=${characterId} tone=${toneStyle?.name ?? '-'} lens=${roleplayStyle?.name ?? '-'} sys_len=${(stylePromptText ?? "").length}` }); } catch { /* */ }
     }
