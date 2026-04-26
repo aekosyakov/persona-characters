@@ -72,7 +72,14 @@ export async function waitForPhotoRow(
   return null;
 }
 import { executeRestylePipeline, STYLE_PHOTO_VIBES } from "./restyle_pipeline.ts";
-import { buildInlineCard, type InlineCard } from "./inline_cards.ts";
+import {
+  resolveInlineCard,
+  buildDeferredInlineCard,
+  buildDeferInstruction,
+  extractDeferBlock,
+  type InlineCard,
+  type InlineCardDefer,
+} from "./inline_cards.ts";
 import { getDiscoverySuggestions, detectDiscoveryTap, type DiscoverySuggestion, type CtaCard } from "./discovery_suggestions.ts";
 import { buildSystemPrompt } from "./system_prompt_builder.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
@@ -286,9 +293,12 @@ interface PreparedChat {
     userGender: string | null;   // user's grammatical gender, null if unknown
   } | null;
   userMessageAlreadySaved: boolean; // true if user message was saved during batching
-  /** Pre-built integration card. Built once during prepare so we don't refetch
-   *  the Ticketmaster/YouTube/etc API a second time during postProcess. */
+  /** Pre-built integration card from real user data (data path).
+   *  Mutually exclusive with inlineCardDefer — only one is set per request. */
   inlineCard: InlineCard | null;
+  /** Marker telling postProcess to parse a Claude-generated block out of the
+   *  reply and turn it into an inline card (defer path, no real data). */
+  inlineCardDefer: InlineCardDefer | null;
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -636,10 +646,14 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
   const userCtx = await buildUserContext(supabase, req.userId);
 
   // Resolve a structured inline-card payload when the user tapped an
-  // integration action chip (events / music / youtube / etc). Built here so
-  // the same data fetch isn't repeated in postProcess. Failure is non-fatal —
-  // the chat reply still sends, just without a card.
-  const inlineCard = await buildInlineCard(supabase, req.userId, req.integrationContext);
+  // integration action chip (events / music / youtube / etc). Two paths:
+  //   - data path: real user data → fully built card now
+  //   - defer path: no data → inject instruction so Claude generates items in
+  //     his reply, then we parse + enrich into a card in postProcess
+  // Failure is non-fatal — the chat reply still sends, just without a card.
+  const cardResolution = await resolveInlineCard(supabase, req.userId, req.integrationContext);
+  const inlineCard = cardResolution && "ready" in cardResolution ? cardResolution.ready : null;
+  const inlineCardDefer = cardResolution && "defer" in cardResolution ? cardResolution.defer : null;
 
   // Record now_playing to listening history on every chat message (fire-and-forget)
   // Client updates now_playing via direct upsert but doesn't send track_changed trigger,
@@ -771,6 +785,13 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     trigger: req.trigger ?? null,
     triggerContext: req.triggerContext ?? null,
   });
+
+  // When the inline-card resolver couldn't build from real data, append a
+  // structured-block instruction so Claude generates items himself; we parse
+  // and enrich those items into a card during postProcess.
+  const finalSystemPrompt = inlineCardDefer
+    ? systemPrompt + buildDeferInstruction(inlineCardDefer)
+    : systemPrompt;
 
   // --- Load conversation history ---
   // The decide-vs-fetch split lives in chat_history.ts; rules pinned by
@@ -918,7 +939,7 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     conversationId: conversationId!,
     characterId: characterId!,
     isNewConversation,
-    systemPrompt,
+    systemPrompt: finalSystemPrompt,
     conversationHistory: finalConversationHistory as Array<{ role: "user" | "assistant"; content: string | unknown[] }>,
     model,
     maxTokens,
@@ -949,6 +970,7 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     styleRestyle: styleRestyleData,
     userMessageAlreadySaved,
     inlineCard,
+    inlineCardDefer,
   };
 }
 
@@ -1209,6 +1231,23 @@ async function postProcess(
   // --- Final cleanup: strip any leaked [PHOTO]/[photo] tags before saving ---
   fullAssistantMessage = fullAssistantMessage.replace(/\s*\[photo\]\s*/gi, " ").trim();
 
+  // --- Defer-path inline card: parse Claude's <<INLINE_CARD>>...<<END>> block,
+  //     enrich items via free APIs (TVMaze posters, iTunes artwork), strip the
+  //     block from the user-visible bubble.
+  let deferredInlineCard: InlineCard | null = null;
+  if (prepared.inlineCardDefer) {
+    const { cleanText, rawJson } = extractDeferBlock(fullAssistantMessage);
+    fullAssistantMessage = cleanText;
+    if (rawJson) {
+      try {
+        deferredInlineCard = await buildDeferredInlineCard(prepared.inlineCardDefer, rawJson);
+      } catch (err) {
+        console.error("[inline_cards] defer enrich failed:", err);
+      }
+    }
+  }
+  const effectiveInlineCard: InlineCard | null = prepared.inlineCard ?? deferredInlineCard;
+
   // --- Save messages ---
   // (User message is already saved above, before processPhotoTags, so the
   // placeholder photo row's created_at is guaranteed to be later than the
@@ -1234,7 +1273,7 @@ async function postProcess(
     // inline-card the integration handler produced. Persisting it on the row
     // means a chat reload still shows the rich bubble without re-fetching.
     const baseMeta = trigger ? { type: "trigger", trigger } : null;
-    const inlineMeta = prepared.inlineCard ? { inline_card: prepared.inlineCard } : null;
+    const inlineMeta = effectiveInlineCard ? { inline_card: effectiveInlineCard } : null;
     const finalMeta = baseMeta || inlineMeta
       ? { ...(baseMeta ?? {}), ...(inlineMeta ?? {}) }
       : null;
@@ -1329,7 +1368,7 @@ async function postProcess(
     ctaCard,
     cityExtracted,
     spoilerCheck,
-    inlineCard: prepared.inlineCard,
+    inlineCard: effectiveInlineCard,
   };
 }
 

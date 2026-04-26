@@ -1,5 +1,17 @@
 # Persona Characters — Project Instructions
 
+## NEVER HARDCODE CONTENT RECOMMENDATIONS
+
+**Do NOT ship hardcoded lists of TV shows, YouTube channels, music tracks, books, podcasts, restaurants, or any other content recommendations** in edge functions, fallbacks, seed data, or anywhere users see them.
+
+When real data is missing (integration not connected, empty cache, API failure), the only acceptable moves are:
+1. Return null and handle it textually in the chat reply.
+2. Pull from a real dynamic source (TVMaze trending, YouTube Data API, Spotify charts, Last.fm, etc.).
+3. Generate via Claude grounded in the character's tastes already in the prompt.
+4. Surface a "connect this integration" CTA.
+
+Hardcoded "just a few examples" — even 3-5 items — is a violation. It reflects MY taste (not theirs / not the character's), dates instantly, ships the same picks to every user, and breaks the personalization promise of the product.
+
 ## Deploying to Remote Supabase
 
 When asked to "update remote", "deploy to supabase", "push character data", or anything about getting data to the remote database:

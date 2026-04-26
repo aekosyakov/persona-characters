@@ -235,10 +235,18 @@ export async function executeRestylePipeline(
   const earlyPhotoPromise: Promise<Uint8Array | null> | null = null;
 
   // === PASS 2: streaming restyle with Sonnet ===
-  // Strip <<SUGGESTIONS>> block — restyle only the chat text
-  const suggestionsMatch = textToRestyle.match(/<<SUGGESTIONS>>[\s\S]*/);
+  // Strip server-control blocks — restyle only the chat text Claude wrote.
+  // <<SUGGESTIONS>>: structured chip data, must survive untouched.
+  // <<INLINE_CARD>>...<<END_INLINE_CARD>>: JSON for defer-path cards; if pass2
+  // rewrites it in vampire/poetic prose the JSON parse fails downstream.
+  const inlineCardMatch = textToRestyle.match(/<<INLINE_CARD>>[\s\S]*?<<END_INLINE_CARD>>/);
+  const inlineCardBlock = inlineCardMatch ? inlineCardMatch[0] : "";
+  const textWithoutInlineCard = inlineCardBlock
+    ? textToRestyle.replace(inlineCardBlock, "").trim()
+    : textToRestyle;
+  const suggestionsMatch = textWithoutInlineCard.match(/<<SUGGESTIONS>>[\s\S]*/);
   const suggestionsBlock = suggestionsMatch ? suggestionsMatch[0] : "";
-  const chatTextOnly = textToRestyle.replace(/<<SUGGESTIONS>>[\s\S]*/, "").trim();
+  const chatTextOnly = textWithoutInlineCard.replace(/<<SUGGESTIONS>>[\s\S]*/, "").trim();
 
   // Skip restyle if text is too short — not worth restyling
   // Catches: empty, emoji-only, short reactions, punctuation
@@ -387,6 +395,7 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     const photoFlag = photoFlagMatch ? `${photoFlagMatch[0]}\n` : "";
     let finalMessage = photoFlag + restyledMessage.trim();
     if (suggestionsBlock) finalMessage += "\n\n" + suggestionsBlock;
+    if (inlineCardBlock) finalMessage += "\n\n" + inlineCardBlock;
     if (photoTags.length > 0) finalMessage += "\n" + photoTags.join("\n");
 
     const emptyStream = new ReadableStream({ start(c) { c.close(); } });
@@ -492,6 +501,7 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     const photoFlag = photoFlagMatch ? `${photoFlagMatch[0]}\n` : "";
     let finalMessage = photoFlag + restyledMessage.trim();
       if (suggestionsBlock) finalMessage += "\n\n" + suggestionsBlock;
+    if (inlineCardBlock) finalMessage += "\n\n" + inlineCardBlock;
       if (photoTags.length > 0) finalMessage += "\n" + photoTags.join("\n");
       const totalTokens = pass1Tokens + restyleTokens;
       const t3 = Date.now();
