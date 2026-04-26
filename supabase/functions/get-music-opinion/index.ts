@@ -112,6 +112,64 @@ Deno.serve(async (req: Request) => {
       }
     } catch { /* non-critical */ }
 
+    // --- 3c. Load Apple Music enrichment context (top artists, recent tracks,
+    //         playlists, recommendations) so the opinion can reference the
+    //         user's broader taste, not just react in isolation.
+    let tasteContext = "";
+    try {
+      const { data: musicInt } = await supabase
+        .from("user_integrations")
+        .select("context_data")
+        .eq("user_id", user.id)
+        .eq("integration_type", "apple_music")
+        .maybeSingle();
+
+      const ctx = (musicInt?.context_data ?? {}) as Record<string, unknown>;
+      const topArtists = (ctx.top_artists as string[] | undefined) ?? [];
+      const topTracks = (ctx.top_tracks as string[] | undefined) ?? [];
+      const playlistNames = (ctx.playlist_names as string[] | undefined) ?? [];
+      const recentTracks =
+        (ctx.recent_tracks as Array<{ title?: string; artist?: string }> | undefined) ?? [];
+      const recommendations =
+        (ctx.recommendations as Array<{ track?: string; artist?: string }> | undefined) ?? [];
+
+      const parts: string[] = [];
+      if (topArtists.length > 0) {
+        parts.push(`Their top artists overall: ${topArtists.slice(0, 6).join(", ")}.`);
+      }
+      if (topTracks.length > 0) {
+        parts.push(`Most-played tracks: ${topTracks.slice(0, 4).join("; ")}.`);
+      }
+      if (recentTracks.length > 0) {
+        const recentArtists = [
+          ...new Set(recentTracks.map((t) => t.artist).filter(Boolean)),
+        ].slice(0, 5);
+        if (recentArtists.length > 0) {
+          parts.push(`Recently played a lot of ${recentArtists.join(", ")}.`);
+        }
+      }
+      if (playlistNames.length > 0) {
+        const named = playlistNames.filter((n) => n && n.length > 0).slice(0, 5);
+        if (named.length > 0) {
+          parts.push(`Has playlists named: ${named.map((n) => `"${n}"`).join(", ")}.`);
+        }
+      }
+      if (recommendations.length > 0) {
+        const recs = recommendations
+          .slice(0, 3)
+          .map((r) => `${r.track ?? "?"} by ${r.artist ?? "?"}`)
+          .join("; ");
+        parts.push(`Apple Music currently recommends them: ${recs}.`);
+      }
+
+      if (parts.length > 0) {
+        tasteContext =
+          `\n\nUSER'S MUSIC TASTE CONTEXT (use this to make your opinion personal — reference how this track fits or contrasts with their broader taste):\n${parts.join(" ")}`;
+      }
+    } catch (e) {
+      console.warn("[get-music-opinion] taste context fetch failed:", e);
+    }
+
     // --- 4. Call Haiku ---
     const trackDesc = trackAlbum
       ? `"${trackTitle}" by ${trackArtist} (album: ${trackAlbum})`
@@ -123,7 +181,7 @@ Deno.serve(async (req: Request) => {
       : "";
 
     const systemPrompt = `You are ${character.name}, a ${character.occupation ?? "creative person"}.
-Voice: ${character.voice_style ?? "casual and warm"}. Traits: ${personalityTraits.join(", ") || "friendly"}.${styleInstruction}
+Voice: ${character.voice_style ?? "casual and warm"}. Traits: ${personalityTraits.join(", ") || "friendly"}.${styleInstruction}${tasteContext}
 
 Track: ${trackDesc}
 

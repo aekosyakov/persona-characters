@@ -58,6 +58,9 @@ function buildDataLayer(rawData: unknown, type: string): Record<string, unknown>
         .slice(0, 20);
       return {
         top_artists: d.top_artists ?? [],
+        top_tracks: d.top_tracks ?? [],
+        playlist_names: d.playlist_names ?? [],
+        apple_recommendations: d.apple_recommendations ?? [],
         now_playing: d.now_playing ?? null,
         track_count: tracks.length,
         unique_artist_count: artists.size,
@@ -561,6 +564,9 @@ async function getIntegrationData(supabase: Supabase, userId: string, type: stri
       return {
         tracks: history ?? [],
         top_artists: ctx.top_artists ?? [],
+        top_tracks: ctx.top_tracks ?? [],
+        playlist_names: ctx.playlist_names ?? [],
+        apple_recommendations: ctx.recommendations ?? [],
         now_playing: ctx.now_playing ?? null,
       };
     }
