@@ -134,8 +134,11 @@ export const PROACTIVE = {
   // ── Content proactive messages ──────────────────────
   /** Kill switch for content messages */
   CONTENT_ENABLED: true,
-  /** Max content messages per day (separate from social budget) */
-  CONTENT_DAILY_LIMIT: 1,
+  /** Max content messages per day (separate from social budget).
+   * Bumped to 3 so playlists, TV digests, and city events can all
+   * arrive on the same day — each has its own 7+ day dedup, so this
+   * is mostly bounded by which triggers are eligible at the moment. */
+  CONTENT_DAILY_LIMIT: 3,
   /** Minimum gap between content messages (ms) */
   CONTENT_MIN_GAP_MS: 2 * 60 * 60 * 1000, // 2 hours
   /** Minimum gap between ANY proactive (social or content) (ms) */

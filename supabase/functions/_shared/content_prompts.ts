@@ -50,6 +50,17 @@ export function buildContentPrompt(input: ContentPromptInput): string {
   parts.push(`- No "Hey!" or "Good morning!" openers — jump straight into content`);
   parts.push(`- No emojis in track tags`);
 
+  // Photo instruction — every content proactive ships with a photo so the
+  // message lands as a moment ("look at me, listening to this") rather
+  // than a bare list of recommendations. Photo type should fit the
+  // signal: slice-of-life listening for music, watching for TV, etc.
+  parts.push(`\n\nPHOTO: After your message, add ONE photo tag on its own line:`);
+  parts.push(`\n- {{photo: pov | description}} — what you're seeing right now (album art on screen, the show on TV, ticket details, your headphones)`);
+  parts.push(`\n- {{photo: atmosphere | description}} — mood/scene that fits the recommendation (cozy listening setup, dim TV-watching room, anticipation for the concert)`);
+  parts.push(`\n- {{photo: workspace | description}} — your desk/listening corner with the thing playing`);
+  parts.push(`\n- {{selfie: description}} — you in the moment with the thing (use sparingly)`);
+  parts.push(`\nDescription: vivid, 1-2 sentences, third person. The tag is required.`);
+
   // Language
   if (languageHint) {
     parts.push(`\n${languageHint}`);

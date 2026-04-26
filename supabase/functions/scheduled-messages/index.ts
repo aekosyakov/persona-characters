@@ -552,20 +552,10 @@ Deno.serve(async (req: Request) => {
 
           const userName = profile.display_name ?? "friend";
 
-          // Decide if this message should have a photo (max 1 photo/day)
-          const photoReasonTypes = ["slice_of_life", "follow_up", "recommendation"];
-          const { count: photosToday } = await supabase
-            .from("proactive_message_log")
-            .select("id", { count: "exact", head: true })
-            .eq("user_id", userId)
-            .like("data_key", "photo:%")
-            .gte("sent_at", new Date(new Date().setHours(0, 0, 0, 0)).toISOString());
-
-          const canAttachPhoto = (photosToday ?? 0) === 0;
-          const shouldAttachPhoto = canAttachPhoto && (
-            reason.type === "slice_of_life" ||
-            (photoReasonTypes.includes(reason.type) && Math.random() < 0.3)
-          );
+          // Every proactive social message ships with a photo. The
+          // proactive daily cap (DAILY_PLAN budget × engagement tier)
+          // already bounds total volume, so we don't double-cap here.
+          const shouldAttachPhoto = true;
 
           const photoInstruction = shouldAttachPhoto
             ? `\n\nPHOTO: You want to share a visual moment. After your message, add ONE photo tag:
@@ -1109,12 +1099,78 @@ Message:`;
 
         await _smLog("CONTENT_gen_result", { user: userId.slice(0, 8), length: contentMessage.length, preview: contentMessage.slice(0, 80) });
 
+        // ── Extract & generate photo (mirrors social-path block) ──
+        // Every content proactive ships with a photo: the message
+        // lands as a moment ("look at me, listening to this") rather
+        // than a bare list. Falls back to text-only if gen fails.
+        let contentPhotoMetadata: Record<string, unknown> | null = null;
+        try {
+          const { extractAnyPhotoTag, stripSelfieTag } = await import("../_shared/selfie_tags.ts");
+          const photoTag = extractAnyPhotoTag(contentMessage);
+          if (photoTag) {
+            contentMessage = stripSelfieTag(contentMessage);
+            await _smLog("CONTENT_photo_tag", { user: userId.slice(0, 8), photoType: photoTag.type, descPreview: photoTag.description.slice(0, 80) });
+
+            const { generateSceneImage, uploadGeneratedSelfie } = await import("../_shared/image_gen.ts");
+            const imageBytes = await generateSceneImage(
+              photoTag.description,
+              photoTag.type,
+              primaryCharId,
+            );
+            if (imageBytes) {
+              const uploadResult = await uploadGeneratedSelfie(
+                imageBytes,
+                userId,
+                primaryCharId,
+              );
+              if (uploadResult) {
+                contentPhotoMetadata = {
+                  type: "photo",
+                  photo_type: photoTag.type,
+                  image_url: uploadResult.signedUrl,
+                  storage_path: uploadResult.storagePath,
+                  reason: contentSignal.contentType,
+                  integration: contentSignal.integrationType,
+                  source: "sonnet",
+                  share_data: {
+                    character_id: primaryCharId,
+                    tagline: "sent me this today",
+                    cta: "Create your own AI friend",
+                    app_url: "https://persona.ai",
+                  },
+                  watermark: (profile.subscription_tier ?? "free") === "free",
+                };
+                await _smLog("CONTENT_photo_ok", { user: userId.slice(0, 8), photoType: photoTag.type });
+
+                supabase.from("photo_generation_log").insert({
+                  user_id: userId,
+                  character_id: primaryCharId,
+                  photo_type: photoTag.type,
+                  trigger: "proactive_content",
+                  tier: profile.subscription_tier ?? "free",
+                  quota_remaining: null,
+                  conversation_id: contentConv.id,
+                }).then(() => {}).catch(() => {});
+              } else {
+                await _smLog("CONTENT_photo_upload_fail", { user: userId.slice(0, 8) });
+              }
+            } else {
+              await _smLog("CONTENT_photo_gen_fail", { user: userId.slice(0, 8) });
+            }
+          } else {
+            await _smLog("CONTENT_photo_no_tag", { user: userId.slice(0, 8) });
+          }
+        } catch (photoErr) {
+          await _smLog("CONTENT_photo_err", { user: userId.slice(0, 8), err: String(photoErr).slice(0, 200) });
+          // Non-critical — message ships text-only.
+        }
+
         // Insert message
         await supabase.from("messages").insert({
           conversation_id: contentConv.id,
           role: "assistant",
           content: contentMessage,
-          metadata: {
+          metadata: contentPhotoMetadata ?? {
             type: "content",
             reason: contentSignal.contentType,
             integration: contentSignal.integrationType,
