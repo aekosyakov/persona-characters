@@ -12,6 +12,7 @@ import {
   extractCityTag,
   collapseNewlinesForBubbles,
 } from "./chat_helpers.ts";
+import { buildConversationMeta } from "./chat_exchange.ts";
 
 /**
  * Poll the placeholder messages row created by processPhotoTags until
@@ -1223,16 +1224,18 @@ async function postProcess(
   }
 
   // --- Update conversation metadata ---
-  const now = new Date();
+  // Preview rule (assistant-text-wins, "[Photo]" when empty + image gen,
+  // 100-char cap) is built by buildConversationMeta in chat_exchange.ts —
+  // see chat_exchange.test.ts for the pinned cases.
+  const conversationMeta = buildConversationMeta({
+    assistantMessage: fullAssistantMessage,
+    imageGenerating,
+    newMessageCount,
+    now: new Date(),
+  });
   await supabase
     .from("conversations")
-    .update({
-      last_message_preview: fullAssistantMessage.trim().length > 0
-        ? fullAssistantMessage.slice(0, 100)
-        : imageGenerating ? "[Photo]" : fullAssistantMessage.slice(0, 100),
-      last_message_at: now.toISOString(),
-      message_count: newMessageCount,
-    })
+    .update(conversationMeta)
     .eq("id", conversationId);
 
   // --- XP, progression, memory, streaks (delegated to xp_engine) ---
