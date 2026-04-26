@@ -22,6 +22,11 @@ export interface YouTubeContext {
   subscriptionAvatars: { name: string; avatarUrl: string }[];
   totalSubscriptions: number;
   interestProfile: string;
+  /** Set when the user's google_tokens row is technically active but Google
+   *  rejects YouTube API calls with ACCESS_TOKEN_SCOPE_INSUFFICIENT. The
+   *  client uses this to surface a "Reconnect YouTube" CTA in the popup
+   *  instead of silently showing 0 subs / 0 likes. */
+  error?: "needs_reauth";
 }
 
 // ────────────────────────────────────────────
@@ -128,12 +133,52 @@ export async function getYouTubeContext(
     }
 
     // 4. Fetch subscriptions (paginated, max 200)
-    const subs = await fetchAllSubscriptions(accessToken, _log);
+    const subsResult = await fetchAllSubscriptions(accessToken, _log);
+    const subs = subsResult.items;
 
     // 5. Fetch recently liked videos (last 50)
-    const liked = await fetchLikedVideos(accessToken, 50, _log);
+    const likedResult = await fetchLikedVideos(accessToken, 50, _log);
+    const liked = likedResult.items;
 
-    await _log("api_results", { subsCount: subs.length, likedCount: liked.length });
+    await _log("api_results", {
+      subsCount: subs.length,
+      likedCount: liked.length,
+      subsScopeFail: subsResult.scopeInsufficient,
+      likedScopeFail: likedResult.scopeInsufficient,
+    });
+
+    // Detect the canonical "tokens look fine but Google rejects every YouTube
+    // endpoint with ACCESS_TOKEN_SCOPE_INSUFFICIENT" failure mode. Happens
+    // when the refresh_token was issued under an older OAuth consent that
+    // didn't include youtube.readonly, even though our `scopes` column says
+    // it does. Mark the token inactive and persist a structured error in the
+    // cache so the client can show a "Reconnect YouTube" CTA instead of a
+    // misleading "0 subs / 0 likes" dashboard.
+    if (subsResult.scopeInsufficient || likedResult.scopeInsufficient) {
+      await _log("NEEDS_REAUTH", { tokenId: tokenData.id });
+      await supabase
+        .from("google_tokens")
+        .update({ is_active: false })
+        .eq("id", tokenData.id);
+      const errCtx: YouTubeContext = {
+        topCategories: [],
+        recentLiked: [],
+        subscriptionHighlights: [],
+        subscriptionAvatars: [],
+        totalSubscriptions: 0,
+        interestProfile: "",
+        error: "needs_reauth",
+      };
+      await supabase.from("youtube_context_cache").upsert(
+        {
+          user_id: userId,
+          context_json: errCtx,
+          fetched_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id" },
+      );
+      return errCtx;
+    }
 
     // Don't cache empty results (likely API error like 403 "API not enabled")
     if (subs.length === 0 && liked.length === 0) {
@@ -225,7 +270,21 @@ async function refreshYouTubeToken(
       return null;
     }
 
-    await _log("refresh_success", { expiresIn: data.expires_in, hasNewRefreshToken: !!data.refresh_token });
+    // Google echoes back the actual effective scopes for this refresh token in
+    // the `scope` field (space-delimited). Persisting it overwrites any stale
+    // scope list our DB picked up at the original OAuth callback — that
+    // mismatch was the root cause of the 'token says it has youtube.readonly
+    // but Google 403s every YouTube endpoint' bug seen for users who consented
+    // before we added all integrations to the OAuth screen.
+    const actualScopes = typeof data.scope === "string"
+      ? data.scope.split(/\s+/).filter((s: string) => s.length > 0)
+      : null;
+
+    await _log("refresh_success", {
+      expiresIn: data.expires_in,
+      hasNewRefreshToken: !!data.refresh_token,
+      actualScopes,
+    });
 
     const updateFields: Record<string, unknown> = {
       access_token: data.access_token,
@@ -236,6 +295,9 @@ async function refreshYouTubeToken(
     };
     if (data.refresh_token) {
       updateFields.refresh_token = data.refresh_token;
+    }
+    if (actualScopes) {
+      updateFields.scopes = actualScopes;
     }
 
     await supabase
@@ -266,13 +328,23 @@ interface YouTubeItem {
   };
 }
 
+/** True when the response body matches Google's structured insufficient-scope
+ *  error shape. Distinguishes "user revoked / never granted youtube.readonly"
+ *  from generic 403s (quota, region block) so the caller can prompt reauth. */
+function isScopeInsufficient(status: number, body: string): boolean {
+  if (status !== 403) return false;
+  return body.includes("ACCESS_TOKEN_SCOPE_INSUFFICIENT")
+    || body.includes("insufficientPermissions");
+}
+
 async function fetchAllSubscriptions(
   accessToken: string,
   _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
-): Promise<YouTubeItem[]> {
+): Promise<{ items: YouTubeItem[]; scopeInsufficient: boolean }> {
   const allSubs: YouTubeItem[] = [];
   let pageToken = "";
   let pageNum = 0;
+  let scopeInsufficient = false;
 
   do {
     pageNum++;
@@ -290,6 +362,7 @@ async function fetchAllSubscriptions(
       const errBody = await res.text();
       await _log("subs_api_error", { status: res.status, body: errBody.slice(0, 500), page: pageNum });
       console.error(`[youtube_context] Subs fetch error: ${res.status} ${errBody}`);
+      if (isScopeInsufficient(res.status, errBody)) scopeInsufficient = true;
       break;
     }
 
@@ -299,15 +372,15 @@ async function fetchAllSubscriptions(
     pageToken = data.nextPageToken ?? "";
   } while (pageToken && allSubs.length < 200);
 
-  await _log("subs_fetched", { totalSubs: allSubs.length, pages: pageNum });
-  return allSubs;
+  await _log("subs_fetched", { totalSubs: allSubs.length, pages: pageNum, scopeInsufficient });
+  return { items: allSubs, scopeInsufficient };
 }
 
 async function fetchLikedVideos(
   accessToken: string,
   limit: number,
   _log: (message: string, data?: Record<string, unknown>) => Promise<void>,
-): Promise<YouTubeItem[]> {
+): Promise<{ items: YouTubeItem[]; scopeInsufficient: boolean }> {
   const url =
     "https://www.googleapis.com/youtube/v3/videos" +
     `?part=snippet&myRating=like&maxResults=${limit}` +
@@ -321,13 +394,13 @@ async function fetchLikedVideos(
     const errBody = await res.text();
     await _log("liked_api_error", { status: res.status, body: errBody.slice(0, 500) });
     console.error(`[youtube_context] Liked fetch error: ${res.status} ${errBody}`);
-    return [];
+    return { items: [], scopeInsufficient: isScopeInsufficient(res.status, errBody) };
   }
 
   const data = await res.json();
   await _log("liked_fetched", { count: (data.items ?? []).length });
   console.log(`[youtube_context] Liked videos: ${(data.items ?? []).length} items, totalResults=${data.pageInfo?.totalResults}`);
-  return data.items ?? [];
+  return { items: data.items ?? [], scopeInsufficient: false };
 }
 
 // ────────────────────────────────────────────
@@ -416,6 +489,13 @@ function buildInterestSummary(
 // ────────────────────────────────────────────
 
 export function formatYouTubeForPrompt(ctx: YouTubeContext): string {
+  // Don't feed Claude an "empty youtube" picture when the real story is "we
+  // can't read this user's data". Otherwise the character mocks the user for
+  // having no subs when actually they need to reconnect.
+  if (ctx.error === "needs_reauth") {
+    return "";
+  }
+
   const lines: string[] = [];
 
   if (ctx.topCategories.length > 0) {
