@@ -142,7 +142,7 @@ export interface SystemPromptInput {
   // Photo system
   imageQuotaRemaining: number;
   suppressSelfie: boolean;
-  photoRequest: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string } | null;
+  photoRequest: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string; _resolvedOutfit?: string } | null;
   currentMessageCount: number;
   /** Pre-resolved outfit hint (either "keep same outfit" or "TODAY'S SCENE: ...") */
   outfitHint: string;
@@ -387,7 +387,12 @@ RULES:
 
       // Universal photo caption prompt — works for selfie, outfit, location, spicy
       const isLocationPhoto = pr.category === "place";
-      const sceneContext = isSpicy ? "" : `The photo shows: "${menuSceneHint}". `;
+      // Splice in the outfit so caption matches the actual generated image.
+      // Without this, Claude invents an outfit that contradicts the picture.
+      const sceneDesc = pr._resolvedOutfit && !isLocationPhoto
+        ? `${menuSceneHint}, ${pr._resolvedOutfit}`
+        : menuSceneHint;
+      const sceneContext = isSpicy ? "" : `The photo shows: "${sceneDesc}". `;
 
       systemPrompt += `\n\n## Photo request
 

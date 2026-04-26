@@ -131,7 +131,7 @@ export interface ChatCoreRequest {
   /** Hidden context from integration popups (e.g. music taste data for "suggest playlist" button) */
   integrationContext?: { type: string; data: string };
   /** Photo menu request — forces photo generation with scene_hint */
-  photoRequest?: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string };
+  photoRequest?: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string; _resolvedOutfit?: string };
   /** Pickup mode — messages already saved by client, skip insert & batch wait, just combine and respond */
   pickup?: boolean;
 }
@@ -243,7 +243,7 @@ interface PreparedChat {
   connectedIntegrations: Set<string>;
   userCity: string | null;
   cityAsked: boolean;
-  photoRequest?: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string };
+  photoRequest?: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string; _resolvedOutfit?: string };
   // Two-pass restyle — style examples + character's base voice examples for blending
   styleRestyle?: {
     styleName: string;
@@ -676,6 +676,25 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     } catch { /* use original */ }
   }
 
+  // Resolve outfit ONCE here so the image generator and the caption see the
+  // same outfit. Without this, the image gets a random outfit (e.g. green
+  // blazer + orange dress) while Claude is told only the scene_hint and ends
+  // up making up a different outfit in the caption (e.g. "black jeans, white
+  // shirt"). Skip for `place` (no person) and `more` (subcategory not yet
+  // resolved at this point — handled later in the request block).
+  if (
+    req.photoRequest
+    && !req.photoRequest._resolvedOutfit
+    && req.photoRequest.category !== "place"
+    && req.photoRequest.subcategory !== "more"
+  ) {
+    try {
+      const { pickOutfit } = await import("./outfit_pools.ts");
+      const charGender = (character.gender as string || "female").toLowerCase();
+      req.photoRequest._resolvedOutfit = pickOutfit(req.photoRequest.subcategory, charGender);
+    } catch { /* non-fatal — caption falls back to scene-only */ }
+  }
+
   // Debug log for style override
   const howYouTalk = stylePromptText || fragments.communication_block || "";
   try { await supabase.from("debug_log").insert({ tag: "HOW_YOU_TALK", message: stylePromptText ? "OVERRIDE" : "DEFAULT", data: { text: howYouTalk.slice(0, 200) } }); } catch { /* */ }
@@ -1030,7 +1049,11 @@ async function postProcess(
     const rawSuggestions = sugBlock
       .split("\n")
       .map((s: string) => s.replace(/^\d+[\.\)]\s*/, "").replace(/^\[(text|photo|music)\]\s*/i, "").trim())
-      .filter((s: string) => s.length > 0 && s.length <= 80)
+      // Drop fragments shorter than 4 chars — when pass-1 hits max_tokens
+      // it cuts off mid-suggestion, leaving stubs like "я т" that surface
+      // as standalone client chips. ≥4 keeps legit terse replies (e.g. "да",
+      // "не-а", "ого!") while filtering truncation artifacts.
+      .filter((s: string) => s.length >= 4 && s.length <= 80)
       .slice(0, 6);
 
     // Dedup: remove Claude suggestions that overlap with our action types
@@ -1332,6 +1355,26 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
     .map((b: { text: string }) => b.text)
     .join("") ?? "";
   const tokensUsed = responseBody.usage?.output_tokens ?? 0;
+  const stopReason = responseBody.stop_reason as string | undefined;
+
+  // Log truncation explicitly so we never have to guess again whether a
+  // dangling "я т" suggestion was Anthropic hitting max_tokens or a
+  // server-side string slice. `stop_reason: "max_tokens"` is the only
+  // truth source.
+  try {
+    await prepared.supabase.from("debug_log").insert({
+      tag: "PASS1_DONE",
+      message: `stop=${stopReason ?? "?"} tokens=${tokensUsed} maxTokens=${prepared.maxTokens}`,
+      data: {
+        stop_reason: stopReason,
+        output_tokens: tokensUsed,
+        max_tokens: prepared.maxTokens,
+        full_text_length: fullText.length,
+        // FULL text — no slice — so future bugs can be re-traced from this row.
+        full_text: fullText,
+      },
+    });
+  } catch { /* logging never fails the handler */ }
 
   return postProcess(prepared, fullText, tokensUsed);
 }
@@ -1399,8 +1442,14 @@ export async function processChatStreaming(
 
       let outfitStr = "";
       if (!isScene) {
-        const { pickOutfit } = await import("./outfit_pools.ts");
-        outfitStr = ", " + pickOutfit(pr.subcategory, charGender);
+        // Prefer outfit resolved at scene-resolution time so caption + image
+        // see the same outfit. Fall back to a fresh pick for `more` requests
+        // whose subcategory was just resolved a few lines above.
+        if (!pr._resolvedOutfit) {
+          const { pickOutfit } = await import("./outfit_pools.ts");
+          pr._resolvedOutfit = pickOutfit(pr.subcategory, charGender);
+        }
+        outfitStr = ", " + pr._resolvedOutfit;
       }
 
       // Add communication style atmosphere to photo prompt
@@ -1467,6 +1516,23 @@ export async function processChatStreaming(
     .map((b: { text: string }) => b.text)
     .join("") ?? "";
   const spTokens = spBody.usage?.output_tokens ?? 0;
+  const spStopReason = spBody.stop_reason as string | undefined;
+
+  // Same truncation log as processChat — see comment there.
+  try {
+    await prepared.supabase.from("debug_log").insert({
+      tag: "PASS1_DONE",
+      message: `stop=${spStopReason ?? "?"} tokens=${spTokens} maxTokens=${prepared.maxTokens}`,
+      data: {
+        stop_reason: spStopReason,
+        output_tokens: spTokens,
+        max_tokens: prepared.maxTokens,
+        full_text_length: spText.length,
+        full_text: spText,
+        path: "streaming-photoRequest",
+      },
+    });
+  } catch { /* logging never fails the handler */ }
 
   // (Pre-start photo gen optimization removed — image gen now runs on its
   //  own edge-function worker via processPhotoTags, which fires generate-photo
