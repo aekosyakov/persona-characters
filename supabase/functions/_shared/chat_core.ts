@@ -71,6 +71,7 @@ export async function waitForPhotoRow(
   return null;
 }
 import { executeRestylePipeline, STYLE_PHOTO_VIBES } from "./restyle_pipeline.ts";
+import { buildInlineCard, type InlineCard } from "./inline_cards.ts";
 import { getDiscoverySuggestions, detectDiscoveryTap, type DiscoverySuggestion, type CtaCard } from "./discovery_suggestions.ts";
 import { buildSystemPrompt } from "./system_prompt_builder.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
@@ -200,6 +201,9 @@ export interface ChatCoreResponse {
   cityExtracted: string | null;
   /** Spoiler check prompt (show name + state for client quick-reply buttons) */
   spoilerCheck: { show: string; state: string } | null;
+  /** Structured card payload for integration replies (events/music/youtube/twitch/tv).
+   *  When set, the client renders a rich bubble under the assistant's text. */
+  inlineCard: InlineCard | null;
 }
 
 /** Error thrown for expected client errors (4xx). */
@@ -281,6 +285,9 @@ interface PreparedChat {
     userGender: string | null;   // user's grammatical gender, null if unknown
   } | null;
   userMessageAlreadySaved: boolean; // true if user message was saved during batching
+  /** Pre-built integration card. Built once during prepare so we don't refetch
+   *  the Ticketmaster/YouTube/etc API a second time during postProcess. */
+  inlineCard: InlineCard | null;
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -620,6 +627,12 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
   const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
   const userCtx = await buildUserContext(supabase, req.userId);
 
+  // Resolve a structured inline-card payload when the user tapped an
+  // integration action chip (events / music / youtube / etc). Built here so
+  // the same data fetch isn't repeated in postProcess. Failure is non-fatal —
+  // the chat reply still sends, just without a card.
+  const inlineCard = await buildInlineCard(supabase, req.userId, req.integrationContext);
+
   // Record now_playing to listening history on every chat message (fire-and-forget)
   // Client updates now_playing via direct upsert but doesn't send track_changed trigger,
   // so we record from integration data instead.
@@ -927,6 +940,7 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     photoRequest: req.photoRequest,
     styleRestyle: styleRestyleData,
     userMessageAlreadySaved,
+    inlineCard,
   };
 }
 
@@ -1208,12 +1222,20 @@ async function postProcess(
   // (photo placeholder is INSERTed inside processPhotoTags — generate-photo
   //  UPDATEs the same row when the image is ready)
   if (fullAssistantMessage.trim().length > 0) {
+    // Compose metadata from the existing trigger flag plus any structured
+    // inline-card the integration handler produced. Persisting it on the row
+    // means a chat reload still shows the rich bubble without re-fetching.
+    const baseMeta = trigger ? { type: "trigger", trigger } : null;
+    const inlineMeta = prepared.inlineCard ? { inline_card: prepared.inlineCard } : null;
+    const finalMeta = baseMeta || inlineMeta
+      ? { ...(baseMeta ?? {}), ...(inlineMeta ?? {}) }
+      : null;
     await supabase.from("messages").insert({
       conversation_id: conversationId,
       role: "assistant",
       content: fullAssistantMessage,
       tokens_used: tokensUsed,
-      metadata: trigger ? { type: "trigger", trigger } : null,
+      metadata: finalMeta,
       ...platformCol,
     });
   }
@@ -1299,6 +1321,7 @@ async function postProcess(
     ctaCard,
     cityExtracted,
     spoilerCheck,
+    inlineCard: prepared.inlineCard,
   };
 }
 

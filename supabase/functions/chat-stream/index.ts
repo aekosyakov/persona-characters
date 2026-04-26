@@ -207,6 +207,9 @@ Deno.serve(async (req: Request) => {
               city_extracted: result.cityExtracted ?? undefined,
               // Spoiler check prompt (show name + state for quick-reply buttons)
               spoiler_check: result.spoilerCheck ?? undefined,
+              // Structured card payload (events/music/youtube/twitch/tv) —
+              // attached when the user tapped an integration action chip.
+              inline_card: result.inlineCard ?? undefined,
             })}\n\n`
           ));
 
