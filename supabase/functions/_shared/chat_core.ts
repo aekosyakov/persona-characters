@@ -13,6 +13,11 @@ import {
   collapseNewlinesForBubbles,
 } from "./chat_helpers.ts";
 import { buildConversationMeta } from "./chat_exchange.ts";
+import {
+  callAnthropicNonStreaming,
+  refundDailySlotIfPaid,
+  AnthropicError,
+} from "./anthropic_chat.ts";
 
 /**
  * Poll the placeholder messages row created by processPhotoTags until
@@ -1318,63 +1323,46 @@ async function postProcess(
 export async function processChat(req: ChatCoreRequest): Promise<ChatCoreResponse> {
   const prepared = await prepareChat(req);
 
-  const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-      "anthropic-beta": "prompt-caching-2024-07-31",
-    },
-    body: JSON.stringify({
+  let result;
+  try {
+    result = await callAnthropicNonStreaming({ fetch }, {
+      apiKey: ANTHROPIC_API_KEY,
       model: prepared.model,
-      max_tokens: prepared.maxTokens,
-      system: [{ type: "text", text: prepared.systemPrompt, cache_control: { type: "ephemeral" } }],
+      maxTokens: prepared.maxTokens,
+      systemPrompt: prepared.systemPrompt,
       messages: addCacheBreakpoint(prepared.conversationHistory),
-      stream: false,
-    }),
-  });
-
-  if (!anthropicResponse.ok) {
-    const errBody = await anthropicResponse.text();
-    console.error("Anthropic API error:", errBody);
-    // Release the claimed daily message slot
-    await prepared.supabase.rpc("increment_daily_usage", {
-      p_user_id: req.userId,
-      p_messages: -1,
-      p_tokens: 0,
     });
-    throw new ChatCoreError(502, { error: "AI service error", details: errBody });
+  } catch (e) {
+    if (e instanceof AnthropicError) {
+      console.error("Anthropic API error:", e.body);
+      // Refund the daily message slot — but only for paid tiers. Free
+      // tier uses a lifetime counter and has no slot to refund. The old
+      // inline code refunded unconditionally; refundDailySlotIfPaid is
+      // pinned by anthropic_chat.test.ts.
+      await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
+      throw new ChatCoreError(502, { error: "AI service error", details: e.body });
+    }
+    throw e;
   }
 
-  const responseBody = await anthropicResponse.json();
-  const fullText = responseBody.content
-    ?.filter((b: { type: string }) => b.type === "text")
-    .map((b: { text: string }) => b.text)
-    .join("") ?? "";
-  const tokensUsed = responseBody.usage?.output_tokens ?? 0;
-  const stopReason = responseBody.stop_reason as string | undefined;
-
-  // Log truncation explicitly so we never have to guess again whether a
-  // dangling "я т" suggestion was Anthropic hitting max_tokens or a
-  // server-side string slice. `stop_reason: "max_tokens"` is the only
-  // truth source.
+  // Log stop_reason + full text so future "did Claude truncate?" questions
+  // are answerable from data, not theory. The slice() that bit us before is
+  // gone — we store full_text uncapped.
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `stop=${stopReason ?? "?"} tokens=${tokensUsed} maxTokens=${prepared.maxTokens}`,
+      message: `stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
       data: {
-        stop_reason: stopReason,
-        output_tokens: tokensUsed,
+        stop_reason: result.stopReason,
+        output_tokens: result.tokensUsed,
         max_tokens: prepared.maxTokens,
-        full_text_length: fullText.length,
-        // FULL text — no slice — so future bugs can be re-traced from this row.
-        full_text: fullText,
+        full_text_length: result.fullText.length,
+        full_text: result.fullText,
       },
     });
   } catch { /* logging never fails the handler */ }
 
-  return postProcess(prepared, fullText, tokensUsed);
+  return postProcess(prepared, result.fullText, result.tokensUsed);
 }
 
 // ---------------------------------------------------------------------------
@@ -1481,65 +1469,48 @@ export async function processChatStreaming(
     ) as ChatCoreStreamResult;
   }
 
-  // === SINGLE-PASS: no style — buffer response, strip tags, then deliver clean text ===
-  const spResponse = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-      "anthropic-beta": "prompt-caching-2024-07-31",
-    },
-    body: JSON.stringify({
+  // === SINGLE-PASS: no style — call Anthropic non-streaming, then deliver
+  // clean text. Both error handling and parsing routed through the
+  // anthropic_chat helpers (pinned by anthropic_chat.test.ts) so
+  // processChat and processChatStreaming can no longer drift apart.
+  let result;
+  try {
+    result = await callAnthropicNonStreaming({ fetch }, {
+      apiKey: ANTHROPIC_API_KEY,
       model: prepared.model,
-      max_tokens: prepared.maxTokens,
-      system: [{ type: "text", text: prepared.systemPrompt, cache_control: { type: "ephemeral" } }],
+      maxTokens: prepared.maxTokens,
+      systemPrompt: prepared.systemPrompt,
       messages: addCacheBreakpoint(prepared.conversationHistory),
-      stream: false,
-    }),
-  });
-
-  if (!spResponse.ok) {
-    const errBody = await spResponse.text();
-    console.error("Anthropic API error:", errBody);
-    if (prepared.tier !== "free") {
-      await prepared.supabase.rpc("increment_daily_usage", { p_user_id: req.userId, p_messages: -1, p_tokens: 0 });
+    });
+  } catch (e) {
+    if (e instanceof AnthropicError) {
+      console.error("Anthropic API error:", e.body);
+      await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
+      throw new ChatCoreError(502, { error: "AI service error", details: e.body });
     }
-    throw new ChatCoreError(502, { error: "AI service error", details: errBody });
+    throw e;
   }
 
-  const spBody = await spResponse.json();
-  const spText = spBody.content
-    ?.filter((b: { type: string }) => b.type === "text")
-    .map((b: { text: string }) => b.text)
-    .join("") ?? "";
-  const spTokens = spBody.usage?.output_tokens ?? 0;
-  const spStopReason = spBody.stop_reason as string | undefined;
-
-  // Same truncation log as processChat — see comment there.
+  // Truncation log — see processChat for the bug context.
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `stop=${spStopReason ?? "?"} tokens=${spTokens} maxTokens=${prepared.maxTokens}`,
+      message: `stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
       data: {
-        stop_reason: spStopReason,
-        output_tokens: spTokens,
+        stop_reason: result.stopReason,
+        output_tokens: result.tokensUsed,
         max_tokens: prepared.maxTokens,
-        full_text_length: spText.length,
-        full_text: spText,
+        full_text_length: result.fullText.length,
+        full_text: result.fullText,
         path: "streaming-photoRequest",
       },
     });
   } catch { /* logging never fails the handler */ }
 
-  // (Pre-start photo gen optimization removed — image gen now runs on its
-  //  own edge-function worker via processPhotoTags, which fires generate-photo
-  //  via fetch. We intentionally don't kick off any image gen here.)
-
   // Pass full text (with tags) to postProcess — it strips tags and fires
   // generate-photo if a photo tag is present.
   const emptyStream = new ReadableStream({ start(c) { c.close(); } });
-  const spPostProcess = postProcess(prepared, spText, spTokens, null, null, menuPhotoTag);
+  const spPostProcess = postProcess(prepared, result.fullText, result.tokensUsed, null, null, menuPhotoTag);
 
   return {
     conversationId: prepared.conversationId,
