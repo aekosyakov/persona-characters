@@ -3,6 +3,71 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { IMAGE_GEN } from "./config.ts";
+import { pickVisualVibe } from "./creation_taxonomy.ts";
+import { SELFIE_SCENES } from "./selfie_scenes.ts";
+
+// ──────────────────────────────────────────────────────────────
+// Variant variety helpers — make 3 avatars look stylistically
+// distinct instead of "the same character, same cafe, same vibe"
+// ──────────────────────────────────────────────────────────────
+
+/** Stable 32-bit hash from a string. djb2-like. */
+function _hashStr(s: string): number {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) {
+    h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
+
+/** Pick an item from `pool` deterministically by `seed`. */
+function _seededPick<T>(pool: readonly T[], seed: string): T {
+  if (pool.length === 0) throw new Error("empty pool");
+  return pool[_hashStr(seed) % pool.length];
+}
+
+/**
+ * Pick one of N scenes for a character, guaranteeing all N variants land
+ * in DIFFERENT sections of [SELFIE_SCENES]. The pool is grouped (home,
+ * café, outdoors, ...) — picking from spaced offsets means variant 0
+ * tends to be home/café, variant 1 outdoors, variant 2 nightlife/etc.
+ *
+ * `salt` shifts the base index — pass a fresh string (e.g. Date.now())
+ * on regeneration so "Try another look" produces different scenes
+ * instead of the same deterministic 3 the user already saw.
+ */
+function _pickAvatarScene(
+  characterId: string,
+  variantIndex: number,
+  salt?: string,
+): string {
+  const total = SELFIE_SCENES.length;
+  const seed = salt ? `${characterId}::scene::${salt}` : `${characterId}::scene`;
+  const base = _hashStr(seed) % total;
+  // Three variants spread across the pool (~33 scenes apart) so they don't
+  // visually clump on the same kind of location.
+  const offset = Math.floor((variantIndex * total) / 3);
+  return SELFIE_SCENES[(base + offset) % total];
+}
+
+/**
+ * Lighting/atmosphere hint per vibe. Avatars used to hardcode "warm
+ * appealing lighting" which fought against edgy/cityNight/dreamy vibes —
+ * the model split the difference and produced bland warm portraits regardless.
+ */
+const _VIBE_LIGHTING: Record<string, string> = {
+  soft: "soft warm lighting, gentle bokeh",
+  sharp: "crisp directional lighting, defined shadows",
+  cozy: "warm amber lighting, intimate ambient glow",
+  elegant: "refined sidelight, gallery lighting",
+  edgy: "high-contrast moody lighting, deep shadows, neon accents",
+  sporty: "bright daylight, high-energy clean light",
+  dreamy: "hazy ethereal light, soft-focus, milky bokeh",
+  goldenHour: "golden hour sunlight, warm rim light, lens flare",
+  cityNight: "neon urban lighting, blue-magenta cool tones, wet street reflections",
+  natural: "diffused outdoor daylight, no studio lighting",
+  artistic: "expressive colored lighting, painterly highlights",
+};
 
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY")!;
 const ATLAS_API_KEY = Deno.env.get("ATLAS_API_KEY") ?? "";
@@ -102,9 +167,15 @@ export interface UgcAvatarParams {
   visualStyle?: string;  // casual, polished, street, artistic, minimal, dramatic, cozy
   detail?: string;       // glasses, freckles, tattoo, curls, messy_hair, silver_rings, beauty_mark, buzz_cut
   preset?: string;       // personality preset (used for expression)
+  /** Salt mixed into scene + vibe seeds so "Try another look" produces a
+   *  different set instead of the same deterministic 3 derived from
+   *  characterId alone. Set to a fresh value (e.g. Date.now()) on each
+   *  regeneration call; leave undefined on the first generation. */
+  varietySalt?: string;
   modifiers?: string[];  // personality modifiers (used for expression)
   skinTone?: string;     // light, medium, tan, dark
   hairColor?: string;    // black, brown, blonde, red, auburn, platinum, pink, blue, purple, gray
+  hairstyle?: string;    // resolved server-side from short/medium/long, e.g. "short messy crop", "long ponytail"
 }
 
 // ---------------------------------------------------------------------------
@@ -137,7 +208,6 @@ const TRAIT_EXPRESSIONS: Record<string, string[]> = {
   shy: ['soft downward gaze', 'subtle blush on cheeks', 'hair partially covering face'],
   bold: ['confident direct gaze', 'strong posture', 'chin slightly up'],
   caring: ['warm gentle smile', 'soft eyes', 'open welcoming posture'],
-  chaotic: ['mischievous grin', 'asymmetric pose', 'wild energy in eyes'],
   romantic: ['dreamy half-lidded eyes', 'soft parted lips', 'warm intimate lighting'],
   funny: ['laughing expression', 'bright eyes', 'casual relaxed pose'],
   sarcastic: ['raised eyebrow', 'slight smirk', 'knowing look'],
@@ -279,14 +349,14 @@ const _PRESET_EXPRESSIONS: Record<string, string[]> = {
   intellectual: ["thoughtful contemplative expression", "slightly furrowed brow", "curious engaged gaze"],
   flirty: ["playful knowing smile", "confident alluring gaze", "subtle head tilt"],
   mysterious: ["enigmatic half-smile", "deep intense eyes looking slightly away", "mysterious aura"],
-  chaotic: ["mischievous wild grin", "bright energetic eyes", "dynamic unpredictable pose"],
   provocative: ["confident challenging gaze", "raised eyebrow smirk", "bold direct stare"],
-  chill: ["relaxed easy smile", "calm peaceful eyes", "laid-back comfortable pose"],
 };
 
-/** Check if params use v3 visual identity fields */
+/** Check if params use v3 visual identity fields.
+ *  Detects via ageVibe/preset since visualVibe is now auto-rolled per-variant
+ *  and may be absent from the incoming params. */
 function isV3AvatarParams(params: UgcAvatarParams): boolean {
-  return !!params.visualVibe;
+  return !!(params.visualVibe || params.ageVibe || params.preset);
 }
 
 /**
@@ -310,28 +380,61 @@ function buildV3AvatarPrompt(params: UgcAvatarParams, sceneIndex: number): strin
   const styleDirective = STYLE_DIRECTIVES[params.style] || STYLE_DIRECTIVES.pixar;
 
   // --- Visual identity descriptors ---
-  const vibeDesc = VIBE_DESCRIPTORS[params.visualVibe || "soft"] || VIBE_DESCRIPTORS.soft;
+  // Vibe is now auto-rolled per variant: each of the 3 avatars gets a different
+  // weighted-random vibe so the user sees stylistically distinct interpretations
+  // of the same character. Explicit params.visualVibe still wins (e.g. legacy
+  // callers that want a fixed look). On regen, varietySalt mixes into the
+  // seed so a fresh set of vibes comes out.
+  const vibeSeed = params.varietySalt
+      ? `${params.characterId}::${params.varietySalt}`
+      : params.characterId;
+  const rolledVibe = params.visualVibe ||
+    pickVisualVibe(params.preset ?? null, vibeSeed, sceneIndex);
+  const vibeDesc = VIBE_DESCRIPTORS[rolledVibe] || VIBE_DESCRIPTORS.soft;
   const ageDesc = AGE_VIBE_DESCRIPTORS[params.ageVibe || "mid20s"] || AGE_VIBE_DESCRIPTORS.mid20s;
   const detailDesc = params.detail ? DETAIL_DESCRIPTORS[params.detail] || "" : "";
 
-  // --- Skin tone + hair color (new v3 fields) ---
+  // --- Skin tone + hair color + hairstyle (new v3 fields) ---
   const skinDesc = params.skinTone ? `${params.skinTone} skin tone` : "";
-  const hairDesc = params.hairColor ? `${params.hairColor} hair` : "";
+  // If hairstyle is set, prefer "<color> <style>" — gives Gemini concrete shape
+  // so all 3 variants render the SAME hair (no more young-hippie vs slick-buzz mismatch).
+  const hairDesc = params.hairstyle
+    ? (params.hairColor ? `${params.hairColor} ${params.hairstyle}` : params.hairstyle)
+    : (params.hairColor ? `${params.hairColor} hair` : "");
 
-  // --- Random outfit + pose (like selfie system) ---
-  const outfitPose = pickOutfit("selfie_default", params.gender);
+  // --- Outfit + pose: deterministic per variant so 3 parallel workers don't
+  //     all roll the same look. Previous code passed "selfie_default" — a
+  //     non-existent COMBOS key — which silently fell into a 4-item generic
+  //     FALLBACK and then used Math.random, contradicting the "deterministic"
+  //     comment that was sitting right above it. Now we pick a real
+  //     subcategory id seeded by characterId+sceneIndex(+salt), then call
+  //     pickOutfit with a seed so the pick within that pool is stable too.
+  const outfitSubIds = [
+    "selfie_walk", "selfie_cafe", "selfie_golden_hour", "selfie_cozy_home",
+    "selfie_mirror", "selfie_night_out", "outfit_today", "outfit_streetwear",
+    "outfit_cozy", "outfit_date_night",
+  ];
+  const outfitSeed = params.varietySalt
+    ? `${params.characterId}::outfit::${params.varietySalt}::${sceneIndex}`
+    : `${params.characterId}::outfit::${sceneIndex}`;
+  const outfitSubId = outfitSubIds[_hashStr(outfitSeed) % outfitSubIds.length];
+  const outfitPose = pickOutfit(outfitSubId, params.gender, outfitSeed);
 
-  // --- Scene from interests (random per variant) ---
+  // --- Scene: pick from the broad SELFIE_SCENES pool (100+) seeded by
+  //     characterId+variantIndex so the 3 variants land in DIFFERENT
+  //     sections of the pool (home / café / outdoors / nightlife / etc).
+  //     The previous SCENE_POOLS-by-interest had only ~4 scenes and ALL
+  //     three workers could roll the same one. varietySalt shifts the
+  //     base on regeneration so a fresh trio of scenes comes out.
   // deno-lint-ignore no-explicit-any
   const interestIds = (params.structuredInterests ?? []).map((i: any) =>
     typeof i === "string" ? i : (i.category_id ?? i.id ?? "")
   );
-  let scene = "cozy coffee shop, warm natural lighting";
-  const topCat = interestIds[0];
-  if (topCat) {
-    const pool = SCENE_POOLS[topCat] ?? SCENE_POOLS._default;
-    scene = pool[Math.floor(Math.random() * pool.length)];
-  }
+  const scene = _pickAvatarScene(
+    params.characterId,
+    sceneIndex,
+    params.varietySalt,
+  );
 
   // --- Accent color hint ---
   const ACCENT_NAMES: Record<string, string> = {
@@ -356,13 +459,16 @@ function buildV3AvatarPrompt(params: UgcAvatarParams, sceneIndex: number): strin
 
   console.log(`[v3-avatar] variant=${sceneIndex}:`, JSON.stringify({
     characterId: params.characterId,
-    visualVibe: params.visualVibe,
+    visualVibe: rolledVibe,
+    visualVibeFromInput: params.visualVibe || "(rolled)",
     ageVibe: params.ageVibe,
     detail: params.detail,
     preset: params.preset,
-    scene,
+    scene: scene.slice(0, 80),
     outfit: outfitPose.slice(0, 80),
     accent: accentName,
+    lighting: _VIBE_LIGHTING[rolledVibe] ?? "(default)",
+    salt: params.varietySalt ?? "(none)",
   }));
 
   // --- Assemble prompt ---
@@ -371,13 +477,18 @@ function buildV3AvatarPrompt(params: UgcAvatarParams, sceneIndex: number): strin
 
   const genderLabel = params.gender === "nonBinary" ? "androgynous" : params.gender;
 
+  // Lighting now follows the rolled vibe instead of always being "warm
+  // appealing" — that hardcoded line was overriding edgy/cityNight/dreamy
+  // and producing the same warm cafe glow on every variant.
+  const lighting = _VIBE_LIGHTING[rolledVibe] ?? "natural appealing lighting";
+
   return [
     `A ${genderLabel} character with ${vibeDesc}. ${ageDesc}.${physicalStr}`,
     `${outfitPose}. In ${scene}.`,
     detailDesc ? `${detailDesc}.` : "",
     interestModStr ? interestModStr + "." : "",
     colorHint,
-    `${styleDirective}, upper body focus, soft bokeh background, warm appealing lighting.`,
+    `${styleDirective}, upper body focus, soft bokeh background, ${lighting}.`,
     `Clean flawless skin, no scars, no blemishes.`,
     `Correct anatomy: exactly 2 arms, 2 hands with 5 fingers each.`,
     `NOT a grid, NOT multiple panels, single character only, 3:4 portrait.`,

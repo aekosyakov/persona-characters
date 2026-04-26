@@ -369,7 +369,7 @@ function computeMusicAngles(rawData: unknown): Angle[] {
       angles.push({
         type: "whiplash",
         detail: `${tracks[i].track_title} (${a1}) followed by ${tracks[i + 1].track_title} (${a2}) — back to back`,
-        trait: "chaotic",
+        trait: "provocative",
       });
       break;
     }
@@ -439,7 +439,7 @@ function computeMusicAngles(rawData: unknown): Angle[] {
     angles.push({
       type: "vibe_cluster",
       detail: `Chill/electronic cluster: ${names.join(", ")}`,
-      trait: "chill",
+      trait: "supportive",
     });
   }
 
@@ -505,7 +505,7 @@ function computeYoutubeAngles(rawData: unknown): Angle[] {
     angles.push({
       type: "language",
       detail: `${russian.length} Russian channels among ${total} total: ${russian.slice(0, 3).join(", ")}`,
-      trait: "chaotic",
+      trait: "provocative",
     });
   }
 
@@ -514,7 +514,7 @@ function computeYoutubeAngles(rawData: unknown): Angle[] {
     angles.push({
       type: "volume",
       detail: `${total} subscriptions total`,
-      trait: "chill",
+      trait: "supportive",
     });
   }
 
@@ -632,8 +632,7 @@ function getVoiceSchema(type: string): string {
     case "youtube":
       return `
 "worlds": [{"label": "category", "count": number, "pct": number, "color": "hex"}] — 4-5 thematic worlds. pct sums to 100. Colors: tech=#FF0000, history=#E8A838, music=#E84393, russian=#8B5CF6, other=rgba(255,255,255,0.15).
-"language_split": {"primary": "lang", "primary_pct": N, "secondary": "lang", "secondary_pct": N} — estimated from channel names.
-"recommendations": [{"name": "channel", "why": "3-5 words"}] — 5-8 channels. MINIMUM 5. Mix of popular and niche.`;
+"recommendations": [{"name": "channel", "why": "3-5 words"}] — exactly 4 channels. Mix of popular and niche.`;
 
     case "tv_shows":
       return `
@@ -686,11 +685,9 @@ function buildPrompt(opts: {
     supportive: "Focus on EMOTIONS and MOOD. What were they feeling? Pick a late-night track, a sad song, a repeat. Ask how they were doing. Example: 'moby everloving в час ночи — всё хорошо?'",
     intellectual: "Focus on PATTERNS and NUMBERS. Counts, streaks, time gaps, skip rates. Example: '16 треков за 30 минут — skip-марафон или целый плейлист?'",
     mysterious: "Focus on ONE specific deep-cut track/channel nobody would notice. Example: 'NTO — in the mood for noune. откуда ты его вообще знаешь?'",
-    chaotic: "Focus on the WEIRDEST juxtaposition or time. Example: 'vivaldi в час ночи, limp bizkit в полвторого — что за ночь была?'",
-    provocative: "Focus on CALLING THEM OUT on something specific. Example: 'so what в 10 утра — ты не спал или это будильник такой?'",
-    chill: "Focus on VIBE and ATMOSPHERE. Group by mood, not genre. Example: 'boogie belgique, thylacine, NTO — вечерний дрейф, красиво'",
+    provocative: "Focus on CALLING THEM OUT on something specific or the WEIRDEST juxtaposition. Example: 'vivaldi в час ночи, limp bizkit в полвторого — что за ночь была?'",
   };
-  const styleGuide = traitToFocus[coreTrait] ?? traitToFocus["chill"];
+  const styleGuide = traitToFocus[coreTrait] ?? traitToFocus["supportive"];
 
   // Check if systemPrompt starts with a style override (prepended by caller)
   const hasStyleOverride = (systemPrompt ?? "").startsWith("STYLE:");
@@ -705,7 +702,7 @@ function buildPrompt(opts: {
   const relCtx = `Relationship level: ${level}/100. Mode: ${mode}.\n${level > 30 ? "You know this person well. Be direct and personal." : "You're still getting to know them. Be curious, not presumptuous."}`;
 
   const prevCtx = previousInsights
-    ? `Your previous insights (DO NOT repeat):\n${JSON.stringify((previousInsights as Record<string, unknown>).cards ?? [], null, 2).slice(0, 500)}\n${version > 1 ? `This is version ${version}. Reference previous: "я уже замечала...", "помнишь, я говорила про..."` : ""}`
+    ? `Your previous insights (DO NOT repeat):\n${JSON.stringify((previousInsights as Record<string, unknown>).take ?? "", null, 2).slice(0, 300)}\n${version > 1 ? `This is version ${version}. Reference previous: "я уже замечала...", "помнишь, я говорила про..."` : ""}`
     : "This is your FIRST time seeing their data. Be curious and exploratory.";
 
   const feedbackCtx = feedback.length > 0
@@ -775,7 +772,6 @@ Zoom into ONE specific thing. A track, a channel, a show, a number, a pattern. N
 
 {
   "take": "1 sentence. casual, punchy, in character. USE THE STYLE ABOVE.",
-  "cards": [{"emoji": "one emoji", "title": "2-4 words", "body": "2 lines separated by \\n, max 25 words each"}],
   "whisper": "1 sentence. ends with ?",
   "stats": [{"value": "number or 1 word", "label": "max 2 words"}],
   "chat_hook": {"question": "provocative question about the data", "options": ["opt1", "opt2", "opt3"]},
@@ -784,7 +780,6 @@ Zoom into ONE specific thing. A track, a channel, a show, a number, a pattern. N
 ${getVoiceSchema(integrationType)}
 
 HARD LIMITS:
-- Exactly 2 cards. Card body: 2 lines, max 25 words each.
 - Stats: exactly 3. Label max 2 words.
 - chat_hook: ONLY "question" and "options" keys.
 - cta_text: ROOT-LEVEL, not inside chat_hook. Max 6 words.
@@ -818,8 +813,11 @@ Deno.serve(async (req: Request) => {
     }
 
     // ── 3. Fetch raw data (always — needed for data layer) ──
+    const t0 = Date.now();
     const rawData = await getIntegrationData(supabase, user_id, integration_type);
+    const t1 = Date.now();
     const dataLayer = buildDataLayer(rawData, integration_type);
+    console.log(`[INSIGHTS_TIMING] data_fetch=${t1 - t0}ms type=${integration_type}`);
 
     if (!rawData || (Array.isArray(rawData) && rawData.length === 0)) {
       return json({ error: "No data for this integration" }, 404);
@@ -864,7 +862,7 @@ Deno.serve(async (req: Request) => {
       .eq("character_id", character_id)
       .maybeSingle();
 
-    // ── 4b. Load communication style override ──
+    // ── 4b. Load communication style override (with examples) ──
     let styleOverride = "";
     try {
       const { data: userStyle } = await supabase
@@ -876,11 +874,20 @@ Deno.serve(async (req: Request) => {
       if (userStyle?.style_id) {
         const { data: style } = await supabase
           .from("communication_styles")
-          .select("prompt_text")
+          .select("name, description, prompt_text, examples")
           .eq("id", userStyle.style_id)
           .eq("is_active", true)
           .maybeSingle();
-        if (style?.prompt_text) styleOverride = "\n\n" + style.prompt_text;
+        if (style) {
+          const examples = style.examples as Record<string, string[]> | null;
+          const pool = examples?.["en"] ?? [];
+          const sampled = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+          if (sampled.length > 0) {
+            styleOverride = `\n\nCOMMUNICATION STYLE: ${style.name} — ${style.description}. Write ALL text in this style:\n${sampled.map((e: string) => `- "${e}"`).join("\n")}`;
+          } else if (style.prompt_text) {
+            styleOverride = "\n\n" + style.prompt_text;
+          }
+        }
       }
     } catch { /* ignore */ }
 
@@ -930,11 +937,13 @@ Deno.serve(async (req: Request) => {
       .join("\n");
 
     // ── 8. Compute angles and pick one for this character's trait ──
-    const coreTrait = ((character.ugc_params as Record<string, unknown>)?.core_trait as string) ?? "chill";
+    const coreTrait = ((character.ugc_params as Record<string, unknown>)?.core_trait as string) ?? "supportive";
     const allAngles = computeAngles(rawData, integration_type);
     const myAngle = allAngles.find((a) => a.trait === coreTrait) ?? allAngles[0] ?? null;
 
     // ── 9. Call Claude for voice layer ──
+    const t2 = Date.now();
+    console.log(`[INSIGHTS_TIMING] db_queries=${t2 - t1}ms`);
     const prompt = buildPrompt({
       rawData,
       characterName: character.name,
@@ -959,8 +968,8 @@ Deno.serve(async (req: Request) => {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 1200,
+        model: "claude-haiku-4-5-20251001",
+        max_tokens: 750,
         messages: [{ role: "user", content: prompt }],
       }),
     });
@@ -972,6 +981,8 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Generation failed" }, 500);
     }
 
+    const t3 = Date.now();
+    console.log(`[INSIGHTS_TIMING] claude=${t3 - t2}ms model=sonnet`);
     const claudeResult = await claudeRes.json();
     const responseText = claudeResult.content?.[0]?.text ?? "";
 
@@ -985,14 +996,17 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Parse error" }, 500);
     }
 
-    if (!voice.take || !voice.cards || !voice.whisper || !voice.stats) {
+    if (!voice.take || !voice.whisper || !voice.stats) {
       console.error("Invalid structure:", JSON.stringify(voice).slice(0, 300));
       if (cached?.insights_json) return json({ data: dataLayer, voice: cached.insights_json });
       return json({ error: "Invalid structure" }, 500);
     }
 
     // ── 9b. Resolve recommendation avatars (best-effort) ──
+    const t4 = Date.now();
     await resolveRecommendationAvatars(voice, integration_type, supabase, user_id);
+    const t5 = Date.now();
+    console.log(`[INSIGHTS_TIMING] avatars=${t5 - t4}ms`);
 
     // ── 10. Cache voice ──
     const newVersion = (cached?.version ?? 0) + 1;
@@ -1011,6 +1025,18 @@ Deno.serve(async (req: Request) => {
       }, {
         onConflict: "user_id,character_id,integration_type",
       });
+
+    const t6 = Date.now();
+    console.log(`[INSIGHTS_TIMING] TOTAL=${t6 - t0}ms (data=${t1 - t0} db=${t2 - t1} claude=${t3 - t2} avatars=${t5 - t4} save=${t6 - t5})`);
+
+    // Also log to debug_log for easy querying
+    try {
+      await supabase.from("debug_log").insert({
+        tag: "INSIGHTS_TIMING",
+        message: `${integration_type} total=${t6 - t0}ms`,
+        data: { type: integration_type, data_fetch: t1 - t0, db_queries: t2 - t1, claude: t3 - t2, avatars: t5 - t4, save: t6 - t5, total: t6 - t0 },
+      });
+    } catch { /* */ }
 
     return json({ data: dataLayer, voice });
   } catch (err) {

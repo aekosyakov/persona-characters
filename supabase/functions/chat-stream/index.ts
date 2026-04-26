@@ -8,6 +8,7 @@ import {
   ChatCoreError,
   type ChatCoreStreamResult,
 } from "../_shared/chat_core.ts";
+import { createEdgeLogger } from "../_shared/edge_log.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -29,6 +30,7 @@ interface ChatRequest {
   suppress_selfie?: boolean;
   integration_context?: { type: string; data: string };
   photo_request?: { category: string; subcategory: string; scene_hint: string };
+  pickup?: boolean;
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -43,6 +45,9 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
+
+  const edgeLog = createEdgeLogger("chat-stream", req);
+  await edgeLog.entry();
 
   try {
     // --- 1. JWT verification ---
@@ -73,9 +78,10 @@ Deno.serve(async (req: Request) => {
       suppress_selfie: suppressSelfie,
       integration_context: integrationContext,
       photo_request: photoRequest,
+      pickup,
     } = (await req.json()) as ChatRequest;
 
-    if ((!content || content.trim().length === 0) && !imageUrl && !trigger) {
+    if ((!content || content.trim().length === 0) && !imageUrl && !trigger && !pickup) {
       return errorResponse(400, { error: "Message content or image is required" });
     }
 
@@ -98,6 +104,7 @@ Deno.serve(async (req: Request) => {
       suppressSelfie: suppressSelfie ?? false,
       integrationContext: integrationContext,
       photoRequest: photoRequest,
+      pickup: pickup ?? false,
     });
 
     // --- 4. Build SSE response stream ---
@@ -105,13 +112,25 @@ Deno.serve(async (req: Request) => {
 
     const sseStream = new ReadableStream({
       async start(controller) {
+        let closed = false;
+
+        /** Safe enqueue — no-op if controller already closed */
+        function send(data: Uint8Array) {
+          if (closed) return;
+          try { controller.enqueue(data); } catch { closed = true; }
+        }
+        /** Safe close */
+        function finish() {
+          if (closed) return;
+          closed = true;
+          try { controller.close(); } catch { /* already closed */ }
+        }
+
         try {
           // Send conversation_id as first event
-          controller.enqueue(
-            encoder.encode(
-              `data: ${JSON.stringify({ type: "conversation_id", conversation_id: streamResult.conversationId })}\n\n`
-            )
-          );
+          send(encoder.encode(
+            `data: ${JSON.stringify({ type: "conversation_id", conversation_id: streamResult.conversationId })}\n\n`
+          ));
 
           // Read the Anthropic stream and relay text deltas as SSE events
           const reader = streamResult.anthropicStream.getReader();
@@ -137,11 +156,9 @@ Deno.serve(async (req: Request) => {
                   event.type === "content_block_delta" &&
                   event.delta?.type === "text_delta"
                 ) {
-                  controller.enqueue(
-                    encoder.encode(
-                      `data: ${JSON.stringify({ type: "text", text: event.delta.text })}\n\n`
-                    )
-                  );
+                  send(encoder.encode(
+                    `data: ${JSON.stringify({ type: "text", text: event.delta.text })}\n\n`
+                  ));
                 }
               } catch {
                 // Skip unparseable lines
@@ -153,87 +170,59 @@ Deno.serve(async (req: Request) => {
           const result = await streamResult.postProcess;
 
           // Send done event with all metadata
-          controller.enqueue(
-            encoder.encode(
-              `data: ${JSON.stringify({
-                type: "done",
-                tokens_used: result.tokensUsed,
-                message_count: result.messageCount,
-                xp: result.xp,
-                level: result.level,
-                level_cap: result.levelCap,
-                new_level: result.newLevel,
-                milestone: result.milestone,
-                daily_count: result.dailyCount,
-                daily_limit: result.dailyLimit,
-                memory_count: result.memoryCount,
-                memory_cap: result.memoryCap,
-                memory_nudge: result.memoryNudge,
-                unlocked_features: result.unlockedFeatures.length > 0 ? result.unlockedFeatures : undefined,
-                streak_days: result.streakDays,
-                best_streak_days: result.bestStreakDays,
-                processed_text: result.processedText,
-                suggestions: result.suggestions.length > 0 ? result.suggestions : undefined,
-                // Image generation fields
-                image_generating: result.imageGenerating || undefined,
-                image_quota_remaining: result.imageQuotaRemaining,
-                image_quota_limit: result.imageQuotaLimit,
-                // Integration discovery suggestions (branded bubbles for unconnected services)
-                discovery_suggestions: result.discoverySuggestions.length > 0 ? result.discoverySuggestions : undefined,
-                // Inline CTA card for integration connection (after discovery bubble tap)
-                cta_card: result.ctaCard ?? undefined,
-                // City extracted from conversation (one-time, for client confirmation)
-                city_extracted: result.cityExtracted ?? undefined,
-                // Spoiler check prompt (show name + state for quick-reply buttons)
-                spoiler_check: result.spoilerCheck ?? undefined,
-              })}\n\n`
-            )
+          send(encoder.encode(
+            `data: ${JSON.stringify({
+              type: "done",
+              tokens_used: result.tokensUsed,
+              message_count: result.messageCount,
+              xp: result.xp,
+              level: result.level,
+              level_cap: result.levelCap,
+              new_level: result.newLevel,
+              milestone: result.milestone,
+              daily_count: result.dailyCount,
+              daily_limit: result.dailyLimit,
+              memory_count: result.memoryCount,
+              memory_cap: result.memoryCap,
+              memory_nudge: result.memoryNudge,
+              unlocked_features: result.unlockedFeatures.length > 0 ? result.unlockedFeatures : undefined,
+              streak_days: result.streakDays,
+              best_streak_days: result.bestStreakDays,
+              processed_text: result.processedText,
+              suggestions: result.suggestions.length > 0 ? result.suggestions : undefined,
+              // Image generation fields
+              image_generating: result.imageGenerating || undefined,
+              // ID of the placeholder messages row that will receive the
+              // image_url via UPDATE once generate-photo finishes. Client
+              // subscribes to messages via Realtime and swaps the bubble.
+              pending_message_id: result.pendingMessageId ?? undefined,
+              pending_generation_id: result.pendingGenerationId ?? undefined,
+              image_quota_remaining: result.imageQuotaRemaining,
+              image_quota_limit: result.imageQuotaLimit,
+              // Integration discovery suggestions (branded bubbles for unconnected services)
+              discovery_suggestions: result.discoverySuggestions.length > 0 ? result.discoverySuggestions : undefined,
+              // Inline CTA card for integration connection (after discovery bubble tap)
+              cta_card: result.ctaCard ?? undefined,
+              // City extracted from conversation (one-time, for client confirmation)
+              city_extracted: result.cityExtracted ?? undefined,
+              // Spoiler check prompt (show name + state for quick-reply buttons)
+              spoiler_check: result.spoilerCheck ?? undefined,
+            })}\n\n`
+          ));
+
+          // Photo generation is decoupled — generate-photo runs on its own
+          // worker and UPDATEs the placeholder messages row when done. Client
+          // is subscribed to messages via Realtime and swaps the bubble in
+          // place. We simply log + close the stream; no `await` here keeps
+          // this worker free for the next chat request.
+          console.log(
+            `[STREAM] imageGenerating=${result.imageGenerating}, ` +
+            `pendingMessageId=${result.pendingMessageId ?? "none"}`,
           );
 
-          // If image generation is pending, keep the stream open
-          console.log(`[STREAM] imageGenerating=${result.imageGenerating}, hasPromise=${!!result.imagePromise}`); // keep console too
-          if (result.imageGenerating && result.imagePromise) {
-            try {
-              console.log(`[STREAM] waiting for image promise...`); // keep console too
-              const imageResult = await result.imagePromise;
-              console.log(`[STREAM] image promise resolved: ${imageResult ? 'OK' : 'NULL'}`); // keep console too
-              if (imageResult) {
-                controller.enqueue(
-                  encoder.encode(
-                    `data: ${JSON.stringify({
-                      type: "image_ready",
-                      image_url: imageResult.imageUrl,
-                      generation_id: imageResult.generationId,
-                    })}\n\n`
-                  )
-                );
-              } else {
-                controller.enqueue(
-                  encoder.encode(
-                    `data: ${JSON.stringify({
-                      type: "image_error",
-                      error: "Image generation failed",
-                    })}\n\n`
-                  )
-                );
-              }
-            } catch (imgErr) {
-              console.error("Image generation error:", imgErr);
-              controller.enqueue(
-                encoder.encode(
-                  `data: ${JSON.stringify({
-                    type: "image_error",
-                    error: "Image generation failed",
-                  })}\n\n`
-                )
-              );
-            }
-          }
-
-          controller.close();
+          finish();
         } catch (err) {
           console.error("Stream error:", err);
-          // Log to DB so we can actually see the error
           try {
             const sb = (await import("https://esm.sh/@supabase/supabase-js@2")).createClient(
               Deno.env.get("SUPABASE_URL")!,
@@ -245,12 +234,10 @@ Deno.serve(async (req: Request) => {
               data: { stack: (err as Error)?.stack?.slice(0, 500) ?? null },
             });
           } catch { /* logging itself failed */ }
-          controller.enqueue(
-            encoder.encode(
-              `data: ${JSON.stringify({ type: "error", error: "Stream interrupted" })}\n\n`
-            )
-          );
-          controller.close();
+          send(encoder.encode(
+            `data: ${JSON.stringify({ type: "error", error: "Stream interrupted" })}\n\n`
+          ));
+          finish();
         }
       },
     });
@@ -265,8 +252,10 @@ Deno.serve(async (req: Request) => {
     });
   } catch (err) {
     if (err instanceof ChatCoreError) {
+      await edgeLog.log("CHAT_CORE_ERROR", { status: err.status, body: err.body });
       return errorResponse(err.status, err.body);
     }
+    await edgeLog.crash(err);
     console.error("Unhandled error:", err);
     try {
       const sb = (await import("https://esm.sh/@supabase/supabase-js@2")).createClient(
@@ -279,5 +268,7 @@ Deno.serve(async (req: Request) => {
       });
     } catch { /* never fail on logging */ }
     return errorResponse(500, { error: "Internal server error" });
+  } finally {
+    await edgeLog.exit();
   }
 });

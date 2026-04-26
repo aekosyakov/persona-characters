@@ -8,6 +8,7 @@ import {
   ChatCoreError,
   MESSAGE_LIMITS,
   createServiceClient,
+  waitForPhotoRow,
 } from "../_shared/chat_core.ts";
 import { MESSENGER } from "../_shared/config.ts";
 import {
@@ -353,11 +354,11 @@ async function handleMessage(msg: TelegramMessage): Promise<void> {
       return;
     }
 
-    // Send generated selfie photo if present
-    if (result.imageGenerating && result.imagePromise) {
+    // Send generated selfie photo if present (poll placeholder row).
+    if (result.imageGenerating && result.pendingMessageId) {
       try {
         await sendTelegramTypingAction(chatId);
-        const imageResult = await result.imagePromise;
+        const imageResult = await waitForPhotoRow(supabase, result.pendingMessageId);
         if (imageResult?.imageUrl) {
           await sendTelegramPhoto(chatId, imageResult.imageUrl);
         }
@@ -1338,11 +1339,11 @@ async function handleLinkedCharacterMessage(
       return;
     }
 
-    // Send generated selfie photo if present
-    if (result.imageGenerating && result.imagePromise) {
+    // Send generated selfie photo if present (poll placeholder row).
+    if (result.imageGenerating && result.pendingMessageId) {
       try {
         await sendTelegramTypingAction(chatId, botToken);
-        const imageResult = await result.imagePromise;
+        const imageResult = await waitForPhotoRow(supabase, result.pendingMessageId);
         if (imageResult?.imageUrl) {
           await sendTelegramPhoto(chatId, imageResult.imageUrl, undefined, botToken);
         }

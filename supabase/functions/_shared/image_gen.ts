@@ -31,26 +31,46 @@ const STYLE_SHORT = PIXAR_STYLE_SUFFIX;
 interface VisualIdentity {
   physical_description?: string;
   signature_look?: string;
+  colors?: { primary?: string; secondary?: string; accent?: string };
+  accent_color?: string; // from characters.accent_color — the REAL signature color
 }
 
 /** Random camera angle/pose for variety — injected into every selfie prompt */
 const CAMERA_ANGLES: string[] = [
-  "front-facing selfie, looking at camera",
-  "three-quarter view, slight head tilt",
-  "looking over shoulder, back partially to camera",
-  "side profile, looking into the distance",
+  // Classic selfie angles
+  "front-facing selfie, looking at camera, warm smile",
+  "three-quarter view, slight head tilt, soft expression",
+  "looking over shoulder, back partially to camera, playful glance",
+  "side profile, looking into the distance, contemplative",
   "from slightly below, looking down at camera with a smile",
-  "mirror selfie, phone visible",
+  "mirror selfie, phone visible, casual stance",
+  // Candid/natural moments
   "candid shot, caught mid-laugh, natural moment",
+  "caught off-guard, turning toward camera, surprised smile",
+  "eyes closed, peaceful expression, candid moment",
+  "looking at something off-camera, amused expression, candid",
+  // Poses with body language
   "leaning against a wall, relaxed pose, slight smirk",
   "sitting pose, knees up, camera at eye level",
   "walking toward camera, mid-stride, confident",
-  "lying down, camera above, looking up",
-  "close-up portrait, shoulders and face only",
-  "full body shot from the side, looking back at camera",
+  "lying down, camera above, looking up with soft eyes",
   "arms crossed, confident stance, direct eye contact",
   "hand in hair, casual and relaxed, soft expression",
+  "chin resting on hand, thoughtful, warm lighting",
+  "stretching arms above head, relaxed, natural light",
+  "leaning forward on elbows, interested expression, close-up",
+  "sitting cross-legged on floor, casual and cozy",
+  // Dynamic / movement
+  "wind blowing hair, mid-motion, energetic",
+  "twirling or spinning, motion blur background, joyful",
+  "jumping or mid-leap, carefree, outdoor light",
+  // Framing variety
+  "close-up portrait, shoulders and face only, soft bokeh",
+  "full body shot from the side, looking back at camera",
   "looking away from camera, profile view, contemplative",
+  "shot from behind, looking over shoulder, mysterious",
+  "extreme close-up, just eyes and nose, intimate",
+  "wide shot, small figure in large scenic background",
 ];
 
 function getRandomAngle(): string {
@@ -68,6 +88,11 @@ const REFERENCE_INSTRUCTION =
   "Do NOT copy the outfit or background from the reference — those come from the scene description. " +
   "Pixar-style 3D character — warm, attractive, clean skin, correct anatomy. " +
   "Create a vivid scene with atmospheric lighting, like a still from a Pixar movie. " +
+  "SINGLE CHARACTER ONLY. Do NOT generate duplicate figures, multiple copies, or split compositions. " +
+  "Correct human anatomy: exactly 2 arms, 2 legs, 5 fingers per hand. No extra limbs, no missing limbs, no fused fingers. " +
+  "Clean skin: no tattoos, no scars, no birthmarks, no moles, no blemishes, no body hair. " +
+  "No piercings except simple ear studs. No glasses unless specified. " +
+  "No text, no watermarks, no UI elements, no logos, no signatures in the image. " +
   "Generate this character in the following new scene: ";
 
 /**
@@ -95,10 +120,16 @@ function buildScenePrompt(
   // Random camera angle for pose variety
   const angle = getRandomAngle();
 
+  // Signature color — loaded from DB accent_color in generateCharacterImage
+  const colorHint = visualIdentity?.accent_color
+    ? `Character's signature color is ${visualIdentity.accent_color} — subtly feature it in outfit or accessories`
+    : "";
+
   const parts = [
     identityStr,
     sceneDescription,
     angle,
+    colorHint,
     styleOverride || STYLE_SHORT,
   ].filter(Boolean);
 
@@ -114,6 +145,15 @@ export async function generateCharacterImage(
   sceneDescription: string,
   visualIdentity: VisualIdentity | null,
 ): Promise<Uint8Array | null> {
+  // Load accent_color for all characters
+  try {
+    const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { data: acRow } = await sb.from("characters").select("accent_color").eq("id", characterId).maybeSingle();
+    if (acRow?.accent_color && visualIdentity) {
+      (visualIdentity as Record<string, unknown>).accent_color = acRow.accent_color;
+    }
+  } catch { /* non-critical */ }
+
   // For UGC characters, fetch generation_style + build visual_identity from ugc_params
   let styleOverride: string | null = null;
   if (characterId.includes("-")) {
@@ -241,12 +281,16 @@ export async function generateSceneImage(
     : "absolutely no people, no characters, no figures in frame — only environment";
 
   const prompt = [
+    `STYLE: Pixar 3D animated render — NOT a photo, NOT realistic`,
     sceneDescription,
-    `Pixar-style 3D render, stylized environment, cinematic lighting, warm tones, soft bokeh, ${noPeopleClause}, 3:4 portrait orientation`,
-    "Rich detailed environment, warm appealing lighting, like a beautiful background from a Pixar movie. NOT a photograph, NOT photorealistic — stylized animated 3D render.",
+    `Stylized 3D environment like a scene from a Pixar movie. Rounded soft shapes, slightly exaggerated proportions, painterly textures, warm cinematic lighting, rich saturated colors, soft bokeh depth of field`,
+    noPeopleClause,
+    `No text, no watermarks, no UI elements, no logos`,
+    `3:4 portrait orientation. This MUST look like a frame from an animated film — vibrant, stylized, NOT photographic`,
   ].join(". ");
 
-  console.log(`Scene image gen (${sceneType}, provider: ${IMAGE_GEN.PROVIDER}): ${prompt.slice(0, 150)}...`);
+  const sceneModel = IMAGE_GEN.SCENE_MODEL;
+  console.log(`Scene image gen (${sceneType}, model: ${sceneModel}): ${prompt.slice(0, 150)}...`);
 
   // Log to debug_log
   try {
@@ -254,15 +298,12 @@ export async function generateSceneImage(
     await sb.from("debug_log").insert({
       tag: "IMAGE_PROMPT",
       message: characterId ?? "scene",
-      data: { full_prompt: prompt, scene_type: sceneType, provider: IMAGE_GEN.PROVIDER, model: IMAGE_GEN.PROVIDER === "qwen" ? IMAGE_GEN.QWEN_MODEL : GEMINI_MODEL, has_reference: false },
+      data: { full_prompt: prompt, scene_type: sceneType, provider: "scene", model: sceneModel, has_reference: false },
     });
   } catch { /* non-critical */ }
 
-  // Use configured provider, fallback to other
-  const provider = IMAGE_GEN.PROVIDER;
-  const result = provider === "qwen"
-    ? await callQwenImageGen(prompt, null) ?? await callGeminiWithRetry(prompt, null)
-    : await callGeminiWithRetry(prompt, null) ?? await callQwenImageGen(prompt, null);
+  // Scene images use SCENE_MODEL (nano-banana), fallback to Gemini
+  const result = await callSceneImageGen(prompt) ?? await callGeminiWithRetry(prompt, null);
 
   return result;
 }
@@ -376,6 +417,81 @@ async function fetchBestReferenceImage(characterId: string): Promise<ReferenceIm
 }
 
 /**
+ * Calls Nano Banana via Atlas Cloud API for scene/place images (no reference).
+ * Returns image bytes or null.
+ */
+async function callSceneImageGen(prompt: string): Promise<Uint8Array | null> {
+  if (!ATLAS_API_KEY) {
+    console.error("[IMAGE_GEN] ATLAS_API_KEY not set, skipping scene gen");
+    return null;
+  }
+
+  const headers = {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${ATLAS_API_KEY}`,
+  };
+
+  const submitResp = await fetch("https://api.atlascloud.ai/api/v1/model/generateImage", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      model: IMAGE_GEN.SCENE_MODEL,
+      prompt,
+      aspect_ratio: IMAGE_GEN.ASPECT_RATIO,
+      seed: -1,
+      enable_sync_mode: false,
+      enable_base64_output: false,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+
+  if (!submitResp.ok) {
+    console.error(`[IMAGE_GEN] Scene submit error ${submitResp.status}: ${(await submitResp.text()).slice(0, 200)}`);
+    return null;
+  }
+
+  const submitData = await submitResp.json();
+  const predictionId = submitData?.data?.id;
+  if (!predictionId) {
+    console.error("[IMAGE_GEN] Scene: no prediction ID");
+    return null;
+  }
+
+  console.log(`[IMAGE_GEN] Scene submitted (${IMAGE_GEN.SCENE_MODEL}): ${predictionId}`);
+
+  // Poll (max 90s)
+  const pollUrl = `https://api.atlascloud.ai/api/v1/model/prediction/${predictionId}`;
+  for (let i = 0; i < 30; i++) {
+    await new Promise((r) => setTimeout(r, 3000));
+    try {
+      const pollResp = await fetch(pollUrl, {
+        headers: { "Authorization": `Bearer ${ATLAS_API_KEY}` },
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!pollResp.ok) continue;
+      const pollData = await pollResp.json();
+      const status = pollData?.data?.status;
+
+      if (status === "completed" || status === "succeeded") {
+        const outputUrl = pollData.data.outputs?.[0];
+        if (!outputUrl) return null;
+        const imgResp = await fetch(outputUrl, { signal: AbortSignal.timeout(15_000) });
+        if (!imgResp.ok) return null;
+        const buf = await imgResp.arrayBuffer();
+        return new Uint8Array(buf);
+      }
+      if (status === "failed") {
+        console.error(`[IMAGE_GEN] Scene failed: ${pollData.data.error ?? "unknown"}`);
+        return null;
+      }
+    } catch { /* poll error, retry */ }
+  }
+
+  console.error("[IMAGE_GEN] Scene: timeout after 90s");
+  return null;
+}
+
+/**
  * Calls Qwen Image 2.0 via Atlas Cloud API.
  * Returns image bytes or null.
  */
@@ -398,36 +514,69 @@ async function callQwenImageGen(
     "Authorization": `Bearer ${ATLAS_API_KEY}`,
   };
 
-  // Submit
+  // Submit — body shape differs per model. Adapter dispatches by model id:
+  //   • google/nano-banana/edit            → aspect_ratio + media_resolution + sync flags
+  //   • openai/gpt-image-2-developer/edit  → size (aspect-ratio form) + resolution tier
+  //   • alibaba/wan-2.7/image-edit         → size "1K"/"2K" + n + thinking_mode + seed
+  //   • qwen/qwen-image-2.0/edit           → pixel size "768*1024" + seed/sync flags
+  const modelId = IMAGE_GEN.QWEN_MODEL;
+  const isGptImage2 = modelId.startsWith("openai/gpt-image-2");
+  const isNanoBanana = modelId.startsWith("google/nano-banana");
+  const isWan = modelId.startsWith("alibaba/wan-");
+  const requestBody: Record<string, unknown> = {
+    model: modelId,
+    prompt,
+    images,
+  };
+  if (isGptImage2) {
+    requestBody.size = IMAGE_GEN.ASPECT_RATIO; // e.g. "3:4"
+    requestBody.resolution = "1k";
+  } else if (isNanoBanana) {
+    requestBody.aspect_ratio = IMAGE_GEN.ASPECT_RATIO; // e.g. "3:4"
+    requestBody.media_resolution = "default";
+    requestBody.output_format = "default";
+    requestBody.enable_sync_mode = false;
+    requestBody.enable_base64_output = false;
+  } else if (isWan) {
+    // Wan 2.7: size is "1K" or "2K" (resolution tier, NOT aspect ratio).
+    // No aspect_ratio param — model preserves the reference image's ratio.
+    requestBody.size = "1K";
+    requestBody.n = 1;
+    requestBody.thinking_mode = true;
+    requestBody.seed = -1;
+    requestBody.enable_sync_mode = false;
+    requestBody.enable_base64_output = false;
+  } else {
+    // Qwen
+    Object.assign(
+      requestBody,
+      IMAGE_GEN.QWEN_SIZE
+        ? { size: IMAGE_GEN.QWEN_SIZE }
+        : { aspect_ratio: IMAGE_GEN.ASPECT_RATIO },
+      { seed: -1, enable_sync_mode: false, enable_base64_output: false },
+    );
+  }
+
   const submitResp = await fetch("https://api.atlascloud.ai/api/v1/model/generateImage", {
     method: "POST",
     headers,
-    body: JSON.stringify({
-      model: IMAGE_GEN.QWEN_MODEL,
-      prompt,
-      images,
-      size: IMAGE_GEN.QWEN_SIZE,
-      n: 1,
-      seed: -1,
-      enable_sync_mode: false,
-      enable_base64_output: false,
-    }),
+    body: JSON.stringify(requestBody),
     signal: AbortSignal.timeout(15_000),
   });
 
   if (!submitResp.ok) {
-    console.error(`[IMAGE_GEN] Qwen submit error ${submitResp.status}: ${(await submitResp.text()).slice(0, 200)}`);
+    console.error(`[IMAGE_GEN] Selfie submit error (${IMAGE_GEN.QWEN_MODEL}) ${submitResp.status}: ${(await submitResp.text()).slice(0, 200)}`);
     return null;
   }
 
   const submitData = await submitResp.json();
   const predictionId = submitData?.data?.id;
   if (!predictionId) {
-    console.error("[IMAGE_GEN] Qwen: no prediction ID");
+    console.error(`[IMAGE_GEN] Selfie (${IMAGE_GEN.QWEN_MODEL}): no prediction ID`);
     return null;
   }
 
-  console.log(`[IMAGE_GEN] Qwen submitted: ${predictionId}`);
+  console.log(`[IMAGE_GEN] Selfie submitted (${IMAGE_GEN.QWEN_MODEL}): ${predictionId}`);
 
   // Poll (max 90s)
   const pollUrl = `https://api.atlascloud.ai/api/v1/model/prediction/${predictionId}`;

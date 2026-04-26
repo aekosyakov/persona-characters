@@ -54,14 +54,14 @@ export const UGC_LIMITS: Record<string, number> = {
 export const MODEL_FOR_TIER: Record<string, string> = {
   free: "claude-haiku-4-5-20251001",
   plus: "claude-haiku-4-5-20251001",
-  unlimited: "claude-sonnet-4-6", // Sonnet for Pro — test style adherence
+  unlimited: "claude-haiku-4-5-20251001", // Haiku for all — style handled by restyle pass
 };
 
 /** Max tokens per response, by tier */
 export const MAX_TOKENS: Record<string, number> = {
-  free: 200,
-  plus: 200,
-  unlimited: 200,
+  free: 150,
+  plus: 150,
+  unlimited: 150,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -244,9 +244,19 @@ export const PHOTO_DELIVERY = {
 export const IMAGE_GEN = {
   /** Primary provider: "qwen" | "gemini" */
   PROVIDER: "qwen" as "qwen" | "gemini",
-  /** Qwen model via Atlas Cloud */
+  /**
+   * Atlas Cloud model for character selfies. Options:
+   *   - "google/nano-banana/edit"            ← default. Fast (~5-15s), edit/img2img → face consistent.
+   *   - "openai/gpt-image-2-developer/edit"  $0.012, but slow (~50-70s).
+   *   - "qwen/qwen-image-2.0/edit"           $0.028, ~15-30s, face plывёт.
+   * Body shape adapter in image_gen.ts handles all three formats (size vs aspect_ratio etc).
+   */
   QWEN_MODEL: "qwen/qwen-image-2.0/edit",
+  /** Pixel-size hint, only sent for Qwen. nano-banana / gpt-image-2 use
+   * aspect-ratio (handled in image_gen.ts body adapter). */
   QWEN_SIZE: "768*1024", // 3:4 portrait
+  /** Atlas Cloud model for scene/place images (no character) */
+  SCENE_MODEL: "google/nano-banana/edit",
   /** Gemini model (fallback) */
   GEMINI_MODEL: "gemini-3-pro-image-preview",
   /** Model for UGC avatar generation */

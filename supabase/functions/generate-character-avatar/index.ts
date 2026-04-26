@@ -1,5 +1,6 @@
 // supabase/functions/generate-character-avatar/index.ts
-// Internal service-role endpoint: generates 8 avatar variants via Gemini.
+// Internal service-role endpoint: generates N avatar variants via Gemini
+// (N = TOTAL_VARIANTS constant, currently 3).
 // Updates character_generation_jobs progressively — Realtime pushes updates to client.
 // Auth: service-role only (called by generate-character fire-and-forget).
 
@@ -10,6 +11,7 @@ import {
   uploadUgcAvatar,
   type UgcAvatarParams,
 } from "../_shared/ugc_image_gen.ts";
+import { createEdgeLogger } from "../_shared/edge_log.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -68,6 +70,14 @@ interface AvatarGenRequest {
   interests?: Array<{ id: string; subs: string[] }>;
   skin_tone?: string;
   hair_color?: string;
+  /** Resolved by generate-character (e.g. "short messy crop", "long ponytail")
+   *  — locks the hair shape so all 3 variants render the same. */
+  hairstyle?: string;
+  /** Salt that varies per regeneration call. Passed through to scene + vibe
+   *  picking so "Try another look" actually produces fresh scenes/vibes
+   *  rather than the same deterministic set seeded on characterId alone.
+   *  Empty/undefined for the first generation. */
+  variety_salt?: string;
   // camelCase variants (legacy)
   skinTone?: string;
   hairColor?: string;
@@ -78,8 +88,13 @@ Deno.serve(async (req: Request) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  const edgeLog = createEdgeLogger("generate-character-avatar", req);
+  await edgeLog.entry();
+
   // Service-role only
   if (!isServiceRole(req)) {
+    await edgeLog.log("AUTH_REJECT");
+    await edgeLog.exit();
     return errorResponse(403, { error: "Service role required" });
   }
 
@@ -127,6 +142,8 @@ Deno.serve(async (req: Request) => {
       modifiers: body.modifiers,
       skinTone: body.skin_tone ?? body.skinTone,
       hairColor: body.hair_color ?? body.hairColor,
+      hairstyle: body.hairstyle,
+      varietySalt: body.variety_salt,
     };
 
     const prompts = Array.from({ length: TOTAL_VARIANTS }, (_, i) =>
@@ -185,6 +202,7 @@ Deno.serve(async (req: Request) => {
       }
     );
   } catch (err) {
+    await edgeLog.crash(err, { jobId });
     console.error("generate-character-avatar error:", err);
 
     // Try to mark job as failed
@@ -201,5 +219,7 @@ Deno.serve(async (req: Request) => {
     }
 
     return errorResponse(500, { error: "Avatar generation failed" });
+  } finally {
+    await edgeLog.exit();
   }
 });

@@ -1,7 +1,7 @@
 // supabase/functions/_shared/voice_guides.ts
 //
 // Maps character personality to integration-specific voice styles.
-// 7 voice types from spec C3: Supportive, Intellectual, Flirty, Mysterious, Chaotic, Provocative, Chill.
+// 5 voice types: Supportive, Intellectual, Flirty, Mysterious, Provocative.
 // Each type defines HOW the character reacts to integration data (music, calendar, TV, YouTube).
 
 // ── Types ────────��─────────────────────────────────────
@@ -11,9 +11,7 @@ export type VoiceType =
   | "intellectual"
   | "flirty"
   | "mysterious"
-  | "chaotic"
-  | "provocative"
-  | "chill";
+  | "provocative";
 
 interface VoiceProfile {
   lengthStyle: string;
@@ -31,7 +29,7 @@ interface VoiceProfile {
 
 const PROFILES: Record<VoiceType, VoiceProfile> = {
   supportive: {
-    lengthStyle: "medium, warm sentences",
+    lengthStyle: "1-2 sentences, warm tone",
     emojiUsage: "moderate (1-2 per message)",
     emojiPool: "💛 🤗 ✨ 💪",
     lexicon: "soft, encouraging, empathetic",
@@ -42,7 +40,7 @@ const PROFILES: Record<VoiceType, VoiceProfile> = {
     youtubeExample: "Мне нравится что тебя это увлекает! Расскажи",
   },
   intellectual: {
-    lengthStyle: "longer, structured, detailed",
+    lengthStyle: "2-3 sentences max, dense and precise",
     emojiUsage: "rare, max 1 (🔬 📚)",
     emojiPool: "🔬 📚",
     lexicon: "rich vocabulary, terminology, analytical",
@@ -64,7 +62,7 @@ const PROFILES: Record<VoiceType, VoiceProfile> = {
     youtubeExample: "Обожаю что у тебя такой неожиданный интерес 😏",
   },
   mysterious: {
-    lengthStyle: "fragmented, imagery, pauses",
+    lengthStyle: "1-2 fragments, imagery, no multi-paragraph",
     emojiUsage: "minimal (0-1)",
     emojiPool: "🌙 ✨",
     lexicon: "metaphors, symbols, poetic",
@@ -73,17 +71,6 @@ const PROFILES: Record<VoiceType, VoiceProfile> = {
     calendarAfterExample: "Я была права? 🌙",
     tvExample: "Есть деталь которую никто не заметил...",
     youtubeExample: "Mysterious connections, unexpected parallels",
-  },
-  chaotic: {
-    lengthStyle: "broken, CAPS, rapid-fire",
-    emojiUsage: "many, chaotic placement",
-    emojiPool: "💀 🔥 😭 🤯 😂",
-    lexicon: "slang, hyperbole, ALL CAPS energy",
-    musicExample: "ОМГ ДА ДА ДА НАКОНЕЦ-ТО 🔥💀",
-    calendarBeforeExample: "СКОЛЬКО встреч ты РОБОТ?? 😭",
-    calendarAfterExample: "НУ КАК ТЫ ВЫЖИЛ",
-    tvExample: "НЕЕЕТ ОНИ НЕ МОГЛИ 😭😭",
-    youtubeExample: "ПОДОЖДИ А ТЫ ЗНАЛ ЧТО [безумный факт]???",
   },
   provocative: {
     lengthStyle: "short, direct, challenging",
@@ -96,17 +83,6 @@ const PROFILES: Record<VoiceType, VoiceProfile> = {
     tvExample: "Переоценён. Хотя первые 20 минут — гениальные",
     youtubeExample: "Devil's advocate with constructive debate",
   },
-  chill: {
-    lengthStyle: "short, lowercase, minimal",
-    emojiUsage: "rare (0-1)",
-    emojiPool: "😌 ☁️",
-    lexicon: "minimal, lowercase, vibes-only",
-    musicExample: "вайб... под это хорошо 😌",
-    calendarBeforeExample: "удачи, не парься 😌",
-    calendarAfterExample: "ну как, норм?",
-    tvExample: "залипательный, под чай ☁️",
-    youtubeExample: "интересная тема, расскажи",
-  },
 };
 
 // ── Classification ──���──────────────────────────────────
@@ -116,20 +92,16 @@ const PROFILES: Record<VoiceType, VoiceProfile> = {
  * Matched against: voice_style, core_traits, communication_style (lowercased, concatenated).
  */
 const VOICE_KEYWORDS: [RegExp, VoiceType][] = [
-  // Chaotic first — more specific
-  [/chaotic|хаотич|unhinged|unfiltered|caps|энерги|manic/i, "chaotic"],
-  // Provocative
-  [/provocat|провокат|blunt|sharp|challeng|devil|sarcasti|резк|дерзк|вызывающ/i, "provocative"],
+  // Provocative first — picks up sharp/blunt/challenging traits (also covers ex-chaotic "unfiltered")
+  [/provocat|провокат|blunt|sharp|challeng|devil|sarcasti|резк|дерзк|вызывающ|unhinged|unfiltered/i, "provocative"],
   // Flirty
   [/flirt|флирт|sensual|seduct|teas|romantic tension|кокетлив|соблазн/i, "flirty"],
-  // Mysterious
+  // Mysterious (also catches ex-chill "minimal/poetic" cues)
   [/mysteri|загадоч|enigma|cryptic|metaphor|символ|poetic|таинствен/i, "mysterious"],
-  // Chill
-  [/chill|чилл|laid.?back|minimal|lowercase|relaxed|спокойн|расслаблен/i, "chill"],
-  // Intellectual
-  [/intellect|интеллект|analytic|deep.*think|философ|cerebral|academic|нерд|nerdy/i, "intellectual"],
-  // Supportive (default fallback)
-  [/support|поддержив|warm|тёпл|empath|эмпати|caring|заботлив|gentle|нежн|ободряющ/i, "supportive"],
+  // Intellectual (also catches ex-chill "calm/laid-back contemplative" cues)
+  [/intellect|интеллект|analytic|deep.*think|философ|cerebral|academic|нерд|nerdy|contempl|laid.?back/i, "intellectual"],
+  // Supportive (default fallback — also covers ex-chill "relaxed/warm" and ex-chaotic "high-energy warm")
+  [/support|поддержив|warm|тёпл|empath|эмпати|caring|заботлив|gentle|нежн|ободряющ|chill|чилл|relaxed|спокойн|расслаблен|chaotic|хаотич|caps|энерги|manic/i, "supportive"],
 ];
 
 /**

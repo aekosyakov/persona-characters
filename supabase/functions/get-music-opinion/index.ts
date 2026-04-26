@@ -84,6 +84,34 @@ Deno.serve(async (req: Request) => {
       (character.personality as { core_traits?: string[] } | null)
         ?.core_traits ?? [];
 
+    // --- 3b. Load communication style (if active) ---
+    let styleInstruction = "";
+    try {
+      const { data: userStyle } = await supabase
+        .from("user_character_styles")
+        .select("style_id")
+        .eq("user_id", user.id)
+        .eq("character_id", characterId)
+        .maybeSingle();
+      if (userStyle?.style_id) {
+        const { data: style } = await supabase
+          .from("communication_styles")
+          .select("name, description, examples")
+          .eq("id", userStyle.style_id)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (style) {
+          const examples = style.examples as Record<string, string[]> | null;
+          const langKey = (language === "ru" ? "ru_f" : "en");
+          const pool = examples?.[langKey] ?? examples?.["en"] ?? [];
+          const sampled = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+          if (sampled.length > 0) {
+            styleInstruction = `\n\nCOMMUNICATION STYLE: ${style.name} — ${style.description}. Your opinion MUST sound like these examples:\n${sampled.map(e => `- "${e}"`).join("\n")}\nWrite the opinion in this style.`;
+          }
+        }
+      }
+    } catch { /* non-critical */ }
+
     // --- 4. Call Haiku ---
     const trackDesc = trackAlbum
       ? `"${trackTitle}" by ${trackArtist} (album: ${trackAlbum})`
@@ -95,7 +123,7 @@ Deno.serve(async (req: Request) => {
       : "";
 
     const systemPrompt = `You are ${character.name}, a ${character.occupation ?? "creative person"}.
-Voice: ${character.voice_style ?? "casual and warm"}. Traits: ${personalityTraits.join(", ") || "friendly"}.
+Voice: ${character.voice_style ?? "casual and warm"}. Traits: ${personalityTraits.join(", ") || "friendly"}.${styleInstruction}
 
 Track: ${trackDesc}
 
