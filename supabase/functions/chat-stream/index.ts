@@ -210,10 +210,12 @@ Deno.serve(async (req: Request) => {
               // Structured card payload (events/music/youtube/twitch/tv) —
               // attached when the user tapped an integration action chip.
               inline_card: result.inlineCard ?? undefined,
-              // Free-tier demo messages remaining after this reply. `null` for
-              // paid tiers. Client uses this for a pre-flight paywall gate so
-              // the next send tap doesn't round-trip the server when budget=0.
+              // Pre-flight budget signals — client opens the paywall locally
+              // when the relevant counter hits 0 instead of round-tripping
+              // the server. Mutually exclusive: free uses demo_remaining,
+              // paid tiers use daily_remaining; the other is omitted.
               demo_remaining: result.demoRemaining ?? undefined,
+              daily_remaining: result.dailyRemaining ?? undefined,
             })}\n\n`
           ));
 

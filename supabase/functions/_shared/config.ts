@@ -14,9 +14,9 @@
  *  Plus/Pro = per day.
  */
 export const MESSAGE_LIMITS: Record<string, number> = {
-  free: 30,          // TOTAL lifetime (demo) — across all characters
-  plus: 50,          // per day (decoy tier)
-  unlimited: 999999, // unlimited (Pro — target tier)
+  free: 30,    // TOTAL lifetime (demo) — across all characters
+  plus: 100,   // per day (decoy tier)
+  unlimited: 500, // per day (Pro — target tier)
 };
 
 /** Image generation limits per subscription tier (MONTHLY).

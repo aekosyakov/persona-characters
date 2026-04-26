@@ -217,6 +217,11 @@ export interface ChatCoreResponse {
    *  Client uses this for a pre-flight gate: when `0`, the next send tap
    *  opens the paywall locally without round-tripping the server. */
   demoRemaining: number | null;
+  /** Paid-tier daily messages still available before the daily limit fires.
+   *  `null` for free tier (uses `demoRemaining` instead). Same pre-flight
+   *  semantics: client can show a "daily limit reached" view locally
+   *  instead of round-tripping for a 429. */
+  dailyRemaining: number | null;
 }
 
 /** Error thrown for expected client errors (4xx). */
@@ -1335,11 +1340,14 @@ async function postProcess(
 
   await _dbLog("postProcess", "DONE", { char: characterId, imgGen: imageGenerating, level: newLevel, xp: newXp });
 
-  // Free-tier demo budget: read the lifetime counter (already incremented by
-  // claimMessageSlot at request start) and report what's left so the client
-  // can pre-empt the next send when the budget is exhausted, instead of
-  // round-tripping the server only to bounce off the hard paywall.
+  // Pre-flight budget signal:
+  //   - free tier   → demoRemaining (lifetime cap, read from total_messages_sent)
+  //   - paid tiers  → dailyRemaining (daily cap, derived from dailyCount)
+  // Mutually exclusive: the inactive one is null. Client uses whichever is
+  // non-null to pre-empt the next send when budget=0, avoiding a round-trip
+  // that would only bounce off the server-side hard paywall.
   let demoRemaining: number | null = null;
+  let dailyRemaining: number | null = null;
   if (tier === "free") {
     const { data: prof } = await supabase
       .from("profiles")
@@ -1348,6 +1356,8 @@ async function postProcess(
       .maybeSingle();
     const used = (prof?.total_messages_sent as number | null) ?? 0;
     demoRemaining = Math.max(0, MESSAGE_LIMITS.free - used);
+  } else {
+    dailyRemaining = Math.max(0, dailyLimit - dailyCount);
   }
 
   return {
@@ -1381,6 +1391,7 @@ async function postProcess(
     spoilerCheck,
     inlineCard: effectiveInlineCard,
     demoRemaining,
+    dailyRemaining,
   };
 }
 
