@@ -212,6 +212,11 @@ export interface ChatCoreResponse {
   /** Structured card payload for integration replies (events/music/youtube/twitch/tv).
    *  When set, the client renders a rich bubble under the assistant's text. */
   inlineCard: InlineCard | null;
+  /** Free-tier demo messages still available to this user before the hard
+   *  paywall fires. `null` for paid tiers (no demo cap applies).
+   *  Client uses this for a pre-flight gate: when `0`, the next send tap
+   *  opens the paywall locally without round-tripping the server. */
+  demoRemaining: number | null;
 }
 
 /** Error thrown for expected client errors (4xx). */
@@ -1330,6 +1335,21 @@ async function postProcess(
 
   await _dbLog("postProcess", "DONE", { char: characterId, imgGen: imageGenerating, level: newLevel, xp: newXp });
 
+  // Free-tier demo budget: read the lifetime counter (already incremented by
+  // claimMessageSlot at request start) and report what's left so the client
+  // can pre-empt the next send when the budget is exhausted, instead of
+  // round-tripping the server only to bounce off the hard paywall.
+  let demoRemaining: number | null = null;
+  if (tier === "free") {
+    const { data: prof } = await supabase
+      .from("profiles")
+      .select("total_messages_sent")
+      .eq("id", userId)
+      .maybeSingle();
+    const used = (prof?.total_messages_sent as number | null) ?? 0;
+    demoRemaining = Math.max(0, MESSAGE_LIMITS.free - used);
+  }
+
   return {
     conversationId,
     assistantMessage: fullAssistantMessage,
@@ -1360,6 +1380,7 @@ async function postProcess(
     cityExtracted,
     spoilerCheck,
     inlineCard: effectiveInlineCard,
+    demoRemaining,
   };
 }
 
