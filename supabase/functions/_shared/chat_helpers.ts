@@ -49,7 +49,16 @@ export interface TypedSuggestion {
   type: SuggestionType;
 }
 
-const TAG_PATTERN = /^\[(text|photo|music|youtube|twitch|events|tv)\]\s*/i;
+// `picture` is the suggestion-chip wire tag for any photo request (selfie,
+// view, object, pet — whatever). It maps to the internal SuggestionType
+// "photo" — the rename is wire-only so the client (which switches on
+// actionType === 'photo') doesn't need a coupled release. Why renamed:
+// `[photo]` collided with the chat reply's `[PHOTO:type]` flag. Claude
+// conflated them and started prefixing replies with bare `[photo]`, which
+// photo_intent.ts case-insensitively caught as a bare-form photo intent
+// and fired selfie gen on every chat turn. `picture` was chosen over
+// `selfie` because the chip covers all photo kinds, not just self-portraits.
+const TAG_PATTERN = /^\[(text|picture|photo|music|youtube|twitch|events|tv)\]\s*/i;
 const NUMBER_PATTERN = /^\d+[\.\)]\s*/;
 
 /** Parse one line from the <<SUGGESTIONS>> block. Strips Claude's optional
@@ -61,7 +70,11 @@ export function parseSuggestionLine(line: string): TypedSuggestion {
   const noNumber = line.replace(NUMBER_PATTERN, "");
   const tagMatch = noNumber.match(TAG_PATTERN);
   if (tagMatch) {
-    const type = tagMatch[1].toLowerCase() as SuggestionType;
+    const raw = tagMatch[1].toLowerCase();
+    // Accept both [picture] (new wire tag) and [photo] (legacy from before
+    // the rename) → emit "photo" so the client's chip-icon mapping stays
+    // unchanged across the rollout.
+    const type = (raw === "picture" ? "photo" : raw) as SuggestionType;
     const text = noNumber.replace(TAG_PATTERN, "").trim();
     return { text, type };
   }

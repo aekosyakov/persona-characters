@@ -39,12 +39,34 @@ Deno.test("parseSuggestionLine: strips '2) ' parenthesised prefix", () => {
   });
 });
 
-Deno.test("parseSuggestionLine: lifts [photo] tag into typed result", () => {
+Deno.test("parseSuggestionLine: lifts [photo] (legacy) tag into typed result", () => {
   // BUG: previously [photo] was just stripped; the chip lost its type and
   // rendered without the camera icon even when phrased as a photo request.
   // Now the tag is captured so the client can render the right icon.
+  // The wire tag was renamed to [picture] (see test below); [photo] still
+  // parses for backward compat with cached responses.
   assertEquals(parseSuggestionLine("[photo] send a selfie"), {
     text: "send a selfie",
+    type: "photo",
+  });
+});
+
+Deno.test("parseSuggestionLine: [picture] is the new wire tag, maps to type 'photo'", () => {
+  // BUG (2026-04-26 lena+alexdepijp): Claude prompt used [photo] for both
+  // the suggestion-chip tag AND the chat reply's [PHOTO:type] flag.
+  // Claude conflated them and started prefixing chat replies with bare
+  // [photo], which photo_intent.ts (case-insensitive) treated as a
+  // selfie intent and fired generation. Renamed the suggestion tag to
+  // [picture] so the two never collide. Internal type stays 'photo' so
+  // the client's actionType switch (chat_screen.dart case 'photo') keeps
+  // working without a coupled mobile release.
+  assertEquals(parseSuggestionLine("[picture] send me a pic"), {
+    text: "send me a pic",
+    type: "photo",
+  });
+  // Case-insensitive on the tag word itself.
+  assertEquals(parseSuggestionLine("[Picture] покажи квартиру"), {
+    text: "покажи квартиру",
     type: "photo",
   });
 });

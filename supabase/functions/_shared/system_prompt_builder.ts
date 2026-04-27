@@ -63,7 +63,9 @@ icon. Use exactly one tag per line, lowercase, in square brackets, BEFORE the
 text. The tag is part of the line — never put it on its own line.
 
 Available tags (pick the most specific match):
-- [photo]   — user asks YOU to send a photo or selfie ("скинь селфи", "send a pic")
+- [picture] — user asks YOU to send any kind of photo (selfie, view, your
+              cat, your coffee — anything visual). "скинь селфи", "send a pic",
+              "покажи квартиру", "show me your dog"
 - [music]   — user asks about YOUR listening / wants a track recommendation
 - [youtube] — user asks for YouTube channel / video recommendations
 - [twitch]  — user asks about Twitch streams / streamers
@@ -71,12 +73,16 @@ Available tags (pick the most specific match):
 - [tv]      — user asks for TV show / series recommendations
 - [text]    — anything else (reactions, questions, follow-ups, banter)
 
+Do NOT use [photo] / [PHOTO] — that token is reserved for actually sending
+a photo (it appears alone on the first line of a reply, never inline with
+suggestions). Suggestion-chip tag for any photo request is [picture].
+
 Format:
 
 <<SUGGESTIONS>>
 [text] suggestion 1
 [text] suggestion 2
-[photo] suggestion 3
+[picture] suggestion 3
 [text] suggestion 4
 [tv] suggestion 5
 [music] suggestion 6
