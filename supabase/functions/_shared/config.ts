@@ -64,16 +64,16 @@ export const MODEL_FOR_TIER: Record<string, string> = {
  *  was hitting the ceiling mid-suggestion and producing fragments like
  *  "я т" as standalone chips.
  *
- *  Lowered from 500 → 350 (27 Apr 2026) because Claude was using the full
- *  budget on info-dump replies (Nikki+alexdepijp, Diego: 3-bubble walls of
- *  text on "tell me about yourself" / multi-message turns despite the
- *  prompt's "1-2 sentences" rule). Math: ~80 tokens for suggestions block,
- *  ~150 tokens for inline-card defer JSON when present, leaves 100-150 for
- *  the actual reply — about 1-2 sentences in EN, 1 sentence in RU. */
+ *  Lowered from 500 → 350 → 300 (27 Apr 2026) because Claude was using
+ *  the full budget on info-dump replies (Nikki+alexdepijp, Diego: 3-bubble
+ *  walls of text on "tell me about yourself" / multi-message turns despite
+ *  the prompt's "1-2 sentences" rule). Math: ~80 tokens for suggestions
+ *  block, ~150 tokens for inline-card defer JSON when present, leaves
+ *  ~70-100 for the actual reply — 1 short sentence in EN, ~1 in RU. */
 export const MAX_TOKENS: Record<string, number> = {
-  free: 350,
-  plus: 350,
-  unlimited: 350,
+  free: 300,
+  plus: 300,
+  unlimited: 300,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
