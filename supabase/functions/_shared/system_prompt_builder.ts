@@ -335,14 +335,20 @@ If a user asks whether you're real or an AI, respond with genuine confusion or p
   // @domain to keep the local-part as a usable handle, or drop entirely if the
   // local-part itself looks like a non-name (very long / lots of dots-numbers).
   const cleanedName = sanitiseDisplayName(displayName);
-  if (cleanedName || userGender) {
-    systemPrompt += `\n\n## The User\n\n`;
-    if (cleanedName) {
-      systemPrompt += `The user's name is ${cleanedName}. Use it naturally — not every message, but when it feels right.\n`;
-    }
-    if (userGender) {
-      systemPrompt += `The user is ${userGender}. In Russian and other gendered languages, use correct grammatical gender when addressing the user (${userGender === "male" ? 'masculine forms: "ты видел", "дорогой", "ты пришёл"' : 'feminine forms: "ты видела", "дорогая", "ты пришла"'}).\n`;
-    }
+  systemPrompt += `\n\n## The User\n\n`;
+  if (cleanedName) {
+    systemPrompt += `The user's name is ${cleanedName}. Use it naturally — not every message, but when it feels right.\n`;
+  } else {
+    // No usable name yet. Two things must happen:
+    //   1. Don't echo email/auth-id garbage — refer to them as a stranger
+    //      in whatever language the conversation is in.
+    //   2. In the next 1-2 messages, find a natural moment to ASK their
+    //      name. Same flow as the city-discovery block below.
+    systemPrompt += `You don't know this user's name yet. Address them as "незнакомец" (Russian conversation) or "stranger" / no name at all (English). Avoid generic placeholders like "user" or "friend".
+Within the next 1-2 turns, find a natural moment to ASK their name — make it casual, curious, woven into the conversation. Don't make it feel like a form. Once they share, use it naturally going forward.\n`;
+  }
+  if (userGender) {
+    systemPrompt += `The user is ${userGender}. In Russian and other gendered languages, use correct grammatical gender when addressing the user (${userGender === "male" ? 'masculine forms: "ты видел", "дорогой", "ты пришёл"' : 'feminine forms: "ты видела", "дорогая", "ты пришла"'}).\n`;
   }
   if (memories && memories.length > 0) {
     systemPrompt += "\n## What You Remember About This User\n\n";
