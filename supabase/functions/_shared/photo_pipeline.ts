@@ -6,7 +6,7 @@ import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
 import { findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
-import { extractPhotoIntent, stripPhotoFlag } from "./photo_intent.ts";
+import { extractPhotoIntent, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
 
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY were used by the legacy fetch-
 // to-generate-photo path; the inline waitUntil refactor uses the supplied
@@ -243,6 +243,13 @@ export async function processPhotoTags(
 
   let photoTag: PhotoTag | null = null;
 
+  // Clean history-wrap leaks on every reply (must NOT touch [PHOTO:type]
+  // here — extractPhotoIntent below needs to see it). Claude pattern-
+  // matches on `[You sent a photo with caption: "..."]` shown in prior
+  // turns and copies the wrap into its NEW reply. Surfaced in suki+
+  // alexdepijp 27 Apr.
+  fullAssistantMessage = stripHistoryWrapLeaks(fullAssistantMessage);
+
   // --- Menu photo request: image already generating in parallel (started before Claude call) ---
   if (photoRequest && menuPhotoTag) {
     photoTag = menuPhotoTag;
@@ -251,10 +258,10 @@ export async function processPhotoTags(
     // anyway. The keyword-based "leaked description" cleanup is gone — see
     // selfie_tags.ts for why.
     fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
-    // Also strip [picture]/[photo]/[PHOTO] — the menu-path doesn't trigger
-    // extractPhotoIntent (photoTag is already set above), so the bracket
-    // strip below is skipped. Without this, Claude's "[picture] getting
-    // ready, ..." caption leaks the literal tag into the bubble.
+    // Also strip [picture] / [photo] / [PHOTO:type] — menu-path doesn't
+    // run extractPhotoIntent (photoTag already set), so the bracket strip
+    // below is skipped. Without this, Claude's "[picture] getting ready,
+    // ..." caption leaks the literal tag into the bubble.
     fullAssistantMessage = stripPhotoFlag(fullAssistantMessage);
 
     await log(`MENU_PARALLEL: ${photoRequest.category}/${photoRequest.subcategory}, prompt: ${photoTag.description.slice(0, 100)}`);

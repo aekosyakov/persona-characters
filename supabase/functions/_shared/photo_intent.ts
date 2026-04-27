@@ -75,10 +75,32 @@ export function extractPhotoIntent(text: string): PhotoIntent | null {
  *                         Doesn't trigger gen via extractPhotoIntent (regex
  *                         only matches PHOTO), but the literal text leaks
  *                         into the bubble. Strip here.)
+ *
+ *  History-wrap leaks (`[You sent a photo with caption: "..."]` etc.) are
+ *  handled by the separate stripHistoryWrapLeaks function — that one runs
+ *  unconditionally on every reply, while stripPhotoFlag is gated on
+ *  photo-flag detection so extractPhotoIntent can see the flag first.
  */
 export function stripPhotoFlag(text: string): string {
   return text
     .replace(/\s*\[(?:PHOTO(?::\w+)?|picture)\]\s*/gi, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+/** Strip the chat_history.ts wrap formats from a reply — runs on every
+ *  assistant reply, not just photo turns. Claude pattern-matches on the
+ *  wrap when it appears in prior turns and copies the bracket prefix into
+ *  its NEW reply, leaking it into the chat bubble. Three formats:
+ *    [You sent a photo with caption: "..."]
+ *    [You shared a personal secret: "..."]
+ *    [You sent a spontaneous message: "..."]
+ *  Surfaced in suki+alexdepijp 27 Apr ("держи 🍵 [You sent a photo with
+ *  caption: \"...\"]" in the bubble). Kept separate from stripPhotoFlag
+ *  so the photo-flag detection in photo_pipeline runs first. */
+export function stripHistoryWrapLeaks(text: string): string {
+  return text
+    .replace(/\s*\[You (?:sent a photo|shared a personal secret|sent a spontaneous message)[^[\]]*?\]\s*/gi, " ")
     .replace(/\s{2,}/g, " ")
     .trim();
 }

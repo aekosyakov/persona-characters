@@ -7,7 +7,7 @@
 // the test ever fails, we shipped that bug again.
 
 import { assertEquals, assertNotEquals } from "jsr:@std/assert@1";
-import { extractPhotoIntent, stripPhotoFlag } from "./photo_intent.ts";
+import { extractPhotoIntent, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
 
 // ─────────────────────────────────────────────────────────────────────────
 // extractPhotoIntent — the only path photo intent travels through now
@@ -176,4 +176,63 @@ Deno.test("stripPhotoFlag: leaves OTHER suggestion tags alone (only photo-family
   // body — that would corrupt extraction.
   const cleaned = stripPhotoFlag("[music] track rec [tv] show pick");
   assertEquals(cleaned, "[music] track rec [tv] show pick");
+});
+
+// ─────────────────────────────────────────────────────────────────────────
+// History-wrap leak — Claude copies its own context format into the reply
+// ─────────────────────────────────────────────────────────────────────────
+
+Deno.test("stripHistoryWrapLeaks: strips [You sent a photo with caption: \"...\"]", () => {
+  // BUG (suki+alexdepijp 27 Apr 03:45): Claude saw prior assistant turns
+  // wrapped as `[You sent a photo with caption: "..."]` (the chat_history
+  // transformer's format) and pattern-matched, copying the wrap into its
+  // NEW reply text. Bubble showed: "5:45 в Амстердаме, ... держи 🍵 [You
+  // sent a photo with caption: \"full body, knit sweater, leggings...\"]"
+  // The wrap was supposed to be context-only, never user-visible.
+  const cleaned = stripHistoryWrapLeaks(
+    'держи 🍵 [You sent a photo with caption: "full body, knit sweater, leggings, curled up in an armchair"]',
+  );
+  assertEquals(cleaned, "держи 🍵");
+});
+
+Deno.test("stripHistoryWrapLeaks: handles caption with embedded escaped chars", () => {
+  // Captions sometimes contain quoted strings or escaped sequences. The
+  // strip must use a regex that handles them but doesn't eat the rest of
+  // the text after the closing bracket.
+  const cleaned = stripHistoryWrapLeaks(
+    'just chilling [You sent a photo with caption: "view from balcony"] more text',
+  );
+  assertEquals(cleaned, "just chilling more text");
+});
+
+Deno.test("stripHistoryWrapLeaks: strips secret/spontaneous wrap variants too", () => {
+  // chat_history.ts wraps three metadata types — photo, secret, spontaneous.
+  // All three can leak the same way. Pin all three so we don't fix one
+  // and forget the others.
+  assertEquals(
+    stripHistoryWrapLeaks('hey [You shared a personal secret: "i hate cilantro"]'),
+    "hey",
+  );
+  assertEquals(
+    stripHistoryWrapLeaks('[You sent a spontaneous message: "thinking about you"] anyway'),
+    "anyway",
+  );
+});
+
+Deno.test("stripHistoryWrapLeaks: leaves a legit user-quoted [You sent a ...] alone", () => {
+  // Defensive: don't strip a fragment if it doesn't actually look like
+  // the wrap format. The wrap is always `[You <verb-phrase>: "..."]` —
+  // a free-standing "[You did X]" shouldn't match.
+  const cleaned = stripHistoryWrapLeaks('"[You sent a fax]" - that\'s what they said');
+  // Our regex requires `sent a photo|shared a personal secret|sent a
+  // spontaneous message`, so "sent a fax" should NOT match and survive.
+  assertEquals(cleaned.includes("sent a fax"), true);
+});
+
+Deno.test("stripHistoryWrapLeaks: does NOT touch [PHOTO:type] flag — that path is for stripPhotoFlag", () => {
+  // Critical separation: history-wrap strip runs BEFORE extractPhotoIntent
+  // in photo_pipeline. If it ate `[PHOTO:type]` too, intent detection
+  // would never fire and the photo gen path would silently skip.
+  const cleaned = stripHistoryWrapLeaks("[PHOTO:selfie]\nкаптион");
+  assertEquals(cleaned.includes("[PHOTO:selfie]"), true);
 });
