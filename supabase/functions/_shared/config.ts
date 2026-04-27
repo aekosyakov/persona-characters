@@ -57,6 +57,21 @@ export const MODEL_FOR_TIER: Record<string, string> = {
   unlimited: "claude-haiku-4-5-20251001", // Haiku for all — style handled by restyle pass
 };
 
+/** Per-user model override for the A/B test. Wins over MODEL_FOR_TIER.
+ *  Recognised values are routed via llm_provider.ts:
+ *    "deepseek-v4-pro"  → AtlasCloud OpenAI endpoint
+ *    "gemini-2.5-flash" → Google OpenAI-compat endpoint
+ *  The override applies to BOTH the no-style single-pass path and the
+ *  restyle pipeline's pass1. Pass2 (restyle text rewrite) stays on
+ *  Anthropic Opus regardless — non-Anthropic streaming wrap is heavier
+ *  to wire and not the bottleneck for this test. */
+export const MODEL_OVERRIDE_BY_USER_ID: Record<string, string> = {
+  // macstudiotester@gmail.com
+  "bc841961-4d3e-49a2-a9f6-c0110c0a2122": "deepseek-v4-pro",
+  // aekosyakov@gmail.com
+  "23053f6f-9b16-47df-b393-d9fa209f556d": "gemini-2.5-flash",
+};
+
 /** Max tokens per response, by tier.
  *  Pass-1 must fit BOTH the chat reply (typically 100–300 chars) AND the
  *  trailing `<<SUGGESTIONS>>` block (6 lines × ~50 chars). On Russian

@@ -14,7 +14,7 @@ import {
 } from "./chat_helpers.ts";
 import { buildConversationMeta } from "./chat_exchange.ts";
 import {
-  callAnthropicNonStreaming,
+  callAnthropicNonStreaming as _callAnthropicNonStreaming,
   refundDailySlotIfPaid,
   AnthropicError,
 } from "./anthropic_chat.ts";
@@ -91,13 +91,17 @@ import {
   IMAGE_LIMITS as _IMG_LIMITS,
   LEVEL_CAP as _LEVEL_CAP,
   MODEL_FOR_TIER as _MODEL_FOR_TIER,
+  MODEL_OVERRIDE_BY_USER_ID,
   MAX_TOKENS,
   PRICING as _PRICING,
 } from "./config.ts";
+import { callLLM } from "./llm_provider.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
+// ANTHROPIC_API_KEY is now read inside llm_provider.ts — chat_core no
+// longer makes the Anthropic call directly.
+const _ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -911,11 +915,15 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     });
   }
 
-  const model = MODEL_FOR_TIER[tier] ?? "claude-haiku-4-5-20251001";
+  const tierModel = MODEL_FOR_TIER[tier] ?? "claude-haiku-4-5-20251001";
+  // Per-user A/B override for the model A/B test (DeepSeek V4 Pro / Gemini
+  // 2.5 Flash). Routes through llm_provider.callLLM. Falls back to the
+  // tier model when the user isn't in the override map.
+  const model = MODEL_OVERRIDE_BY_USER_ID[req.userId] ?? tierModel;
   // Photo menu requests need more tokens for caption + suggestions; regular chat stays tight
   const baseMaxTokens = MAX_TOKENS[tier] ?? MAX_TOKENS.free;
   const maxTokens = req.photoRequest ? Math.max(baseMaxTokens, 300) : baseMaxTokens;
-  console.log(`[CHAT] tier=${tier}, model=${model}, maxTokens=${maxTokens}, photo=${!!req.photoRequest}`);
+  console.log(`[CHAT] tier=${tier}, model=${model}, maxTokens=${maxTokens}, photo=${!!req.photoRequest}, override=${MODEL_OVERRIDE_BY_USER_ID[req.userId] ? "yes" : "no"}`);
 
   // Log tail of system prompt to verify style injection
 
@@ -1413,8 +1421,7 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
 
   let result;
   try {
-    result = await callAnthropicNonStreaming({ fetch }, {
-      apiKey: ANTHROPIC_API_KEY,
+    result = await callLLM({
       model: prepared.model,
       maxTokens: prepared.maxTokens,
       systemPrompt: prepared.systemPrompt,
@@ -1422,7 +1429,7 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
     });
   } catch (e) {
     if (e instanceof AnthropicError) {
-      console.error("Anthropic API error:", e.body);
+      console.error(`LLM error (model=${prepared.model}):`, e.body);
       // Refund the daily message slot — but only for paid tiers. Free
       // tier uses a lifetime counter and has no slot to refund. The old
       // inline code refunded unconditionally; refundDailySlotIfPaid is
@@ -1439,8 +1446,9 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
+      message: `model=${prepared.model} stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
       data: {
+        model: prepared.model,
         stop_reason: result.stopReason,
         output_tokens: result.tokensUsed,
         max_tokens: prepared.maxTokens,
@@ -1563,8 +1571,7 @@ export async function processChatStreaming(
   // processChat and processChatStreaming can no longer drift apart.
   let result;
   try {
-    result = await callAnthropicNonStreaming({ fetch }, {
-      apiKey: ANTHROPIC_API_KEY,
+    result = await callLLM({
       model: prepared.model,
       maxTokens: prepared.maxTokens,
       systemPrompt: prepared.systemPrompt,
@@ -1572,7 +1579,7 @@ export async function processChatStreaming(
     });
   } catch (e) {
     if (e instanceof AnthropicError) {
-      console.error("Anthropic API error:", e.body);
+      console.error(`LLM error (model=${prepared.model}):`, e.body);
       await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
       throw new ChatCoreError(502, { error: "AI service error", details: e.body });
     }
@@ -1583,8 +1590,9 @@ export async function processChatStreaming(
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
+      message: `model=${prepared.model} stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
       data: {
+        model: prepared.model,
         stop_reason: result.stopReason,
         output_tokens: result.tokensUsed,
         max_tokens: prepared.maxTokens,

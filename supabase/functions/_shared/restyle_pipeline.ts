@@ -7,6 +7,7 @@ import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 // (image_gen imports removed — generation now happens in generate-photo
 //  edge function, fired by processPhotoTags via fetch.)
 import type { PhotoTag } from "./selfie_tags.ts";
+import { callLLM } from "./llm_provider.ts";
 
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 const ATLAS_API_KEY = Deno.env.get("ATLAS_API_KEY") ?? "";
@@ -159,27 +160,27 @@ export async function executeRestylePipeline(
   const rs = prepared.styleRestyle;
 
   // === PASS 1: non-streaming, buffer the raw character response ===
+  // Routes through callLLM so per-user model overrides (DeepSeek V4 Pro /
+  // Gemini 2.5 Flash for the A/B test) take effect on the main reply.
+  // Pass 2 below stays on Anthropic Opus regardless — restyle quality is
+  // sensitive to nuance and Anthropic remains the canonical for now.
   const t0 = Date.now();
-  const pass1Response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-      "anthropic-beta": "prompt-caching-2024-07-31",
-    },
-    body: JSON.stringify({
+  let pass1Text = "";
+  let pass1Tokens = 0;
+  let pass1StopReason: string | undefined;
+  try {
+    const pass1Result = await callLLM({
       model: prepared.model,
-      max_tokens: prepared.maxTokens,
-      system: [{ type: "text", text: prepared.systemPrompt, cache_control: { type: "ephemeral" } }],
+      maxTokens: prepared.maxTokens,
+      systemPrompt: prepared.systemPrompt,
       messages: addCacheBreakpoint(prepared.conversationHistory),
-      stream: false,
-    }),
-  });
-
-  if (!pass1Response.ok) {
-    const errBody = await pass1Response.text();
-    console.error("Anthropic API error (pass1):", errBody);
+    });
+    pass1Text = pass1Result.fullText;
+    pass1Tokens = pass1Result.tokensUsed;
+    pass1StopReason = pass1Result.stopReason;
+  } catch (e) {
+    const errBody = e instanceof Error ? e.message : String(e);
+    console.error(`LLM error (pass1, model=${prepared.model}):`, errBody);
     // Rollback message claim (only for paid tiers — free tier uses lifetime counter)
     if (prepared.tier !== "free") {
       await prepared.supabase.rpc("increment_daily_usage", { p_user_id: prepared.userId, p_messages: -1, p_tokens: 0 });
@@ -187,15 +188,8 @@ export async function executeRestylePipeline(
     throw new RestyleError(502, { error: "AI service error", details: errBody });
   }
 
-  const pass1Body = await pass1Response.json();
-  const pass1Text = pass1Body.content
-    ?.filter((b: { type: string }) => b.type === "text")
-    .map((b: { text: string }) => b.text)
-    .join("") ?? "";
-  const pass1Tokens = pass1Body.usage?.output_tokens ?? 0;
-  const pass1StopReason = pass1Body.stop_reason as string | undefined;
   const t1 = Date.now();
-  console.log(`[RESTYLE] Pass 1 done: ${pass1Text.length} chars, ${pass1Tokens} tokens, stop=${pass1StopReason}, ${t1 - t0}ms`);
+  console.log(`[RESTYLE] Pass 1 done: model=${prepared.model} ${pass1Text.length} chars, ${pass1Tokens} tokens, stop=${pass1StopReason}, ${t1 - t0}ms`);
 
   // Log full pass1 text + stop_reason — without slice() this time, so the
   // truncation question ("did Claude cut at max_tokens or did our code do it?")
