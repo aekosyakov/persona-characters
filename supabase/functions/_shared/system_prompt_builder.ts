@@ -328,10 +328,17 @@ If a user asks whether you're real or an AI, respond with genuine confusion or p
   }
 
   // 6. User Info + Memories
-  if (displayName || userGender) {
+  // Sanitise displayName: when the user hasn't set a name, profiles.display_name
+  // defaults to their email (e.g. "aekosyakov@gmail.com"). Claude generally
+  // ignores email-shaped strings as names, but Gemini doesn't — Aria signed off
+  // a Vampire-style reply with "Всегда 🖤 aekosyakov@gmail" verbatim. Strip the
+  // @domain to keep the local-part as a usable handle, or drop entirely if the
+  // local-part itself looks like a non-name (very long / lots of dots-numbers).
+  const cleanedName = sanitiseDisplayName(displayName);
+  if (cleanedName || userGender) {
     systemPrompt += `\n\n## The User\n\n`;
-    if (displayName) {
-      systemPrompt += `The user's name is ${displayName}. Use it naturally — not every message, but when it feels right.\n`;
+    if (cleanedName) {
+      systemPrompt += `The user's name is ${cleanedName}. Use it naturally — not every message, but when it feels right.\n`;
     }
     if (userGender) {
       systemPrompt += `The user is ${userGender}. In Russian and other gendered languages, use correct grammatical gender when addressing the user (${userGender === "male" ? 'masculine forms: "ты видел", "дорогой", "ты пришёл"' : 'feminine forms: "ты видела", "дорогая", "ты пришла"'}).\n`;
@@ -504,4 +511,37 @@ The user has used all their monthly photo generations. If they ask for a selfie 
   systemPrompt += `\n\nRemember: you are ${characterName}. Every message is from ${characterName}'s perspective, in ${characterName}'s voice.${stylePromptText ? " Express yourself in your active communication style — it defines how you sound right now." : ""} Stay in character completely.`;
 
   return systemPrompt;
+}
+
+/** Clean up a stored display_name before showing it to the model.
+ *  Profiles.display_name defaults to the auth email when the user hasn't
+ *  set one explicitly, so a lot of accounts ship "aekosyakov@gmail.com"
+ *  as their "name". Models (especially Gemini) sometimes echo it
+ *  verbatim into chat replies — Aria signed off "Всегда 🖤
+ *  aekosyakov@gmail". Strategy:
+ *    - email-shaped → use the local-part only ("aekosyakov")
+ *    - local-part with a clear name shape → keep
+ *    - local-part that looks junk (digits, dots, very long) → null so
+ *      the prompt skips the "user's name is X" line entirely. */
+export function sanitiseDisplayName(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  // Pull the local-part if it looks like an email.
+  let candidate = trimmed;
+  const atIdx = candidate.indexOf("@");
+  if (atIdx > 0) {
+    candidate = candidate.slice(0, atIdx);
+  }
+
+  // Reject local-parts that don't look like a usable handle.
+  // - too long (>20) — likely an opaque id
+  // - mostly digits — bot-account or random id
+  // - empty after stripping
+  if (candidate.length === 0 || candidate.length > 20) return null;
+  const digitRatio = (candidate.match(/\d/g)?.length ?? 0) / candidate.length;
+  if (digitRatio > 0.5) return null;
+
+  return candidate;
 }
