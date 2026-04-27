@@ -3,7 +3,7 @@
 // Used by both chat-stream (SSE streaming) and messenger-webhook (non-streaming).
 
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildAmbientContext } from "./ambient_context.ts";
+import { buildAmbientContext, buildUserTimeContext } from "./ambient_context.ts";
 import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
 import { processPhotoTags } from "./photo_pipeline.ts";
@@ -324,7 +324,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // --- Load user profile ---
   const { data: profile, error: profileErr } = await supabase
     .from("profiles")
-    .select("subscription_tier, display_name, city, city_asked, user_gender")
+    .select("subscription_tier, display_name, city, city_asked, user_gender, timezone")
     .eq("id", req.userId)
     .single();
 
@@ -652,7 +652,12 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     local_holidays?: Array<{ month: number; day: number; name: string; endDay?: number }>;
   } | null;
 
-  const ambientCtx = await buildAmbientContext(characterId!, canon ?? undefined);
+  const ambientCtxRaw = await buildAmbientContext(characterId!, canon ?? undefined);
+  // Append user's local time so Claude doesn't anchor on the character's
+  // timezone (or default UTC when canon is missing) and tell the user it's
+  // "almost 3am" while they're actually at 5am Amsterdam.
+  const userTimeCtx = buildUserTimeContext(profile?.timezone as string | null | undefined);
+  const ambientCtx = [ambientCtxRaw, userTimeCtx].filter((s) => s).join("\n\n");
   const userCtx = await buildUserContext(supabase, req.userId);
 
   // Resolve a structured inline-card payload when the user tapped an

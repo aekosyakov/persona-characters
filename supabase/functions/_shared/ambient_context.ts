@@ -37,7 +37,7 @@ export interface CanonLocation {
 
 /** Resolve a CharacterLocation from canon data. Returns null if canon is missing. */
 export function resolveLocation(
-  characterId: string,
+  _characterId: string,
   canonData?: CanonLocation | null,
 ): CharacterLocation | null {
   if (canonData?.current_city && canonData?.timezone) {
@@ -244,6 +244,45 @@ export function getCalendarContext(
     date: `${MONTH_NAMES[month - 1]} ${day}`,
     nearestHoliday: getNearestHoliday(localHolidays ?? [], month, day),
   };
+}
+
+// ---------------------------------------------------------------------------
+// 1c-2. User-side time context — separate from character's ambient
+// ---------------------------------------------------------------------------
+
+/**
+ * Build a one-line context block telling Claude what time it is FOR THE
+ * USER, not for the character. Without this, characters who live in a
+ * different timezone (or whose canon timezone is missing → defaults to UTC
+ * elsewhere) referenced "almost 3am" while the user was actually at 5am
+ * Amsterdam — Nikki guessing UTC when fractalkunst was at CEST. Reported
+ * 27 Apr by alexdepijp.
+ *
+ * Empty string when timezone is missing — caller skips injection.
+ */
+export function buildUserTimeContext(timezone: string | null | undefined): string {
+  if (!timezone) return "";
+  try {
+    const { hour, weekday } = getLocalParts(timezone);
+    const dayName = DAY_NAMES[weekday];
+    const minuteFmt = new Intl.DateTimeFormat("en-US", { timeZone: timezone, minute: "2-digit" });
+    const minute = minuteFmt.format(new Date());
+    const h12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
+    const ampm = hour < 12 ? "AM" : "PM";
+    const period = describeUserHour(hour);
+    return `[User local time: ${dayName} ${h12}:${minute} ${ampm} in ${timezone}${
+      period ? ` (${period})` : ""
+    }. Use this to react naturally — don't assume your own timezone.]`;
+  } catch {
+    return ""; // bad timezone string — silently skip
+  }
+}
+
+function describeUserHour(hour: number): string | null {
+  if (hour >= 0 && hour < 5) return "very late night / early morning";
+  if (hour >= 5 && hour < 8) return "very early morning";
+  if (hour >= 22) return "late night";
+  return null;
 }
 
 // ---------------------------------------------------------------------------

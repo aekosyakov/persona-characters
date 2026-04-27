@@ -1,0 +1,59 @@
+// Run with: deno test --allow-env supabase/functions/_shared/ambient_context.test.ts
+//
+// Pins the user-time context block. The bug it pins (alexdepijp+nikki,
+// 27 Apr 05:08 device): Claude wrote "it's almost 3am" while user was at
+// 05:08 Amsterdam — the character's canon timezone (or its absence,
+// silently treated as UTC by Claude) was the only time signal in the
+// prompt. buildUserTimeContext injects the user's actual local time so
+// Claude reacts to where THE USER is, not where the character is.
+
+import { assertEquals, assertNotEquals } from "jsr:@std/assert@1";
+import { buildUserTimeContext } from "./ambient_context.ts";
+
+Deno.test("buildUserTimeContext: returns empty string when timezone is null", () => {
+  assertEquals(buildUserTimeContext(null), "");
+  assertEquals(buildUserTimeContext(undefined), "");
+  assertEquals(buildUserTimeContext(""), "");
+});
+
+Deno.test("buildUserTimeContext: returns empty string for invalid timezone", () => {
+  assertEquals(buildUserTimeContext("Not/A/Timezone"), "");
+});
+
+Deno.test("buildUserTimeContext: includes IANA timezone name in output", () => {
+  const out = buildUserTimeContext("Europe/Amsterdam");
+  assertNotEquals(out, "");
+  assertEquals(out.includes("Europe/Amsterdam"), true,
+    "block must name the user's timezone so Claude doesn't speculate");
+});
+
+Deno.test("buildUserTimeContext: hint mentions late-night when hour is 1-4 in user tz", () => {
+  // Pacific/Auckland is +13/+12 — at most UTC times of day, NZ local hour
+  // sits in different windows. We can't fix the host clock; instead pick
+  // both a "definitely middle of day" and "definitely middle of night" tz
+  // pair and assert ONE of them surfaces a late-night hint, so the period
+  // helper is exercised regardless of when CI runs.
+  const tzA = buildUserTimeContext("Pacific/Auckland");
+  const tzB = buildUserTimeContext("Pacific/Honolulu");
+  const tzC = buildUserTimeContext("UTC");
+  const anyHasLateHint = [tzA, tzB, tzC].some((s) =>
+    s.includes("late night") || s.includes("very late night") ||
+    s.includes("very early morning")
+  );
+  // At any wall-clock moment, *some* timezone on Earth is at 0-7 AM. The
+  // helper has to surface that hint for at least one of the three above.
+  assertEquals(anyHasLateHint, true,
+    "at least one tz should produce a late/early hint at any UTC instant");
+});
+
+Deno.test("buildUserTimeContext: opening token is [User local time: so the prompt search is grep-friendly", () => {
+  const out = buildUserTimeContext("Europe/Amsterdam");
+  assertEquals(out.startsWith("[User local time:"), true);
+});
+
+Deno.test("buildUserTimeContext: closes the bracket — never leaks an unclosed [", () => {
+  // Defensive — an unclosed bracket would corrupt downstream regex
+  // splitters that look for [ ... ] blocks.
+  const out = buildUserTimeContext("Europe/Amsterdam");
+  assertEquals(out.endsWith("]"), true);
+});
