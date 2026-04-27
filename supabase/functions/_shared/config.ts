@@ -62,11 +62,18 @@ export const MODEL_FOR_TIER: Record<string, string> = {
  *  trailing `<<SUGGESTIONS>>` block (6 lines × ~50 chars). On Russian
  *  Cyrillic — ~2 tokens/char — that's ≈ 400–600 tokens. The previous 150
  *  was hitting the ceiling mid-suggestion and producing fragments like
- *  "я т" as standalone chips. 500 leaves headroom for poetic styles. */
+ *  "я т" as standalone chips.
+ *
+ *  Lowered from 500 → 350 (27 Apr 2026) because Claude was using the full
+ *  budget on info-dump replies (Nikki+alexdepijp, Diego: 3-bubble walls of
+ *  text on "tell me about yourself" / multi-message turns despite the
+ *  prompt's "1-2 sentences" rule). Math: ~80 tokens for suggestions block,
+ *  ~150 tokens for inline-card defer JSON when present, leaves 100-150 for
+ *  the actual reply — about 1-2 sentences in EN, 1 sentence in RU. */
 export const MAX_TOKENS: Record<string, number> = {
-  free: 500,
-  plus: 500,
-  unlimited: 500,
+  free: 350,
+  plus: 350,
+  unlimited: 350,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
