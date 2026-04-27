@@ -352,3 +352,50 @@ Deno.test("processPhotoTags: photo-reaction suggestions are English when user co
   assertEquals(result.suggestions.length, 4);
   assertExists(result.suggestions.find((s) => s.text === "you look amazing"));
 });
+
+// ─────────────────────────────────────────────────────────────────────────
+// Caption-to-image alignment — the suki+alexdepijp 27 Apr 04:15 fix
+// ─────────────────────────────────────────────────────────────────────────
+
+Deno.test("processPhotoTags: Claude's caption text becomes the Gemini photo_tag description", async () => {
+  // BUG: previously the description sent to Gemini came from the
+  // subcategory template (e.g. "casual setting, natural light"), so a
+  // chat reply that read "наушники, телефон, ночной город за окном"
+  // produced a picture of an empty daytime room — caption and image
+  // drifted apart. Now Claude's caption is THE prompt.
+  const { deps, rec } = makeDeps();
+  await processPhotoTags(
+    baseInput({ content: "покажи как ты слушаешь музыку" }),
+    "[PHOTO:object]\nнаушники, телефон, ночной город за окном — that's literally it",
+    noopLog,
+    deps,
+  );
+
+  assertEquals(rec.photoGenFired.length, 1);
+  // The fired payload's photo_tag.description must include Claude's
+  // caption — that's what Gemini is going to draw from.
+  const firedDescription = rec.photoGenFired[0].photo_tag.description;
+  assertEquals(
+    firedDescription.includes("наушники"),
+    true,
+    `expected Claude's caption ("наушники...") in image prompt, got: "${firedDescription}"`,
+  );
+});
+
+Deno.test("processPhotoTags: bare [PHOTO:type] with no caption falls back to template scene_hint", async () => {
+  // When Claude only writes the flag (no description after), there's
+  // nothing for Gemini except the subcategory template. Falling back to
+  // scene_hint preserves the existing behaviour for that case.
+  const { deps, rec } = makeDeps();
+  await processPhotoTags(
+    baseInput(),
+    "[PHOTO:selfie]",
+    noopLog,
+    deps,
+  );
+
+  assertEquals(rec.photoGenFired.length, 1);
+  const firedDescription = rec.photoGenFired[0].photo_tag.description;
+  // Description is non-empty (template scene_hint kicked in).
+  assertEquals(firedDescription.length > 0, true);
+});

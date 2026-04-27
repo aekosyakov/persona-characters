@@ -62,6 +62,31 @@ export function extractPhotoIntent(text: string): PhotoIntent | null {
   return null;
 }
 
+/** Pull out the descriptive caption Claude wrote immediately after the
+ *  photo flag — used as the Gemini image prompt so the rendered picture
+ *  matches what Claude described to the user. Without this, the image
+ *  was generated from a generic subcategory template (e.g. "casual
+ *  setting, natural light") while Claude's caption talked about
+ *  "headphones, phone, night city through the window" — image and bubble
+ *  drifted apart (suki+alexdepijp 27 Apr 04:15).
+ *
+ *  Returns the trimmed caption (everything between the flag and the next
+ *  blank line / SUGGESTIONS marker / end of text), or null when the flag
+ *  was alone on its line. Caller decides whether to fall back to the
+ *  template prompt. */
+export function extractCaptionAfterFlag(text: string): string | null {
+  if (!text) return null;
+  // Match the flag and capture everything from there up to either:
+  //   - a blank line (\n\n) — paragraph break, suggests new thought
+  //   - the <<SUGGESTIONS>> marker
+  //   - end of text
+  const m = text.match(/\[PHOTO(?::\w+)?\]\s*([\s\S]*?)(?:\n{2,}|<<SUGGESTIONS>>|$)/i);
+  if (!m) return null;
+  const caption = m[1].trim();
+  if (caption.length === 0) return null;
+  return caption;
+}
+
 /** Strip every form of the photo flag from text — used before saving the
  *  caption to the chat bubble so the marker doesn't leak into the UI.
  *

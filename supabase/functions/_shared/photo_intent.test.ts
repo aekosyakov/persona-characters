@@ -7,7 +7,7 @@
 // the test ever fails, we shipped that bug again.
 
 import { assertEquals, assertNotEquals } from "jsr:@std/assert@1";
-import { extractPhotoIntent, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
+import { extractPhotoIntent, extractCaptionAfterFlag, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
 
 // ─────────────────────────────────────────────────────────────────────────
 // extractPhotoIntent — the only path photo intent travels through now
@@ -235,4 +235,69 @@ Deno.test("stripHistoryWrapLeaks: does NOT touch [PHOTO:type] flag — that path
   // would never fire and the photo gen path would silently skip.
   const cleaned = stripHistoryWrapLeaks("[PHOTO:selfie]\nкаптион");
   assertEquals(cleaned.includes("[PHOTO:selfie]"), true);
+});
+
+// ─────────────────────────────────────────────────────────────────────────
+// extractCaptionAfterFlag — Claude's description of the photo, used as
+// the Gemini prompt so image and caption stay aligned
+// ─────────────────────────────────────────────────────────────────────────
+
+Deno.test("extractCaptionAfterFlag: captures the line after [PHOTO:type]", () => {
+  // The exact bug shape from suki+alexdepijp 27 Apr 04:15: Claude wrote
+  // "наушники, телефон, ночной город..." as the caption but Gemini
+  // received the generic subcategory template instead, drawing an empty
+  // daytime room. Now the caption travels through to Gemini.
+  const caption = extractCaptionAfterFlag(
+    "[PHOTO:object]\nнаушники, телефон, ночной город за окном — that's literally it, no cap 🎧",
+  );
+  assertEquals(
+    caption,
+    "наушники, телефон, ночной город за окном — that's literally it, no cap 🎧",
+  );
+});
+
+Deno.test("extractCaptionAfterFlag: returns null when flag is alone (nothing after)", () => {
+  // Just the flag — caller falls back to template scene_hint.
+  assertEquals(extractCaptionAfterFlag("[PHOTO:selfie]"), null);
+  assertEquals(extractCaptionAfterFlag("[PHOTO:selfie]\n"), null);
+  assertEquals(extractCaptionAfterFlag("[PHOTO:selfie]\n   \n"), null);
+});
+
+Deno.test("extractCaptionAfterFlag: returns null when no flag at all", () => {
+  assertEquals(extractCaptionAfterFlag("just a normal reply"), null);
+  assertEquals(extractCaptionAfterFlag(""), null);
+});
+
+Deno.test("extractCaptionAfterFlag: stops at blank line (paragraph break)", () => {
+  // Claude sometimes writes caption + a separate paragraph. Caption is
+  // only the first paragraph after the flag.
+  const caption = extractCaptionAfterFlag(
+    "[PHOTO:selfie]\nfirst paragraph caption\n\nsecond unrelated paragraph",
+  );
+  assertEquals(caption, "first paragraph caption");
+});
+
+Deno.test("extractCaptionAfterFlag: stops at <<SUGGESTIONS>> marker", () => {
+  // Suggestion block follows the caption. Don't pull it into the image
+  // prompt — it would confuse Gemini with chip-text content.
+  const caption = extractCaptionAfterFlag(
+    "[PHOTO:selfie]\nthe actual caption\n<<SUGGESTIONS>>\n[text] cool",
+  );
+  assertEquals(caption, "the actual caption");
+});
+
+Deno.test("extractCaptionAfterFlag: bare [PHOTO] (no :type) also works", () => {
+  // Legacy bare form. Should still capture caption after.
+  const caption = extractCaptionAfterFlag("[PHOTO]\nbare-form caption");
+  assertEquals(caption, "bare-form caption");
+});
+
+Deno.test("extractCaptionAfterFlag: case-insensitive on flag word", () => {
+  const caption = extractCaptionAfterFlag("[Photo:selfie]\nlowercase flag");
+  assertEquals(caption, "lowercase flag");
+});
+
+Deno.test("extractCaptionAfterFlag: trims caption whitespace", () => {
+  const caption = extractCaptionAfterFlag("[PHOTO:selfie]\n   spaces around   ");
+  assertEquals(caption, "spaces around");
 });

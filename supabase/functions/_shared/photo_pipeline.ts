@@ -6,7 +6,7 @@ import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
 import { findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
-import { extractPhotoIntent, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
+import { extractPhotoIntent, extractCaptionAfterFlag, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
 
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY were used by the legacy fetch-
 // to-generate-photo path; the inline waitUntil refactor uses the supplied
@@ -278,6 +278,13 @@ export async function processPhotoTags(
   // leak through. Claim/insert/fire is gated on quota separately below.
   if (!photoTag) {
     const intent = extractPhotoIntent(fullAssistantMessage);
+    // Capture Claude's caption BEFORE stripping the flag — used as the
+    // primary Gemini prompt so the rendered image matches what Claude
+    // told the user it would show. Without this, image came from a
+    // generic subcategory template and drifted from the caption (suki+
+    // alexdepijp 27 Apr "headphones, phone, night city" caption → empty
+    // daytime room image).
+    const claudeCaption = intent ? extractCaptionAfterFlag(fullAssistantMessage) : null;
     if (intent) {
       // Strip both the photo-emit flag AND any leftover [picture] suggestion
       // tag Claude prefixed by mistake. Single source of truth: stripPhotoFlag.
@@ -294,16 +301,21 @@ export async function processPhotoTags(
       const found = findSubcategory(pickedId);
       const sceneHint = found?.sub.scene_hint ?? "casual setting, natural light";
 
+      // Prefer Claude's caption — it's what the user just read in the
+      // bubble, so the picture should depict THAT. Fall back to the
+      // template scene_hint when Claude only wrote the bare flag.
+      const description = claudeCaption ?? sceneHint;
+
       photoTag = {
         tag: intent.tag,
         type: intent.genType,
-        description: sceneHint,
+        description,
         // Resolved subcategory id — used downstream so pickOutfit() hits the
         // matching pool instead of the bogus `selfie_default` key.
         subcategory: pickedId,
       } as PhotoTag & { subcategory: string };
       await log(
-        `[PHOTO] flag — claudeType="${intent.rawType}" → category=${intent.categoryId}/genType=${intent.genType}, sub=${pickedId}, scene="${sceneHint.slice(0, 60)}"`,
+        `[PHOTO] flag — claudeType="${intent.rawType}" → category=${intent.categoryId}/genType=${intent.genType}, sub=${pickedId}, source=${claudeCaption ? "claude_caption" : "template"}, desc="${description.slice(0, 80)}"`,
       );
     }
   }
