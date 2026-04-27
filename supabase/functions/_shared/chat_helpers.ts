@@ -142,11 +142,15 @@ export function isPoeticStyle(styleName: string | null | undefined): boolean {
 
 /** Apply the bubble-splitting whitespace policy:
  *
- *  Poetic styles  — collapse runs of ≥2 newlines into 1 (keep verse breaks).
- *  Everything else — replace every newline with a space, collapse double
- *                    spaces, trim. The client splits on `\n` into separate
- *                    bubbles; for non-poetic styles we want one bubble so
- *                    a casual reply doesn't fragment into 3 stuttery chunks.
+ *  Poetic styles  — collapse runs of ≥2 newlines into 1 (keep verse breaks
+ *                   for the haiku/poet feel).
+ *  Everything else — keep `\n\n` (deliberate bubble splits, like real
+ *                    texting where you fire 2-3 short messages back to
+ *                    back) but collapse any single `\n` inside a bubble
+ *                    into a space (mid-sentence soft-break, not a bubble
+ *                    boundary). Earlier policy collapsed everything to one
+ *                    bubble; users found that produced wall-of-text replies
+ *                    on long answers since Claude couldn't break them up.
  */
 export function collapseNewlinesForBubbles(
   text: string,
@@ -155,5 +159,15 @@ export function collapseNewlinesForBubbles(
   if (isPoeticStyle(styleName)) {
     return text.replace(/\n{2,}/g, "\n");
   }
-  return text.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim();
+  // Tokenize bubble boundaries with a sentinel so we can collapse single
+  // \n's into spaces without eating the \n\n we want to preserve as
+  // bubble splits. "BUBBLE" can't realistically appear in chat content.
+  const BUBBLE = "BUBBLE";
+  return text
+    .replace(/\n{2,}/g, BUBBLE)
+    .replace(/\n+/g, " ")
+    .split(BUBBLE)
+    .map((chunk) => chunk.replace(/[ \t]{2,}/g, " ").trim())
+    .filter((chunk) => chunk.length > 0)
+    .join("\n\n");
 }

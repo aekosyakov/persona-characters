@@ -300,12 +300,36 @@ Deno.test("isPoeticStyle: null/undefined safe", () => {
   assertEquals(isPoeticStyle(""), false);
 });
 
-Deno.test("collapseNewlinesForBubbles: non-poetic style → single bubble", () => {
-  // BUG: casual replies sometimes had double-newlines from prompt artifacts.
-  // The client splits on \n into bubbles, so a one-thought reply would
-  // fragment into 3 stuttery chunks. Non-poetic = collapse all newlines.
+Deno.test("collapseNewlinesForBubbles: non-poetic style preserves \\n\\n bubble splits, collapses single \\n", () => {
+  // POLICY (changed 27 Apr 2026): casual replies are now allowed multi-
+  // bubble — `\n\n` between thoughts becomes a real bubble split on the
+  // client, like real texting where you fire 2-3 short messages back to
+  // back. Single `\n` mid-sentence (soft wrap from Claude) still
+  // collapses into a space. Earlier policy collapsed everything to one
+  // bubble and produced wall-of-text replies.
   const text = "первый\n\nвторой\nтретий";
-  assertEquals(collapseNewlinesForBubbles(text, "Sarcastic"), "первый второй третий");
+  assertEquals(
+    collapseNewlinesForBubbles(text, "Sarcastic"),
+    "первый\n\nвторой третий",
+    "\\n\\n splits bubbles, lone \\n inside a bubble is just a soft wrap → space",
+  );
+});
+
+Deno.test("collapseNewlinesForBubbles: 3 short bubbles preserved as-is", () => {
+  // Real-text-style multi-fire: "jetlag's brutal\n\ni stopped fighting\n\nyou flying?"
+  // — three quick texts. Each \n\n becomes a bubble boundary downstream.
+  const text = "jetlag's brutal\n\ni stopped fighting\n\nyou flying?";
+  assertEquals(
+    collapseNewlinesForBubbles(text, "Sarcastic"),
+    "jetlag's brutal\n\ni stopped fighting\n\nyou flying?",
+  );
+});
+
+Deno.test("collapseNewlinesForBubbles: empty bubbles dropped (\\n\\n\\n\\n collapses to one boundary)", () => {
+  // Defensive against Claude over-spacing with \n\n\n. Tripled or
+  // quadrupled \n's still mean ONE bubble boundary, not two.
+  const text = "a\n\n\n\nb";
+  assertEquals(collapseNewlinesForBubbles(text, "Sarcastic"), "a\n\nb");
 });
 
 Deno.test("collapseNewlinesForBubbles: poetic style preserves verse breaks", () => {
