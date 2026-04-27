@@ -6,10 +6,11 @@ import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
 import { findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
-import { extractPhotoIntent } from "./photo_intent.ts";
+import { extractPhotoIntent, stripPhotoFlag } from "./photo_intent.ts";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+// SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY were used by the legacy fetch-
+// to-generate-photo path; the inline waitUntil refactor uses the supplied
+// supabase client directly, so neither is needed at module level anymore.
 
 // ---------------------------------------------------------------------------
 // Public interfaces
@@ -140,9 +141,18 @@ export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
       Promise.resolve(supabase.from("photo_generation_log").insert(row)).catch(() => {});
     },
     firePhotoGen: (payload) => {
-      // Diagnostic logging — every step of the fire-and-forget path writes
-      // to debug_log so we can prove from data which stage drops the
-      // request when generate-photo doesn't get an ENTRY log.
+      // Inline path: run the gen job in THIS edge function's instance via
+      // EdgeRuntime.waitUntil — no HTTP roundtrip back through the Supabase
+      // router. The previous fetch-to-generate-photo pattern produced 503s
+      // with deployment_id=null in ~25ms (router dropped the request before
+      // it reached the function), leaving placeholders pending forever.
+      // Background-task docs explicitly recommend this same-instance pattern
+      // over inter-function fetch.
+      //
+      // The job logic (gen → upload → row update → caption) lives in
+      // _shared/photo_gen_job.ts and is shared with the still-deployed
+      // generate-photo HTTP wrapper, so cron/external callers (deliver-
+      // photos) keep working unchanged.
       const log = (msg: string, data?: Record<string, unknown>) => {
         Promise.resolve(
           supabase.from("debug_log").insert({
@@ -152,27 +162,35 @@ export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
           }),
         ).catch(() => {});
       };
-      log("about to fetch generate-photo");
-      const photoFetch = fetch(`${SUPABASE_URL}/functions/v1/generate-photo`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-        },
-        body: JSON.stringify(payload),
-      }).then((res) => {
-        log(`fetch responded ${res.status}`);
-        if (!res.ok) console.error(`generate-photo returned ${res.status}`);
+
+      log("inline run via waitUntil");
+
+      const job = (async () => {
+        const { runPhotoGenJob } = await import("./photo_gen_job.ts");
+        return runPhotoGenJob(supabase, {
+          messageId: payload.message_id,
+          characterId: payload.character_id,
+          userId: payload.user_id,
+          conversationId: payload.conversation_id,
+          tier: payload.tier,
+          generationId: payload.generation_id,
+          photoTag: payload.photo_tag,
+          visualIdentity: payload.visual_identity,
+          subcategory: payload.photo_request_subcategory ?? null,
+        }, (msg, data) => log(msg, data));
+      })().then((result) => {
+        log("inline_done", { ok: result.ok, reason: result.reason });
       }).catch((err) => {
-        log(`fetch threw`, { err: String(err) });
-        console.error("Failed to fire generate-photo:", err);
+        log("inline_threw", { err: String(err).slice(0, 200) });
+        console.error("Inline photo gen threw:", err);
       });
+
       // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
       const hasEdgeRuntime = typeof EdgeRuntime !== "undefined";
       log(`EdgeRuntime present: ${hasEdgeRuntime}`);
       if (hasEdgeRuntime) {
         // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
-        EdgeRuntime.waitUntil(photoFetch);
+        EdgeRuntime.waitUntil(job);
       }
     },
     genId: () => crypto.randomUUID(),
@@ -233,6 +251,11 @@ export async function processPhotoTags(
     // anyway. The keyword-based "leaked description" cleanup is gone — see
     // selfie_tags.ts for why.
     fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
+    // Also strip [picture]/[photo]/[PHOTO] — the menu-path doesn't trigger
+    // extractPhotoIntent (photoTag is already set above), so the bracket
+    // strip below is skipped. Without this, Claude's "[picture] getting
+    // ready, ..." caption leaks the literal tag into the bubble.
+    fullAssistantMessage = stripPhotoFlag(fullAssistantMessage);
 
     await log(`MENU_PARALLEL: ${photoRequest.category}/${photoRequest.subcategory}, prompt: ${photoTag.description.slice(0, 100)}`);
   }
@@ -249,9 +272,9 @@ export async function processPhotoTags(
   if (!photoTag) {
     const intent = extractPhotoIntent(fullAssistantMessage);
     if (intent) {
-      fullAssistantMessage = fullAssistantMessage
-        .replace(/\s*\[PHOTO(?::\w+)?\]\s*/gi, " ")
-        .trim();
+      // Strip both the photo-emit flag AND any leftover [picture] suggestion
+      // tag Claude prefixed by mistake. Single source of truth: stripPhotoFlag.
+      fullAssistantMessage = stripPhotoFlag(fullAssistantMessage);
     }
     if (intent && imageQuotaRemaining > 0) {
 

@@ -1,30 +1,23 @@
 // supabase/functions/generate-photo/index.ts
 //
-// Async photo generator. Heavy work (image gen ~30-70s + upload + caption)
-// runs in this dedicated edge function so the chat-stream worker isn't held
-// open for the entire duration. Flow:
+// HTTP wrapper around runPhotoGenJob (lives in _shared/photo_gen_job.ts).
+// Kept as its own edge function for callers that can't run inline:
+//   - deliver-photos cron
+//   - any future external trigger that writes a placeholder row separately
 //
-//   1. chat-stream INSERTs a placeholder message row (status=pending, no image_url)
-//      and fires this function via fetch (no await).
-//   2. We do the actual work: image gen → upload → UPDATE the placeholder row
-//      with image_url + generation_id + watermark flag → fire caption Haiku →
-//      UPDATE again with caption text.
-//   3. Client subscribes to messages via Realtime, sees the row update, swaps
-//      the placeholder bubble for the real photo.
+// chat-stream NO LONGER calls this — the inline waitUntil path in
+// photo_pipeline.ts runs the same shared runPhotoGenJob in the chat-stream
+// instance, dodging the Supabase router altogether (avoids the 503-with-
+// deployment_id=null drops we were getting).
 //
-// Auth: service-role only (called by chat-stream).
+// Auth: service-role only.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import {
-  generateCharacterImage,
-  generateSceneImage,
-  uploadGeneratedSelfie,
-} from "../_shared/image_gen.ts";
+import { runPhotoGenJob, type PhotoJobInput } from "../_shared/photo_gen_job.ts";
 import { createEdgeLogger } from "../_shared/edge_log.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -81,211 +74,39 @@ Deno.serve(async (req: Request) => {
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-  const log = (msg: string, data?: Record<string, unknown>) => {
-    console.log(`[GEN_PHOTO] ${msg}`, data ?? "");
-  };
-
-  let messageId: string | null = null;
 
   try {
     const body = (await req.json()) as PhotoJobRequest;
-    messageId = body.message_id;
-    const {
-      character_id: characterId,
-      user_id: userId,
-      conversation_id: _conversationId,
-      tier,
-      generation_id: generationId,
-      photo_tag: photoTag,
-      visual_identity: visualIdentity,
-      photo_request_subcategory: subcategory,
-    } = body;
 
-    if (!messageId || !characterId || !userId || !photoTag) {
+    if (!body.message_id || !body.character_id || !body.user_id || !body.photo_tag) {
       return jsonResponse({ error: "Missing required fields" }, 400);
     }
 
-    log("START", {
-      messageId,
-      characterId,
-      type: photoTag.type,
+    const job: PhotoJobInput = {
+      messageId: body.message_id,
+      characterId: body.character_id,
+      userId: body.user_id,
+      conversationId: body.conversation_id,
+      tier: body.tier,
+      generationId: body.generation_id,
+      photoTag: body.photo_tag,
+      visualIdentity: body.visual_identity,
+      subcategory: body.photo_request_subcategory ?? null,
+    };
+
+    const result = await runPhotoGenJob(supabase, job, (msg, data) => {
+      console.log(`[GEN_PHOTO] ${msg}`, data ?? "");
     });
 
-    const t0 = Date.now();
-    let imageBytes: Uint8Array | null = null;
-
-    if (photoTag.type === "selfie") {
-      imageBytes = await generateCharacterImage(
-        characterId,
-        photoTag.description,
-        visualIdentity,
-      );
-    } else {
-      imageBytes = await generateSceneImage(
-        photoTag.description,
-        photoTag.type,
-        characterId,
-      );
+    if (!result.ok) {
+      return jsonResponse({ ok: false, reason: result.reason, error: result.errorMessage });
     }
-
-    const t1 = Date.now();
-    log("GEN_DONE", {
-      seconds: ((t1 - t0) / 1000).toFixed(1),
-      bytes: imageBytes?.length ?? null,
-    });
-
-    if (!imageBytes) {
-      // Mark placeholder as failed so client can show error / hide it.
-      await supabase
-        .from("messages")
-        .update({
-          metadata: {
-            type: "ai_generated",
-            photo_type: photoTag.type,
-            generation_id: generationId,
-            failed: true,
-            error: "image_gen_returned_null",
-          },
-        })
-        .eq("id", messageId);
-      return jsonResponse({ ok: false, reason: "image_gen_failed" });
-    }
-
-    const uploadResult = await uploadGeneratedSelfie(
-      imageBytes,
-      userId,
-      characterId,
-    );
-
-    const t2 = Date.now();
-    log("UPLOAD_DONE", {
-      seconds: ((t2 - t1) / 1000).toFixed(1),
-      total: ((t2 - t0) / 1000).toFixed(1),
-    });
-
-    if (!uploadResult) {
-      await supabase
-        .from("messages")
-        .update({
-          metadata: {
-            type: "ai_generated",
-            photo_type: photoTag.type,
-            generation_id: generationId,
-            failed: true,
-            error: "upload_failed",
-          },
-        })
-        .eq("id", messageId);
-      return jsonResponse({ ok: false, reason: "upload_failed" });
-    }
-
-    // First UPDATE: stamp the row with image_url so client Realtime fires
-    // and the photo appears in the chat. Caption follows in a second UPDATE
-    // a few seconds later (Haiku is fast but not instant).
-    await supabase
-      .from("messages")
-      .update({
-        content: "[photo]",
-        metadata: {
-          type: "ai_generated",
-          photo_type: photoTag.type,
-          subcategory: subcategory ?? null,
-          image_url: uploadResult.signedUrl,
-          storage_path: uploadResult.storagePath,
-          generation_id: generationId,
-          share_data: {
-            character_id: characterId,
-            tagline: "sent me this today",
-            cta: "Create your own AI friend",
-            app_url: "https://persona.ai",
-          },
-          watermark: tier === "free",
-        },
-      })
-      .eq("id", messageId);
-
-    log("MESSAGE_UPDATED_WITH_IMAGE", {
-      url: uploadResult.signedUrl.slice(0, 60),
-    });
-
-    // ── Caption (Haiku vision) — fire-and-forget; failure is non-fatal ──
-    try {
-      const charRow = await supabase
-        .from("characters")
-        .select("name, occupation")
-        .eq("id", characterId)
-        .maybeSingle();
-      const charName = charRow?.data?.name ?? "a character";
-      const charOcc = charRow?.data?.occupation ?? "a person";
-      const captionPrompt =
-        `You are ${charName}, ${charOcc}. You just took this photo and are sending it to a friend. Write a 1-sentence casual caption about what's in the photo, from YOUR perspective. Just the caption, nothing else.`;
-
-      const captionRes = await fetch(
-        "https://api.anthropic.com/v1/messages",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": ANTHROPIC_API_KEY,
-            "anthropic-version": "2023-06-01",
-          },
-          body: JSON.stringify({
-            model: "claude-haiku-4-5-20251001",
-            max_tokens: 100,
-            messages: [{
-              role: "user",
-              content: [
-                {
-                  type: "image",
-                  source: {
-                    type: "base64",
-                    media_type: "image/jpeg",
-                    data: btoa(
-                      Array.from(imageBytes, (b) => String.fromCharCode(b))
-                        .join(""),
-                    ),
-                  },
-                },
-                { type: "text", text: captionPrompt },
-              ],
-            }],
-          }),
-        },
-      );
-
-      if (captionRes.ok) {
-        const captionData = await captionRes.json();
-        const caption = captionData.content?.[0]?.text?.trim();
-        if (caption && caption.length > 3) {
-          await supabase
-            .from("messages")
-            .update({ content: caption })
-            .eq("id", messageId);
-          log("CAPTION_OK", { caption: caption.slice(0, 100) });
-        }
-      }
-    } catch (captionErr) {
-      console.error("[GEN_PHOTO] caption failed:", captionErr);
-    }
-
-    return jsonResponse({ ok: true, image_url: uploadResult.signedUrl });
+    return jsonResponse({ ok: true, image_url: result.imageUrl });
   } catch (err) {
+    await edgeLog.crash(err);
     const errMsg = err instanceof Error ? err.message : String(err);
-    await edgeLog.crash(err, { messageId });
-    console.error(`[GEN_PHOTO] crashed for message ${messageId}:`, err);
-    if (messageId) {
-      await supabase
-        .from("messages")
-        .update({
-          metadata: {
-            type: "ai_generated",
-            failed: true,
-            error: errMsg.slice(0, 200),
-          },
-        })
-        .eq("id", messageId);
-    }
-    return jsonResponse({ ok: false, reason: "exception", error: errMsg });
+    console.error(`[GEN_PHOTO] crashed:`, err);
+    return jsonResponse({ ok: false, reason: "exception", error: errMsg }, 500);
   } finally {
     await edgeLog.exit();
   }

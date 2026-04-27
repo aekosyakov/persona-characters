@@ -142,3 +142,38 @@ Deno.test("stripPhotoFlag: chat bubble never contains the marker", () => {
       `stripped output still contains a [PHOTO marker for input: ${JSON.stringify(input)}`);
   }
 });
+
+// ─────────────────────────────────────────────────────────────────────────
+// stripPhotoFlag also strips [picture] — leaked suggestion-chip tag
+// ─────────────────────────────────────────────────────────────────────────
+//
+// BUG (2026-04-27): after renaming the suggestion-chip wire tag from
+// [photo] to [picture] (to break the collision with [PHOTO:type]), Claude
+// occasionally still prefixes photo captions with [picture] from training
+// inertia — e.g. "[picture] getting ready, half-dressed up, mirror check…"
+// ended up in the visible bubble (Nikki / show-me-your-setup, 03:00 UTC).
+// stripPhotoFlag now removes [picture] too so the literal tag never leaks.
+
+Deno.test("stripPhotoFlag: strips [picture] (leaked suggestion tag)", () => {
+  const cleaned = stripPhotoFlag("[picture] getting ready, half-dressed");
+  assertEquals(cleaned, "getting ready, half-dressed");
+});
+
+Deno.test("stripPhotoFlag: strips [Picture] case-insensitively", () => {
+  const cleaned = stripPhotoFlag("[Picture] caption text");
+  assertEquals(cleaned, "caption text");
+});
+
+Deno.test("stripPhotoFlag: strips [picture] anywhere in text", () => {
+  const cleaned = stripPhotoFlag("yo [picture] cool view");
+  assertEquals(cleaned, "yo cool view");
+});
+
+Deno.test("stripPhotoFlag: leaves OTHER suggestion tags alone (only photo-family stripped)", () => {
+  // [music] / [tv] etc are legit suggestion-block tags — they live inside
+  // <<SUGGESTIONS>> and are extracted by chat_helpers.extractSuggestionsBlock,
+  // not by stripPhotoFlag. Don't accidentally remove them from the main
+  // body — that would corrupt extraction.
+  const cleaned = stripPhotoFlag("[music] track rec [tv] show pick");
+  assertEquals(cleaned, "[music] track rec [tv] show pick");
+});

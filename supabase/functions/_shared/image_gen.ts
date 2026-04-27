@@ -344,7 +344,11 @@ async function fetchBestReferenceImage(characterId: string): Promise<ReferenceIm
           console.log(`UGC reference is webp, converting to PNG...`);
           try {
             const blob = new Blob([bytes], { type: "image/webp" });
+            // @ts-ignore: createImageBitmap / OffscreenCanvas are WebWorker
+            // globals — present in Supabase Edge Runtime but not in
+            // standard Deno typings.
             const imageBitmap = await createImageBitmap(blob);
+            // @ts-ignore: OffscreenCanvas same as above
             const canvas = new OffscreenCanvas(imageBitmap.width, imageBitmap.height);
             const ctx = canvas.getContext("2d")!;
             ctx.drawImage(imageBitmap, 0, 0);

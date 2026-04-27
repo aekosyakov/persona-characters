@@ -63,9 +63,24 @@ export function extractPhotoIntent(text: string): PhotoIntent | null {
 }
 
 /** Strip every form of the photo flag from text — used before saving the
- *  caption to the chat bubble so the marker doesn't leak into the UI. */
+ *  caption to the chat bubble so the marker doesn't leak into the UI.
+ *
+ *  Strips:
+ *    [PHOTO]            — bare emit form
+ *    [PHOTO:selfie]     — typed emit form (any type)
+ *    [photo]            — lowercase variant (case-insensitive flag)
+ *    [picture]          — leaked suggestion-chip tag (after the [photo]→
+ *                         [picture] rename, Claude sometimes still prefixes
+ *                         photo captions with [picture] from training inertia.
+ *                         Doesn't trigger gen via extractPhotoIntent (regex
+ *                         only matches PHOTO), but the literal text leaks
+ *                         into the bubble. Strip here.)
+ */
 export function stripPhotoFlag(text: string): string {
-  return text.replace(/\s*\[PHOTO(?::\w+)?\]\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
+  return text
+    .replace(/\s*\[(?:PHOTO(?::\w+)?|picture)\]\s*/gi, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 function mapType(rawType: string): { categoryId: CategoryId; genType: GenType } {
