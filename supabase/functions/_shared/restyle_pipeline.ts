@@ -337,9 +337,10 @@ BLEND RULE:
 ${blendInteraction}${clicheLine}
 - Keep it chat-like — text messages, not monologues. 1-3 sentences
 - Vary signature tokens: don't repeat the same emoji or catchphrase across replies
-- Preserve emoji from the draft if present. No double line breaks
-- If style examples RHYME (Poet) — your output MUST rhyme. 2-4 rhyming lines. Rhyme over exact meaning
-- If style examples are haiku (3 lines) — follow that structure
+- Preserve emoji from the draft if present
+- If style examples RHYME (Poet) — your output MUST rhyme. 2-4 rhyming lines. Rhyme over exact meaning. Put EACH line on its own real newline (\\n), not separated by em-dashes or commas. Verses must read as verse — line breaks are mandatory for Poet output.
+- If style examples are haiku (3 lines) — follow that structure with real \\n between lines.
+- Otherwise: no double line breaks; one short paragraph.
 
 Output ONLY the reply, nothing else — no commentary, no meta-text, no explanations.`;
 
