@@ -35,7 +35,7 @@ Deno.test("isAnthropicModel: non-claude models rejected", () => {
 });
 
 Deno.test("isOverrideModel: known overrides", () => {
-  assertEquals(isOverrideModel("deepseek-v4-pro"), true);
+  assertEquals(isOverrideModel("deepseek-v3.2"), true);
   assertEquals(isOverrideModel("gemini-2.5-flash"), true);
 });
 

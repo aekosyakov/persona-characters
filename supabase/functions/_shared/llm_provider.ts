@@ -35,10 +35,14 @@ const PROVIDER_CONFIG: Record<string, {
   wireModel: string;
   vendor: "deepseek" | "gemini";
 }> = {
-  "deepseek-v4-pro": {
+  // DeepSeek V3.2 (non-reasoning) instead of V4 Pro: V4 Pro is a reasoning
+  // model that spends maxTokens on internal `reasoning_content` (like o1)
+  // so the visible `message.content` came back empty for our 300-token
+  // budget. V3.2 is plain chat: same low refusal, no hidden token spend.
+  "deepseek-v3.2": {
     url: "https://api.atlascloud.ai/v1/chat/completions",
     apiKey: ATLAS_API_KEY,
-    wireModel: "deepseek-ai/deepseek-v4-pro",
+    wireModel: "deepseek-ai/deepseek-v3.2",
     vendor: "deepseek",
   },
   "gemini-2.5-flash": {

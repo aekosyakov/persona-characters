@@ -59,15 +59,19 @@ export const MODEL_FOR_TIER: Record<string, string> = {
 
 /** Per-user model override for the A/B test. Wins over MODEL_FOR_TIER.
  *  Recognised values are routed via llm_provider.ts:
- *    "deepseek-v4-pro"  → AtlasCloud OpenAI endpoint
+ *    "deepseek-v3.2"    → AtlasCloud OpenAI endpoint (non-reasoning)
  *    "gemini-2.5-flash" → Google OpenAI-compat endpoint
  *  The override applies to BOTH the no-style single-pass path and the
  *  restyle pipeline's pass1. Pass2 (restyle text rewrite) stays on
  *  Anthropic Opus regardless — non-Anthropic streaming wrap is heavier
- *  to wire and not the bottleneck for this test. */
+ *  to wire and not the bottleneck for this test.
+ *
+ *  Why V3.2 not V4 Pro: V4 Pro is a reasoning model — it spends maxTokens
+ *  on internal reasoning_content (like o1) and our 300-token budget left
+ *  message.content empty. V3.2 is plain chat, same low-refusal property. */
 export const MODEL_OVERRIDE_BY_USER_ID: Record<string, string> = {
   // macstudiotester@gmail.com
-  "bc841961-4d3e-49a2-a9f6-c0110c0a2122": "deepseek-v4-pro",
+  "bc841961-4d3e-49a2-a9f6-c0110c0a2122": "deepseek-v3.2",
   // aekosyakov@gmail.com
   "23053f6f-9b16-47df-b393-d9fa209f556d": "gemini-2.5-flash",
 };
