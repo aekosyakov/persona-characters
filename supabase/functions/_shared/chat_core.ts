@@ -7,6 +7,7 @@ import { buildAmbientContext, buildUserTimeContext } from "./ambient_context.ts"
 import { buildUserContext } from "./user_context.ts";
 import { resolveTrackTags } from "./music_links.ts";
 import { processPhotoTags } from "./photo_pipeline.ts";
+import { stripHistoryWrapLeaks } from "./photo_intent.ts";
 import {
   extractSuggestionsBlock,
   extractCityTag,
@@ -95,7 +96,39 @@ import {
   MAX_TOKENS,
   PRICING as _PRICING,
 } from "./config.ts";
-import { callLLM } from "./llm_provider.ts";
+// All providers go through callLLMStructured now. Each provider has its
+// own wire mechanics inside llm_provider.ts (Anthropic strict tool_use,
+// DeepSeek json_object + schema-in-prompt, Gemini json_schema strict).
+// Empirically verified 16/16 across all three on the full chip-type +
+// stress-test input set (scripts/health_check.ts, 2026-04-27).
+//
+// callLLM (plain-text) is still exported for restyle_pipeline pass2 — the
+// pass2 model rewrites the message text in a roleplay style, doesn't need
+// structured output.
+import { callLLM as _callLLM, callLLMStructured, StructuredOutputError } from "./llm_provider.ts";
+void _callLLM;
+import type { ChatReplyStructured } from "./chat_reply_schema.ts";
+
+/** Tool_use / JSON envelopes add ~150-300 tokens of structural overhead.
+ *  Cyrillic is 2-3× more expensive per character than Latin in BPE
+ *  tokenizers, so a "fits in 1500" Latin reply may truncate at 1500 in
+ *  Russian. Empirical history:
+ *   - 300 → Haiku hit max_tokens, empty suggestions
+ *   - 700/1000 → Gemini truncated mid-string ("Unterminated string at 181")
+ *   - 1500 → Gemini Cyrillic still truncated mid-6th-suggestion (raw JSON
+ *     leaked into the chat bubble via graceful degrade — 2026-04-28)
+ *   - 2500 fits Cyrillic message (200 chars ≈ 600 tok) + photo + 6 sugs
+ *     + envelope with safety margin.
+ *  2026-04-29: lowered 2500 → 1000 → 500 to force short replies. AT 500
+ *  the JSON envelope (~150-300 tok) leaves <250 tok for message + photo +
+ *  6 chips. EXPECT truncation under stress — symptoms: empty/missing
+ *  suggestions array, raw `{"message":"...` leaking into the chat bubble
+ *  via parseStructuredOrDegrade, Haiku hitting max_tokens. Real length
+ *  control belongs in RESPONSE_STYLE_RULES + per-tone overrides
+ *  (system_prompt_builder.ts buildToneLengthOverride); this floor is just
+ *  a safety belt, not the primary lever. If degrade rate spikes, bump to
+ *  700-800 or split per-provider (Haiku is the most envelope-hungry). */
+const STRUCTURED_MAX_TOKENS_FLOOR = 500;
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -144,7 +177,9 @@ function addCacheBreakpoint(
   });
 }
 
-// RESPONSE_STYLE_RULES and SUGGESTION_INSTRUCTION moved to system_prompt_builder.ts
+// RESPONSE_STYLE_RULES + the structured-output reply-fields instruction live
+// in system_prompt_builder.ts (legacy SUGGESTION_INSTRUCTION + the [PHOTO:type]
+// markers were retired with the structured-output refactor).
 
 // ---------------------------------------------------------------------------
 // Public interfaces
@@ -170,6 +205,11 @@ export interface ChatCoreRequest {
   integrationContext?: { type: string; data: string };
   /** Photo menu request — forces photo generation with scene_hint */
   photoRequest?: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string; _resolvedOutfit?: string };
+  /** Action-type hint when the user tapped a typed suggestion chip
+   *  (e.g. "photo" / "music" / "tv"). Currently only "photo" is wired —
+   *  it adds a one-line nudge to the system prompt asking the model to
+   *  reliably fill photo.subject from the chip text. */
+  chipType?: string;
   /** Pickup mode — messages already saved by client, skip insert & batch wait, just combine and respond */
   pickup?: boolean;
 }
@@ -482,6 +522,10 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // Two axes: tone (delivery register, e.g. Flirty) + roleplay (aesthetic lens, e.g. Vampire)
   // Either/both/neither can be set. Legacy clients write style_id which is routed via DB trigger.
   let stylePromptText: string | null = null;
+  /** Tone slug (axis='tone' style: flirty / sarcastic / chill), passed
+   *  into buildSystemPrompt to select a per-tone length override block.
+   *  Lifted out of the styles try-block so it survives the scope. */
+  let activeToneSlug: string | null = null;
   let personalityPromptText: string | null = null;
   let styleRestyleData: PreparedChat["styleRestyle"] = null;
 
@@ -594,39 +638,45 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
       if (charFavs?.comfort_food) interestParts.push(String(charFavs.comfort_food));
       if (charFavs?.comfort_drink) interestParts.push(String(charFavs.comfort_drink));
 
-      // ROLEPLAY (lens) → system prompt: character pre-bakes lens voice in pass1
-      if (roleplayStyle) {
-        const rs = samplesFor(roleplayStyle, 8, 12);
-        if (rs.system.length > 0) {
-          // Verse-shaped lenses (poet/haiku/samurai) need an extra line-break
-          // instruction — examples are short single-line phrases so without
-          // this Claude defaults to one-paragraph prose with em-dash pauses.
-          const isVerseStyle = /haiku|poet|samurai/i.test(roleplayStyle.slug || roleplayStyle.name);
-          const verseInstruction = isVerseStyle
-            ? `\n\nFORMAT AS VERSE: break lines with REAL line breaks (\\n character). 2-5 short lines per reply, each line stands on its own. NEVER write one prose sentence stitched with em-dashes — use actual line breaks for the rhythm. Example shape:\n  "первая строка\\nвторая короче\\nтретья — и точка"`
-            : "";
-          stylePromptText = `ACTIVE ROLEPLAY LENS: ${roleplayStyle.name} — ${roleplayStyle.description}
+      // ─── Architecture (2026-04-27 refactor):
+      //   TONE (Natural / Sarcastic / Flirty / Chill) → pass1 system prompt
+      //     — sets the character's REGISTER for content generation. Affects
+      //     vocabulary and vibe of WHAT the character says.
+      //   LENS (Vampire / Poet / Pirate / Samurai) → pass2 restyle prompt
+      //     — stylistic OVERLAY applied to pass1's draft. Affects HOW the
+      //     final message is phrased (imagery/motifs/verse structure).
+      //
+      // Pre-refactor bug: stylePromptText was built from LENS and stuffed
+      // into pass1. macstudiotester (Vampire) → DeepSeek pass1 wrote rus
+      // poetry → response_format=json_object ignored → JSON parse 500.
+      // AND the lens got DOUBLE-applied (pass1 stylized + pass2 restyled).
+      //
+      // Now: pass1 gets tone (predictable, JSON-friendly). Lens lives
+      // only in pass2 where it's applied as a text rewrite — JSON output
+      // is no longer affected by lens prose.
 
-The user has picked this style as an EXPRESSIVE LENS. You remain YOU — same identity, personality, memories, biography, opinions. The lens only flavors HOW you phrase things — vocabulary, imagery, attitude. Do NOT adopt the lens as a new identity (you are not literally a vampire/pirate/samurai — you SPEAK THROUGH that aesthetic). Use lens motifs SPARINGLY — 0-2 per message, as metaphor and flavor. Never invent biographical facts from the lens.${verseInstruction}
+      // TONE → pass1 system prompt: shapes the character's register/vibe.
+      if (toneStyle) {
+        activeToneSlug = toneStyle.slug;
+        const ts = samplesFor(toneStyle, 8, 0);
+        if (ts.system.length > 0) {
+          stylePromptText = `ACTIVE TONE: ${toneStyle.name} — ${toneStyle.description}
 
-Examples of how this lens sounds (use as texture, NOT as facts about yourself):
-${rs.system.map(e => `- "${e}"`).join("\n")}`;
-        } else if (roleplayStyle.prompt_text) {
-          stylePromptText = roleplayStyle.prompt_text;
+The user has picked this tone as your CONVERSATIONAL REGISTER. You remain YOU — same identity, personality, memories, biography, opinions. The tone shapes the vibe and vocabulary of WHAT you say — emotional pitch, formality, level of warmth/edge.
+
+Examples of how this tone sounds:
+${ts.system.map(e => `- "${e}"`).join("\n")}`;
+        } else if (toneStyle.prompt_text) {
+          stylePromptText = toneStyle.prompt_text;
         }
       }
 
-      // TONE → restyle pass2: applied as register transformation on draft.
-      // Builder is pure (style_restyle_builder.ts) and pinned by
-      // style_restyle_builder.test.ts — explicit args mean a future
-      // refactor that drops a binding fails at TypeScript compile time
-      // instead of throwing a ReferenceError that the catch swallows
-      // (the Phase-4 charGender regression).
-      const restyleSource: StyleRow | null = toneStyle || roleplayStyle;
-      if (restyleSource) {
-        const rs = samplesFor(restyleSource, 8, 12);
+      // LENS → pass2 restyle. Triggered ONLY when a lens is set; tone-only
+      // turns skip restyle entirely (the tone is already in pass1).
+      if (roleplayStyle) {
+        const rs = samplesFor(roleplayStyle, 0, 12);
         styleRestyleData = buildStyleRestyleData({
-          toneStyle,
+          toneStyle: null, // tone is now applied in pass1, not restyle
           roleplayStyle,
           restyleExamples: rs.restyle,
           characterVoice: fragments.communication_block || "",
@@ -638,7 +688,7 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
           personalityType: (character.personality_type as string) || undefined,
         });
       }
-      try { await supabase.from("debug_log").insert({ tag: "STYLE_APPLIED", message: `char=${characterId} tone=${toneStyle?.name ?? '-'} lens=${roleplayStyle?.name ?? '-'} sys_len=${(stylePromptText ?? "").length}` }); } catch { /* */ }
+      try { await supabase.from("debug_log").insert({ tag: "STYLE_APPLIED", message: `char=${characterId} tone=${toneStyle?.name ?? '-'}(pass1) lens=${roleplayStyle?.name ?? '-'}(pass2) sys_len=${(stylePromptText ?? "").length}` }); } catch { /* */ }
     }
   } catch (e) {
     try { await supabase.from("debug_log").insert({ tag: "STYLE_ERROR", message: String(e) }); } catch { /* */ }
@@ -788,7 +838,15 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     memories,
     userCity,
     cityAsked,
+    // Pass1 gets the TONE only (Sarcastic / Flirty / etc) — predictable
+    // register that doesn't break JSON output. The LENS (Vampire / Poet /
+    // etc) lives in styleRestyleData and is applied by pass2 as a text
+    // rewrite, where its prose-heavy nature is harmless.
     stylePromptText,
+    // Slug of the active tone — selects the per-tone length override
+    // appended to RESPONSE_STYLE_RULES (flirty: 1 snappy bubble, sarcastic:
+    // 1-2 punchy, chill: 1-2 relaxed).
+    toneSlug: activeToneSlug,
     personalityPromptText,
     ambientContext: ambientCtx,
     userContext: userCtx,
@@ -803,6 +861,16 @@ ${rs.system.map(e => `- "${e}"`).join("\n")}`;
     outfitHint,
     trigger: req.trigger ?? null,
     triggerContext: req.triggerContext ?? null,
+    // Detected from the user's current message — picks which
+    // suggestion_examples/{lang}.json gets injected into the
+    // structured-output instruction. detectMessageLanguage falls back to
+    // "en" on empty/null input.
+    userLanguage: detectMessageLanguage(req.content),
+    // chipType "photo" → one-line system prompt hint that nudges the model
+    // to fill photo.subject from the user's text. Other chip types are not
+    // wired to system prompt yet (music/youtube/etc still flow through
+    // integrationContext on a separate path).
+    chipType: req.chipType ?? null,
   });
 
   // When the inline-card resolver couldn't build from real data, append a
@@ -1008,6 +1076,12 @@ async function postProcess(
   earlyPhotoPromise?: Promise<Uint8Array | null> | null,
   menuPhotoPromise?: Promise<Uint8Array | null> | null,
   menuPhotoTag?: import("./selfie_tags.ts").PhotoTag | null,
+  /** Structured reply from callLLMStructured. When present:
+   *   - photo intent comes from structured.photo (no regex on prose)
+   *   - suggestions come from structured.suggestions (no <<SUGGESTIONS>> parse)
+   *   - fullAssistantMessage is the clean message text already (no markers)
+   *  Absent for legacy/test paths that still pass plain text. */
+  structured?: ChatReplyStructured | null,
 ): Promise<ChatCoreResponse> {
   const _dbLog = async (tag: string, msg: string, data?: Record<string, unknown>) => {
     try {
@@ -1016,6 +1090,17 @@ async function postProcess(
   };
 
   await _dbLog("postProcess", "START", { char: prepared.characterId, user: prepared.userId.slice(0,8), tier: prepared.tier, msgLen: fullAssistantMessage.length });
+
+  // Strip history-wrap echoes BEFORE any other text processing. The model
+  // sometimes pattern-matches on the prior-turn wrap format we put in
+  // history (`[You sent a photo with caption: "..."]`, `[Отправила...:
+  // "..."]`, etc.) and copies it into its NEW reply. Real prod 2026-04-28
+  // (Nadia/Vampire/macstudiotester): pass1 returned exactly
+  // `[You sent a photo with caption: "[photo]"]` — pass2 restyled it into
+  // `[photo]`, the [photo] strip below turned it into "" and the row was
+  // skipped, leaving the user staring at a pending placeholder for 52s.
+  // Strip wraps here so the echo never reaches restyle / photo pipeline.
+  fullAssistantMessage = stripHistoryWrapLeaks(fullAssistantMessage);
 
   const {
     supabase,
@@ -1095,6 +1180,7 @@ async function postProcess(
       earlyPhotoPromise,
       menuPhotoPromise,
       menuPhotoTag,
+      claudePhotoIntent: structured?.photo ?? null,
     },
     fullAssistantMessage,
     async (msg, data) => { await _dbLog("PHOTO", msg, data as Record<string, unknown> | undefined); },
@@ -1108,16 +1194,22 @@ async function postProcess(
 
   await _dbLog("postProcess", "after_photo_section");
 
-  // --- Extract reply suggestions ---
-  // Each line in the <<SUGGESTIONS>> block is `[type] body` — Claude tags
-  // the action type semantically (no regex on body text). Server trusts the
-  // tag verbatim; the client renders the matching icon per type.
+  // --- Reply suggestions ---
+  // Structured path (callLLMStructured): suggestions come back as a typed
+  // array via the schema — no <<SUGGESTIONS>> marker on the wire.
+  // Legacy path: parse the marker out of the message text. The marker
+  // path is dead in production but kept until messenger-webhook + any
+  // non-app caller is also converted (Phase 1.5).
   await _dbLog("postProcess", "suggestions");
   let suggestions: Array<{ text: string; type: string }> = [];
-  const sugResult = extractSuggestionsBlock(fullAssistantMessage);
-  if (sugResult.hadBlock) {
-    fullAssistantMessage = sugResult.cleanedMessage;
-    suggestions = sugResult.suggestions.map((s) => ({ text: s.text, type: s.type }));
+  if (structured) {
+    suggestions = structured.suggestions.map((s) => ({ text: s.text, type: s.type }));
+  } else {
+    const sugResult = extractSuggestionsBlock(fullAssistantMessage);
+    if (sugResult.hadBlock) {
+      fullAssistantMessage = sugResult.cleanedMessage;
+      suggestions = sugResult.suggestions.map((s) => ({ text: s.text, type: s.type }));
+    }
   }
 
   // For non-app platforms, strip any stray suggestion markers
@@ -1244,6 +1336,13 @@ async function postProcess(
 
   // --- Final cleanup: strip any leaked [PHOTO]/[photo] tags before saving ---
   fullAssistantMessage = fullAssistantMessage.replace(/\s*\[photo\]\s*/gi, " ").trim();
+
+  // Strip trailing unclosed markdown brackets — artifacts from pass2
+  // (or any provider) truncating mid-link. Real prod 2026-04-28:
+  // restyle pass2 hit max_tokens at "[Thinkin" leaving an orphan opening
+  // bracket as the visible chat bubble suffix. Match: a final `[…` with
+  // no closing `]` — drop everything from that bracket onward.
+  fullAssistantMessage = fullAssistantMessage.replace(/\s*\[[^\]]*$/, "").trim();
 
   // --- Defer-path inline card: parse Claude's <<INLINE_CARD>>...<<END>> block,
   //     enrich items via free APIs (TVMaze posters, iTunes artwork), strip the
@@ -1418,47 +1517,51 @@ async function postProcess(
  */
 export async function processChat(req: ChatCoreRequest): Promise<ChatCoreResponse> {
   const prepared = await prepareChat(req);
+  const structuredMaxTokens = Math.max(prepared.maxTokens, STRUCTURED_MAX_TOKENS_FLOOR);
 
-  let result;
+  let parsed: ChatReplyStructured;
+  let tokensUsed = 0;
+  let stopReason: string | undefined;
+  let rawJson: unknown = null;
   try {
-    result = await callLLM({
+    const r = await callLLMStructured({
       model: prepared.model,
-      maxTokens: prepared.maxTokens,
+      maxTokens: structuredMaxTokens,
       systemPrompt: prepared.systemPrompt,
       messages: addCacheBreakpoint(prepared.conversationHistory),
     });
+    parsed = r.parsed;
+    tokensUsed = r.tokensUsed;
+    stopReason = r.stopReason;
+    rawJson = r.raw;
   } catch (e) {
     if (e instanceof AnthropicError) {
       console.error(`LLM error (model=${prepared.model}):`, e.body);
-      // Refund the daily message slot — but only for paid tiers. Free
-      // tier uses a lifetime counter and has no slot to refund. The old
-      // inline code refunded unconditionally; refundDailySlotIfPaid is
-      // pinned by anthropic_chat.test.ts.
       await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
       throw new ChatCoreError(502, { error: "AI service error", details: e.body });
+    }
+    if (e instanceof StructuredOutputError) {
+      console.error(`LLM structured-output error (model=${prepared.model}):`, e.detail);
+      await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
+      throw new ChatCoreError(502, { error: "AI structured-output error", details: e.detail });
     }
     throw e;
   }
 
-  // Log stop_reason + full text so future "did Claude truncate?" questions
-  // are answerable from data, not theory. The slice() that bit us before is
-  // gone — we store full_text uncapped.
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `model=${prepared.model} stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
+      message: `model=${prepared.model} stop=${stopReason ?? "?"} tokens=${tokensUsed} maxTokens=${structuredMaxTokens} structured=1`,
       data: {
-        model: prepared.model,
-        stop_reason: result.stopReason,
-        output_tokens: result.tokensUsed,
-        max_tokens: prepared.maxTokens,
-        full_text_length: result.fullText.length,
-        full_text: result.fullText,
+        model: prepared.model, stop_reason: stopReason, output_tokens: tokensUsed,
+        max_tokens: structuredMaxTokens, message_length: parsed.message.length,
+        photo_type: parsed.photo.type, suggestion_count: parsed.suggestions.length,
+        raw: rawJson, structured: true,
       },
     });
   } catch { /* logging never fails the handler */ }
 
-  return postProcess(prepared, result.fullText, result.tokensUsed);
+  return postProcess(prepared, parsed.message, tokensUsed, null, null, null, parsed);
 }
 
 // ---------------------------------------------------------------------------
@@ -1565,52 +1668,51 @@ export async function processChatStreaming(
     ) as ChatCoreStreamResult;
   }
 
-  // === SINGLE-PASS: no style — call Anthropic non-streaming, then deliver
-  // clean text. Both error handling and parsing routed through the
-  // anthropic_chat helpers (pinned by anthropic_chat.test.ts) so
-  // processChat and processChatStreaming can no longer drift apart.
-  let result;
+  // === SINGLE-PASS: no style. All providers go through structured output.
+  const structuredMaxTokensSp = Math.max(prepared.maxTokens, STRUCTURED_MAX_TOKENS_FLOOR);
+  let parsed: ChatReplyStructured;
+  let tokensUsed = 0;
+  let stopReason: string | undefined;
+  let rawJson: unknown = null;
   try {
-    result = await callLLM({
+    const r = await callLLMStructured({
       model: prepared.model,
-      maxTokens: prepared.maxTokens,
+      maxTokens: structuredMaxTokensSp,
       systemPrompt: prepared.systemPrompt,
       messages: addCacheBreakpoint(prepared.conversationHistory),
     });
+    parsed = r.parsed;
+    tokensUsed = r.tokensUsed;
+    stopReason = r.stopReason;
+    rawJson = r.raw;
   } catch (e) {
     if (e instanceof AnthropicError) {
       console.error(`LLM error (model=${prepared.model}):`, e.body);
       await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
       throw new ChatCoreError(502, { error: "AI service error", details: e.body });
     }
+    if (e instanceof StructuredOutputError) {
+      console.error(`LLM structured-output error (model=${prepared.model}):`, e.detail);
+      await refundDailySlotIfPaid(prepared.supabase, prepared.tier, req.userId);
+      throw new ChatCoreError(502, { error: "AI structured-output error", details: e.detail });
+    }
     throw e;
   }
 
-  // Truncation log — see processChat for the bug context.
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `model=${prepared.model} stop=${result.stopReason ?? "?"} tokens=${result.tokensUsed} maxTokens=${prepared.maxTokens}`,
+      message: `model=${prepared.model} stop=${stopReason ?? "?"} tokens=${tokensUsed} maxTokens=${structuredMaxTokensSp} structured=1`,
       data: {
-        model: prepared.model,
-        stop_reason: result.stopReason,
-        output_tokens: result.tokensUsed,
-        max_tokens: prepared.maxTokens,
-        full_text_length: result.fullText.length,
-        full_text: result.fullText,
-        path: "streaming-photoRequest",
+        model: prepared.model, stop_reason: stopReason, output_tokens: tokensUsed,
+        max_tokens: structuredMaxTokensSp, message_length: parsed.message.length,
+        photo_type: parsed.photo.type, suggestion_count: parsed.suggestions.length,
+        raw: rawJson, path: "streaming-photoRequest", structured: true,
       },
     });
   } catch { /* logging never fails the handler */ }
 
-  // Pass full text (with tags) to postProcess — it strips tags and fires
-  // generate-photo if a photo tag is present.
   const emptyStream = new ReadableStream({ start(c) { c.close(); } });
-  const spPostProcess = postProcess(prepared, result.fullText, result.tokensUsed, null, null, menuPhotoTag);
-
-  return {
-    conversationId: prepared.conversationId,
-    anthropicStream: emptyStream,
-    postProcess: spPostProcess,
-  };
+  const spPostProcess = postProcess(prepared, parsed.message, tokensUsed, null, null, menuPhotoTag, parsed);
+  return { conversationId: prepared.conversationId, anthropicStream: emptyStream, postProcess: spPostProcess };
 }

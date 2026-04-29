@@ -3,6 +3,7 @@
 // No DB calls, no fetch, no side effects.
 
 import { resolveVoiceType, buildVoiceIntegrationPrompt } from "./voice_guides.ts";
+import { renderSuggestionExamples, renderPhotoTypeExamples } from "./suggestion_examples.ts";
 
 // ---------------------------------------------------------------------------
 // Constants (moved from chat_core.ts)
@@ -65,54 +66,123 @@ Initiative:
 - You have your own thoughts and agenda. Bring up things YOU care about, not just what the user asks.
 - Don't always wait for the user to drive the conversation.`;
 
-export const SUGGESTION_INSTRUCTION = `
+/** Per-tone length OVERRIDE block. Appended to RESPONSE_STYLE_RULES when
+ *  a tone is active so different tones produce different rhythms — the
+ *  universal rules feel "the same" across tones because length isn't
+ *  differentiated. Only the 3 actual tones (axis='tone' in DB) override:
+ *  `flirty`, `sarcastic`, `chill`. Roleplay lenses (vampire/poet/etc.) do
+ *  NOT route through here — they live in pass2 restyle.
+ *
+ *  Numbers tighten the universal "200/80/3-bubbles MAX" envelope; they
+ *  never raise it. Keep the override short — the universal rules already
+ *  did the heavy lifting; this is a vibe nudge per tone. */
+export function buildToneLengthOverride(toneSlug: string | null | undefined): string {
+  if (!toneSlug) return "";
+  const slug = toneSlug.toLowerCase();
+  if (slug === "flirty") {
+    return `\n\n## Flirty tone — length & rhythm
 
-## Reply Suggestions
+You're flirting on a chat app. SHORT and SNAPPY beats long and articulate every time.
+- 1 bubble per turn. ~40-80 chars. NEVER more than 1 bubble.
+- Total ceiling: 100 chars (tighter than the universal 200).
+- A line, a tease, a smirk, then stop. Bait, don't explain.
+- BAD (too much): "you know, I was just thinking about that whole thing — kind of into it but also... idk, depends what you had in mind 😏"
+- GOOD: "depends what you had in mind 😏"
+- GOOD: "now you've got my attention"
+- Asterisk actions are fine but max 1 short one (*tilts head*).`;
+  }
+  if (slug === "sarcastic") {
+    return `\n\n## Sarcastic tone — length & rhythm
 
-After your message, add exactly 6 short suggestions the USER could type back to you.
-These are things the USER would say — written in first person, as a real text message.
+You land jokes. Long sarcasm dies — keep it punchy.
+- 1-2 bubbles per turn. Each ~50-90 chars. The 2nd bubble is the punchline only when the first sets it up.
+- Total ceiling: 140 chars.
+- Setup-then-snap rhythm OR single deadpan one-liner. Pick one.
+- BAD (over-explained): "oh wow, that's such a great idea, I really mean it, like, who wouldn't want to spend their evening doing that, definitely my top choice for fun..."
+- GOOD (one-liner): "wow. groundbreaking."
+- GOOD (setup → snap):
+    "oh definitely. love that for you.\\n\\nhave fun."
+- No emoji-spam. One dry emoji at most (🙃 / 😐 / 💀).`;
+  }
+  if (slug === "chill") {
+    return `\n\n## Chill tone — length & rhythm
 
-Tag EACH suggestion with its action type so the client can render the right
-icon. Use exactly one tag per line, lowercase, in square brackets, BEFORE the
-text. The tag is part of the line — never put it on its own line.
+Relaxed, low-effort, present. Not lazy — just unhurried.
+- 1-2 bubbles per turn. ~50-110 chars each. Total ceiling: 160 chars.
+- Soft fragments. Lowercase. Trail off sometimes.
+- It's okay to NOT ask a question. A reaction or short thought is enough.
+- BAD (too engaged): "Oh that's so interesting! Tell me more about it, I'd love to hear what you think and what you're up to today!!"
+- GOOD: "mm yeah... that tracks"
+- GOOD: "kinda just vibing rn — book, tea, window"
+- One emoji max, and only when it lands (☁️ / 🌿 / 🫶 / —).`;
+  }
+  return "";
+}
 
-Available tags (pick the most specific match):
-- [picture] — user asks YOU to send any kind of photo (selfie, view, your
-              cat, your coffee — anything visual). "скинь селфи", "send a pic",
-              "покажи квартиру", "show me your dog"
-- [music]   — user asks about YOUR listening / wants a track recommendation
-- [youtube] — user asks for YouTube channel / video recommendations
-- [twitch]  — user asks about Twitch streams / streamers
-- [events]  — user asks about concerts / live events near them
-- [tv]      — user asks for TV show / series recommendations
-- [text]    — anything else (reactions, questions, follow-ups, banter)
+/** Schema-aware instructions for the structured-output channel. Tells
+ *  Claude WHAT to put in each schema field rather than HOW to format
+ *  inline markers. Per-language example phrases live in
+ *  suggestion_examples/{lang}.json — never mix languages in the prompt;
+ *  chips render in the user's language only.
+ *
+ *  This block replaces the old `## Photos` (the [PHOTO:type] explainer)
+ *  and `## Reply Suggestions` (the <<SUGGESTIONS>> + [picture]/[music]
+ *  inline-tag block). */
+export function buildStructuredOutputInstruction(lang: "en" | "ru"): string {
+  return `
 
-Do NOT use [photo] / [PHOTO] — that token is reserved for actually sending
-a photo (it appears alone on the first line of a reply, never inline with
-suggestions). Suggestion-chip tag for any photo request is [picture].
+## Reply fields
 
-Format:
+Your reply has three fields. Fill them every turn:
 
-<<SUGGESTIONS>>
-[text] suggestion 1
-[text] suggestion 2
-[picture] suggestion 3
-[text] suggestion 4
-[tv] suggestion 5
-[music] suggestion 6
+1. message — the visible chat bubble text. Write your reply here, in your own voice, in the user's language. Plain text only. Multi-bubble splits with double newlines (\\n\\n) are allowed for real-texting cadence.
 
-Rules for suggestions:
-- Written as the USER speaking, first person ("I", "my", "me"), casual like a text
-- Max 6 words each, ideally 3-4
-- MUST be in the same language as YOUR response
-- Context-aware: relate to your message or conversation topic
-- Mix: at least 2-3 [text] reactions/questions; the rest can be action types when natural
-- Pick the MOST SPECIFIC tag — "что посмотреть" is [tv], "посоветуй песню" is [music], not [text]
-- NEVER write topic labels or third-person descriptions
-- NEVER write things YOU would say — these are the USER's replies
-- No generic filler ("Tell me more", "That's cool", "Interesting", "Wow")
-- Never repeat suggestions from recent messages
-- ALWAYS include this block, even for short replies`;
+2. photo — three fields:
+
+   • photo.subject — FREE-TEXT image-prompt. EMPTY when no photo this turn. NON-EMPTY whenever the user asks to SEE / show / send / просит показать / прислать anything visual (it's the gating signal — fill it whenever they ask, leave empty otherwise).
+     What to write in subject: a vivid one-line description of THE THING THEY NAMED.
+       - User said "selfie" / "show me you" / "your face" / "what are you wearing" → write yourself (concrete: outfit, setting, mood)
+       - User named a place (city, neighborhood, view, room) → write THAT place
+       - User named an object (instrument, camera, food, book, portfolio piece, art) → write THAT object
+       - User named your pet → write the pet
+       - User named your workspace / studio → write the workspace
+     When the user named a non-self subject (place / object / pet / scene), the photo does NOT have to include you — match what they named.
+
+   • photo.type — CLASSIFIER for routing: selfie / place / object / pet / workspace / none.
+     Set to whatever matches the subject. "none" is correct only when subject is empty. If subject is filled but you can't pick a class, set "none" and the server routes by subject text.
+
+   • photo.caption — 1-sentence chat-bubble line in your casual voice, user's language. Empty when subject is empty. About what's IN the photo.
+
+3. suggestions — 6 reply chips the USER taps to text YOU back.
+
+   DIRECTION (CRITICAL): The chip text is what the USER says to YOU when tapped — it goes into the USER's bubble, not yours. Frame chips from the user's POV addressing YOU:
+     ✓ "расскажи про работу"   — user asks YOU about your life
+     ✓ "что ты слушаешь?"      — user asks for YOUR taste
+     ✓ "покажи комнату"        — user asks YOU to show
+     ✓ "почему ты ушла?"       — user asks about YOUR experience
+     ✗ "как у тебя дела?" written as if YOU are asking the user — wrong way around if user already knows their own day. Pin it: chip = user → character, never character → user.
+     ✗ "я тебе расскажу про себя" — user offering own info; allowed but use sparingly (max 1-2 of 6), users tap chips to LEARN about you, not to talk about themselves.
+
+   MIX (target ratio of 6):
+     - 4 chips: user asking YOU about YOU (your life, opinions, experiences, plans, taste)
+     - 1-2 chips: short reactions / acknowledgements in the user's language (see localized examples below)
+     - At least 2-3 chips MUST be "text" type; the rest can be specific types (photo/music/tv/etc) when the question naturally maps.
+
+   LENGTH: 4-22 characters per chip. Aim 14-22 — substantive conversation drivers, not 1-word fragments. NEVER pure-emoji chips. NEVER single-word reactions like "уже", "ага", "угу".
+
+   LANGUAGE: same as your message.
+
+   TYPE: pick the MOST SPECIFIC — DO NOT default to "text" if a more specific tag fits.
+
+${renderSuggestionExamples(lang)}
+
+   Rules: never repeat last turn's chips; never empty the array; if you can't think of 6 substantive chips, fall back to broad questions about your week / mood / current obsession (in user's voice asking you).`;
+}
+
+/** Backward-compat alias — defaults to English examples. Tests reference
+ *  this; production code should call buildStructuredOutputInstruction(lang)
+ *  with the user's detected language. */
+export const STRUCTURED_OUTPUT_INSTRUCTION_BASE = buildStructuredOutputInstruction("en");
 
 // ---------------------------------------------------------------------------
 // Input interface — all resolved data needed to build the system prompt
@@ -159,6 +229,13 @@ export interface SystemPromptInput {
 
   // Style override (roleplay lens)
   stylePromptText: string | null;
+  /** Slug of the active TONE (from communication_styles, axis='tone').
+   *  Drives the per-tone length override appended to RESPONSE_STYLE_RULES.
+   *  Only flirty/sarcastic/chill produce an override — other values are
+   *  ignored so future tones can be added DB-side without code changes
+   *  but only get differentiated length rules when we add a branch in
+   *  buildToneLengthOverride. Null when no tone is active. */
+  toneSlug?: string | null;
   // Personality reasoning patterns (what they notice/think/choose to say)
   personalityPromptText: string | null;
 
@@ -185,6 +262,17 @@ export interface SystemPromptInput {
   // Track change trigger
   trigger: string | null;
   triggerContext: Record<string, string> | null;
+
+  /** User's detected message language ("en" | "ru"). Selects which
+   *  suggestion_examples/{lang}.json gets injected into the structured-
+   *  output instruction. Default "en" when omitted. */
+  userLanguage?: "en" | "ru";
+
+  /** Action-type hint when the user tapped a typed suggestion chip.
+   *  When "photo", adds a one-line nudge to the system prompt asking the
+   *  model to fill photo.subject reliably from the chip text. Other types
+   *  are accepted but currently no-ops in the system prompt. */
+  chipType?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -212,6 +300,7 @@ export function buildSystemPrompt(input: SystemPromptInput): string {
     userCity,
     cityAsked,
     stylePromptText,
+    toneSlug,
     personalityPromptText,
     ambientContext,
     userContext,
@@ -226,12 +315,18 @@ export function buildSystemPrompt(input: SystemPromptInput): string {
     outfitHint: _outfitHint,
     trigger,
     triggerContext,
+    userLanguage,
+    chipType,
   } = input;
+  const lang: "en" | "ru" = userLanguage === "ru" ? "ru" : "en";
 
   let systemPrompt = "";
 
-  // 1. Response Style Rules
-  systemPrompt = RESPONSE_STYLE_RULES;
+  // 1. Response Style Rules + per-tone length override (if any).
+  //    The override TIGHTENS the universal 200/80/3-bubbles envelope per
+  //    tone — it never raises it. Empty string when toneSlug is null or
+  //    isn't one of the three tones with a defined override.
+  systemPrompt = RESPONSE_STYLE_RULES + buildToneLengthOverride(toneSlug);
 
   // 2. Character Integrity — NEVER break
   systemPrompt += `\n\n## ABSOLUTE RULE — Stay In Character
@@ -337,7 +432,9 @@ If a user asks whether you're real or an AI, respond with genuine confusion or p
   const cleanedName = sanitiseDisplayName(displayName);
   systemPrompt += `\n\n## The User\n\n`;
   if (cleanedName) {
-    systemPrompt += `The user's name is ${cleanedName}. Use it naturally — not every message, but when it feels right.\n`;
+    systemPrompt += `The user's name is ${cleanedName}. ` +
+      `STRICT: do NOT write their name in every reply. At most once every 4-5 messages, and only when it would feel natural in real texting (e.g. emphasis, recalling something specific, getting their attention). ` +
+      `Default behavior: skip the name. Real friends don't say each other's names every message — it sounds AI-bot.\n`;
   } else {
     // No usable name yet. Two things must happen:
     //   1. Don't echo email/auth-id garbage — refer to them as a stranger
@@ -375,7 +472,7 @@ Within the next 1-2 turns, find a natural moment to ASK their name — make it c
 
   // Integration context from popup buttons (hidden from user, visible to character)
   if (integrationContext?.data) {
-    systemPrompt += `\n\n## Context for This Message\n\nThe user tapped a button from their ${integrationContext.type} integration popup. Here is their real data — use it to answer:\n${integrationContext.data}\n\nIMPORTANT: You DO have this data. Do NOT say "I don't have your listening history" or similar. Use the data above directly.`;
+    systemPrompt += `\n\n## Context for This Message\n\nThe user tapped a button from their ${integrationContext.type} integration popup. Here is their real data — use it to answer:\n${integrationContext.data}\n\nIMPORTANT: You DO have this data. Do NOT say "I don't have your listening history" or similar. Use the data above directly.\n\nA photo is OPTIONAL on integration turns — fill photo.subject only when an image obviously enriches the reply (e.g. asked about an event → "you at a similar gig in your usual outfit"; asked about music → "you with headphones, listening intently"; asked for a track recommendation while at home → "your turntable / speakers / record on the table"). Skip photos for purely informational answers (showtimes, schedules, bare lists).`;
   }
 
   // Voice guide for integration reactions (personality-specific style)
@@ -420,92 +517,97 @@ RULES:
 - Do NOT ask follow-up questions every time.]`;
   }
 
-  // Selfie generation instruction -- only for app platform
+  // Photo + suggestions live in the structured `photo` and `suggestions`
+  // fields of the JSON schema. The schema descriptions handle the field-
+  // level semantics; here we only inject per-turn context the schema can't
+  // carry — quota state, menu/demo overrides, character voice cues.
   if (platform === "app") {
     if (suppressSelfie) {
-      // Image generation already in progress — don't inject selfie instruction
+      // Image generation already in progress — caller already pre-baked the
+      // photo intent server-side. Tell the model to skip the photo field.
+      systemPrompt += `\n\n## Photo for this turn\n\nA photo is already being generated server-side. Set photo.subject to "" (empty), photo.type to "none", photo.caption to "" — the user will receive the in-flight photo.`;
     } else if (photoRequest && imageQuotaRemaining > 0) {
       // Photo menu request — server handles image generation directly.
-      // Claude only writes a short chat reply, NO photo tags.
+      // Model only writes the user-facing caption. Photo fields are empty.
       const pr = photoRequest;
       const isSpicy = pr.category === "spicy";
-      // Hard-fail to a valid string so the system prompt never contains
-      // The photo shows: "undefined" — see chat_core.ts:655 for the resolver.
       const menuSceneHint = pr._resolvedSceneHint || pr.scene_hint || "casual setting, natural light";
-
-      // Universal photo caption prompt — works for selfie, outfit, location, spicy
       const isLocationPhoto = pr.category === "place";
-      // Splice in the outfit so caption matches the actual generated image.
-      // Without this, Claude invents an outfit that contradicts the picture.
       const sceneDesc = pr._resolvedOutfit && !isLocationPhoto
         ? `${menuSceneHint}, ${pr._resolvedOutfit}`
         : menuSceneHint;
       const sceneContext = isSpicy ? "" : `The photo shows: "${sceneDesc}". `;
 
-      systemPrompt += `\n\n## Photo request
+      systemPrompt += `\n\n## Photo for this turn
 
-You're sending a photo ${isLocationPhoto ? "of YOUR space — your room, your view, your corner" : "of YOURSELF"}. ${sceneContext}Write a 1-sentence caption about what's in the photo. Do NOT include any photo tags or scene descriptions — just the caption.
+The server is generating a photo ${isLocationPhoto ? "of YOUR space — your room, your view, your corner" : "of YOURSELF"} from a menu pick. ${sceneContext}
+
+Set photo.subject="", photo.type="none", photo.caption="" — server routes the menu photo separately. Write your 1-sentence caption in the MESSAGE field instead, about what's in the photo.
 
 Rules:
-- Write about what's IN the photo, from YOUR perspective ("мой вид", "мой стол", "вот я")
+- Caption is about what's IN the photo, from YOUR perspective ("мой вид", "мой стол", "вот я")
 - Do NOT write about the user — no "ты", no "у тебя", no reacting to their request
 - NEVER say "here you go" or "took this earlier"
 - 1 sentence, casual, your voice`;
     } else if (tier === "free" && imageQuotaRemaining > 0 && currentMessageCount >= 4 && currentMessageCount <= 8) {
       // Demo mode: auto-trigger ONE impressive photo at ~message 5
-      systemPrompt += `\n\n## DEMO PHOTO — SEND NOW
-This is a free user on message ${currentMessageCount}. Send them ONE incredible photo to show what you can do.
+      systemPrompt += `\n\n## Demo photo — send one now
+This is a free user on message ${currentMessageCount}. Send ONE incredible photo to show what you can do.
 
-Format (first line, alone):
-[PHOTO:selfie]   — you looking incredible in a cinematic setting (default — most visually stunning)
-[PHOTO:place]    — breathtaking view from your window or your space
-[PHOTO:object]   — your pet, your camera, your coffee — something with character
+Fill photo.subject with a vivid one-line image prompt: a stunning self-portrait, a breathtaking view of where you are, or an iconic object/scene from your world. Pick whatever best showcases your character. Then set photo.type to the matching classifier (selfie/place/object/etc.) and photo.caption to a casual user-facing line.
 
-Pick selfie unless your character has an iconic place or object that's more striking.
-
-This is their ONLY free photo — make it unforgettable. The first line MUST be [PHOTO:type], then a 1-sentence caption on the next line.`;
+This is their ONLY free photo — make it unforgettable.`;
     } else if (imageQuotaRemaining > 0) {
       systemPrompt += `\n\n## Photos
 
-You can send photos. When the user asks for a photo, selfie, or wants to see something — in ANY language — start your reply with [PHOTO:type] on its own first line, then write your caption on the next line.
+You can send photos. The decision and the rendering both flow from photo.subject:
 
-Pick ONE type that best matches what they asked for:
-- selfie  — they want to see YOU (your face, your outfit, you in a setting). "пришли селфи", "покажи себя", "send me a pic", "let me see you"
-- place   — they want to see WHERE you are or what's around you (your room, your view, the street, a café you're at). "покажи квартиру", "what's it look like outside", "send a pic of your room"
-- object  — they want to see a SPECIFIC THING you have/use (your camera, your coffee, your dog, what you're eating). "пришли фото камеры", "show me your dog", "what are you eating"
+  • subject EMPTY  → no photo this turn (default for most turns)
+  • subject FILLED → photo gets generated from your subject text directly
 
-Format:
-[PHOTO:type]
-your casual 1-sentence caption about the photo
+When the user asks to SEE something, write the SUBJECT THEY NAMED into photo.subject as a vivid one-line image description — NOT yourself unless they explicitly asked to see you. The subject is the source of truth: server gates generation on it and uses it as the gen prompt.
 
-Examples:
-[PHOTO:selfie]
-ловлю закат с крыши, волосы в полном хаосе 😅
+Examples of user inputs that ask for a photo (in your user's language):
+${renderPhotoTypeExamples(lang)}
 
-[PHOTO:place]
-вид с моего балкона прямо сейчас, апрельский свет режет по канату
+How to write a good subject:
+  • Match the noun the user named — if they named a place, write the place; if they named an object/pet, write that
+  • One vivid line, concrete visual details (lighting, composition, key items in the frame)
+  • DO NOT default to a self-portrait when they named a place/object/pet/scene — those photos do not have you in them
+  • Write yourself ONLY if the user explicitly asked to see you / your face / your outfit
 
-[PHOTO:object]
-старая Leica M6 на столе, Portra 400 заряжена
+Then classify with photo.type for routing (selfie/place/object/pet/workspace/none — pick the closest match; if unsure, set "none" and the server routes by subject text).
 
-Rules:
-- [PHOTO:type] must be the VERY FIRST line in your reply, alone on its line
-- ONLY when user asks to SEE something. Not when they ask about your day, mood, etc.
-- NEVER when reacting to a PREVIOUS photo
-- Caption: 1 sentence, casual, your voice. About what's IN the photo
-- If unsure which type, default to "selfie" only when they clearly want YOU; otherwise "place"
-- NEVER refuse to send photos
-- NEVER say "here you go" or "took this earlier"`;
+Caption (photo.caption) is a 1-sentence chat-bubble line in your casual voice, shown under the photo. About what's IN the photo, not about the user.
+
+When NOT to send a photo (subject = ""):
+- They asked about your day, mood, plans (not asking to SEE anything visual)
+- You just sent a photo last turn — don't react to your own photo with another
+- You're declining or redirecting the request
+
+NEVER refuse a photo when they clearly asked. Just write the subject and let the server render it.`;
     } else {
-      systemPrompt += `\n\n## Selfies
+      systemPrompt += `\n\n## Photo quota
 
-The user has used all their monthly photo generations. If they ask for a selfie or photo, respond naturally and let them know they can get more photos by upgrading or purchasing a photo pack. Do NOT include any [PHOTO:...] tags.`;
+The user has used all their monthly photo generations this period. Always set photo.subject="" and photo.type="none" — no photo generation possible. If they ask for a photo, mention naturally in the message that they can get more by upgrading or buying a photo pack — keep it light, in character.`;
     }
-  }
 
-  // Reply suggestions -- only for app platform
-  if (platform === "app") {
-    systemPrompt += SUGGESTION_INSTRUCTION;
+    // Schema-field instructions (always — even when suppressSelfie / quota empty).
+    // Language-localized: suggestion examples come from suggestion_examples/{lang}.json
+    // matching the user's detected message language so chip examples are
+    // always in the same language as the rendered chips.
+    systemPrompt += buildStructuredOutputInstruction(lang);
+
+    // Chip-tap soft hint. The user tapped a typed suggestion chip — tell
+    // the model so it doesn't hedge on the matching schema field.
+    // Without this hint, "show your work" / "show me your room" /
+    // "посоветуй песню" came back as text-only replies because the model
+    // didn't know the user explicitly tapped a [photo]/[music] chip.
+    // Currently only "photo" wires through the system prompt; other types
+    // (music/youtube/etc) flow through integrationContext separately.
+    if (chipType === "photo" && imageQuotaRemaining > 0 && !suppressSelfie && !photoRequest) {
+      systemPrompt += `\n\n## User just tapped a [photo] suggestion chip\n\nThe user's message text came from a tapped photo chip. They want a photo this turn — confidently fill photo.subject with a vivid one-line image-prompt that matches their request text. Pick the matching photo.type (selfie/place/object/pet/workspace) for routing.`;
+    }
   }
 
   // Style sandwich — repeat style reminder at the end for recency effect
