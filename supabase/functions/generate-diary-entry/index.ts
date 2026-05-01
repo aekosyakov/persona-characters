@@ -306,6 +306,7 @@ async function generateDiaryEntry(
     .select("id, memory_type, content, importance")
     .eq("user_id", userId)
     .eq("character_id", characterId)
+    .is("archived_at", null)
     .order("importance", { ascending: false })
     .limit(15);
 
