@@ -7,6 +7,7 @@
 //   - taste profile fields: bio_short, interests, favorites, personality_traits, chip_palette
 
 import { z } from "https://esm.sh/zod@3.23.8";
+import { RANDOM_POOLS } from "./random_pools.ts";
 
 // ---------------------------------------------------------------------------
 // Schema definitions
@@ -346,28 +347,30 @@ function buildFallbackFavorites(
   structuredInterests: Array<{ category_id: string; subcategories: string[] }> | undefined,
   seed: string,
 ): UgcProfile['favorites'] {
-  const MUSIC_POOL = ['Tame Impala', 'Frank Ocean', 'SZA', 'Radiohead', 'Tyler the Creator', 'Billie Eilish', 'Kendrick Lamar', 'Arctic Monkeys', 'Mac DeMarco', 'Phoebe Bridgers', 'Little Simz', 'Stromae', 'Rosalia', 'Peggy Gou', 'FKA twigs', 'James Blake', 'Bad Bunny', 'Charli XCX', 'Fred again..', 'Caroline Polachek', 'Aldous Harding', 'Big Thief', 'Sudan Archives', 'Jamie xx'];
+  // 2026-05-01: music / drink / food / place / podcast pulled from the
+  // shared 100+ entry pools in characters/_shared/random_pools/ via the
+  // generated random_pools.ts module. Previously these were short
+  // hardcoded arrays (MUSIC_POOL=24, DRINK_POOL=10, etc.) which echoed
+  // the same picks across UGC characters when Claude-enrich timed out
+  // — same shape as the cortado bug in the curated-character path.
+  // Now UGC characters draw from ~100-320 entries each, deterministic
+  // per-character via the seed-hash.
+  //
+  // Show / book / game are NOT in the shared pool yet (the shared pools
+  // currently cover drinks/foods/places/interests/music). Those four
+  // remain hardcoded here until we extend the shared pools.
+
   const SHOW_POOL = ['Fleabag', 'Succession', 'The Bear', 'Euphoria', 'Severance', 'Beef', 'Arcane', 'White Lotus', 'Atlanta', 'Killing Eve', 'Normal People', 'Shogun', 'Dark', 'Black Mirror', 'The Expanse', 'Mr. Robot', 'Better Call Saul', 'I May Destroy You'];
   const BOOK_POOL = ['Norwegian Wood', 'The Secret History', 'Piranesi', 'Tomorrow and Tomorrow', 'Circe', 'Project Hail Mary', 'Klara and the Sun', 'The Alchemist', 'Dune', 'Pachinko', 'The Midnight Library', 'Station Eleven', 'Never Let Me Go', 'Stoner', 'A Little Life'];
   const GAME_POOL = ['Stardew Valley', 'Zelda: TOTK', 'Elden Ring', 'Hades', 'Celeste', 'Baldur\'s Gate 3', 'Disco Elysium', 'Outer Wilds', 'Hollow Knight', 'Slay the Spire'];
-  const PODCAST_POOL = ['Kurzgesagt', 'Trash Taste', 'Lex Fridman', 'Hot Ones', 'Diary of a CEO', 'Normal Gossip', 'Maintenance Phase', '99% Invisible'];
-  const DRINK_POOL = ['Oat milk latte', 'Matcha latte', 'Cold brew', 'Chai', 'Earl Grey', 'Flat white', 'Hot chocolate', 'Iced Americano', 'Espresso tonic', 'Mint tea'];
-  const FOOD_POOL = ['Ramen', 'Pad thai', 'Margherita pizza', 'Pho', 'Tacos', 'Bibimbap', 'Pasta carbonara', 'Dumplings', 'Okonomiyaki', 'Shakshuka'];
-  const PLACE_POOL = [
-    'A quiet rooftop at golden hour', 'A corner booth in a dimly lit bar',
-    'A hidden bookshop cafe', 'A lakeside dock at sunset',
-    'The top row of a cinema', 'A window seat on a rainy day',
-    'A night market in Bangkok', 'A mountain cabin at dawn',
-    'A vinyl shop basement', 'A 24-hour diner at 3am',
-  ];
 
   // Seed from characterId (high entropy — different characters always get different picks).
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
     hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
   }
-  const pick = <T>(arr: T[], salt: number): T => arr[Math.abs((hash + salt * 31) | 0) % arr.length];
-  const pickN = <T>(arr: T[], n: number, salt: number): T[] => {
+  const pick = <T>(arr: readonly T[], salt: number): T => arr[Math.abs((hash + salt * 31) | 0) % arr.length];
+  const pickN = <T>(arr: readonly T[], n: number, salt: number): T[] => {
     const shuffled = [...arr];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.abs((hash + (salt + i) * 31) | 0) % (i + 1);
@@ -384,15 +387,17 @@ function buildFallbackFavorites(
   const pickedGaming = pickedCats.has("gaming");
 
   return {
-    music: pickedMusic ? pickN(MUSIC_POOL, 2, 0) : [],
+    // Pulled from ~320 EN artists (Spotify Global+RU weekly + classics + genre)
+    music: pickedMusic ? pickN(RANDOM_POOLS.music_seeds.en, 2, 0) : [],
     film_or_show: pickedFilm ? pickN(SHOW_POOL, 2, 1) : [],
     book: pickedBooks ? pickN(BOOK_POOL, 1, 2) : [],
     game: pickedGaming ? pick(GAME_POOL, 3) : null,
-    // Podcast / drink / food / place are universal — everyone has a comfort drink.
-    podcast_or_youtube: [pick(PODCAST_POOL, 4)],
-    comfort_drink: pick(DRINK_POOL, 5),
-    comfort_food: pick(FOOD_POOL, 6),
-    place: pick(PLACE_POOL, 7),
+    // Podcast/youtube — keep hardcoded for now (no shared pool yet).
+    podcast_or_youtube: [pick(['Kurzgesagt', 'Trash Taste', 'Lex Fridman', 'Hot Ones', 'Diary of a CEO', 'Normal Gossip', 'Maintenance Phase', '99% Invisible'], 4)],
+    // Drink / food / place from shared 100+ entry pools.
+    comfort_drink: pick(RANDOM_POOLS.comfort_drinks.en, 5),
+    comfort_food: pick(RANDOM_POOLS.comfort_foods.en, 6),
+    place: pick(RANDOM_POOLS.places.en, 7),
   };
 }
 

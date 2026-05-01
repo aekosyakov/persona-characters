@@ -33,15 +33,21 @@ Deno.test("buildUserTimeContext: hint mentions late-night when hour is 1-4 in us
   // both a "definitely middle of day" and "definitely middle of night" tz
   // pair and assert ONE of them surfaces a late-night hint, so the period
   // helper is exercised regardless of when CI runs.
+  // Need full 24h coverage. Original 3-tz set (Auckland/Honolulu/UTC) had
+  // gaps (UTC ~19-23 with NZ on standard time) where none had local 0-7
+  // hour, so the test failed deterministically in that ~5h window every
+  // day. Adding Asia/Kolkata (+5:30) and Asia/Tokyo (+9) closes the gap.
   const tzA = buildUserTimeContext("Pacific/Auckland");
   const tzB = buildUserTimeContext("Pacific/Honolulu");
   const tzC = buildUserTimeContext("UTC");
-  const anyHasLateHint = [tzA, tzB, tzC].some((s) =>
+  const tzD = buildUserTimeContext("Asia/Kolkata");
+  const tzE = buildUserTimeContext("Asia/Tokyo");
+  const anyHasLateHint = [tzA, tzB, tzC, tzD, tzE].some((s) =>
     s.includes("late night") || s.includes("very late night") ||
     s.includes("very early morning")
   );
   // At any wall-clock moment, *some* timezone on Earth is at 0-7 AM. The
-  // helper has to surface that hint for at least one of the three above.
+  // helper has to surface that hint for at least one of the five above.
   assertEquals(anyHasLateHint, true,
     "at least one tz should produce a late/early hint at any UTC instant");
 });
