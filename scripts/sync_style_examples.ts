@@ -10,9 +10,10 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
 const STYLES = [
-  "flirty", "sarcastic", "chill",                          // tones
-  "anime", "astrology", "gen_z", "nerd", "noir",           // lenses
-  "poet", "rockstar", "royalty", "samurai", "vampire",     // lenses
+  "flirty", "sarcastic", "chill",                                // tones
+  "anime", "astrology", "gen_z", "nerd", "noir",                 // lenses
+  "poet", "rockstar", "royalty", "samurai", "vampire",           // lenses
+  "supportive", "provocative", "mysterious", "intellectual",     // personality_type (loaded via personalityPromptText, not user-selectable)
 ];
 
 interface StyleFile {

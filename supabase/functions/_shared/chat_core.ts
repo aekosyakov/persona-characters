@@ -548,7 +548,13 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
           lang,
           gender,
         );
-        const sampled = sampleExamples(pool, 8);
+        // 2026-05-01: bumped 8 → 200 (== "all of them") to match the
+        // tone/lens injection counts. Pool is 50 per language; 8 random
+        // samples missed too many sub-categories (e.g. mysterious's
+        // proactive vs reactive split) and made personalities feel
+        // sometimes-shallow. Gemini 1M context handles a 700-token block
+        // trivially. samplesFor caps at pool size.
+        const sampled = sampleExamples(pool, 200);
         if (sampled.length > 0) {
           personalityPromptText = `Your personality type is ${pStyle.name}: ${pStyle.description}\n\nThis shapes WHAT you notice, what you ask back, what you validate vs challenge, what you pivot to. Examples of how this personality reasons:\n${sampled.map(e => `- "${e}"`).join("\n")}\n\nThis is about your THINKING, not your voice. Tone and lens (if active) handle HOW you phrase things. Here, focus on the REACTION shape — what your personality chooses to say.`;
         }
