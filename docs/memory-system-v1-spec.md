@@ -10,7 +10,7 @@ This spec is what `persona-overview-v2.md` § 8 expands into. The product bible 
 
 ## 1. Tier limits
 
-| Tier | Total stored | Pinned slots | Active recall |
+| Tier | Total stored (per character) | Pinned slots (per character) | Active recall (per character) |
 |---|---|---|---|
 | free | 50 | 3 | top 20 by score |
 | plus | 50 | 10 | top 20 by score |
@@ -137,7 +137,7 @@ restore_archived_memory(p_memory_id uuid)  -- sets archived_at=NULL; archives th
 ```
 
 `pin_memory` enforces tier-aware pin slots:
-- counts user's current `pinned = true AND archived_at IS NULL` rows
+- counts user's current `pinned = true AND archived_at IS NULL` rows for the same character_id
 - if at limit, returns an error code the client uses to surface the upgrade CTA
 - pinning an archived memory implicitly restores it (sets `archived_at = NULL`) — but that may push active count over 50, so it must also archive lowest-scored active row to make room
 

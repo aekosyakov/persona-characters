@@ -9,9 +9,50 @@
 -- Tier-aware pin slot limits mirror PINNED_SLOTS in
 -- supabase/functions/_shared/config.ts:
 --   free:3, plus:10, unlimited:30
+-- The cap is per (user, character_id) — each relationship has its own pin
+-- budget, so a free user can independently pin 3 memories per character.
 --
 -- Active-memory cap (50 across all tiers) mirrors MEMORY_CAP in config.ts.
+
+-- ─────────────────────────────────────────────────────────────────────────
+-- _memory_score (internal helper)
 --
+-- SQL port of memory_recall.ts:scoreMemory. Keep in sync with that TS module.
+-- Weights / decay periods documented in docs/memory-system-v1-spec.md § 5:
+--   score = 0.4 * (importance / 10)
+--         + 0.4 * exp(-daysSince(created_at) / 30)
+--         + 0.2 * usage_term
+-- 2592000 = 30 * 24 * 3600 (recency τ in seconds)
+-- 1209600 = 14 * 24 * 3600 (usage decay τ in seconds)
+--
+-- STABLE (not IMMUTABLE) because it calls now() — within a single transaction
+-- now() is fixed, so the function is a pure projection of its inputs in that
+-- context, but it isn't immutable across transactions.
+-- ─────────────────────────────────────────────────────────────────────────
+CREATE OR REPLACE FUNCTION public._memory_score(
+  p_importance   integer,
+  p_created_at   timestamptz,
+  p_used_count   integer,
+  p_last_used_at timestamptz
+) RETURNS double precision
+LANGUAGE sql
+STABLE
+PARALLEL SAFE
+AS $$
+  SELECT
+      0.4 * (p_importance::numeric / 10)
+    + 0.4 * exp(-extract(epoch FROM (now() - p_created_at)) / 2592000.0)
+    + 0.2 * CASE
+              WHEN p_last_used_at IS NULL THEN 0
+              ELSE LEAST(p_used_count::numeric / 10, 1)
+                 * exp(-extract(epoch FROM (now() - p_last_used_at)) / 1209600.0)
+            END
+$$;
+
+REVOKE ALL ON FUNCTION public._memory_score(integer, timestamptz, integer, timestamptz) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public._memory_score(integer, timestamptz, integer, timestamptz) TO authenticated, service_role;
+
+-- ─────────────────────────────────────────────────────────────────────────
 -- Error contract — RAISE EXCEPTION with ERRCODE 'P0001'. Clients pattern-match
 -- on the message text:
 --   'memory_not_found'         — id doesn't exist OR is owned by another user
@@ -28,12 +69,17 @@
 --                  path anyway).
 --   unpin_memory:  unpinning an already-unpinned row is a no-op.
 --   restore_archived_memory: only valid on archived rows; otherwise raises.
+-- ─────────────────────────────────────────────────────────────────────────
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- pin_memory
 --
 -- Verifies ownership; refuses to pin archived rows (user must restore first);
 -- enforces tier-aware pin slot cap; sets pinned=true.
+--
+-- Tier-aware cap is **per (user, character_id)** — each relationship has its
+-- own pin budget. A free user with 3 pinned for character X can still pin 3
+-- more for character Y.
 --
 -- Params:
 --   p_user_id    — the user the caller has authenticated as
@@ -103,6 +149,10 @@ BEGIN
     AND pinned = true
     AND archived_at IS NULL;
 
+  -- Known limitation: cap check + UPDATE are not atomic. Two concurrent pin
+  -- calls from the same user could both pass the check and exceed the cap by
+  -- one. Acceptable for V1 — single-device user, low blast radius. Mitigation
+  -- if needed later: SELECT FOR UPDATE on profiles or a per-user advisory lock.
   IF v_count >= v_cap THEN
     RAISE EXCEPTION 'pin_slots_exceeded' USING ERRCODE = 'P0001';
   END IF;
@@ -169,17 +219,8 @@ GRANT EXECUTE ON FUNCTION public.unpin_memory(uuid, uuid) TO authenticated, serv
 -- memories are never archived by this path. Then sets archived_at = NULL on
 -- the target row.
 --
--- Scoring (port of memory_recall.ts scoreMemory; spec § 5):
---   score = 0.4 * (importance::numeric / 10)
---         + 0.4 * exp(-extract(epoch from (now() - created_at)) / 2592000.0)
---         + 0.2 * usage_term
---   usage_term:
---     0                                     if last_used_at IS NULL
---     LEAST(used_count::numeric / 10, 1)
---       * exp(-extract(epoch from (now() - last_used_at)) / 1209600.0)
---                                            otherwise
--- 2592000 = 30 * 24 * 3600 (recency τ in seconds).
--- 1209600 = 14 * 24 * 3600 (usage decay τ in seconds).
+-- Victim selection uses public._memory_score (defined at top of this file —
+-- single source of truth, kept in sync with memory_recall.ts:scoreMemory).
 --
 -- Params:
 --   p_user_id    — the user the caller has authenticated as
@@ -227,24 +268,20 @@ BEGIN
   -- If at the 50-cap, archive the lowest-scored non-pinned active memory
   -- to make room. Pinned rows are excluded from victim selection. Tie-break
   -- on id ASC (deterministic).
-  IF v_active_count >= 50 THEN
+  --
+  -- Known limitation: same TOCTOU as pin_memory above. Two concurrent restores
+  -- could each pick the same victim or each skip the victim-archive branch,
+  -- transiently leaving active count at 50+1 or 50+2. Not corrected until
+  -- next archive sweep. Accepted for V1.
+  IF v_active_count >= 50 THEN  -- mirrors MEMORY_CAP in supabase/functions/_shared/config.ts
     SELECT id INTO v_victim_id
     FROM character_memories
     WHERE user_id = p_user_id
       AND character_id = v_character_id
       AND archived_at IS NULL
       AND pinned = false
-    ORDER BY (
-        0.4 * (importance::numeric / 10.0)
-      + 0.4 * exp(-extract(epoch from (now() - created_at)) / 2592000.0)
-      + 0.2 * (
-          CASE
-            WHEN last_used_at IS NULL THEN 0
-            ELSE LEAST(used_count::numeric / 10.0, 1)
-                 * exp(-extract(epoch from (now() - last_used_at)) / 1209600.0)
-          END
-        )
-    ) ASC, id ASC
+    ORDER BY public._memory_score(importance, created_at, used_count, last_used_at) ASC,
+             id ASC
     LIMIT 1;
 
     -- If every active row is pinned, there's no victim to archive. The

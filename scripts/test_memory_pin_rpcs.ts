@@ -20,7 +20,7 @@
 //   - All inserted rows are removed in a try/finally so successive runs are
 //     idempotent.
 //
-// Cases covered (1-11 from the Task D spec):
+// Cases covered (1-11 from the Task D spec, plus 7b from review polish):
 //   1.  Pin within cap (free, 0 pinned → 1 pinned).                        ✓
 //   2.  Pin at cap raises (free, 3 pinned → 4th raises pin_slots_exceeded). ✓
 //   3.  Pin at cap, plus tier (4th pin succeeds at 10-cap).                 ✓
@@ -28,6 +28,7 @@
 //   5.  Pin already-pinned memory is a no-op (no error, no extra slot).     ✓
 //   6.  Pin archived memory raises memory_archived.                         ✓
 //   7.  Unpin idempotency (pinned→unpinned, unpinned→unpinned).             ✓
+//   7b. Unpin works on archived rows (documented design).                   ✓
 //   8.  Restore from archive when room is available.                        ✓
 //   9.  Restore at cap auto-archives lowest-scored unpinned active memory.  ✓
 //   10. Restore non-archived raises memory_not_archived.                    ✓
@@ -324,6 +325,29 @@ async function main() {
         "memory_not_found",
       );
       record("7d. unpin not-owned raises memory_not_found", r.ok, r.actual);
+    }
+
+    // ─── 7b. Unpin works on an archived pinned row ───────────────────────
+    // Documented design: unpin_memory is allowed on archived rows so the user
+    // can clean up pin state without restoring first. Nothing else covers this.
+    {
+      const id = await insertMem({
+        user_id: userA,
+        character_id: characterId,
+        pinned: true,
+        archived_at: new Date().toISOString(),
+      });
+      let threw = false;
+      try {
+        await rpc("unpin_memory", { p_user_id: userA, p_memory_id: id });
+      } catch {
+        threw = true;
+      }
+      record("7b-1. unpin on archived row does not raise", !threw);
+      const m = await getMemory(id);
+      record("7b-2. row is unpinned", m.pinned === false);
+      record("7b-3. row remains archived",
+        m.archived_at !== null, `archived_at=${m.archived_at}`);
     }
 
     // ─── 8. Restore from archive when room is available ──────────────────
