@@ -53,7 +53,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
-    const token = authHeader.replace("Bearer ", "");
+    const _token = authHeader.replace("Bearer ", "");
     const isBatchMode = isServiceRole(authHeader);
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -62,7 +62,7 @@ Deno.serve(async (req: Request) => {
     const { data: featureLevels } = await supabase
       .from("feature_unlock_levels")
       .select("feature, unlock_level");
-    const diaryUnlockLevel = featureLevels?.find((r: any) => r.feature === "diary")?.unlock_level ?? 25;
+    const diaryUnlockLevel = featureLevels?.find((r: { feature: string; unlock_level: number }) => r.feature === "diary")?.unlock_level ?? 25;
 
     // --- Batch mode: service-role triggers for all eligible pairs ---
     if (isBatchMode) {
@@ -322,7 +322,7 @@ async function generateDiaryEntry(
     .limit(3);
 
   // 7. Get ambient context
-  const canon = (character as any).canon as { current_city: string; timezone: string } | null;
+  const canon = (character as { canon?: { current_city: string; timezone: string } | null }).canon ?? null;
   const ambientCtx = await buildAmbientContext(characterId, canon ?? undefined);
 
   // 8. Build prompt
