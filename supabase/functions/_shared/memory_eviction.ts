@@ -1,7 +1,10 @@
-// Memory System V1 — eviction selection for extract-memories.
+// Memory System V1 — eviction selection.
 //
 // Pure helper. Given the active memory set and how many slots are needed,
 // returns the IDs to soft-archive (set `archived_at = NOW()`).
+//
+// Lives in `_shared/` so both extract-memories and consolidate-memories can
+// import it without crossing function-bundle boundaries.
 //
 // Rules per docs/memory-system-v1-spec.md § 4:
 //   1. Pinned memories are NEVER archived.
@@ -11,7 +14,7 @@
 // Tie-break: ascending score, then ascending id (deterministic, matches the
 // SQL helper's `ORDER BY score ASC, id ASC` shape).
 
-import { scoreMemory, type MemoryForRecall } from "../_shared/memory_recall.ts";
+import { scoreMemory, type MemoryForRecall } from "./memory_recall.ts";
 
 /** Minimum shape needed to compute eviction order. */
 export interface EvictionCandidate {

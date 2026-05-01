@@ -3,7 +3,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP } from "../_shared/config.ts";
-import { pickIdsToArchive } from "./eviction.ts";
+import { pickIdsToArchive } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -427,13 +427,23 @@ Respond ONLY with a JSON array of integers, nothing else.`;
           now,
         );
 
+        let archiveFailed = false;
         if (idsToArchive.length > 0) {
           const { error: archiveError } = await supabase
             .from("character_memories")
             .update({ archived_at: now.toISOString() })
             .in("id", idsToArchive);
           if (archiveError) {
-            console.error("Memory archive error:", archiveError);
+            // Archive UPDATE failed — if we still inserted, the user would
+            // exceed maxMemories until the next consolidate run. Skip the
+            // insert this turn so the cap stays honored.
+            console.error(
+              `[memory_v1] archive failed — skipping insert to preserve cap ` +
+                `(user=${user_id} char=${character_id} ids=${idsToArchive.length})`,
+              archiveError,
+            );
+            archiveFailed = true;
+            memoriesToInsert = [];
           }
         }
 
@@ -442,7 +452,13 @@ Respond ONLY with a JSON array of integers, nothing else.`;
         // be archived, so we'd rather drop the new candidates this turn than
         // touch the user's pinned set. They'll either unpin or wait for the
         // emotion-TTL cleanup in consolidate-memories to free room.
-        if (idsToArchive.length < memoriesToInsert.length) {
+        if (!archiveFailed && idsToArchive.length < memoriesToInsert.length) {
+          const dropped = memoriesToInsert.length - idsToArchive.length;
+          console.warn(
+            `[memory_v1] cap-blocked: dropping ${dropped} of ${memoriesToInsert.length} new memories ` +
+              `for user=${user_id} char=${character_id} ` +
+              `(active=${currentCount}, archivable=${idsToArchive.length})`,
+          );
           memoriesToInsert = memoriesToInsert
             .sort((a, b) => b.importance - a.importance)
             .slice(0, idsToArchive.length);

@@ -1,12 +1,12 @@
-// Run with: deno test supabase/functions/extract-memories/eviction.test.ts
+// Run with: deno test supabase/functions/_shared/memory_eviction.test.ts
 //
 // Each test pins a specific eviction outcome (which ids were picked, in what
 // order). If the score formula or tiebreak rule regresses against
 // docs/memory-system-v1-spec.md § 4, these tests fail loudly.
 
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { type EvictionCandidate, pickIdsToArchive } from "./eviction.ts";
-import { scoreMemory, type MemoryForRecall } from "../_shared/memory_recall.ts";
+import { type EvictionCandidate, pickIdsToArchive } from "./memory_eviction.ts";
+import { scoreMemory, type MemoryForRecall } from "./memory_recall.ts";
 
 const NOW = new Date("2026-05-02T12:00:00Z");
 const DAY_MS = 24 * 60 * 60 * 1000;
