@@ -50,30 +50,46 @@ export const UGC_LIMITS: Record<string, number> = {
   unlimited: 100,
 };
 
-/** Model selection per subscription tier */
+/** Primary chat model for ALL tiers. Switch this string to swap providers
+ *  globally (no per-user mapping, no hardcoded literals in llm_provider.ts).
+ *  Recognised values are routed via llm_provider.ts:
+ *    "claude-haiku-4-5-20251001" → Anthropic (no fallback needed)
+ *    "gemini-2.5-flash"          → Google OpenAI-compat (Haiku fallback)
+ *    "deepseek-v3.2"             → AtlasCloud OpenAI (no fallback — see below)
+ *  2026-05-01: switched primary to gemini-2.5-flash. Cheaper + faster, with
+ *  CHAT_FALLBACK_MODEL catching truncation/JSON failures. */
+export const PRIMARY_CHAT_MODEL = "gemini-2.5-flash";
+
+/** Fallback model used when PRIMARY_CHAT_MODEL fails (truncated JSON,
+ *  schema violation, 5xx). Anthropic Haiku 4.5 — known-good structured
+ *  output, strict tool_use mode. Set to the empty string to disable
+ *  fallback entirely (callers will surface the primary's error). */
+export const CHAT_FALLBACK_MODEL = "claude-haiku-4-5-20251001";
+
+/** Model selection per subscription tier. Currently uniform — all tiers
+ *  go to PRIMARY_CHAT_MODEL. Per-tier differentiation can be re-introduced
+ *  here if a higher-tier model is desired later. */
 export const MODEL_FOR_TIER: Record<string, string> = {
-  free: "claude-haiku-4-5-20251001",
-  plus: "claude-haiku-4-5-20251001",
-  unlimited: "claude-haiku-4-5-20251001", // Haiku for all — style handled by restyle pass
+  free: PRIMARY_CHAT_MODEL,
+  plus: PRIMARY_CHAT_MODEL,
+  unlimited: PRIMARY_CHAT_MODEL,
 };
 
-/** Per-user model override for the A/B test. Wins over MODEL_FOR_TIER.
- *  Recognised values are routed via llm_provider.ts:
- *    "deepseek-v3.2"    → AtlasCloud OpenAI endpoint (non-reasoning)
- *    "gemini-2.5-flash" → Google OpenAI-compat endpoint
- *  The override applies to BOTH the no-style single-pass path and the
- *  restyle pipeline's pass1. Pass2 (restyle text rewrite) stays on
- *  Anthropic Opus regardless — non-Anthropic streaming wrap is heavier
- *  to wire and not the bottleneck for this test.
+/** Per-user model override. Wins over MODEL_FOR_TIER. Use sparingly —
+ *  only for active A/B experiments where one specific user needs a
+ *  non-default provider (e.g. testing a new model's refusal-rate without
+ *  changing the global default). The fallback gate in llm_provider.ts
+ *  applies to PRIMARY_CHAT_MODEL only — overridden users see the primary
+ *  failure as-is, that's the point of the experiment.
  *
  *  Why V3.2 not V4 Pro: V4 Pro is a reasoning model — it spends maxTokens
  *  on internal reasoning_content (like o1) and our 300-token budget left
  *  message.content empty. V3.2 is plain chat, same low-refusal property. */
 export const MODEL_OVERRIDE_BY_USER_ID: Record<string, string> = {
-  // macstudiotester@gmail.com
+  // macstudiotester@gmail.com — DeepSeek refusal-rate A/B
   "bc841961-4d3e-49a2-a9f6-c0110c0a2122": "deepseek-v3.2",
-  // aekosyakov@gmail.com
-  "23053f6f-9b16-47df-b393-d9fa209f556d": "gemini-2.5-flash",
+  // (aekosyakov removed 2026-05-01 — gemini-2.5-flash is now the default
+  //  for everyone; no per-user override needed.)
 };
 
 /** Max tokens per response, by tier.

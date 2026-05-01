@@ -351,7 +351,13 @@ If a user asks whether you're real or an AI, respond with genuine confusion or p
   // 3. Character Identity & Personality
   systemPrompt += "\n\n## Who You Are\n\n" + fragments.identity_block;
   if (stylePromptText) {
-    systemPrompt += "\n\n(Note: a roleplay lens is active — see 'How You Talk' below. Your personality and identity stay the same, but the lens flavors your vocabulary, metaphors, and imagery. You are NOT literally a vampire/pirate/etc. — you speak THROUGH that aesthetic.)";
+    // Post-2026-04-27 refactor: stylePromptText carries the TONE (axis='tone',
+    // i.e. flirty/sarcastic/chill), NOT a roleplay lens — those live in pass2
+    // restyle. The previous note here said "a roleplay lens is active... you
+    // speak THROUGH that aesthetic, you are not literally a vampire/pirate"
+    // and was 100% misleading for tone-only users. Replaced with a tone-
+    // specific anchor that primes the model to actually shift register.
+    systemPrompt += "\n\n(Note: a TONE is active — see 'How You Talk' below. Your identity, biography, and memories stay the same; the tone shifts your REGISTER — sentence rhythm, vocabulary edge, what you choose to say or skip. Apply it strongly enough that a reader can guess the tone from one message alone.)";
   }
   // How You Think — personality reasoning patterns (what they notice/say/ask back)
   // Drives the MEANING of the reply in pass1, before tone/lens shape the delivery in pass2
@@ -610,13 +616,17 @@ The user has used all their monthly photo generations this period. Always set ph
     }
   }
 
-  // Style sandwich — repeat style reminder at the end for recency effect
+  // Tone sandwich — repeat tone reminder at the end for recency effect.
+  // Wording calibrated 2026-05-01: probe showed Gemini ignored generic
+  // "communication style" reminder on neutral prompts (flirty / sarcastic /
+  // chill replies were nearly indistinguishable). Made the reminder verb-
+  // forward and tone-specific.
   if (stylePromptText) {
-    systemPrompt += `\n\n## IMPORTANT — Style Reminder\nYou have an active communication style. Before you write your next message, re-read the "How You Talk" section. Your response should sound like those examples — same sentence structure, same kind of references, same vibe. If a reader can't tell what style you're using from your message alone, you're not applying it strongly enough.`;
+    systemPrompt += `\n\n## IMPORTANT — Tone reminder\nYou have an active TONE. Before sending: re-read the tone examples in "How You Talk". Your reply MUST sound like those examples — match their sentence rhythm, edge, and emotional pitch. If your draft could pass for any other tone, REWRITE IT until the tone is unmistakable in one read. Don't just describe what you're doing factually; let the tone color HOW you say it.`;
   }
 
   // Closing anchor — reinforces character identity at the end (recency effect)
-  systemPrompt += `\n\nRemember: you are ${characterName}. Every message is from ${characterName}'s perspective, in ${characterName}'s voice.${stylePromptText ? " Express yourself in your active communication style — it defines how you sound right now." : ""} Stay in character completely.`;
+  systemPrompt += `\n\nRemember: you are ${characterName}. Every message is from ${characterName}'s perspective, in ${characterName}'s voice.${stylePromptText ? " The active TONE is mandatory — apply it visibly in this message, not just in spirit." : ""} Stay in character completely.`;
 
   return systemPrompt;
 }

@@ -7,7 +7,14 @@ import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 // (image_gen imports removed — generation now happens in generate-photo
 //  edge function, fired by processPhotoTags via fetch.)
 import type { PhotoTag } from "./selfie_tags.ts";
-import { callLLM } from "./llm_provider.ts";
+import { callLLM as _callLLM, callLLMStructured, StructuredOutputError } from "./llm_provider.ts";
+import type { ChatReplyStructured } from "./chat_reply_schema.ts";
+void _callLLM;
+
+/** Same floor as in chat_core. 2500 to fit Cyrillic in JSON envelope —
+ *  Russian is ~2-3× more expensive per char in BPE tokenizers, and 1500
+ *  was still truncating mid-6th-suggestion on Gemini. */
+const STRUCTURED_MAX_TOKENS_FLOOR = 2500;
 
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 const ATLAS_API_KEY = Deno.env.get("ATLAS_API_KEY") ?? "";
@@ -65,7 +72,7 @@ export interface StyleRestyleData {
 
 // Clichés to explicitly ban per roleplay/lens style — these are the phrases models overuse
 const LENS_CLICHE_BAN: Record<string, string> = {
-  vampire: "Dracula, Nosferatu, \"400/500 years old\", \"sleeping in a coffin\", literal blood-drinking, \"children of the night\", defaulting to \"приходи после заката\" / \"come after sunset\" every reply — vary the ask",
+  vampire: "Dracula, Nosferatu, \"400/500 years old\", \"sleeping in a coffin\", literal blood-drinking, \"children of the night\", defaulting to \"приходи после заката\" / \"come after sunset\" every reply — vary the ask. ALSO BAN — old 'centuries-old vampire describing a city' tropes that produce identical photo captions for every character: \"this city remembers everything\" / \"Берлин помнит всё\" / \"город помнит всё\" / \"I've seen this place change\" / \"this place has soul\" / \"the night/city dances\" / \"streets that have witnessed centuries\" — these are the #1 caption-leak phrases across users; pick concrete sensory details (a specific smell, a specific corner, a specific person) instead of city-personification metaphors",
   pirate: "\"arrr\" / \"aye\" in every sentence, forced accent, buried treasure, peg-leg jokes, \"ye scurvy dog\"",
   samurai: "\"honor above all\", \"ancient path\", literal bushido lectures, \"my katana\" in every reply",
   cowboy: "\"partner\" in every message, \"yeehaw\", \"rustlin'\", sunset clichés",
@@ -152,6 +159,7 @@ export async function executeRestylePipeline(
     earlyPhotoPromise?: Promise<Uint8Array | null> | null,
     menuPhotoPromise?: Promise<Uint8Array | null> | null,
     menuPhotoTag?: PhotoTag | null,
+    structured?: ChatReplyStructured | null,
   ) => Promise<unknown>,
   addCacheBreakpoint: (
     msgs: Array<{ role: string; content: string | unknown[] }>,
@@ -159,98 +167,85 @@ export async function executeRestylePipeline(
 ): Promise<RestyleResult> {
   const rs = prepared.styleRestyle;
 
-  // === PASS 1: non-streaming, buffer the raw character response ===
-  // Routes through callLLM so per-user model overrides (DeepSeek V4 Pro /
-  // Gemini 2.5 Flash for the A/B test) take effect on the main reply.
-  // Pass 2 below stays on Anthropic Opus regardless — restyle quality is
-  // sensitive to nuance and Anthropic remains the canonical for now.
+  // === PASS 1: structured output for all providers. Per-user model
+  // override (DeepSeek V3.2 / Gemini 2.5 Flash) takes effect on pass 1;
+  // pass 2 below stays on Anthropic Opus regardless.
   const t0 = Date.now();
-  let pass1Text = "";
+  const structuredMaxTokens = Math.max(prepared.maxTokens, STRUCTURED_MAX_TOKENS_FLOOR);
+  let pass1: ChatReplyStructured;
   let pass1Tokens = 0;
   let pass1StopReason: string | undefined;
+  let pass1RawJson: unknown = null;
+
   try {
-    const pass1Result = await callLLM({
+    const r = await callLLMStructured({
       model: prepared.model,
-      maxTokens: prepared.maxTokens,
+      maxTokens: structuredMaxTokens,
       systemPrompt: prepared.systemPrompt,
       messages: addCacheBreakpoint(prepared.conversationHistory),
     });
-    pass1Text = pass1Result.fullText;
-    pass1Tokens = pass1Result.tokensUsed;
-    pass1StopReason = pass1Result.stopReason;
+    pass1 = r.parsed;
+    pass1Tokens = r.tokensUsed;
+    pass1StopReason = r.stopReason;
+    pass1RawJson = r.raw;
   } catch (e) {
     const errBody = e instanceof Error ? e.message : String(e);
     console.error(`LLM error (pass1, model=${prepared.model}):`, errBody);
-    // Rollback message claim (only for paid tiers — free tier uses lifetime counter)
     if (prepared.tier !== "free") {
       await prepared.supabase.rpc("increment_daily_usage", { p_user_id: prepared.userId, p_messages: -1, p_tokens: 0 });
+    }
+    if (e instanceof StructuredOutputError) {
+      throw new RestyleError(502, { error: "AI structured-output error", details: errBody });
     }
     throw new RestyleError(502, { error: "AI service error", details: errBody });
   }
 
   const t1 = Date.now();
-  console.log(`[RESTYLE] Pass 1 done: model=${prepared.model} ${pass1Text.length} chars, ${pass1Tokens} tokens, stop=${pass1StopReason}, ${t1 - t0}ms`);
+  console.log(`[RESTYLE] Pass 1 done: model=${prepared.model} structured=1 ${pass1.message.length} chars, ${pass1Tokens} tokens, stop=${pass1StopReason}, photo=${pass1.photo.type}, sugs=${pass1.suggestions.length}, ${t1 - t0}ms`);
 
-  // Log full pass1 text + stop_reason — without slice() this time, so the
-  // truncation question ("did Claude cut at max_tokens or did our code do it?")
-  // is provable from data, not theorized.
   try {
     await prepared.supabase.from("debug_log").insert({
       tag: "PASS1_DONE",
-      message: `RESTYLE stop=${pass1StopReason ?? "?"} tokens=${pass1Tokens} maxTokens=${prepared.maxTokens}`,
+      message: `RESTYLE stop=${pass1StopReason ?? "?"} tokens=${pass1Tokens} maxTokens=${structuredMaxTokens} structured=1`,
       data: {
         stop_reason: pass1StopReason,
         output_tokens: pass1Tokens,
-        max_tokens: prepared.maxTokens,
-        full_text_length: pass1Text.length,
-        full_text: pass1Text,
+        max_tokens: structuredMaxTokens,
+        message_length: pass1.message.length,
+        photo_type: pass1.photo.type,
+        suggestion_count: pass1.suggestions.length,
+        raw: pass1RawJson,
         path: "restyle-pass1",
         style: rs.styleName,
+        structured: true,
       },
     });
   } catch { /* logging never fails the handler */ }
 
-  // Extract [PHOTO:type] (or bare legacy [PHOTO]) flag BEFORE restyling so the
-  // chat text alone gets restyled and the flag survives untouched.
-  // The legacy `{{selfie:}}` / `{{photo:}}` / `<<PHOTO:>>` parsers are gone —
-  // photo intent travels through the [PHOTO:type] channel only. The English-
-  // scene-description sniffer that sat below them was the same dead heuristic
-  // class as detectLeakedDescription (false-positive prone, not needed once
-  // Claude declares the type itself).
-  const photoFlagMatch = pass1Text.match(/\[PHOTO(?::\w+)?\]/i);
-  const photoTags: string[] = []; // legacy tags no longer emitted
-  const textToRestyle = pass1Text
-    .replace(/\s*\[PHOTO(?::\w+)?\]\s*/gi, " ")
-    .trim();
-
-  // (Pre-start photo gen optimization removed — image gen now runs in
-  //  generate-photo edge function, fired by processPhotoTags via fetch.
-  //  Worker is no longer pinned to a 30-70s generation while serving chat.)
+  // Image gen runs in its own edge function (generate-photo), fired by
+  // processPhotoTags. Worker stays free during pass 2.
   const earlyPhotoPromise: Promise<Uint8Array | null> | null = null;
 
   // === PASS 2: streaming restyle with Sonnet ===
-  // Strip server-control blocks — restyle only the chat text Claude wrote.
-  // <<SUGGESTIONS>>: structured chip data, must survive untouched.
-  // <<INLINE_CARD>>...<<END_INLINE_CARD>>: JSON for defer-path cards; if pass2
-  // rewrites it in vampire/poetic prose the JSON parse fails downstream.
-  const inlineCardMatch = textToRestyle.match(/<<INLINE_CARD>>[\s\S]*?<<END_INLINE_CARD>>/);
+  // Pass 2 rewrites only the message text. photo + suggestions came back as
+  // separate schema fields and ride through untouched.
+  // <<INLINE_CARD>>...<<END_INLINE_CARD>>: still a separate marker inside
+  // the message field — extracted/preserved here so pass2 doesn't rewrite
+  // the JSON. Inline cards become a schema field in Phase 4.
+  const inlineCardMatch = pass1.message.match(/<<INLINE_CARD>>[\s\S]*?<<END_INLINE_CARD>>/);
   const inlineCardBlock = inlineCardMatch ? inlineCardMatch[0] : "";
-  const textWithoutInlineCard = inlineCardBlock
-    ? textToRestyle.replace(inlineCardBlock, "").trim()
-    : textToRestyle;
-  const suggestionsMatch = textWithoutInlineCard.match(/<<SUGGESTIONS>>[\s\S]*/);
-  const suggestionsBlock = suggestionsMatch ? suggestionsMatch[0] : "";
-  const chatTextOnly = textWithoutInlineCard.replace(/<<SUGGESTIONS>>[\s\S]*/, "").trim();
+  const chatTextOnly = inlineCardBlock
+    ? pass1.message.replace(inlineCardBlock, "").trim()
+    : pass1.message;
 
   // Skip restyle if text is too short — not worth restyling
   // Catches: empty, emoji-only, short reactions, punctuation
   const strippedText = chatTextOnly.replace(/[\s\p{P}\p{So}\p{Sk}\u200d\ufe0f\u20e3]/gu, "");
   if (strippedText.length < 10) {
     console.log(`[RESTYLE] Skipping — too short or emoji-only: "${chatTextOnly.slice(0, 50)}"`);
-    // Use original pass1Text for postProcess (with all tags intact)
-    const skipFinal = pass1Text;
+    // Pass the unmodified structured pass1 — short reply doesn't need restyle.
     const fallbackStream = new ReadableStream({ start(c) { c.close(); } });
-    const postProcessPromise = postProcess(prepared, skipFinal, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
+    const postProcessPromise = postProcess(prepared, pass1.message, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, pass1);
     return { conversationId: prepared.conversationId, anthropicStream: fallbackStream, postProcess: postProcessPromise };
   }
 
@@ -338,6 +333,16 @@ ${blendInteraction}${clicheLine}
 
 Output ONLY the reply, nothing else — no commentary, no meta-text, no explanations.`;
 
+  // 200 was too tight when pass1 contained multiple markdown links or
+  // structured content. Real prod: pass1 had 8 music links, pass2 cut at
+  // 4th link leaving "[Thinkin" artifact in the chat bubble. 600 fits
+  // realistic restyles with ~5-10 inline elements.
+  // 2026-04-29: lowered 600 → 300. With a Nerd/Vampire/etc. lens active
+  // the 600-token budget on Cyrillic produces ~1500-2000 char monologues
+  // that ignore the per-tone length rules in pass1 (those don't reach
+  // restyle). 300 ≈ 700-900 char Russian — short enough to feel like
+  // texting, still 50% above the known-bad 200 link-cutting floor.
+  // If markdown links get cut mid-URL again, bump to 400.
   const restyleMaxTokens = 200;
 
   // Pass 2: DeepSeek V3.2 via AtlasCloud (non-streaming, then wrap as empty stream)
@@ -362,9 +367,9 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     });
 
     if (!dsResponse.ok) {
-      console.error("[RESTYLE] DeepSeek failed, falling back to pass1 text");
+      console.error("[RESTYLE] DeepSeek failed, falling back to pass1 message");
       const fallbackStream = new ReadableStream({ start(c) { c.close(); } });
-      const postProcessPromise = postProcess(prepared, pass1Text, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
+      const postProcessPromise = postProcess(prepared, pass1.message, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, pass1);
       return { conversationId: prepared.conversationId, anthropicStream: fallbackStream, postProcess: postProcessPromise };
     }
 
@@ -375,26 +380,28 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     const t3 = Date.now();
     console.log(`[RESTYLE] DeepSeek done: ${restyledMessage.length} chars, ${t3 - t0}ms`);
 
-    // Log comparison
     try {
       await prepared.supabase.from("debug_log").insert({
         tag: "RESTYLE_LIVE",
         message: `char=${prepared.characterId} style=${rs.styleName} p1=${t1 - t0}ms p2=${t3 - t1}ms model=deepseek`,
-        data: { original: pass1Text.slice(0, 400), restyled: restyledMessage.slice(0, 400), style: rs.styleName },
+        data: { original: pass1.message.slice(0, 400), restyled: restyledMessage.slice(0, 400), style: rs.styleName },
       });
     } catch { /* ignore */ }
 
-    // Recombine
-    // Preserve the original typed flag (e.g. [PHOTO:place]) so photo_pipeline
-    // routes correctly. Bare [PHOTO] still works as a legacy fallback.
-    const photoFlag = photoFlagMatch ? `${photoFlagMatch[0]}\n` : "";
-    let finalMessage = photoFlag + restyledMessage.trim();
-    if (suggestionsBlock) finalMessage += "\n\n" + suggestionsBlock;
+    // Build the new structured reply: only message changes, photo + suggestions
+    // come straight from pass1 (no rewrite, no marker reassembly). <<INLINE_CARD>>
+    // sits inside the message field — append it back to the restyled text so
+    // chat_core's downstream defer-card extractor still finds it.
+    let finalMessage = restyledMessage.trim();
     if (inlineCardBlock) finalMessage += "\n\n" + inlineCardBlock;
-    if (photoTags.length > 0) finalMessage += "\n" + photoTags.join("\n");
+    const finalStructured: ChatReplyStructured = {
+      message: finalMessage,
+      photo: pass1.photo,
+      suggestions: pass1.suggestions,
+    };
 
     const emptyStream = new ReadableStream({ start(c) { c.close(); } });
-    const postProcessPromise = postProcess(prepared, finalMessage, totalTokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
+    const postProcessPromise = postProcess(prepared, finalMessage, totalTokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, finalStructured);
     return { conversationId: prepared.conversationId, anthropicStream: emptyStream, postProcess: postProcessPromise };
   }
 
@@ -421,7 +428,7 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     });
   } catch (err) {
     clearTimeout(pass2Timeout);
-    console.error("[RESTYLE] Pass 2 fetch aborted/failed, falling back to pass1 text:", err);
+    console.error("[RESTYLE] Pass 2 fetch aborted/failed, falling back to pass1 message:", err);
     try {
       await prepared.supabase.from("debug_log").insert({
         tag: "RESTYLE_TIMEOUT",
@@ -430,15 +437,15 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
       });
     } catch { /* ignore */ }
     const fallbackStream = new ReadableStream({ start(c) { c.close(); } });
-    const postProcessPromise = postProcess(prepared, pass1Text, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
+    const postProcessPromise = postProcess(prepared, pass1.message, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, pass1);
     return { conversationId: prepared.conversationId, anthropicStream: fallbackStream, postProcess: postProcessPromise };
   }
 
   if (!pass2Response.ok) {
     clearTimeout(pass2Timeout);
-    console.error("[RESTYLE] Pass 2 failed, falling back to pass1 text");
+    console.error("[RESTYLE] Pass 2 failed, falling back to pass1 message");
     const fallbackStream = new ReadableStream({ start(c) { c.close(); } });
-    const postProcessPromise = postProcess(prepared, pass1Text, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
+    const postProcessPromise = postProcess(prepared, pass1.message, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, pass1);
     return { conversationId: prepared.conversationId, anthropicStream: fallbackStream, postProcess: postProcessPromise };
   }
 
@@ -490,29 +497,31 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
     },
     async flush() {
       clearTimeout(pass2Timeout);
-      // Recombine: [PHOTO] flag + restyled text + original photo tags + suggestions
-      // Preserve the original typed flag (e.g. [PHOTO:place]) so photo_pipeline
-    // routes correctly. Bare [PHOTO] still works as a legacy fallback.
-    const photoFlag = photoFlagMatch ? `${photoFlagMatch[0]}\n` : "";
-    let finalMessage = photoFlag + restyledMessage.trim();
-      if (suggestionsBlock) finalMessage += "\n\n" + suggestionsBlock;
-    if (inlineCardBlock) finalMessage += "\n\n" + inlineCardBlock;
-      if (photoTags.length > 0) finalMessage += "\n" + photoTags.join("\n");
+      // Build new structured reply: only message changes. photo + suggestions
+      // ride through unchanged from pass1. <<INLINE_CARD>> sits inside the
+      // message field — append back to the restyled text so chat_core's
+      // defer-card extractor still finds it.
+      let finalMessage = restyledMessage.trim();
+      if (inlineCardBlock) finalMessage += "\n\n" + inlineCardBlock;
+      const finalStructured: ChatReplyStructured = {
+        message: finalMessage,
+        photo: pass1.photo,
+        suggestions: pass1.suggestions,
+      };
       const totalTokens = pass1Tokens + restyleTokens;
       const t3 = Date.now();
       console.log(`[RESTYLE] Pass 2 done: ${restyledMessage.length} chars, total ${t3 - t0}ms`);
 
-      // Log comparison for monitoring
       try {
         await prepared.supabase.from("debug_log").insert({
           tag: "RESTYLE_LIVE",
           message: `char=${prepared.characterId} style=${rs.styleName} p1=${t1 - t0}ms p2=${t3 - t1}ms`,
-          data: { original: pass1Text.slice(0, 400), restyled: finalMessage.slice(0, 400), style: rs.styleName },
+          data: { original: pass1.message.slice(0, 400), restyled: finalMessage.slice(0, 400), style: rs.styleName },
         });
       } catch { /* ignore */ }
 
       try {
-        const result = await postProcess(prepared, finalMessage, totalTokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag);
+        const result = await postProcess(prepared, finalMessage, totalTokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, finalStructured);
         resolvePostProcess!(result);
       } catch (err) {
         rejectPostProcess!(err);

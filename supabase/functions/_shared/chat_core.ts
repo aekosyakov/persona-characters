@@ -658,7 +658,14 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
       // TONE → pass1 system prompt: shapes the character's register/vibe.
       if (toneStyle) {
         activeToneSlug = toneStyle.slug;
-        const ts = samplesFor(toneStyle, 8, 0);
+        // 2026-05-01: bumped 8 → 200 (== effectively "all of them" — pools
+        // are 50-70 entries today). Gemini 2.5 Flash has a 1M context
+        // window and the entire flirty/sarcastic/chill pool is ~700-1000
+        // tokens — the cost is rounding error. Probe showed flirty was
+        // weak on neutral prompts because 8 random samples often missed
+        // the proactive-flirt category; injecting all examples gives the
+        // model the full surface to imitate. samplesFor caps at pool size.
+        const ts = samplesFor(toneStyle, 200, 0);
         if (ts.system.length > 0) {
           stylePromptText = `ACTIVE TONE: ${toneStyle.name} — ${toneStyle.description}
 
@@ -673,10 +680,19 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
 
       // LENS → pass2 restyle. Triggered ONLY when a lens is set; tone-only
       // turns skip restyle entirely (the tone is already in pass1).
+      // 2026-05-01: bumped 12 → 200 (== "all of them") to match the tone
+      // injection count above. Pool sizes are 30-54 today; the 12-sample
+      // slice missed 60-75% of variety. Lens prompt goes to Opus pass2,
+      // ~500-750 tokens added — negligible against context size, and Opus
+      // handles long voice-reference blocks well. samplesFor caps at pool.
       if (roleplayStyle) {
-        const rs = samplesFor(roleplayStyle, 0, 12);
+        const rs = samplesFor(roleplayStyle, 0, 200);
         styleRestyleData = buildStyleRestyleData({
           toneStyle: null, // tone is now applied in pass1, not restyle
+          // ...but the tone's LENGTH RULES still need to reach pass2,
+          // otherwise Opus restyle expands a 124-char Sarcastic draft
+          // into a 1500-char Nerd-flavoured monologue. Forward slug only.
+          toneSlugForLength: toneStyle?.slug ?? null,
           roleplayStyle,
           restyleExamples: rs.restyle,
           characterVoice: fragments.communication_block || "",

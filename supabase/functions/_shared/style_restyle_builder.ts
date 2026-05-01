@@ -40,6 +40,12 @@ export interface StyleRestyleData {
   personalityType: string | undefined;
   toneName: string | undefined;
   toneDescription: string | undefined;
+  /** Tone slug (lowercase, e.g. "flirty" / "sarcastic" / "chill") — used
+   *  by restyle_pipeline to inject buildToneLengthOverride into the
+   *  pass2 restyle system prompt. Without this, pass2 (Opus) ignores
+   *  the per-tone length envelope from pass1 and expands a 124-char
+   *  Sarcastic draft into a 1500-char Nerd-flavored monologue. */
+  toneSlug: string | undefined;
   lensName: string | undefined;
   lensDescription: string | undefined;
 }
@@ -65,6 +71,13 @@ export interface BuildStyleRestyleDataArgs {
   characterName: string;
   /** Character's personality_type (e.g. "warm", "intellectual"). */
   personalityType: string | undefined;
+  /** Tone slug for the per-tone LENGTH OVERRIDE injected into the pass2
+   *  restyle system prompt. Distinct from `toneStyle` (which is null on
+   *  the lens-active path to avoid double-applying the tone register).
+   *  We forward only the slug so restyle_pipeline can call
+   *  buildToneLengthOverride(slug) — the tone's voice/register stays
+   *  pass1-only as intended; only the length rules cross over. */
+  toneSlugForLength?: string | null;
 }
 
 /** Build the styleRestyleData payload, or null if neither tone nor lens
@@ -97,6 +110,7 @@ export function buildStyleRestyleData(
     personalityType: args.personalityType,
     toneName: args.toneStyle?.name,
     toneDescription: args.toneStyle?.description,
+    toneSlug: args.toneSlugForLength ?? args.toneStyle?.slug ?? undefined,
     lensName: args.roleplayStyle?.name,
     lensDescription: args.roleplayStyle?.description,
   };
