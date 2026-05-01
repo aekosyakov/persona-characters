@@ -31,7 +31,25 @@ from pathlib import Path
 
 CHARACTERS_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = CHARACTERS_DIR.parent
+RANDOM_POOLS_DIR = CHARACTERS_DIR / "_shared" / "random_pools"
 PORT = 8090
+
+
+def _sample_pool(name: str, lang: str = "en", n: int = 10) -> list:
+    """Sample N items from a localized random pool. See _shared/random_pools/README.md.
+
+    Replaces inline hardcoded examples in Claude prompts (the 'cortado' echo
+    bug). A different sample per generation = variety across the cast.
+    """
+    import random as _r
+    path = RANDOM_POOLS_DIR / f"{name}.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    pool = data.get(lang) or data.get("en") or []
+    if not pool:
+        return []
+    return _r.sample(pool, min(n, len(pool)))
 
 # Load .env at startup
 try:
@@ -631,6 +649,17 @@ ALREADY USED BY EXISTING CHARACTERS (do NOT repeat — every character needs uni
         for i, c in enumerate(identities)
     )
 
+    # Sample from random pools — different subset each batch so characters
+    # in this batch (and across batches) end up with varied drinks/foods/places.
+    # Replaces inline hardcoded examples that caused the 'cortado' echo
+    # bug (half the cast literally got 'cortado'). Pools live in
+    # _shared/random_pools/, editable as content. Generation runs in EN.
+    interest_seeds_str = ", ".join(_sample_pool("interests", "en", 18))
+    drink_seeds_str = ", ".join(_sample_pool("comfort_drinks", "en", 14))
+    food_seeds_str = ", ".join(_sample_pool("comfort_foods", "en", 14))
+    place_seeds_str = ", ".join(_sample_pool("places", "en", 12))
+    music_seeds_str = ", ".join(_sample_pool("music_seeds", "en", 30))
+
     prompt = f"""Generate cultural taste profiles for these 10 characters in a companion chat app.
 Each profile must feel like a REAL person aged 22-32 — someone you'd actually want to talk to.
 
@@ -645,18 +674,30 @@ For EACH character (match by name), generate:
 
 2. "interests" — Array of 6 short phrases (2-4 words each) for profile chips.
    Mix: 2 profession-adjacent + 2 lifestyle/hobby + 2 unexpected/quirky. NOT all job-related.
-   Good: ["Film photography", "Vinyl digging", "Late-night walks", "Hole-in-the-wall cafés", "Journalism", "Film cameras"]
-   Bad: ["Travel writing", "Photography", "Cultural exploration", "World cuisine", "Storytelling", "Adventure"]
+   Inspiration pool (sample — pick what fits or invent in the same register; do NOT copy verbatim, do NOT reuse across characters in this batch):
+     {interest_seeds_str}
+   Bad pattern: ["Travel writing", "Photography", "Cultural exploration", "World cuisine", "Storytelling", "Adventure"]
 
 3. "favorites":
-   - "music": 3 REAL artist names (modern, 2020s-relevant, at least 1 mainstream)
+   - "music": 3 REAL artist names (modern, 2020s-relevant, at least 1 mainstream). AVOID over-niche genre labels.
+     Music inspiration (~30 sampled — pick 3 that fit each character's vibe; vary across the batch, no two characters share an artist):
+       {music_seeds_str}
    - "film_or_show": 2 REAL titles (at least 1 from 2019-2026)
    - "book": ["Title — Author"] (1 real book)
    - "podcast_or_youtube": ["Name"] or null
    - "game": ["Name"] or null
-   - "comfort_drink": specific (not "coffee" → "oat cortado" or "dirty chai latte")
-   - "comfort_food": specific dish (not "pasta" → "spicy miso ramen at 2am")
-   - "place": specific place + personal context
+
+   Comfort drink / comfort food / favourite place — pick something specific and characterful for THIS character.
+   DO NOT copy verbatim from the inspiration lists. DO NOT reuse the same drink/food/place across characters in this batch.
+
+   Comfort drink — inspiration:
+     {drink_seeds_str}
+
+   Comfort food — inspiration:
+     {food_seeds_str}
+
+   Favourite place — inspiration:
+     {place_seeds_str}
 
 4. "personality_traits" — Array of 4: {{"trait": "Adjective", "value": 40-98}}
    The SHAPE matters — NOT all high. e.g. 95/40/75/25 is more interesting than 90/85/80/75.

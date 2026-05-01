@@ -37,6 +37,25 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 CHARACTERS_DIR = PROJECT_ROOT / "characters"
 SHARED_DIR = CHARACTERS_DIR / "_shared"
+RANDOM_POOLS_DIR = SHARED_DIR / "random_pools"
+
+
+def sample_pool(name: str, lang: str = "en", n: int = 10) -> list[str]:
+    """Sample N items from a localized random pool. See _shared/random_pools/README.md.
+
+    Replaces inline hardcoded examples in Claude prompts. Hardcoded examples
+    leaked verbatim across characters (the 'cortado' bug — half the cast
+    ended up with the same drink because the prompt said "→ oat cortado").
+    A different sample per character → variety across the cast.
+    """
+    path = RANDOM_POOLS_DIR / f"{name}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"random pool not found: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    pool = data.get(lang) or data.get("en") or []
+    if not pool:
+        return []
+    return random.sample(pool, min(n, len(pool)))
 
 
 # =============================================================================
@@ -1035,6 +1054,19 @@ def cmd_generate_taste_profile(args):
         gender = profile.get("gender", "female")
         country = profile.get("country_of_birth", "")
 
+        # Sample from random pools — DIFFERENT subset each character so
+        # taste_profile.favorites doesn't collapse to identical strings
+        # across the cast (the historic 'cortado' bug, Nov 2025: half the
+        # characters had `cortado` because the prompt hardcoded it as the
+        # only "specific" example). Pools live in _shared/random_pools/,
+        # editable as content. EN-only because taste_profile fields are
+        # currently generated in English regardless of character origin.
+        drink_seeds = sample_pool("comfort_drinks", "en", 12)
+        food_seeds = sample_pool("comfort_foods", "en", 12)
+        place_seeds = sample_pool("places", "en", 10)
+        interest_seeds = sample_pool("interests", "en", 16)
+        music_seeds = sample_pool("music_seeds", "en", 25)
+
         # Build dedup context (exclude current character's own data)
         dedup_music = [a for a in used_favorites["music"] if a]
         dedup_shows = [s for s in used_favorites["film_or_show"] if s]
@@ -1071,8 +1103,9 @@ Generate a JSON object with these sections:
 2. "interests" — Array of exactly 6 short phrases (2-4 words each). These appear as colored chips on the profile.
    Mix of: 2 profession-adjacent + 2 lifestyle/hobby + 2 unexpected/quirky.
    DO NOT make them all about the character's job.
-   Good: ["Street photography", "Vinyl records", "Late-night walks", "Hole-in-the-wall cafés", "Journalism", "Film cameras"]
-   Bad: ["Travel writing", "Photography", "Cultural exploration", "World cuisine", "Storytelling", "Adventure"] ← too generic, all work-related
+   Inspiration pool (sample — pick what fits THIS character or invent in the same register; do NOT copy the list verbatim, do NOT use any of these in the same wording another character already has):
+     {', '.join(interest_seeds)}
+   Bad pattern: ["Travel writing", "Photography", "Cultural exploration", "World cuisine", "Storytelling", "Adventure"] ← too generic, all work-related
 
 3. "favorites" — Object with these categories:
    {{
@@ -1098,9 +1131,12 @@ Generate a JSON object with these sections:
 
 CRITICAL RULES FOR FAVORITES:
 - ONLY REAL names. Real artists, real movies, real books, real shows, real podcasts. No invented titles.
-- MODERN & RELATABLE for ages 18-30 in 2024-2026. Not obscure world music nobody listens to.
-  Bad: "Moroccan folk", "desert blues", "ambient electronic", "Gnawa music"
-  Good: "Tame Impala", "Khruangbin", "SZA", "Phoebe Bridgers", "Tyler the Creator", "Frank Ocean"
+- MODERN & RELATABLE for ages 18-30 in 2024-2026. Real, recognizable artists.
+  At least one name a 20-something would recognize from current charts/radio/playlists.
+  AVOID over-niche genre labels ("Moroccan folk", "desert blues", "ambient electronic", "Gnawa music") — those read as wallpaper, not taste.
+  AVOID names already in the "ALREADY USED BY OTHER CHARACTERS" dedup list above (every character must have unique music).
+  Inspiration sample (~25 different artists each generation — pick 3 that suit THIS character's vibe + life context, or invent in the same register; do NOT echo the entire list, do NOT pick names that another character in this run already used):
+    {', '.join(music_seeds)}
 - Mix mainstream & indie — not ALL obscure, not ALL Top 40.
 - Music: 3-5 artists. Include at least 1 that most 20-somethings would know.
 - Films/shows: 2-3 titles. At least 1 from the last 5 years.
@@ -1110,8 +1146,20 @@ CRITICAL RULES FOR FAVORITES:
   or binge Succession. A travel journalist can be obsessed with The Office. The best characters have
   unexpected taste that makes them feel three-dimensional, not like a profession stereotype.
 - Favorites should create CONVERSATION STARTERS — things users will say "oh I love that too!"
-- Comfort drink: specific (not "coffee" → "oat cortado" or "dirty chai with oat milk")
-- Comfort food: specific (not "grandmother's recipe" → "spicy miso ramen from that place near campus" or "cold pizza at 2am")
+
+COMFORT DRINK / FOOD / PLACE — pick something specific and characterful for THIS character.
+Sample pools below are inspiration only. Pick ONE drink, ONE food, ONE place. Different sample = different character.
+DO NOT copy verbatim from these lists. DO NOT reuse any drink/food/place that already appears on another character.
+Add character-specific texture (time of day, place, ritual, side dish — like "cold pizza at 2am" not just "pizza").
+
+Comfort drink — inspiration:
+  {', '.join(drink_seeds)}
+
+Comfort food — inspiration:
+  {', '.join(food_seeds)}
+
+Favourite place — inspiration:
+  {', '.join(place_seeds)}
 
 Return ONLY valid JSON, no markdown formatting."""
 
