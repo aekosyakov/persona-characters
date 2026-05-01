@@ -514,7 +514,8 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     .select("id, memory_type, content, importance, created_at, pinned, used_count, last_used_at")
     .eq("user_id", req.userId)
     .eq("character_id", characterId)
-    .is("archived_at", null);
+    .is("archived_at", null)
+    .limit(50);
 
   const memories = selectForPrompt(
     (rawMemories ?? []) as MemoryForRecall[],
@@ -522,16 +523,16 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     ACTIVE_RECALL_LIMIT,
   );
 
-  // Bump usage stats for the rows we just selected — fire-and-forget. The
-  // bump_memory_usage RPC (migration 00134) does a single UPDATE with an
-  // auth.uid() ownership guard. SECURITY DEFINER bypasses RLS, so the RPC
-  // re-checks ownership server-side.
+  // Bump usage stats for the rows we just selected. Fire-and-forget.
+  // Service-role caller asserts ownership via p_user_id; chat_core
+  // already proved this user owns these memories via the fetch above.
   if (memories.length > 0) {
     const ids = memories.map((m) => m.id);
-    supabase.rpc("bump_memory_usage", { p_ids: ids }).then(
-      () => { /* ok */ },
-      () => { /* non-critical: usage stats are advisory */ },
-    );
+    void supabase
+      .rpc("bump_memory_usage", { p_user_id: req.userId, p_ids: ids })
+      .catch((err) => {
+        console.warn("[memory_v1] bump_memory_usage failed", err);
+      });
   }
 
   // --- Build system prompt ---
