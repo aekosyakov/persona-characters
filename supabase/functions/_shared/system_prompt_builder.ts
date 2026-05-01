@@ -4,6 +4,7 @@
 
 import { resolveVoiceType, buildVoiceIntegrationPrompt } from "./voice_guides.ts";
 import { renderSuggestionExamples, renderPhotoTypeExamples } from "./suggestion_examples.ts";
+import { bucketForTimestamp } from "./memory_recall.ts";
 
 // ---------------------------------------------------------------------------
 // Constants (moved from chat_core.ts)
@@ -287,7 +288,14 @@ export interface SystemPromptInput {
   // User data
   displayName: string | null;
   userGender: string | null;
-  memories: Array<{ memory_type: string; content: string; importance: number }> | null;
+  /** Pre-selected by selectForPrompt (memory_recall.ts) — caller does the
+   *  fetch + score-rank. `created_at` drives the human-readable bucket
+   *  label (today / last week / 2 months ago) rendered next to memory_type. */
+  memories: Array<{ memory_type: string; content: string; importance: number; created_at: string }> | null;
+  /** Reference time for memory bucket labels. Required when `memories` is
+   *  non-null. Plumbed in from chat_core so prompt rendering and the usage
+   *  bump share a single `now`. */
+  memoriesNow?: Date;
   userCity: string | null;
   cityAsked: boolean;
 
@@ -361,6 +369,7 @@ export function buildSystemPrompt(input: SystemPromptInput): string {
     displayName,
     userGender,
     memories,
+    memoriesNow,
     userCity,
     cityAsked,
     stylePromptText,
@@ -518,9 +527,14 @@ Within the next 1-2 turns, find a natural moment to ASK their name — make it c
     systemPrompt += `The user is ${userGender}. In Russian and other gendered languages, use correct grammatical gender when addressing the user (${userGender === "male" ? 'masculine forms: "ты видел", "дорогой", "ты пришёл"' : 'feminine forms: "ты видела", "дорогая", "ты пришла"'}).\n`;
   }
   if (memories && memories.length > 0) {
+    // bucketForTimestamp is pure; `now` is plumbed from the caller so the
+    // recall pass and the prompt render share a single reference time.
+    // Default to wall-clock if caller didn't pass one (test harness path).
+    const now = memoriesNow ?? new Date();
     systemPrompt += "\n## What You Remember About This User\n\n";
     for (const mem of memories) {
-      systemPrompt += `- [${mem.memory_type}] ${mem.content}\n`;
+      const bucket = bucketForTimestamp(mem.created_at, now);
+      systemPrompt += `- [${mem.memory_type}, ${bucket}] ${mem.content}\n`;
     }
     systemPrompt += "\nOnly reference memories naturally. Let them surface when relevant, like a real person's memory.\n";
   }
