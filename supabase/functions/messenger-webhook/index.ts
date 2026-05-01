@@ -10,7 +10,7 @@ import {
   createServiceClient,
   waitForPhotoRow,
 } from "../_shared/chat_core.ts";
-import { MESSENGER } from "../_shared/config.ts";
+import { MEMORY_CAP, MESSENGER } from "../_shared/config.ts";
 import {
   sendTelegramMessage,
   sendTelegramPhoto,
@@ -1071,9 +1071,12 @@ async function showStatus(
     .from("character_memories")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
-    .eq("character_id", characterId);
+    .eq("character_id", characterId)
+    .is("archived_at", null)
+    .is("reminder_date", null)
+    .in("memory_type", ["fact", "preference", "event"]);
 
-  const memoryCap = tier === "free" ? 15 : 200;
+  const memoryCap = MEMORY_CAP[tier] ?? MEMORY_CAP.free;
 
   // Daily usage
   const today = new Date().toISOString().split("T")[0];
