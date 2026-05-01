@@ -18,6 +18,7 @@ import {
   ugcProfileSchema,
   buildProfilePrompt,
   buildFallbackProfile,
+  buildFallbackConversationStarters,
   generateGreetingSequence,
   parseClaudeJson,
   type UgcProfile as _UgcProfile,
@@ -160,6 +161,31 @@ async function enrichCharacterViaClaude(
       compatibility_hint: validated.opening_line,
       tagline: validated.bio_short.split(".")[0] + ".",
     }).eq("id", characterId);
+
+    // Merge Claude's user-voice conversation_starters into ugc_params if Claude
+    // returned them. Optional in the schema — when missing we leave the existing
+    // fallback starters in place. This is wrapped in try/catch so a transient
+    // DB blip can't fail the rest of the enrich path.
+    if (validated.conversation_starters && validated.conversation_starters.length === 3) {
+      try {
+        const { data: row } = await supabase
+          .from("characters")
+          .select("ugc_params")
+          .eq("id", characterId)
+          .maybeSingle();
+        const ugcParams = (row?.ugc_params ?? {}) as Record<string, unknown>;
+        ugcParams.conversation_starters = validated.conversation_starters;
+        ugcParams.greeting_sequence = [
+          validated.opening_line,
+          ...validated.conversation_starters.slice(0, 2),
+        ];
+        await supabase.from("characters")
+          .update({ ugc_params: ugcParams })
+          .eq("id", characterId);
+      } catch (mergeErr) {
+        await _elog("STARTERS_MERGE_FAILED", { error: String(mergeErr) });
+      }
+    }
 
     await _elog("OK", { characterId, backstoryLen: validated.backstory.length });
     return validated;
@@ -918,8 +944,13 @@ async function handleV3Create(
   const firstMessage = personalitySamples[0] || "";
   const tagline = generateTagline(body.signature_value, personalitySamples);
   const ctaText = taxonomyCtaText(charName, body.signature_value);
-  // Next 3 samples (after opening_line[0] + tagline[1]) power "how they talk" / starters.
-  const convStarters = personalitySamples.slice(2, 5);
+  // User-voice openers (chips that fill the input). Was wrongly fed
+  // personality_samples (character-voice phrases like "i'll wait. you're not
+  // done"). Use a deterministic fallback now; Claude's enrich rewrites with
+  // character-specific starters in ugc_params later.
+  // body.interests in this scope is Array<{id,...}> — fallback handles both
+  // shapes via runtime check.
+  const convStarters = buildFallbackConversationStarters(charName, body.interests);
 
   // bio_short: built from user's picked interest category + subcategory + city + signature.
   // NO favorites-pool involvement — we don't claim the character is a "Dua Lipa fan" if
@@ -1384,7 +1415,7 @@ async function _doFinalize(
   const firstMessage = personalitySamples[0] || "";
   const tagline = generateTagline(signatureValue, personalitySamples);
   const ctaText = taxonomyCtaText(charName, signatureValue);
-  const convStarters = personalitySamples.slice(2, 5);
+  const convStarters = buildFallbackConversationStarters(charName, flatInterests);
 
   // --- Build fallback profile (mostly for fields Claude doesn't touch) ---
   const promptParams = {

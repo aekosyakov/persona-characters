@@ -238,6 +238,79 @@ Deno.test("stripHistoryWrapLeaks: does NOT touch [PHOTO:type] flag — that path
 });
 
 // ─────────────────────────────────────────────────────────────────────────
+// Language-agnostic wrap detection — strip by SHAPE, not by language
+// ─────────────────────────────────────────────────────────────────────────
+//
+// BUG (lena+macstudiotester 27 Apr 18:30, DeepSeek V3.2 path): the v1
+// strip required English literal "You sent a photo / shared a personal
+// secret / sent a spontaneous message". DeepSeek translated the wrap
+// from prior history into Russian ("Отправила фото с подписью: \"...\"")
+// and the regex didn't fire — the literal Russian wrap leaked into the
+// chat bubble verbatim. v2 matches the SHAPE: any [bracket content with
+// `:` AND a quoted string]. Language-independent.
+
+Deno.test("stripHistoryWrapLeaks: Russian wrap variant stripped", () => {
+  const cleaned = stripHistoryWrapLeaks(
+    'damn it 🖤 [Отправила фото с подписью: "вот моя уличная версия — худи, кроссовки"]',
+  );
+  assertEquals(cleaned, "damn it 🖤");
+});
+
+Deno.test("stripHistoryWrapLeaks: hypothetical Spanish wrap also stripped", () => {
+  // Pinning the language-agnostic property: any colon+quoted-string
+  // inside brackets is a wrap candidate, regardless of language.
+  const cleaned = stripHistoryWrapLeaks(
+    'mira [Te has enviado una foto con leyenda: "playa al atardecer"] qué tal',
+  );
+  assertEquals(cleaned, "mira qué tal");
+});
+
+Deno.test("stripHistoryWrapLeaks: markdown link [Title - Artist](url) survives", () => {
+  // Critical: music recommendations use markdown links. They have NO
+  // colon-quote pair inside the brackets, so the wrap regex must skip them.
+  const md = "listening to [Skinny Love - Bon Iver](https://music.apple.com/album/x) tonight";
+  assertEquals(stripHistoryWrapLeaks(md), md);
+});
+
+Deno.test("stripHistoryWrapLeaks: plain bracketed asides survive", () => {
+  // Things like "[whispers]" or "[note to self]" don't have the
+  // colon-quote signature. They should pass through unchanged.
+  assertEquals(
+    stripHistoryWrapLeaks("hey [whispers] what was that"),
+    "hey [whispers] what was that",
+  );
+  assertEquals(
+    stripHistoryWrapLeaks("the price is [50 рублей]"),
+    "the price is [50 рублей]",
+  );
+});
+
+Deno.test("stripHistoryWrapLeaks: bracketed text with colon but no quote survives", () => {
+  // "[Note: this matters]" has a colon but no quoted string — not a wrap.
+  assertEquals(
+    stripHistoryWrapLeaks("see [Note: a small thing] later"),
+    "see [Note: a small thing] later",
+  );
+});
+
+Deno.test("stripHistoryWrapLeaks: handles Russian guillemets (« »)", () => {
+  // Russian native quote marks. The wrap regex must accept these too.
+  const cleaned = stripHistoryWrapLeaks(
+    'привет [Сказала ей: «как дела»] вот так',
+  );
+  assertEquals(cleaned, "привет вот так");
+});
+
+Deno.test("stripHistoryWrapLeaks: multiple wraps in one message all stripped", () => {
+  // Defensive: if Claude pattern-matches and emits two wraps back-to-back,
+  // both must go.
+  const cleaned = stripHistoryWrapLeaks(
+    'hi [You sent a photo with caption: "first"] and [Отправила фото с подписью: "second"] yo',
+  );
+  assertEquals(cleaned, "hi and yo");
+});
+
+// ─────────────────────────────────────────────────────────────────────────
 // extractCaptionAfterFlag — Claude's description of the photo, used as
 // the Gemini prompt so image and caption stay aligned
 // ─────────────────────────────────────────────────────────────────────────

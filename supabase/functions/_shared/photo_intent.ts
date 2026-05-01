@@ -1,16 +1,22 @@
 // supabase/functions/_shared/photo_intent.ts
 //
-// Pure function that extracts the photo intent from Claude's reply.
-// Lives in its own module so it can be unit-tested in isolation (see
-// photo_intent.test.ts). The previous inline implementation lived inside
-// `processPhotoTags`, which couldn't be tested without a full Supabase
-// client + edge runtime mock — so it never was, and that's how the
-// regex-on-user-content / `selfie_default` / Frank Ocean bugs all shipped
-// silently for weeks.
+// DEPRECATED — text-parse helpers superseded by chat_reply_schema.ts.
+// Photo intent now travels as a structured field (`photo: { type, caption }`)
+// via callLLMStructured (Anthropic strict tool_use / OpenAI json_schema /
+// DeepSeek json_object + post-validate). The model never emits inline
+// `[PHOTO:type]` markers in JSON-output mode, so these regex extractors
+// are no longer reached on the production path.
 //
-// Channel: Claude writes `[PHOTO:type]` (or bare legacy `[PHOTO]`) on the
-// first line of its reply. Server reads that one tag and routes. No
-// keyword regex on user text. No prose-sniffing of Claude output.
+// Kept as a defensive fallback inside processPhotoTags for one rollout
+// cycle: if structured-output produces a malformed reply and the
+// `claudePhotoIntent` field is null, we re-enter the legacy text-parse
+// branch instead of dropping the photo silently. Once structured output
+// is verified stable in production, delete extractPhotoIntent /
+// extractCaptionAfterFlag / stripPhotoFlag wholesale (Phase 1.5).
+//
+// `stripHistoryWrapLeaks` is NOT deprecated — it cleans `[You sent a
+// photo with caption: "..."]` injections from prior-turn history wraps
+// that the model still pattern-matches on. Runs unconditionally.
 
 /** Photo gen subsystem types — matches the values generate-photo accepts. */
 export type GenType = "selfie" | "atmosphere" | "pov" | "pet" | "workspace";
@@ -116,16 +122,41 @@ export function stripPhotoFlag(text: string): string {
 /** Strip the chat_history.ts wrap formats from a reply — runs on every
  *  assistant reply, not just photo turns. Claude pattern-matches on the
  *  wrap when it appears in prior turns and copies the bracket prefix into
- *  its NEW reply, leaking it into the chat bubble. Three formats:
- *    [You sent a photo with caption: "..."]
- *    [You shared a personal secret: "..."]
- *    [You sent a spontaneous message: "..."]
- *  Surfaced in suki+alexdepijp 27 Apr ("держи 🍵 [You sent a photo with
- *  caption: \"...\"]" in the bubble). Kept separate from stripPhotoFlag
- *  so the photo-flag detection in photo_pipeline runs first. */
+ *  its NEW reply, leaking it into the chat bubble.
+ *
+ *  Matches any `[...]` block that contains BOTH a colon AND a quoted
+ *  string — the universal SHAPE of the wrap, language-agnostic:
+ *    [You sent a photo with caption: "..."]                 (English)
+ *    [Отправила фото с подписью: "..."]                     (Russian — restyle leak)
+ *    [Te has enviado una foto con leyenda: "..."]           (any future translation)
+ *
+ *  Markdown links `[Title - Artist](url)` survive because there's no
+ *  colon-quote pair inside the brackets. Plain bracketed asides like
+ *  `[whispers]` or `[note to self]` survive for the same reason.
+ *
+ *  Originally surfaced in suki+alexdepijp 27 Apr ("держи 🍵 [You sent a
+ *  photo with caption: \"...\"]" in the bubble); the language-specific
+ *  v1 of this function missed the Russian translation when restyle
+ *  Lena+macstudiotester echoed "[Отправила фото с подписью: \"...\"]"
+ *  on 27 Apr 18:30. v2 matches by shape so any language wraps. */
 export function stripHistoryWrapLeaks(text: string): string {
+  // Bracket content must include `:` followed (any distance) by a quoted
+  // string in any common quote pair. The `[\s\S]*?` is non-greedy so
+  // multiple wraps in one message strip independently. No `[`/`]` allowed
+  // inside the bracket content so we don't accidentally swallow nested
+  // brackets or eat markdown link text + url together.
+  const QUOTE_OPEN = /["«„''""]/u;
+  const QUOTE_CLOSE = /["»''""]/u;
+  const wrapRe = new RegExp(
+    "\\s*\\[[^\\[\\]]*?:\\s*" +
+      QUOTE_OPEN.source +
+      "[\\s\\S]*?" +
+      QUOTE_CLOSE.source +
+      "[^\\[\\]]*?\\]\\s*",
+    "gu",
+  );
   return text
-    .replace(/\s*\[You (?:sent a photo|shared a personal secret|sent a spontaneous message)[^[\]]*?\]\s*/gi, " ")
+    .replace(wrapRe, " ")
     .replace(/\s{2,}/g, " ")
     .trim();
 }

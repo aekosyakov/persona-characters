@@ -30,6 +30,12 @@ interface ChatRequest {
   suppress_selfie?: boolean;
   integration_context?: { type: string; data: string };
   photo_request?: { category: string; subcategory: string; scene_hint: string };
+  /** When the user tapped a typed suggestion chip (photo/music/tv/etc),
+   *  this carries the chip's action type. Server uses it to add a one-line
+   *  hint to the system prompt so the model fills the matching structured
+   *  field reliably (currently consumed only for chip_type === "photo" →
+   *  nudges the model to fill photo.subject from the chip text). */
+  chip_type?: string;
   pickup?: boolean;
 }
 
@@ -78,6 +84,7 @@ Deno.serve(async (req: Request) => {
       suppress_selfie: suppressSelfie,
       integration_context: integrationContext,
       photo_request: photoRequest,
+      chip_type: chipType,
       pickup,
     } = (await req.json()) as ChatRequest;
 
@@ -104,6 +111,7 @@ Deno.serve(async (req: Request) => {
       suppressSelfie: suppressSelfie ?? false,
       integrationContext: integrationContext,
       photoRequest: photoRequest,
+      chipType: chipType,
       pickup: pickup ?? false,
     });
 

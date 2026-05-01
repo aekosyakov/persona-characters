@@ -7,6 +7,7 @@ import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
 import { findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
 import { extractPhotoIntent, extractCaptionAfterFlag, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
+import { photoTypeToCategory, type PhotoTypeValue } from "./chat_reply_schema.ts";
 
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY were used by the legacy fetch-
 // to-generate-photo path; the inline waitUntil refactor uses the supplied
@@ -34,6 +35,12 @@ export interface PhotoPipelineInput {
   earlyPhotoPromise?: Promise<Uint8Array | null> | null;
   menuPhotoPromise?: Promise<Uint8Array | null> | null;
   menuPhotoTag?: PhotoTag | null;
+  /** Structured photo intent from the model's tool_use / json_schema reply.
+   *  Generation is gated on `subject.length > 0`, NOT on type. type is a
+   *  classifier hint for routing (outfit pool, subcategory). When subject
+   *  is non-empty but type is "none", server falls back to "place" routing.
+   *  The legacy regex path runs when claudePhotoIntent is absent. */
+  claudePhotoIntent?: { type: PhotoTypeValue; caption: string; subject: string } | null;
 }
 
 export interface PhotoPipelineResult {
@@ -267,56 +274,71 @@ export async function processPhotoTags(
     await log(`MENU_PARALLEL: ${photoRequest.category}/${photoRequest.subcategory}, prompt: ${photoTag.description.slice(0, 100)}`);
   }
 
-  // --- [PHOTO:type] flag detection — Claude tells us the intent itself ---
-  // Claude is in the loop and already understands the user's request in any
-  // language and any phrasing, so we ask Claude to declare the type and
-  // trust it. The parsing/routing live in photo_intent.ts and are unit
-  // tested (photo_intent.test.ts) — this branch is just glue.
+  // --- Photo intent from Claude's structured reply ---
+  // GATE: photo generation is gated on `subject` (free text), NOT on
+  // `type`. The classifier (type enum) was unreliable on edge cases like
+  // "show me your studio" → model wrote a description but tagged
+  // type=none. Subject decouples gen-decision from classification:
+  //   subject empty       → no photo
+  //   subject non-empty   → generate, regardless of `type`
+  //   type=none + subject → fall back to "place" routing (no outfit added)
   //
-  // We also strip the flag from the visible bubble even when the quota is
-  // exhausted — otherwise the user sees the literal "[PHOTO:selfie]" marker
-  // leak through. Claim/insert/fire is gated on quota separately below.
+  // Subject is also the IMAGE-GEN PROMPT directly (replaces caption-as-
+  // prompt, since caption is now user-facing prose for the bubble).
   if (!photoTag) {
-    const intent = extractPhotoIntent(fullAssistantMessage);
-    // Capture Claude's caption BEFORE stripping the flag — used as the
-    // primary Gemini prompt so the rendered image matches what Claude
-    // told the user it would show. Without this, image came from a
-    // generic subcategory template and drifted from the caption (suki+
-    // alexdepijp 27 Apr "headphones, phone, night city" caption → empty
-    // daytime room image).
-    const claudeCaption = intent ? extractCaptionAfterFlag(fullAssistantMessage) : null;
-    if (intent) {
-      // Strip both the photo-emit flag AND any leftover [picture] suggestion
-      // tag Claude prefixed by mistake. Single source of truth: stripPhotoFlag.
-      fullAssistantMessage = stripPhotoFlag(fullAssistantMessage);
-    }
-    if (intent && imageQuotaRemaining > 0) {
-
-      const cat = PHOTO_MENU.find((c) => c.id === intent.categoryId)
-        ?? PHOTO_MENU.find((c) => c.id === "selfie");
-      const subs = cat?.subcategories ?? [];
-      const pickedId = subs.length > 0
-        ? subs[Math.floor(Math.random() * subs.length)].id
-        : "selfie_mirror";
-      const found = findSubcategory(pickedId);
-      const sceneHint = found?.sub.scene_hint ?? "casual setting, natural light";
-
-      // Prefer Claude's caption — it's what the user just read in the
-      // bubble, so the picture should depict THAT. Fall back to the
-      // template scene_hint when Claude only wrote the bare flag.
-      const description = claudeCaption ?? sceneHint;
-
-      photoTag = {
-        tag: intent.tag,
-        type: intent.genType,
-        description,
-        // Resolved subcategory id — used downstream so pickOutfit() hits the
-        // matching pool instead of the bogus `selfie_default` key.
-        subcategory: pickedId,
-      } as PhotoTag & { subcategory: string };
-      await log(
-        `[PHOTO] flag — claudeType="${intent.rawType}" → category=${intent.categoryId}/genType=${intent.genType}, sub=${pickedId}, source=${claudeCaption ? "claude_caption" : "template"}, desc="${description.slice(0, 80)}"`,
-      );
+    const structured = input.claudePhotoIntent ?? null;
+    if (structured && structured.subject?.trim().length) {
+      // The model wants a photo. type is the classifier hint; if missing
+      // ("none") fall back to "place" (no outfit, generic scene).
+      const effectiveType: PhotoTypeValue = structured.type === "none" ? "place" : structured.type;
+      const mapped = photoTypeToCategory(effectiveType);
+      if (mapped && imageQuotaRemaining > 0) {
+        const cat = PHOTO_MENU.find((c) => c.id === mapped.categoryId)
+          ?? PHOTO_MENU.find((c) => c.id === "selfie");
+        const subs = cat?.subcategories ?? [];
+        const pickedId = subs.length > 0
+          ? subs[Math.floor(Math.random() * subs.length)].id
+          : "selfie_mirror";
+        // Subject is the gen prompt directly — what the model said to render.
+        const description = structured.subject.trim();
+        const fellBack = structured.type === "none";
+        photoTag = {
+          tag: `[PHOTO:${effectiveType}]`, // synthetic — analytics still expects a tag string
+          type: mapped.genType,
+          description,
+          subcategory: pickedId,
+        } as PhotoTag & { subcategory: string };
+        await log(
+          `[PHOTO] structured — modelType="${structured.type}"${fellBack ? "→place(fallback)" : ""}, genType=${mapped.genType}, sub=${pickedId}, subject="${description.slice(0, 80)}"`,
+        );
+      }
+    } else if (!structured) {
+      // Legacy text-parse fallback — kept for non-structured callers.
+      const intent = extractPhotoIntent(fullAssistantMessage);
+      const claudeCaption = intent ? extractCaptionAfterFlag(fullAssistantMessage) : null;
+      if (intent) {
+        fullAssistantMessage = stripPhotoFlag(fullAssistantMessage);
+      }
+      if (intent && imageQuotaRemaining > 0) {
+        const cat = PHOTO_MENU.find((c) => c.id === intent.categoryId)
+          ?? PHOTO_MENU.find((c) => c.id === "selfie");
+        const subs = cat?.subcategories ?? [];
+        const pickedId = subs.length > 0
+          ? subs[Math.floor(Math.random() * subs.length)].id
+          : "selfie_mirror";
+        const found = findSubcategory(pickedId);
+        const sceneHint = found?.sub.scene_hint ?? "casual setting, natural light";
+        const description = claudeCaption ?? sceneHint;
+        photoTag = {
+          tag: intent.tag,
+          type: intent.genType,
+          description,
+          subcategory: pickedId,
+        } as PhotoTag & { subcategory: string };
+        await log(
+          `[PHOTO] legacy-flag — claudeType="${intent.rawType}" → category=${intent.categoryId}/genType=${intent.genType}, sub=${pickedId}, source=${claudeCaption ? "claude_caption" : "template"}, desc="${description.slice(0, 80)}"`,
+        );
+      }
     }
   }
 

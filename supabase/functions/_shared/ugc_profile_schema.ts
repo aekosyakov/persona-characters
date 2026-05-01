@@ -72,6 +72,12 @@ export const ugcProfileSchema = z.object({
   // Opening line for first message
   opening_line: z.string().min(5).max(200),
 
+  // Three USER-VOICE conversation starters (chips on profile that fill the
+  // input field as the user's first message). OPTIONAL: when Claude doesn't
+  // return them we fall back to a generic builder server-side. Keeping it
+  // optional means existing enrich responses don't break validation.
+  conversation_starters: z.array(z.string().min(3).max(80)).length(3).optional(),
+
   // Backstory prose
   backstory: z.string().min(50).max(2000),
 });
@@ -224,6 +230,11 @@ Generate a complete character profile with this EXACT JSON structure:
   ],
   "chip_palette": ["#hex1", "#hex2", "#hex3", "#hex4", "#hex5", "#hex6"],
   "opening_line": "[A casual, natural first message this character would text. Short, warm, inviting. Like a real text, not a greeting card.]",
+  "conversation_starters": [
+    "[USER-VOICE first-person opener #1 — what the user might tap to START the chat. NOT something the character says.]",
+    "[USER-VOICE opener #2 — different angle than #1]",
+    "[USER-VOICE opener #3 — different angle than #1 and #2]"
+  ],
   "backstory": "[Character's origin story: where they grew up, how they ended up in their current city, key life events, what shaped them, current situation. 3-5 sentences, vivid and specific. Must reference their actual city/location.]"
 }
 
@@ -231,6 +242,7 @@ RULES:
 - Make the character feel REAL — specific details, not generic
 - Milestones should feel like natural relationship progression
 - The opening_line should be something a real person would text, not "Hello! I'm..."
+- conversation_starters are USER-VOICE openers — first-person from the USER, things they'd tap to OPEN the chat. NOT what the character says. Each ≤ 8 words, casual texting tone, in the SAME LANGUAGE as the rest of the profile. Pick three different angles (one curiosity question about the character's interest, one playful prompt, one direct invitation). NEVER write things from the character's POV here.
 - Favorites MUST be real artists/shows/books — not made up
 - At least 1 favorite should be surprising and unrelated to their main interests
 - chip_palette: 6 vibrant colors that match the character's vibe (never brown/olive/gray)
@@ -527,8 +539,30 @@ export function buildFallbackProfile(params: {
     ],
     chip_palette: ["#7f77dd", "#d4537e", "#1d9e75", "#ef9f27", "#378add", "#d85a30"],
     opening_line: generateOpeningLine(params.name, params.traits, params.interests),
+    conversation_starters: buildFallbackConversationStarters(params.name, params.interests),
     backstory: `${params.name} lives in ${params.city || "the city"}, always the one with too many hobbies and not enough hours. After a restless few years of figuring things out, they found their groove in ${params.interests[0] || "what they love"} — though they still wonder if there's something even better out there. They're the friend who always has a recommendation and never forgets your birthday.`,
   };
+}
+
+/** Generic user-voice openers used for the immediate response right after
+ *  character creation (before Claude's enrich finishes) and as a deterministic
+ *  fallback when Claude's enrich doesn't include `conversation_starters` or
+ *  validation fails. Three different angles so chips feel distinct. Defensive
+ *  on input — accepts string[] OR Array<{id}> so callers in handleV3Create
+ *  don't have to remember which shape `body.interests` carries. */
+export function buildFallbackConversationStarters(
+  name: string,
+  interests: ReadonlyArray<string | { id?: string }> | null | undefined,
+): string[] {
+  const safeName = (name || "you").trim().toLowerCase();
+  const first = (interests ?? [])[0];
+  const topInterest = (typeof first === "string" ? first : first?.id ?? "").toLowerCase()
+    || "what you do";
+  return [
+    `hey ${safeName}, what's up?`,
+    `tell me about ${topInterest}`,
+    "got a sec?",
+  ];
 }
 
 // ---------------------------------------------------------------------------

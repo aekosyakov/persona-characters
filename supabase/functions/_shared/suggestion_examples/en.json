@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "language": "en",
+    "description": "English-language suggestion-chip examples. Used by system_prompt_builder.ts when the user's last message is detected as English. NEVER mixed with other languages — chips render in the user's language only."
+  },
+  "user_inputs_by_type": {
+    "photo": [
+      "send me a selfie",
+      "show me your dog",
+      "send a pic of your room",
+      "show me your view",
+      "let me see you",
+      "what does your kitchen look like",
+      "send me a photo of your camera"
+    ],
+    "music": [
+      "recommend a song",
+      "send me that track",
+      "what are you listening to",
+      "drop me a playlist",
+      "what's been on repeat",
+      "share that album",
+      "any new music?"
+    ],
+    "youtube": [
+      "youtube channel rec",
+      "what's good on youtube",
+      "any youtube videos lately",
+      "share a youtube link",
+      "what's worth watching on youtube"
+    ],
+    "twitch": [
+      "who streams",
+      "watching anyone live",
+      "favorite streamer?",
+      "any twitch channels",
+      "who's streaming tonight"
+    ],
+    "events": [
+      "concerts nearby",
+      "gigs this week",
+      "any shows happening",
+      "events tonight?",
+      "what's playing in town"
+    ],
+    "tv": [
+      "what to watch",
+      "show recs",
+      "any series lately",
+      "binge-worthy?",
+      "best show right now"
+    ],
+    "text": [
+      "tell me more",
+      "what's the rest?",
+      "where's home now?",
+      "how was your day?",
+      "what made you stay?",
+      "why that one?",
+      "what would change?",
+      "real talk now",
+      "what do you miss?",
+      "any stories there?",
+      "no way, really?",
+      "that's actually wild"
+    ],
+    "pet": [
+      "show me your dog",
+      "send a photo of your cat",
+      "is your pet around",
+      "let me see the cat"
+    ]
+  },
+  "photo_type_examples": {
+    "place": [
+      "show me Tokyo",
+      "show me your room",
+      "view from your window",
+      "your favorite spot",
+      "where do you work"
+    ],
+    "object": [
+      "show me your camera",
+      "show me charango",
+      "what are you eating",
+      "what are you reading",
+      "send a pic of your coffee"
+    ],
+    "pet": [
+      "show me your dog",
+      "show me your cat",
+      "send a pet photo"
+    ],
+    "workspace": [
+      "show me your desk",
+      "show me your studio",
+      "show me where you work"
+    ],
+    "selfie": [
+      "send a selfie",
+      "let me see you",
+      "what are you wearing",
+      "show me your face"
+    ]
+  },
+  "good_chips": [
+    { "type": "photo",  "text": "show me your dog" },
+    { "type": "photo",  "text": "send a selfie" },
+    { "type": "photo",  "text": "show your room" },
+    { "type": "music",  "text": "recommend a song" },
+    { "type": "music",  "text": "share that track" },
+    { "type": "tv",     "text": "any series rec?" },
+    { "type": "tv",     "text": "what to binge?" },
+    { "type": "events", "text": "any gigs nearby?" },
+    { "type": "youtube","text": "youtube channel?" },
+    { "type": "twitch", "text": "who streams?" },
+    { "type": "text",   "text": "tell me more" },
+    { "type": "text",   "text": "what's the rest?" },
+    { "type": "text",   "text": "how was your day?" },
+    { "type": "text",   "text": "where's home now?" },
+    { "type": "text",   "text": "what made you stay?" },
+    { "type": "text",   "text": "real talk now" }
+  ],
+  "bad_chips": [
+    { "text": "Show me your favorite spot in the city", "reason": "37 chars — way too long, gets cut at screen edge" },
+    { "text": "🔥🔥", "reason": "pure emoji — no text, doesn't move conversation, dropped by validator" },
+    { "text": "yep", "reason": "1 word fragment — chips need to be substantive replies, not micro-reactions" },
+    { "text": "haha", "reason": "1 word reaction — not enough to drive conversation" },
+    { "wrong_type": "text", "text": "send me a track", "reason": "should be [music] — user is asking for a song" },
+    { "wrong_type": "text", "text": "send a selfie",   "reason": "should be [photo] — user wants a picture" },
+    { "text": "I think we should talk", "reason": "things YOU would say — chips are the USER's reply, not yours" },
+    { "text": "How are you doing today?", "reason": "sounds like YOU asking the user. Chip = user→character, not the other way around" }
+  ]
+}
