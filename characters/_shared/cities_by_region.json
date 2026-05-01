@@ -1,0 +1,235 @@
+{
+  "_meta": {
+    "purpose": "Cities by region for character generation. Mirrors the 14-region taxonomy of names_by_region.json so a generated character can have name + city from the SAME region (Russian name → Russian city, not Russian name + Helsinki). Each city carries timezone + flag + nationality code so downstream code (timezones for ambient, flag for profile chip, nationality for backstory hooks) doesn't need a separate lookup.",
+    "rule": "Add cities sparingly — variety > exhaustiveness. ~8-12 per region is enough. Each region gets fair weight in random pick (no per-region size weighting), so don't over-stuff one region.",
+    "sources": "Curated 2026-05-01 to fix the diversity bug — UGC character creation only emitted us/gb/de/fr/es/nl/no/dk/fi/ie via randomuser.me, missing Russia / Latin America / Middle East / Asia / Africa entirely."
+  },
+  "eastern_europe": {
+    "label": "Eastern Europe (Russia, Ukraine, Poland, Czech Republic, Romania, Hungary, Bulgaria)",
+    "cities": [
+      { "name": "Moscow", "country": "ru", "tz": "Europe/Moscow", "flag": "🇷🇺" },
+      { "name": "Saint Petersburg", "country": "ru", "tz": "Europe/Moscow", "flag": "🇷🇺" },
+      { "name": "Kazan", "country": "ru", "tz": "Europe/Moscow", "flag": "🇷🇺" },
+      { "name": "Novosibirsk", "country": "ru", "tz": "Asia/Novosibirsk", "flag": "🇷🇺" },
+      { "name": "Kyiv", "country": "ua", "tz": "Europe/Kyiv", "flag": "🇺🇦" },
+      { "name": "Lviv", "country": "ua", "tz": "Europe/Kyiv", "flag": "🇺🇦" },
+      { "name": "Warsaw", "country": "pl", "tz": "Europe/Warsaw", "flag": "🇵🇱" },
+      { "name": "Kraków", "country": "pl", "tz": "Europe/Warsaw", "flag": "🇵🇱" },
+      { "name": "Prague", "country": "cz", "tz": "Europe/Prague", "flag": "🇨🇿" },
+      { "name": "Brno", "country": "cz", "tz": "Europe/Prague", "flag": "🇨🇿" },
+      { "name": "Bucharest", "country": "ro", "tz": "Europe/Bucharest", "flag": "🇷🇴" },
+      { "name": "Budapest", "country": "hu", "tz": "Europe/Budapest", "flag": "🇭🇺" },
+      { "name": "Sofia", "country": "bg", "tz": "Europe/Sofia", "flag": "🇧🇬" }
+    ]
+  },
+  "latin_america": {
+    "label": "Latin America (Mexico, Brazil, Argentina, Colombia, Chile, Peru, Uruguay)",
+    "cities": [
+      { "name": "Mexico City", "country": "mx", "tz": "America/Mexico_City", "flag": "🇲🇽" },
+      { "name": "Guadalajara", "country": "mx", "tz": "America/Mexico_City", "flag": "🇲🇽" },
+      { "name": "Buenos Aires", "country": "ar", "tz": "America/Argentina/Buenos_Aires", "flag": "🇦🇷" },
+      { "name": "Córdoba", "country": "ar", "tz": "America/Argentina/Cordoba", "flag": "🇦🇷" },
+      { "name": "São Paulo", "country": "br", "tz": "America/Sao_Paulo", "flag": "🇧🇷" },
+      { "name": "Rio de Janeiro", "country": "br", "tz": "America/Sao_Paulo", "flag": "🇧🇷" },
+      { "name": "Salvador", "country": "br", "tz": "America/Bahia", "flag": "🇧🇷" },
+      { "name": "Lima", "country": "pe", "tz": "America/Lima", "flag": "🇵🇪" },
+      { "name": "Santiago", "country": "cl", "tz": "America/Santiago", "flag": "🇨🇱" },
+      { "name": "Bogotá", "country": "co", "tz": "America/Bogota", "flag": "🇨🇴" },
+      { "name": "Medellín", "country": "co", "tz": "America/Bogota", "flag": "🇨🇴" },
+      { "name": "Montevideo", "country": "uy", "tz": "America/Montevideo", "flag": "🇺🇾" }
+    ]
+  },
+  "middle_east": {
+    "label": "Middle East (UAE, Iran, Israel, Turkey, Lebanon, Saudi Arabia, Jordan, Qatar)",
+    "cities": [
+      { "name": "Dubai", "country": "ae", "tz": "Asia/Dubai", "flag": "🇦🇪" },
+      { "name": "Abu Dhabi", "country": "ae", "tz": "Asia/Dubai", "flag": "🇦🇪" },
+      { "name": "Tehran", "country": "ir", "tz": "Asia/Tehran", "flag": "🇮🇷" },
+      { "name": "Tel Aviv", "country": "il", "tz": "Asia/Jerusalem", "flag": "🇮🇱" },
+      { "name": "Jerusalem", "country": "il", "tz": "Asia/Jerusalem", "flag": "🇮🇱" },
+      { "name": "Istanbul", "country": "tr", "tz": "Europe/Istanbul", "flag": "🇹🇷" },
+      { "name": "Ankara", "country": "tr", "tz": "Europe/Istanbul", "flag": "🇹🇷" },
+      { "name": "Beirut", "country": "lb", "tz": "Asia/Beirut", "flag": "🇱🇧" },
+      { "name": "Riyadh", "country": "sa", "tz": "Asia/Riyadh", "flag": "🇸🇦" },
+      { "name": "Doha", "country": "qa", "tz": "Asia/Qatar", "flag": "🇶🇦" },
+      { "name": "Amman", "country": "jo", "tz": "Asia/Amman", "flag": "🇯🇴" }
+    ]
+  },
+  "east_asia": {
+    "label": "East Asia (Japan, South Korea, China, Taiwan, Hong Kong)",
+    "cities": [
+      { "name": "Tokyo", "country": "jp", "tz": "Asia/Tokyo", "flag": "🇯🇵" },
+      { "name": "Osaka", "country": "jp", "tz": "Asia/Tokyo", "flag": "🇯🇵" },
+      { "name": "Kyoto", "country": "jp", "tz": "Asia/Tokyo", "flag": "🇯🇵" },
+      { "name": "Yokohama", "country": "jp", "tz": "Asia/Tokyo", "flag": "🇯🇵" },
+      { "name": "Seoul", "country": "kr", "tz": "Asia/Seoul", "flag": "🇰🇷" },
+      { "name": "Busan", "country": "kr", "tz": "Asia/Seoul", "flag": "🇰🇷" },
+      { "name": "Beijing", "country": "cn", "tz": "Asia/Shanghai", "flag": "🇨🇳" },
+      { "name": "Shanghai", "country": "cn", "tz": "Asia/Shanghai", "flag": "🇨🇳" },
+      { "name": "Chengdu", "country": "cn", "tz": "Asia/Shanghai", "flag": "🇨🇳" },
+      { "name": "Taipei", "country": "tw", "tz": "Asia/Taipei", "flag": "🇹🇼" },
+      { "name": "Hong Kong", "country": "hk", "tz": "Asia/Hong_Kong", "flag": "🇭🇰" }
+    ]
+  },
+  "south_asia": {
+    "label": "South Asia (India, Pakistan, Bangladesh, Sri Lanka, Nepal)",
+    "cities": [
+      { "name": "Mumbai", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Delhi", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Bangalore", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Chennai", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Kolkata", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Hyderabad", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Goa", "country": "in", "tz": "Asia/Kolkata", "flag": "🇮🇳" },
+      { "name": "Karachi", "country": "pk", "tz": "Asia/Karachi", "flag": "🇵🇰" },
+      { "name": "Lahore", "country": "pk", "tz": "Asia/Karachi", "flag": "🇵🇰" },
+      { "name": "Dhaka", "country": "bd", "tz": "Asia/Dhaka", "flag": "🇧🇩" },
+      { "name": "Colombo", "country": "lk", "tz": "Asia/Colombo", "flag": "🇱🇰" },
+      { "name": "Kathmandu", "country": "np", "tz": "Asia/Kathmandu", "flag": "🇳🇵" }
+    ]
+  },
+  "southeast_asia": {
+    "label": "Southeast Asia (Thailand, Singapore, Philippines, Indonesia, Vietnam, Malaysia)",
+    "cities": [
+      { "name": "Bangkok", "country": "th", "tz": "Asia/Bangkok", "flag": "🇹🇭" },
+      { "name": "Chiang Mai", "country": "th", "tz": "Asia/Bangkok", "flag": "🇹🇭" },
+      { "name": "Singapore", "country": "sg", "tz": "Asia/Singapore", "flag": "🇸🇬" },
+      { "name": "Manila", "country": "ph", "tz": "Asia/Manila", "flag": "🇵🇭" },
+      { "name": "Cebu", "country": "ph", "tz": "Asia/Manila", "flag": "🇵🇭" },
+      { "name": "Jakarta", "country": "id", "tz": "Asia/Jakarta", "flag": "🇮🇩" },
+      { "name": "Bali", "country": "id", "tz": "Asia/Makassar", "flag": "🇮🇩" },
+      { "name": "Hanoi", "country": "vn", "tz": "Asia/Ho_Chi_Minh", "flag": "🇻🇳" },
+      { "name": "Ho Chi Minh City", "country": "vn", "tz": "Asia/Ho_Chi_Minh", "flag": "🇻🇳" },
+      { "name": "Kuala Lumpur", "country": "my", "tz": "Asia/Kuala_Lumpur", "flag": "🇲🇾" },
+      { "name": "Phnom Penh", "country": "kh", "tz": "Asia/Phnom_Penh", "flag": "🇰🇭" }
+    ]
+  },
+  "sub_saharan_africa": {
+    "label": "Sub-Saharan Africa (Nigeria, Kenya, South Africa, Ghana, Ethiopia, Senegal)",
+    "cities": [
+      { "name": "Lagos", "country": "ng", "tz": "Africa/Lagos", "flag": "🇳🇬" },
+      { "name": "Abuja", "country": "ng", "tz": "Africa/Lagos", "flag": "🇳🇬" },
+      { "name": "Nairobi", "country": "ke", "tz": "Africa/Nairobi", "flag": "🇰🇪" },
+      { "name": "Cape Town", "country": "za", "tz": "Africa/Johannesburg", "flag": "🇿🇦" },
+      { "name": "Johannesburg", "country": "za", "tz": "Africa/Johannesburg", "flag": "🇿🇦" },
+      { "name": "Accra", "country": "gh", "tz": "Africa/Accra", "flag": "🇬🇭" },
+      { "name": "Addis Ababa", "country": "et", "tz": "Africa/Addis_Ababa", "flag": "🇪🇹" },
+      { "name": "Dakar", "country": "sn", "tz": "Africa/Dakar", "flag": "🇸🇳" },
+      { "name": "Kampala", "country": "ug", "tz": "Africa/Kampala", "flag": "🇺🇬" },
+      { "name": "Dar es Salaam", "country": "tz", "tz": "Africa/Dar_es_Salaam", "flag": "🇹🇿" },
+      { "name": "Kigali", "country": "rw", "tz": "Africa/Kigali", "flag": "🇷🇼" }
+    ]
+  },
+  "north_africa": {
+    "label": "North Africa (Egypt, Morocco, Tunisia, Algeria)",
+    "cities": [
+      { "name": "Cairo", "country": "eg", "tz": "Africa/Cairo", "flag": "🇪🇬" },
+      { "name": "Alexandria", "country": "eg", "tz": "Africa/Cairo", "flag": "🇪🇬" },
+      { "name": "Casablanca", "country": "ma", "tz": "Africa/Casablanca", "flag": "🇲🇦" },
+      { "name": "Marrakech", "country": "ma", "tz": "Africa/Casablanca", "flag": "🇲🇦" },
+      { "name": "Rabat", "country": "ma", "tz": "Africa/Casablanca", "flag": "🇲🇦" },
+      { "name": "Fez", "country": "ma", "tz": "Africa/Casablanca", "flag": "🇲🇦" },
+      { "name": "Tunis", "country": "tn", "tz": "Africa/Tunis", "flag": "🇹🇳" },
+      { "name": "Algiers", "country": "dz", "tz": "Africa/Algiers", "flag": "🇩🇿" }
+    ]
+  },
+  "central_asia": {
+    "label": "Central Asia (Kazakhstan, Uzbekistan, Georgia, Armenia, Azerbaijan)",
+    "cities": [
+      { "name": "Almaty", "country": "kz", "tz": "Asia/Almaty", "flag": "🇰🇿" },
+      { "name": "Astana", "country": "kz", "tz": "Asia/Almaty", "flag": "🇰🇿" },
+      { "name": "Tashkent", "country": "uz", "tz": "Asia/Tashkent", "flag": "🇺🇿" },
+      { "name": "Samarkand", "country": "uz", "tz": "Asia/Tashkent", "flag": "🇺🇿" },
+      { "name": "Bishkek", "country": "kg", "tz": "Asia/Bishkek", "flag": "🇰🇬" },
+      { "name": "Tbilisi", "country": "ge", "tz": "Asia/Tbilisi", "flag": "🇬🇪" },
+      { "name": "Yerevan", "country": "am", "tz": "Asia/Yerevan", "flag": "🇦🇲" },
+      { "name": "Baku", "country": "az", "tz": "Asia/Baku", "flag": "🇦🇿" }
+    ]
+  },
+  "caribbean": {
+    "label": "Caribbean (Cuba, Puerto Rico, Jamaica, Dominican Republic, Trinidad)",
+    "cities": [
+      { "name": "Havana", "country": "cu", "tz": "America/Havana", "flag": "🇨🇺" },
+      { "name": "San Juan", "country": "pr", "tz": "America/Puerto_Rico", "flag": "🇵🇷" },
+      { "name": "Kingston", "country": "jm", "tz": "America/Jamaica", "flag": "🇯🇲" },
+      { "name": "Port of Spain", "country": "tt", "tz": "America/Port_of_Spain", "flag": "🇹🇹" },
+      { "name": "Santo Domingo", "country": "do", "tz": "America/Santo_Domingo", "flag": "🇩🇴" },
+      { "name": "Nassau", "country": "bs", "tz": "America/Nassau", "flag": "🇧🇸" },
+      { "name": "Bridgetown", "country": "bb", "tz": "America/Barbados", "flag": "🇧🇧" }
+    ]
+  },
+  "north_america": {
+    "label": "North America (USA, Canada)",
+    "cities": [
+      { "name": "Brooklyn, NY", "country": "us", "tz": "America/New_York", "flag": "🇺🇸" },
+      { "name": "Manhattan, NY", "country": "us", "tz": "America/New_York", "flag": "🇺🇸" },
+      { "name": "Los Angeles, CA", "country": "us", "tz": "America/Los_Angeles", "flag": "🇺🇸" },
+      { "name": "San Francisco, CA", "country": "us", "tz": "America/Los_Angeles", "flag": "🇺🇸" },
+      { "name": "Austin, TX", "country": "us", "tz": "America/Chicago", "flag": "🇺🇸" },
+      { "name": "Portland, OR", "country": "us", "tz": "America/Los_Angeles", "flag": "🇺🇸" },
+      { "name": "Chicago, IL", "country": "us", "tz": "America/Chicago", "flag": "🇺🇸" },
+      { "name": "Seattle, WA", "country": "us", "tz": "America/Los_Angeles", "flag": "🇺🇸" },
+      { "name": "Nashville, TN", "country": "us", "tz": "America/Chicago", "flag": "🇺🇸" },
+      { "name": "Denver, CO", "country": "us", "tz": "America/Denver", "flag": "🇺🇸" },
+      { "name": "Toronto", "country": "ca", "tz": "America/Toronto", "flag": "🇨🇦" },
+      { "name": "Vancouver", "country": "ca", "tz": "America/Vancouver", "flag": "🇨🇦" },
+      { "name": "Montreal", "country": "ca", "tz": "America/Toronto", "flag": "🇨🇦" }
+    ]
+  },
+  "oceania": {
+    "label": "Oceania (Australia, New Zealand)",
+    "cities": [
+      { "name": "Sydney", "country": "au", "tz": "Australia/Sydney", "flag": "🇦🇺" },
+      { "name": "Melbourne", "country": "au", "tz": "Australia/Melbourne", "flag": "🇦🇺" },
+      { "name": "Brisbane", "country": "au", "tz": "Australia/Brisbane", "flag": "🇦🇺" },
+      { "name": "Perth", "country": "au", "tz": "Australia/Perth", "flag": "🇦🇺" },
+      { "name": "Auckland", "country": "nz", "tz": "Pacific/Auckland", "flag": "🇳🇿" },
+      { "name": "Wellington", "country": "nz", "tz": "Pacific/Auckland", "flag": "🇳🇿" },
+      { "name": "Christchurch", "country": "nz", "tz": "Pacific/Auckland", "flag": "🇳🇿" }
+    ]
+  },
+  "western_europe": {
+    "label": "Western Europe (UK, France, Germany, Netherlands, Belgium, Switzerland, Austria, Scandinavia)",
+    "cities": [
+      { "name": "London", "country": "gb", "tz": "Europe/London", "flag": "🇬🇧" },
+      { "name": "Manchester", "country": "gb", "tz": "Europe/London", "flag": "🇬🇧" },
+      { "name": "Edinburgh", "country": "gb", "tz": "Europe/London", "flag": "🇬🇧" },
+      { "name": "Bristol", "country": "gb", "tz": "Europe/London", "flag": "🇬🇧" },
+      { "name": "Paris", "country": "fr", "tz": "Europe/Paris", "flag": "🇫🇷" },
+      { "name": "Lyon", "country": "fr", "tz": "Europe/Paris", "flag": "🇫🇷" },
+      { "name": "Marseille", "country": "fr", "tz": "Europe/Paris", "flag": "🇫🇷" },
+      { "name": "Berlin", "country": "de", "tz": "Europe/Berlin", "flag": "🇩🇪" },
+      { "name": "Munich", "country": "de", "tz": "Europe/Berlin", "flag": "🇩🇪" },
+      { "name": "Hamburg", "country": "de", "tz": "Europe/Berlin", "flag": "🇩🇪" },
+      { "name": "Leipzig", "country": "de", "tz": "Europe/Berlin", "flag": "🇩🇪" },
+      { "name": "Amsterdam", "country": "nl", "tz": "Europe/Amsterdam", "flag": "🇳🇱" },
+      { "name": "Rotterdam", "country": "nl", "tz": "Europe/Amsterdam", "flag": "🇳🇱" },
+      { "name": "Brussels", "country": "be", "tz": "Europe/Brussels", "flag": "🇧🇪" },
+      { "name": "Vienna", "country": "at", "tz": "Europe/Vienna", "flag": "🇦🇹" },
+      { "name": "Zurich", "country": "ch", "tz": "Europe/Zurich", "flag": "🇨🇭" },
+      { "name": "Copenhagen", "country": "dk", "tz": "Europe/Copenhagen", "flag": "🇩🇰" },
+      { "name": "Stockholm", "country": "se", "tz": "Europe/Stockholm", "flag": "🇸🇪" },
+      { "name": "Oslo", "country": "no", "tz": "Europe/Oslo", "flag": "🇳🇴" },
+      { "name": "Helsinki", "country": "fi", "tz": "Europe/Helsinki", "flag": "🇫🇮" },
+      { "name": "Dublin", "country": "ie", "tz": "Europe/Dublin", "flag": "🇮🇪" }
+    ]
+  },
+  "southern_europe": {
+    "label": "Southern Europe (Italy, Spain, Portugal, Greece)",
+    "cities": [
+      { "name": "Rome", "country": "it", "tz": "Europe/Rome", "flag": "🇮🇹" },
+      { "name": "Milan", "country": "it", "tz": "Europe/Rome", "flag": "🇮🇹" },
+      { "name": "Naples", "country": "it", "tz": "Europe/Rome", "flag": "🇮🇹" },
+      { "name": "Florence", "country": "it", "tz": "Europe/Rome", "flag": "🇮🇹" },
+      { "name": "Bologna", "country": "it", "tz": "Europe/Rome", "flag": "🇮🇹" },
+      { "name": "Barcelona", "country": "es", "tz": "Europe/Madrid", "flag": "🇪🇸" },
+      { "name": "Madrid", "country": "es", "tz": "Europe/Madrid", "flag": "🇪🇸" },
+      { "name": "Valencia", "country": "es", "tz": "Europe/Madrid", "flag": "🇪🇸" },
+      { "name": "Seville", "country": "es", "tz": "Europe/Madrid", "flag": "🇪🇸" },
+      { "name": "Lisbon", "country": "pt", "tz": "Europe/Lisbon", "flag": "🇵🇹" },
+      { "name": "Porto", "country": "pt", "tz": "Europe/Lisbon", "flag": "🇵🇹" },
+      { "name": "Athens", "country": "gr", "tz": "Europe/Athens", "flag": "🇬🇷" },
+      { "name": "Thessaloniki", "country": "gr", "tz": "Europe/Athens", "flag": "🇬🇷" }
+    ]
+  }
+}

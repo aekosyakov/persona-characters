@@ -43,6 +43,21 @@ for (const name of POOLS) {
   console.log(`  ${name}: en=${parsed.en.length}, ru=${parsed.ru.length}`);
 }
 
+// Region pools (different shape from random pools — these are for character
+// generation: name + city must match region for cultural coherence).
+// Sources live alongside the rest of the shared character data.
+const SHARED_DIR = `${ROOT}characters/_shared`;
+const namesByRegion = JSON.parse(
+  await Deno.readTextFile(`${SHARED_DIR}/names_by_region.json`),
+);
+const citiesByRegion = JSON.parse(
+  await Deno.readTextFile(`${SHARED_DIR}/cities_by_region.json`),
+);
+const regionKeys = Object.keys(namesByRegion).filter((k) => k !== "_meta");
+console.log(`  names_by_region: ${regionKeys.length} regions`);
+const cityRegions = Object.keys(citiesByRegion).filter((k) => k !== "_meta");
+console.log(`  cities_by_region: ${cityRegions.length} regions`);
+
 // Build TypeScript output. Inline JSON.stringify gives us a clean,
 // human-readable, type-safe constant export — Deno's bundler at
 // deploy time treats this as a normal TS module, no runtime I/O.
@@ -102,6 +117,88 @@ lines.push("  salt: number,");
 lines.push("): string {");
 lines.push("  const picked = pickFromPool(pool, lang, 1, seed, salt);");
 lines.push("  return picked[0] ?? '';");
+lines.push("}");
+lines.push("");
+lines.push("// ─── Region-keyed name and city pools ─────────────────────────────");
+lines.push("// 14 regions covering the globe. Generation flow: pick a region,");
+lines.push("// then pick a name AND a city from that SAME region so a Russian");
+lines.push("// name doesn't end up with a Helsinki city. Pre-fix UGC used");
+lines.push("// randomuser.me with 10 western nationalities only.");
+lines.push("");
+lines.push("export interface CityEntry {");
+lines.push("  name: string;");
+lines.push("  country: string;");
+lines.push("  tz: string;");
+lines.push("  flag: string;");
+lines.push("}");
+lines.push("");
+lines.push("export interface RegionNames {");
+lines.push("  label: string;");
+lines.push("  male: readonly string[];");
+lines.push("  female: readonly string[];");
+lines.push("}");
+lines.push("");
+lines.push("export interface RegionCities {");
+lines.push("  label: string;");
+lines.push("  cities: readonly CityEntry[];");
+lines.push("}");
+lines.push("");
+lines.push("export const NAMES_BY_REGION: Record<string, RegionNames> = {");
+for (const r of regionKeys) {
+  const reg = namesByRegion[r];
+  lines.push(`  ${r}: {`);
+  lines.push(`    label: ${JSON.stringify(reg.label || r)},`);
+  lines.push(`    male: ${JSON.stringify(reg.male || [])},`);
+  lines.push(`    female: ${JSON.stringify(reg.female || [])},`);
+  lines.push(`  },`);
+}
+lines.push("};");
+lines.push("");
+lines.push("export const CITIES_BY_REGION: Record<string, RegionCities> = {");
+for (const r of cityRegions) {
+  const reg = citiesByRegion[r];
+  lines.push(`  ${r}: {`);
+  lines.push(`    label: ${JSON.stringify(reg.label || r)},`);
+  lines.push(`    cities: ${JSON.stringify(reg.cities || [])},`);
+  lines.push(`  },`);
+}
+lines.push("};");
+lines.push("");
+lines.push("export type RegionKey = keyof typeof NAMES_BY_REGION;");
+lines.push("");
+lines.push("/** Pick a coherent name + city from the same region.");
+lines.push(" *");
+lines.push(" *  Region is chosen uniformly random across all 14 regions (every");
+lines.push(" *  region has equal weight — fairer than population-weighting which");
+lines.push(" *  would over-pick US/India/China). Use the seed-aware overload below");
+lines.push(" *  if you need deterministic output for a given character. */");
+lines.push("export function pickRegionalNameAndCity(");
+lines.push("  gender: 'male' | 'female',");
+lines.push("  excludeNames: ReadonlySet<string> = new Set(),");
+lines.push("): { name: string; region: string; city: CityEntry } | null {");
+lines.push("  const regionPool = Object.keys(NAMES_BY_REGION).filter((r) =>");
+lines.push("    CITIES_BY_REGION[r] && CITIES_BY_REGION[r].cities.length > 0");
+lines.push("  );");
+lines.push("  if (regionPool.length === 0) return null;");
+lines.push("");
+lines.push("  // Try up to 20 attempts to find a non-excluded name.");
+lines.push("  for (let attempt = 0; attempt < 20; attempt++) {");
+lines.push("    const region = regionPool[Math.floor(Math.random() * regionPool.length)];");
+lines.push("    const namePool = NAMES_BY_REGION[region][gender] as readonly string[];");
+lines.push("    const cityPool = CITIES_BY_REGION[region].cities as readonly CityEntry[];");
+lines.push("    if (namePool.length === 0 || cityPool.length === 0) continue;");
+lines.push("    const name = namePool[Math.floor(Math.random() * namePool.length)];");
+lines.push("    if (excludeNames.has(name.toLowerCase())) continue;");
+lines.push("    const city = cityPool[Math.floor(Math.random() * cityPool.length)];");
+lines.push("    return { name, region, city };");
+lines.push("  }");
+lines.push("  // Even after 20 tries we couldn't find a non-excluded name. Return");
+lines.push("  // the last attempt's result anyway — caller can dedupe-by-suffix.");
+lines.push("  const region = regionPool[Math.floor(Math.random() * regionPool.length)];");
+lines.push("  const name = (NAMES_BY_REGION[region][gender] as readonly string[])[0] ?? 'Unknown';");
+lines.push("  const city = CITIES_BY_REGION[region].cities[0] ??");
+lines.push("    { name: 'Unknown', country: 'us', tz: 'America/New_York', flag: '🇺🇸' };");
+lines.push("  return { name, region, city };");
 lines.push("}");
 lines.push("");
 

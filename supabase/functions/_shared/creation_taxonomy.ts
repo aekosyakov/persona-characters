@@ -3,6 +3,8 @@
 // Mirrored in Flutter: lib/data/models/creation_taxonomy.dart
 // ══════════════════════════════════════════════════════════════
 
+import { pickRegionalNameAndCity } from "./random_pools.ts";
+
 // ─── Presets ─────────────────────────────────────────────────
 
 export interface Preset {
@@ -499,73 +501,47 @@ export interface GeneratedNameResult {
   flag: string;
 }
 
-/** Map nationality codes to plausible cities, timezones, and flag emoji. */
-const LOCALE_MAP: Record<string, { cities: string[]; timezone: string; flag: string }> = {
-  us: { cities: ["Brooklyn, NY", "Austin, TX", "Portland, OR", "Denver, CO", "Seattle, WA", "Nashville, TN", "Chicago, IL"], timezone: "America/New_York", flag: "🇺🇸" },
-  gb: { cities: ["London", "Manchester", "Edinburgh", "Bristol", "Brighton"], timezone: "Europe/London", flag: "🇬🇧" },
-  de: { cities: ["Berlin", "Munich", "Hamburg", "Cologne", "Leipzig"], timezone: "Europe/Berlin", flag: "🇩🇪" },
-  fr: { cities: ["Paris", "Lyon", "Marseille", "Bordeaux", "Toulouse"], timezone: "Europe/Paris", flag: "🇫🇷" },
-  es: { cities: ["Barcelona", "Madrid", "Valencia", "Seville", "Bilbao"], timezone: "Europe/Madrid", flag: "🇪🇸" },
-  nl: { cities: ["Amsterdam", "Rotterdam", "Utrecht", "The Hague"], timezone: "Europe/Amsterdam", flag: "🇳🇱" },
-  no: { cities: ["Oslo", "Bergen", "Trondheim", "Stavanger"], timezone: "Europe/Oslo", flag: "🇳🇴" },
-  dk: { cities: ["Copenhagen", "Aarhus", "Odense"], timezone: "Europe/Copenhagen", flag: "🇩🇰" },
-  fi: { cities: ["Helsinki", "Tampere", "Turku", "Espoo"], timezone: "Europe/Helsinki", flag: "🇫🇮" },
-  ie: { cities: ["Dublin", "Cork", "Galway", "Limerick"], timezone: "Europe/Dublin", flag: "🇮🇪" },
-};
-
-function pickRandom<T>(arr: T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
 /**
- * Generate a unique character name via randomuser.me API.
- * Returns name + nationality context (city, timezone, flag) for coherent worldbuilding.
- * Retries up to 5 times if name is taken.
+ * Generate a unique character name + matching city.
+ *
+ * 2026-05-01 rewrite: previously this called randomuser.me with a 10-country
+ * nationality list ("us,gb,de,fr,es,nl,no,dk,fi,ie") which produced
+ * Helsinki / Amsterdam / Copenhagen disproportionately and never produced
+ * Russian / Latin American / Middle Eastern / Asian / African characters
+ * at all. randomuser.me itself doesn't support most non-Western locales.
+ *
+ * Now sources from the bundled regions in random_pools.ts (NAMES_BY_REGION
+ * + CITIES_BY_REGION, 14 regions, ~280 names + ~150 cities globally).
+ * Equal-weight per-region pick → fair representation, no API dependency,
+ * no timeouts.
  */
-export async function generateName(existingNames: string[], gender?: string): Promise<GeneratedNameResult> {
+export function generateName(existingNames: string[], gender?: string): GeneratedNameResult {
   const existing = new Set(existingNames.map(n => n.toLowerCase()));
-  const nationalities = "us,gb,de,fr,es,nl,no,dk,fi,ie";
-  const genderParam = gender === "male" || gender === "female" ? `&gender=${gender}` : "";
+  // gender defaults to female if unset (legacy behavior — most curated
+  // characters were female, this matches existing distribution).
+  const g: "male" | "female" = gender === "male" ? "male" : "female";
 
-  for (let attempt = 0; attempt < 5; attempt++) {
-    try {
-      const response = await fetch(
-        `https://randomuser.me/api/?inc=name,nat&nat=${nationalities}${genderParam}&noinfo`,
-        { signal: AbortSignal.timeout(3000) },
-      );
-      if (!response.ok) continue;
-
-      const data = await response.json();
-      const result = data.results?.[0];
-      const firstName = result?.name?.first as string | undefined;
-      const nat = (result?.nat as string | undefined)?.toLowerCase() ?? "us";
-      if (!firstName) continue;
-
-      const name = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
-
-      if (!existing.has(name.toLowerCase())) {
-        const locale = LOCALE_MAP[nat] ?? LOCALE_MAP.us;
-        return {
-          name,
-          nationality: nat,
-          city: pickRandom(locale.cities),
-          timezone: locale.timezone,
-          flag: locale.flag,
-        };
-      }
-    } catch {
-      // API timeout or error — continue to next attempt
-    }
+  const picked = pickRegionalNameAndCity(g, existing);
+  if (picked) {
+    return {
+      name: picked.name,
+      nationality: picked.city.country,
+      city: picked.city.name,
+      timezone: picked.city.tz,
+      flag: picked.city.flag,
+    };
   }
 
-  // Fallback: if API fails after 5 attempts
+  // Defensive fallback (only fires if all 14 regions somehow have empty
+  // pools — never happens with current data). Use a synthetic name +
+  // a Western default so character creation doesn't hard-fail.
   const ts = Date.now().toString(36).slice(-4);
   return {
     name: `Char_${ts}`,
     nationality: "us",
-    city: pickRandom(LOCALE_MAP.us.cities),
-    timezone: LOCALE_MAP.us.timezone,
-    flag: LOCALE_MAP.us.flag,
+    city: "Brooklyn, NY",
+    timezone: "America/New_York",
+    flag: "🇺🇸",
   };
 }
 

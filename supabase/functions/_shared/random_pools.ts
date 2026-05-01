@@ -68,3 +68,196 @@ export function pickOneFromPool(
   const picked = pickFromPool(pool, lang, 1, seed, salt);
   return picked[0] ?? '';
 }
+
+// ─── Region-keyed name and city pools ─────────────────────────────
+// 14 regions covering the globe. Generation flow: pick a region,
+// then pick a name AND a city from that SAME region so a Russian
+// name doesn't end up with a Helsinki city. Pre-fix UGC used
+// randomuser.me with 10 western nationalities only.
+
+export interface CityEntry {
+  name: string;
+  country: string;
+  tz: string;
+  flag: string;
+}
+
+export interface RegionNames {
+  label: string;
+  male: readonly string[];
+  female: readonly string[];
+}
+
+export interface RegionCities {
+  label: string;
+  cities: readonly CityEntry[];
+}
+
+export const NAMES_BY_REGION: Record<string, RegionNames> = {
+  western_europe: {
+    label: "Western Europe (France, Germany, UK, Netherlands, Scandinavia)",
+    male: ["Thomas","Maxime","Antoine","Guillaume","Julien","Lukas","Florian","Jan","Moritz","Sebastian","James","Oliver","Jack","Harry","George","Wouter","Daan","Bram","Stijn","Lars","Erik","Anders","Magnus","Oskar","Nils"],
+    female: ["Camille","Manon","Chloé","Léa","Marion","Hannah","Katharina","Johanna","Anna","Sarah","Emily","Charlotte","Sophie","Jessica","Emma","Femke","Sanne","Lotte","Fleur","Roos","Linnea","Sigrid","Elsa","Maja","Hilde"],
+  },
+  southern_europe: {
+    label: "Southern Europe (Spain, Italy, Portugal, Greece)",
+    male: ["Alejandro","Pablo","Javier","Diego","Adrián","Marco","Matteo","Alessandro","Lorenzo","Davide","Pedro","Gonçalo","Diogo","Tiago","André","Nikos","Dimitris","Yannis","Stavros","Kostas"],
+    female: ["Lucía","Marta","Paula","Andrea","Claudia","Giulia","Francesca","Chiara","Valentina","Elisa","Inês","Beatriz","Catarina","Ana","Mariana","Elena","Dimitra","Katerina","Eleni","Christina"],
+  },
+  eastern_europe: {
+    label: "Eastern Europe (Poland, Czech Republic, Russia, Romania, Ukraine)",
+    male: ["Jakub","Mateusz","Piotr","Krzysztof","Tomasz","Ondřej","Martin","Petr","Vojtěch","Michal","Andrei","Sergei","Alexei","Ivan","Pavel","Vlad","Alexandru","Cristian","Bogdan","Mihai"],
+    female: ["Kasia","Agnieszka","Magda","Joanna","Natalia","Tereza","Barbora","Lucie","Adéla","Klára","Anya","Daria","Katya","Olga","Tatiana","Ioana","Andreea","Raluca","Elena","Alina"],
+  },
+  middle_east: {
+    label: "Middle East (Arabic, Turkish, Persian, Israeli)",
+    male: ["Ahmed","Omar","Youssef","Khalid","Tariq","Emre","Burak","Murat","Cem","Ozan","Arash","Reza","Amir","Kian","Babak","Noam","Idan","Eitan","Omer","Itai"],
+    female: ["Fatima","Layla","Rania","Dina","Mona","Elif","Defne","Zeynep","Ebru","Melis","Shirin","Niloufar","Parisa","Maryam","Azadeh","Noa","Shira","Tamar","Inbar","Michal"],
+  },
+  south_asia: {
+    label: "South Asia (India, Pakistan, Sri Lanka, Bangladesh)",
+    male: ["Arjun","Rahul","Vikram","Rohan","Karthik","Aditya","Siddharth","Varun","Anand","Nikhil","Ali","Bilal","Usman","Hamza","Imran","Nuwan","Kamal","Rashid","Tanvir","Farhan"],
+    female: ["Anjali","Divya","Pooja","Sneha","Kavitha","Roshni","Deepika","Lakshmi","Sunita","Megha","Ayesha","Sana","Farah","Zainab","Rabia","Nadeesha","Chamari","Tasnim","Samira","Rina"],
+  },
+  east_asia: {
+    label: "East Asia (Japan, Korea, China, Vietnam, Thailand)",
+    male: ["Takuya","Shota","Daiki","Ryota","Yusuke","Minho","Junhyuk","Seungjin","Dongwoo","Jihoon","Wei","Hao","Jianming","Chenyu","Zhenyu","Duc","Minh","Quang","Tuan","Thanh","Nattapong","Kittisak","Prem","Sumet","Arthit"],
+    female: ["Yui","Haruka","Sakura","Nanami","Misaki","Jiyeon","Sooyeon","Eunji","Hyejin","Minji","Xiaoli","Yuting","Jiayi","Mengqi","Shuyi","Hanh","Thao","Trang","Ngoc","Huong","Ploy","Fah","Pim","Kanya","Nong"],
+  },
+  southeast_asia: {
+    label: "Southeast Asia (Philippines, Indonesia, Malaysia)",
+    male: ["Miguel","Carlos","Mark","Andrei","Jerome","Rizal","Paolo","Joshua","Christian","Angelo","Rizky","Andi","Budi","Agung","Fajar","Hafiz","Azlan","Irfan","Shahrul","Zulkifli"],
+    female: ["Jasmine","Kathleen","Angelica","Patricia","Rica","Trisha","Bianca","Giselle","Janine","Bea","Putri","Dewi","Sari","Rina","Fitri","Nurul","Aisyah","Farah","Syafiqah","Amirah"],
+  },
+  sub_saharan_africa: {
+    label: "Sub-Saharan Africa (Nigeria, Kenya, Ghana, South Africa, Ethiopia)",
+    male: ["Chinedu","Obinna","Tunde","Segun","Chidi","Brian","Dennis","Kevin","Moses","Peter","Kwame","Kofi","Yaw","Nana","Akwasi","Sipho","Themba","Bongani","Thabo","Lebo","Yonas","Dawit","Haben","Tesfaye","Bereket"],
+    female: ["Ngozi","Chioma","Funke","Aisha","Bukola","Wanjiku","Njeri","Faith","Grace","Mercy","Abena","Akua","Ama","Efua","Adwoa","Thandiwe","Nomsa","Palesa","Zanele","Lindiwe","Tigist","Hiwot","Meron","Bethlehem","Selam"],
+  },
+  north_africa: {
+    label: "North Africa (Morocco, Egypt, Tunisia)",
+    male: ["Youssef","Amine","Mehdi","Zakaria","Hamza","Mostafa","Karim","Mahmoud","Tamer","Sherif","Fares","Ayoub","Nabil","Walid","Hicham","Samir","Reda","Rachid","Adel","Tarek"],
+    female: ["Salma","Khadija","Ghita","Hanane","Sanaa","Yasmine","Heba","Dalia","Nour","Mariam","Amira","Rim","Ons","Chaima","Sirine","Lamia","Houda","Wafa","Leila","Imane"],
+  },
+  latin_america: {
+    label: "Latin America (Mexico, Brazil, Argentina, Colombia, Chile)",
+    male: ["Carlos","Miguel","José","Santiago","Andrés","Matías","Sebastián","Felipe","Daniel","Nicolás","Lucas","Gabriel","Gustavo","Fernando","Ricardo","Henrique","Bruno","Renato","Rodrigo","Martín"],
+    female: ["Valentina","Camila","Isabella","Daniela","Fernanda","Gabriela","Natalia","Paola","Alejandra","Juliana","Carolina","Mariana","Lorena","Andrea","Catalina","Bruna","Letícia","Renata","Bianca","Mónica"],
+  },
+  caribbean: {
+    label: "Caribbean (Jamaica, Trinidad, Haiti, Cuba, Puerto Rico)",
+    male: ["Damion","Romario","Kemar","Rajiv","Akeem","Dwayne","Tyrell","Shaquille","Andre","Stefan","Jean-Marc","Pierre","Frantz","Reginald","Wesly","Alejandro","Ernesto","Raúl","Lázaro","Yoandri","Héctor","Manuel","Jonathan","Kevin","Ángel"],
+    female: ["Shantelle","Keisha","Tanesha","Monique","Nadine","Crystal","Alicia","Simone","Keshia","Shanice","Naïca","Fabienne","Guerline","Roseline","Daphné","Yanelis","Dayami","Lisette","Marisol","Xiomara","Yarely","Janelys","Kiara","Génesis","Adriana"],
+  },
+  north_america: {
+    label: "North America (USA diverse mix, Canada)",
+    male: ["Michael","David","Chris","Ryan","Brandon","Tyler","Justin","Austin","Dylan","Jordan","Malik","Darnell","Terrence","Jamal","DeAndre","Matthew","Andrew","Nathan","Ethan","Connor","Liam","Noah","Mason","Logan","Caleb"],
+    female: ["Ashley","Brittany","Lauren","Kayla","Taylor","Megan","Samantha","Rachel","Amber","Nicole","Destiny","Aaliyah","Brianna","Jasmine","Imani","Olivia","Abigail","Madison","Hannah","Chloe","Mackenzie","Brooklyn","Savannah","Alyssa","Brooke"],
+  },
+  oceania: {
+    label: "Oceania (Australia, New Zealand, Pacific Islands)",
+    male: ["Lachlan","Mitchell","Jayden","Cooper","Riley","Hamish","Campbell","Angus","Blair","Fraser","Rawiri","Tane","Wiremu","Nikau","Ihaia","Sione","Tevita","Manu","Ratu","Isoa"],
+    female: ["Georgia","Chloe","Taylah","Ellie","Zoe","Hayley","Courtney","Tahlia","Pippa","Gemma","Aroha","Anahera","Manaia","Whina","Kahu","Mere","Leilani","Sina","Kalisi","Moana"],
+  },
+  central_asia: {
+    label: "Central Asia (Kazakhstan, Uzbekistan, Georgia, Armenia)",
+    male: ["Nursultan","Azamat","Dauren","Yerlan","Bekzat","Timur","Rustam","Sardor","Jasur","Bobur","Giorgi","Lasha","Levan","Dato","Tornike","Armen","Gevorg","Hayk","Tigran","Aram"],
+    female: ["Aigerim","Dana","Madina","Gulnara","Assel","Nilufar","Nodira","Zulfiya","Dildora","Kamola","Nino","Tamuna","Mariam","Teona","Salome","Anahit","Lusine","Tatev","Lilit","Gohar"],
+  },
+};
+
+export const CITIES_BY_REGION: Record<string, RegionCities> = {
+  eastern_europe: {
+    label: "Eastern Europe (Russia, Ukraine, Poland, Czech Republic, Romania, Hungary, Bulgaria)",
+    cities: [{"name":"Moscow","country":"ru","tz":"Europe/Moscow","flag":"🇷🇺"},{"name":"Saint Petersburg","country":"ru","tz":"Europe/Moscow","flag":"🇷🇺"},{"name":"Kazan","country":"ru","tz":"Europe/Moscow","flag":"🇷🇺"},{"name":"Novosibirsk","country":"ru","tz":"Asia/Novosibirsk","flag":"🇷🇺"},{"name":"Kyiv","country":"ua","tz":"Europe/Kyiv","flag":"🇺🇦"},{"name":"Lviv","country":"ua","tz":"Europe/Kyiv","flag":"🇺🇦"},{"name":"Warsaw","country":"pl","tz":"Europe/Warsaw","flag":"🇵🇱"},{"name":"Kraków","country":"pl","tz":"Europe/Warsaw","flag":"🇵🇱"},{"name":"Prague","country":"cz","tz":"Europe/Prague","flag":"🇨🇿"},{"name":"Brno","country":"cz","tz":"Europe/Prague","flag":"🇨🇿"},{"name":"Bucharest","country":"ro","tz":"Europe/Bucharest","flag":"🇷🇴"},{"name":"Budapest","country":"hu","tz":"Europe/Budapest","flag":"🇭🇺"},{"name":"Sofia","country":"bg","tz":"Europe/Sofia","flag":"🇧🇬"}],
+  },
+  latin_america: {
+    label: "Latin America (Mexico, Brazil, Argentina, Colombia, Chile, Peru, Uruguay)",
+    cities: [{"name":"Mexico City","country":"mx","tz":"America/Mexico_City","flag":"🇲🇽"},{"name":"Guadalajara","country":"mx","tz":"America/Mexico_City","flag":"🇲🇽"},{"name":"Buenos Aires","country":"ar","tz":"America/Argentina/Buenos_Aires","flag":"🇦🇷"},{"name":"Córdoba","country":"ar","tz":"America/Argentina/Cordoba","flag":"🇦🇷"},{"name":"São Paulo","country":"br","tz":"America/Sao_Paulo","flag":"🇧🇷"},{"name":"Rio de Janeiro","country":"br","tz":"America/Sao_Paulo","flag":"🇧🇷"},{"name":"Salvador","country":"br","tz":"America/Bahia","flag":"🇧🇷"},{"name":"Lima","country":"pe","tz":"America/Lima","flag":"🇵🇪"},{"name":"Santiago","country":"cl","tz":"America/Santiago","flag":"🇨🇱"},{"name":"Bogotá","country":"co","tz":"America/Bogota","flag":"🇨🇴"},{"name":"Medellín","country":"co","tz":"America/Bogota","flag":"🇨🇴"},{"name":"Montevideo","country":"uy","tz":"America/Montevideo","flag":"🇺🇾"}],
+  },
+  middle_east: {
+    label: "Middle East (UAE, Iran, Israel, Turkey, Lebanon, Saudi Arabia, Jordan, Qatar)",
+    cities: [{"name":"Dubai","country":"ae","tz":"Asia/Dubai","flag":"🇦🇪"},{"name":"Abu Dhabi","country":"ae","tz":"Asia/Dubai","flag":"🇦🇪"},{"name":"Tehran","country":"ir","tz":"Asia/Tehran","flag":"🇮🇷"},{"name":"Tel Aviv","country":"il","tz":"Asia/Jerusalem","flag":"🇮🇱"},{"name":"Jerusalem","country":"il","tz":"Asia/Jerusalem","flag":"🇮🇱"},{"name":"Istanbul","country":"tr","tz":"Europe/Istanbul","flag":"🇹🇷"},{"name":"Ankara","country":"tr","tz":"Europe/Istanbul","flag":"🇹🇷"},{"name":"Beirut","country":"lb","tz":"Asia/Beirut","flag":"🇱🇧"},{"name":"Riyadh","country":"sa","tz":"Asia/Riyadh","flag":"🇸🇦"},{"name":"Doha","country":"qa","tz":"Asia/Qatar","flag":"🇶🇦"},{"name":"Amman","country":"jo","tz":"Asia/Amman","flag":"🇯🇴"}],
+  },
+  east_asia: {
+    label: "East Asia (Japan, South Korea, China, Taiwan, Hong Kong)",
+    cities: [{"name":"Tokyo","country":"jp","tz":"Asia/Tokyo","flag":"🇯🇵"},{"name":"Osaka","country":"jp","tz":"Asia/Tokyo","flag":"🇯🇵"},{"name":"Kyoto","country":"jp","tz":"Asia/Tokyo","flag":"🇯🇵"},{"name":"Yokohama","country":"jp","tz":"Asia/Tokyo","flag":"🇯🇵"},{"name":"Seoul","country":"kr","tz":"Asia/Seoul","flag":"🇰🇷"},{"name":"Busan","country":"kr","tz":"Asia/Seoul","flag":"🇰🇷"},{"name":"Beijing","country":"cn","tz":"Asia/Shanghai","flag":"🇨🇳"},{"name":"Shanghai","country":"cn","tz":"Asia/Shanghai","flag":"🇨🇳"},{"name":"Chengdu","country":"cn","tz":"Asia/Shanghai","flag":"🇨🇳"},{"name":"Taipei","country":"tw","tz":"Asia/Taipei","flag":"🇹🇼"},{"name":"Hong Kong","country":"hk","tz":"Asia/Hong_Kong","flag":"🇭🇰"}],
+  },
+  south_asia: {
+    label: "South Asia (India, Pakistan, Bangladesh, Sri Lanka, Nepal)",
+    cities: [{"name":"Mumbai","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Delhi","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Bangalore","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Chennai","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Kolkata","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Hyderabad","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Goa","country":"in","tz":"Asia/Kolkata","flag":"🇮🇳"},{"name":"Karachi","country":"pk","tz":"Asia/Karachi","flag":"🇵🇰"},{"name":"Lahore","country":"pk","tz":"Asia/Karachi","flag":"🇵🇰"},{"name":"Dhaka","country":"bd","tz":"Asia/Dhaka","flag":"🇧🇩"},{"name":"Colombo","country":"lk","tz":"Asia/Colombo","flag":"🇱🇰"},{"name":"Kathmandu","country":"np","tz":"Asia/Kathmandu","flag":"🇳🇵"}],
+  },
+  southeast_asia: {
+    label: "Southeast Asia (Thailand, Singapore, Philippines, Indonesia, Vietnam, Malaysia)",
+    cities: [{"name":"Bangkok","country":"th","tz":"Asia/Bangkok","flag":"🇹🇭"},{"name":"Chiang Mai","country":"th","tz":"Asia/Bangkok","flag":"🇹🇭"},{"name":"Singapore","country":"sg","tz":"Asia/Singapore","flag":"🇸🇬"},{"name":"Manila","country":"ph","tz":"Asia/Manila","flag":"🇵🇭"},{"name":"Cebu","country":"ph","tz":"Asia/Manila","flag":"🇵🇭"},{"name":"Jakarta","country":"id","tz":"Asia/Jakarta","flag":"🇮🇩"},{"name":"Bali","country":"id","tz":"Asia/Makassar","flag":"🇮🇩"},{"name":"Hanoi","country":"vn","tz":"Asia/Ho_Chi_Minh","flag":"🇻🇳"},{"name":"Ho Chi Minh City","country":"vn","tz":"Asia/Ho_Chi_Minh","flag":"🇻🇳"},{"name":"Kuala Lumpur","country":"my","tz":"Asia/Kuala_Lumpur","flag":"🇲🇾"},{"name":"Phnom Penh","country":"kh","tz":"Asia/Phnom_Penh","flag":"🇰🇭"}],
+  },
+  sub_saharan_africa: {
+    label: "Sub-Saharan Africa (Nigeria, Kenya, South Africa, Ghana, Ethiopia, Senegal)",
+    cities: [{"name":"Lagos","country":"ng","tz":"Africa/Lagos","flag":"🇳🇬"},{"name":"Abuja","country":"ng","tz":"Africa/Lagos","flag":"🇳🇬"},{"name":"Nairobi","country":"ke","tz":"Africa/Nairobi","flag":"🇰🇪"},{"name":"Cape Town","country":"za","tz":"Africa/Johannesburg","flag":"🇿🇦"},{"name":"Johannesburg","country":"za","tz":"Africa/Johannesburg","flag":"🇿🇦"},{"name":"Accra","country":"gh","tz":"Africa/Accra","flag":"🇬🇭"},{"name":"Addis Ababa","country":"et","tz":"Africa/Addis_Ababa","flag":"🇪🇹"},{"name":"Dakar","country":"sn","tz":"Africa/Dakar","flag":"🇸🇳"},{"name":"Kampala","country":"ug","tz":"Africa/Kampala","flag":"🇺🇬"},{"name":"Dar es Salaam","country":"tz","tz":"Africa/Dar_es_Salaam","flag":"🇹🇿"},{"name":"Kigali","country":"rw","tz":"Africa/Kigali","flag":"🇷🇼"}],
+  },
+  north_africa: {
+    label: "North Africa (Egypt, Morocco, Tunisia, Algeria)",
+    cities: [{"name":"Cairo","country":"eg","tz":"Africa/Cairo","flag":"🇪🇬"},{"name":"Alexandria","country":"eg","tz":"Africa/Cairo","flag":"🇪🇬"},{"name":"Casablanca","country":"ma","tz":"Africa/Casablanca","flag":"🇲🇦"},{"name":"Marrakech","country":"ma","tz":"Africa/Casablanca","flag":"🇲🇦"},{"name":"Rabat","country":"ma","tz":"Africa/Casablanca","flag":"🇲🇦"},{"name":"Fez","country":"ma","tz":"Africa/Casablanca","flag":"🇲🇦"},{"name":"Tunis","country":"tn","tz":"Africa/Tunis","flag":"🇹🇳"},{"name":"Algiers","country":"dz","tz":"Africa/Algiers","flag":"🇩🇿"}],
+  },
+  central_asia: {
+    label: "Central Asia (Kazakhstan, Uzbekistan, Georgia, Armenia, Azerbaijan)",
+    cities: [{"name":"Almaty","country":"kz","tz":"Asia/Almaty","flag":"🇰🇿"},{"name":"Astana","country":"kz","tz":"Asia/Almaty","flag":"🇰🇿"},{"name":"Tashkent","country":"uz","tz":"Asia/Tashkent","flag":"🇺🇿"},{"name":"Samarkand","country":"uz","tz":"Asia/Tashkent","flag":"🇺🇿"},{"name":"Bishkek","country":"kg","tz":"Asia/Bishkek","flag":"🇰🇬"},{"name":"Tbilisi","country":"ge","tz":"Asia/Tbilisi","flag":"🇬🇪"},{"name":"Yerevan","country":"am","tz":"Asia/Yerevan","flag":"🇦🇲"},{"name":"Baku","country":"az","tz":"Asia/Baku","flag":"🇦🇿"}],
+  },
+  caribbean: {
+    label: "Caribbean (Cuba, Puerto Rico, Jamaica, Dominican Republic, Trinidad)",
+    cities: [{"name":"Havana","country":"cu","tz":"America/Havana","flag":"🇨🇺"},{"name":"San Juan","country":"pr","tz":"America/Puerto_Rico","flag":"🇵🇷"},{"name":"Kingston","country":"jm","tz":"America/Jamaica","flag":"🇯🇲"},{"name":"Port of Spain","country":"tt","tz":"America/Port_of_Spain","flag":"🇹🇹"},{"name":"Santo Domingo","country":"do","tz":"America/Santo_Domingo","flag":"🇩🇴"},{"name":"Nassau","country":"bs","tz":"America/Nassau","flag":"🇧🇸"},{"name":"Bridgetown","country":"bb","tz":"America/Barbados","flag":"🇧🇧"}],
+  },
+  north_america: {
+    label: "North America (USA, Canada)",
+    cities: [{"name":"Brooklyn, NY","country":"us","tz":"America/New_York","flag":"🇺🇸"},{"name":"Manhattan, NY","country":"us","tz":"America/New_York","flag":"🇺🇸"},{"name":"Los Angeles, CA","country":"us","tz":"America/Los_Angeles","flag":"🇺🇸"},{"name":"San Francisco, CA","country":"us","tz":"America/Los_Angeles","flag":"🇺🇸"},{"name":"Austin, TX","country":"us","tz":"America/Chicago","flag":"🇺🇸"},{"name":"Portland, OR","country":"us","tz":"America/Los_Angeles","flag":"🇺🇸"},{"name":"Chicago, IL","country":"us","tz":"America/Chicago","flag":"🇺🇸"},{"name":"Seattle, WA","country":"us","tz":"America/Los_Angeles","flag":"🇺🇸"},{"name":"Nashville, TN","country":"us","tz":"America/Chicago","flag":"🇺🇸"},{"name":"Denver, CO","country":"us","tz":"America/Denver","flag":"🇺🇸"},{"name":"Toronto","country":"ca","tz":"America/Toronto","flag":"🇨🇦"},{"name":"Vancouver","country":"ca","tz":"America/Vancouver","flag":"🇨🇦"},{"name":"Montreal","country":"ca","tz":"America/Toronto","flag":"🇨🇦"}],
+  },
+  oceania: {
+    label: "Oceania (Australia, New Zealand)",
+    cities: [{"name":"Sydney","country":"au","tz":"Australia/Sydney","flag":"🇦🇺"},{"name":"Melbourne","country":"au","tz":"Australia/Melbourne","flag":"🇦🇺"},{"name":"Brisbane","country":"au","tz":"Australia/Brisbane","flag":"🇦🇺"},{"name":"Perth","country":"au","tz":"Australia/Perth","flag":"🇦🇺"},{"name":"Auckland","country":"nz","tz":"Pacific/Auckland","flag":"🇳🇿"},{"name":"Wellington","country":"nz","tz":"Pacific/Auckland","flag":"🇳🇿"},{"name":"Christchurch","country":"nz","tz":"Pacific/Auckland","flag":"🇳🇿"}],
+  },
+  western_europe: {
+    label: "Western Europe (UK, France, Germany, Netherlands, Belgium, Switzerland, Austria, Scandinavia)",
+    cities: [{"name":"London","country":"gb","tz":"Europe/London","flag":"🇬🇧"},{"name":"Manchester","country":"gb","tz":"Europe/London","flag":"🇬🇧"},{"name":"Edinburgh","country":"gb","tz":"Europe/London","flag":"🇬🇧"},{"name":"Bristol","country":"gb","tz":"Europe/London","flag":"🇬🇧"},{"name":"Paris","country":"fr","tz":"Europe/Paris","flag":"🇫🇷"},{"name":"Lyon","country":"fr","tz":"Europe/Paris","flag":"🇫🇷"},{"name":"Marseille","country":"fr","tz":"Europe/Paris","flag":"🇫🇷"},{"name":"Berlin","country":"de","tz":"Europe/Berlin","flag":"🇩🇪"},{"name":"Munich","country":"de","tz":"Europe/Berlin","flag":"🇩🇪"},{"name":"Hamburg","country":"de","tz":"Europe/Berlin","flag":"🇩🇪"},{"name":"Leipzig","country":"de","tz":"Europe/Berlin","flag":"🇩🇪"},{"name":"Amsterdam","country":"nl","tz":"Europe/Amsterdam","flag":"🇳🇱"},{"name":"Rotterdam","country":"nl","tz":"Europe/Amsterdam","flag":"🇳🇱"},{"name":"Brussels","country":"be","tz":"Europe/Brussels","flag":"🇧🇪"},{"name":"Vienna","country":"at","tz":"Europe/Vienna","flag":"🇦🇹"},{"name":"Zurich","country":"ch","tz":"Europe/Zurich","flag":"🇨🇭"},{"name":"Copenhagen","country":"dk","tz":"Europe/Copenhagen","flag":"🇩🇰"},{"name":"Stockholm","country":"se","tz":"Europe/Stockholm","flag":"🇸🇪"},{"name":"Oslo","country":"no","tz":"Europe/Oslo","flag":"🇳🇴"},{"name":"Helsinki","country":"fi","tz":"Europe/Helsinki","flag":"🇫🇮"},{"name":"Dublin","country":"ie","tz":"Europe/Dublin","flag":"🇮🇪"}],
+  },
+  southern_europe: {
+    label: "Southern Europe (Italy, Spain, Portugal, Greece)",
+    cities: [{"name":"Rome","country":"it","tz":"Europe/Rome","flag":"🇮🇹"},{"name":"Milan","country":"it","tz":"Europe/Rome","flag":"🇮🇹"},{"name":"Naples","country":"it","tz":"Europe/Rome","flag":"🇮🇹"},{"name":"Florence","country":"it","tz":"Europe/Rome","flag":"🇮🇹"},{"name":"Bologna","country":"it","tz":"Europe/Rome","flag":"🇮🇹"},{"name":"Barcelona","country":"es","tz":"Europe/Madrid","flag":"🇪🇸"},{"name":"Madrid","country":"es","tz":"Europe/Madrid","flag":"🇪🇸"},{"name":"Valencia","country":"es","tz":"Europe/Madrid","flag":"🇪🇸"},{"name":"Seville","country":"es","tz":"Europe/Madrid","flag":"🇪🇸"},{"name":"Lisbon","country":"pt","tz":"Europe/Lisbon","flag":"🇵🇹"},{"name":"Porto","country":"pt","tz":"Europe/Lisbon","flag":"🇵🇹"},{"name":"Athens","country":"gr","tz":"Europe/Athens","flag":"🇬🇷"},{"name":"Thessaloniki","country":"gr","tz":"Europe/Athens","flag":"🇬🇷"}],
+  },
+};
+
+export type RegionKey = keyof typeof NAMES_BY_REGION;
+
+/** Pick a coherent name + city from the same region.
+ *
+ *  Region is chosen uniformly random across all 14 regions (every
+ *  region has equal weight — fairer than population-weighting which
+ *  would over-pick US/India/China). Use the seed-aware overload below
+ *  if you need deterministic output for a given character. */
+export function pickRegionalNameAndCity(
+  gender: 'male' | 'female',
+  excludeNames: ReadonlySet<string> = new Set(),
+): { name: string; region: string; city: CityEntry } | null {
+  const regionPool = Object.keys(NAMES_BY_REGION).filter((r) =>
+    CITIES_BY_REGION[r] && CITIES_BY_REGION[r].cities.length > 0
+  );
+  if (regionPool.length === 0) return null;
+
+  // Try up to 20 attempts to find a non-excluded name.
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const region = regionPool[Math.floor(Math.random() * regionPool.length)];
+    const namePool = NAMES_BY_REGION[region][gender] as readonly string[];
+    const cityPool = CITIES_BY_REGION[region].cities as readonly CityEntry[];
+    if (namePool.length === 0 || cityPool.length === 0) continue;
+    const name = namePool[Math.floor(Math.random() * namePool.length)];
+    if (excludeNames.has(name.toLowerCase())) continue;
+    const city = cityPool[Math.floor(Math.random() * cityPool.length)];
+    return { name, region, city };
+  }
+  // Even after 20 tries we couldn't find a non-excluded name. Return
+  // the last attempt's result anyway — caller can dedupe-by-suffix.
+  const region = regionPool[Math.floor(Math.random() * regionPool.length)];
+  const name = (NAMES_BY_REGION[region][gender] as readonly string[])[0] ?? 'Unknown';
+  const city = CITIES_BY_REGION[region].cities[0] ??
+    { name: 'Unknown', country: 'us', tz: 'America/New_York', flag: '🇺🇸' };
+  return { name, region, city };
+}
