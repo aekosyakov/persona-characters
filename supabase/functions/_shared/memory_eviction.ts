@@ -27,6 +27,31 @@ export interface EvictionCandidate {
 }
 
 /**
+ * Normalize a Postgres row from `character_memories` into an EvictionCandidate.
+ *
+ * The `character_memories` columns `pinned` and `used_count` are NOT NULL in
+ * the schema (migration 00133), but PostgREST surfaces them as nullable. The
+ * `??` fallbacks are type-system insurance that should never fire at runtime.
+ */
+export function toEvictionCandidate(row: {
+  id: string;
+  importance: number;
+  created_at: string;
+  used_count: number | null;
+  last_used_at: string | null;
+  pinned: boolean | null;
+}): EvictionCandidate {
+  return {
+    id: row.id,
+    importance: row.importance,
+    created_at: row.created_at,
+    used_count: row.used_count ?? 0,
+    last_used_at: row.last_used_at,
+    pinned: row.pinned ?? false,
+  };
+}
+
+/**
  * Pick the IDs to archive when extract-memories is over-cap.
  *
  * - Excludes pinned rows entirely (spec § 4 rule 1: pinned never archived).

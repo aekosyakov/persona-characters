@@ -3,7 +3,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP } from "../_shared/config.ts";
-import { pickIdsToArchive } from "../_shared/memory_eviction.ts";
+import { pickIdsToArchive, toEvictionCandidate } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -408,21 +408,7 @@ Respond ONLY with a JSON array of integers, nothing else.`;
         // We already loaded the score-relevant columns above — no re-fetch.
         const now = new Date();
         const idsToArchive = pickIdsToArchive(
-          (existingMemories ?? []).map((m: {
-            id: string;
-            importance: number;
-            created_at: string;
-            used_count: number | null;
-            last_used_at: string | null;
-            pinned: boolean | null;
-          }) => ({
-            id: m.id,
-            importance: m.importance,
-            created_at: m.created_at,
-            used_count: m.used_count ?? 0,
-            last_used_at: m.last_used_at ?? null,
-            pinned: m.pinned ?? false,
-          })),
+          (existingMemories ?? []).map(toEvictionCandidate),
           memoriesToInsert.length,
           now,
         );

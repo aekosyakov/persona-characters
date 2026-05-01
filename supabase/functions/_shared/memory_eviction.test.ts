@@ -5,7 +5,11 @@
 // docs/memory-system-v1-spec.md § 4, these tests fail loudly.
 
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { type EvictionCandidate, pickIdsToArchive } from "./memory_eviction.ts";
+import {
+  type EvictionCandidate,
+  pickIdsToArchive,
+  toEvictionCandidate,
+} from "./memory_eviction.ts";
 import { scoreMemory, type MemoryForRecall } from "./memory_recall.ts";
 
 const NOW = new Date("2026-05-02T12:00:00Z");
@@ -153,4 +157,34 @@ Deno.test("pickIdsToArchive: does not mutate input array", () => {
   pickIdsToArchive(c, 2, NOW);
   assertEquals(c.map((x) => x.id), beforeOrder, "input array order changed");
   assertEquals(c, beforeJson, "input items mutated");
+});
+
+Deno.test("toEvictionCandidate normalizes nullable pinned/used_count to safe defaults", () => {
+  const row = {
+    id: "abc",
+    importance: 5,
+    created_at: "2026-01-01T00:00:00Z",
+    used_count: null,
+    last_used_at: null,
+    pinned: null,
+  };
+  const c = toEvictionCandidate(row);
+  assertEquals(c.used_count, 0);
+  assertEquals(c.pinned, false);
+  assertEquals(c.id, "abc");
+});
+
+Deno.test("toEvictionCandidate passes through non-null values", () => {
+  const row = {
+    id: "abc",
+    importance: 7,
+    created_at: "2026-01-01T00:00:00Z",
+    used_count: 3,
+    last_used_at: "2026-01-15T00:00:00Z",
+    pinned: true,
+  };
+  const c = toEvictionCandidate(row);
+  assertEquals(c.used_count, 3);
+  assertEquals(c.pinned, true);
+  assertEquals(c.last_used_at, "2026-01-15T00:00:00Z");
 });

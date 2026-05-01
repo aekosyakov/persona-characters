@@ -11,7 +11,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP, CHAT } from "../_shared/config.ts";
-import { pickIdsToArchive } from "../_shared/memory_eviction.ts";
+import { pickIdsToArchive, toEvictionCandidate } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -179,21 +179,7 @@ Deno.serve(async (req: Request) => {
           if (candErr) {
             console.error("[memory_v1] consolidate: candidate fetch failed:", candErr);
           } else if (candidatesRaw && candidatesRaw.length > 0) {
-            const candidates = (candidatesRaw as Array<{
-              id: string;
-              importance: number;
-              created_at: string;
-              used_count: number | null;
-              last_used_at: string | null;
-              pinned: boolean | null;
-            }>).map((c) => ({
-              id: c.id,
-              importance: c.importance,
-              created_at: c.created_at,
-              used_count: c.used_count ?? 0,
-              last_used_at: c.last_used_at,
-              pinned: c.pinned ?? false,
-            }));
+            const candidates = (candidatesRaw ?? []).map(toEvictionCandidate);
 
             const idsToArchive = pickIdsToArchive(candidates, excess, new Date());
 
