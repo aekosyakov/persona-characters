@@ -315,7 +315,7 @@ export async function processXpAndProgression(
   }
 
   // ─── 9. Memory count + nudge logic ────────────────────────────────────────
-  const memoryCap = MEMORY_CAP[tier] ?? 15;
+  const memoryCap = MEMORY_CAP[tier] ?? MEMORY_CAP.free;
   const { count: memoryCount } = await supabase
     .from("character_memories")
     .select("id", { count: "exact", head: true })
