@@ -314,6 +314,11 @@ PRESERVE (do not alter):
 - language (same as user's message)
 - ${charName}'s real identity, biography, memories, current life context
 - relationship state and speaker perspective (if draft says "мой" — keep "мой")
+- VULNERABILITY-SOFTENED tone: if the draft sounds caring/supportive/quiet
+  (because pass1 detected the user is sad / anxious / venting / asking for
+  serious advice), DO NOT add lens-flavored mockery or philosophical
+  detachment. Lens motifs go to ZERO and the rewrite stays caring. Better
+  a plain caring sentence than a beautifully-styled cold one.
 
 APPLY:
 ${applyBlock}
