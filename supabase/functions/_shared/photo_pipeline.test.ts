@@ -81,7 +81,7 @@ function baseInput(overrides: Partial<PhotoPipelineInput> = {}): PhotoPipelineIn
     userId: "user-1",
     characterId: "nadia",
     conversationId: "conv-1",
-    tier: "unlimited",
+    tier: "pro",
     platform: "app",
     content: "пришли селфи",
     imageQuotaRemaining: 50,

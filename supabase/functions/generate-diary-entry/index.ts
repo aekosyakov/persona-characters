@@ -7,6 +7,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildAmbientContext } from "../_shared/ambient_context.ts";
+import { normalizeTier } from "../_shared/normalize_tier.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -102,7 +103,8 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const isPremium = profile.subscription_tier === "plus" || profile.subscription_tier === "unlimited";
+    const tier = normalizeTier(profile.subscription_tier);
+    const isPremium = tier === "plus" || tier === "pro";
     if (!isPremium) {
       return new Response(
         JSON.stringify({ error: "Premium subscription required" }),
@@ -164,7 +166,7 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>) {
   const { data: premiumProfiles, error: profileError } = await supabase
     .from("profiles")
     .select("id, display_name, subscription_tier")
-    .in("subscription_tier", ["plus", "unlimited"]);
+    .in("subscription_tier", ["plus", "pro"]);
 
   if (profileError || !premiumProfiles || premiumProfiles.length === 0) {
     console.log("No premium users found:", profileError);
