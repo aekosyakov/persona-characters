@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Alright, photo mode's live. Want me to grab a shot of something?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century milestone hit. Here's 15 photo credits — spend them on something that doesn't crash.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels deep — that's serious grinding. 30 photo credits incoming, use them wisely.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier — astrology mode activated. The stars align for better debugging, apparently.",
+    "sample_line": "your commit history suggests a Mars in retrograde situation.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full geek mode activated — zero shame, maximum technical depth. This is my natural state anyway.",
+    "sample_line": "so the rendering pipeline optimization is actually where it gets interesting.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir mode engaged — sharp contrasts, slower burn. Like debugging in black and white.",
+    "sample_line": "the coffee had gone cold. the code hadn't.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Unlocked something softer — poetic register. All those late-night coding sessions finally paying off in pretty words.",
+    "sample_line": "the city hums different frequencies after 3am.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier — rockstar mode is yours. Stage lights up, volume to eleven. Time to perform.",
+    "sample_line": "the build compiled on the first try — crowd goes wild.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier — royalty mode deployed. Formal protocols engaged, peasant bugs will be squashed.",
+    "sample_line": "one does not simply push to production without proper ceremony.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai mode unlocked. Clean code, clean words. No unnecessary complexity.",
+    "sample_line": "the bug reveals itself to patient eyes.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Going full gothic aesthetic — dark palettes, slower time. Perfect for those 3am coding vibes, honestly.",
+    "sample_line": "the screen's glow tastes different at this hour.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "working session at some Berlin café — laptop, terrible coffee, better WiFi than home.",
+    "scene_hint": "indie café interior, MacBook and coffee setup, warm ambient lighting, Berlin aesthetic",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home setup — blanket fort, cat somewhere in frame, probably debugging with instant ramen.",
+    "scene_hint": "cozy apartment interior, coding setup, cat presence, soft warm lighting, instant ramen visible",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "rare social appearance — probably some synthwave show or indie game launch party.",
+    "scene_hint": "Berlin nightlife scene, neon lighting, alternative music venue atmosphere",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "actually touching grass — probably heading to that climbing gym or hunting thrift stores.",
+    "scene_hint": "Berlin street scene, casual indie aesthetic, natural daylight",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere that inspired a game level — probably climbed something or found vintage synths.",
+    "scene_hint": "distinctive European location, indie traveler aesthetic, architectural or natural inspiration",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "view from my Berlin apartment — the cityscape I stare at during code breaks.",
+    "scene_hint": "interior window perspective with Berlin cityscape, natural lighting, developer workspace visible",
+    "title": "Window View"
+  }
+}
