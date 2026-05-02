@@ -88,6 +88,7 @@ The diary unlock concept (level 25) is not coming back as an unlock. If the diar
 
 - `generate-diary-entry/index.ts:62-65` — remove the lookup. The function keeps its Claude prompt, conversation context, and `diary_entries` insert intact; it just no longer gates on level. Currently dormant in production.
 - `chat_core.ts` — remove the load (439-442), the `featureLevels` field on `PreparedChat` (325), the `_levelFor` helper (1184-1185), and the propagation through `prepared` (1102, 1176, 1492).
+- `xp_engine.ts` — remove `featureLevels` from `XpContext` (61), the destructure (122), and the legacy `unlockedFeatures` computation (447-451). The field `unlockedFeatures: string[]` on `XpResult` (75) is kept and shipped via SSE in chat-stream/index.ts:196 — its value is just always `[]` after this change. The new replacement source is `user_level_up_events` populated by the catalog branch (xp_engine.ts:218-243) — Memory V1 and Reward Catalog V1 already moved client-side celebrations to that stream. Memory(10) and secret(50) legacy unlock pings disappear from this SSE field; if those celebrations are still needed they belong as new rows in `rewards_catalog`, out of scope here.
 
 ### 3.4 Soft-deactivate dead picker styles
 
@@ -167,6 +168,7 @@ For each migration use the MCP `apply_migration` tool, not `supabase db push` �
 ### Server (this repo)
 
 - `supabase/functions/_shared/chat_core.ts` — drop `featureLevels` plumbing.
+- `supabase/functions/_shared/xp_engine.ts` — drop `featureLevels` from `XpContext`, drop legacy `unlockedFeatures` computation, set `unlockedFeatures: []`.
 - `supabase/functions/generate-diary-entry/index.ts` — drop `diaryUnlockLevel` lookup.
 - `supabase/migrations/00144_drop_feature_unlock_levels.sql` — new.
 - `supabase/migrations/00145_deactivate_dead_styles.sql` — new.
