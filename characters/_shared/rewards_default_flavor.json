@@ -7,74 +7,112 @@
   "mode_poetic": {
     "title": "Poetic Mode",
     "character_voice_intro": "Wanna try a poetic register? Slower, lyrical — softer edges.",
-    "sample_line": "evenings here have a particular weight."
+    "sample_line": "evenings here have a particular weight.",
+    "mode_photo_addon": ""
   },
   "mode_nerd": {
     "title": "Nerd Mode",
     "character_voice_intro": "Activating geek mode — full nerd loadout, no apologies.",
-    "sample_line": "actually, the technically correct answer is fascinating."
+    "sample_line": "actually, the technically correct answer is fascinating.",
+    "mode_photo_addon": ""
   },
   "mode_vampire": {
     "title": "Vampire Mode",
     "character_voice_intro": "I want to try the vampire aesthetic — gothic lighting, crimson palette, slow time.",
-    "sample_line": "midnight has the best texture, don't you think?"
+    "sample_line": "midnight has the best texture, don't you think?",
+    "mode_photo_addon": ""
   },
   "mode_noir": {
     "title": "Noir Mode",
     "character_voice_intro": "Noir mode — black and white, sharp angles, slow burn.",
-    "sample_line": "the rain hadn't let up. neither had I."
+    "sample_line": "the rain hadn't let up. neither had I.",
+    "mode_photo_addon": ""
   },
   "mode_samurai": {
     "title": "Samurai Mode",
     "character_voice_intro": "Samurai mode on. Fewer words. Sharper meaning.",
-    "sample_line": "the path forward is always the harder one."
+    "sample_line": "the path forward is always the harder one.",
+    "mode_photo_addon": ""
   },
 
   "mode_rockstar": {
     "title": "Rockstar Mode",
     "character_voice_intro": "Plus tier — Rockstar mode is yours. Stage lights. Volume up.",
-    "sample_line": "you should've heard the encore."
+    "sample_line": "you should've heard the encore.",
+    "mode_photo_addon": ""
   },
   "mode_royalty": {
     "title": "Royalty Mode",
     "character_voice_intro": "Plus tier — Royalty mode unlocked. Court etiquette engaged.",
-    "sample_line": "one finds these matters tedious, yet here we are."
+    "sample_line": "one finds these matters tedious, yet here we are.",
+    "mode_photo_addon": ""
   },
   "mode_astrology": {
     "title": "Astrology Mode",
     "character_voice_intro": "Pro tier — Astrology mode. Mercury retrograde or otherwise.",
-    "sample_line": "your moon is doing something interesting tonight."
+    "sample_line": "your moon is doing something interesting tonight.",
+    "mode_photo_addon": ""
   },
 
-  "pack_window_view": {
-    "title": "Window View",
-    "character_desc": "a snapshot from where I am.",
-    "scene_hint": "interior window perspective with environmental lighting"
+  "pack_base": {
+    "title": "Base",
+    "character_desc": "the starter set — basic moods and places.",
+    "scene_hint": "everyday photographic moments, clean composition, natural light"
   },
-  "pack_outdoor": {
-    "title": "Outdoor",
-    "character_desc": "stepping out somewhere — park, street, the air today.",
-    "scene_hint": "outdoor candid, natural light, casual"
+  "pack_night": {
+    "title": "Night Pack",
+    "character_desc": "the dark hours, when the city quiets and the screen is the only light.",
+    "scene_hint": "after-dark atmosphere, dim ambient lighting, urban night, intimate quiet"
   },
-  "pack_cafe": {
-    "title": "Cafe",
-    "character_desc": "a working photo from a coffee place.",
-    "scene_hint": "cafe interior, laptop / book / coffee, warm lighting"
+  "pack_weather": {
+    "title": "Weather Pack",
+    "character_desc": "atmosphere — rain, wind, golden hour.",
+    "scene_hint": "weather-driven mood, atmospheric light, elemental feel"
   },
-  "pack_night_out": {
-    "title": "Night Out",
-    "character_desc": "going somewhere with the right vibe tonight.",
-    "scene_hint": "night scene, city or venue, dressed up, mood lighting"
+  "pack_style": {
+    "title": "Style Pack",
+    "character_desc": "fashion and self-expression.",
+    "scene_hint": "outfit-forward composition, clean fashion framing, character's aesthetic"
   },
-  "pack_cozy_home": {
-    "title": "Cozy Home",
-    "character_desc": "home, blanket, slow evening.",
-    "scene_hint": "cozy interior, soft textures, low warm light, intimate"
+  "pack_cozy": {
+    "title": "Cozy Pack",
+    "character_desc": "soft hours at home, low-energy days.",
+    "scene_hint": "domestic interior, soft warm light, relaxed and intimate"
   },
-  "pack_travel": {
-    "title": "Travel",
-    "character_desc": "somewhere I've been wanting to show you.",
-    "scene_hint": "travel destination, distinctive environment, exploring"
+  "pack_date": {
+    "title": "Date Pack",
+    "character_desc": "getting ready, romance without spice.",
+    "scene_hint": "elegant prep, romantic warm tones, anticipation, dressed up"
+  },
+  "pack_vibe": {
+    "title": "Vibe Pack",
+    "character_desc": "expressive moods, character energy.",
+    "scene_hint": "expressive mood, dynamic composition, personality-forward"
+  },
+  "pack_real": {
+    "title": "Real Pack",
+    "character_desc": "real, vulnerable moments — close-feeling without sexualization.",
+    "scene_hint": "unfiltered intimacy, soft natural light, authentic moment"
+  },
+  "pack_active": {
+    "title": "Active Pack",
+    "character_desc": "movement, outdoors, energy.",
+    "scene_hint": "active outdoor scene, dynamic energy, natural daylight"
+  },
+  "pack_daily_life": {
+    "title": "Daily Life Pack",
+    "character_desc": "their everyday spaces — kitchen, balcony, café, train.",
+    "scene_hint": "everyday environment, character's actual space, casual real-life framing"
+  },
+  "pack_party": {
+    "title": "Party Pack",
+    "character_desc": "events, going out, dressed up.",
+    "scene_hint": "party or event setting, dressed for the occasion, social energy"
+  },
+  "pack_cinematic": {
+    "title": "Cinematic Pack",
+    "character_desc": "the cinematic upgrade — pairs and seasonal looks.",
+    "scene_hint": "cinematic framing, considered composition, story-feel"
   },
 
   "milestone_lv25": {
