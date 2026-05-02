@@ -12,6 +12,7 @@ Subcommands:
   generate-secrets      Generate 8 unlockable secrets per character using Claude API
   generate-v2           Generate V2 structured data (personality, dna, etc.) using Claude API
   generate-rewards-flavor Generate per-character reward catalog flavor (mode/pack/milestone/feature)
+  generate-photo-chip-flavor Generate per-character flavor for the 21 curated photo chips (sub-spec D § 3.7)
 
 Usage:
     python scripts/generate_text.py validate
@@ -26,6 +27,8 @@ Usage:
     python scripts/generate_text.py generate-rewards-flavor --characters lena
     python scripts/generate_text.py generate-rewards-flavor --characters all
     python scripts/generate_text.py generate-rewards-flavor --characters lena --force
+    python scripts/generate_text.py generate-photo-chip-flavor --characters lena
+    python scripts/generate_text.py generate-photo-chip-flavor --characters all --force
 
 Requirements:
     pip install anthropic   (for generate / generate-milestones / generate-v2 subcommands)
@@ -1734,6 +1737,264 @@ Return ONLY the JSON."""
 
 
 # =============================================================================
+# Photo Chip Flavor (sub-spec D § 3.7)
+# =============================================================================
+
+# Curated chip override list per sub-spec D § 3.7. These are the 21 chips that
+# get per-character flavor overrides. Universal scene-hint pools live in
+# supabase/functions/_shared/photo_menu.ts and serve as visual-intent reference.
+CURATED_PHOTO_CHIPS = [
+    # Selfie (5)
+    "selfie_late_night", "selfie_cafe", "selfie_walk", "selfie_after_gym", "selfie_pet",
+    # Outfit (3)
+    "outfit_streetwear", "outfit_party", "outfit_vintage",
+    # Place (8)
+    "place_room", "place_desk", "place_kitchen", "place_window", "place_favorite",
+    "place_balcony", "place_cafe_nearby", "place_workspace",
+    # Mood (5)
+    "mood_cant_sleep", "mood_main_character", "mood_low_energy", "mood_melancholy",
+    "mood_lonely_hours",
+]
+
+PHOTO_MENU_TS_PATH = (
+    PROJECT_ROOT / "supabase" / "functions" / "_shared" / "photo_menu.ts"
+)
+
+
+def _has_pet(v2_data: dict) -> bool:
+    """Return True if the character canonically owns a pet.
+
+    Pet data lives in v2_data.life_details.pet across this repo (verified Nov
+    2025 across all 32 characters). When no pet, the field is JSON null. The
+    sub-spec D plan refers to this as 'canon.pet' loosely — the actual storage
+    location is life_details.
+    """
+    if not isinstance(v2_data, dict):
+        return False
+    pet = (v2_data.get("life_details") or {}).get("pet")
+    return isinstance(pet, dict) and bool(pet)
+
+
+def chip_skip_for_canon(chip_id: str, v2_data: dict) -> bool:
+    """Return True if this chip should be skipped given the character's canon.
+
+    Currently only selfie_pet is conditional — skipped when the character has
+    no pet. Other chips are universal.
+    """
+    if chip_id == "selfie_pet":
+        return not _has_pet(v2_data)
+    return False
+
+
+def read_universal_scene_hints(chip_id: str) -> list[str]:
+    """Parse photo_menu.ts and return the universal scene-hint pool for chip_id.
+
+    photo_menu.ts holds five separate Record<string, string[]> blocks
+    (SELFIE_SCENES, OUTFIT_SCENES, PLACE_SCENES, MOOD_SCENES, SPICY_SCENES).
+    The chip_id prefix maps to the right block. We do a regex extraction
+    because this is a build-time helper parsing TypeScript source, not runtime
+    NL classification — it's safe and self-contained here.
+
+    Returns [] if the chip_id isn't found.
+    """
+    if not PHOTO_MENU_TS_PATH.exists():
+        return []
+    src = PHOTO_MENU_TS_PATH.read_text(encoding="utf-8")
+    import re
+
+    # Match `chip_id: [` ... `],` at any indent. The DOTALL flag lets us
+    # capture multi-line array bodies. We greedily-but-safely terminate at
+    # the closing bracket on its own line followed by a comma.
+    pattern = re.compile(
+        rf'^\s*{re.escape(chip_id)}\s*:\s*\[(.*?)\n\s*\]\s*,',
+        re.MULTILINE | re.DOTALL,
+    )
+    m = pattern.search(src)
+    if not m:
+        return []
+
+    body = m.group(1)
+    # Extract every double-quoted string literal in the array body. The TS
+    # source uses plain double-quoted strings without escaped quotes inside
+    # the scene hints, so a simple greedy match is fine.
+    hints = re.findall(r'"([^"]+)"', body)
+    return [h.strip() for h in hints if h.strip()]
+
+
+def _build_chip_flavor_prompt(
+    *, char_id: str, profile: dict, taste: dict, v2_data: dict, canon: dict,
+    chip_id: str, universal_pool: list[str],
+) -> str:
+    """Build the per-chip Claude prompt for character-flavored chip overrides."""
+    universal_examples = "\n".join(f"  - {h}" for h in universal_pool[:6])
+    location = profile.get("city") or canon.get("current_city") or canon.get("home_base") or ""
+    profession = canon.get("profession") or profile.get("occupation") or ""
+    interests = ", ".join((taste.get("interests") or [])[:6])
+    favorites = taste.get("favorites", {}) or {}
+    music_field = favorites.get("music", "")
+    if isinstance(music_field, list):
+        music = ", ".join([m for m in music_field if m])
+    else:
+        music = str(music_field or "")
+    comm_style = taste.get("personality_traits") or {}
+    comm_voice = ((v2_data.get("system_prompt_fragments") or {})
+                  .get("communication_block", "") or "")[:300]
+    display_name = profile.get("name") or profile.get("display_name") or char_id
+
+    return f"""You are crafting a per-character flavor for a photo chip.
+
+Character: {display_name} ({char_id})
+Location: {location}
+Profession: {profession}
+Interests: {interests}
+Music taste: {music}
+Personality: {json.dumps(comm_style, ensure_ascii=False)}
+Voice/tone reference: {comm_voice}
+
+Photo chip ID: {chip_id}
+This is a fast-action photo request. The universal pool gives you the visual VIBE/INTENT
+the chip captures. Don't copy these — they're for inspiration of the kind of picture:
+
+{universal_examples}
+
+Your task: generate a CHARACTER-SPECIFIC version of this chip. Output STRICT JSON:
+
+{{
+  "label": "...",          # short character-flavored chip title (RU or EN, follow character's primary language). Max 30 chars.
+  "user_message": "...",   # what the user sends in chat when they tap this chip. RU primary, casual. Max 80 chars.
+  "scene_hints": [
+    "...",   # English. ~80-120 chars. Specific to character's location, profession, lifestyle. Anchored in this character's world.
+    "...",
+    "...",
+    "..."
+  ]
+}}
+
+scene_hints rules:
+- 4 variants, all distinct
+- English (server-side image gen prompt language)
+- Each hint is 80-120 characters
+- Mention character's actual location/setup/objects (Berlin apartment, IDE editor, dive log, watercolor brushes, etc.)
+- Don't mention the character's name in the hint
+- Preserve photographic realism (no surreal/illustration)
+- The visual intent must still match the chip name — {chip_id} should still recognizably read as that chip
+
+Output ONLY the JSON object, no preamble or commentary.
+"""
+
+
+def cmd_generate_photo_chip_flavor(args):
+    """Generate per-character chip flavor for the 21 curated chips (sub-spec D § 3.7).
+
+    Output: characters/<id>/photo_chip_flavor.json — one entry per chip_id with
+    {label, user_message, scene_hints[4]}. selfie_pet is skipped for petless
+    characters. If Claude fails on a single chip, log and continue — never
+    crash the whole batch.
+    """
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    char_ids = _resolve_characters(args.characters.split(",") if "," in args.characters else [args.characters])
+    client = anthropic.Anthropic(api_key=api_key)
+
+    import re
+
+    for char_id in char_ids:
+        char_dir = CHARACTERS_DIR / char_id
+        out_path = char_dir / "photo_chip_flavor.json"
+
+        if not char_dir.exists():
+            print(f"  Skipping {char_id}: character directory not found")
+            continue
+        if out_path.exists() and not args.force:
+            print(f"[skip] {char_id} (file exists, use --force to overwrite)")
+            continue
+
+        profile_path = char_dir / "profile.json"
+        taste_path = char_dir / "taste_profile.json"
+        v2_path = char_dir / "v2_data.json"
+
+        if not profile_path.exists():
+            print(f"  Skipping {char_id}: no profile.json")
+            continue
+
+        profile = json.loads(profile_path.read_text())
+        taste = {}
+        if taste_path.exists():
+            try:
+                taste = json.loads(taste_path.read_text())
+            except json.JSONDecodeError:
+                taste = {}
+        v2_data = {}
+        if v2_path.exists():
+            try:
+                v2_data = json.loads(v2_path.read_text())
+            except json.JSONDecodeError:
+                v2_data = {}
+        canon = (v2_data.get("canon") or {}) if isinstance(v2_data, dict) else {}
+
+        print(f"\n  Generating photo chip flavor for {profile.get('name', char_id)}...")
+
+        result = {}
+        for chip_id in CURATED_PHOTO_CHIPS:
+            if chip_skip_for_canon(chip_id, v2_data):
+                print(f"[skip] {char_id}/{chip_id} (canon mismatch — no pet)")
+                continue
+
+            universal_pool = read_universal_scene_hints(chip_id)
+            prompt = _build_chip_flavor_prompt(
+                char_id=char_id, profile=profile, taste=taste,
+                v2_data=v2_data, canon=canon, chip_id=chip_id,
+                universal_pool=universal_pool,
+            )
+
+            try:
+                response = client.messages.create(
+                    model="claude-sonnet-4-20250514",
+                    max_tokens=1500,
+                    messages=[{"role": "user", "content": prompt}],
+                )
+                response_text = response.content[0].text.strip()
+                # Strip optional markdown fences.
+                md_match = re.search(r'```(?:json)?\s*(\{.*\})\s*```', response_text, re.DOTALL)
+                if md_match:
+                    response_text = md_match.group(1).strip()
+                chip_flavor = json.loads(response_text)
+
+                # Schema sanity — fail this chip (not the batch) on malformed.
+                missing = [k for k in ("label", "user_message", "scene_hints")
+                           if k not in chip_flavor]
+                if missing:
+                    raise ValueError(f"missing keys: {missing}")
+                if (not isinstance(chip_flavor.get("scene_hints"), list)
+                        or len(chip_flavor["scene_hints"]) < 1):
+                    raise ValueError("scene_hints must be a non-empty list")
+
+                result[chip_id] = chip_flavor
+                print(f"[ok] {char_id}/{chip_id}")
+            except Exception as e:
+                # Log and continue — don't crash the whole batch on a single
+                # parse error / API hiccup. Coordinator can rerun --force on
+                # specific characters if needed.
+                print(f"[err] {char_id}/{chip_id}: {e}")
+                continue
+
+        # Write whatever we got, even partial. Keys sorted for stable diffs.
+        out_path.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+        )
+        print(f"[wrote] {out_path.relative_to(PROJECT_ROOT)} ({len(result)} chips)")
+
+
+# =============================================================================
 # Helpers
 # =============================================================================
 
@@ -1811,6 +2072,21 @@ def build_parser():
     rf.add_argument("--api-key", help="Anthropic API key")
     rf.add_argument("--force", action="store_true", help="Overwrite existing rewards_flavor.json")
 
+    # generate-photo-chip-flavor (sub-spec D § 3.7)
+    pcf = sub.add_parser(
+        "generate-photo-chip-flavor",
+        help="Generate per-character chip flavor overrides for the 21 curated chips",
+    )
+    pcf.add_argument(
+        "--characters", required=True,
+        help="Comma-separated character ids, or 'all' for every character in characters/",
+    )
+    pcf.add_argument("--api-key", help="Anthropic API key")
+    pcf.add_argument(
+        "--force", action="store_true",
+        help="Overwrite existing photo_chip_flavor.json",
+    )
+
     return p
 
 
@@ -1836,6 +2112,8 @@ def main():
         cmd_generate_secrets(args)
     elif args.command == "generate-rewards-flavor":
         cmd_generate_rewards_flavor(args)
+    elif args.command == "generate-photo-chip-flavor":
+        cmd_generate_photo_chip_flavor(args)
 
 
 if __name__ == "__main__":
