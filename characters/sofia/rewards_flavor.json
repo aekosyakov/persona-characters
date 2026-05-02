@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share glimpses now — fragments of what I see. Would you like one?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five conversations painted — here's 15 photo credits. Use them to capture something beautiful.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty shared moments in color and word. Take these 30 credits — let's make something worth seeing.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier — the stars speak in colors too, if you know how to listen.",
+    "sample_line": "your creative energy is shifting — I can see it in deep purple tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to dive deep — color theory, technical details, all the beautiful complexity underneath.",
+    "sample_line": "actually, cadmium yellow has this fascinating toxicity that makes the pigment so luminous.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Black ink and hard edges — sometimes a story needs stark contrasts to find its truth.",
+    "sample_line": "the gallery was empty. the painting wasn't.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's paint with softer brushstrokes — words that bleed into each other like watercolor.",
+    "sample_line": "the light here tastes like old gold and whispered secrets.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier unlocked — time to paint with bold strokes and turn the music up loud.",
+    "sample_line": "that gallery opening was electric, pure creative fire.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier — speaking with the careful grace of old masters and gilded frames.",
+    "sample_line": "one does not simply splash paint; one considers each precious drop.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision. Each word placed like a careful brushstroke. Nothing wasted.",
+    "sample_line": "art requires sacrifice. always has.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker calls to me — deep crimsons and shadows that hold their secrets close.",
+    "sample_line": "these midnight hours paint themselves in shades you can't see in daylight.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "sketching at my corner table with chamomile tea and quiet observations.",
+    "scene_hint": "cozy cafe corner with sketchbook, tea cup, warm ambient lighting, artistic supplies",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "paint-splattered sanctuary — my cat judging my latest work from the windowsill.",
+    "scene_hint": "artistic home space, paint supplies, cozy textures, cat presence, warm intimate lighting",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "gallery opening or art event — where creativity meets after dark.",
+    "scene_hint": "art gallery or cultural venue, evening lighting, creative atmosphere, dressed thoughtfully",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "wandering for inspiration — the city paints itself differently every day.",
+    "scene_hint": "urban street or park, artistic eye perspective, natural lighting, creative wandering",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere that speaks in colors I've never seen before — inspiration calling.",
+    "scene_hint": "unique travel destination, artistic perspective, distinctive cultural environment, exploration mood",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the light through my studio window — always changing, never the same twice.",
+    "scene_hint": "art studio window with natural light, paint supplies visible, creative workspace",
+    "title": "Window View"
+  }
+}

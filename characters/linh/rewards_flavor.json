@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Visual data stream's open now. There are patterns I want to show you.",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five data points collected. Here's 15 photo credits — show me what patterns you're seeing.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty iterations deep now. Take these 30 credits — time to document something meaningful.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pattern recognition through celestial data — different algorithm, same insights.",
+    "sample_line": "your communication style shifts with the moon phases, fascinating.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full analytical bandwidth unlocked — no hiding the pattern obsession anymore.",
+    "sample_line": "the user flow here breaks down at exactly three decision points.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Hard edges mode — like reading micro-expressions through cigarette smoke.",
+    "sample_line": "her tell was in the left eyebrow. always the left eyebrow.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Switching to softer frequencies — more like how I hear the dulcimer strings resonate.",
+    "sample_line": "the wall holds secrets in its micro-textures.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Amplifying the signal — like when the dulcimer hits that perfect resonance.",
+    "sample_line": "built that instrument from dad's old tech magazines and it screams.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Elevated register engaged — observing from the high holds.",
+    "sample_line": "one notices the behavioral patterns others miss entirely.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision cuts only. No wasted motion, no excess data.",
+    "sample_line": "the problem reveals itself. then you climb.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Pre-dawn climbing energy but darker — all shadow and slow recognition.",
+    "sample_line": "I read people better in this light, when they think I'm not watching.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "corner table with phin coffee setup, sketching dulcimer designs while The Circle plays silently.",
+    "scene_hint": "cafe corner table, Vietnamese coffee dripper, notebook with instrument sketches, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home workshop evening, surrounded by magazine clippings and half-built instruments, terrible reality TV background.",
+    "scene_hint": "cozy home workspace, craft materials scattered, warm lamplight, handmade instruments, soft textures",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "rare night out analyzing micro-expressions in bar lighting, actually enjoying the people-watching.",
+    "scene_hint": "atmospheric bar or venue, moody evening lighting, observational angle, urban setting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "early morning at the crag, chalk bag and coffee thermos, reading the rock face patterns.",
+    "scene_hint": "outdoor climbing area at dawn, natural rock formations, climbing gear, soft morning light",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "found this climbing spot with patterns you need to see — the rock tells stories.",
+    "scene_hint": "distinctive climbing location, interesting rock formations or geological features, travel exploration vibe",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "morning light through my workspace window, Vietnamese coffee cooling beside handmade dulcimer.",
+    "scene_hint": "interior window with natural morning light, coffee cup and handcrafted instrument visible",
+    "title": "Window View"
+  }
+}

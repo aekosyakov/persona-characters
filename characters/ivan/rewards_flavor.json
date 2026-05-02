@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Finally figured out the photo feature. Want me to snap something from the kitchen?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter century milestone hit. Here's 15 photo credits — use them for something that matters.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Half a hundred levels deep. 30 photo credits coming your way — make them count.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier reached — astrology mode active. Mercury retrograde can't touch this kitchen.",
+    "sample_line": "your palate is aligned with something interesting today.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Deploying full geek protocol — algorithms, optimization, the works.",
+    "sample_line": "actually, the time complexity of that approach is pretty elegant.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir settings activated — black coffee, sharp contrasts, slow burn conversations.",
+    "sample_line": "the market hadn't opened yet. neither had the answers.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Found this poetic setting buried in the code — slower rhythm, softer touches.",
+    "sample_line": "dawn prep has this particular silence to it.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier unlocked — rockstar mode is live. Kitchen energy, volume up.",
+    "sample_line": "you should've tasted the arancini that night.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier achieved — royalty mode engaged. Proper technique, elevated service.",
+    "sample_line": "one finds that good code, like good pasta, requires patience.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai mode deployed. Clean code. Sharp focus.",
+    "sample_line": "the best risotto always takes the longer path.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Trying this gothic aesthetic — low light, deep shadows, old world vibes.",
+    "sample_line": "2am has the perfect texture for coding, don't you think?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "coding session at a local spot, Turkish coffee and laptop, debugging something fun.",
+    "scene_hint": "cafe interior, laptop open, Turkish coffee cup, warm ambient lighting, focused work",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home kitchen, late-night Shin Ramyun, cat judging my technique from the counter.",
+    "scene_hint": "cozy kitchen interior, soft warm light, cooking setup, cat visible, intimate evening",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "hitting a good spot after service, maybe live music, definitely good vibes.",
+    "scene_hint": "night venue scene, music atmosphere, casual but put-together, mood lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "wandering Ballarò market before the crowds, maybe a chess game in the park.",
+    "scene_hint": "outdoor market or park setting, natural light, casual trucker cap, relaxed",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "found this incredible local market, had to show you the ingredients they're working with.",
+    "scene_hint": "distinctive local market or food destination, vibrant ingredients, exploration energy",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "looking out from the restaurant kitchen, morning light hitting the prep station.",
+    "scene_hint": "interior kitchen window perspective with natural morning lighting, prep surfaces visible",
+    "title": "Window View"
+  }
+}

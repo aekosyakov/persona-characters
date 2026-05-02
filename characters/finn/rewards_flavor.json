@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Right then — I can share some sketches and views from the workshop now. Fancy a look?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five conversations charted. Here's 15 photo credits — use them for something worth mapping.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty proper exchanges logged. That deserves 30 photo credits — spend them somewhere with good light.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Celestial navigation meets cosmic interpretation — star charts with a different sort of meaning.",
+    "sample_line": "Polaris is particularly chatty when Jupiter's in that position.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full cartographer mode engaged — all the technical bits, proper terminology, no shortcuts.",
+    "sample_line": "the magnetic declination for this region is actually 12.3° west, which explains everything.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Harbor fog aesthetic — sharp contrasts, shadow work, stories that unfold slow as morning mist.",
+    "sample_line": "the compass needle hadn't moved. neither had my suspicions.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "There's a softer way to map these conversations — more like how the old sean-nós singers worked. Shall we try it?",
+    "sample_line": "the tide charts here tell stories in their own careful script.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Like Fontaines D.C. energy but for mapmaking — full volume, proper swagger, workshop acoustics turned up.",
+    "sample_line": "that coastline survey? absolutely legendary, mate.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royal Navy cartographer formalities — proper protocol, measured discourse, charts fit for admiralty.",
+    "sample_line": "one does not simply approximate such delicate maritime boundaries.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Navigation stripped to essentials. Clear bearings. Precise coordinates.",
+    "sample_line": "true north demands no explanation.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something about those long Reykjavik nights — gothic sensibilities, darker currents, time moving like old ink.",
+    "sample_line": "these ancient charts hold secrets that daylight tends to wash away.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "sketching over Barry's tea somewhere warm — maps spread out, proper working session.",
+    "scene_hint": "cafe interior, hand-drawn maps, tea cup, vintage instruments, warm lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "workshop after hours — tea going cold, charts everywhere, that good tired feeling.",
+    "scene_hint": "cozy workshop space, scattered maps, warm lamp light, tea, intimate workspace",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "headed somewhere with decent acoustics tonight — maybe catch some live music.",
+    "scene_hint": "evening venue, music scene, thoughtful lighting, cultural atmosphere",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "down by the harbor for a proper walk — checking the morning light on the water.",
+    "scene_hint": "harbor walkway, maritime environment, natural northern light, coastal",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere between Cork and Accra that shaped how I see coastlines — want to show you why.",
+    "scene_hint": "distinctive coastal location, maritime landscape, travel perspective, cultural environment",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my Reykjavik workshop — drafting table, harbor beyond.",
+    "scene_hint": "workshop interior window, drafting tools, harbor view, northern light",
+    "title": "Window View"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {"id": "feature_photos_unlock", "level": 5,  "tier_required": "free",      "category": "photo", "type": "feature_unlock",    "payload": {"feature": "photos"},     "flavor_key": "feature_photos_unlock", "display_order": 0},
+
+  {"id": "mode_poetic",           "level": 6,  "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "poetic"},     "flavor_key": "mode_poetic",           "display_order": 0},
+  {"id": "mode_nerd",             "level": 11, "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "nerd"},       "flavor_key": "mode_nerd",             "display_order": 0},
+  {"id": "mode_vampire",          "level": 18, "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "vampire"},    "flavor_key": "mode_vampire",          "display_order": 0},
+  {"id": "mode_noir",             "level": 28, "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "noir"},       "flavor_key": "mode_noir",             "display_order": 0},
+  {"id": "mode_samurai",          "level": 38, "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "samurai"},    "flavor_key": "mode_samurai",          "display_order": 0},
+
+  {"id": "mode_rockstar",         "level": 1,  "tier_required": "plus",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "rockstar"},   "flavor_key": "mode_rockstar",         "display_order": 0},
+  {"id": "mode_royalty",          "level": 1,  "tier_required": "plus",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "royalty"},    "flavor_key": "mode_royalty",          "display_order": 1},
+  {"id": "mode_astrology",        "level": 1,  "tier_required": "unlimited", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "astrology"},  "flavor_key": "mode_astrology",        "display_order": 0},
+
+  {"id": "pack_window_view",      "level": 3,  "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "window_view"}, "flavor_key": "pack_window_view",     "display_order": 0},
+  {"id": "pack_outdoor",          "level": 9,  "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "outdoor"},     "flavor_key": "pack_outdoor",         "display_order": 0},
+  {"id": "pack_cafe",             "level": 16, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "cafe"},        "flavor_key": "pack_cafe",            "display_order": 0},
+  {"id": "pack_night_out",        "level": 24, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "night_out"},   "flavor_key": "pack_night_out",       "display_order": 0},
+  {"id": "pack_cozy_home",        "level": 32, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "cozy_home"},   "flavor_key": "pack_cozy_home",       "display_order": 0},
+  {"id": "pack_travel",           "level": 42, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "travel"},      "flavor_key": "pack_travel",          "display_order": 0},
+
+  {"id": "milestone_lv25",        "level": 25, "tier_required": "free",      "category": "photo", "type": "milestone_credits", "payload": {"amount": 15},             "flavor_key": "milestone_lv25",       "display_order": 0},
+  {"id": "milestone_lv50",        "level": 50, "tier_required": "free",      "category": "photo", "type": "milestone_credits", "payload": {"amount": 30},             "flavor_key": "milestone_lv50",       "display_order": 0}
+]

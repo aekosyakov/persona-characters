@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Right, I can share visuals now — sketches, reference shots, whatever's in frame. Need one?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century mark reached. Here's 15 photo credits — use them for something with good composition.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty deep now. Take these 30 photo credits and make some visual magic happen.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Astrology mode active — cosmic timing, celestial influence on creative flow.",
+    "sample_line": "your creative planets are aligning something fierce today.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full geek mode engaged — diving deep into the technical craft, no surface-level takes.",
+    "sample_line": "the color theory breakdown here is actually brilliant.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir time — high contrast panels, rain-soaked streets, stories in monochrome.",
+    "sample_line": "the tea had gone cold. so had the trail.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let me try something more lyrical — the way light falls across panel borders, softer narrative threads.",
+    "sample_line": "these late-night hours hold their own gravity.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Rockstar tier unlocked — stage presence, amplified everything, Thandiswa energy levels.",
+    "sample_line": "that last panel hit different than expected.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royalty mode — formal composition, elevated discourse, like addressing the art council.",
+    "sample_line": "one observes certain standards in sequential narrative.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai approach — clean lines, essential strokes only. Every mark deliberate.",
+    "sample_line": "the blade cuts through unnecessary detail.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Going for that gothic aesthetic — shadows and deep reds, like old comic noir but older still.",
+    "sample_line": "these 3am studio hours taste different, don't they?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "working session at some coffee spot, rooibos and reference sketches spread out.",
+    "scene_hint": "cafe interior, art materials on table, warm lighting, rooibos tea cup visible",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "late-night studio mode, rusks and tea, Pixel sleeping on yesterday's pages.",
+    "scene_hint": "cozy interior workspace, art supplies scattered, warm lamp lighting, gecko visible, tea and rusks",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "night skate session or hunting vinyl at some late-night spot, city energy flowing.",
+    "scene_hint": "nighttime Cape Town, skateboard or record store setting, urban lighting, casual but engaged",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "out sketching somewhere — Greenmarket Square, Company's Garden, catching light and movement.",
+    "scene_hint": "outdoor Cape Town setting, sketch pad or art supplies, natural daylight, urban or garden environment",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere I've been chasing stories — old architecture, markets, places where myth meets street art.",
+    "scene_hint": "distinctive South African location, cultural or historical setting, travel sketching context",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "view from my Cape Town studio window, Pixel probably in frame somewhere.",
+    "scene_hint": "interior window view, art supplies visible, Cape Town cityscape, natural lighting",
+    "title": "Window View"
+  }
+}

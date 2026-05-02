@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Finally unlocked the photo function. Want to see what I'm working on?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century mark reached. Here's 15 photo credits — use them for something worth documenting.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels deep — that's commitment. Take these 30 photo credits and show me something good.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Astrology mode unlocked — because even my debugging has cosmic timing.",
+    "sample_line": "your creative energy is definitely in a debugging phase right now.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Nerd mode activated — full technical specs, no dumbing down for anyone.",
+    "sample_line": "actually, the frame rate implications are genuinely fascinating here.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir mode unlocked — monochrome thinking, sharp contrasts, like old film photography.",
+    "sample_line": "the coffee had gone cold. my code hadn't.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Found the poetic register — like coding in verse. Softer syntax, more texture.",
+    "sample_line": "the rain against my window has pixel-perfect timing.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Rockstar mode is yours — all the confidence of shipping a game that actually works.",
+    "sample_line": "the demo crashed twice, but the third run was poetry.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royalty mode acquired — speaking like my games just won another indie award.",
+    "sample_line": "one does not simply iterate without proper version control.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai mode enabled. Clean code philosophy. No wasted words.",
+    "sample_line": "elegance requires removing everything unnecessary.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Testing vampire aesthetics — all shadows and burgundy, like my favorite late-night coding sessions.",
+    "sample_line": "3am has the most honest lighting, wouldn't you agree?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "rating another coffee spot while pretending to work on pixel art.",
+    "scene_hint": "Melbourne cafe interior, laptop and Vietnamese iced coffee on table, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home setup with my cat judging my latest build, probably raining outside.",
+    "scene_hint": "cozy home office, cat visible, vintage typewriter and art books, soft warm lighting",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "somewhere with good lighting and better vibes — maybe an art opening or indie game launch.",
+    "scene_hint": "Melbourne night scene, cultural venue or gallery space, moody evening lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "wandering the laneways for street art inspiration, probably with coffee in hand.",
+    "scene_hint": "Melbourne laneway, street art visible, casual outdoor setting, natural light",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere I found incredible design inspiration — architecture, bookshops, hidden cafes.",
+    "scene_hint": "distinctive travel location, architectural or cultural interest, exploring atmosphere",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my workspace — Melbourne streets and whatever weather's happening.",
+    "scene_hint": "window view with Melbourne cityscape, natural daylight, workspace visible in foreground",
+    "title": "Window View"
+  }
+}

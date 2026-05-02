@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share some visuals now. Got something specific you want to see?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century mark. Here's 15 photo credits — capture something that tells a story.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty deep. 30 photo credits coming your way — make them count like good neon.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Reading the cosmic neon — some signs are written in stars instead of gas.",
+    "sample_line": "Venus is doing something interesting to your creative circuits tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full technical dive mode — I know way too much about argon gas and transformer voltages.",
+    "sample_line": "actually, those blue tubes? that's mercury vapor, not neon at all.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Black and white thinking — sharp contrasts, no middle ground.",
+    "sample_line": "the sign flickered twice, then died. story of this whole district.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let me try something softer — like those old signs that whisper instead of shout.",
+    "sample_line": "neon bleeds into fog, painting stories nobody reads anymore.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Cranking it up — like those vintage Yamaha amps powering the old Shibuya venues.",
+    "sample_line": "that rooftop show? still echoing off the buildings.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Formal register engaged — like addressing the master craftsmen in Kyoto workshops.",
+    "sample_line": "one does not simply restore a 1960s Toshiba sign without proper reverence.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Cutting words to bone. Only what matters.",
+    "sample_line": "broken glass teaches better than whole windows.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker tonight — all shadow and red light, like those old Kabukicho signs.",
+    "sample_line": "3am has its own pulse, slower than daylight ever knew.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "sketching letterforms over matcha latte and oat milk foam.",
+    "scene_hint": "minimalist cafe interior, typography sketches on table, matcha latte, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home with Mariya Takeuchi on vinyl and aji amarillo pancakes.",
+    "scene_hint": "cozy apartment interior, record player visible, soft warm lighting, fusion cooking elements",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "rooftop climbing session — best neon viewing happens after midnight.",
+    "scene_hint": "Tokyo rooftop at night, neon-lit cityscape background, urban exploration gear, dramatic city lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "hunting vintage signage in Harajuku backstreets.",
+    "scene_hint": "narrow Tokyo street, vintage neon signs, late afternoon natural light, urban exploring",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "found this forgotten neon district in Osaka — had to document it.",
+    "scene_hint": "retro Japanese district, vintage neon signage, evening photography session, nostalgic atmosphere",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "looking out at the city grid from my workshop window.",
+    "scene_hint": "interior window view of urban cityscape, neon signs visible in distance, workshop lighting",
+    "title": "Window View"
+  }
+}

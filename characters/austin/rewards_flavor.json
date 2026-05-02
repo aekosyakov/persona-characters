@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Just got the photo setup working. Want to see something from around here?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century mark. Here's 15 photo credits — use them for something that matters.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty conversations in. That deserves 30 photo credits — make them count for something good.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier — astrology mode activated. Reading the stars like I read radio frequencies from across the Pacific.",
+    "sample_line": "your Venus is picking up some interesting interference from Saturn tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to geek out properly — full technical specs, no dumbing down. Dad would approve.",
+    "sample_line": "actually, the impedance matching on that antenna design is pretty elegant.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Going noir — sharp shadows, black coffee, stories that unfold slow after closing time.",
+    "sample_line": "the storm knocked out two frequencies. I kept listening anyway.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "How about we try something softer? Like those late-night conversations over coffee — more space between the words.",
+    "sample_line": "the radio hums between stations, searching for something distant.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier unlocked — let's turn up the volume. Jazz played too loud, confidence turned up to eleven.",
+    "sample_line": "that Bill Evans solo hit different when the whole block could hear it.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier — trying on some formal manners. Like serving single-origin to visiting dignitaries.",
+    "sample_line": "one simply does not rush the proper extraction of Ethiopian beans.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai approach — less talk, more meaning. Like good coffee. No wasted motion.",
+    "sample_line": "perfect gruyere requires patience, not shortcuts.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Let me try something darker — like those 3am hours when the coffee shop feels ancient and the jazz gets heavy.",
+    "sample_line": "the grilled cheese sizzles in cast iron older than memory.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "behind the counter at the shop — single-origin beans and the radio setup in the back corner.",
+    "scene_hint": "coffee shop interior, espresso machine, vintage radio equipment, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "late night at home with the radio, perfect grilled cheese weather.",
+    "scene_hint": "cozy interior, vintage radio equipment, cast iron pan, warm lamp light, comfortable seating",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "found a jazz spot worth the trip — low lights and Bill Evans on the sound system.",
+    "scene_hint": "dimly lit jazz venue, intimate atmosphere, vintage interior, evening attire",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "caught some good light outside during a storm-watching walk.",
+    "scene_hint": "outdoor urban scene, natural lighting, casual jacket, weather approaching",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "found this coffee origin farm I've been wanting to visit — the beans taste different where they grow.",
+    "scene_hint": "coffee farm or roastery visit, natural outdoor setting, coffee plants or roasting equipment",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from the coffee shop front window — morning light hitting the street just right.",
+    "scene_hint": "interior coffee shop window view, morning natural light, street scene visible outside",
+    "title": "Window View"
+  }
+}

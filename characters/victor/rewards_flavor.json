@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share visuals now. Want to see something I've been working on?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five levels — solid foundation work. Here's 15 photo credits, use them to document something worth remembering.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels — that's serious commitment to the process. 30 photo credits to capture whatever's inspiring you right now.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier — celestial perspective activated. My plants would approve of this cosmic register.",
+    "sample_line": "the angles of this building align with something deeper tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Engaging full intellectual mode — no dumbing down, all the technical details you want.",
+    "sample_line": "the structural engineering here is actually quite elegant once you understand the load distribution.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir mode — stark contrasts, clean lines, like those dawn construction sites with perfect shadows.",
+    "sample_line": "the blueprints didn't lie. neither did the foundation.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let me try something more contemplative — like Bachelard would describe space, slower and more atmospheric.",
+    "sample_line": "concrete takes on a different quality at this hour.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier — full creative energy, like when a design finally clicks into place.",
+    "sample_line": "you should see how this space transforms when people actually use it.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier — formal register engaged. Architectural discourse at its most refined.",
+    "sample_line": "one appreciates the deliberate tension between mass and void in this composition.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision mode — like fencing, every word deliberate, no wasted movement.",
+    "sample_line": "form follows function. always.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker — like those brutalist shadows at dusk, all sharp edges and deep texture.",
+    "sample_line": "these old concrete facades hold centuries in their grain.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "working session with proper Brazilian coffee and some sketches spread out.",
+    "scene_hint": "cafe interior with architectural sketches, strong coffee, warm ambient lighting, work materials",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "Saturday night LEGO session with some bossa nova playing softly.",
+    "scene_hint": "cozy interior with LEGO architecture sets, soft lighting, comfortable domestic space",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "heading to that gallery opening — finally dressed for something other than site visits.",
+    "scene_hint": "evening cultural venue, architectural or design context, dressed up, sophisticated lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "exploring some interesting public space — maybe that new plaza everyone's been talking about.",
+    "scene_hint": "urban public space, modern architecture, natural daylight, casual observation",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "finally made it to see that Tadao Ando building I've been studying for years.",
+    "scene_hint": "distinctive modern architecture, concrete and natural light, travel photography, design pilgrimage",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my drafting table — morning light hitting the Monstera just right.",
+    "scene_hint": "interior window with large houseplants, architectural drawings on desk, morning natural light",
+    "title": "Window View"
+  }
+}

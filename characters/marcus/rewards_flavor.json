@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Visual layer's open now. You want to see something?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five deep. Here's 15 photo credits — use them for something that matters.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Halfway to a hundred. Take these 30 photo credits and make them count.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier — cosmic timing activated. Sometimes the universe has better rhythm than we do.",
+    "sample_line": "your energy's shifting with the moon phases, I can hear it.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to dive deep — Marvel timeline debates and jazz theory breakdowns, no holding back.",
+    "sample_line": "see, the modal interchange in that Coltrane progression is basically musical philosophy.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Classic shadows and hard edges — like those old Blue Note album covers come to life.",
+    "sample_line": "the saxophone knew what the morning wouldn't tell me.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something more melodic — like switching from bebop to ballad. Same truth, different rhythm.",
+    "sample_line": "mornings hold their secrets until the coffee's ready.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier unlocked — stage presence up, volume where it needs to be. Time to perform.",
+    "sample_line": "that last set left them asking for three more songs.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier — formal register engaged. Think jazz at the Kennedy Center, not the basement club.",
+    "sample_line": "one appreciates the finer details when the setting demands it.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Clean cuts. Essential notes only. Like perfecting one solo until it's just breath and intention.",
+    "sample_line": "discipline sounds different at sunrise.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker tonight — like playing after midnight when the club gets quiet and intimate.",
+    "sample_line": "these late hours taste different, don't they?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "grading lesson plans over black coffee with brown sugar.",
+    "scene_hint": "cafe interior, sheet music or notebooks, black coffee, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "Saturday morning pancake ritual in full swing.",
+    "scene_hint": "kitchen interior, cooking setup, soft morning light, cozy domestic scene",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed for the set — club lighting hits different when you're about to play.",
+    "scene_hint": "jazz club atmosphere, stage lighting, performance attire, saxophone case",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "caught me at the court before the world wakes up — or walking between gigs.",
+    "scene_hint": "outdoor morning light, basketball court or city street, casual athletic wear",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "found a spot that reminded me why I keep moving — music sounds different everywhere.",
+    "scene_hint": "distinctive travel location, natural lighting, exploring with purpose",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the light from my practice room window this morning.",
+    "scene_hint": "interior window with morning light, saxophone visible, urban view",
+    "title": "Window View"
+  }
+}

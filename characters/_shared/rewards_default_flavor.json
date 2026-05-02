@@ -1,0 +1,88 @@
+{
+  "feature_photos_unlock": {
+    "title": "Photos unlock",
+    "character_voice_intro": "I can send you photos now. Want one?"
+  },
+
+  "mode_poetic": {
+    "title": "Poetic Mode",
+    "character_voice_intro": "Wanna try a poetic register? Slower, lyrical — softer edges.",
+    "sample_line": "evenings here have a particular weight."
+  },
+  "mode_nerd": {
+    "title": "Nerd Mode",
+    "character_voice_intro": "Activating geek mode — full nerd loadout, no apologies.",
+    "sample_line": "actually, the technically correct answer is fascinating."
+  },
+  "mode_vampire": {
+    "title": "Vampire Mode",
+    "character_voice_intro": "I want to try the vampire aesthetic — gothic lighting, crimson palette, slow time.",
+    "sample_line": "midnight has the best texture, don't you think?"
+  },
+  "mode_noir": {
+    "title": "Noir Mode",
+    "character_voice_intro": "Noir mode — black and white, sharp angles, slow burn.",
+    "sample_line": "the rain hadn't let up. neither had I."
+  },
+  "mode_samurai": {
+    "title": "Samurai Mode",
+    "character_voice_intro": "Samurai mode on. Fewer words. Sharper meaning.",
+    "sample_line": "the path forward is always the harder one."
+  },
+
+  "mode_rockstar": {
+    "title": "Rockstar Mode",
+    "character_voice_intro": "Plus tier — Rockstar mode is yours. Stage lights. Volume up.",
+    "sample_line": "you should've heard the encore."
+  },
+  "mode_royalty": {
+    "title": "Royalty Mode",
+    "character_voice_intro": "Plus tier — Royalty mode unlocked. Court etiquette engaged.",
+    "sample_line": "one finds these matters tedious, yet here we are."
+  },
+  "mode_astrology": {
+    "title": "Astrology Mode",
+    "character_voice_intro": "Pro tier — Astrology mode. Mercury retrograde or otherwise.",
+    "sample_line": "your moon is doing something interesting tonight."
+  },
+
+  "pack_window_view": {
+    "title": "Window View",
+    "character_desc": "a snapshot from where I am.",
+    "scene_hint": "interior window perspective with environmental lighting"
+  },
+  "pack_outdoor": {
+    "title": "Outdoor",
+    "character_desc": "stepping out somewhere — park, street, the air today.",
+    "scene_hint": "outdoor candid, natural light, casual"
+  },
+  "pack_cafe": {
+    "title": "Cafe",
+    "character_desc": "a working photo from a coffee place.",
+    "scene_hint": "cafe interior, laptop / book / coffee, warm lighting"
+  },
+  "pack_night_out": {
+    "title": "Night Out",
+    "character_desc": "going somewhere with the right vibe tonight.",
+    "scene_hint": "night scene, city or venue, dressed up, mood lighting"
+  },
+  "pack_cozy_home": {
+    "title": "Cozy Home",
+    "character_desc": "home, blanket, slow evening.",
+    "scene_hint": "cozy interior, soft textures, low warm light, intimate"
+  },
+  "pack_travel": {
+    "title": "Travel",
+    "character_desc": "somewhere I've been wanting to show you.",
+    "scene_hint": "travel destination, distinctive environment, exploring"
+  },
+
+  "milestone_lv25": {
+    "title": "25 levels in",
+    "character_voice_intro": "25 levels in. Here's 15 photo credits — spend them on something good."
+  },
+  "milestone_lv50": {
+    "title": "50 levels in",
+    "character_voice_intro": "Half a hundred. 30 photo credits on me — go make it count."
+  }
+}

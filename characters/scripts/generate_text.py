@@ -11,6 +11,7 @@ Subcommands:
   generate-level-hints  Generate per-path level hints for non-milestone levels 1-24
   generate-secrets      Generate 8 unlockable secrets per character using Claude API
   generate-v2           Generate V2 structured data (personality, dna, etc.) using Claude API
+  generate-rewards-flavor Generate per-character reward catalog flavor (mode/pack/milestone/feature)
 
 Usage:
     python scripts/generate_text.py validate
@@ -22,6 +23,9 @@ Usage:
     python scripts/generate_text.py generate-taste-profile --characters nadia aria
     python scripts/generate_text.py generate-secrets --characters all
     python scripts/generate_text.py generate-v2 --character ren
+    python scripts/generate_text.py generate-rewards-flavor --characters lena
+    python scripts/generate_text.py generate-rewards-flavor --characters all
+    python scripts/generate_text.py generate-rewards-flavor --characters lena --force
 
 Requirements:
     pip install anthropic   (for generate / generate-milestones / generate-v2 subcommands)
@@ -1508,6 +1512,228 @@ No markdown, no explanation — just the JSON array."""
 
 
 # =============================================================================
+# Reward Catalog Flavor
+# =============================================================================
+
+# Required fields per catalog row `type`. Mirrors scripts/validate_rewards_flavor.ts.
+REWARDS_REQUIRED_FIELDS = {
+    "mode_unlock":       ["title", "character_voice_intro", "sample_line"],
+    "photo_pack":        ["title", "character_desc", "scene_hint"],
+    "milestone_credits": ["title", "character_voice_intro"],
+    "feature_unlock":    ["title", "character_voice_intro"],
+}
+
+
+def _extract_personality_type(profile: dict, v2: dict) -> str:
+    """Pull personality_type from profile or derive from v2 communication_block.
+
+    Mirrors the derivation in generate_seed_sql.py so the prompt stays in sync
+    with what actually ships to the DB.
+    """
+    pt = profile.get("personality_type") or ""
+    if pt:
+        return pt
+    if v2:
+        comm = (v2.get("system_prompt_fragments") or {}).get("communication_block", "") or ""
+        import re
+        m = re.search(r'Personality type:\s*([\w\- ]+?)(?:\s*[—\-]|$)', comm)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
+def cmd_generate_rewards_flavor(args):
+    """Generate per-character rewards catalog flavor using Claude API.
+
+    Output: characters/<id>/rewards_flavor.json — one entry per catalog
+    flavor_key, with the per-type fields the validator expects. Missing fields
+    fall back to the shared default flavor rather than failing the whole run.
+    """
+    try:
+        import anthropic
+    except ImportError:
+        print("Error: anthropic package required. Install with: pip install anthropic")
+        sys.exit(1)
+
+    api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("Error: ANTHROPIC_API_KEY required.")
+        sys.exit(1)
+
+    catalog_path = SHARED_DIR / "rewards_catalog.json"
+    default_flavor_path = SHARED_DIR / "rewards_default_flavor.json"
+    if not catalog_path.exists():
+        print(f"Error: catalog not found at {catalog_path}")
+        sys.exit(1)
+    if not default_flavor_path.exists():
+        print(f"Error: default flavor not found at {default_flavor_path}")
+        sys.exit(1)
+
+    catalog = json.loads(catalog_path.read_text())
+    default_flavor = json.loads(default_flavor_path.read_text())
+
+    char_ids = _resolve_characters(args.characters)
+    client = anthropic.Anthropic(api_key=api_key)
+
+    for char_id in char_ids:
+        char_dir = CHARACTERS_DIR / char_id
+        profile_path = char_dir / "profile.json"
+        taste_path = char_dir / "taste_profile.json"
+        out_path = char_dir / "rewards_flavor.json"
+
+        if not profile_path.exists():
+            print(f"  Skipping {char_id}: no profile.json")
+            continue
+        if not taste_path.exists():
+            print(f"  Skipping {char_id}: no taste_profile.json (run generate-taste-profile first)")
+            continue
+        if out_path.exists() and not args.force:
+            print(f"  Skipping {char_id}: rewards_flavor.json already exists (use --force)")
+            continue
+
+        profile = json.loads(profile_path.read_text())
+        taste = json.loads(taste_path.read_text())
+        v2 = {}
+        v2_path = char_dir / "v2_data.json"
+        if v2_path.exists():
+            try:
+                v2 = json.loads(v2_path.read_text())
+            except json.JSONDecodeError:
+                v2 = {}
+
+        name = profile.get("name", char_id)
+        personality_type = _extract_personality_type(profile, v2)
+        bio_short = taste.get("bio_short", "")
+        interests = taste.get("interests", [])
+        favorites = taste.get("favorites", {})
+
+        # Build the per-row prompt blocks. Compact JSON for payload + default
+        # flavor — keeps token budget tight and the prompt scannable.
+        catalog_blocks = []
+        for row in catalog:
+            flavor_key = row["flavor_key"]
+            row_default = default_flavor.get(flavor_key, {})
+            block = (
+                f"flavor_key: {flavor_key}\n"
+                f"type: {row['type']}\n"
+                f"payload: {json.dumps(row.get('payload', {}), separators=(',', ':'))}\n"
+                f"default flavor (rewrite in {name}'s voice — keep meaning, change diction):\n"
+                f"{json.dumps(row_default, indent=2)}"
+            )
+            catalog_blocks.append(block)
+        catalog_text = "\n\n".join(catalog_blocks)
+
+        prompt = f"""You are writing flavor copy for a character in an AI chat product.
+Each catalog reward needs per-character flavor — copy that sounds
+like THIS character announcing/showing the reward.
+
+CHARACTER
+- name: {name}
+- bio: {bio_short}
+- personality: {personality_type or "(see interests + favorites)"}
+- interests: {json.dumps(interests, ensure_ascii=False)}
+- favorites: {json.dumps(favorites, ensure_ascii=False)}
+
+REWARDS (write flavor for every entry — write IN this character's voice):
+
+{catalog_text}
+
+SCHEMA per type — output exactly these fields per flavor_key:
+- mode_unlock:       {{"title": "...", "character_voice_intro": "...", "sample_line": "..."}}
+- photo_pack:        {{"title": "...", "character_desc": "...", "scene_hint": "..."}}
+- milestone_credits: {{"title": "...", "character_voice_intro": "..."}}
+- feature_unlock:    {{"title": "...", "character_voice_intro": "..."}}
+
+GUIDELINES:
+- character_voice_intro: 1-2 lines, in-character announcement of the reward. NOT a generic introduction. SHOULD reflect what THIS character would actually say given their personality and interests.
+- sample_line (mode_unlock only): one example of a line in that mode's voice, AS this character. So a Vampire-mode sample for a tech-y nerd character would still feel tech-y, just darker/older/more atmospheric.
+- character_desc (photo_pack only): one line — what THIS character would actually be doing/showing in this pack. Pull from their taste_profile (city, hobbies, comfort_drink, place).
+- scene_hint (photo_pack only): one short line in English, technical phrasing OK — visual hint for image generation. Concrete details (lighting, props, environment) help downstream photo-gen.
+- title (all types): keep the universal name from the default unless there's an obvious character-specific override (rare — usually just keep the default title).
+- Don't break the fourth wall ("you are an AI character"). Stay in voice.
+
+OUTPUT: a single valid JSON object, top-level keys = flavor_keys, no markdown fences, no commentary.
+Return ONLY the JSON."""
+
+        print(f"\n  Generating rewards flavor for {name}...")
+
+        try:
+            response = client.messages.create(
+                model="claude-sonnet-4-20250514",
+                max_tokens=8000,
+                messages=[{"role": "user", "content": prompt}],
+            )
+        except Exception as e:
+            print(f"    Error calling Claude: {e}")
+            continue
+
+        response_text = response.content[0].text
+
+        import re
+        data = None
+        try:
+            text = response_text.strip()
+            md_match = re.search(r'```(?:json)?\s*(\{.*\})\s*```', text, re.DOTALL)
+            if md_match:
+                text = md_match.group(1).strip()
+            data = json.loads(text)
+        except json.JSONDecodeError as e:
+            print(f"    Error parsing response: {e}")
+            dump = Path(f"/tmp/persona_rewards_flavor_{char_id}.txt")
+            dump.write_text(response_text)
+            print(f"    Response saved to {dump}")
+            continue
+
+        if not isinstance(data, dict):
+            print(f"    Error: response is not a JSON object (got {type(data).__name__})")
+            continue
+
+        # Per-row validation. Missing flavor_key → fall back to default whole.
+        # Missing field within a present flavor_key → fall back to default field.
+        repaired = {}
+        repair_notes = []
+        for row in catalog:
+            flavor_key = row["flavor_key"]
+            row_type = row["type"]
+            required = REWARDS_REQUIRED_FIELDS.get(row_type, [])
+            row_default = default_flavor.get(flavor_key, {})
+            entry = data.get(flavor_key)
+
+            if not isinstance(entry, dict):
+                repaired[flavor_key] = dict(row_default)
+                repair_notes.append(f"{flavor_key}: missing entry, used default")
+                continue
+
+            fixed = {}
+            for f in required:
+                val = entry.get(f)
+                if isinstance(val, str) and val.strip():
+                    fixed[f] = val.strip()
+                else:
+                    fallback = row_default.get(f, "")
+                    fixed[f] = fallback
+                    repair_notes.append(f"{flavor_key}.{f}: missing, used default")
+            # Preserve any extra fields the model added (not strictly required
+            # but harmless — validator only checks required fields).
+            for k, v in entry.items():
+                if k not in fixed and isinstance(v, str) and v.strip():
+                    fixed[k] = v.strip()
+            repaired[flavor_key] = fixed
+
+        # Pretty-print, sorted keys for stable diffs across reruns.
+        out_path.write_text(
+            json.dumps(repaired, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+        )
+        print(f"    Wrote {out_path.relative_to(PROJECT_ROOT)} ({len(repaired)} flavor entries)")
+        if repair_notes:
+            print(f"    Repaired {len(repair_notes)} field(s) from default flavor:")
+            for note in repair_notes[:10]:
+                print(f"      - {note}")
+            if len(repair_notes) > 10:
+                print(f"      ... and {len(repair_notes) - 10} more")
+
+
+# =============================================================================
 # Helpers
 # =============================================================================
 
@@ -1578,6 +1804,13 @@ def build_parser():
     sec.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
     sec.add_argument("--api-key", help="Anthropic API key")
 
+    # generate-rewards-flavor
+    rf = sub.add_parser("generate-rewards-flavor",
+                        help="Generate per-character reward catalog flavor (mode/pack/milestone/feature)")
+    rf.add_argument("--characters", nargs="+", default=["all"], help="Character IDs (or 'all')")
+    rf.add_argument("--api-key", help="Anthropic API key")
+    rf.add_argument("--force", action="store_true", help="Overwrite existing rewards_flavor.json")
+
     return p
 
 
@@ -1601,6 +1834,8 @@ def main():
         cmd_generate_level_hints(args)
     elif args.command == "generate-secrets":
         cmd_generate_secrets(args)
+    elif args.command == "generate-rewards-flavor":
+        cmd_generate_rewards_flavor(args)
 
 
 if __name__ == "__main__":

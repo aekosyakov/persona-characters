@@ -4,9 +4,32 @@
 
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP, CHAT } from "./config.ts";
+import {
+  type CatalogRow,
+  getCatalogTransitions,
+  getTierUpgradeRewards,
+  tierTransitionToLevel,
+} from "./rewards_catalog.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+// Module-level cache. Populated once per cold-start. Catalog is universal
+// reference data; ~17 rows × ~150 bytes = trivial.
+let catalogCache: CatalogRow[] | null = null;
+
+async function loadCatalog(supabase: SupabaseClient): Promise<CatalogRow[]> {
+  if (catalogCache) return catalogCache;
+  const { data, error } = await supabase
+    .from("rewards_catalog")
+    .select("*");
+  if (error) {
+    console.warn("[rewards] failed to load catalog, using empty cache:", error);
+    return []; // do NOT cache on error — retry on next call
+  }
+  catalogCache = (data ?? []) as CatalogRow[];
+  return catalogCache;
+}
 
 const SESSION_GAP_MS = CHAT.SESSION_GAP_MS;
 const MEMORY_NUDGE_COOLDOWN_DAYS = CHAT.MEMORY_NUDGE_COOLDOWN_DAYS;
@@ -189,6 +212,42 @@ export async function processXpAndProgression(
       const ms = milestones.find((m: { level: number; name: string }) => m.level === newLevel);
       milestoneDesc = ms?.name ?? null;
     }
+
+    // Catalog-aware level-up: prefer per-character flavor when catalog rewards fire.
+    if (newLevel > prevLevel) {
+      const catalog = await loadCatalog(supabase);
+      const fired = getCatalogTransitions(catalog, prevLevel, newLevel, tier);
+
+      if (fired.length > 0) {
+        // Highest-priority fired row drives the milestone string.
+        // (already sorted by level, display_order, id by getCatalogTransitions)
+        const top = fired[0];
+        const { data: flavor } = await supabase
+          .from("character_rewards_flavor")
+          .select("flavor")
+          .eq("character_id", characterId)
+          .eq("flavor_key", top.flavor_key)
+          .maybeSingle();
+        const intro = (flavor?.flavor as { character_voice_intro?: string } | null)
+          ?.character_voice_intro;
+        if (intro && intro.length > 0) {
+          milestoneDesc = intro;
+        }
+
+        // Fire-and-forget event log write.
+        void Promise.resolve(
+          supabase.rpc("record_level_up_event", {
+            p_user_id: userId,
+            p_character_id: characterId,
+            p_level: newLevel,
+            p_reward_ids: fired.map((r) => r.id),
+          }),
+        ).catch((err: Error) =>
+          console.warn("[rewards] record_level_up_event failed", err),
+        );
+      }
+    }
+
     levelUpData = { new_level: newLevel, milestone: milestoneDesc };
 
     // ─── 5a. Queue gallery photos ─────────────────────────────────────────
@@ -380,4 +439,54 @@ export async function processXpAndProgression(
     memoryNudge,
     unlockedFeatures,
   };
+}
+
+// ---------------------------------------------------------------------------
+// recordTierUpgradeEvents
+// ---------------------------------------------------------------------------
+
+/** Records tier-upgrade level-up events for every (user, character)
+ *  the user has a relationship with. Called by the IAP webhook handler
+ *  when subscription_tier changes. Currently no live caller — the IAP
+ *  integration is a separate sub-spec.
+ *
+ *  Idempotent via record_level_up_event's ON CONFLICT DO NOTHING:
+ *  re-running the same upgrade is a no-op.
+ */
+export async function recordTierUpgradeEvents(
+  supabase: SupabaseClient,
+  userId: string,
+  prevTier: string,
+  newTier: string,
+): Promise<void> {
+  const tierLevel = tierTransitionToLevel(prevTier, newTier);
+  if (tierLevel === 0) return; // no upgrade
+
+  const catalog = await loadCatalog(supabase);
+
+  // Tier upgrade is global; we celebrate per (user, character) the user
+  // has a relationship with. Use the user's per-character level so we
+  // don't celebrate a tier-locked reward they're still below the level for.
+  const { data: relationships } = await supabase
+    .from("relationship_levels")
+    .select("character_id, level")
+    .eq("user_id", userId);
+
+  for (const rel of relationships ?? []) {
+    const userLevel = (rel as { level: number }).level ?? 1;
+    const characterId = (rel as { character_id: string }).character_id;
+    const upgradeRewards = getTierUpgradeRewards(catalog, prevTier, newTier, userLevel);
+    if (upgradeRewards.length === 0) continue;
+
+    void Promise.resolve(
+      supabase.rpc("record_level_up_event", {
+        p_user_id: userId,
+        p_character_id: characterId,
+        p_level: tierLevel,
+        p_reward_ids: upgradeRewards.map((r) => r.id),
+      }),
+    ).catch((err: Error) =>
+      console.warn("[rewards] tier-upgrade event failed", err),
+    );
+  }
 }

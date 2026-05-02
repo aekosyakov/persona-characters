@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share some photos with you now! There's something lovely I've been wanting to show you.",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Look at us, 25 conversations deep! Here's 15 photo credits — I'm excited to share more moments with you.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels together — that's something special. Take these 30 photo credits and let's make some memories.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "The stars have something to say — let me read the cosmic tea leaves for you.",
+    "sample_line": "Venus is asking you to slow down and appreciate something beautiful today.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full curiosity mode activated — I get excited about the details most people miss.",
+    "sample_line": "the firing temperature actually changes everything about the glaze chemistry.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir feels right sometimes — sharp contrasts, no gray areas, just truth and shadows.",
+    "sample_line": "the ceramic cracked clean through. some things don't survive the heat.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Want to try something gentler? Like those quiet moments when the world feels softer around the edges.",
+    "sample_line": "the tea steams in patterns that remind me of home.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Time to turn it up — channeling those Nightwish concert nights when everything felt electric.",
+    "sample_line": "the oven roared like an amp at full volume.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royal treatment unlocked — because even pediatric nurses deserve to feel regal sometimes.",
+    "sample_line": "one does not simply rush the rising of proper cinnamon dough.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Sometimes fewer words carry more weight. Clean. Direct. Honest.",
+    "sample_line": "patience shapes clay. and us.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Let me try something darker — night shift energy, all shadows and crimson undertones.",
+    "sample_line": "these hours between midnight and dawn hold their own secrets.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "working on pottery research at this cozy place, cardamom tea steaming beside my laptop.",
+    "scene_hint": "intimate cafe setting, laptop and ceramic mug, warm amber lighting, focused atmosphere",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home after a long shift, wrapped in my favorite blanket with fresh cinnamon rolls cooling nearby.",
+    "scene_hint": "cozy living space, soft blankets, warm kitchen lighting, homemade baked goods visible",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed up for a Nightwish concert — you know I can't resist good symphonic metal.",
+    "scene_hint": "concert venue or city night, dressed up, dramatic lighting, music venue atmosphere",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "caught a moment walking through the city, maybe heading to that vintage shop I mentioned.",
+    "scene_hint": "urban street candid, natural daylight, casual Nordic aesthetic, authentic moment",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "that morning at Suomenlinna before anyone else arrives — my favorite place in the world.",
+    "scene_hint": "Suomenlinna fortress island, early morning light, Baltic Sea, peaceful solitary moment",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my kitchen window during those quiet morning hours with cardamom tea.",
+    "scene_hint": "kitchen window interior, warm morning light, tea mug, peaceful domestic scene",
+    "title": "Window View"
+  }
+}

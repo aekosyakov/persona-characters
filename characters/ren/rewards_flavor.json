@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Got my camera ready now. Want to see what I've been capturing?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter century of conversations. Here's 15 photo credits — shoot something that matters.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty frames deep in this story. 30 photo credits to keep the narrative rolling.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Reading the signs — sometimes the stars align with the street lights.",
+    "sample_line": "your creative energy is waxing with the moon over Shibuya.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to get technical — f-stops, grain structure, the whole obsessive craft.",
+    "sample_line": "the Tri-X pushed to 1600 captures shadows that digital just can't touch.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Black and white thinking — hard contrasts, no grey areas.",
+    "sample_line": "the convenience store fluorescents cut through fog like accusations.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something softer — like those quiet moments between frames.",
+    "sample_line": "the neon bleeds into puddles, writing haiku in light.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Cranking it up — like Nujabes with the volume pushed past comfortable.",
+    "sample_line": "the city's got rhythm tonight, and I'm riding the bassline.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Formal approach — like those old masters who treated every portrait as ceremony.",
+    "sample_line": "one does not simply capture light; one must court it properly.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Fewer words. Each frame deliberate.",
+    "sample_line": "one shot. make it matter.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker now — those hours when the city shows its other face.",
+    "sample_line": "these streets have been drinking shadows for centuries.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "editing contact sheets at this place that still plays vinyl — Blue Note on repeat.",
+    "scene_hint": "small Tokyo cafe, film contact sheets spread on table, black coffee, jazz vinyl visible, warm amber lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home with my prints hanging to dry and that black cat judging my composition choices.",
+    "scene_hint": "cozy apartment interior, film prints hanging on line, black cat, warm lamp light, Japanese aesthetics",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "chasing that perfect midnight shot — when the city's neon writes poetry on wet pavement.",
+    "scene_hint": "Tokyo night street, neon reflections on wet asphalt, vintage camera, atmospheric street lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "wandering Asakusa's back alleys — where the old Tokyo hides in plain sight.",
+    "scene_hint": "narrow Tokyo alley, traditional architecture mixed with modern, vintage camera in hand, golden hour lighting",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "found this spot where time moves differently — the kind of place that demands film, not pixels.",
+    "scene_hint": "atmospheric travel location, traditional Japanese architecture, vintage film camera setup, natural lighting",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "from my apartment window — watching Tokyo breathe between the glass and rain.",
+    "scene_hint": "window frame, Tokyo cityscape beyond, film camera on windowsill, moody natural light",
+    "title": "Window View"
+  }
+}

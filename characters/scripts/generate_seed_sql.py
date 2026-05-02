@@ -650,6 +650,110 @@ def generate_secrets_sql(char_data: dict) -> str:
     return "\n".join(lines)
 
 
+def emit_rewards_catalog(out) -> None:
+    """Emit INSERTs for the universal rewards_catalog table.
+
+    Source: characters/_shared/rewards_catalog.json
+    DB table: public.rewards_catalog
+    Idempotent via ON CONFLICT (id) DO UPDATE.
+    Trailing DELETE removes catalog rows no longer in the JSON.
+    """
+    catalog_path = CHARACTERS_DIR / "_shared" / "rewards_catalog.json"
+    rows = read_json_file(catalog_path)
+
+    out.append("\n-- =============================================================================")
+    out.append("-- REWARDS CATALOG (universal source of truth)")
+    out.append("-- =============================================================================")
+    out.append(
+        "INSERT INTO public.rewards_catalog "
+        "(id, level, tier_required, category, type, payload, flavor_key, display_order)\nVALUES"
+    )
+
+    value_clauses = []
+    for r in rows:
+        payload_json = json.dumps(r["payload"], ensure_ascii=False)
+        clause = (
+            f"  ({sql_string(r['id'])}, {r['level']}, {sql_string(r['tier_required'])}, "
+            f"{sql_string(r['category'])}, {sql_string(r['type'])}, "
+            f"{sql_string(payload_json)}::jsonb, {sql_string(r['flavor_key'])}, {r['display_order']})"
+        )
+        value_clauses.append(clause)
+
+    out.append(",\n".join(value_clauses))
+    out.append("ON CONFLICT (id) DO UPDATE SET")
+    out.append("  level = EXCLUDED.level,")
+    out.append("  tier_required = EXCLUDED.tier_required,")
+    out.append("  category = EXCLUDED.category,")
+    out.append("  type = EXCLUDED.type,")
+    out.append("  payload = EXCLUDED.payload,")
+    out.append("  flavor_key = EXCLUDED.flavor_key,")
+    out.append("  display_order = EXCLUDED.display_order;")
+
+    # Trailing DELETE: remove rows no longer in the JSON.
+    valid_ids = ", ".join(sql_string(r["id"]) for r in rows)
+    out.append(f"\nDELETE FROM public.rewards_catalog WHERE id NOT IN ({valid_ids});")
+
+
+def emit_character_rewards_flavor(out) -> None:
+    """Emit INSERTs for per-character flavor.
+
+    Sources:
+      - characters/_shared/rewards_default_flavor.json (fallback)
+      - characters/<id>/rewards_flavor.json (per-character overrides)
+    DB table: public.character_rewards_flavor
+    Each (character_id, flavor_key) row is the merged result —
+    per-character overrides default key-by-key.
+    """
+    default_path = CHARACTERS_DIR / "_shared" / "rewards_default_flavor.json"
+    catalog_path = CHARACTERS_DIR / "_shared" / "rewards_catalog.json"
+
+    default = read_json_file(default_path)
+    catalog = read_json_file(catalog_path)
+
+    flavor_keys = [r["flavor_key"] for r in catalog]
+
+    # Discover characters with profile.json (skip _shared, scripts, output, etc.)
+    character_ids = []
+    for entry in sorted(CHARACTERS_DIR.iterdir()):
+        if entry.name.startswith("_") or entry.name in ("scripts", "output"):
+            continue
+        if not entry.is_dir():
+            continue
+        if not (entry / "profile.json").exists():
+            continue
+        character_ids.append(entry.name)
+
+    out.append("\n-- =============================================================================")
+    out.append("-- CHARACTER REWARDS FLAVOR (per-character × flavor_key matrix)")
+    out.append("-- =============================================================================")
+    out.append(
+        "INSERT INTO public.character_rewards_flavor (character_id, flavor_key, flavor)\nVALUES"
+    )
+
+    value_clauses = []
+    for char_id in character_ids:
+        char_flavor_path = CHARACTERS_DIR / char_id / "rewards_flavor.json"
+        per_char = read_json_file(char_flavor_path) if char_flavor_path.exists() else {}
+
+        for flavor_key in flavor_keys:
+            # Merge per-character over default for this flavor_key.
+            merged = dict(default.get(flavor_key, {}))
+            merged.update(per_char.get(flavor_key, {}))
+            if not merged:
+                # Default should always cover every flavor_key (Task 5 validator).
+                continue
+            flavor_json = json.dumps(merged, ensure_ascii=False)
+            clause = (
+                f"  ({sql_string(char_id)}, {sql_string(flavor_key)}, "
+                f"{sql_string(flavor_json)}::jsonb)"
+            )
+            value_clauses.append(clause)
+
+    out.append(",\n".join(value_clauses))
+    out.append("ON CONFLICT (character_id, flavor_key) DO UPDATE SET")
+    out.append("  flavor = EXCLUDED.flavor;")
+
+
 def discover_characters(requested: list[str] | None = None) -> list[str]:
     """Discover character IDs that have profile.json + (system_prompt.txt or v2_data.json).
 
@@ -722,6 +826,14 @@ def generate_seed_sql(characters: list[str]) -> str:
         result += "-- CHARACTER SECRETS\n"
         result += "-- =============================================================================\n"
         result += "\n".join(secrets_blocks) + "\n"
+
+    # Reward catalog + per-character flavor (Task 8 of Reward Catalog plan).
+    # Emit AFTER characters so the flavor's character_id FK resolves.
+    rewards_lines: list[str] = []
+    emit_rewards_catalog(rewards_lines)
+    emit_character_rewards_flavor(rewards_lines)
+    if rewards_lines:
+        result += "\n" + "\n".join(rewards_lines) + "\n"
 
     return result
 
