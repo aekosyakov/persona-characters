@@ -754,6 +754,64 @@ def emit_character_rewards_flavor(out) -> None:
     out.append("  flavor = EXCLUDED.flavor;")
 
 
+def emit_character_photo_chip_flavor(out) -> None:
+    """Emit INSERTs for per-character photo chip flavor.
+
+    Source: characters/<id>/photo_chip_flavor.json
+    DB table: public.character_photo_chip_flavor (migration 00150).
+    UGC characters typically lack the file — skipped silently.
+    Idempotent via ON CONFLICT (character_id, chip_id) DO UPDATE.
+    """
+    # Discover characters with profile.json (same filter as emit_character_rewards_flavor).
+    character_ids = []
+    for entry in sorted(CHARACTERS_DIR.iterdir()):
+        if entry.name.startswith("_") or entry.name in ("scripts", "output"):
+            continue
+        if not entry.is_dir():
+            continue
+        if not (entry / "profile.json").exists():
+            continue
+        character_ids.append(entry.name)
+
+    value_clauses = []
+    for char_id in character_ids:
+        flavor_path = CHARACTERS_DIR / char_id / "photo_chip_flavor.json"
+        if not flavor_path.exists():
+            continue  # UGC chars and chars not yet generated
+        flavor = read_json_file(flavor_path)
+        for chip_id, chip_data in flavor.items():
+            label = chip_data.get("label", "")
+            user_message = chip_data.get("user_message")
+            scene_hints = chip_data.get("scene_hints") or []
+
+            # scene_hints is a Postgres text[] — build an array literal.
+            hints_sql = "ARRAY[" + ", ".join(sql_string(h) for h in scene_hints) + "]::text[]"
+            user_message_sql = sql_string(user_message) if user_message else "NULL"
+
+            clause = (
+                f"  ({sql_string(char_id)}, {sql_string(chip_id)}, "
+                f"{sql_string(label)}, {user_message_sql}, {hints_sql})"
+            )
+            value_clauses.append(clause)
+
+    if not value_clauses:
+        out.append("\n-- (no character_photo_chip_flavor rows; skipping seed)")
+        return
+
+    out.append("\n-- =============================================================================")
+    out.append("-- CHARACTER PHOTO CHIP FLAVOR (per-character × chip_id matrix, sub-spec D)")
+    out.append("-- =============================================================================")
+    out.append(
+        "INSERT INTO public.character_photo_chip_flavor "
+        "(character_id, chip_id, label, user_message, scene_hints)\nVALUES"
+    )
+    out.append(",\n".join(value_clauses))
+    out.append("ON CONFLICT (character_id, chip_id) DO UPDATE SET")
+    out.append("  label = EXCLUDED.label,")
+    out.append("  user_message = EXCLUDED.user_message,")
+    out.append("  scene_hints = EXCLUDED.scene_hints;")
+
+
 def discover_characters(requested: list[str] | None = None) -> list[str]:
     """Discover character IDs that have profile.json + (system_prompt.txt or v2_data.json).
 
@@ -832,6 +890,7 @@ def generate_seed_sql(characters: list[str]) -> str:
     rewards_lines: list[str] = []
     emit_rewards_catalog(rewards_lines)
     emit_character_rewards_flavor(rewards_lines)
+    emit_character_photo_chip_flavor(rewards_lines)
     if rewards_lines:
         result += "\n" + "\n".join(rewards_lines) + "\n"
 

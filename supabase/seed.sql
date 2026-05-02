@@ -40418,7 +40418,7 @@ ON CONFLICT (id) DO UPDATE SET
   flavor_key = EXCLUDED.flavor_key,
   display_order = EXCLUDED.display_order;
 
-DELETE FROM public.rewards_catalog WHERE id NOT IN ('feature_photos_unlock', 'mode_poetic', 'mode_nerd', 'mode_vampire', 'mode_noir', 'mode_samurai', 'mode_rockstar', 'mode_royalty', 'mode_astrology', 'mode_gen_z', 'mode_anime', 'pack_window_view', 'pack_outdoor', 'pack_cafe', 'pack_night_out', 'pack_cozy_home', 'pack_travel', 'milestone_lv25', 'milestone_lv50');
+DELETE FROM public.rewards_catalog WHERE id NOT IN ('feature_photos_unlock', 'mode_poetic', 'mode_nerd', 'mode_vampire', 'mode_noir', 'mode_samurai', 'mode_rockstar', 'mode_royalty', 'mode_astrology', 'mode_gen_z', 'mode_anime', 'pack_base', 'pack_night', 'pack_weather', 'pack_style', 'pack_cozy', 'pack_date', 'pack_vibe', 'pack_real', 'pack_active', 'pack_daily_life', 'pack_party', 'pack_cinematic', 'milestone_lv25', 'milestone_lv50');
 
 -- =============================================================================
 -- CHARACTER REWARDS FLAVOR (per-character × flavor_key matrix)
