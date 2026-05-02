@@ -322,7 +322,6 @@ interface PreparedChat {
   newMessageCount: number;
   relationship: { level: number; xp: number; mode: string; last_interaction_at: string | null } | null;
   milestones: Array<{ level: number; name: string; hint?: string; behavior?: string }>;
-  featureLevels: Array<{ feature: string; unlock_level: number }>;
   preferredMusicService: string;
   content: string;
   imageUrl?: string;
@@ -436,10 +435,6 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // --- Claim message slot (free = lifetime total, paid = daily) ---
   await claimMessageSlot(supabase, req.userId, tier, dailyLimit, _pLog);
 
-  // --- Load feature unlock levels ---
-  const { data: featureLevels } = await supabase
-    .from("feature_unlock_levels")
-    .select("feature, unlock_level");
   // --- Find or create conversation ---
   if (!conversationId && characterId) {
     // Look for an existing conversation first (e.g. Telegram messages
@@ -1099,7 +1094,6 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     newMessageCount,
     relationship,
     milestones,
-    featureLevels: featureLevels ?? [],
     preferredMusicService,
     content: finalContent,
     imageUrl: req.imageUrl,
@@ -1173,16 +1167,12 @@ async function postProcess(
     newMessageCount,
     relationship,
     milestones,
-    featureLevels,
     preferredMusicService,
     content,
     imageUrl,
     trigger,
     platform,
   } = prepared;
-
-  const _levelFor = (f: string) =>
-    featureLevels?.find((r) => r.feature === f)?.unlock_level ?? 999;
 
   // --- Resolve track tags ---
   await _dbLog("postProcess", "track_tags");
@@ -1489,7 +1479,6 @@ async function postProcess(
     trigger,
     relationship,
     milestones,
-    featureLevels,
   }, _dbLog);
 
   const {
