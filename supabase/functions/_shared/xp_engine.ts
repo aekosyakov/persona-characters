@@ -58,7 +58,6 @@ export interface XpContext {
   trigger?: string;
   relationship: { level: number; xp: number; mode: string; last_interaction_at: string | null } | null;
   milestones: Array<{ level: number; name: string; hint?: string; behavior?: string }>;
-  featureLevels: Array<{ feature: string; unlock_level: number }>;
 }
 
 export interface XpResult {
@@ -119,7 +118,6 @@ export async function processXpAndProgression(
     trigger,
     relationship,
     milestones,
-    featureLevels,
   } = ctx;
 
   const now = new Date();
@@ -444,11 +442,12 @@ export async function processXpAndProgression(
     }
   }
 
-  // ─── 10. Detect feature unlocks ───────────────────────────────────────────
-  const unlockedFeatures =
-    featureLevels
-      ?.filter((f) => newLevel >= f.unlock_level && prevLevel < f.unlock_level)
-      .map((f) => f.feature) ?? [];
+  // ─── 10. Legacy feature-unlock SSE field ──────────────────────────────────
+  // The catalog → user_level_up_events stream (see step 9 above) is the new
+  // source for client-side unlock celebrations. The legacy SSE field
+  // `unlocked_features` is kept on XpResult for client-schema compatibility
+  // but is always empty after sub-spec C dropped feature_unlock_levels.
+  const unlockedFeatures: string[] = [];
 
   // ─── 11. Update last_active_at (fire-and-forget) ──────────────────────────
   Promise.resolve(
