@@ -1521,7 +1521,7 @@ No markdown, no explanation — just the JSON array."""
 
 # Required fields per catalog row `type`. Mirrors scripts/validate_rewards_flavor.ts.
 REWARDS_REQUIRED_FIELDS = {
-    "mode_unlock":       ["title", "character_voice_intro", "sample_line"],
+    "mode_unlock":       ["title", "character_voice_intro", "sample_line", "mode_photo_addon"],
     "photo_pack":        ["title", "character_desc", "scene_hint"],
     "milestone_credits": ["title", "character_voice_intro"],
     "feature_unlock":    ["title", "character_voice_intro"],
@@ -1643,7 +1643,7 @@ REWARDS (write flavor for every entry — write IN this character's voice):
 {catalog_text}
 
 SCHEMA per type — output exactly these fields per flavor_key:
-- mode_unlock:       {{"title": "...", "character_voice_intro": "...", "sample_line": "..."}}
+- mode_unlock:       {{"title": "...", "character_voice_intro": "...", "sample_line": "...", "mode_photo_addon": "..."}}
 - photo_pack:        {{"title": "...", "character_desc": "...", "scene_hint": "..."}}
 - milestone_credits: {{"title": "...", "character_voice_intro": "..."}}
 - feature_unlock:    {{"title": "...", "character_voice_intro": "..."}}
@@ -1651,6 +1651,7 @@ SCHEMA per type — output exactly these fields per flavor_key:
 GUIDELINES:
 - character_voice_intro: 1-2 lines, in-character announcement of the reward. NOT a generic introduction. SHOULD reflect what THIS character would actually say given their personality and interests.
 - sample_line (mode_unlock only): one example of a line in that mode's voice, AS this character. So a Vampire-mode sample for a tech-y nerd character would still feel tech-y, just darker/older/more atmospheric.
+- mode_photo_addon (mode_unlock only): a SHORT (60-100 chars) ENGLISH string that nudges the photo gen prompt toward THIS character's take on the mode. Should NOT contradict or repeat the universal mode visual_patch — instead anchor in the character's location / profession / lifestyle. Examples: Lena (Berlin coder) + Vampire mode = "Berlin gothic, kreuzberg industrial, late night architecture". Maya (Monterey diver) + Vampire = "ocean noir, fog over Monterey bay, abalone-shell pendant".
 - character_desc (photo_pack only): one line — what THIS character would actually be doing/showing in this pack. Pull from their taste_profile (city, hobbies, comfort_drink, place).
 - scene_hint (photo_pack only): one short line in English, technical phrasing OK — visual hint for image generation. Concrete details (lighting, props, environment) help downstream photo-gen.
 - title (all types): keep the universal name from the default unless there's an obvious character-specific override (rare — usually just keep the default title).
