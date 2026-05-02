@@ -223,7 +223,7 @@ Deno.serve(async (req: Request) => {
       if (!charId) continue;
 
       const userName = user.display_name?.split("@")[0] ?? "user";
-      const tier = user.subscription_tier ?? "free";
+      const tier = normalizeTier(user.subscription_tier);
       const tierBadge = tier === "free" ? "🆓" : tier === "plus" ? "⭐" : "💎";
 
       // Today's proactive messages for this user

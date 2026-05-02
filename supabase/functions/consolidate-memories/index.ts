@@ -11,6 +11,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP, CHAT } from "../_shared/config.ts";
+import { normalizeTier } from "../_shared/normalize_tier.ts";
 import { pickIdsToArchive, toEvictionCandidate } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -151,7 +152,7 @@ Deno.serve(async (req: Request) => {
           .eq("id", pair.user_id)
           .single();
 
-        const tier = profile?.subscription_tier ?? "free";
+        const tier = normalizeTier(profile?.subscription_tier);
         const maxMemories = MEMORY_CAP[tier] ?? MEMORY_CAP.free;
 
         // Re-count after merges and ephemeral cleanup

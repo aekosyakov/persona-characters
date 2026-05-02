@@ -37,6 +37,7 @@ import {
   pickInterestRelationship,
 } from "../_shared/creation_taxonomy.ts";
 import { UGC_LIMITS } from "../_shared/config.ts";
+import { normalizeTier } from "../_shared/normalize_tier.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -819,7 +820,7 @@ async function handleV3Create(
     .eq("id", user.id)
     .maybeSingle();
 
-  const tier = profileRow?.subscription_tier || "free";
+  const tier = normalizeTier(profileRow?.subscription_tier);
   const limit = UGC_LIMITS[tier] ?? UGC_LIMITS.free;
 
   const { data: countResult } = await supabase.rpc("count_user_ugc_characters", {
@@ -1648,7 +1649,7 @@ async function handleLegacyCreate(
     .eq("id", user.id)
     .maybeSingle();
 
-  const tier = profileRow?.subscription_tier || "free";
+  const tier = normalizeTier(profileRow?.subscription_tier);
   const limit = UGC_LIMITS[tier] ?? UGC_LIMITS.free;
 
   const { data: countResult } = await supabase.rpc("count_user_ugc_characters", {

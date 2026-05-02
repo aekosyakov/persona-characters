@@ -3,6 +3,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP } from "../_shared/config.ts";
+import { normalizeTier } from "../_shared/normalize_tier.ts";
 import { pickIdsToArchive, toEvictionCandidate } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -125,7 +126,7 @@ Deno.serve(async (req: Request) => {
       .eq("id", user_id)
       .single();
 
-    const tier = profile?.subscription_tier ?? "free";
+    const tier = normalizeTier(profile?.subscription_tier);
     // After Memory v1 Task A, MEMORY_CAP is uniform 50 across tiers — but read
     // from the constant so future per-tier overrides flow through automatically.
     const maxMemories = MEMORY_CAP[tier] ?? MEMORY_CAP.free;

@@ -11,6 +11,7 @@ import {
   waitForPhotoRow,
 } from "../_shared/chat_core.ts";
 import { MEMORY_CAP, MESSENGER } from "../_shared/config.ts";
+import { normalizeTier } from "../_shared/normalize_tier.ts";
 import {
   sendTelegramMessage,
   sendTelegramPhoto,
@@ -1049,7 +1050,7 @@ async function showStatus(
     .eq("id", userId)
     .single();
 
-  const tier = profile?.subscription_tier ?? "free";
+  const tier = normalizeTier(profile?.subscription_tier);
   const charName = char?.name ?? characterId;
   const level = rel?.level ?? 1;
   const xp = rel?.xp ?? 0;

@@ -86,6 +86,7 @@ import { buildSystemPrompt } from "./system_prompt_builder.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
 import { handleBatching } from "./batch_combiner.ts";
 import { resolveImageQuota, claimMessageSlot } from "./quota_service.ts";
+import { normalizeTier } from "./normalize_tier.ts";
 import { processXpAndProgression } from "./xp_engine.ts";
 import {
   MESSAGE_LIMITS as _MSG_LIMITS,
@@ -375,7 +376,7 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
 
   await _pLog("profile_loaded", { tier: profile?.subscription_tier, err: profileErr?.message });
 
-  const tier = profile?.subscription_tier ?? "free";
+  const tier = normalizeTier(profile?.subscription_tier);
   const displayName = profile?.display_name ?? null;
   const userCity = profile?.city as string | null;
   const cityAsked = (profile?.city_asked as boolean) ?? false;
