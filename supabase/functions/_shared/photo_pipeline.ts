@@ -4,10 +4,12 @@
 
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
-import { findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
+import { canUsePhotoSubcategory, findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
 import { extractPhotoIntent, extractCaptionAfterFlag, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
 import { photoTypeToCategory, type PhotoTypeValue } from "./chat_reply_schema.ts";
+import { composeModeVisualPatch } from "./mode_metadata.ts";
+import { normalizeTier } from "./normalize_tier.ts";
 
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY were used by the legacy fetch-
 // to-generate-photo path; the inline waitUntil refactor uses the supplied
@@ -357,6 +359,194 @@ export async function processPhotoTags(
   }
 
   await log(`tag found: ${!!photoTag}, type: ${photoTag?.type ?? 'none'}, quotaRemaining: ${imageQuotaRemaining}, tier: ${tier}, char: ${characterId}`);
+
+  // ─── Sub-spec D: server-side validation gate ──────────────────────────
+  // canUsePhotoSubcategory rejects chips above the user's level, hidden on
+  // mobile, missing canon (pet/city), missing required integration, or
+  // missing tier. On rejection: skip photo gen silently — chat reply
+  // continues without the photo (no 403 to client). Reason logged to
+  // debug_log for observability.
+  //
+  // Skip validation entirely if neither DB lookup succeeded — that
+  // signals no-supabase (tests) and we don't want to punish users for
+  // infra failures. In production both lookups normally succeed; if both
+  // throw, the broader chat reply is also broken.
+  if (photoTag) {
+    const subId = (photoTag as PhotoTag & { subcategory?: string }).subcategory ?? null;
+    if (subId) {
+      let canonObj: Record<string, unknown> = {};
+      let cityKnown = false;
+      let userLevel = 1;
+      let canonOk = false;
+      let levelOk = false;
+
+      try {
+        const { data: charRow } = await supabase
+          .from("characters")
+          .select("canon")
+          .eq("id", characterId)
+          .maybeSingle();
+        canonObj = (charRow?.canon as Record<string, unknown> | null) ?? {};
+        cityKnown = typeof (canonObj as { current_city?: unknown }).current_city === "string"
+          && ((canonObj as { current_city?: string }).current_city ?? "").length > 0;
+        canonOk = true;
+      } catch { /* test path or transient DB error */ }
+
+      try {
+        const { data: relRow } = await supabase
+          .from("relationships")
+          .select("level")
+          .eq("user_id", userId)
+          .eq("character_id", characterId)
+          .maybeSingle();
+        userLevel = (relRow as { level?: number } | null)?.level ?? 1;
+        levelOk = true;
+      } catch { /* test path */ }
+
+      // Only enforce validation if we have at least one real signal from
+      // the DB. No-supabase test path → skip validation entirely.
+      if (canonOk || levelOk) {
+        // Connected integrations — current chip catalog has no
+        // requires.integration entries, so an empty list is acceptable
+        // for V1. When chips with integration gates ship, load this from
+        // the user_integrations table.
+        const connectedIntegrations: string[] = [];
+
+        const validation = canUsePhotoSubcategory({
+          subcategoryId: subId,
+          userLevel,
+          subscriptionTier: normalizeTier(tier),
+          // platform === "app" by the time we get here (early return
+          // above catches everything else). Treat as mobile for
+          // visibility checks.
+          platform: "ios",
+          characterCanon: canonObj as { pet?: { name: string } | null },
+          cityKnown,
+          connectedIntegrations,
+        });
+
+        if (!validation.ok) {
+          try {
+            await supabase.from("debug_log").insert({
+              tag: "photo_validation_rejected",
+              message: `chip=${subId} reason=${validation.reason}`,
+              data: {
+                subcategoryId: subId,
+                reason: validation.reason,
+                userLevel,
+                tier: normalizeTier(tier),
+                characterId,
+                userId,
+              },
+            });
+          } catch { /* non-critical */ }
+          await log(`validation_rejected: chip=${subId} reason=${validation.reason}`);
+          // Strip the tag from the visible bubble so users don't see
+          // leftover [PHOTO:type] markers, then return without firing
+          // photo gen.
+          fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
+          return {
+            cleanedMessage: fullAssistantMessage,
+            imageGenerating: false,
+            pendingMessageId: null,
+            pendingGenerationId: null,
+            imageQuotaRemaining,
+            suggestions: [],
+          };
+        }
+      }
+    }
+  }
+
+  // ─── Sub-spec D: per-character chip flavor (curated chars only) ───────
+  // When character_photo_chip_flavor has rows for (character_id, chip_id),
+  // pick a random scene_hint variant from the character-specific pool and
+  // APPEND it to the description (alongside Claude's subject + city +
+  // outfit enrichment that already happened above). Universal chip
+  // scene_hints are currently empty strings, so this is the first concrete
+  // scene flavor injected — but we still preserve user/identity context.
+  // The table doesn't exist until Task 8 lands; the .maybeSingle() may
+  // throw, so wrap in try/catch and fall through.
+  if (photoTag) {
+    const subId = (photoTag as PhotoTag & { subcategory?: string }).subcategory ?? null;
+    if (subId) {
+      try {
+        const { data } = await supabase
+          .from("character_photo_chip_flavor")
+          .select("scene_hints")
+          .eq("character_id", characterId)
+          .eq("chip_id", subId)
+          .maybeSingle();
+        const hints = (data as { scene_hints?: unknown } | null)?.scene_hints;
+        if (Array.isArray(hints) && hints.length > 0) {
+          const pick = hints[Math.floor(Math.random() * hints.length)];
+          if (typeof pick === "string" && pick.length > 0) {
+            photoTag = {
+              ...photoTag,
+              description: `${photoTag.description}, ${pick}`,
+            };
+          }
+        }
+      } catch { /* table missing pre-Task-8 or supabase not wired in tests */ }
+    }
+  }
+
+  // ─── Sub-spec D: mode visual patch + per-character mode_photo_addon ───
+  // Looks up the user's active roleplay_id (mode) for this character; if
+  // present, appends the universal mode visual patch + any character-
+  // specific addon to the image-gen prompt. Both lookups wrapped in
+  // try/catch so test-path (no supabase) and pre-flavor-rollout don't
+  // break the pipeline.
+  if (photoTag) {
+    let modePatch = "";
+    let modeAddon = "";
+    try {
+      const { data: userStyle } = await supabase
+        .from("user_character_styles")
+        .select("roleplay_id")
+        .eq("user_id", userId)
+        .eq("character_id", characterId)
+        .maybeSingle();
+
+      const roleplayId = (userStyle as { roleplay_id?: string } | null)?.roleplay_id ?? null;
+      if (roleplayId) {
+        let activeModeSlug: string | null = null;
+        try {
+          const { data: styleRow } = await supabase
+            .from("communication_styles")
+            .select("slug")
+            .eq("id", roleplayId)
+            .maybeSingle();
+          activeModeSlug = (styleRow as { slug?: string } | null)?.slug ?? null;
+        } catch { /* fall through */ }
+
+        if (activeModeSlug) {
+          modePatch = composeModeVisualPatch(activeModeSlug);
+
+          try {
+            const { data: modeFlavor } = await supabase
+              .from("character_rewards_flavor")
+              .select("flavor")
+              .eq("character_id", characterId)
+              .eq("flavor_key", `mode_${activeModeSlug}`)
+              .maybeSingle();
+            const addon = (modeFlavor as { flavor?: { mode_photo_addon?: string } } | null)
+              ?.flavor?.mode_photo_addon;
+            if (typeof addon === "string" && addon.length > 0) {
+              modeAddon = `\nMODE PERSONAL: ${addon}.`;
+            }
+          } catch { /* table may not exist yet */ }
+        }
+      }
+    } catch { /* user_character_styles missing or supabase unwired */ }
+
+    if (modePatch.length > 0 || modeAddon.length > 0) {
+      photoTag = {
+        ...photoTag,
+        description: photoTag.description + modePatch + modeAddon,
+      };
+    }
+  }
 
   if (photoTag) {
     // Strip the tag/marker from the displayed text
