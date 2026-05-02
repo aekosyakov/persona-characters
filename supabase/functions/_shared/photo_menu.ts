@@ -415,7 +415,7 @@ const OUTFIT_SCENES: Record<string, string[]> = {
     "full body, capsule-wardrobe look, clean lines, architectural setting",
     "full body, pared-down outfit, no accessories, letting fabric speak",
   ],
-  outfit_office: [
+  outfit_work: [
     "full body, professional smart-casual, office hallway, confident stride",
     "full body, blazer and trousers, modern workspace, morning energy",
     "full body, creative work outfit, studio or co-working space, focused",
@@ -521,7 +521,7 @@ const PLACE_SCENES: Record<string, string[]> = {
     "small apartment living room, books and vinyl, character-filled, no people",
     "living room with big windows, city view, evening light, peaceful, no people",
   ],
-  place_cafe: [
+  place_cafe_nearby: [
     "cozy cafe interior, marble tables, pastries in glass case, warm light, no people",
     "Parisian cafe, wicker chairs, sidewalk view, espresso cup, no people",
     "industrial coffee shop, exposed pipes, concrete, latte art on table, no people",
@@ -637,7 +637,7 @@ const MOOD_SCENES: Record<string, string[]> = {
     "being ridiculous, making faces in a mirror, laughing at self",
     "silly and chaotic, trying something dumb, failing, cracking up",
   ],
-  mood_lonely: [
+  mood_lonely_hours: [
     "lonely mood, sitting alone, empty room, evening light, reflective",
     "lone figure, looking out a window at night, city below, missing someone",
     "lonely hours, lying in bed, one side empty, scrolling old photos",
@@ -645,13 +645,12 @@ const MOOD_SCENES: Record<string, string[]> = {
     "quiet loneliness, kitchen at night, one plate, dim light, aching",
     "missing someone, hugging a pillow, soft sad light, vulnerable",
   ],
-  mood_hot: [
-    "feeling hot, confident look, lip bite or smolder, warm dramatic light",
-    "knowing they look good, slight smirk, bedroom eyes, magnetic",
-    "hot energy, mirror check, liking what they see, self-assured",
-    "radiating heat, intense gaze, minimal but impactful outfit, bold",
-    "feeling themselves, jawline catch, moody lighting, irresistible",
-    "fire energy, direct eye contact, zero hesitation, stunning",
+  mood_confident: [
+    "confident pose, slight smile, direct gaze at camera, soft window light, natural makeup, calm self-assured energy",
+    "self-assured stance, head tilted slightly, eyes warm and clear, indoor warm light, effortless presence",
+    "candid confidence, hand near jaw, looking past camera, ambient natural light, present and grounded",
+    "mid-laugh moment, natural confidence, bright daylight, fingers in hair, at ease with herself",
+    "soft strong gaze, lit from the side, neutral background, the kind of confidence that doesn't try too hard",
   ],
   mood_melancholy: [
     "melancholy mood, looking out a rain-streaked window, grey and blue tones",
@@ -668,29 +667,6 @@ const MOOD_SCENES: Record<string, string[]> = {
 // ═══════════════════════════════════════════════════════════════════════════
 
 const SPICY_SCENES: Record<string, string[]> = {
-  spicy_before_bed: [
-    "getting ready for bed, dim warm light, silk or lace sleepwear, intimate",
-    "bedtime routine, candles lit, sheets turned down, sleepy and sensual",
-    "brushing teeth in lingerie, bathroom mirror, end of day, casual intimate",
-    "sitting on bed edge, about to lie down, soft lamp, nightwear, inviting",
-    "late night, turning off the lights, silhouette in doorway, goodnight",
-  ],
-  spicy_in_bed: [
-    "in bed, wearing lingerie or silk top, dim warm light, relaxed and sensual",
-    "tangled in white sheets, morning light, sleepy and intimate",
-    "lying across the bed, silk robe, candles on nightstand, moody",
-    "propped up on pillows, lace top, intimate lighting, inviting gaze",
-    "sheets wrapped loosely, bare shoulder visible, warm golden light",
-    "lying on stomach in bed, chin on hands, looking at camera, playful",
-  ],
-  spicy_soft: [
-    "soft sensual energy, sheer fabric, warm light, tasteful and dreamy",
-    "gentle tease, oversized shirt slipping off shoulder, morning light",
-    "soft and intimate, lying on silk sheets, barely-there outfit, ethereal",
-    "soft spicy, candlelight, lace details, more suggested than shown",
-    "delicate and sensual, flower petals, soft focus, romantic heat",
-    "understated heat, silk robe barely tied, steam from tea, morning",
-  ],
   spicy_shower: [
     "after shower, wrapped in towel, wet hair, steamy bathroom, fresh",
     "stepping out of shower, glass door, steam, towel around body",

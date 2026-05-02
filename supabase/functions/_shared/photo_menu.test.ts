@@ -137,3 +137,17 @@ Deno.test("getChipsForPack: returns chips by primary and secondary pack", () => 
     throw new Error("real pack should include mood_lonely_hours (secondary)");
   }
 });
+
+Deno.test("findSubcategoryById: every chip in PHOTO_MENU has a non-empty scene_hint", () => {
+  // findSubcategoryById picks from SCENE_HINTS pools at lookup time. After
+  // rename + new chip, every chip must resolve to a scene_hint.
+  for (const cat of PHOTO_MENU) {
+    for (const sub of cat.subcategories) {
+      const found = findSubcategoryById(sub.id);
+      if (!found) throw new Error(`chip ${sub.id} not found by id`);
+      if (!found.sub.scene_hint || found.sub.scene_hint.length < 10) {
+        throw new Error(`chip ${sub.id} has empty/short scene_hint: "${found.sub.scene_hint}"`);
+      }
+    }
+  }
+});
