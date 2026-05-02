@@ -2,10 +2,13 @@
 //
 // Integration tests for the REAL processPhotoTags function — not a parallel
 // extracted copy. The function takes a `deps` parameter (see PhotoPipelineDeps)
-// that abstracts the four I/O calls it makes: claim quota, insert placeholder,
-// log analytics, fire generate-photo. Tests pass fakes that record what was
-// asked for; everything else (PHOTO_MENU resolution, photo_intent parsing,
-// outfit picking, suggestion build) runs the real production code.
+// that abstracts the three I/O calls it makes: insert placeholder, log
+// analytics, fire generate-photo. The pre-spend claim was removed when
+// the charge-on-success ledger took over (sub-spec B); the spend now
+// happens inside runPhotoGenJob on successful gen. Tests pass fakes that
+// record what was asked for; everything else (PHOTO_MENU resolution,
+// photo_intent parsing, outfit picking, suggestion build) runs the real
+// production code.
 //
 // Each test is named after the historical bug it pins down. If it ever
 // fails, that bug shipped again.
@@ -33,7 +36,6 @@ import {
 // ─────────────────────────────────────────────────────────────────────────
 
 interface Recorder {
-  claimCalls: Array<{ userId: string; limit: number }>;
   placeholderInserts: PlaceholderRow[];
   analyticsLogged: AnalyticsRow[];
   photoGenFired: GenPhotoPayload[];
@@ -41,22 +43,16 @@ interface Recorder {
 }
 
 function makeDeps(opts: {
-  claimResult?: boolean;
   placeholderId?: string | null;
   fixedGenId?: string;
 } = {}): { deps: PhotoPipelineDeps; rec: Recorder } {
   const rec: Recorder = {
-    claimCalls: [],
     placeholderInserts: [],
     analyticsLogged: [],
     photoGenFired: [],
     logs: [],
   };
   const deps: PhotoPipelineDeps = {
-    claimImageSlot: (userId, limit) => {
-      rec.claimCalls.push({ userId, limit });
-      return Promise.resolve(opts.claimResult ?? true);
-    },
     insertPlaceholder: (row) => {
       rec.placeholderInserts.push(row);
       return Promise.resolve(
@@ -107,7 +103,7 @@ function captureLog(rec: Recorder) {
 // happy path — Claude tagged a selfie, full pipeline runs
 // ─────────────────────────────────────────────────────────────────────────
 
-Deno.test("processPhotoTags: [PHOTO:selfie] claims quota, inserts placeholder, fires generate-photo", async () => {
+Deno.test("processPhotoTags: [PHOTO:selfie] inserts placeholder, fires generate-photo", async () => {
   const { deps, rec } = makeDeps({ placeholderId: "msg-42", fixedGenId: "gen-42" });
   const result = await processPhotoTags(
     baseInput(),
@@ -115,10 +111,6 @@ Deno.test("processPhotoTags: [PHOTO:selfie] claims quota, inserts placeholder, f
     captureLog(rec),
     deps,
   );
-
-  // Quota claim happened with the right inputs
-  assertEquals(rec.claimCalls.length, 1);
-  assertEquals(rec.claimCalls[0], { userId: "user-1", limit: 100 });
 
   // Placeholder inserted with the gen id we control
   assertEquals(rec.placeholderInserts.length, 1);
@@ -202,7 +194,6 @@ Deno.test("processPhotoTags: NO photo when Claude wrote a normal reply with a Fr
     deps,
   );
 
-  assertEquals(rec.claimCalls.length, 0, "must not claim quota");
   assertEquals(rec.placeholderInserts.length, 0, "must not insert placeholder");
   assertEquals(rec.photoGenFired.length, 0, "must not fire generate-photo");
   assertEquals(result.imageGenerating, false);
@@ -230,21 +221,6 @@ Deno.test("processPhotoTags: bare [PHOTO] still works (legacy fallback)", async 
 // quota / boundary conditions
 // ─────────────────────────────────────────────────────────────────────────
 
-Deno.test("processPhotoTags: when claim returns false, no placeholder, no fetch", async () => {
-  const { deps, rec } = makeDeps({ claimResult: false });
-  const result = await processPhotoTags(
-    baseInput(),
-    "[PHOTO:selfie]\ncaption",
-    noopLog,
-    deps,
-  );
-
-  assertEquals(rec.claimCalls.length, 1);
-  assertEquals(rec.placeholderInserts.length, 0);
-  assertEquals(rec.photoGenFired.length, 0);
-  assertEquals(result.imageGenerating, false);
-});
-
 Deno.test("processPhotoTags: imageQuotaRemaining=0 → tag stripped, text-only response", async () => {
   const { deps, rec } = makeDeps();
   const result = await processPhotoTags(
@@ -254,9 +230,11 @@ Deno.test("processPhotoTags: imageQuotaRemaining=0 → tag stripped, text-only r
     deps,
   );
 
-  // No claim, no placeholder, no fetch — but the flag is stripped from the
-  // visible bubble so the user doesn't see "[PHOTO:selfie]" leak through.
-  assertEquals(rec.claimCalls.length, 0);
+  // No placeholder, no fetch — but the flag is stripped from the visible
+  // bubble so the user doesn't see "[PHOTO:selfie]" leak through. (The
+  // pre-spend claim is gone under charge-on-success; the imageQuotaRemaining
+  // gate alone keeps zero-balance users from firing gen.)
+  assertEquals(rec.placeholderInserts.length, 0);
   assertEquals(rec.photoGenFired.length, 0);
   assertEquals(result.imageGenerating, false);
   assertEquals(result.cleanedMessage, "you look amazing");
@@ -283,8 +261,8 @@ Deno.test("processPhotoTags: placeholder INSERT failure → imageGenerating=fals
 
 Deno.test("processPhotoTags: platform=telegram → bypasses photo path entirely", async () => {
   // Photos only render in the app — for messenger platforms, the pipeline
-  // returns early without claiming quota, so a [PHOTO:selfie] from a Telegram
-  // user doesn't waste a slot.
+  // returns early without firing gen, so a [PHOTO:selfie] from a Telegram
+  // user doesn't trigger an image.
   const { deps, rec } = makeDeps();
   const result = await processPhotoTags(
     baseInput({ platform: "telegram" }),
@@ -293,7 +271,7 @@ Deno.test("processPhotoTags: platform=telegram → bypasses photo path entirely"
     deps,
   );
 
-  assertEquals(rec.claimCalls.length, 0);
+  assertEquals(rec.placeholderInserts.length, 0);
   assertEquals(rec.photoGenFired.length, 0);
   assertEquals(result.imageGenerating, false);
 });

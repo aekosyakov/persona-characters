@@ -66,9 +66,6 @@ export interface PhotoPipelineResult {
 // ---------------------------------------------------------------------------
 
 export interface PhotoPipelineDeps {
-  /** Try to claim a photo gen slot — monthly first, booster as fallback.
-   *  Returns true if claimed. Production wraps the two `claim_*_image` RPCs. */
-  claimImageSlot: (userId: string, monthlyLimit: number) => Promise<boolean>;
   /** Insert the placeholder messages row. Returns the inserted row id, or
    *  null on failure (caller flips imageGenerating=false). */
   insertPlaceholder: (row: PlaceholderRow) => Promise<string | null>;
@@ -122,17 +119,6 @@ export interface GenPhotoPayload {
  *  the contract and the implementation can't drift. */
 export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
   return {
-    claimImageSlot: async (userId, monthlyLimit) => {
-      const { data: monthlyClaimed } = await supabase.rpc("claim_monthly_image", {
-        p_user_id: userId,
-        p_limit: monthlyLimit,
-      });
-      if (monthlyClaimed) return true;
-      const { data: boosterClaimed } = await supabase.rpc("claim_booster_image", {
-        p_user_id: userId,
-      });
-      return !!boosterClaimed;
-    },
     insertPlaceholder: async (row) => {
       const { data, error } = await supabase
         .from("messages")
@@ -223,7 +209,6 @@ export async function processPhotoTags(
     tier,
     platform,
     content,
-    imageQuotaLimit,
     visualIdentity,
     photoRequest,
     earlyPhotoPromise,
@@ -377,72 +362,69 @@ export async function processPhotoTags(
     // Strip the tag/marker from the displayed text
     fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
 
-    // Try to claim an image generation slot (monthly quota, then booster pack)
+    // Pre-flight gate is sufficient under charge-on-success — the actual
+    // ledger spend happens inside runPhotoGenJob on generation success.
+    // No claim RPC; users only pay for photos that actually shipped.
     if (imageQuotaRemaining > 0) {
-      const imageClaimed = await d.claimImageSlot(userId, imageQuotaLimit);
-      await log(`claim result: claimed=${imageClaimed}`);
+      imageGenerating = true;
+      imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
 
-      if (imageClaimed) {
-        imageGenerating = true;
-        imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
+      d.logAnalytics({
+        user_id: userId,
+        character_id: characterId,
+        photo_type: photoTag.type,
+        trigger: photoRequest ? "menu" : "user_request",
+        tier,
+        quota_remaining: imageQuotaRemaining,
+        conversation_id: conversationId,
+      });
 
-        d.logAnalytics({
-          user_id: userId,
-          character_id: characterId,
+      // ─── Async photo path ────────────────────────────────
+      // INSERT a placeholder messages row, then fire generate-photo on its
+      // own worker. The chat-stream worker is freed in <50ms instead of
+      // being held for ~30-70s of image gen. Client subscribes to messages
+      // via Realtime; generate-photo UPDATEs this same row when the image
+      // is ready.
+      const generationId = d.genId();
+      const placeholderId = await d.insertPlaceholder({
+        conversation_id: conversationId,
+        role: "assistant",
+        content: "[photo]",
+        tokens_used: 0,
+        metadata: {
+          type: "ai_generated",
           photo_type: photoTag.type,
-          trigger: photoRequest ? "menu" : "user_request",
+          subcategory: photoRequest?.subcategory ?? null,
+          generation_id: generationId,
+          pending: true,
+          watermark: tier === "free",
+        },
+      });
+
+      if (!placeholderId) {
+        await log(`placeholder INSERT failed`);
+        imageGenerating = false;
+      } else {
+        pendingMessageId = placeholderId;
+        pendingGenerationId = generationId;
+        await log(`placeholder=${pendingMessageId}, firing generate-photo (no await)`);
+
+        // Drop legacy pre-start promises on the floor (they ran on the OLD
+        // single-worker model; the new model runs gen on its own worker).
+        if (menuPhotoPromise) menuPhotoPromise.catch(() => {});
+        if (earlyPhotoPromise) earlyPhotoPromise.catch(() => {});
+
+        d.firePhotoGen({
+          message_id: pendingMessageId,
+          character_id: characterId,
+          user_id: userId,
+          conversation_id: conversationId,
           tier,
-          quota_remaining: imageQuotaRemaining,
-          conversation_id: conversationId,
+          generation_id: generationId,
+          photo_tag: photoTag,
+          visual_identity: visualIdentity,
+          photo_request_subcategory: photoRequest?.subcategory ?? null,
         });
-
-        // ─── Async photo path ────────────────────────────────
-        // INSERT a placeholder messages row, then fire generate-photo on its
-        // own worker. The chat-stream worker is freed in <50ms instead of
-        // being held for ~30-70s of image gen. Client subscribes to messages
-        // via Realtime; generate-photo UPDATEs this same row when the image
-        // is ready.
-        const generationId = d.genId();
-        const placeholderId = await d.insertPlaceholder({
-          conversation_id: conversationId,
-          role: "assistant",
-          content: "[photo]",
-          tokens_used: 0,
-          metadata: {
-            type: "ai_generated",
-            photo_type: photoTag.type,
-            subcategory: photoRequest?.subcategory ?? null,
-            generation_id: generationId,
-            pending: true,
-            watermark: tier === "free",
-          },
-        });
-
-        if (!placeholderId) {
-          await log(`placeholder INSERT failed`);
-          imageGenerating = false;
-        } else {
-          pendingMessageId = placeholderId;
-          pendingGenerationId = generationId;
-          await log(`placeholder=${pendingMessageId}, firing generate-photo (no await)`);
-
-          // Drop legacy pre-start promises on the floor (they ran on the OLD
-          // single-worker model; the new model runs gen on its own worker).
-          if (menuPhotoPromise) menuPhotoPromise.catch(() => {});
-          if (earlyPhotoPromise) earlyPhotoPromise.catch(() => {});
-
-          d.firePhotoGen({
-            message_id: pendingMessageId,
-            character_id: characterId,
-            user_id: userId,
-            conversation_id: conversationId,
-            tier,
-            generation_id: generationId,
-            photo_tag: photoTag,
-            visual_identity: visualIdentity,
-            photo_request_subcategory: photoRequest?.subcategory ?? null,
-          });
-        }
       }
     } else {
       await log(`quota exhausted — tag stripped, sending text only`);

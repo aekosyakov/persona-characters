@@ -24,48 +24,29 @@ const noopLog: PLog = async () => {};
 // ---------------------------------------------------------------------------
 
 /**
- * Resolves the user's remaining image generation quota for the current month.
- * Checks time-based boosters (unlimited), count-based boosters (packs), and
- * monthly usage against the tier limit.
+ * Resolves the user's remaining image generation quota by reading the
+ * photo credits ledger. The ledger is the single source of truth — monthly
+ * grants, booster packs, and spends all roll up into one balance via
+ * `get_photo_credits_balance`. `imageQuotaLimit` is still surfaced for
+ * tier-display purposes (e.g. "12 / 100 this month").
  */
 export async function resolveImageQuota(
   supabase: SupabaseClient,
   userId: string,
   tier: string,
 ): Promise<ImageQuotaResult> {
-  const imageLimit = IMAGE_LIMITS[tier] ?? 10;
-  let imageQuotaRemaining = imageLimit;
+  const imageLimit = IMAGE_LIMITS[tier] ?? IMAGE_LIMITS.free;
 
-  // Check for active boosters: time-based (unlimited) or count-based (packs)
-  const { data: timeBooster } = await supabase
-    .from("image_boosters")
-    .select("id")
-    .eq("user_id", userId)
-    .gt("expires_at", new Date().toISOString())
-    .is("remaining_count", null)
-    .limit(1)
-    .maybeSingle();
+  // Photo credits ledger is the single source of truth (sub-spec B).
+  // Replaces the prior monthly_image_usage + image_boosters resolution.
+  const { data: balance } = await supabase.rpc("get_photo_credits_balance", {
+    p_user_id: userId,
+  });
 
-  const { data: countBooster } = await supabase
-    .from("image_boosters")
-    .select("id, remaining_count")
-    .eq("user_id", userId)
-    .gt("remaining_count", 0)
-    .limit(1)
-    .maybeSingle();
-
-  if (timeBooster) {
-    imageQuotaRemaining = 999; // unlimited during time-based booster
-  } else {
-    const { data: usageCount } = await supabase.rpc("get_monthly_image_usage", {
-      p_user_id: userId,
-    });
-    const monthlyRemaining = Math.max(0, imageLimit - (usageCount ?? 0));
-    const boosterRemaining = countBooster?.remaining_count ?? 0;
-    imageQuotaRemaining = monthlyRemaining + boosterRemaining;
-  }
-
-  return { imageQuotaRemaining, imageQuotaLimit: imageLimit };
+  return {
+    imageQuotaRemaining: (balance as number | null) ?? 0,
+    imageQuotaLimit: imageLimit,
+  };
 }
 
 // ---------------------------------------------------------------------------
