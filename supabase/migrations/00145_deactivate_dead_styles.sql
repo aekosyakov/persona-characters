@@ -1,11 +1,17 @@
 -- 00145_deactivate_dead_styles.sql
 --
 -- Soft-deactivate every row in communication_styles that the shipping
--- client picker no longer renders. Whitelist = 14 active picker slugs
--- (4 tones + 10 roleplays per docs/superpowers/specs/2026-05-02-mode-
--- tier-gating-design.md § 2.2) plus 2 personality_type rows that
--- chat_core.ts loads by slug for personality reasoning patterns
--- (intellectual, mysterious — see § 2.3 caveat).
+-- client picker no longer renders. Whitelist = 18 slugs total: 14
+-- active picker slugs (4 tones + 10 roleplays per docs/superpowers/
+-- specs/2026-05-02-mode-tier-gating-design.md § 2.2) plus 4
+-- personality_type rows that chat_core.ts:567-595 and :650-654 load
+-- by slug for personality reasoning patterns
+-- (intellectual, mysterious, provocative, supportive — see § 2.3
+-- caveat). Those loaders match by slug only and do NOT filter by
+-- is_active today, so technically the rows could be deactivated and
+-- still work — but keeping them in the whitelist prevents a future
+-- refactor that adds an is_active filter from silently breaking
+-- personality reasoning across the catalog.
 --
 -- Soft (not hard) delete because:
 --   1. examples JSON in those rows is expensive content (~50 entries
@@ -26,6 +32,6 @@ WHERE slug NOT IN (
   -- Roleplay (10)
   'samurai', 'vampire', 'noir', 'royalty', 'astrology',
   'gen_z', 'anime', 'poetic', 'rockstar', 'nerd',
-  -- Personality_type rows (must remain active)
-  'intellectual', 'mysterious'
+  -- Personality_type rows (must remain active — chat_core.ts:567+ loads by slug)
+  'intellectual', 'mysterious', 'provocative', 'supportive'
 );
