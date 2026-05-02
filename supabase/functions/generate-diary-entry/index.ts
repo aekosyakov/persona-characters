@@ -26,6 +26,11 @@ interface DiaryResult {
   day_number: number | null;
 }
 
+// Diary feature is paused per spec docs/superpowers/specs/2026-05-02-mode-tier-gating-design.md
+// § 3.3 — generation logic below is preserved for future re-enablement.
+// Flip this constant to true to bring the function back online.
+const DIARY_FEATURE_ACTIVE = false;
+
 /**
  * Check if the request is authenticated with a service-role key.
  * Supports direct key comparison AND JWT role claim check (for gateway-proxied calls).
@@ -51,6 +56,13 @@ Deno.serve(async (req: Request) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  if (!DIARY_FEATURE_ACTIVE) {
+    return new Response(
+      JSON.stringify({ error: "Diary feature is currently disabled" }),
+      { status: 410, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
+
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
     const _token = authHeader.replace("Bearer ", "");
@@ -58,15 +70,9 @@ Deno.serve(async (req: Request) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    // Load diary unlock level from feature_unlock_levels table
-    const { data: featureLevels } = await supabase
-      .from("feature_unlock_levels")
-      .select("feature, unlock_level");
-    const diaryUnlockLevel = featureLevels?.find((r: { feature: string; unlock_level: number }) => r.feature === "diary")?.unlock_level ?? 25;
-
     // --- Batch mode: service-role triggers for all eligible pairs ---
     if (isBatchMode) {
-      return await handleBatchMode(supabase, diaryUnlockLevel);
+      return await handleBatchMode(supabase);
     }
 
     // --- Single mode: JWT user requests diary entry for a character ---
@@ -113,21 +119,6 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    // Check user's level meets diary unlock threshold
-    const { data: relLevel } = await supabase
-      .from("relationship_levels")
-      .select("level")
-      .eq("user_id", user.id)
-      .eq("character_id", characterId)
-      .maybeSingle();
-
-    if ((relLevel?.level ?? 1) < diaryUnlockLevel) {
-      return new Response(
-        JSON.stringify({ error: "Diary unlocks at level " + diaryUnlockLevel }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-
     const entry = await generateDiaryEntry(
       supabase,
       user.id,
@@ -159,11 +150,10 @@ Deno.serve(async (req: Request) => {
 // Batch mode: find eligible pairs and generate diary entries
 // =============================================================================
 
-async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryUnlockLevel: number) {
+async function handleBatchMode(supabase: ReturnType<typeof createClient>) {
   // Find eligible pairs:
   // - Premium users
   // - last_diary_at IS NULL OR last_diary_at < now() - 3 days
-  // - Relationship level >= diaryUnlockLevel
   // - Conversation has >= 10 messages
   //
   // NOTE: relationship_levels has no FK to profiles or conversations,
@@ -194,7 +184,6 @@ async function handleBatchMode(supabase: ReturnType<typeof createClient>, diaryU
     .from("relationship_levels")
     .select("user_id, character_id, level")
     .in("user_id", premiumUserIds)
-    .gte("level", diaryUnlockLevel)
     .or(`last_diary_at.is.null,last_diary_at.lt.${threeDaysAgo}`);
 
   if (relError || !relationships || relationships.length === 0) {
