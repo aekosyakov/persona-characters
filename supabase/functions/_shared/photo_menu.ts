@@ -7,6 +7,93 @@
 // v2: 5 categories (Selfie, Outfit, Place, Mood, Spicy), vibe-based labels,
 //     natural photo requests instead of dry tags.
 
+// ═══════════════════════════════════════════════════════════════════════════
+// SCENE PACKS (sub-spec D)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export type PackId =
+  | "base"      | "night"      | "weather"  | "style"
+  | "cozy"      | "date"       | "vibe"     | "real"
+  | "active"    | "daily_life" | "party"    | "cinematic";
+
+export interface ScenePack {
+  id: PackId;
+  name: string;
+  nameRu: string;
+  icon: string;
+  unlockLevel: number;
+  description: string;
+  descriptionRu: string;
+}
+
+export const SCENE_PACKS: readonly ScenePack[] = [
+  { id: "base",       name: "Base",            nameRu: "База",          icon: "🌟",
+    unlockLevel: 1,  description: "Starter set, always available",
+    descriptionRu: "Стартовый набор, всегда доступен" },
+  { id: "night",      name: "Night Pack",      nameRu: "Ночной пак",     icon: "🌙",
+    unlockLevel: 5,  description: "After-dark, insomnia, night city",
+    descriptionRu: "Поздние часы, бессонница, ночной город" },
+  { id: "weather",    name: "Weather Pack",    nameRu: "Погода пак",     icon: "🌧",
+    unlockLevel: 10, description: "Atmosphere, light, weather",
+    descriptionRu: "Атмосфера, свет, погода" },
+  { id: "style",      name: "Style Pack",      nameRu: "Стиль пак",      icon: "🖤",
+    unlockLevel: 13, description: "Fashion and self-expression",
+    descriptionRu: "Мода и самовыражение" },
+  { id: "cozy",       name: "Cozy Pack",       nameRu: "Уютный пак",     icon: "🛋",
+    unlockLevel: 16, description: "Home, low-energy, soft domestic",
+    descriptionRu: "Дом, низкая энергия, тёплое домашнее" },
+  { id: "date",       name: "Date Pack",       nameRu: "Дейт пак",       icon: "🌹",
+    unlockLevel: 19, description: "Romance and getting ready",
+    descriptionRu: "Романтика и сборы" },
+  { id: "vibe",       name: "Vibe Pack",       nameRu: "Вайб пак",       icon: "⚡",
+    unlockLevel: 22, description: "Expressive moods, character energy",
+    descriptionRu: "Выразительное настроение, энергия" },
+  { id: "real",       name: "Real Pack",       nameRu: "Настоящий пак",  icon: "💫",
+    unlockLevel: 25, description: "Real, vulnerable, close-feeling",
+    descriptionRu: "Настоящее, уязвимое, близкое" },
+  { id: "active",     name: "Active Pack",     nameRu: "Активный пак",   icon: "🏃",
+    unlockLevel: 28, description: "Movement, outdoors, energy",
+    descriptionRu: "Движение, прогулки, энергия" },
+  { id: "daily_life", name: "Daily Life Pack", nameRu: "Будни пак",      icon: "📍",
+    unlockLevel: 32, description: "Their world, everyday spaces",
+    descriptionRu: "Их мир, повседневные места" },
+  { id: "party",      name: "Party Pack",      nameRu: "Пати пак",       icon: "🎉",
+    unlockLevel: 36, description: "Events, going out",
+    descriptionRu: "События, выходы в свет" },
+  { id: "cinematic",  name: "Cinematic Pack",  nameRu: "Синематик пак",  icon: "🎬",
+    unlockLevel: 40, description: "Capstone photo upgrade",
+    descriptionRu: "Финальный апгрейд фото" },
+];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CHIP METADATA TYPES (sub-spec D)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export type ChipCategory = "selfie" | "outfit" | "place" | "mood" | "spicy";
+
+export interface ChipVisibility {
+  mobile: "visible" | "hidden";
+  web?: "visible" | "hidden";
+}
+
+export interface ChipRequires {
+  petInCanon?: boolean;
+  cityKnown?: boolean;
+  integration?: "music" | "tv_shows" | "ticketmaster" | "youtube" | "twitch";
+}
+
+export type ChipAvailability = "base" | "level" | "plus" | "pro" | "contextual";
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SLUG ALIASES (sub-spec D — V1 transition shim, drop after 30 days)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const SLUG_ALIASES: Record<string, string> = {
+  mood_lonely: "mood_lonely_hours",
+  outfit_office: "outfit_work",
+  place_cafe: "place_cafe_nearby",
+};
+
 export interface PhotoSubcategory {
   id: string;
   emoji: string;
@@ -14,6 +101,18 @@ export interface PhotoSubcategory {
   user_message: string;    // sent as chat message (from user's perspective)
   photo_type: "selfie" | "scene"; // selfie = with reference, scene = no character
   scene_hint: string;      // injected into Claude's selfie/photo tag context
+
+  // V1 sub-spec D metadata. Tasks 5+6 retrofit every chip with these.
+  // Made optional here so Task 4 lands without breaking compile; will be
+  // tightened to required after the catalog is fully populated.
+  packId?: PackId;
+  unlockLevel?: number;
+  category?: ChipCategory;
+  visibility?: ChipVisibility;
+  availability?: ChipAvailability;
+  requires?: ChipRequires;
+  modeAffinity?: string[];
+  secondaryPackIds?: PackId[];
 }
 
 export interface PhotoCategory {
@@ -784,10 +883,16 @@ export const PHOTO_MENU: PhotoCategory[] = [
 
 /**
  * Find subcategory by ID. Returns category + subcategory with randomized scene_hint.
+ * Resolves SLUG_ALIASES (V1 transition shim) before lookup.
  */
-export function findSubcategory(subcategoryId: string): { category: PhotoCategory; sub: PhotoSubcategory } | null {
+export function findSubcategoryById(
+  subcategoryId: string,
+): { category: PhotoCategory; sub: PhotoSubcategory } | null {
+  // Slug alias compat shim (sub-spec D V1 transition; drop after 30 days)
+  const canonicalId = SLUG_ALIASES[subcategoryId] ?? subcategoryId;
+
   for (const cat of PHOTO_MENU) {
-    const sub = cat.subcategories.find((s) => s.id === subcategoryId);
+    const sub = cat.subcategories.find((s) => s.id === canonicalId);
     if (sub) {
       return {
         category: cat,
@@ -796,4 +901,94 @@ export function findSubcategory(subcategoryId: string): { category: PhotoCategor
     }
   }
   return null;
+}
+
+// Back-compat alias — call sites still import `findSubcategory`. Drop once
+// they all migrate to `findSubcategoryById`.
+export const findSubcategory = findSubcategoryById;
+
+// ═══════════════════════════════════════════════════════════════════════════
+// HELPERS (sub-spec D)
+// ═══════════════════════════════════════════════════════════════════════════
+
+/** Returns chips whose primary `packId` matches OR whose `secondaryPackIds`
+ *  includes the given pack. */
+export function getChipsForPack(packId: PackId): PhotoSubcategory[] {
+  const result: PhotoSubcategory[] = [];
+  for (const cat of PHOTO_MENU) {
+    for (const sub of cat.subcategories) {
+      if (sub.packId === packId) {
+        result.push(sub);
+      } else if (sub.secondaryPackIds?.includes(packId)) {
+        result.push(sub);
+      }
+    }
+  }
+  return result;
+}
+
+/** Returns the next pack the user will unlock, or null if all unlocked. */
+export function getNextUnlockingPack(userLevel: number): ScenePack | null {
+  for (const pack of SCENE_PACKS) {
+    if (pack.unlockLevel > userLevel) return pack;
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// VALIDATION (sub-spec D)
+// ═══════════════════════════════════════════════════════════════════════════
+
+export type CanUseResult =
+  | { ok: true; sub: PhotoSubcategory }
+  | { ok: false; reason: "unknown" | "hidden_mobile" | "below_unlock_level"
+                       | "missing_pet_canon" | "missing_city" | "missing_integration"
+                       | "tier_required" };
+
+export interface CanUseInput {
+  subcategoryId: string;
+  userLevel: number;
+  subscriptionTier: "free" | "plus" | "pro";
+  platform: "ios" | "android" | "web";
+  characterCanon: { pet?: { name: string } | null; [k: string]: unknown };
+  cityKnown: boolean;
+  connectedIntegrations: string[];
+}
+
+export function canUsePhotoSubcategory(input: CanUseInput): CanUseResult {
+  const found = findSubcategoryById(input.subcategoryId);
+  if (!found) return { ok: false, reason: "unknown" };
+  const sub = found.sub;
+
+  // visibility check (mobile)
+  if (input.platform !== "web" && sub.visibility?.mobile === "hidden") {
+    return { ok: false, reason: "hidden_mobile" };
+  }
+
+  // level gate
+  if ((sub.unlockLevel ?? 1) > input.userLevel) {
+    return { ok: false, reason: "below_unlock_level" };
+  }
+
+  // canon requirements
+  if (sub.requires?.petInCanon && !input.characterCanon.pet) {
+    return { ok: false, reason: "missing_pet_canon" };
+  }
+  if (sub.requires?.cityKnown && !input.cityKnown) {
+    return { ok: false, reason: "missing_city" };
+  }
+  if (sub.requires?.integration &&
+      !input.connectedIntegrations.includes(sub.requires.integration)) {
+    return { ok: false, reason: "missing_integration" };
+  }
+
+  // tier gate
+  if (sub.availability === "plus" && input.subscriptionTier === "free") {
+    return { ok: false, reason: "tier_required" };
+  }
+  if (sub.availability === "pro" && input.subscriptionTier !== "pro") {
+    return { ok: false, reason: "tier_required" };
+  }
+
+  return { ok: true, sub };
 }
