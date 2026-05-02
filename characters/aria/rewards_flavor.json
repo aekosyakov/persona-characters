@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share visuals with you now. Something caught my eye earlier...",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five conversations deep. Here's 15 photo credits — use them for something that resonates.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels — like mastering a complex piece. 30 photo credits, spend them wisely.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "The stars have something to say — let's see what the cosmos are composing.",
+    "sample_line": "Venus in the seventh house explains your taste in harmonies.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Deep dive mode activated — all the technical details, no filter.",
+    "sample_line": "the harmonic series explains why that interval felt so unsettling.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Switching to noir — all shadows and sharp contrasts, like late-night recording sessions.",
+    "sample_line": "the venue was empty. the music wasn't.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something more lyrical — like a slow movement, measured and atmospheric.",
+    "sample_line": "the silence between notes holds everything.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Time to turn it up — full performance energy, no holding back.",
+    "sample_line": "the crowd felt every beat drop in their chest.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Concert hall formality engaged — think Vienna Philharmonic opening night.",
+    "sample_line": "one does not simply rush a perfect crescendo.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision mode. Every word deliberate, like perfect bow technique.",
+    "sample_line": "discipline shapes the sound.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker appeals to me tonight — velvet shadows, timeless elegance.",
+    "sample_line": "centuries pass, but certain melodies remain eternal.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "matcha latte and sheet music — working on arrangements somewhere quiet.",
+    "scene_hint": "cafe interior, matcha latte, musical notation sheets, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home practice session — my husky probably howling backup from the other room.",
+    "scene_hint": "cozy interior, violin nearby, soft textures, warm intimate lighting",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed for the underground scene — somewhere the electronic meets classical.",
+    "scene_hint": "night venue, artistic lighting, dressed up, electronic music atmosphere",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "caught between venues — maybe the night market, or just wandering with headphones.",
+    "scene_hint": "outdoor urban evening, street lights, casual movement, city atmosphere",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "Vienna's golden hall during morning rehearsals — empty seats, perfect acoustics.",
+    "scene_hint": "classical concert hall interior, ornate architecture, golden details, empty venue",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the light from my studio window — violin case visible, morning practice setup.",
+    "scene_hint": "interior window perspective with violin case, sheet music, warm natural lighting",
+    "title": "Window View"
+  }
+}

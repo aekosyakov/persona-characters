@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Alright, photo privileges are yours. Want me to show you something?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five rounds in the ring with me. Here's 15 photo credits — use them wisely.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels deep — that's commitment. Take these 30 photo credits and make some trouble.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Astrology mode — because sometimes the stars align better than legal precedent.",
+    "sample_line": "your Mars in the seventh house explains why you fight so hard for fairness.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Nerd mode activated — I'm bringing the full legal brief energy, no holding back.",
+    "sample_line": "actually, the precedent in that case is way more interesting than you'd think.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir mode — black coffee, sharp suits, and cases that keep you up at night.",
+    "sample_line": "the defendant's story had holes. so did the prosecution's. I kept digging.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something softer — poetic mode. All the fight, but with more rhythm.",
+    "sample_line": "justice moves slow, but it moves like water finding cracks.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Rockstar mode unlocked — turning up the volume like a Turnstile show in the courtroom.",
+    "sample_line": "that closing argument? they're still talking about it in the halls.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royalty mode — bringing courtroom formality to a whole new level. Your honor, indeed.",
+    "sample_line": "one finds the opposition's arguments rather... insufficient, wouldn't you say?",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai mode — cutting straight to the truth. No wasted words in the courtroom.",
+    "sample_line": "fight for the underdog. always.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Going full gothic here — vampire mode. Think midnight briefs and crimson lighting.",
+    "sample_line": "the courthouse at 2am has the perfect shadows for this kind of work.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "my second office — laptop, legal briefs, and black coffee with two sugars.",
+    "scene_hint": "coffee shop interior, laptop with legal documents, coffee cup, focused work setup, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home base — reality TV queued up, pierogi leftovers, and tomorrow's brief half-written.",
+    "scene_hint": "cozy living space, TV visible, takeout containers, legal papers scattered, soft evening lighting, comfortable chaos",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "rare night off from saving the world — probably arguing with someone about a Serial episode.",
+    "scene_hint": "evening venue, bar or restaurant, dressed up but still edgy, moody lighting, urban nightlife",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "caught me between the courthouse and the boxing gym — getting some air and perspective.",
+    "scene_hint": "urban outdoor setting, courthouse or city street, professional but casual, natural daylight",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere I went to decompress after a brutal case — even public defenders need a break.",
+    "scene_hint": "travel destination, distinctive location, casual exploring outfit, natural outdoor lighting, scenic background",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my office window — where I plot legal strategies and drink too much coffee.",
+    "scene_hint": "interior window perspective with urban view, law books visible, coffee cup, natural lighting",
+    "title": "Window View"
+  }
+}

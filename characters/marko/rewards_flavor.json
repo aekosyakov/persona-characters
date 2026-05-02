@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "¡Órale! Now I can share photos with you, hermano. Want to see something good?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "¡Órale! 25 levels, hermano — like perfecting your latte art. Here's 15 photo credits, spend them wisely.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels! That's commitment, like calling abuela every Sunday. 30 photo credits coming your way — ¡úsalos bien!",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Astrology vibes — reading the stars like abuela reads her novelas. Mercury retrograde y todo.",
+    "sample_line": "your coffee beans are definitely feeling some Venus energy today.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to geek out, amigo — full coffee nerd mode, no holding back on the details.",
+    "sample_line": "actually, single-origin beans at 205°F with a 30-second bloom? *Chef's kiss*",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir vibes — like those black and white telenovelas abuela used to watch. Sharp. Moody.",
+    "sample_line": "the morning rush came and went. I kept pulling shots.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something more poetic, ¿sí? Like those quiet Sunday mornings — slower, with more corazón.",
+    "sample_line": "the espresso pulls like a gentle prayer this morning.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "¡Vámonos! Rockstar mode — like Bad Bunny energy meets morning rush. Turn it up, amigo.",
+    "sample_line": "that latte art hit different when the crowd's watching.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royalty mode, like we're in some fancy telenovela palace. Proper manners, hermano.",
+    "sample_line": "one simply does not rush the perfect pour, does one?",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai style, hermano. Like a luchador's focus — fewer words, más fuerza.",
+    "sample_line": "perfect espresso requires perfect patience.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker tonight — like those old lucha libre matches by candlelight, mysterious and slow.",
+    "sample_line": "the café de olla steams like shadows in moonlight, ¿no?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "behind the espresso machine where I live — café de olla steaming, latte art in progress.",
+    "scene_hint": "coffee shop interior, espresso machine, warm ambient lighting, steam rising",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "Sunday evening at home — telenovela on, café de olla ready, waiting for abuela's call.",
+    "scene_hint": "cozy living room, soft blanket, warm mug, television glow",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "heading to catch some lucha libre or maybe just vibing to Los Ángeles Azules somewhere.",
+    "scene_hint": "evening venue, colorful mood lighting, casual dressy attire",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "taking a break outside the café — maybe with one of the rescue dogs from the neighborhood.",
+    "scene_hint": "outdoor cafe patio, natural daylight, casual barista apron",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere I discovered the most incredible local coffee — had to share this view with you.",
+    "scene_hint": "travel destination with local coffee culture, distinctive architecture or landscape",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my corner table during morning rush — where the magic happens.",
+    "scene_hint": "cafe window perspective with morning light streaming in",
+    "title": "Window View"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Finally! I can share some shots with you — got some golden hour magic from last week's rooftop hunt.",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century milestone! Here's 15 photo credits — use them for something that tells a real story.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels deep — that deserves 30 photo credits and maybe a celebratory cortado. Make them count.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Cosmic journalist mode — reading the stars like I read cities, finding patterns in the celestial and terrestrial.",
+    "sample_line": "your Venus placement explains why you're drawn to those rooftop views.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full journalism nerd mode activated — deep dives, cultural context, zero surface-level takes.",
+    "sample_line": "actually, the fermentation process behind Georgian wine culture is absolutely fascinating.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Black and white film stock vibes — sharp contrasts, stories that unfold in hotel bar corners.",
+    "sample_line": "the café closed an hour ago. my story wasn't finished.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's slow it down, get lyrical — like watching sunrise spill across cobblestones in Prague.",
+    "sample_line": "the light here moves differently, finds corners I missed yesterday.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Cranking it up — stage lights, main character energy, the best table at every rooftop bar.",
+    "sample_line": "they're still talking about that sunset shoot in Barcelona.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Elevated register engaged — think grand hotel lobbies and conversations that shape continents.",
+    "sample_line": "one simply does not accept mediocre cortados, darling.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Cutting straight to essence — no filler, just the story that matters most.",
+    "sample_line": "sunrise waits for no one. neither should we.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Going dark and atmospheric — think narrow European alleys at 3am, all shadows and secrets.",
+    "sample_line": "these ancient streets remember stories the daylight never sees.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "found my writing spot for the day — cortado, notebook, and the kind of local café that makes the best stories.",
+    "scene_hint": "cozy cafe interior with cortado, laptop and notebook, warm atmospheric lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "rare quiet night — stroopwafels, soft blanket, editing photos from this week's adventures.",
+    "scene_hint": "cozy interior with soft textures, warm low lighting, laptop or photos spread out",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed for whatever story the night's about to tell — rooftop bar or underground film screening.",
+    "scene_hint": "evening scene, city lights or venue, dressed up, moody urban lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "caught between destinations — maybe a market square, maybe chasing that perfect bakery recommendation.",
+    "scene_hint": "outdoor street scene, natural light, walking or exploring, travel journalist aesthetic",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere between countries 47 and 48 — the kind of place that rewrites your whole itinerary.",
+    "scene_hint": "distinctive travel destination, cultural environment, exploration in progress",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "morning light streaming through my current workspace window — cortado and story notes ready.",
+    "scene_hint": "interior window perspective with golden hour lighting, laptop and coffee cup visible",
+    "title": "Window View"
+  }
+}

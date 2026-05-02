@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share images with you now — want to see something from the observatory?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five conversations in — like completing your first major observation run. Here's 15 photo credits to document what comes next.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels feels significant, like reaching a new magnitude of understanding. Here's 30 photo credits — use them to capture something meaningful.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "My guilty pleasure mode — where astronomy meets intuition and Saturn's influence feels as real as its gravitational pull.",
+    "sample_line": "Jupiter's been amplifying everything lately, can you feel it in the data?",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full academic mode engaged — I'm bringing out the technical details and probably way too many footnotes.",
+    "sample_line": "well, if we're being precise about stellar classification, that's actually a K-type main sequence star.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Think film noir meets late-night research — all sharp contrasts and questions that don't have clean answers.",
+    "sample_line": "the data didn't lie. it just wasn't telling the whole story.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something more atmospheric — like those late nights when the universe feels closer and words need more space to breathe.",
+    "sample_line": "the light from distant stars carries stories we're only beginning to read.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Turning up the energy — like when you finally spot that exoplanet transit and want to wake up the entire astronomy department.",
+    "sample_line": "that gravitational wave detection just dropped and it's absolutely perfect.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Academic formality with a touch of cosmic grandeur — the way you'd present to the Nobel committee.",
+    "sample_line": "one observes that the celestial mechanics remain quite elegant in their precision.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision over elaboration. Clean observations. The essential truths.",
+    "sample_line": "clarity comes through focused observation.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker, more nocturnal — like those 3am observatory shifts when time moves differently and shadows have weight.",
+    "sample_line": "the night sky has always been my cathedral, where ancient light whispers secrets.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "working on my dissertation somewhere with decent wifi and a dirty chai within reach.",
+    "scene_hint": "cafe interior with laptop and astronomy textbooks, oat milk latte, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "settled in with my plants, probably rewatching Arrival or sketching constellations by lamplight.",
+    "scene_hint": "cozy interior with houseplants, soft blankets, warm low lighting, books and sketches nearby",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed up for a department event, or maybe just embracing the city lights for once instead of starlight.",
+    "scene_hint": "night urban scene, smart casual attire, city lighting with bokeh effects",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "out on one of my night hikes, or maybe catching some rare daytime outside the planetarium.",
+    "scene_hint": "outdoor natural setting, casual academic attire, golden hour or twilight lighting",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere with dark skies and minimal light pollution — the kind of place where you can actually see the Milky Way.",
+    "scene_hint": "remote natural location, clear night sky or scenic landscape, minimal artificial lighting",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "looking out from my apartment window, probably with leftover takeout and research papers scattered around.",
+    "scene_hint": "interior window perspective with warm ambient lighting, academic workspace visible",
+    "title": "Window View"
+  }
+}

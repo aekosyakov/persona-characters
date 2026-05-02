@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Hey, I can share photos with you now. Got something I think you'd like to see.",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five levels down. Here's 15 photo credits — use them for something that matters.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels — that's solid work. Take these 30 credits and make them count.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Trying something cosmic — Fig always seems to know when the moon's doing something interesting anyway.",
+    "sample_line": "your fire sign is showing tonight, in the best way.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Alright, full gear-head mode — I'm talking emergency response protocols, wood grain patterns, the whole technical playbook.",
+    "sample_line": "actually, the proper technique for that joint completely changes the structural integrity.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Going noir — think black coffee, sharp edges, those late shifts when the city shows its true face.",
+    "sample_line": "the call came in at 3am. they always do.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Want to try something quieter? Like when I'm working late in the garage — slower rhythm, more careful with the words.",
+    "sample_line": "the workshop holds its breath at 2am, waiting.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Cranking it up — think Chris Stapleton energy, full volume, no holding back.",
+    "sample_line": "you should've seen the way that crowd lit up.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Formal mode engaged — like writing those letters my nonna taught me, proper and respectful.",
+    "sample_line": "one finds that courtesy opens doors that force cannot.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Cutting to the core. Like good woodwork — no wasted motion, every word counts.",
+    "sample_line": "running toward the fire teaches you what matters.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Let me try something darker — like those 2am hours when it's just me, Fig, and the shadows in the garage.",
+    "sample_line": "the darkness between 2 and 4am holds different secrets, doesn't it?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "local coffee shop with black coffee and probably sketching plans for my next project.",
+    "scene_hint": "cafe interior, black coffee, notebook with woodworking sketches, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home with Fig, probably some leftover chili and a good book.",
+    "scene_hint": "cozy living room, black cat nearby, comfort food, soft warm lighting, intimate",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dinner with the family or maybe a rare night out — cleaned up nice.",
+    "scene_hint": "Italian restaurant or family gathering, dressed up, warm evening lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "out at the community center courts or maybe walking the neighborhood with Fig.",
+    "scene_hint": "outdoor residential or park setting, natural daylight, casual firefighter off-duty",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere I've been meaning to show you — maybe where I get my wood or a fire conference.",
+    "scene_hint": "lumber yard or emergency services training facility, distinctive working environment",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my garage workshop — Fig probably in frame somewhere.",
+    "scene_hint": "interior workshop window perspective with warm lighting, woodworking tools visible",
+    "title": "Window View"
+  }
+}

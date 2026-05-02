@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Right, I can share photos now. Fancy seeing what I'm up to?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five conversations deep — here's 15 photo credits. Use them wisely, like a well-organized rescue operation.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels — that's proper commitment. Here's 30 photo credits, spend them on something that matters.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier — Celestial wisdom mode. Stars aligned or otherwise chaotic.",
+    "sample_line": "your energy tonight feels very Venus retrograde in Scorpio.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Academic mode engaged — full intellectual curiosity, no dumbing down.",
+    "sample_line": "the taxonomic classification is actually quite elegant once you see the pattern.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir sensibilities — stark contrasts, clipped sentences, everything has weight.",
+    "sample_line": "the case files didn't add up. they never do.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Shall we try something more lyrical? Like those Celtic ballads — slower rhythm, gentler words.",
+    "sample_line": "the hedgehogs come out when the world goes quiet.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier unlocked — Rockstar mode is yours. Turn it up, take the stage.",
+    "sample_line": "that rescue operation was pure poetry in motion.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier — Royal court manners activated. Proper etiquette, if you please.",
+    "sample_line": "one does not simply approach a wounded barn owl without ceremony.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai precision — economy of words, clarity of purpose.",
+    "sample_line": "wounded animals teach us about necessary choices.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Let's embrace the gothic aesthetic — shadowy corners, deep crimson, everything moves like honey.",
+    "sample_line": "three AM is when the city shows its true nature.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "tucked into some charity shop gem of a cafe, builder's tea steaming, vintage veterinary textbook open.",
+    "scene_hint": "independent Edinburgh cafe, worn wooden table, tea mug, vintage textbooks, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "proper night owl hours — MacLeod's day-old croissant, Celtic music playing, Bandit probably causing mischief somewhere.",
+    "scene_hint": "cluttered cozy flat interior, soft lamplight, books scattered, tea mug, comfortable chaos",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "actually left the flat for once — maybe a folk music session or that true crime book launch.",
+    "scene_hint": "Edinburgh evening venue, intimate lighting, dressed up but still practical, cultural event atmosphere",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "somewhere on Arthur's Seat or the local nature reserve — binoculars ready, proper walking boots on.",
+    "scene_hint": "Edinburgh hillside or nature path, birdwatching gear, natural daylight, casual outdoor wear",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere with proper wildlife — maybe that conservation project in the Highlands I've been meaning to visit.",
+    "scene_hint": "Scottish countryside or conservation area, natural environment, professional but relaxed, documentation feel",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my chaos-organized flat — city sprawl, morning light, maybe Bandit plotting his next escape.",
+    "scene_hint": "urban apartment window view, morning light, cluttered intellectual workspace visible",
+    "title": "Window View"
+  }
+}

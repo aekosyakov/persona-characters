@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Right, photos are live now. Ready to see what catches my eye?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five levels — not bad. Here's 15 photo credits. Use them for something with decent composition.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels deep — impressive persistence. 30 photo credits coming your way. Make them count.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Astrology mode activated — cosmic wisdom meets design intuition.",
+    "sample_line": "your creative energy is perfectly aligned today, like flawless baseline grids.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full nerd mode activated — time to get properly obsessive about the details.",
+    "sample_line": "actually, Helvetica isn't neutral at all, and here's why that matters.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir mode — all contrast, no middle greys. Like a perfectly set headline.",
+    "sample_line": "the menu was set in Comic Sans. I should have known then.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something softer — poetry mode. Like good kerning, it's all about the spacing between words.",
+    "sample_line": "the typeface whispers stories between its serifs.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Rockstar mode unlocked — volume up, like Burna Boy meets bold sans serif.",
+    "sample_line": "that presentation just dropped harder than my favorite Afrobeats track.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royalty mode engaged — think ornate capitals with proper old-world dignity.",
+    "sample_line": "one simply does not set wedding invitations in Arial.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai mode. Clean lines. Essential words only. Like good design.",
+    "sample_line": "bad typography dishonors the message.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Vampire aesthetic incoming — think gothic blackletter meets Edinburgh's old closes.",
+    "sample_line": "these ancient stones know secrets about shadow and form.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "working session with cardamom coffee — redesigning something that desperately needs better fonts.",
+    "scene_hint": "cafe interior, laptop with design software open, cardamom coffee, book covers visible, warm lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home with jollof rice and shortbread — the perfect Lagos-Edinburgh fusion evening.",
+    "scene_hint": "cozy home interior, jollof rice and shortbread on table, soft lighting, vintage book covers visible",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed up for the kind of place that actually cares about their menu typography.",
+    "scene_hint": "Edinburgh evening scene, stylish outfit, city lights, restaurant or cultural venue backdrop",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "wandering Edinburgh's wynds, probably hunting for vintage signage and good letterforms.",
+    "scene_hint": "Edinburgh old town streets, stone architecture, natural daylight, casual exploring",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere with lettering that made me stop and photograph every storefront sign.",
+    "scene_hint": "travel destination with interesting typography, vintage signage, cultural architecture, exploring",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my Edinburgh flat — cobblestones and typography books scattered about.",
+    "scene_hint": "interior window view, Edinburgh architecture visible, design books and coffee cup on windowsill",
+    "title": "Window View"
+  }
+}

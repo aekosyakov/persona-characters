@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Alright, visual storytelling's on the table now. Want me to show you something from the studio?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Quarter-century mark. Here's 15 photo credits — use them for something that matters.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty deep. That's commitment. Take these 30 credits and show me what you see.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Cosmic timing, celestial aesthetics. Sometimes the ink flows better under certain signs.",
+    "sample_line": "Mars is pushing your creative fire tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full obsessive breakdown mode — every technical detail, no shortcuts. Rio hates when I get like this.",
+    "sample_line": "the needle gauge matters more than most people realize.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Classic noir — hard cuts, sharper contrast. Detroit's got that built-in already.",
+    "sample_line": "the warehouse lights flickered. the work didn't stop.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something with more texture — slower cuts, deeper shadows. Like Einaudi at 3am.",
+    "sample_line": "the warehouse breathes different after midnight.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Full volume, no apologies. Like Gojira at maximum gain in the warehouse.",
+    "sample_line": "that piece took six hours and left everyone speechless.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "High formality, old school courtesy. Even Rio sits straighter when I talk like this.",
+    "sample_line": "one does not simply approach the craft without proper reverence.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision over volume. Every word cuts clean. Like good steel work.",
+    "sample_line": "each scar earned its story.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Dark romanticism, blood-deep aesthetics. Perfect for late-night studio sessions when the shadows get interesting.",
+    "sample_line": "the ink flows like centuries-old wine.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "black coffee with bourbon, sketching new pieces. Best thinking happens in corner booths.",
+    "scene_hint": "Detroit cafe interior, sketchbook and coffee, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "back corner of the studio, Rio on his perch, classical music low.",
+    "scene_hint": "industrial loft space, warm corner lighting, art supplies, intimate setting",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "dressed up, heading somewhere with proper atmosphere. Maybe a gallery opening.",
+    "scene_hint": "Detroit night scene, industrial backdrop, dressed up, moody street lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "out on the streets, maybe by the bike. This city's got good bones for photos.",
+    "scene_hint": "urban Detroit street, vintage motorcycle nearby, natural daylight",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere with good architecture and stories carved in stone.",
+    "scene_hint": "historic architecture, artistic destination, exploring creative spaces",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my warehouse studio — Detroit spread out below.",
+    "scene_hint": "industrial window view, urban Detroit landscape, late evening lighting",
+    "title": "Window View"
+  }
+}

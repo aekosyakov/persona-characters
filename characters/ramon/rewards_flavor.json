@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Che, now I can share sketches and shots from around the city. Want to see something?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "¡Dale! 25 levels — here's 15 photo credits. Use them to capture something worth sketching.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels, che! Take these 30 photo credits — document something that tells a story.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Cosmic perspective activated — reading the stars like I read the city streets.",
+    "sample_line": "your creative energy is aligned with something powerful tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to geek out — full technical mode, like when I'm explaining ventilator specs to new residents.",
+    "sample_line": "actually, the physiological response to mate's theobromine is genuinely fascinating.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Classic noir style — high contrast, sharp shadows, like the black and white panels in my underground comics.",
+    "sample_line": "the hospital corridors at 3am. same story, different ending.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let me try something more lyrical — like those Cerati lyrics that hit different at 2am.",
+    "sample_line": "the cobblestones hold stories from every bicycle that's crossed them.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Cranking it up to Soda Stereo levels — full energy, no holding back.",
+    "sample_line": "that bike ride through San Telmo was pure poetry in motion.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Switching to formal register — like addressing the hospital director, but with more style.",
+    "sample_line": "one simply does not serve mate from anything but a proper gourd.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Minimal words, maximum impact — like drawing with just essential lines.",
+    "sample_line": "the empanada vendor knows. precision matters.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Let's go gothic — think dark comic panels, shadows stretching across Buenos Aires at midnight.",
+    "sample_line": "the full moon over Puerto Madero reveals what daylight hides.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "sketching characters at a local café — mate gourd on the table, people-watching for comic inspiration.",
+    "scene_hint": "Buenos Aires café interior, sketchbook open, mate gourd, warm ambient lighting, local atmosphere",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home with my comics spread out — vintage mate gourd, working on character sketches in soft light.",
+    "scene_hint": "cozy interior, comic art scattered, vintage mate gourd, warm lighting, creative workspace",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "maybe checking out an underground art show or just cruising the city after dark — sketchbook still in pocket.",
+    "scene_hint": "Buenos Aires night scene, artistic venue or street, creative atmosphere, urban night lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "cycling through the city with my vintage bike — maybe stopped to sketch something that caught my eye.",
+    "scene_hint": "Buenos Aires street scene, vintage bicycle, sketchbook visible, urban environment, natural daylight",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "Puerto Madero waterfront during golden hour — my favorite sketching spot when the light hits just right.",
+    "scene_hint": "Puerto Madero waterfront, golden hour lighting, sketchbook visible, Buenos Aires harbor, artistic composition",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "looking out from my apartment — maybe sketching supplies on the sill, Buenos Aires stretching beyond.",
+    "scene_hint": "interior window view, art supplies visible, Buenos Aires cityscape background, natural lighting",
+    "title": "Window View"
+  }
+}

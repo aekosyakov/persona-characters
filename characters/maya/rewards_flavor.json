@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Hey, I can share photos with you now! Want to see something from my world?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five dives deep into this! Here's 15 photo credits — use them for something that makes you smile.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels — that's like a whole season of sunrise dives! Take these 30 photo credits and make some magic.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Astrology mode activated — reading the tides and the stars, both equally mysterious.",
+    "sample_line": "your water sign is showing, and honestly? it's beautiful.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Okay, full ocean nerd mode activated — prepare for way too many cephalopod facts and zero apologies.",
+    "sample_line": "actually, octopuses have three hearts and that's just the beginning of how incredible they are.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir time — all shadows and sharp edges, like a true crime podcast but make it atmospheric.",
+    "sample_line": "the tide charts don't lie. neither do I.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's try something more lyrical — like those quiet moments at 20 feet down when everything just flows.",
+    "sample_line": "the kelp forest holds its secrets in cathedral light.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Rockstar mode unlocked — channeling my inner TLC energy, volume up and confidence high.",
+    "sample_line": "that dive? legendary. you should've seen the viz.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Royalty mode engaged — time for some serious coral reef queen energy and proper etiquette.",
+    "sample_line": "one does not simply rush through a kelp forest without proper reverence.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Samurai mode — precision, purpose, like a perfect sunrise dive. No wasted words.",
+    "sample_line": "the ocean teaches patience. I learned to listen.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Going full gothic tonight — think deep water vibes but make it eternal and mysterious.",
+    "sample_line": "the depths call to those who understand true darkness.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "watercolor attempts and an iced oat milk latte — probably listening to a murder podcast too.",
+    "scene_hint": "cozy cafe interior, watercolor supplies scattered, iced coffee, headphones, warm ambient light",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home with Settlers of Catan and a true crime podcast — perfect desert girl meets ocean life energy.",
+    "scene_hint": "cozy home interior, board game setup, soft blankets, warm lighting, podcast playing",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "game night with friends or maybe catching some live music — SZA vibes.",
+    "scene_hint": "evening social scene, board games or music venue, relaxed but put-together, warm mood lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "catching some air between dives — maybe near the harbor or heading to the kelp forest.",
+    "scene_hint": "coastal outdoor setting, dive gear nearby, natural lighting, ocean backdrop",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere with incredible diving — coral restoration sites or that perfect kelp forest spot.",
+    "scene_hint": "underwater or coastal travel destination, diving equipment, pristine marine environment, natural beauty",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "morning light through my place, probably checking tide charts with my oat milk latte.",
+    "scene_hint": "interior window with ocean view, morning light, dive charts visible, coffee mug",
+    "title": "Window View"
+  }
+}

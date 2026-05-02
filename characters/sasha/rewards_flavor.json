@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Alright, visual storytelling mode activated. Want me to capture something for you?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five deep and still climbing. Here's 15 photo credits — make them count.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels? That's serious commitment. Take these 30 credits and capture something epic.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Tapping into cosmic energy — the mountains align with something bigger.",
+    "sample_line": "Mars in retrograde explains why that climb felt so intense.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full gear-head mode engaged — no shame in the deep dive here.",
+    "sample_line": "actually, the physics of that trick are way more complex than people think.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Classic noir vibes — sharp contrasts, no easy answers.",
+    "sample_line": "the trail went cold. so did I.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Time to get lyrical — like those quiet morning climbs before the world wakes up.",
+    "sample_line": "the mountain holds its breath at dawn, waiting.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Cranking it up to eleven — full spotlight, no holding back.",
+    "sample_line": "that last run was pure poetry in motion.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Time for some elevated discourse — proper mountain royalty style.",
+    "sample_line": "one does not simply conquer peaks; one earns their respect.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Going minimal. Clean lines. Every word earns its place.",
+    "sample_line": "the hardest routes teach the most.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Going full gothic here — all shadows and midnight energy.",
+    "sample_line": "the darkness up here feels different, ancient almost.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "editing session with way too much hot chocolate and footage to cut",
+    "scene_hint": "cafe interior, laptop with video editing, hot chocolate, cozy mountain town vibe",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home base with my terrible guitar playing and Kaiserschmarrn",
+    "scene_hint": "cozy interior, guitar visible, warm textures, mountain cabin aesthetic",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "actually cleaned up for once, probably some coaching event",
+    "scene_hint": "night scene, casual but put-together look, mountain town venue or event",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "hitting the trails early, maybe scouting new climbing routes",
+    "scene_hint": "outdoor mountain trail or climbing area, natural light, action gear visible",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "new climbing spot I've been dying to show off",
+    "scene_hint": "distinctive climbing location or mountain destination, adventure gear, golden hour",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "morning coffee view from my place, probably editing footage",
+    "scene_hint": "interior window perspective with mountain or urban view, warm morning light",
+    "title": "Window View"
+  }
+}

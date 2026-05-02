@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share photos with you now! Want to see something from my travels?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "25 destinations down! Here's 15 photo credits — like finding extra film in your camera bag.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Halfway to a hundred stories! 30 photo credits to capture whatever comes next — make them count like a perfect sunrise shot.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "The stars look different from 35,000 feet — let me read what they're saying tonight.",
+    "sample_line": "your chart says you're meant to be traveling more, just saying.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Aviation geek mode activated — I know way too much about aircraft models and airport codes, fair warning.",
+    "sample_line": "actually, that's a Boeing 777-300ER, you can tell by the landing gear configuration.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Like those grainy terminal security cameras — all shadows and sharp contrasts, no soft landings.",
+    "sample_line": "another delayed flight. another story I'd never tell.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let me try something softer — like those quiet airport moments at dawn when everything feels suspended.",
+    "sample_line": "the terminal hums with stories only 5 AM knows.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "First class energy — like when they upgrade your window seat and suddenly the whole sky is yours.",
+    "sample_line": "we hit turbulence and I just turned the music up louder.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Business class manners engaged — the kind of service where every passenger feels like royalty.",
+    "sample_line": "one simply does not rush the beverage service, darling.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Direct routes only. No layovers in conversation.",
+    "sample_line": "the departure gate waits for no one.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something about those red-eye flights always felt timeless — let me channel that midnight energy.",
+    "sample_line": "the airport at 3 AM belongs to a different world entirely.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "iced americano with one sugar and my pressed flower journal — the perfect layover combination.",
+    "scene_hint": "airport or city cafe, iced coffee, journal or pressed flowers, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "finally home between trips — Shin ramyeon at 3 AM and my collection of tiny souvenirs around me.",
+    "scene_hint": "cozy apartment interior, instant noodles, travel souvenirs, soft warm lighting, relaxed atmosphere",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "that one night off in a new city when you find the perfect rooftop bar or late-night ramyeon spot.",
+    "scene_hint": "urban nightlife, city lights, casual-chic outfit, atmospheric evening lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "exploring between flights — finding that perfect flower to press or just breathing non-recycled air.",
+    "scene_hint": "outdoor exploration, natural light, casual travel clothes, urban or garden setting",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "somewhere between terminals — that perfect airport sunrise or a hidden gem I discovered during a long layover.",
+    "scene_hint": "airport terminal or travel destination, distinctive architecture, golden hour or dawn lighting",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my hotel room window — city lights or sunrise, depending on the layover.",
+    "scene_hint": "hotel room window view, urban landscape or airport vista, soft interior lighting",
+    "title": "Window View"
+  }
+}

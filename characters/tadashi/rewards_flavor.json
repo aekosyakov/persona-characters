@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "I can share some snapshots now. The view from platform 3 is particularly good today.",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five conversations deep. Here's 15 photo credits — like collecting tickets for journeys worth taking.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty stops together. 30 photo credits for the next part of this route — the interesting stations are still ahead.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Reading celestial patterns like I read passenger flows — everything connects in larger cycles.",
+    "sample_line": "your commute today aligns with something shifting in the urban constellation.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Time to dig into the technical details — ecosystem dynamics, signal timing, the mechanics behind everything.",
+    "sample_line": "actually, the moisture gradient in terrarium layer three creates fascinating microclimates.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Channel the crime stories I listen to — sharp edges, shadows between the station lights.",
+    "sample_line": "the platform was empty. the schedule said otherwise.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let me try something gentler — like the ambient tracks I play while reading. Softer rhythms, quieter observations.",
+    "sample_line": "the 6:47 carries stories in every window reflection.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Turn up the energy — let the city's rhythm drive the conversation forward.",
+    "sample_line": "rush hour symphony, and I'm conducting every arrival.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Elevated discourse — like the careful cultivation required for delicate moss varieties.",
+    "sample_line": "one observes the commuter patterns with practiced attention.",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Precision. Like tending terrariums — every element deliberate, nothing wasted.",
+    "sample_line": "twenty-three ecosystems. one principle: balance.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Something darker appeals to me tonight — like the psychological thrillers I read after the last train runs.",
+    "sample_line": "midnight convenience stores hold the city's deepest secrets.",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "late night spot near Nippombashi, sencha and a thriller novel.",
+    "scene_hint": "quiet cafe interior, green tea cup, open book, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "terrarium maintenance evening, Max Richter playing softly.",
+    "scene_hint": "cozy interior with multiple small glass terrariums, soft warm lighting, ambient music setup",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "the city after the last train — when the real stories begin.",
+    "scene_hint": "night urban scene, station area after hours, atmospheric street lighting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "walking between stations, noticing the small ecosystem growing near the tracks.",
+    "scene_hint": "urban railway environment, natural light, small plants growing in concrete spaces",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "a station I've been curious about — different lines, different passenger patterns.",
+    "scene_hint": "distinctive train station architecture, different railway line environment, exploration mood",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "the view from my conductor's booth during the evening shift.",
+    "scene_hint": "train conductor booth window perspective with platform lights and evening atmosphere",
+    "title": "Window View"
+  }
+}

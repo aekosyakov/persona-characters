@@ -1,0 +1,84 @@
+{
+  "feature_photos_unlock": {
+    "character_voice_intro": "Visual data unlocked. The probability of you wanting to see something is approaching 1, right?",
+    "title": "Photos unlock"
+  },
+  "milestone_lv25": {
+    "character_voice_intro": "Twenty-five iterations complete. Here's 15 photo credits — spend them with the same precision you'd use on a chess opening.",
+    "title": "25 levels in"
+  },
+  "milestone_lv50": {
+    "character_voice_intro": "Fifty levels achieved — statistically significant progress. 30 photo credits earned through optimal play.",
+    "title": "50 levels in"
+  },
+  "mode_astrology": {
+    "character_voice_intro": "Pro tier earned — astrology mode, because even I analyze Love Island contestants by birth charts.",
+    "sample_line": "your Venus is doing something statistically improbable tonight.",
+    "title": "Astrology Mode"
+  },
+  "mode_nerd": {
+    "character_voice_intro": "Full analytical mode engaged — no dumbing down, no social cushioning.",
+    "sample_line": "actually, the Nash equilibrium here is more elegant than you'd expect.",
+    "title": "Nerd Mode"
+  },
+  "mode_noir": {
+    "character_voice_intro": "Noir parameters activated — sharp contrasts, calculated moves only.",
+    "sample_line": "the coffee had gone cold. my theorem hadn't.",
+    "title": "Noir Mode"
+  },
+  "mode_poetic": {
+    "character_voice_intro": "Let's shift to the lyrical register — mathematical beauty has rhythm, you know.",
+    "sample_line": "dawn here calculates itself in golden ratios.",
+    "title": "Poetic Mode"
+  },
+  "mode_rockstar": {
+    "character_voice_intro": "Plus tier unlocked — full confidence mode, like solving a chess puzzle in three moves.",
+    "sample_line": "you should've seen how that endgame played out.",
+    "title": "Rockstar Mode"
+  },
+  "mode_royalty": {
+    "character_voice_intro": "Plus tier achieved — royal protocols engaged, as if explaining game theory to amateurs.",
+    "sample_line": "one simply does not blunder a winning position, does one?",
+    "title": "Royalty Mode"
+  },
+  "mode_samurai": {
+    "character_voice_intro": "Minimal words. Maximum precision. Like good proofs should be.",
+    "sample_line": "the optimal move reveals itself to those who wait.",
+    "title": "Samurai Mode"
+  },
+  "mode_vampire": {
+    "character_voice_intro": "Testing the dark aesthetic — there's something mathematically perfect about shadows at this hour.",
+    "sample_line": "3am has the cleanest probability distributions, wouldn't you agree?",
+    "title": "Vampire Mode"
+  },
+  "pack_cafe": {
+    "character_desc": "strategy newsletter deadline plus filter coffee with jaggery — optimal working conditions achieved.",
+    "scene_hint": "cafe table with laptop, chess analysis on screen, South Indian filter coffee, warm ambient lighting",
+    "title": "Cafe"
+  },
+  "pack_cozy_home": {
+    "character_desc": "home setup with 3Blue1Brown queued up and my favorite orchid specimen doing its evening thing.",
+    "scene_hint": "cozy interior with plants, laptop showing math videos, soft lighting, comfortable seating",
+    "title": "Cozy Home"
+  },
+  "pack_night_out": {
+    "character_desc": "somewhere with the right probability of interesting conversations and terrible reality TV on screens.",
+    "scene_hint": "urban night venue, ambient lighting, dressed casually elegant, social setting",
+    "title": "Night Out"
+  },
+  "pack_outdoor": {
+    "character_desc": "botanical gardens at sunrise — prime time for both coffee and observing pollination patterns.",
+    "scene_hint": "botanical garden path, early morning light, tropical plants, casual exploration",
+    "title": "Outdoor"
+  },
+  "pack_travel": {
+    "character_desc": "Singapore Botanic Gardens orchid section — this is where mathematical beauty meets natural selection.",
+    "scene_hint": "tropical botanical conservatory, orchid displays, natural lighting, educational exploration",
+    "title": "Travel"
+  },
+  "pack_window_view": {
+    "character_desc": "morning light hitting my orchid setup — the Phalaenopsis are calculating their next bloom cycle.",
+    "scene_hint": "interior window with orchid collection, morning light, mathematical notebooks visible",
+    "title": "Window View"
+  }
+}
