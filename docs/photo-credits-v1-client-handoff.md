@@ -205,7 +205,7 @@ When wiring against the deployed prod:
 4. **Photo gen success → -1.** Trigger a photo gen via chat. After ~30s, balance decreases by 1 and a `photo_spend` row appears in `photo_credits_ledger`.
 5. **Photo gen failure → no deduction.** Force a failure (e.g., a content-policy-decline scenario). Balance unchanged.
 6. **Insufficient credits → paywall.** Spend down to 0 (or use a fixture user with 0 balance). Photo request returns no photo and the existing "out of quota" UI fires. The client should NOT need new code — the response shape matches today's.
-7. **Level drip.** Trigger a level cross on an "empty" level (one not at 3/6/9/11/16/18/24/25/28/32/38/42/50). Balance increases by 1/2/3 depending on band. A `level_drip` row appears with `reference_id = 'lvl_N'`.
+7. **Level drip.** Trigger a level cross on an "empty" level (one not at 1/3/5/6/8/9/11/14/16/18/24/25/28/32/38/42/50 — i.e., any level NOT in the catalog). Balance increases by 1/2/3 depending on band. A `level_drip` row appears with `reference_id = 'lvl_N'`. Verify the live filled-level set with `SELECT DISTINCT level FROM rewards_catalog ORDER BY level` — sub-spec C added Lv 8 (`mode_gen_z`) and Lv 14 (`mode_anime`); the original list also missed Lv 1 (the three premium-tier-gated modes) and Lv 5 (`feature_photos_unlock`).
 8. **Milestone.** Cross Lv 25 → balance increases by 15 with `reason = 'milestone'`. Cross Lv 50 → +30.
 
 ---

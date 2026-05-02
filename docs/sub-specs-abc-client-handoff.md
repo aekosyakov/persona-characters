@@ -155,7 +155,7 @@ Run against deployed prod with a real user:
 
 6. **Insufficient credits → existing paywall fires.** Spend down to 0 → next photo request returns no photo, `image_quota_remaining: 0` in chat-stream reply, **existing "out of quota" UI fires unchanged** (no new code needed on Flutter side).
 
-7. **Level drip on empty levels.** Cross a level NOT in `[3, 6, 9, 11, 16, 18, 24, 25, 28, 32, 38, 42, 50]` → balance increases by 1/2/3 by band (1-15: 1/level, 16-30: 2/level, 31+: 3/level). A `level_drip` row appears with `reference_id = 'lvl_N'`.
+7. **Level drip on empty levels.** Cross a level NOT in `[1, 3, 5, 6, 8, 9, 11, 14, 16, 18, 24, 25, 28, 32, 38, 42, 50]` → balance increases by 1/2/3 by band (1-15: 1/level, 16-30: 2/level, 31+: 3/level). A `level_drip` row appears with `reference_id = 'lvl_N'`. Filled-level set source: any catalog row's `level` value — verify via `SELECT DISTINCT level FROM rewards_catalog ORDER BY level`. (Note: this list grew from the older `[3, 6, 9, 11, 16, 18, 24, 25, 28, 32, 38, 42, 50]` because sub-spec C added `mode_gen_z` Lv 8 and `mode_anime` Lv 14, and the original list also missed Lv 1 — three Plus/Pro tier-gated modes — and Lv 5 — `feature_photos_unlock`.)
 
 8. **Milestone gifts.** Cross Lv 25 → balance +15, `reason = 'milestone'`, `reference_id = 'milestone_lv25'`. Cross Lv 50 → +30, `reference_id = 'milestone_lv50'`.
 
@@ -236,7 +236,12 @@ For each roleplay chip in the picker:
 
 1. Look up the catalog row whose `payload['mode_id'] == style.slug`.
 
-   ⚠️ **Slug naming caveat from sub-spec C:** the catalog has `payload: {"mode_id": "poetic"}` and `{"mode_id": "royalty"}`, but the actual `communication_styles.slug` values are `poet` and `royal` respectively. The catalog values are decorative metadata — the client's mode-picker writes by `style.id` (uuid), not by slug, so this works today. **Just don't try to JOIN catalog payload to communication_styles.slug** — they don't match for poet/royal. If the client needs to render a chip given a catalog row, look up the style by display name (`name = 'Poetic'` for `mode_id = 'poetic'`, `name = 'Royalty'` for `mode_id = 'royalty'`). For everything else (`vampire`, `nerd`, `noir`, etc.), the slug match is direct.
+   ⚠️ **Slug naming caveat from sub-spec C:** mostly the catalog `payload['mode_id']` matches `communication_styles.slug` directly (`vampire`, `nerd`, `noir`, `samurai`, `astrology`, `gen_z`, `anime`, `rockstar` — all clean). Two exceptions:
+
+   - **`mode_id: "poetic"` does NOT match any slug.** The actual DB slug for the "Poetic" picker chip is `poet` (display name `Poetic`). Sub-spec C left this naming mismatch intentionally because the catalog mode_id is decorative — the client's mode-picker writes by `style.id` (uuid), not by slug. To find the row that backs `mode_poetic`, look it up by display name (`name = 'Poetic'`).
+   - **`mode_id: "royalty"` DOES match a real slug** (`royalty`, added in migration 00124, display name `Royalty`). There is also a separate, soft-deactivated row with slug `royal` (display name `Royal Court`, sort_order 16) which is the legacy predecessor — currently `is_active = false` per migration 00145. The client should ignore the `royal` row entirely; the active "Royalty" chip is backed by `royalty`.
+
+   Net effect: don't try to JOIN catalog payload to `communication_styles.slug` for `mode_poetic` (the join misses); for everything else, including `mode_royalty`, the slug match works.
 
 2. If `userLevel < row.level` → render with **🔒 lock overlay** + hint `Lv {row.level}`.
 
@@ -255,16 +260,16 @@ For each roleplay chip in the picker:
 
 ### Existing rows (already in catalog before sub-spec C)
 
-| Catalog id | Lv | Tier | Slug in DB |
-|---|---|---|---|
-| `mode_poetic` | 6 | free | `poet` (display name "Poetic") |
-| `mode_nerd` | 11 | free | `nerd` |
-| `mode_vampire` | 18 | free | `vampire` |
-| `mode_noir` | 28 | free | `noir` |
-| `mode_samurai` | 38 | free | `samurai` |
-| `mode_rockstar` | 1 | plus | `rockstar` |
-| `mode_royalty` | 1 | plus | `royal` (display name "Royalty") |
-| `mode_astrology` | 1 | unlimited | `astrology` |
+| Catalog id | Lv | Tier | Slug in DB | Display name |
+|---|---|---|---|---|
+| `mode_poetic` | 6 | free | `poet` ⚠️ (mode_id mismatch) | Poetic |
+| `mode_nerd` | 11 | free | `nerd` | Nerd |
+| `mode_vampire` | 18 | free | `vampire` | Vampire |
+| `mode_noir` | 28 | free | `noir` | Noir |
+| `mode_samurai` | 38 | free | `samurai` | Samurai |
+| `mode_rockstar` | 1 | plus | `rockstar` | Rockstar |
+| `mode_royalty` | 1 | plus | `royalty` | Royalty |
+| `mode_astrology` | 1 | unlimited | `astrology` | Astrology |
 
 ### Tones — leave ungated
 
