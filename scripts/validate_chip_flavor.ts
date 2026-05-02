@@ -7,6 +7,8 @@
 // Usage: deno run --allow-read scripts/validate_chip_flavor.ts
 // Exits 0 if all valid, 1 otherwise. Prints per-file error list.
 
+// KEEP IN SYNC with characters/scripts/generate_text.py:CURATED_PHOTO_CHIPS.
+// If you add/rename a chip, update both lists in the same commit.
 const CURATED_CHIP_IDS = [
   "selfie_late_night", "selfie_cafe", "selfie_walk", "selfie_after_gym", "selfie_pet",
   "outfit_streetwear", "outfit_party", "outfit_vintage",
