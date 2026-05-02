@@ -28,6 +28,7 @@ Usage:
     python scripts/generate_text.py generate-rewards-flavor --characters all
     python scripts/generate_text.py generate-rewards-flavor --characters lena --force
     python scripts/generate_text.py generate-photo-chip-flavor --characters lena
+    python scripts/generate_text.py generate-photo-chip-flavor --characters lena maya
     python scripts/generate_text.py generate-photo-chip-flavor --characters all --force
 
 Requirements:
@@ -1836,7 +1837,7 @@ def _build_chip_flavor_prompt(
         music = ", ".join([m for m in music_field if m])
     else:
         music = str(music_field or "")
-    comm_style = taste.get("personality_traits") or {}
+    personality_traits = taste.get("personality_traits") or {}
     comm_voice = ((v2_data.get("system_prompt_fragments") or {})
                   .get("communication_block", "") or "")[:300]
     display_name = profile.get("name") or profile.get("display_name") or char_id
@@ -1848,7 +1849,7 @@ Location: {location}
 Profession: {profession}
 Interests: {interests}
 Music taste: {music}
-Personality: {json.dumps(comm_style, ensure_ascii=False)}
+Personality: {json.dumps(personality_traits, ensure_ascii=False)}
 Voice/tone reference: {comm_voice}
 
 Photo chip ID: {chip_id}
@@ -1902,7 +1903,7 @@ def cmd_generate_photo_chip_flavor(args):
         print("Error: ANTHROPIC_API_KEY required.")
         sys.exit(1)
 
-    char_ids = _resolve_characters(args.characters.split(",") if "," in args.characters else [args.characters])
+    char_ids = _resolve_characters(args.characters)
     client = anthropic.Anthropic(api_key=api_key)
 
     import re
@@ -1986,6 +1987,14 @@ def cmd_generate_photo_chip_flavor(args):
                 # specific characters if needed.
                 print(f"[err] {char_id}/{chip_id}: {e}")
                 continue
+
+        # Guard against empty-result clobber: if every chip failed (e.g.
+        # transient API outage during a --force rerun), don't overwrite a
+        # previously good photo_chip_flavor.json with an empty {}. Keep the
+        # existing file and warn so the coordinator knows to retry.
+        if not result:
+            print(f"[warn] {char_id}: all chips failed, keeping existing {out_path.name} (if any)")
+            continue
 
         # Write whatever we got, even partial. Keys sorted for stable diffs.
         out_path.write_text(
@@ -2078,8 +2087,8 @@ def build_parser():
         help="Generate per-character chip flavor overrides for the 21 curated chips",
     )
     pcf.add_argument(
-        "--characters", required=True,
-        help="Comma-separated character ids, or 'all' for every character in characters/",
+        "--characters", nargs="+", default=["all"],
+        help="Character IDs (space-separated), or 'all' for every character in characters/",
     )
     pcf.add_argument("--api-key", help="Anthropic API key")
     pcf.add_argument(
