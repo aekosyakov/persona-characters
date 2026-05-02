@@ -127,8 +127,10 @@ export async function recordTrack(
     artwork_url: artworkUrl,
   });
 
-  // Cleanup: keep only 50 most recent (fire-and-forget)
-  supabase.rpc("cleanup_music_history_fn", { p_user_id: userId }).catch(() => {
+  // Cleanup: keep only 50 most recent (fire-and-forget).
+  // Promise.resolve wrap: PostgrestBuilder doesn't expose `.catch()` in this
+  // codebase's @supabase/postgrest-js version (see chat_core.ts:531, xp_engine.ts).
+  Promise.resolve(supabase.rpc("cleanup_music_history_fn", { p_user_id: userId })).catch(() => {
     // Fallback: manual cleanup if RPC doesn't exist yet
     supabase
       .from("music_listening_history")

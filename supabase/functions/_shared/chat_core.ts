@@ -528,11 +528,19 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // already proved this user owns these memories via the fetch above.
   if (memories.length > 0) {
     const ids = memories.map((m) => m.id);
-    void supabase
-      .rpc("bump_memory_usage", { p_user_id: req.userId, p_ids: ids })
-      .catch((err) => {
-        console.warn("[memory_v1] bump_memory_usage failed", err);
-      });
+    // Promise.resolve wrap: PostgrestBuilder is thenable but its declared
+    // type does not expose `.catch()` in this codebase's @supabase/postgrest-js
+    // version, so the bare `.rpc(...).catch(...)` form throws
+    // `TypeError: catch is not a function` at runtime. Same workaround used in
+    // xp_engine.ts and photo_gen_job.ts.
+    void Promise.resolve(
+      supabase.rpc("bump_memory_usage", {
+        p_user_id: req.userId,
+        p_ids: ids,
+      }),
+    ).catch((err: unknown) => {
+      console.warn("[memory_v1] bump_memory_usage failed", err);
+    });
   }
 
   // --- Build system prompt ---
