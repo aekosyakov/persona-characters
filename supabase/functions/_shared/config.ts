@@ -36,12 +36,25 @@ export const LEVEL_CAP: Record<string, number> = {
   unlimited: 100,
 };
 
-/** Memory cap per subscription tier */
+/** Memory cap per subscription tier (Memory V1).
+ *  Unified to 50 across all tiers — overflow handling kicks in at the same
+ *  point regardless of subscription. Differentiation moved to PINNED_SLOTS. */
 export const MEMORY_CAP: Record<string, number> = {
-  free: 15,
-  plus: 200,
-  unlimited: 200,
+  free: 50,
+  plus: 50,
+  unlimited: 50,
 };
+
+/** Number of pin slots per subscription tier (Memory V1).
+ *  Pinned memories are protected from archival/overflow eviction. */
+export const PINNED_SLOTS: Record<string, number> = {
+  free: 3,
+  plus: 10,
+  unlimited: 30,
+};
+
+/** Max active memories surfaced to recall on any single chat turn (Memory V1). */
+export const ACTIVE_RECALL_LIMIT = 20;
 
 /** Max UGC characters a user can CREATE per tier */
 export const UGC_LIMITS: Record<string, number> = {

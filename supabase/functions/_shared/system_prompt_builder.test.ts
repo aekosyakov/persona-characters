@@ -440,3 +440,72 @@ Deno.test("STRUCTURED_OUTPUT_INSTRUCTION_BASE: lists every supported suggestion 
     }
   }
 });
+
+// ─────────────────────────────────────────────────────────────────────────
+// Memory rendering — Memory V1
+//
+// chat_core selects rows via memory_recall.selectForPrompt and passes them
+// (with created_at) into the prompt builder. The builder renders each row
+// with a human-readable bucket label (today / last week / 2 months ago).
+// Bucket boundaries are pinned in memory_recall.test.ts; here we pin that
+// the prompt section uses them and respects the empty-list path.
+// ─────────────────────────────────────────────────────────────────────────
+
+Deno.test("buildSystemPrompt: memory section renders with bucket labels", () => {
+  // Pin `now` so daysSince is deterministic regardless of when the test runs.
+  const now = new Date("2026-05-01T12:00:00Z");
+  const todayIso     = "2026-05-01T08:00:00Z"; // 0.17 days  → "today"
+  const lastWeekIso  = "2026-04-27T12:00:00Z"; // 4 days     → "last week"
+  const lastMonthIso = "2026-04-10T12:00:00Z"; // 21 days    → "last month"
+
+  const p = buildSystemPrompt(baseInput({
+    memories: [
+      { memory_type: "fact",       content: "Lives in Lisbon",       importance: 8, created_at: todayIso },
+      { memory_type: "preference", content: "Loves espresso",        importance: 6, created_at: lastWeekIso },
+      { memory_type: "event",      content: "Started a new job",     importance: 7, created_at: lastMonthIso },
+    ],
+    memoriesNow: now,
+  }));
+
+  if (!p.includes("## What You Remember About This User")) {
+    throw new Error("memory section header missing");
+  }
+  if (!p.includes("- [fact, today] Lives in Lisbon")) {
+    throw new Error("'today' bucket line missing or malformed");
+  }
+  if (!p.includes("- [preference, last week] Loves espresso")) {
+    throw new Error("'last week' bucket line missing or malformed");
+  }
+  if (!p.includes("- [event, last month] Started a new job")) {
+    throw new Error("'last month' bucket line missing or malformed");
+  }
+  // Old format must NOT appear — would mean the bucket render regressed.
+  if (p.includes("- [fact] Lives in Lisbon")) {
+    throw new Error("old un-bucketed format leaked into prompt");
+  }
+});
+
+Deno.test("buildSystemPrompt: empty memories renders no section", () => {
+  // Distinguish between the SECTION HEADER ("## What You Remember About This
+  // User") and a meta-reference to it inside the MEMORY CLAIMS rules block
+  // (which says: "unless the 'What You Remember About This User' section
+  //  actually contains..."). Only the header should be absent — the rules
+  // mention always survives.
+  const HEADER = "## What You Remember About This User";
+  const pNull  = buildSystemPrompt(baseInput({ memories: null }));
+  const pEmpty = buildSystemPrompt(baseInput({ memories: [] }));
+  if (pNull.includes(HEADER)) {
+    throw new Error("null memories: section header should be omitted");
+  }
+  if (pEmpty.includes(HEADER)) {
+    throw new Error("empty memories: section header should be omitted");
+  }
+  // Sanity: when memories are present, the header DOES appear.
+  const pHas = buildSystemPrompt(baseInput({
+    memories: [{ memory_type: "fact", content: "x", importance: 5, created_at: "2026-05-01T00:00:00Z" }],
+    memoriesNow: new Date("2026-05-01T12:00:00Z"),
+  }));
+  if (!pHas.includes(HEADER)) {
+    throw new Error("non-empty memories: section header MUST appear");
+  }
+});

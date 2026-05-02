@@ -158,6 +158,7 @@ Deno.serve(async (req: Request) => {
         .select("memory_type, content")
         .eq("user_id", userId)
         .eq("character_id", characterId)
+        .is("archived_at", null)
         .order("importance", { ascending: false })
         .limit(10),
 
@@ -694,6 +695,7 @@ async function handleBatchThoughts(
       .select("character_id, memory_type, content")
       .eq("user_id", userId)
       .in("character_id", ids)
+      .is("archived_at", null)
       .order("importance", { ascending: false })
       .limit(50),
     supabase

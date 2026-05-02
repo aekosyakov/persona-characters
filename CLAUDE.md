@@ -1,5 +1,24 @@
 # Persona Characters — Project Instructions
 
+## Product Bible (canonical)
+
+**`docs/persona-overview-v2.md`** is the authoritative product spec for Persona AI (v2, dated 2026-04-29). All product decisions about Pulse / Memory / Insights / Modes / Photo Credits / Active messages / Daily moment / Modes raсkладка / reward density flow from it. Read it before making ANY product-shaping change in this repo.
+
+This repo owns the **server side** of that spec — character data, memory system, edge functions, system prompt, integrations, photo pipeline. Anything that touches:
+
+- Memory (limits, scoring, archive, pinned slots, timestamps in prompt — see § 8)
+- Modes / Tones (rename Roleplay → Mode, gating, mixing — see § 6)
+- Photo credits (drip + milestones, surfaces — see § 7)
+- Active messages + Daily moment "Lena's take" (one engine, two surfaces — see § 4, § 12)
+- Insights derivations from integrations (see § 11)
+- Reward catalog + density (see § 16, § 22 next-step #1)
+
+…must match the doc. If the doc and code disagree, the doc wins for product decisions; the code wins for "what is actually deployed today." Note the gap and discuss before changing either.
+
+Two product locks worth pinning here:
+- **Core intimacy never paywalled.** Total memory is the same for every tier (50). Premium scales pinned slots only (3 / 10 / 30).
+- **Progress opens actions, not archives.** Every reward must have a CTA usable in chat.
+
 ## NEVER HARDCODE CONTENT RECOMMENDATIONS
 
 **Do NOT ship hardcoded lists of TV shows, YouTube channels, music tracks, books, podcasts, restaurants, or any other content recommendations** in edge functions, fallbacks, seed data, or anywhere users see them.
@@ -42,6 +61,25 @@ The script auto-derives DATABASE_URL from SUPABASE_URL + SUPABASE_DATABASE_PASSW
 
 ### Alternative: MCP workflow
 If the script can't be run, use `execute_sql` MCP tool to run seed.sql content directly against the remote project.
+
+## LLM Provider Health Check
+
+`scripts/health_check.ts` exercises the structured-output path of every chat provider (Anthropic Haiku, DeepSeek V3.2, Gemini 2.5 Flash) against the 16 input shapes the production UI can produce — plain replies in EN/RU, every photo intent, every suggestion-chip type, plus heavy roleplay-style stress tests.
+
+```bash
+# All providers, full output
+deno run --allow-env --allow-net scripts/health_check.ts
+
+# Just one
+deno run --allow-env --allow-net scripts/health_check.ts --provider anthropic
+
+# CI-friendly (JSON on stdout, human output to stderr, exit 1 below threshold)
+deno run --allow-env --allow-net scripts/health_check.ts --json --silent --threshold 15
+```
+
+Requires `ANTHROPIC_API_KEY`, `ATLAS_API_KEY`, `GEMINI_API_KEY` from `.env`.
+
+**Always run before deploying anything that touches `callLLMStructured`.** The rule "test in real conditions before prod" exists because the first structured-output rollout shipped with all three providers broken in different ways. Per-provider probes live in `scripts/probe_*.ts`; this orchestrator is the canary that should run regularly.
 
 ## Doc Maintenance Rule
 

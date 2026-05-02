@@ -1293,6 +1293,7 @@ Rules:
           .select("memory_type, content")
           .eq("user_id", profile.id)
           .eq("character_id", characterId)
+          .is("archived_at", null)
           .order("importance", { ascending: false })
           .limit(8);
 

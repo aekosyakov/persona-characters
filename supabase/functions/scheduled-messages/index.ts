@@ -582,6 +582,7 @@ Deno.serve(async (req: Request) => {
             .select("content")
             .eq("user_id", userId)
             .eq("character_id", characterId)
+            .is("archived_at", null)
             .order("importance", { ascending: false })
             .limit(5);
 

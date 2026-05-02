@@ -3,6 +3,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP } from "../_shared/config.ts";
+import { pickIdsToArchive, toEvictionCandidate } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -14,10 +15,6 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-
-/** Tier-aware memory caps */
-const MAX_FREE_MEMORIES = MEMORY_CAP.free;
-const MAX_PREMIUM_MEMORIES = MEMORY_CAP.unlimited;
 
 interface ExtractRequest {
   conversation_id: string;
@@ -129,15 +126,21 @@ Deno.serve(async (req: Request) => {
       .single();
 
     const tier = profile?.subscription_tier ?? "free";
-    const isPremium = tier === "plus" || tier === "unlimited";
-    const maxMemories = isPremium ? MAX_PREMIUM_MEMORIES : MAX_FREE_MEMORIES;
+    // After Memory v1 Task A, MEMORY_CAP is uniform 50 across tiers — but read
+    // from the constant so future per-tier overrides flow through automatically.
+    const maxMemories = MEMORY_CAP[tier] ?? MEMORY_CAP.free;
 
-    // --- 4. Load existing memories to avoid duplicates ---
+    // --- 4. Load existing ACTIVE memories (archived rows don't count toward
+    // the cap and aren't candidates for dedup or eviction).
+    // Pull the score-relevant columns up front so the eviction branch below
+    // doesn't need a second round-trip.
     const { data: existingMemories } = await supabase
       .from("character_memories")
-      .select("content")
+      .select("id, content, importance, created_at, used_count, last_used_at, pinned")
       .eq("user_id", user_id)
-      .eq("character_id", character_id);
+      .eq("character_id", character_id)
+      .is("archived_at", null)
+      .is("reminder_date", null);
 
     const existingContents = new Set(
       (existingMemories ?? []).map((m: { content: string }) =>
@@ -400,23 +403,57 @@ Respond ONLY with a JSON array of integers, nothing else.`;
     let memoriesToInsert = verifiedMemories;
     if (memoriesToInsert.length > availableSlots) {
       if (availableSlots <= 0) {
-        // Evict lowest importance existing memories to make room
-        const { data: lowestMemories } = await supabase
-          .from("character_memories")
-          .select("id, importance")
-          .eq("user_id", user_id)
-          .eq("character_id", character_id)
-          .order("importance", { ascending: true })
-          .limit(memoriesToInsert.length);
+        // Over-cap: SOFT-archive the lowest-scored unpinned active rows.
+        // Spec § 4: pinned is never archived; "lowest score" means the
+        // shared scoreMemory formula (importance + recency + usage).
+        // We already loaded the score-relevant columns above — no re-fetch.
+        const now = new Date();
+        // Free slots for the new memories AND any existing over-cap (the latter
+        // can happen briefly after restore_archived_memory's "all pinned" branch
+        // runs without grandfathering having caught up).
+        const overCap = Math.max(0, currentCount - maxMemories);
+        const slotsNeeded = memoriesToInsert.length + overCap;
+        const idsToArchive = pickIdsToArchive(
+          (existingMemories ?? []).map(toEvictionCandidate),
+          slotsNeeded,
+          now,
+        );
 
-        if (lowestMemories && lowestMemories.length > 0) {
-          const idsToDelete = lowestMemories.map(
-            (m: { id: string }) => m.id
-          );
-          await supabase
+        let archiveFailed = false;
+        if (idsToArchive.length > 0) {
+          const { error: archiveError } = await supabase
             .from("character_memories")
-            .delete()
-            .in("id", idsToDelete);
+            .update({ archived_at: now.toISOString() })
+            .in("id", idsToArchive);
+          if (archiveError) {
+            // Archive UPDATE failed — if we still inserted, the user would
+            // exceed maxMemories until the next consolidate run. Skip the
+            // insert this turn so the cap stays honored.
+            console.error(
+              `[memory_v1] archive failed — skipping insert to preserve cap ` +
+                `(user=${user_id} char=${character_id} ids=${idsToArchive.length})`,
+              archiveError,
+            );
+            archiveFailed = true;
+            memoriesToInsert = [];
+          }
+        }
+
+        // Edge case: every active memory is pinned (e.g. Plus user with all
+        // 10 pinned slots full and no unpinned headroom). Pinned can never
+        // be archived, so we'd rather drop the new candidates this turn than
+        // touch the user's pinned set. They'll either unpin or wait for the
+        // emotion-TTL cleanup in consolidate-memories to free room.
+        if (!archiveFailed && idsToArchive.length < memoriesToInsert.length) {
+          const dropped = memoriesToInsert.length - idsToArchive.length;
+          console.warn(
+            `[memory_v1] cap-blocked: dropping ${dropped} of ${memoriesToInsert.length} new memories ` +
+              `for user=${user_id} char=${character_id} ` +
+              `(active=${currentCount}, archivable=${idsToArchive.length})`,
+          );
+          memoriesToInsert = memoriesToInsert
+            .sort((a, b) => b.importance - a.importance)
+            .slice(0, idsToArchive.length);
         }
       } else {
         // Only insert what fits
@@ -467,11 +504,14 @@ Respond ONLY with a JSON array of integers, nothing else.`;
     }
 
     // --- 12. Return result ---
+    // Active-only count — archived rows don't count toward the 50-cap and
+    // shouldn't appear in the "X / 50" UI.
     const { count: actualTotal } = await supabase
       .from("character_memories")
       .select("id", { count: "exact", head: true })
       .eq("user_id", user_id)
-      .eq("character_id", character_id);
+      .eq("character_id", character_id)
+      .is("archived_at", null);
 
     return new Response(
       JSON.stringify({

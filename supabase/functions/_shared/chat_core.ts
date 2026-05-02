@@ -95,7 +95,9 @@ import {
   MODEL_OVERRIDE_BY_USER_ID,
   MAX_TOKENS,
   PRICING as _PRICING,
+  ACTIVE_RECALL_LIMIT,
 } from "./config.ts";
+import { selectForPrompt, type MemoryForRecall } from "./memory_recall.ts";
 // All providers go through callLLMStructured now. Each provider has its
 // own wire mechanics inside llm_provider.ts (Anthropic strict tool_use,
 // DeepSeek json_object + schema-in-prompt, Gemini json_schema strict).
@@ -501,14 +503,37 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     (m: { level: number }) => m.level <= currentLevel
   );
 
-  // --- Load memories ---
-  const { data: memories } = await supabase
+  // --- Load memories (active only, then score-rank) ---
+  // Memory v1 § 5: fetch all active rows (cap is 50, see MEMORY_CAP), then
+  // pick top-N for the prompt via selectForPrompt — pinned first, unpinned
+  // ranked by importance × recency × usage. Eviction is a write-side
+  // problem (Task E); reads never silently truncate.
+  const memoryNow = new Date();
+  const { data: rawMemories } = await supabase
     .from("character_memories")
-    .select("memory_type, content, importance")
+    .select("id, memory_type, content, importance, created_at, pinned, used_count, last_used_at")
     .eq("user_id", req.userId)
     .eq("character_id", characterId)
-    .order("importance", { ascending: false })
-    .limit(20);
+    .is("archived_at", null)
+    .limit(50);
+
+  const memories = selectForPrompt(
+    (rawMemories ?? []) as MemoryForRecall[],
+    memoryNow,
+    ACTIVE_RECALL_LIMIT,
+  );
+
+  // Bump usage stats for the rows we just selected. Fire-and-forget.
+  // Service-role caller asserts ownership via p_user_id; chat_core
+  // already proved this user owns these memories via the fetch above.
+  if (memories.length > 0) {
+    const ids = memories.map((m) => m.id);
+    void supabase
+      .rpc("bump_memory_usage", { p_user_id: req.userId, p_ids: ids })
+      .catch((err) => {
+        console.warn("[memory_v1] bump_memory_usage failed", err);
+      });
+  }
 
   // --- Build system prompt ---
   const fragments = character.system_prompt_fragments as {
@@ -858,6 +883,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     displayName,
     userGender,
     memories,
+    memoriesNow: memoryNow,
     userCity,
     cityAsked,
     // Pass1 gets the TONE only (Sarcastic / Flirty / etc) — predictable

@@ -315,12 +315,15 @@ export async function processXpAndProgression(
   }
 
   // ─── 9. Memory count + nudge logic ────────────────────────────────────────
-  const memoryCap = MEMORY_CAP[tier] ?? 15;
+  const memoryCap = MEMORY_CAP[tier] ?? MEMORY_CAP.free;
   const { count: memoryCount } = await supabase
     .from("character_memories")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
-    .eq("character_id", characterId);
+    .eq("character_id", characterId)
+    .is("archived_at", null)
+    .is("reminder_date", null)
+    .in("memory_type", ["fact", "preference", "event"]);
 
   const actualMemoryCount = memoryCount ?? 0;
 

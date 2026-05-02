@@ -1,14 +1,17 @@
 // supabase/functions/consolidate-memories/index.ts
 //
 // Daily cron (04:00 UTC). Consolidates character_memories per user+character:
-//   1. Merge near-duplicate memories (same meaning, different wording) via Haiku
-//   2. Remove stale ephemeral emotions (> 7 days old, importance <= 3)
-//   3. Enforce tier capacity (free: 15, premium: 200)
+//   1. Merge near-duplicate memories (same meaning, different wording) via Haiku [DELETE]
+//   2. Remove stale ephemeral emotions (> 7 days old, importance <= 3) [DELETE]
+//   3. Enforce 50-row active cap by archiving lowest-scored unpinned [UPDATE archived_at]
+// Archived rows stay in the table — restorable via restore_archived_memory RPC.
+// Pinned rows are never archived (spec § 4).
 //
 // Auth: service-role only.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP, CHAT } from "../_shared/config.ts";
+import { pickIdsToArchive, toEvictionCandidate } from "../_shared/memory_eviction.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -21,9 +24,6 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const MAX_FREE_MEMORIES = MEMORY_CAP.free;
-const MAX_PREMIUM_MEMORIES = MEMORY_CAP.unlimited;
-
 // Memories older than this are candidates for ephemeral cleanup
 const EPHEMERAL_AGE_DAYS = CHAT.EPHEMERAL_MEMORY_AGE_DAYS;
 
@@ -35,6 +35,9 @@ interface MemoryRow {
   content: string;
   importance: number;
   created_at: string;
+  pinned: boolean | null;
+  used_count: number | null;
+  last_used_at: string | null;
 }
 
 function isServiceRole(req: Request): boolean {
@@ -74,7 +77,8 @@ Deno.serve(async (req: Request) => {
     const { data: pairs, error: pairsError } = await supabase
       .from("character_memories")
       .select("user_id, character_id")
-      .is("reminder_date", null); // skip actual reminders (they have a date)
+      .is("reminder_date", null) // skip actual reminders (they have a date)
+      .is("archived_at", null); // skip pairs whose only rows are archived
 
     if (pairsError) {
       throw new Error(`Failed to fetch memory pairs: ${pairsError.message}`);
@@ -100,10 +104,11 @@ Deno.serve(async (req: Request) => {
         // Load all memories for this pair
         const { data: memories, error: memError } = await supabase
           .from("character_memories")
-          .select("id, user_id, character_id, memory_type, content, importance, created_at")
+          .select("id, user_id, character_id, memory_type, content, importance, created_at, pinned, used_count, last_used_at")
           .eq("user_id", pair.user_id)
           .eq("character_id", pair.character_id)
           .is("reminder_date", null)
+          .is("archived_at", null)
           .order("importance", { ascending: false });
 
         if (memError || !memories || memories.length < 2) continue;
@@ -147,8 +152,7 @@ Deno.serve(async (req: Request) => {
           .single();
 
         const tier = profile?.subscription_tier ?? "free";
-        const isPremium = tier === "plus" || tier === "unlimited";
-        const maxMemories = isPremium ? MAX_PREMIUM_MEMORIES : MAX_FREE_MEMORIES;
+        const maxMemories = MEMORY_CAP[tier] ?? MEMORY_CAP.free;
 
         // Re-count after merges and ephemeral cleanup
         const { count: currentCount } = await supabase
@@ -156,27 +160,48 @@ Deno.serve(async (req: Request) => {
           .select("id", { count: "exact", head: true })
           .eq("user_id", pair.user_id)
           .eq("character_id", pair.character_id)
-          .is("reminder_date", null);
+          .is("reminder_date", null)
+          .is("archived_at", null);
 
         const excess = (currentCount ?? 0) - maxMemories;
         if (excess > 0) {
-          // Delete lowest-importance memories to fit within cap
-          const { data: lowest } = await supabase
+          // Archive lowest-scored unpinned active memories. We need score-relevant
+          // columns; do NOT reuse the per-pair `memories` from earlier in the loop —
+          // it predates the dedup-merge DELETE, so its row set is stale. Re-fetch.
+          const { data: candidatesRaw, error: candErr } = await supabase
             .from("character_memories")
-            .select("id")
+            .select("id, importance, created_at, used_count, last_used_at, pinned")
             .eq("user_id", pair.user_id)
             .eq("character_id", pair.character_id)
             .is("reminder_date", null)
-            .order("importance", { ascending: true })
-            .order("created_at", { ascending: true })
-            .limit(excess);
+            .is("archived_at", null);
 
-          if (lowest && lowest.length > 0) {
-            await supabase
-              .from("character_memories")
-              .delete()
-              .in("id", lowest.map((m) => m.id));
-            totalCapacityTrimmed += lowest.length;
+          if (candErr) {
+            console.error("[memory_v1] consolidate: candidate fetch failed:", candErr);
+          } else if (candidatesRaw && candidatesRaw.length > 0) {
+            const candidates = (candidatesRaw ?? []).map(toEvictionCandidate);
+
+            const idsToArchive = pickIdsToArchive(candidates, excess, new Date());
+
+            if (idsToArchive.length > 0) {
+              const { error: archiveErr } = await supabase
+                .from("character_memories")
+                .update({ archived_at: new Date().toISOString() })
+                .in("id", idsToArchive);
+
+              if (archiveErr) {
+                console.error("[memory_v1] consolidate: archive failed:", archiveErr);
+              } else {
+                totalCapacityTrimmed += idsToArchive.length;
+              }
+            } else if (excess > 0) {
+              // Defensive log: every active memory is pinned. Cap is intentionally
+              // exceeded until user unpins — pinned never gets archived.
+              console.warn(
+                `[memory_v1] consolidate: pair ${pair.user_id}/${pair.character_id} ` +
+                `is over cap (${currentCount}/${maxMemories}) but all active rows are pinned`,
+              );
+            }
           }
         }
       } catch (pairError) {
