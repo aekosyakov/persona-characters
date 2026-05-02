@@ -139,7 +139,8 @@ Deno.serve(async (req: Request) => {
       .select("id, content, importance, created_at, used_count, last_used_at, pinned")
       .eq("user_id", user_id)
       .eq("character_id", character_id)
-      .is("archived_at", null);
+      .is("archived_at", null)
+      .is("reminder_date", null);
 
     const existingContents = new Set(
       (existingMemories ?? []).map((m: { content: string }) =>
@@ -407,9 +408,14 @@ Respond ONLY with a JSON array of integers, nothing else.`;
         // shared scoreMemory formula (importance + recency + usage).
         // We already loaded the score-relevant columns above — no re-fetch.
         const now = new Date();
+        // Free slots for the new memories AND any existing over-cap (the latter
+        // can happen briefly after restore_archived_memory's "all pinned" branch
+        // runs without grandfathering having caught up).
+        const overCap = Math.max(0, currentCount - maxMemories);
+        const slotsNeeded = memoriesToInsert.length + overCap;
         const idsToArchive = pickIdsToArchive(
           (existingMemories ?? []).map(toEvictionCandidate),
-          memoriesToInsert.length,
+          slotsNeeded,
           now,
         );
 

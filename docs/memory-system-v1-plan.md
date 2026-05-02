@@ -74,10 +74,12 @@ Verification:
 
 ### Task D — Pin / unpin / restore RPCs
 
-New migration `00134_memory_v1_rpcs.sql` with three SECURITY DEFINER functions per spec § 8:
-- `pin_memory(p_memory_id uuid)` — checks ownership, checks tier pin-slot cap, sets `pinned=true`, returns the row (or raises a coded exception on cap-exceeded).
-- `unpin_memory(p_memory_id uuid)` — checks ownership, sets `pinned=false`.
-- `restore_archived_memory(p_memory_id uuid)` — checks ownership, if at active cap archives the lowest-scored non-pinned active memory (calls scoring inline as a CTE; SQL-side sort by `(0.4*importance/10 + 0.4*exp(-extract(epoch...)/2592000.0) + 0.2*COALESCE(...))` is fine — exact match to TS scoring within float tolerance), then sets `archived_at = NULL`.
+Two migrations split the RPC work:
+- `00134_memory_v1_rpcs_recall.sql` — recall-side RPC `bump_memory_usage(p_ids uuid[])` for batch-updating `last_used_at` / `used_count` from the chat path.
+- `00135_memory_v1_pin_rpcs.sql` — three SECURITY DEFINER functions per spec § 8:
+  - `pin_memory(p_memory_id uuid)` — checks ownership, checks tier pin-slot cap, sets `pinned=true`, returns the row (or raises a coded exception on cap-exceeded).
+  - `unpin_memory(p_memory_id uuid)` — checks ownership, sets `pinned=false`.
+  - `restore_archived_memory(p_memory_id uuid)` — checks ownership, if at active cap archives the lowest-scored non-pinned active memory (calls scoring inline as a CTE; SQL-side sort by `(0.4*importance/10 + 0.4*exp(-extract(epoch...)/2592000.0) + 0.2*COALESCE(...))` is fine — exact match to TS scoring within float tolerance), then sets `archived_at = NULL`.
 
 Verification:
 - Deno test or psql session that:
@@ -122,18 +124,22 @@ WHERE user_id = $1 AND character_id = $2
   AND reminder_date IS NULL
 ```
 
-Search the rest of the codebase for any other places that count memories for the UI, fix them too. (Likely in dashboard RPCs migration 00085 — review and update if needed.)
+Search the rest of the codebase for any other places that count memories for the UI, fix them too. The dashboard RPC override shipped as `00136_dashboard_memos_count.sql`, which redefines the dashboard's memos counter to match the spec § 7 rule.
 
 Files:
 - `supabase/functions/_shared/chat_core.ts`
-- `supabase/migrations/<new>` if dashboard RPCs need updating.
+- `supabase/migrations/00136_dashboard_memos_count.sql`
 
 Verification:
 - New test or sanity query against a fixture: emotions / archived / reminder rows are excluded; facts / preferences / events are counted.
 
+### Task I — Read-path archive filter audit
+
+Discovered during Task G review: the original plan only addressed the chat-path memos counter, but five additional read-path callers were loading user-visible memories without filtering archived rows. Fix added `.is('archived_at', null)` to user-visible memory loads in `deliver-photos`, `widget-content`, `generate-guidance`, `scheduled-messages`, and `generate-diary-entry` so archived memos no longer leak into photos, widgets, guidance prompts, scheduled-message generation, or diary entries. Completed.
+
 ### Task H — Grandfathering migration
 
-New migration `00135_memory_v1_grandfather.sql` runs once at deploy:
+New migration `00137_memory_v1_grandfather.sql` runs once at deploy:
 
 ```sql
 -- For every (user_id, character_id) with >50 active memories, archive the
@@ -171,7 +177,7 @@ After all tasks: dispatch a final code-reviewer over the full diff (`git log --o
 
 ## Deploy order
 
-1. `./scripts/deploy_remote.sh` (full — applies migrations 00133, 00134, 00135)
+1. `./scripts/deploy_remote.sh` (full — applies migrations 00133, 00134, 00135, 00136, 00137)
 2. Deploy edge functions with `--no-verify-jwt`:
    - `supabase functions deploy extract-memories --no-verify-jwt`
    - `supabase functions deploy consolidate-memories --no-verify-jwt`
