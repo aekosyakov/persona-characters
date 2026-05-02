@@ -40399,6 +40399,8 @@ VALUES
   ('mode_rockstar', 1, 'plus', 'voice', 'mode_unlock', '{"mode_id": "rockstar"}'::jsonb, 'mode_rockstar', 0),
   ('mode_royalty', 1, 'plus', 'voice', 'mode_unlock', '{"mode_id": "royalty"}'::jsonb, 'mode_royalty', 1),
   ('mode_astrology', 1, 'unlimited', 'voice', 'mode_unlock', '{"mode_id": "astrology"}'::jsonb, 'mode_astrology', 0),
+  ('mode_gen_z', 8, 'free', 'voice', 'mode_unlock', '{"mode_id": "gen_z"}'::jsonb, 'mode_gen_z', 0),
+  ('mode_anime', 14, 'free', 'voice', 'mode_unlock', '{"mode_id": "anime"}'::jsonb, 'mode_anime', 0),
   ('pack_window_view', 3, 'free', 'photo', 'photo_pack', '{"pack_id": "window_view"}'::jsonb, 'pack_window_view', 0),
   ('pack_outdoor', 9, 'free', 'photo', 'photo_pack', '{"pack_id": "outdoor"}'::jsonb, 'pack_outdoor', 0),
   ('pack_cafe', 16, 'free', 'photo', 'photo_pack', '{"pack_id": "cafe"}'::jsonb, 'pack_cafe', 0),
@@ -40416,7 +40418,7 @@ ON CONFLICT (id) DO UPDATE SET
   flavor_key = EXCLUDED.flavor_key,
   display_order = EXCLUDED.display_order;
 
-DELETE FROM public.rewards_catalog WHERE id NOT IN ('feature_photos_unlock', 'mode_poetic', 'mode_nerd', 'mode_vampire', 'mode_noir', 'mode_samurai', 'mode_rockstar', 'mode_royalty', 'mode_astrology', 'pack_window_view', 'pack_outdoor', 'pack_cafe', 'pack_night_out', 'pack_cozy_home', 'pack_travel', 'milestone_lv25', 'milestone_lv50');
+DELETE FROM public.rewards_catalog WHERE id NOT IN ('feature_photos_unlock', 'mode_poetic', 'mode_nerd', 'mode_vampire', 'mode_noir', 'mode_samurai', 'mode_rockstar', 'mode_royalty', 'mode_astrology', 'mode_gen_z', 'mode_anime', 'pack_window_view', 'pack_outdoor', 'pack_cafe', 'pack_night_out', 'pack_cozy_home', 'pack_travel', 'milestone_lv25', 'milestone_lv50');
 
 -- =============================================================================
 -- CHARACTER REWARDS FLAVOR (per-character × flavor_key matrix)
