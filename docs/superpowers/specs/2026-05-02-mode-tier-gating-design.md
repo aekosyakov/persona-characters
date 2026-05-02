@@ -36,7 +36,7 @@ Confirmed against the live `Communication Style` modal (Tone + Roleplay sections
 
 Anything in `communication_styles` that's not in the §2.2 active whitelist and not a personality_type row is dead — no longer rendered by the client. Probable candidates from earlier migrations: `tender`, `philosopher`, `poet` (predecessor of `poetic`), `rapper`, `lovecraft`, `royal` (predecessor of `royalty`), `pirate`, `cowboy`, `mafia`, `yoda`, `bollywood`, `boss`, `detective`, `mentor`, `shakespeare`. The implementation plan must verify against the live DB before applying.
 
-**Caveat (must not deactivate):** `intellectual` and `mysterious` are also DB rows but they are **not picker entries** — `chat_core.ts:567-595` loads them by `personality_type` slug match for personality reasoning patterns. They must remain `is_active = true` regardless of picker presence.
+**Caveat (must not deactivate):** four slugs in `communication_styles` are **not picker entries** but ARE used at runtime — `chat_core.ts:567-595` and `:650-654` load them by `personality_type` slug match for personality reasoning patterns. The four are `intellectual`, `mysterious`, `provocative`, `supportive` — confirmed by grepping `personality_type` literal values in `supabase/seed.sql` (chaotic/chill/etc. you may see in seed are vibe categories on a different column). They must remain `is_active = true` regardless of picker presence. The loaders match by slug only and do **not** currently filter by `is_active`, but defensive whitelisting protects against a future refactor adding the filter and silently breaking personality reasoning across the catalog.
 
 ### 2.4 Reward catalog
 
