@@ -40398,7 +40398,7 @@ VALUES
   ('mode_samurai', 38, 'free', 'voice', 'mode_unlock', '{"mode_id": "samurai"}'::jsonb, 'mode_samurai', 0),
   ('mode_rockstar', 1, 'plus', 'voice', 'mode_unlock', '{"mode_id": "rockstar"}'::jsonb, 'mode_rockstar', 0),
   ('mode_royalty', 1, 'plus', 'voice', 'mode_unlock', '{"mode_id": "royalty"}'::jsonb, 'mode_royalty', 1),
-  ('mode_astrology', 1, 'unlimited', 'voice', 'mode_unlock', '{"mode_id": "astrology"}'::jsonb, 'mode_astrology', 0),
+  ('mode_astrology', 1, 'pro', 'voice', 'mode_unlock', '{"mode_id": "astrology"}'::jsonb, 'mode_astrology', 0),
   ('mode_gen_z', 8, 'free', 'voice', 'mode_unlock', '{"mode_id": "gen_z"}'::jsonb, 'mode_gen_z', 0),
   ('mode_anime', 14, 'free', 'voice', 'mode_unlock', '{"mode_id": "anime"}'::jsonb, 'mode_anime', 0),
   ('pack_window_view', 3, 'free', 'photo', 'photo_pack', '{"pack_id": "window_view"}'::jsonb, 'pack_window_view', 0),
