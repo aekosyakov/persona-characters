@@ -4,9 +4,11 @@
 
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP, CHAT } from "./config.ts";
+import { dripAmountForLevel } from "./credits_drip.ts";
 import {
   type CatalogRow,
   getCatalogTransitions,
+  getRewardsAtLevel,
   getTierUpgradeRewards,
   tierTransitionToLevel,
 } from "./rewards_catalog.ts";
@@ -245,6 +247,41 @@ export async function processXpAndProgression(
         ).catch((err: Error) =>
           console.warn("[rewards] record_level_up_event failed", err),
         );
+      }
+
+      // Photo credits: drip on empty levels, milestone on milestone_credits levels.
+      for (let lvl = prevLevel + 1; lvl <= newLevel; lvl++) {
+        const rewardsAtLevel = getRewardsAtLevel(catalog, lvl);
+        const milestone = rewardsAtLevel.find((r) => r.type === "milestone_credits");
+
+        if (milestone) {
+          const amount = (milestone.payload as { amount: number }).amount;
+          void Promise.resolve(
+            supabase.rpc("grant_photo_credits", {
+              p_user_id: userId,
+              p_delta: amount,
+              p_reason: "milestone",
+              p_reference_id: milestone.id,
+            }),
+          ).catch((err: unknown) =>
+            console.warn("[credits] milestone grant failed", err),
+          );
+        } else if (rewardsAtLevel.length === 0) {
+          const dripAmount = dripAmountForLevel(lvl);
+          void Promise.resolve(
+            supabase.rpc("grant_photo_credits", {
+              p_user_id: userId,
+              p_delta: dripAmount,
+              p_reason: "level_drip",
+              p_reference_id: `lvl_${lvl}`,
+            }),
+          ).catch((err: unknown) =>
+            console.warn("[credits] drip grant failed", err),
+          );
+        }
+        // Else: this level has a non-milestone catalog reward (mode_unlock /
+        // photo_pack / feature_unlock). No drip — the catalog reward is the
+        // celebration for this level.
       }
     }
 

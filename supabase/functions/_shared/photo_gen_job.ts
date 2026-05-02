@@ -157,6 +157,18 @@ export async function runPhotoGenJob(
     // ── Caption (Haiku vision) — fire-and-forget; failure is non-fatal ──
     runCaption(supabase, characterId, messageId, imageBytes, log).catch(() => {});
 
+    // Charge the user one credit on successful generation. Fire-and-forget;
+    // failures here mean the user got a free photo this turn, which is fine —
+    // drift is rare and the next monthly grant smooths it. See spec § 7.
+    void Promise.resolve(supabase.rpc("grant_photo_credits", {
+      p_user_id: userId,
+      p_delta: -1,
+      p_reason: "photo_spend",
+      p_reference_id: messageId,
+    })).catch((err: unknown) =>
+      log("CREDIT_SPEND_FAILED", { error: String(err) }),
+    );
+
     return { ok: true, imageUrl: uploadResult.signedUrl };
   } catch (err) {
     const errMsg = err instanceof Error ? err.message : String(err);
