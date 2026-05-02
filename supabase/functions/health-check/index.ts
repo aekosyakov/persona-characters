@@ -7,6 +7,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendPush } from "../_shared/fcm.ts";
 import { HEALTH } from "../_shared/config.ts";
+import { normalizeTier } from "../_shared/normalize_tier.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -472,12 +473,12 @@ async function buildDetailedSection(
 
   const p = profiles ?? [];
   const now = Date.now();
-  const tiers = { free: 0, plus: 0, unlimited: 0 };
+  const tiers = { free: 0, plus: 0, pro: 0 };
   let active24h = 0;
   let active7d = 0;
   let new7d = 0;
   for (const u of p) {
-    const t = u.subscription_tier as keyof typeof tiers;
+    const t = normalizeTier(u.subscription_tier) as keyof typeof tiers;
     if (t in tiers) tiers[t]++;
     if (u.last_active_at && new Date(u.last_active_at).getTime() > now - day) active24h++;
     if (u.last_active_at && new Date(u.last_active_at).getTime() > now - 7 * day) active7d++;
@@ -589,7 +590,7 @@ async function buildDetailedSection(
 
   return (
     `<b>━━ Users ━━</b>\n` +
-    `  Total: ${p.length} (🆓${tiers.free} ⭐${tiers.plus} 💎${tiers.unlimited})\n` +
+    `  Total: ${p.length} (🆓${tiers.free} ⭐${tiers.plus} 💎${tiers.pro})\n` +
     `  Active: ${active24h} (24h) · ${active7d} (7d) · New: ${new7d}\n\n` +
 
     `<b>━━ Messages ━━</b>\n` +

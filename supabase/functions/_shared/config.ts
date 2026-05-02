@@ -16,7 +16,7 @@
 export const MESSAGE_LIMITS: Record<string, number> = {
   free: 30,    // TOTAL lifetime (demo) — across all characters
   plus: 100,   // per day (decoy tier)
-  unlimited: 500, // per day (Pro — target tier)
+  pro: 500, // per day (Pro — target tier)
 };
 
 /** Image generation limits per subscription tier (MONTHLY).
@@ -26,14 +26,14 @@ export const MESSAGE_LIMITS: Record<string, number> = {
 export const IMAGE_LIMITS: Record<string, number> = {
   free: 10,       // per month
   plus: 100,      // per month
-  unlimited: 250, // per month (Pro)
+  pro: 250, // per month (Pro)
 };
 
 /** Character level cap per subscription tier */
 export const LEVEL_CAP: Record<string, number> = {
   free: 50,
   plus: 100,
-  unlimited: 100,
+  pro: 100,
 };
 
 /** Memory cap per subscription tier (Memory V1).
@@ -42,7 +42,7 @@ export const LEVEL_CAP: Record<string, number> = {
 export const MEMORY_CAP: Record<string, number> = {
   free: 50,
   plus: 50,
-  unlimited: 50,
+  pro: 50,
 };
 
 /** Number of pin slots per subscription tier (Memory V1).
@@ -50,7 +50,7 @@ export const MEMORY_CAP: Record<string, number> = {
 export const PINNED_SLOTS: Record<string, number> = {
   free: 3,
   plus: 10,
-  unlimited: 30,
+  pro: 30,
 };
 
 /** Max active memories surfaced to recall on any single chat turn (Memory V1). */
@@ -60,7 +60,7 @@ export const ACTIVE_RECALL_LIMIT = 20;
 export const UGC_LIMITS: Record<string, number> = {
   free: 3,
   plus: 10,
-  unlimited: 100,
+  pro: 100,
 };
 
 /** Primary chat model for ALL tiers. Switch this string to swap providers
@@ -85,7 +85,7 @@ export const CHAT_FALLBACK_MODEL = "claude-haiku-4-5-20251001";
 export const MODEL_FOR_TIER: Record<string, string> = {
   free: PRIMARY_CHAT_MODEL,
   plus: PRIMARY_CHAT_MODEL,
-  unlimited: PRIMARY_CHAT_MODEL,
+  pro: PRIMARY_CHAT_MODEL,
 };
 
 /** Per-user model override. Wins over MODEL_FOR_TIER. Use sparingly —
@@ -121,7 +121,7 @@ export const MODEL_OVERRIDE_BY_USER_ID: Record<string, string> = {
 export const MAX_TOKENS: Record<string, number> = {
   free: 300,
   plus: 300,
-  unlimited: 300,
+  pro: 300,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════

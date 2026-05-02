@@ -79,7 +79,7 @@ export function transformHistoryMessage(m: HistoryRow): ChatTurn {
   // leaks into Claude's history as a literal pattern, and the next turn
   // Claude pattern-matches and prefixes its reply with "[photo]" too —
   // a self-reinforcing loop that produced selfies on every chat turn for
-  // unlimited-tier users (lena+alexdepijp, 26 Apr).
+  // pro-tier users (lena+alexdepijp, 26 Apr).
   if (m.role === "assistant" && (meta.type === "photo" || meta.type === "ai_generated")) {
     return { role, content: `[You sent a photo with caption: "${m.content}"]` };
   }

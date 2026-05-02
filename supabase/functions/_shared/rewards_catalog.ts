@@ -4,7 +4,7 @@
 // No IO, no Date.now(), no Deno.env reads. Mirrors the design of
 // _shared/memory_recall.ts from the Memory V1 work.
 
-export type Tier = "free" | "plus" | "unlimited";
+export type Tier = "free" | "plus" | "pro";
 export type Category = "photo" | "voice" | "style";
 export type RewardType =
   | "mode_unlock"
@@ -23,7 +23,7 @@ export interface CatalogRow {
   display_order: number;
 }
 
-const TIER_RANK: Record<string, number> = { free: 0, plus: 1, unlimited: 2 };
+const TIER_RANK: Record<string, number> = { free: 0, plus: 1, pro: 2 };
 
 export function tierRank(tier: string): number {
   return TIER_RANK[tier] ?? 0;

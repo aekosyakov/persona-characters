@@ -236,16 +236,16 @@ Deno.test("refundDailySlotIfPaid: tier=plus → calls increment_daily_usage(-1)"
   });
 });
 
-Deno.test("refundDailySlotIfPaid: tier=unlimited → calls increment_daily_usage(-1)", async () => {
+Deno.test("refundDailySlotIfPaid: tier=pro → calls increment_daily_usage(-1)", async () => {
   const { client, rpcCalls } = fakeSupabase();
   // deno-lint-ignore no-explicit-any
-  await refundDailySlotIfPaid(client as any, "unlimited", "user-3");
+  await refundDailySlotIfPaid(client as any, "pro", "user-3");
   assertEquals(rpcCalls.length, 1);
   assertEquals(rpcCalls[0].args.p_user_id, "user-3");
 });
 
 Deno.test("refundDailySlotIfPaid: case-sensitive — 'Free' (capitalised) WOULD refund (documented invariant)", async () => {
-  // Tier strings come from DB (lowercase: free|plus|unlimited). If
+  // Tier strings come from DB (lowercase: free|plus|pro). If
   // something upstream feeds in a capitalised "Free", the guard misses
   // and a refund fires — wrong but recoverable. Document the invariant
   // here: tier MUST be lowercase by the time it reaches this function.

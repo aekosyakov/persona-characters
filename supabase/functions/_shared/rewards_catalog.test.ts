@@ -20,7 +20,7 @@ import {
 
 // ─────────────────────────────────────────────────────────────────────────
 // Fixture — subset of the planned 17-row V1 catalog. Deliberately exercises
-// every code path: free vs plus vs unlimited tier_required, multiple rows at
+// every code path: free vs plus vs pro tier_required, multiple rows at
 // the same level (display_order tiebreak), and rows distributed across the
 // level range to test multi-level transitions. Cast to CatalogRow[] per spec.
 // ─────────────────────────────────────────────────────────────────────────
@@ -32,7 +32,7 @@ const CATALOG: CatalogRow[] = [
   {
     id: "mode_astrology",
     level: 1,
-    tier_required: "unlimited",
+    tier_required: "pro",
     category: "style",
     type: "mode_unlock",
     payload: { mode: "astrology" },
@@ -106,8 +106,8 @@ Deno.test("tierRank: plus → 1", () => {
   assertEquals(tierRank("plus"), 1);
 });
 
-Deno.test("tierRank: unlimited → 2", () => {
-  assertEquals(tierRank("unlimited"), 2);
+Deno.test("tierRank: pro → 2", () => {
+  assertEquals(tierRank("pro"), 2);
 });
 
 Deno.test("tierRank: unknown tier defaults to 0", () => {
@@ -142,14 +142,14 @@ Deno.test("availableNow: premium reward with plus tier returns true at level 1",
   assertEquals(availableNow(rockstar, 1, "plus"), true);
 });
 
-Deno.test("availableNow: unlimited-only (Astrology) with plus tier returns false", () => {
+Deno.test("availableNow: pro-only (Astrology) with plus tier returns false", () => {
   const astrology = CATALOG.find((r) => r.id === "mode_astrology")!;
   assertEquals(availableNow(astrology, 1, "plus"), false);
 });
 
-Deno.test("availableNow: unlimited-only with unlimited tier returns true", () => {
+Deno.test("availableNow: pro-only with pro tier returns true", () => {
   const astrology = CATALOG.find((r) => r.id === "mode_astrology")!;
-  assertEquals(availableNow(astrology, 1, "unlimited"), true);
+  assertEquals(availableNow(astrology, 1, "pro"), true);
 });
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -218,8 +218,8 @@ Deno.test(
 );
 
 Deno.test("getCatalogTransitions: results sorted by level ascending", () => {
-  const out = getCatalogTransitions(CATALOG, 0, 30, "unlimited");
-  // unlimited tier sees everything in the (0, 30] window.
+  const out = getCatalogTransitions(CATALOG, 0, 30, "pro");
+  // pro tier sees everything in the (0, 30] window.
   // Level 1 rows in display_order/id order, then 5, 6, 18.
   assertEquals(out.map((r) => r.id), [
     "mode_astrology",        // Lv 1, do=0, id < rockstar
@@ -244,23 +244,23 @@ Deno.test("getCatalogTransitions: results sorted by level ascending", () => {
 // getTierUpgradeRewards — newly available because of a tier bump only
 // ─────────────────────────────────────────────────────────────────────────
 
-Deno.test("getTierUpgradeRewards: free → plus returns Rockstar + Royalty (no Pro/unlimited)", () => {
+Deno.test("getTierUpgradeRewards: free → plus returns Rockstar + Royalty (no Pro)", () => {
   const out = getTierUpgradeRewards(CATALOG, "free", "plus", 50);
   // Level filter passes (user is at 50). Tier window is (0, 1].
   // Only plus-required rows qualify: Rockstar + Royalty. Astrology stays
-  // gated behind unlimited.
+  // gated behind pro.
   const ids = out.map((r) => r.id).sort();
   assertEquals(ids, ["mode_rockstar", "mode_royalty"]);
 });
 
-Deno.test("getTierUpgradeRewards: plus → unlimited returns only Astrology", () => {
-  const out = getTierUpgradeRewards(CATALOG, "plus", "unlimited", 50);
+Deno.test("getTierUpgradeRewards: plus → pro returns only Astrology", () => {
+  const out = getTierUpgradeRewards(CATALOG, "plus", "pro", 50);
   const ids = out.map((r) => r.id).sort();
   assertEquals(ids, ["mode_astrology"]);
 });
 
-Deno.test("getTierUpgradeRewards: free → unlimited returns Rockstar + Royalty + Astrology", () => {
-  const out = getTierUpgradeRewards(CATALOG, "free", "unlimited", 50);
+Deno.test("getTierUpgradeRewards: free → pro returns Rockstar + Royalty + Astrology", () => {
+  const out = getTierUpgradeRewards(CATALOG, "free", "pro", 50);
   const ids = out.map((r) => r.id).sort();
   assertEquals(ids, ["mode_astrology", "mode_rockstar", "mode_royalty"]);
 });
@@ -270,7 +270,7 @@ Deno.test("getTierUpgradeRewards: same tier returns []", () => {
 });
 
 Deno.test("getTierUpgradeRewards: downgrade returns []", () => {
-  assertEquals(getTierUpgradeRewards(CATALOG, "unlimited", "free", 50), []);
+  assertEquals(getTierUpgradeRewards(CATALOG, "pro", "free", 50), []);
 });
 
 Deno.test(
@@ -305,22 +305,22 @@ Deno.test("tierTransitionToLevel: free → plus returns -1", () => {
   assertEquals(tierTransitionToLevel("free", "plus"), -1);
 });
 
-Deno.test("tierTransitionToLevel: plus → unlimited returns -2", () => {
-  assertEquals(tierTransitionToLevel("plus", "unlimited"), -2);
+Deno.test("tierTransitionToLevel: plus → pro returns -2", () => {
+  assertEquals(tierTransitionToLevel("plus", "pro"), -2);
 });
 
-Deno.test("tierTransitionToLevel: free → unlimited returns -3", () => {
-  assertEquals(tierTransitionToLevel("free", "unlimited"), -3);
+Deno.test("tierTransitionToLevel: free → pro returns -3", () => {
+  assertEquals(tierTransitionToLevel("free", "pro"), -3);
 });
 
 Deno.test("tierTransitionToLevel: same tier returns 0", () => {
   assertEquals(tierTransitionToLevel("plus", "plus"), 0);
   assertEquals(tierTransitionToLevel("free", "free"), 0);
-  assertEquals(tierTransitionToLevel("unlimited", "unlimited"), 0);
+  assertEquals(tierTransitionToLevel("pro", "pro"), 0);
 });
 
 Deno.test("tierTransitionToLevel: downgrade returns 0", () => {
-  assertEquals(tierTransitionToLevel("unlimited", "free"), 0);
-  assertEquals(tierTransitionToLevel("unlimited", "plus"), 0);
+  assertEquals(tierTransitionToLevel("pro", "free"), 0);
+  assertEquals(tierTransitionToLevel("pro", "plus"), 0);
   assertEquals(tierTransitionToLevel("plus", "free"), 0);
 });
