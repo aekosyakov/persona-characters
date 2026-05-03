@@ -124,7 +124,49 @@ function flavorDescription(
   }
 }
 
-/** Pull the title from the flavor jsonb; fall back to flavor_key prettified. */
+// Catalog-wide default titles. Used when no per-character flavor row exists
+// (UGC characters and fresh seeds). English only for V1; per-character
+// Russian + voice intros still come from character_rewards_flavor.
+//
+// Keep packs/modes in sync with chip_catalog.dart in persona_ai. Keep the
+// full set in sync with rewards_catalog.flavor_key on the server — a missing
+// entry silently degrades UGC to the raw-key fallback.
+const DEFAULT_TITLES: Record<string, string> = {
+  // Photo packs — keep in sync with chip_catalog.dart SCENE_PACKS
+  "pack_base": "Base Pack",
+  "pack_night": "Night Pack",
+  "pack_weather": "Weather Pack",
+  "pack_style": "Style Pack",
+  "pack_cozy": "Cozy Pack",
+  "pack_date": "Date Pack",
+  "pack_vibe": "Vibe Pack",
+  "pack_real": "Real Pack",
+  "pack_active": "Active Pack",
+  "pack_daily_life": "Daily Life Pack",
+  "pack_party": "Party Pack",
+  "pack_cinematic": "Cinematic Pack",
+
+  // Modes — keep in sync with chip_catalog.dart MODE_METADATA
+  "mode_vampire": "Vampire Mode",
+  "mode_noir": "Noir Mode",
+  "mode_samurai": "Samurai Mode",
+  "mode_nerd": "Nerd Mode",
+  "mode_poetic": "Poetic Mode",
+  "mode_rockstar": "Rockstar Mode",
+  "mode_royalty": "Royalty Mode",
+  "mode_astrology": "Astrology Mode",
+  "mode_anime": "Anime Mode",
+  "mode_gen_z": "Gen Z Mode",
+
+  // Milestones
+  "milestone_lv25": "Level 25",
+  "milestone_lv50": "Level 50",
+
+  // Feature unlocks
+  "feature_photos_unlock": "Photos unlock",
+};
+
+/** Pull the title from the flavor jsonb; fall back to default by flavor_key. */
 function flavorTitle(
   flavorKey: string,
   flavor: Record<string, unknown>,
@@ -132,8 +174,7 @@ function flavorTitle(
   if (typeof flavor.title === "string" && flavor.title.length > 0) {
     return flavor.title;
   }
-  // Fallback for missing flavor rows (UGC chars or fresh seeds).
-  return flavorKey;
+  return DEFAULT_TITLES[flavorKey] ?? flavorKey;
 }
 
 /**
