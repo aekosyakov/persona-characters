@@ -20,7 +20,8 @@ import {
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { callLLM } from "./llm_provider.ts";
 import { PRIMARY_CHAT_MODEL, CHAT_FALLBACK_MODEL } from "./config.ts";
-import type { DailyLookPayload } from "./level_up_cards.ts";
+import type { DailyLookPayload, WeeklyPlaylistPayload } from "./level_up_cards.ts";
+import { deriveTopArtists } from "./music_patterns.ts";
 
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
@@ -109,6 +110,7 @@ interface CharacterRow {
   name?: string | null;
   display_name?: string | null;
   system_prompt?: string | null;
+  favorites?: unknown;
 }
 
 interface BuildPromptArgs {
@@ -562,4 +564,288 @@ async function markRun(
   if (error) {
     console.warn("[ritual_emit] markRun update failed", error);
   }
+}
+
+// ─── Weekly Playlist (sub-spec I) ──────────────────────────────────────
+
+// Re-export the type and helper so this commit doesn't trip the
+// no-unused-vars lint rule. Task 4 wires both into runWeeklyPlaylistForUser.
+export type { WeeklyPlaylistPayload };
+export { deriveTopArtists };
+
+/** Apple Music connection check. Returns true if user has an apple_music row. */
+export async function isAppleMusicConnected(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("user_integrations")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("integration_type", "apple_music")
+    .limit(1)
+    .maybeSingle();
+  if (error) {
+    console.error("[ritual_emit] apple_music check failed", error);
+    return false;
+  }
+  return data != null;
+}
+
+/**
+ * Pull the character's known music favorites from `characters.favorites`
+ * jsonb column. Tolerates string, string[], or missing values.
+ */
+export function characterMusicFavorites(
+  characterFavorites: unknown,
+): string[] {
+  if (!characterFavorites || typeof characterFavorites !== "object") return [];
+  const m = (characterFavorites as { music?: unknown }).music;
+  if (Array.isArray(m)) {
+    return m.filter((s): s is string => typeof s === "string" && s.length > 0);
+  }
+  if (typeof m === "string" && m.length > 0) return [m];
+  return [];
+}
+
+/** True if the given UTC instant lands on Monday in the given IANA TZ. */
+export function isMondayInTimezone(now: Date, timezone: string): boolean {
+  try {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: timezone,
+      weekday: "long",
+    });
+    return fmt.format(now) === "Monday";
+  } catch {
+    // Bad timezone → fall back to UTC.
+    return new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(now) === "Monday";
+  }
+}
+
+interface WeeklyPlaylistPromptArgs {
+  character: CharacterRow;
+  topArtists: string[];          // empty array when no/low data
+  characterFavorites: string[];  // from characters.favorites.music
+  localDateHuman: string;
+  hasAppleMusic: boolean;
+}
+
+/**
+ * State A — Apple Music NOT connected. Tiny prompt; LLM returns just `text`.
+ */
+export function buildWeeklyPlaylistSetupPrompt(
+  args: WeeklyPlaylistPromptArgs,
+): BuiltPrompt {
+  const { character, localDateHuman } = args;
+  const characterName =
+    (character.display_name as string | undefined) ||
+    (character.name as string | undefined) ||
+    character.id;
+  const system = (character.system_prompt ?? "").trim()
+    || `You are ${characterName}, a character in a chat product.`;
+
+  const user = `Today is ${localDateHuman}.
+
+Send a Weekly Playlist setup card — the user hasn't connected Apple Music
+yet, so we can't build their playlist. In ${characterName}'s voice, write
+ONE short message (80-180 chars, RU primary) that:
+- Acknowledges Monday / playlist energy
+- Gently nudges to connect Apple Music
+- Stays casual, no marketing copy
+
+Output STRICT JSON only, no preamble or commentary:
+
+{
+  "text": "<RU, 80-180 chars, character voice, casual nudge to connect>"
+}
+
+Stay in voice. No fourth wall.`;
+
+  return { system, user };
+}
+
+/**
+ * State B — Apple Music connected. Prompt branches on whether the user has
+ * enough listening data (≥3 top artists) to anchor on. Either branch produces
+ * the same {text, tracks} JSON output shape.
+ */
+export function buildWeeklyPlaylistPrompt(
+  args: WeeklyPlaylistPromptArgs,
+): BuiltPrompt {
+  const { character, topArtists, characterFavorites, localDateHuman } = args;
+  const characterName =
+    (character.display_name as string | undefined) ||
+    (character.name as string | undefined) ||
+    character.id;
+  const system = (character.system_prompt ?? "").trim()
+    || `You are ${characterName}, a character in a chat product.`;
+
+  const userAnchored = topArtists.length >= 3;
+  const characterFavBlock = characterFavorites.length > 0
+    ? characterFavorites.join(", ")
+    : "(no specific favorites recorded)";
+
+  const branchBlock = userAnchored
+    ? `The user has been listening to: ${topArtists.join(", ")}.
+Pick tracks that fit their taste — anchored to those artists' world,
+but bring some of YOUR character recommendations too. Mix what they
+already love with one or two stretches.`
+    : `The user hasn't given me much music data yet, so today's playlist is
+MY taste — share tracks YOU love (real artists, real tracks). Brief
+character-voice "why" each.`;
+
+  const user = `Today is ${localDateHuman}.
+
+Send a "Weekly Playlist" — 5 to 8 real, listenable tracks for the user's
+week ahead. Match ${characterName}'s voice and the user's relationship vibe.
+
+${branchBlock}
+
+Your character's known music favorites (use as flavor regardless):
+${characterFavBlock}
+
+Output STRICT JSON only, no preamble or commentary:
+
+{
+  "text": "<RU primary, 120-220 chars, character voice intro to the playlist>",
+  "tracks": [
+    { "title": "<real song title>", "artist": "<real artist name>", "why": "<RU, 1 short line>" }
+  ]
+}
+
+Rules:
+- Exactly 5 to 8 tracks. Real tracks only — don't invent songs. If unsure, omit.
+- Don't repeat the same artist more than twice.
+- text references the playlist's vibe, doesn't list track names.
+- Stay in voice. No fourth wall.
+- "why" is short — 30-80 chars each, in ${characterName}'s voice.`;
+
+  return { system, user };
+}
+
+interface ParsedSetupCard { text: string }
+interface ParsedPlaylistCard {
+  text: string;
+  tracks: Array<{ title: string; artist: string; why: string }>;
+}
+
+/** Validate state-A LLM output: { text }. */
+export function validateSetupOutput(raw: unknown): ParsedSetupCard | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const obj = raw as Record<string, unknown>;
+  const text = obj.text;
+  if (typeof text !== "string" || text.length < 20 || text.length > 280) return null;
+  return { text };
+}
+
+/** Validate state-B LLM output: { text, tracks[3-10] }. */
+export function validatePlaylistOutput(raw: unknown): ParsedPlaylistCard | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const obj = raw as Record<string, unknown>;
+  const text = obj.text;
+  const tracks = obj.tracks;
+  if (typeof text !== "string" || text.length < 50 || text.length > 280) return null;
+  if (!Array.isArray(tracks)) return null;
+  if (tracks.length < 3 || tracks.length > 10) return null;
+
+  const cleaned: ParsedPlaylistCard["tracks"] = [];
+  const artistCounts = new Map<string, number>();
+  for (const t of tracks) {
+    if (typeof t !== "object" || t === null) return null;
+    const tr = t as Record<string, unknown>;
+    const title = tr.title;
+    const artist = tr.artist;
+    const why = tr.why;
+    if (
+      typeof title !== "string" || title.length === 0 ||
+      typeof artist !== "string" || artist.length === 0 ||
+      typeof why !== "string" || why.length === 0 || why.length > 100
+    ) return null;
+    // Defensive: no artist > 3 times
+    const count = (artistCounts.get(artist) ?? 0) + 1;
+    if (count > 3) return null;
+    artistCounts.set(artist, count);
+    cleaned.push({ title, artist, why });
+  }
+  return { text, tracks: cleaned };
+}
+
+/** Single-attempt LLM call for the setup-card text. */
+async function generateSetupOnce(
+  built: BuiltPrompt,
+  model: string,
+): Promise<ParsedSetupCard | null> {
+  let result;
+  try {
+    result = await callLLM({
+      model,
+      maxTokens: 400,
+      systemPrompt: built.system,
+      messages: [{ role: "user", content: built.user }],
+    });
+  } catch (err) {
+    console.error(`[ritual_emit] WP setup LLM threw (model=${model})`, err);
+    return null;
+  }
+  if (!result || typeof result.fullText !== "string") return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonFence(result.fullText));
+  } catch {
+    console.error(`[ritual_emit] WP setup JSON parse failed (model=${model})`);
+    return null;
+  }
+  return validateSetupOutput(parsed);
+}
+
+/** PRIMARY → FALLBACK retry for state-A setup card. */
+export async function generateWeeklyPlaylistSetup(
+  built: BuiltPrompt,
+): Promise<ParsedSetupCard | null> {
+  const primary = await generateSetupOnce(built, PRIMARY_CHAT_MODEL);
+  if (primary) return primary;
+  console.warn(
+    `[ritual_emit] WP setup primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
+  );
+  return await generateSetupOnce(built, CHAT_FALLBACK_MODEL);
+}
+
+/** Single-attempt LLM call for the playlist card. */
+async function generatePlaylistOnce(
+  built: BuiltPrompt,
+  model: string,
+): Promise<ParsedPlaylistCard | null> {
+  let result;
+  try {
+    result = await callLLM({
+      model,
+      maxTokens: 1500,
+      systemPrompt: built.system,
+      messages: [{ role: "user", content: built.user }],
+    });
+  } catch (err) {
+    console.error(`[ritual_emit] WP playlist LLM threw (model=${model})`, err);
+    return null;
+  }
+  if (!result || typeof result.fullText !== "string") return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonFence(result.fullText));
+  } catch {
+    console.error(`[ritual_emit] WP playlist JSON parse failed (model=${model})`);
+    return null;
+  }
+  return validatePlaylistOutput(parsed);
+}
+
+/** PRIMARY → FALLBACK retry for state-B playlist card. */
+export async function generateWeeklyPlaylist(
+  built: BuiltPrompt,
+): Promise<ParsedPlaylistCard | null> {
+  const primary = await generatePlaylistOnce(built, PRIMARY_CHAT_MODEL);
+  if (primary) return primary;
+  console.warn(
+    `[ritual_emit] WP playlist primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
+  );
+  return await generatePlaylistOnce(built, CHAT_FALLBACK_MODEL);
 }
