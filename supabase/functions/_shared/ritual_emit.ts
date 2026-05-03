@@ -21,13 +21,14 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { callLLM } from "./llm_provider.ts";
 import { PRIMARY_CHAT_MODEL, CHAT_FALLBACK_MODEL } from "./config.ts";
 import type {
+  CityRadarPayload,
   DailyLookPayload,
   FridayWatchlistPayload,
   WeeklyPlaylistPayload,
 } from "./level_up_cards.ts";
 import { deriveTopArtists } from "./music_patterns.ts";
 import { getTvContext } from "./tvmaze_context.ts";
-import { type NearbyEvent } from "./concert_context.ts";
+import { findNearbyEvents, type NearbyEvent } from "./concert_context.ts";
 
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
@@ -1839,4 +1840,255 @@ export async function generateCityRadar(
     `[ritual_emit] CR primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
   );
   return await generateCityRadarOnce(built, candidates, state, CHAT_FALLBACK_MODEL);
+}
+
+/**
+ * Sub-spec K — Thursday City Radar orchestrator.
+ * Returns a RunOutcome usable by cron-rituals stats.
+ */
+export async function runCityRadarForUser(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+): Promise<RunOutcome> {
+  const { userId, characterId, timezone, localDate, now } = args;
+
+  // 1. Cadence gate.
+  if (!isThursdayInTimezone(now, timezone)) {
+    return { kind: "skipped", reason: "not_thursday" };
+  }
+
+  // 2. Lazy-create user_character_rituals row if missing.
+  await supabase.from("user_character_rituals").upsert({
+    user_id: userId,
+    character_id: characterId,
+    ritual_id: "city_radar",
+    enabled: true,
+    state: "active",
+  }, { onConflict: "user_id,character_id,ritual_id", ignoreDuplicates: true });
+
+  // 3. Read row; skip if disabled or non-active.
+  const { data: ucr } = await supabase
+    .from("user_character_rituals")
+    .select("enabled, state, context_data")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("ritual_id", "city_radar")
+    .maybeSingle();
+  if (!ucr || ucr.enabled === false || ucr.state !== "active") {
+    return { kind: "skipped", reason: "disabled_or_inactive" };
+  }
+
+  // 4. Reserve today's run via INSERT ... ON CONFLICT semantics.
+  const { error: queueErr, count } = await supabase
+    .from("ritual_runs")
+    .insert({
+      user_id: userId,
+      character_id: characterId,
+      ritual_id: "city_radar",
+      status: "queued",
+      dedup_key: localDate,
+    }, { count: "exact" });
+  if (queueErr) {
+    const code = (queueErr as { code?: string }).code;
+    if (code === "23505") return { kind: "skipped", reason: "already_ran_this_week" };
+    console.error("[ritual_emit] CR queue insert failed", queueErr);
+    return { kind: "failed", reason: "queue_failed" };
+  }
+  if ((count ?? 0) === 0) {
+    return { kind: "skipped", reason: "already_ran_this_week" };
+  }
+
+  // 5-12 wrapped in defensive try/catch (sub-specs H/I/J lesson).
+  try {
+    // 5. Find user's most recent conversation with this character.
+    const { data: convo } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .order("last_message_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (!convo?.id) {
+      await markCityRun(supabase, args, "skipped", "no_conversation", null);
+      return { kind: "skipped", reason: "no_conversation" };
+    }
+    const conversationId = convo.id as string;
+
+    // 6. Read character (system_prompt, name, favorites).
+    const { data: character } = await supabase
+      .from("characters")
+      .select("id, name, system_prompt, favorites")
+      .eq("id", characterId)
+      .maybeSingle();
+    if (!character) {
+      await markCityRun(supabase, args, "failed", "character_not_found", null);
+      return { kind: "failed", reason: "character_not_found" };
+    }
+
+    // 7. Read profile + Ticketmaster integration → state.
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("city, city_lat, city_lon")
+      .eq("id", userId)
+      .maybeSingle();
+    const { data: tmInt } = await supabase
+      .from("user_integrations")
+      .select("context_data")
+      .eq("user_id", userId)
+      .eq("integration_type", "ticketmaster")
+      .maybeSingle();
+    const state = deriveCityRadarState(profile ?? null, tmInt ?? null);
+    const categories = ((tmInt?.context_data as Record<string, unknown> | null)?.categories as string[] | undefined) ?? [];
+
+    // 8. Fetch candidate events (skip API call entirely on State A).
+    let candidates: NearbyEvent[] = [];
+    if (state !== "A") {
+      const cb = state === "B"
+        ? [] // empty array → "all categories" via Task 3 override
+        : categories;
+      const events = await findNearbyEvents(supabase, userId, 100, cb);
+      candidates = events ?? [];
+    }
+
+    // 9. Ring-buffer filter.
+    const surfaced = loadSurfacedEventIds(ucr.context_data);
+    const surfacedSet = new Set(surfaced);
+    const fresh = candidates.filter(c => !surfacedSet.has(c.id));
+    // Cap to top 12 LLM input. findNearbyEvents already sorts top_artist
+    // matches first then by date, so .slice(0, 12) preserves quality.
+    const llmCandidates = fresh.slice(0, 12);
+
+    // 10. topArtists for prompt context (only meaningful in State C with "music")
+    let topArtists: string[] = [];
+    if (state === "C" && categories.includes("music")) {
+      const { data: musicInt } = await supabase
+        .from("user_integrations")
+        .select("context_data")
+        .eq("user_id", userId)
+        .eq("integration_type", "apple_music")
+        .maybeSingle();
+      topArtists = (((musicInt?.context_data as Record<string, unknown> | null)?.top_artists as string[] | undefined) ?? []).slice(0, 12);
+    }
+
+    const localDateHuman = formatLocalDateHuman(localDate, timezone);
+
+    // 11. Build prompt + generate.
+    const built = buildCityRadarPrompt({
+      character: character as CharacterRow,
+      city: profile?.city ?? null,
+      state,
+      candidates: llmCandidates,
+      categories,
+      topArtists,
+      localDateHuman,
+    });
+    const parsed = await generateCityRadar(built, llmCandidates, state);
+    if (!parsed) {
+      await markCityRun(supabase, args, "failed", "generation_failed", null);
+      return { kind: "failed", reason: "generation_failed" };
+    }
+
+    // 12. Build payload, insert messages row, mark delivered, update ring buffer.
+    const stateAActions: CityRadarPayload["actions"] = [
+      { label: "Connect Ticketmaster", type: "connect_ticketmaster" },
+      { label: "Discuss", type: "chat", content: "почему мне стоит подключить Ticketmaster?" },
+    ];
+    const stateBCActions: CityRadarPayload["actions"] = [
+      { label: "Open Ticketmaster", type: "ticketmaster" },
+      { label: "Discuss", type: "chat", content: "почему такой выбор?" },
+    ];
+
+    // Re-attach url to the payload events from the matching candidates.
+    const eventsWithUrl = parsed.events.map((e) => {
+      const match = llmCandidates.find(c => c.name === e.name && c.date === e.date);
+      return match?.ticketUrl ? { ...e, url: match.ticketUrl } : e;
+    });
+
+    const payload: CityRadarPayload = {
+      title: "City Radar",
+      text: parsed.text,
+      events: eventsWithUrl,
+      actions: state === "A" ? stateAActions : stateBCActions,
+    };
+
+    const { error: msgErr } = await supabase.from("messages").insert({
+      conversation_id: conversationId,
+      role: "assistant",
+      content: "",
+      metadata: {
+        kind: "card",
+        card_kind: "city_radar",
+        version: 1,
+        payload,
+      },
+    });
+    if (msgErr) {
+      console.error("[ritual_emit] CR messages insert failed", msgErr);
+      await markCityRun(supabase, args, "failed", "messages_insert_failed", null);
+      return { kind: "failed", reason: "messages_insert_failed" };
+    }
+
+    // Mark delivered + update ring buffer with delivered event ids.
+    await markCityRun(supabase, args, "delivered", null, payload);
+
+    const deliveredIds = parsed.events
+      .map((e) => llmCandidates.find(c => c.name === e.name && c.date === e.date)?.id)
+      .filter((id): id is string => typeof id === "string" && id.length > 0);
+    await appendSurfacedEventIds(supabase, args, deliveredIds);
+
+    // next_run_at: rough next-Thursday-noon-UTC; informational only.
+    const nextThursdayUtc = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    nextThursdayUtc.setUTCHours(12, 0, 0, 0);
+    await supabase.from("user_character_rituals")
+      .update({
+        last_run_at: now.toISOString(),
+        next_run_at: nextThursdayUtc.toISOString(),
+        updated_at: now.toISOString(),
+      })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .eq("ritual_id", "city_radar");
+
+    return { kind: "delivered" };
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    const stack = err instanceof Error ? (err.stack ?? "") : "";
+    console.error("[ritual_emit] CR unexpected throw", detail, "\nstack:", stack);
+    const stackHead = stack.split("\n").slice(0, 2).join(" | ").slice(0, 150);
+    await markCityRun(
+      supabase,
+      args,
+      "failed",
+      `unexpected:${detail.slice(0, 80)} | ${stackHead}`,
+      null,
+    );
+    return { kind: "failed", reason: "unexpected_throw" };
+  }
+}
+
+/** Update the queued ritual_runs row (city_radar) to its final status. */
+async function markCityRun(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+  status: "delivered" | "skipped" | "failed",
+  skipReason: string | null,
+  payload: CityRadarPayload | null,
+): Promise<void> {
+  const update: Record<string, unknown> = { status };
+  if (skipReason) update.skip_reason = skipReason;
+  if (status === "delivered") {
+    update.delivered_at = new Date().toISOString();
+    update.output_type = "event_card";
+    update.output_payload = payload;
+  }
+  const { error } = await supabase.from("ritual_runs")
+    .update(update)
+    .eq("user_id", args.userId)
+    .eq("character_id", args.characterId)
+    .eq("ritual_id", "city_radar")
+    .eq("dedup_key", args.localDate);
+  if (error) {
+    console.warn("[ritual_emit] CR markRun update failed", error);
+  }
 }
