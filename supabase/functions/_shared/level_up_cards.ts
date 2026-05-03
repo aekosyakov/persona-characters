@@ -71,7 +71,11 @@ export interface WeeklyPlaylistPayload {
   title: string;
   text: string;
   tracks: Array<{ title: string; artist: string; why: string }>;
-  actions: Array<{ label: string; type: "music" | "chat"; content?: string }>;
+  actions: Array<{
+    label: string;
+    type: "music" | "chat" | "connect_apple_music";
+    content?: string;
+  }>;
 }
 
 export interface FridayWatchlistPayload {
