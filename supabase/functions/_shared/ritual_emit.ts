@@ -1578,12 +1578,12 @@ export function deriveCityRadarState(
 /** Maximum size of the per-(user, character) surfaced-events ring buffer. */
 const CITY_RADAR_RING_MAX = 50;
 
-/** Read the last-N surfaced event ids from user_character_rituals.context_data. */
+/** Read the last-N surfaced event ids from user_character_rituals.settings. */
 export function loadSurfacedEventIds(
-  ucrContext: unknown,
+  ucrSettings: unknown,
 ): string[] {
-  if (!ucrContext || typeof ucrContext !== "object") return [];
-  const raw = (ucrContext as Record<string, unknown>)["surfaced_event_ids"];
+  if (!ucrSettings || typeof ucrSettings !== "object") return [];
+  const raw = (ucrSettings as Record<string, unknown>)["surfaced_event_ids"];
   if (!Array.isArray(raw)) return [];
   return raw.filter((s): s is string => typeof s === "string" && s.length > 0);
 }
@@ -1601,20 +1601,20 @@ export async function appendSurfacedEventIds(
   if (deliveredIds.length === 0) return;
   const { data: ucr } = await supabase
     .from("user_character_rituals")
-    .select("context_data")
+    .select("settings")
     .eq("user_id", args.userId)
     .eq("character_id", args.characterId)
     .eq("ritual_id", "city_radar")
     .maybeSingle();
-  const existing = loadSurfacedEventIds(ucr?.context_data);
+  const existing = loadSurfacedEventIds(ucr?.settings);
   const merged = [...existing, ...deliveredIds].slice(-CITY_RADAR_RING_MAX);
-  const newCtx = {
-    ...((ucr?.context_data as Record<string, unknown>) ?? {}),
+  const newSettings = {
+    ...((ucr?.settings as Record<string, unknown>) ?? {}),
     surfaced_event_ids: merged,
   };
   const { error } = await supabase
     .from("user_character_rituals")
-    .update({ context_data: newCtx })
+    .update({ settings: newSettings })
     .eq("user_id", args.userId)
     .eq("character_id", args.characterId)
     .eq("ritual_id", "city_radar");
@@ -1869,7 +1869,7 @@ export async function runCityRadarForUser(
   // 3. Read row; skip if disabled or non-active.
   const { data: ucr } = await supabase
     .from("user_character_rituals")
-    .select("enabled, state, context_data")
+    .select("enabled, state, settings")
     .eq("user_id", userId)
     .eq("character_id", characterId)
     .eq("ritual_id", "city_radar")
@@ -1952,7 +1952,7 @@ export async function runCityRadarForUser(
     }
 
     // 9. Ring-buffer filter.
-    const surfaced = loadSurfacedEventIds(ucr.context_data);
+    const surfaced = loadSurfacedEventIds(ucr.settings);
     const surfacedSet = new Set(surfaced);
     const fresh = candidates.filter(c => !surfacedSet.has(c.id));
     // Cap to top 12 LLM input. findNearbyEvents already sorts top_artist
