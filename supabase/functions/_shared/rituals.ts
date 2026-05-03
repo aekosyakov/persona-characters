@@ -72,10 +72,10 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     required_integrations: ["music"],
     requires_city: false,
     output_type: "playlist_card",
-    default_enabled: false,
+    default_enabled: true,
     primary_only: true,
     tier_required: "free",
-    shipped: false,
+    shipped: true,
   },
   friday_watchlist: {
     id: "friday_watchlist",
