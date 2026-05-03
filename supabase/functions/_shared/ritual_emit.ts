@@ -568,11 +568,6 @@ async function markRun(
 
 // ─── Weekly Playlist (sub-spec I) ──────────────────────────────────────
 
-// Re-export the type and helper so this commit doesn't trip the
-// no-unused-vars lint rule. Task 4 wires both into runWeeklyPlaylistForUser.
-export type { WeeklyPlaylistPayload };
-export { deriveTopArtists };
-
 /** Apple Music connection check. Returns true if user has an apple_music row. */
 export async function isAppleMusicConnected(
   supabase: SupabaseClient,
@@ -848,4 +843,244 @@ export async function generateWeeklyPlaylist(
     `[ritual_emit] WP playlist primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
   );
   return await generatePlaylistOnce(built, CHAT_FALLBACK_MODEL);
+}
+
+/**
+ * Weekly Playlist orchestrator. Fires only on user's local Monday.
+ *
+ * Idempotent via UNIQUE(user, character, ritual, dedup_key) where
+ * dedup_key = the local Monday's YYYY-MM-DD.
+ *
+ * Card variant chosen at runtime:
+ *  - Apple Music NOT connected → state A: {text only, tracks=[], Connect CTA}
+ *  - Apple Music connected     → state B: {text, tracks[5-8], Open in Apple Music CTA}
+ *    Within state B the LLM prompt branches by topArtists.length (≥3 vs <3).
+ */
+export async function runWeeklyPlaylistForUser(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+): Promise<RunOutcome> {
+  const { userId, characterId, timezone, localDate, now } = args;
+
+  // 1. Cadence gate — only Mondays in user TZ.
+  if (!isMondayInTimezone(now, timezone)) {
+    return { kind: "skipped", reason: "not_monday" };
+  }
+
+  // 2. Lazy-create user_character_rituals row if missing.
+  await supabase.from("user_character_rituals").upsert({
+    user_id: userId,
+    character_id: characterId,
+    ritual_id: "weekly_playlist",
+    enabled: true,
+    state: "active",
+  }, { onConflict: "user_id,character_id,ritual_id", ignoreDuplicates: true });
+
+  // 3. Read row; skip if disabled or non-active.
+  const { data: ucr } = await supabase
+    .from("user_character_rituals")
+    .select("enabled, state")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("ritual_id", "weekly_playlist")
+    .maybeSingle();
+  if (!ucr || ucr.enabled === false || ucr.state !== "active") {
+    return { kind: "skipped", reason: "disabled_or_inactive" };
+  }
+
+  // 4. Reserve today's run via INSERT ... ON CONFLICT DO NOTHING.
+  const { error: queueErr, count } = await supabase
+    .from("ritual_runs")
+    .insert({
+      user_id: userId,
+      character_id: characterId,
+      ritual_id: "weekly_playlist",
+      status: "queued",
+      dedup_key: localDate,
+    }, { count: "exact" });
+  if (queueErr) {
+    const code = (queueErr as { code?: string }).code;
+    if (code === "23505") return { kind: "skipped", reason: "already_ran_this_week" };
+    console.error("[ritual_emit] WP queue insert failed", queueErr);
+    return { kind: "failed", reason: "queue_failed" };
+  }
+  if ((count ?? 0) === 0) {
+    return { kind: "skipped", reason: "already_ran_this_week" };
+  }
+
+  // 5-12 wrapped in defensive try/catch — same lesson as sub-spec H.
+  try {
+    // 5. Find user's most recent conversation with this character.
+    const { data: convo } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .order("last_message_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (!convo?.id) {
+      await markWeeklyRun(supabase, args, "skipped", "no_conversation", null);
+      return { kind: "skipped", reason: "no_conversation" };
+    }
+    const conversationId = convo.id as string;
+
+    // 6. Read character row (system_prompt, name, favorites).
+    const { data: character } = await supabase
+      .from("characters")
+      .select("id, name, system_prompt, favorites")
+      .eq("id", characterId)
+      .maybeSingle();
+    if (!character) {
+      await markWeeklyRun(supabase, args, "failed", "character_not_found", null);
+      return { kind: "failed", reason: "character_not_found" };
+    }
+
+    // 7. Connection check.
+    const hasAppleMusic = await isAppleMusicConnected(supabase, userId);
+
+    // 8. Top artists if connected (else skip the query).
+    let topArtists: string[] = [];
+    if (hasAppleMusic) {
+      const result = await deriveTopArtists(supabase, userId);
+      topArtists = result ?? [];
+    }
+
+    const charFavorites = characterMusicFavorites(
+      (character as { favorites?: unknown }).favorites,
+    );
+    const localDateHuman = formatLocalDateHuman(localDate, timezone);
+
+    // 9. Build prompt + generate based on connection state.
+    let payload: WeeklyPlaylistPayload;
+
+    if (!hasAppleMusic) {
+      const built = buildWeeklyPlaylistSetupPrompt({
+        character: character as CharacterRow,
+        topArtists,
+        characterFavorites: charFavorites,
+        localDateHuman,
+        hasAppleMusic: false,
+      });
+      const parsed = await generateWeeklyPlaylistSetup(built);
+      if (!parsed) {
+        await markWeeklyRun(supabase, args, "failed", "generation_failed", null);
+        return { kind: "failed", reason: "generation_failed" };
+      }
+      payload = {
+        title: "Weekly Playlist",
+        text: parsed.text,
+        tracks: [],
+        actions: [
+          { label: "Connect Apple Music", type: "connect_apple_music" },
+          {
+            label: "Discuss",
+            type: "chat",
+            content: "почему мне стоит подключить Apple Music?",
+          },
+        ],
+      };
+    } else {
+      const built = buildWeeklyPlaylistPrompt({
+        character: character as CharacterRow,
+        topArtists,
+        characterFavorites: charFavorites,
+        localDateHuman,
+        hasAppleMusic: true,
+      });
+      const parsed = await generateWeeklyPlaylist(built);
+      if (!parsed) {
+        await markWeeklyRun(supabase, args, "failed", "generation_failed", null);
+        return { kind: "failed", reason: "generation_failed" };
+      }
+      payload = {
+        title: "Weekly Playlist",
+        text: parsed.text,
+        tracks: parsed.tracks,
+        actions: [
+          { label: "Open in Apple Music", type: "music" },
+          {
+            label: "Discuss",
+            type: "chat",
+            content: "почему такой плейлист?",
+          },
+        ],
+      };
+    }
+
+    // 10. Insert messages row.
+    const { error: msgErr } = await supabase.from("messages").insert({
+      conversation_id: conversationId,
+      role: "assistant",
+      content: "",
+      metadata: {
+        kind: "card",
+        card_kind: "weekly_playlist",
+        version: 1,
+        payload,
+      },
+    });
+    if (msgErr) {
+      console.error("[ritual_emit] WP messages insert failed", msgErr);
+      await markWeeklyRun(supabase, args, "failed", "messages_insert_failed", null);
+      return { kind: "failed", reason: "messages_insert_failed" };
+    }
+
+    // 11. Mark run delivered + update user_character_rituals.
+    await markWeeklyRun(supabase, args, "delivered", null, payload);
+
+    // next_run_at: rough next-Monday-noon-UTC; informational only.
+    const nextMondayUtc = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    nextMondayUtc.setUTCHours(12, 0, 0, 0);
+    await supabase.from("user_character_rituals")
+      .update({
+        last_run_at: now.toISOString(),
+        next_run_at: nextMondayUtc.toISOString(),
+        updated_at: now.toISOString(),
+      })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .eq("ritual_id", "weekly_playlist");
+
+    return { kind: "delivered" };
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    const stack = err instanceof Error ? (err.stack ?? "") : "";
+    console.error("[ritual_emit] WP unexpected throw", detail, "\nstack:", stack);
+    const stackHead = stack.split("\n").slice(0, 2).join(" | ").slice(0, 150);
+    await markWeeklyRun(
+      supabase,
+      args,
+      "failed",
+      `unexpected:${detail.slice(0, 80)} | ${stackHead}`,
+      null,
+    );
+    return { kind: "failed", reason: "unexpected_throw" };
+  }
+}
+
+/** Update the queued ritual_runs row (weekly_playlist) to its final status. */
+async function markWeeklyRun(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+  status: "delivered" | "skipped" | "failed",
+  skipReason: string | null,
+  payload: WeeklyPlaylistPayload | null,
+): Promise<void> {
+  const update: Record<string, unknown> = { status };
+  if (skipReason) update.skip_reason = skipReason;
+  if (status === "delivered") {
+    update.delivered_at = new Date().toISOString();
+    update.output_type = "playlist_card";
+    update.output_payload = payload;
+  }
+  const { error } = await supabase.from("ritual_runs")
+    .update(update)
+    .eq("user_id", args.userId)
+    .eq("character_id", args.characterId)
+    .eq("ritual_id", "weekly_playlist")
+    .eq("dedup_key", args.localDate);
+  if (error) {
+    console.warn("[ritual_emit] WP markRun update failed", error);
+  }
 }
