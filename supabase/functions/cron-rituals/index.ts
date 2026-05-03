@@ -9,6 +9,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
+  runCityRadarForUser,
   runDailyLookForUser,
   runFridayWatchlistForUser,
   runWeeklyPlaylistForUser,
@@ -41,7 +42,7 @@ interface RitualStats {
   failed: number;
 }
 
-const RITUALS = ["daily_look", "weekly_playlist", "friday_watchlist"] as const;
+const RITUALS = ["daily_look", "weekly_playlist", "friday_watchlist", "city_radar"] as const;
 type RitualKey = typeof RITUALS[number];
 
 Deno.serve(async (_req) => {
@@ -66,6 +67,7 @@ Deno.serve(async (_req) => {
     daily_look:       { delivered: 0, skipped: 0, failed: 0 },
     weekly_playlist:  { delivered: 0, skipped: 0, failed: 0 },
     friday_watchlist: { delivered: 0, skipped: 0, failed: 0 },
+    city_radar:       { delivered: 0, skipped: 0, failed: 0 },
   };
 
   for (const row of candidates) {
@@ -88,6 +90,9 @@ Deno.serve(async (_req) => {
             break;
           case "friday_watchlist":
             outcome = await runFridayWatchlistForUser(supabase, args);
+            break;
+          case "city_radar":
+            outcome = await runCityRadarForUser(supabase, args);
             break;
         }
         if (!outcome) {
