@@ -12,6 +12,10 @@ import {
   getTierUpgradeRewards,
   tierTransitionToLevel,
 } from "./rewards_catalog.ts";
+import {
+  emitLevelUpCardsForLevel,
+  type SubscriptionTier,
+} from "./level_up_cards.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -234,17 +238,34 @@ export async function processXpAndProgression(
           milestoneDesc = intro;
         }
 
-        // Fire-and-forget event log write.
-        void Promise.resolve(
-          supabase.rpc("record_level_up_event", {
-            p_user_id: userId,
-            p_character_id: characterId,
-            p_level: newLevel,
-            p_reward_ids: fired.map((r) => r.id),
-          }),
-        ).catch((err: Error) =>
-          console.warn("[rewards] record_level_up_event failed", err),
-        );
+        // Fire-and-forget event log write + card emit. Card emit is chained
+        // after the RPC so the event row exists before we look it up.
+        const rewardIds = fired.map((r) => r.id);
+        const tierForCard: SubscriptionTier =
+          tier === "plus" || tier === "pro" ? tier : "free";
+        void (async () => {
+          try {
+            await supabase.rpc("record_level_up_event", {
+              p_user_id: userId,
+              p_character_id: characterId,
+              p_level: newLevel,
+              p_reward_ids: rewardIds,
+            });
+            await emitLevelUpCardsForLevel(supabase, {
+              userId,
+              characterId,
+              level: newLevel,
+              rewardIds,
+              conversationId,
+              userTier: tierForCard,
+            });
+          } catch (err) {
+            console.warn(
+              "[rewards] record_level_up_event or card emit failed",
+              err,
+            );
+          }
+        })();
       }
 
       // Photo credits: drip on empty levels, milestone on milestone_credits levels.
@@ -514,15 +535,47 @@ export async function recordTierUpgradeEvents(
     const upgradeRewards = getTierUpgradeRewards(catalog, prevTier, newTier, userLevel);
     if (upgradeRewards.length === 0) continue;
 
-    void Promise.resolve(
-      supabase.rpc("record_level_up_event", {
-        p_user_id: userId,
-        p_character_id: characterId,
-        p_level: tierLevel,
-        p_reward_ids: upgradeRewards.map((r) => r.id),
-      }),
-    ).catch((err: Error) =>
-      console.warn("[rewards] tier-upgrade event failed", err),
-    );
+    const upgradeRewardIds = upgradeRewards.map((r) => r.id);
+    const tierForCard: SubscriptionTier =
+      newTier === "plus" || newTier === "pro" ? newTier : "free";
+
+    // For tier-upgrade events we have no chat conversation in scope. Look up
+    // the user's most recent conversation for this character, or skip card
+    // emit entirely if none exists. Tier-upgrade card emit is best-effort.
+    void (async () => {
+      try {
+        await supabase.rpc("record_level_up_event", {
+          p_user_id: userId,
+          p_character_id: characterId,
+          p_level: tierLevel,
+          p_reward_ids: upgradeRewardIds,
+        });
+
+        const { data: convo } = await supabase
+          .from("conversations")
+          .select("id")
+          .eq("user_id", userId)
+          .eq("character_id", characterId)
+          .order("last_message_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (convo?.id) {
+          await emitLevelUpCardsForLevel(supabase, {
+            userId,
+            characterId,
+            level: tierLevel,
+            rewardIds: upgradeRewardIds,
+            conversationId: convo.id as string,
+            userTier: tierForCard,
+          });
+        }
+      } catch (err) {
+        console.warn(
+          "[rewards] tier-upgrade event or card emit failed",
+          err,
+        );
+      }
+    })();
   }
 }
