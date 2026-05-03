@@ -20,8 +20,21 @@ import {
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { callLLM } from "./llm_provider.ts";
 import { PRIMARY_CHAT_MODEL, CHAT_FALLBACK_MODEL } from "./config.ts";
-import type { DailyLookPayload, WeeklyPlaylistPayload } from "./level_up_cards.ts";
+import type {
+  DailyLookPayload,
+  FridayWatchlistPayload,
+  WeeklyPlaylistPayload,
+} from "./level_up_cards.ts";
 import { deriveTopArtists } from "./music_patterns.ts";
+import { getTvContext } from "./tvmaze_context.ts";
+
+// `FridayWatchlistPayload` is consumed by the orchestrator landing in Task 4
+// (J.4). Re-export here so deno-check doesn't flag the import as unused while
+// J.3 ships the helpers/prompt in isolation.
+export type { FridayWatchlistPayload };
+// `getTvContext` is similarly consumed by the Task 4 orchestrator. The
+// `void`-reference below keeps the import live without runtime effect.
+void getTvContext;
 
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
@@ -1083,4 +1096,212 @@ async function markWeeklyRun(
   if (error) {
     console.warn("[ritual_emit] WP markRun update failed", error);
   }
+}
+
+// ─── Friday Watchlist (sub-spec J) ─────────────────────────────────────
+
+/** TVMaze connection check. Returns true if user has a tvmaze row. */
+export async function isTvmazeConnected(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("user_integrations")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("integration_type", "tvmaze")
+    .limit(1)
+    .maybeSingle();
+  if (error) {
+    console.error("[ritual_emit] tvmaze check failed", error);
+    return false;
+  }
+  return data != null;
+}
+
+/**
+ * Pull the character's known TV/film favorites from `characters.favorites`
+ * jsonb column. Tolerates string, string[], or missing values.
+ * Mirrors characterMusicFavorites from sub-spec I.
+ */
+export function characterTvFavorites(
+  characterFavorites: unknown,
+): string[] {
+  if (!characterFavorites || typeof characterFavorites !== "object") return [];
+  const f = (characterFavorites as { film_or_show?: unknown }).film_or_show;
+  if (Array.isArray(f)) {
+    return f.filter((s): s is string => typeof s === "string" && s.length > 0);
+  }
+  if (typeof f === "string" && f.length > 0) return [f];
+  return [];
+}
+
+/** True if the given UTC instant lands on Friday in the given IANA TZ. */
+export function isFridayInTimezone(now: Date, timezone: string): boolean {
+  try {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: timezone,
+      weekday: "long",
+    });
+    return fmt.format(now) === "Friday";
+  } catch {
+    // Bad timezone → fall back to UTC.
+    return new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(now) === "Friday";
+  }
+}
+
+interface FridayWatchlistPromptArgs {
+  character: CharacterRow;
+  userShows: string[];           // titles from user's watchlist (taste anchor + exclusion list)
+  characterFavorites: string[];  // from characters.favorites.film_or_show
+  localDateHuman: string;
+  hasTvmaze: boolean;
+}
+
+/**
+ * Build the Friday Watchlist LLM prompt. Output schema is the same
+ * regardless of branch — only the body text differs.
+ *
+ * Branch by user data availability:
+ *  - hasTvmaze && userShows.length >= 2 → user-anchored ("based on what you watch")
+ *  - else → character-anchored ("MY taste")
+ *
+ * In ALL branches: prompt instructs LLM to NEVER recommend titles already
+ * in user's watchlist (exclusion list).
+ */
+export function buildFridayWatchlistPrompt(
+  args: FridayWatchlistPromptArgs,
+): BuiltPrompt {
+  const { character, userShows, characterFavorites, localDateHuman, hasTvmaze } = args;
+  const characterName =
+    (character.display_name as string | undefined) ||
+    (character.name as string | undefined) ||
+    character.id;
+  const system = (character.system_prompt ?? "").trim()
+    || `You are ${characterName}, a character in a chat product.`;
+
+  const userAnchored = hasTvmaze && userShows.length >= 2;
+  const characterFavBlock = characterFavorites.length > 0
+    ? characterFavorites.join(", ")
+    : "(no specific TV/film favorites recorded)";
+  const exclusionBlock = userShows.length > 0
+    ? userShows.join(", ")
+    : "(empty)";
+
+  const branchBlock = userAnchored
+    ? `The user has been watching: ${userShows.join(", ")}.
+Recommend 2-3 DIFFERENT shows the user would love this weekend —
+NEW shows (NOT already in their watchlist), anchored to the same vibe
+as what they've been watching.`
+    : `The user hasn't given me much TV data yet, so today's picks are
+MY taste — share 2-3 shows YOU love (real shows). Brief
+character-voice "reason" each.`;
+
+  const user = `Today is ${localDateHuman}.
+
+Send a "Friday Watchlist" — 2 to 3 real, watchable shows for the user's
+weekend. Match ${characterName}'s voice and the user's relationship vibe.
+
+${branchBlock}
+
+Your character's known TV/film favorites (use as flavor regardless):
+${characterFavBlock}
+
+User's existing watchlist (DO NOT recommend these — they're already watching):
+${exclusionBlock}
+
+Output STRICT JSON only, no preamble or commentary:
+
+{
+  "text": "<RU primary, 120-220 chars, character voice intro>",
+  "shows": [
+    { "title": "<real show name>", "reason": "<RU, 30-100 chars, 1 short line>" }
+  ]
+}
+
+Rules:
+- Exactly 2 to 3 shows. Real shows only — don't invent. If unsure, omit.
+- DO NOT recommend shows already in the user's watchlist.
+- Avoid spoilers in the reason text.
+- Don't repeat the same show across reasons.
+- Stay in voice. No fourth wall.`;
+
+  return { system, user };
+}
+
+interface ParsedWatchlistCard {
+  text: string;
+  shows: Array<{ title: string; reason: string }>;
+}
+
+/** Validate Friday Watchlist LLM output: { text, shows[2-4] }. */
+export function validateWatchlistOutput(raw: unknown): ParsedWatchlistCard | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const obj = raw as Record<string, unknown>;
+  const text = obj.text;
+  const shows = obj.shows;
+  if (typeof text !== "string" || text.length < 50 || text.length > 280) return null;
+  if (!Array.isArray(shows)) return null;
+  if (shows.length < 2 || shows.length > 4) return null;
+
+  const cleaned: ParsedWatchlistCard["shows"] = [];
+  const titles = new Set<string>();
+  for (const s of shows) {
+    if (typeof s !== "object" || s === null) return null;
+    const sh = s as Record<string, unknown>;
+    const title = sh.title;
+    const reason = sh.reason;
+    if (
+      typeof title !== "string" || title.length === 0 || title.length > 120 ||
+      typeof reason !== "string" || reason.length < 10 || reason.length > 150
+    ) return null;
+    // Defensive: drop duplicate titles rather than reject the whole output.
+    const norm = title.trim().toLowerCase();
+    if (titles.has(norm)) continue;
+    titles.add(norm);
+    cleaned.push({ title, reason });
+  }
+  // After dedup, still need at least 2 shows.
+  if (cleaned.length < 2) return null;
+  return { text, shows: cleaned };
+}
+
+/** Single-attempt LLM call for the Friday Watchlist card. */
+async function generateWatchlistOnce(
+  built: BuiltPrompt,
+  model: string,
+): Promise<ParsedWatchlistCard | null> {
+  let result;
+  try {
+    result = await callLLM({
+      model,
+      maxTokens: 1200,
+      systemPrompt: built.system,
+      messages: [{ role: "user", content: built.user }],
+    });
+  } catch (err) {
+    console.error(`[ritual_emit] FW LLM threw (model=${model})`, err);
+    return null;
+  }
+  if (!result || typeof result.fullText !== "string") return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonFence(result.fullText));
+  } catch {
+    console.error(`[ritual_emit] FW JSON parse failed (model=${model})`);
+    return null;
+  }
+  return validateWatchlistOutput(parsed);
+}
+
+/** PRIMARY → FALLBACK retry for Friday Watchlist. */
+export async function generateFridayWatchlist(
+  built: BuiltPrompt,
+): Promise<ParsedWatchlistCard | null> {
+  const primary = await generateWatchlistOnce(built, PRIMARY_CHAT_MODEL);
+  if (primary) return primary;
+  console.warn(
+    `[ritual_emit] FW primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
+  );
+  return await generateWatchlistOnce(built, CHAT_FALLBACK_MODEL);
 }
