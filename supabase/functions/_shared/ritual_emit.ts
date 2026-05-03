@@ -28,14 +28,6 @@ import type {
 import { deriveTopArtists } from "./music_patterns.ts";
 import { getTvContext } from "./tvmaze_context.ts";
 
-// `FridayWatchlistPayload` is consumed by the orchestrator landing in Task 4
-// (J.4). Re-export here so deno-check doesn't flag the import as unused while
-// J.3 ships the helpers/prompt in isolation.
-export type { FridayWatchlistPayload };
-// `getTvContext` is similarly consumed by the Task 4 orchestrator. The
-// `void`-reference below keeps the import live without runtime effect.
-void getTvContext;
-
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
 export type SubscriptionTier = "free" | "plus" | "pro";
@@ -1304,4 +1296,234 @@ export async function generateFridayWatchlist(
     `[ritual_emit] FW primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
   );
   return await generateWatchlistOnce(built, CHAT_FALLBACK_MODEL);
+}
+
+/**
+ * Friday Watchlist orchestrator. Fires only on user's local Friday.
+ *
+ * Idempotent via UNIQUE(user, character, ritual, dedup_key) where
+ * dedup_key = the local Friday's YYYY-MM-DD.
+ *
+ * Single card variant (always 2-3 shows in the payload), but actions
+ * differ by connection state:
+ *  - TVMaze NOT connected → [Connect TV shows, Discuss]
+ *  - TVMaze connected     → [Open in TV, Discuss]
+ *
+ * The LLM prompt branches by user data availability (≥2 shows in
+ * watchlist vs not), but the card payload shape is identical across
+ * states.
+ */
+export async function runFridayWatchlistForUser(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+): Promise<RunOutcome> {
+  const { userId, characterId, timezone, localDate, now } = args;
+
+  // 1. Cadence gate — only Fridays in user TZ.
+  if (!isFridayInTimezone(now, timezone)) {
+    return { kind: "skipped", reason: "not_friday" };
+  }
+
+  // 2. Lazy-create user_character_rituals row if missing.
+  await supabase.from("user_character_rituals").upsert({
+    user_id: userId,
+    character_id: characterId,
+    ritual_id: "friday_watchlist",
+    enabled: true,
+    state: "active",
+  }, { onConflict: "user_id,character_id,ritual_id", ignoreDuplicates: true });
+
+  // 3. Read row; skip if disabled or non-active.
+  const { data: ucr } = await supabase
+    .from("user_character_rituals")
+    .select("enabled, state")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("ritual_id", "friday_watchlist")
+    .maybeSingle();
+  if (!ucr || ucr.enabled === false || ucr.state !== "active") {
+    return { kind: "skipped", reason: "disabled_or_inactive" };
+  }
+
+  // 4. Reserve today's run via INSERT ... ON CONFLICT DO NOTHING.
+  const { error: queueErr, count } = await supabase
+    .from("ritual_runs")
+    .insert({
+      user_id: userId,
+      character_id: characterId,
+      ritual_id: "friday_watchlist",
+      status: "queued",
+      dedup_key: localDate,
+    }, { count: "exact" });
+  if (queueErr) {
+    const code = (queueErr as { code?: string }).code;
+    if (code === "23505") return { kind: "skipped", reason: "already_ran_this_week" };
+    console.error("[ritual_emit] FW queue insert failed", queueErr);
+    return { kind: "failed", reason: "queue_failed" };
+  }
+  if ((count ?? 0) === 0) {
+    return { kind: "skipped", reason: "already_ran_this_week" };
+  }
+
+  // 5-12 wrapped in defensive try/catch — same lesson as sub-specs H + I.
+  try {
+    // 5. Find user's most recent conversation with this character.
+    const { data: convo } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .order("last_message_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (!convo?.id) {
+      await markFridayRun(supabase, args, "skipped", "no_conversation", null);
+      return { kind: "skipped", reason: "no_conversation" };
+    }
+    const conversationId = convo.id as string;
+
+    // 6. Read character row (system_prompt, name, favorites).
+    const { data: character } = await supabase
+      .from("characters")
+      .select("id, name, system_prompt, favorites")
+      .eq("id", characterId)
+      .maybeSingle();
+    if (!character) {
+      await markFridayRun(supabase, args, "failed", "character_not_found", null);
+      return { kind: "failed", reason: "character_not_found" };
+    }
+
+    // 7. Connection check.
+    const hasTvmaze = await isTvmazeConnected(supabase, userId);
+
+    // 8. Watchlist if connected (else skip the query).
+    let userShows: string[] = [];
+    if (hasTvmaze) {
+      const tvCtx = await getTvContext(supabase, userId);
+      // TvContext.shows[].name (NOT title/show_name) is the in-memory field.
+      userShows = (tvCtx?.shows ?? [])
+        .map((s) => s.name)
+        .filter((n) => typeof n === "string" && n.length > 0);
+    }
+
+    const charFavorites = characterTvFavorites(
+      (character as { favorites?: unknown }).favorites,
+    );
+    const localDateHuman = formatLocalDateHuman(localDate, timezone);
+
+    // 9. Build prompt + generate (single prompt builder; branches internally).
+    const built = buildFridayWatchlistPrompt({
+      character: character as CharacterRow,
+      userShows,
+      characterFavorites: charFavorites,
+      localDateHuman,
+      hasTvmaze,
+    });
+    const parsed = await generateFridayWatchlist(built);
+    if (!parsed) {
+      await markFridayRun(supabase, args, "failed", "generation_failed", null);
+      return { kind: "failed", reason: "generation_failed" };
+    }
+
+    // 10. Build payload — actions vary by hasTvmaze; shows always populated.
+    const actions: FridayWatchlistPayload["actions"] = hasTvmaze
+      ? [
+          { label: "Open in TV", type: "tv" },
+          {
+            label: "Discuss",
+            type: "chat",
+            content: "почему такой выбор?",
+          },
+        ]
+      : [
+          { label: "Connect TV shows", type: "connect_tvmaze" },
+          {
+            label: "Discuss",
+            type: "chat",
+            content: "почему мне стоит подключить TV?",
+          },
+        ];
+
+    const payload: FridayWatchlistPayload = {
+      title: "Friday Watchlist",
+      text: parsed.text,
+      shows: parsed.shows,
+      actions,
+    };
+
+    // 11. Insert messages row.
+    const { error: msgErr } = await supabase.from("messages").insert({
+      conversation_id: conversationId,
+      role: "assistant",
+      content: "",
+      metadata: {
+        kind: "card",
+        card_kind: "friday_watchlist",
+        version: 1,
+        payload,
+      },
+    });
+    if (msgErr) {
+      console.error("[ritual_emit] FW messages insert failed", msgErr);
+      await markFridayRun(supabase, args, "failed", "messages_insert_failed", null);
+      return { kind: "failed", reason: "messages_insert_failed" };
+    }
+
+    // 12. Mark run delivered + update user_character_rituals.
+    await markFridayRun(supabase, args, "delivered", null, payload);
+
+    // next_run_at: rough next-Friday-noon-UTC; informational only.
+    const nextFridayUtc = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    nextFridayUtc.setUTCHours(12, 0, 0, 0);
+    await supabase.from("user_character_rituals")
+      .update({
+        last_run_at: now.toISOString(),
+        next_run_at: nextFridayUtc.toISOString(),
+        updated_at: now.toISOString(),
+      })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .eq("ritual_id", "friday_watchlist");
+
+    return { kind: "delivered" };
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    const stack = err instanceof Error ? (err.stack ?? "") : "";
+    console.error("[ritual_emit] FW unexpected throw", detail, "\nstack:", stack);
+    const stackHead = stack.split("\n").slice(0, 2).join(" | ").slice(0, 150);
+    await markFridayRun(
+      supabase,
+      args,
+      "failed",
+      `unexpected:${detail.slice(0, 80)} | ${stackHead}`,
+      null,
+    );
+    return { kind: "failed", reason: "unexpected_throw" };
+  }
+}
+
+/** Update the queued ritual_runs row (friday_watchlist) to its final status. */
+async function markFridayRun(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+  status: "delivered" | "skipped" | "failed",
+  skipReason: string | null,
+  payload: FridayWatchlistPayload | null,
+): Promise<void> {
+  const update: Record<string, unknown> = { status };
+  if (skipReason) update.skip_reason = skipReason;
+  if (status === "delivered") {
+    update.delivered_at = new Date().toISOString();
+    update.output_type = "watchlist_card";
+    update.output_payload = payload;
+  }
+  const { error } = await supabase.from("ritual_runs")
+    .update(update)
+    .eq("user_id", args.userId)
+    .eq("character_id", args.characterId)
+    .eq("ritual_id", "friday_watchlist")
+    .eq("dedup_key", args.localDate);
+  if (error) {
+    console.warn("[ritual_emit] FW markRun update failed", error);
+  }
 }
