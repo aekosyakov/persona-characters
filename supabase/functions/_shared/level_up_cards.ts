@@ -82,7 +82,11 @@ export interface FridayWatchlistPayload {
   title: string;
   text: string;
   shows: Array<{ title: string; reason: string }>;
-  actions: Array<{ label: string; type: "tv" | "chat"; content?: string }>;
+  actions: Array<{
+    label: string;
+    type: "tv" | "chat" | "connect_tvmaze";
+    content?: string;
+  }>;
 }
 
 export interface CityRadarPayload {
