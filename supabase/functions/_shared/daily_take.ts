@@ -69,7 +69,7 @@ export async function countStableMemoriesForCharacter(
   characterId: string,
 ): Promise<number> {
   const { count, error } = await supabase
-    .from("memories")
+    .from("character_memories")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
     .eq("character_id", characterId)
@@ -449,7 +449,7 @@ export async function getOrGenerateDailyTake(
   }
 
   const { data: memories, error: memErr } = await supabase
-    .from("memories")
+    .from("character_memories")
     .select("id, content, memory_type, created_at, importance, last_used_at, used_count, pinned")
     .eq("user_id", userId)
     .eq("character_id", characterId)
