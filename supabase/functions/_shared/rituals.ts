@@ -36,7 +36,7 @@ export interface RitualDefinition {
     | { type: "daily" }
     | { type: "weekly"; day_of_week: number }       // 0=Sun … 6=Sat
     | { type: "event_based"; max_freq_days: number };
-  required_integrations: Array<"music" | "tv_shows" | "ticketmaster">;
+  required_integrations: Array<"music" | "tvmaze" | "ticketmaster">;
   requires_city: boolean;
   output_type: "photo_card" | "playlist_card" | "watchlist_card" | "event_card";
   default_enabled: boolean;
@@ -84,13 +84,13 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     icon: "📺",
     category: "tv",
     cadence: { type: "weekly", day_of_week: 5 },
-    required_integrations: ["tv_shows"],
+    required_integrations: ["tvmaze"],
     requires_city: false,
     output_type: "watchlist_card",
-    default_enabled: false,
+    default_enabled: true,
     primary_only: true,
     tier_required: "free",
-    shipped: false,
+    shipped: true,
   },
   city_radar: {
     id: "city_radar",
