@@ -410,7 +410,7 @@ export async function getOrGenerateDailyTake(
 
   // 2. Relationship gate
   const { data: rel, error: relErr } = await supabase
-    .from("relationships")
+    .from("relationship_levels")
     .select("character_id")
     .eq("user_id", userId)
     .eq("character_id", characterId)
