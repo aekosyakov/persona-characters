@@ -17,7 +17,12 @@
 // Spec: docs/superpowers/specs/2026-05-03-daily-take-design.md
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import type { DailyTakeType } from "./config.ts";
+import { DAILY_TAKE, type DailyTakeType } from "./config.ts";
+import {
+  bucketForTimestamp,
+  type MemoryForRecall,
+  selectForPrompt,
+} from "./memory_recall.ts";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -112,4 +117,102 @@ export async function lookupYesterdaysType(
     return null;
   }
   return (data?.type as DailyTakeType | null) ?? null;
+}
+
+// ─── Prompt construction ───────────────────────────────────────────────
+
+/** Render a date in the user's TZ as a human label like "Saturday May 3". */
+export function formatLocalDateHuman(
+  localDate: string,
+  timezone: string,
+): string {
+  // localDate is YYYY-MM-DD in the user's TZ. We turn it into a Date for the
+  // weekday + month + day label. We anchor at noon to dodge DST edges.
+  const noon = new Date(`${localDate}T12:00:00`);
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: timezone,
+  }).format(noon);
+}
+
+interface CharacterRow {
+  id: string;
+  name: string;
+  system_prompt?: string | null;
+  bio_short?: string | null;
+  // Add other fields if your system_prompt_builder needs them.
+}
+
+interface BuildPromptArgs {
+  character: CharacterRow;
+  memories: MemoryForRecall[];
+  prevType: DailyTakeType | null;
+  localDateHuman: string;
+  now: Date;
+}
+
+interface BuiltPrompt {
+  system: string;
+  user: string;
+}
+
+/**
+ * Build the LLM prompt pair (system + user) for a daily take.
+ * The user message contains the directive + memory block.
+ */
+export function buildDailyTakePrompt(args: BuildPromptArgs): BuiltPrompt {
+  const { character, memories, prevType, localDateHuman, now } = args;
+
+  // Trim to top N by score.
+  const top = selectForPrompt(memories, now, DAILY_TAKE.MEMORY_RECALL_LIMIT);
+
+  const memoryBlock = top.length === 0
+    ? "(no memories)"
+    : top.map((m, i) => {
+        const ts = bucketForTimestamp(m.created_at, now);
+        return `${i + 1}. [${ts}] ${m.content}`;
+      }).join("\n");
+
+  const system = (character.system_prompt ?? "").trim()
+    || `You are ${character.name}, a character in a chat product.`;
+
+  const prevTypeLabel = prevType ?? "(no take yet)";
+
+  const user = `Today is ${localDateHuman}.
+
+Write ONE "daily moment" about the user — a short casual thought you'd
+have about them between sessions. Pick ONE of these 4 types based on
+what these memories support:
+
+- callback    — reference a past funny or warm moment
+- check_in    — ask about something they mentioned, no demand for reply
+- discussion  — open a topic you've never explicitly discussed
+- tease       — lightly call out a habit pattern
+
+Yesterday's type was: ${prevTypeLabel}. Prefer a DIFFERENT type today
+unless one strongly fits.
+
+Output STRICT JSON, no preamble, no commentary:
+
+{
+  "type": "callback" | "check_in" | "discussion" | "tease",
+  "preview": "≤ 140 chars, casual, this is the bubble preview",
+  "full_text": "4–6 sentences, expanded — what shows after 'Show more'"
+}
+
+Rules:
+- No CTA, no question that demands an answer
+- Stay in ${character.name}'s voice; tone matches their character setup
+- Don't break the fourth wall
+- preview is the HOOK; full_text is the ELABORATION — they should not be
+  substring-related (full_text is not a longer version of preview's words)
+- Use the user's primary language (RU if memories are RU; EN if memories
+  are EN; never mix unless the character canon already mixes)
+
+MEMORIES (top ${top.length} by recall score):
+${memoryBlock}`;
+
+  return { system, user };
 }
