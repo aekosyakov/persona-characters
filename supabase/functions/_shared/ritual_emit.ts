@@ -17,6 +17,10 @@ import { PHOTO_MENU } from "./photo_menu.ts";
 import {
   selectForPrompt, bucketForTimestamp, type MemoryForRecall,
 } from "./memory_recall.ts";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { callLLM } from "./llm_provider.ts";
+import { PRIMARY_CHAT_MODEL, CHAT_FALLBACK_MODEL } from "./config.ts";
+import type { DailyLookPayload } from "./level_up_cards.ts";
 
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
@@ -183,4 +187,341 @@ Rules:
 - Stay in voice. No fourth wall.`;
 
   return { system, user };
+}
+
+// ─── Validation ────────────────────────────────────────────────────────
+
+interface ParsedDailyLook {
+  text: string;
+  chip_id: string;
+}
+
+/** Strip optional ```json ``` fence from LLM output. */
+function stripJsonFence(s: string): string {
+  const trimmed = s.trim();
+  const m = trimmed.match(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/);
+  return m ? m[1].trim() : trimmed;
+}
+
+/**
+ * Validate LLM output against the strict shape: { text, chip_id }, with
+ * text length 1-280 and chip_id in the unlocked set.
+ */
+export function validateLLMOutput(
+  raw: unknown,
+  unlockedChips: UnlockedChip[],
+): ParsedDailyLook | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const obj = raw as Record<string, unknown>;
+  const text = obj.text;
+  const chipId = obj.chip_id;
+  if (typeof text !== "string" || text.length < 1 || text.length > 280) return null;
+  if (typeof chipId !== "string") return null;
+  if (!unlockedChips.some((c) => c.id === chipId)) return null;
+  return { text, chip_id: chipId };
+}
+
+// ─── Single LLM attempt with model fallback ────────────────────────────
+
+async function generateOnce(
+  built: BuiltPrompt,
+  unlockedChips: UnlockedChip[],
+  model: string,
+): Promise<ParsedDailyLook | null> {
+  let result;
+  try {
+    result = await callLLM({
+      model,
+      maxTokens: 600,
+      systemPrompt: built.system,
+      messages: [{ role: "user", content: built.user }],
+    });
+  } catch (err) {
+    console.error(`[ritual_emit] LLM call threw (model=${model})`, err);
+    return null;
+  }
+  if (!result || typeof result.fullText !== "string") {
+    console.error(`[ritual_emit] LLM no fullText (model=${model})`, result);
+    return null;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonFence(result.fullText));
+  } catch (err) {
+    console.error(
+      `[ritual_emit] JSON.parse failed (model=${model})`,
+      err,
+      result.fullText.slice(0, 200),
+    );
+    return null;
+  }
+  return validateLLMOutput(parsed, unlockedChips);
+}
+
+/**
+ * Generate Daily Look text + chip selection. Tries PRIMARY model first;
+ * on any failure (throw / non-JSON / off-shape) retries once with FALLBACK.
+ * Returns null only if BOTH attempts fail.
+ */
+export async function generateDailyLook(
+  built: BuiltPrompt,
+  unlockedChips: UnlockedChip[],
+): Promise<ParsedDailyLook | null> {
+  const primary = await generateOnce(built, unlockedChips, PRIMARY_CHAT_MODEL);
+  if (primary) return primary;
+  console.warn(
+    `[ritual_emit] primary model ${PRIMARY_CHAT_MODEL} failed; retrying with ${CHAT_FALLBACK_MODEL}`,
+  );
+  return await generateOnce(built, unlockedChips, CHAT_FALLBACK_MODEL);
+}
+
+// ─── Payload builder ───────────────────────────────────────────────────
+
+export function buildDailyLookPayload(
+  parsed: ParsedDailyLook,
+  unlockedChips: UnlockedChip[],
+  activeMode: string | null,
+): DailyLookPayload | null {
+  const chip = unlockedChips.find((c) => c.id === parsed.chip_id);
+  if (!chip) return null;
+
+  return {
+    title: "Daily Look",
+    text: parsed.text,
+    photo_request: {
+      category: chip.category,
+      subcategory: chip.id,
+      scene_hint: chip.scene_hint,
+      mode: activeMode,
+    },
+    actions: [
+      { label: "More", type: "photo_more" },
+      { label: "Discuss", type: "chat", content: "разбери мой daily look" },
+    ],
+  };
+}
+
+// ─── Orchestrator ──────────────────────────────────────────────────────
+
+export interface RunDailyLookArgs {
+  userId: string;
+  characterId: string;
+  userTier: SubscriptionTier;
+  timezone: string;
+  /** YYYY-MM-DD in user's TZ — used as dedup_key. */
+  localDate: string;
+  now: Date;
+}
+
+type RunOutcome =
+  | { kind: "delivered" }
+  | { kind: "skipped"; reason: string }
+  | { kind: "failed"; reason: string };
+
+/**
+ * Daily Look full path for one (user, character) pair.
+ *
+ * Idempotent via UNIQUE(user_id, character_id, ritual_id, dedup_key) on
+ * ritual_runs: tries to INSERT a 'queued' row; if conflict, that day's
+ * ritual already ran — skip without doing more work.
+ */
+export async function runDailyLookForUser(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+): Promise<RunOutcome> {
+  const { userId, characterId, userTier, timezone, localDate, now } = args;
+
+  // 1. Lazily create user_character_rituals row if missing.
+  await supabase.from("user_character_rituals").upsert({
+    user_id: userId,
+    character_id: characterId,
+    ritual_id: "daily_look",
+    enabled: true,
+    state: "active",
+  }, { onConflict: "user_id,character_id,ritual_id", ignoreDuplicates: true });
+
+  // 2. Read row; skip if disabled or non-active.
+  const { data: ucr } = await supabase
+    .from("user_character_rituals")
+    .select("enabled, state")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("ritual_id", "daily_look")
+    .maybeSingle();
+  if (!ucr || ucr.enabled === false || ucr.state !== "active") {
+    return { kind: "skipped", reason: "disabled_or_inactive" };
+  }
+
+  // 3. Reserve today's run via INSERT ... ON CONFLICT DO NOTHING.
+  const { error: queueErr, count } = await supabase
+    .from("ritual_runs")
+    .insert({
+      user_id: userId,
+      character_id: characterId,
+      ritual_id: "daily_look",
+      status: "queued",
+      dedup_key: localDate,
+    }, { count: "exact" });
+
+  if (queueErr) {
+    // 23505 unique violation = already ran today.
+    const code = (queueErr as { code?: string }).code;
+    if (code === "23505") {
+      return { kind: "skipped", reason: "already_ran_today" };
+    }
+    console.error("[ritual_emit] queue insert failed", queueErr);
+    return { kind: "failed", reason: "queue_failed" };
+  }
+  if ((count ?? 0) === 0) {
+    return { kind: "skipped", reason: "already_ran_today" };
+  }
+
+  // 4. Find user's most recent conversation with this character.
+  const { data: convo } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .order("last_message_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!convo?.id) {
+    await markRun(supabase, args, "skipped", "no_conversation", null);
+    return { kind: "skipped", reason: "no_conversation" };
+  }
+  const conversationId = convo.id as string;
+
+  // 5. Read character row + memories + active mode in parallel.
+  const [
+    { data: character },
+    { data: memoryRows },
+    { data: styleRow },
+  ] = await Promise.all([
+    supabase
+      .from("characters")
+      .select("id, name, display_name, system_prompt, life_details")
+      .eq("id", characterId)
+      .maybeSingle(),
+    supabase
+      .from("character_memories")
+      .select("id, memory_type, content, importance, created_at, pinned, used_count, last_used_at")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .is("archived_at", null),
+    supabase
+      .from("user_character_styles")
+      .select("roleplay_id")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .maybeSingle(),
+  ]);
+
+  if (!character) {
+    await markRun(supabase, args, "failed", "character_not_found", null);
+    return { kind: "failed", reason: "character_not_found" };
+  }
+
+  // 6. Read user's level for chip filter.
+  const { data: rel } = await supabase
+    .from("relationship_levels")
+    .select("level")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .maybeSingle();
+  const userLevel = (rel?.level as number | undefined) ?? 1;
+
+  // 7. Build chip set.
+  const lifeDetails = (character as { life_details?: { pet?: unknown } | null }).life_details;
+  const canon: CharacterCanonForRitual = { pet: lifeDetails?.pet };
+  const unlockedChips = filterUnlockedChips(userLevel, userTier, canon);
+  if (unlockedChips.length === 0) {
+    await markRun(supabase, args, "failed", "no_unlocked_chips", null);
+    return { kind: "failed", reason: "no_unlocked_chips" };
+  }
+
+  // 8. Build prompt.
+  const localDateHuman = formatLocalDateHuman(localDate, timezone);
+  const built = buildDailyLookPrompt({
+    character: character as CharacterRow,
+    memories: (memoryRows ?? []) as MemoryForRecall[],
+    unlockedChips,
+    localDateHuman,
+    now,
+  });
+
+  // 9. Generate.
+  const parsed = await generateDailyLook(built, unlockedChips);
+  if (!parsed) {
+    await markRun(supabase, args, "failed", "generation_failed", null);
+    return { kind: "failed", reason: "generation_failed" };
+  }
+
+  // 10. Build payload.
+  const activeMode = (styleRow?.roleplay_id as string | null | undefined) ?? null;
+  const payload = buildDailyLookPayload(parsed, unlockedChips, activeMode);
+  if (!payload) {
+    await markRun(supabase, args, "failed", "payload_build_failed", null);
+    return { kind: "failed", reason: "payload_build_failed" };
+  }
+
+  // 11. Insert messages row (card).
+  const { error: msgErr } = await supabase.from("messages").insert({
+    conversation_id: conversationId,
+    role: "assistant",
+    content: "",
+    metadata: {
+      kind: "card",
+      card_kind: "daily_look",
+      version: 1,
+      payload,
+    },
+  });
+  if (msgErr) {
+    console.error("[ritual_emit] messages insert failed", msgErr);
+    await markRun(supabase, args, "failed", "messages_insert_failed", null);
+    return { kind: "failed", reason: "messages_insert_failed" };
+  }
+
+  // 12. Mark run delivered + update user_character_rituals.
+  await markRun(supabase, args, "delivered", null, payload);
+
+  const tomorrowNoonUtc = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+  tomorrowNoonUtc.setUTCHours(12, 0, 0, 0);
+  await supabase.from("user_character_rituals")
+    .update({
+      last_run_at: now.toISOString(),
+      next_run_at: tomorrowNoonUtc.toISOString(),
+      updated_at: now.toISOString(),
+    })
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("ritual_id", "daily_look");
+
+  return { kind: "delivered" };
+}
+
+/** Update the queued ritual_runs row to its final status. */
+async function markRun(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+  status: "delivered" | "skipped" | "failed",
+  skipReason: string | null,
+  payload: DailyLookPayload | null,
+): Promise<void> {
+  const update: Record<string, unknown> = { status };
+  if (skipReason) update.skip_reason = skipReason;
+  if (status === "delivered") {
+    update.delivered_at = new Date().toISOString();
+    update.output_type = "photo_card";
+    update.output_payload = payload;
+  }
+  const { error } = await supabase.from("ritual_runs")
+    .update(update)
+    .eq("user_id", args.userId)
+    .eq("character_id", args.characterId)
+    .eq("ritual_id", "daily_look")
+    .eq("dedup_key", args.localDate);
+  if (error) {
+    console.warn("[ritual_emit] markRun update failed", error);
+  }
 }
