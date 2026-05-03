@@ -10,6 +10,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   runDailyLookForUser,
+  runFridayWatchlistForUser,
   runWeeklyPlaylistForUser,
   type SubscriptionTier,
 } from "../_shared/ritual_emit.ts";
@@ -40,7 +41,7 @@ interface RitualStats {
   failed: number;
 }
 
-const RITUALS = ["daily_look", "weekly_playlist"] as const;
+const RITUALS = ["daily_look", "weekly_playlist", "friday_watchlist"] as const;
 type RitualKey = typeof RITUALS[number];
 
 Deno.serve(async (_req) => {
@@ -62,8 +63,9 @@ Deno.serve(async (_req) => {
   }
 
   const stats: Record<RitualKey, RitualStats> = {
-    daily_look:      { delivered: 0, skipped: 0, failed: 0 },
-    weekly_playlist: { delivered: 0, skipped: 0, failed: 0 },
+    daily_look:       { delivered: 0, skipped: 0, failed: 0 },
+    weekly_playlist:  { delivered: 0, skipped: 0, failed: 0 },
+    friday_watchlist: { delivered: 0, skipped: 0, failed: 0 },
   };
 
   for (const row of candidates) {
@@ -76,9 +78,22 @@ Deno.serve(async (_req) => {
 
     for (const ritualName of RITUALS) {
       try {
-        const outcome = ritualName === "daily_look"
-          ? await runDailyLookForUser(supabase, args)
-          : await runWeeklyPlaylistForUser(supabase, args);
+        let outcome;
+        switch (ritualName) {
+          case "daily_look":
+            outcome = await runDailyLookForUser(supabase, args);
+            break;
+          case "weekly_playlist":
+            outcome = await runWeeklyPlaylistForUser(supabase, args);
+            break;
+          case "friday_watchlist":
+            outcome = await runFridayWatchlistForUser(supabase, args);
+            break;
+        }
+        if (!outcome) {
+          stats[ritualName].failed++;
+          continue;
+        }
         if (outcome.kind === "delivered") stats[ritualName].delivered++;
         else if (outcome.kind === "skipped") stats[ritualName].skipped++;
         else stats[ritualName].failed++;
