@@ -499,3 +499,25 @@ export const DEFAULTS = {
   /** Default accent color for UGC characters */
   UGC_ACCENT_COLOR: "#7f77dd",
 };
+
+// ─── Daily Take (Lena's take, sub-spec E) ───────────────────────────────
+export const DAILY_TAKE = {
+  // Stable memory count required to surface a daily take
+  MIN_STABLE_MEMORIES: 10,
+
+  // Top-N memories to feed the prompt (uses memory_recall.selectForPrompt)
+  MEMORY_RECALL_LIMIT: 20,
+
+  // LLM output validation
+  PREVIEW_MAX_CHARS: 200,
+  FULL_TEXT_MAX_CHARS: 600,
+
+  // The four narrative types V1 supports (matches CHECK constraint in 00152)
+  TYPES: ["callback", "check_in", "discussion", "tease"] as const,
+
+  // Prompt budget — Gemini Flash is the primary; Haiku is fallback.
+  // Output is small (≤ ~300 tokens), but allow some headroom.
+  MAX_TOKENS: 600,
+} as const;
+
+export type DailyTakeType = typeof DAILY_TAKE.TYPES[number];
