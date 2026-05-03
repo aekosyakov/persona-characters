@@ -89,11 +89,35 @@ export interface FridayWatchlistPayload {
   }>;
 }
 
+/**
+ * Sub-spec K — City Radar (`card_kind="city_radar"`).
+ *
+ * Three render states distinguished by `events.length` and
+ * `actions[0].type`:
+ *   - State A (no city set): events=[], actions[0].type="connect_ticketmaster".
+ *     Card shows only `text` + CTA cluster.
+ *   - State B (city, no Ticketmaster categories): events.length 1-3,
+ *     actions[0].type="ticketmaster".
+ *   - State C (city + categories): same shape as State B.
+ *
+ * Server emits the same envelope; client distinguishes by inspecting
+ * `actions[0].type` and the `events` array.
+ */
 export interface CityRadarPayload {
   title: string;
   text: string;
-  event: { name: string; date: string; venue: string; city: string; ticket_url: string };
-  actions: Array<{ label: string; type: "events" | "reminder" | "chat"; content?: string }>;
+  events: Array<{
+    name: string;
+    date: string;       // YYYY-MM-DD or human-readable per LLM
+    venue: string;
+    reason: string;
+    url?: string;       // Ticketmaster event URL when available
+  }>;
+  actions: Array<{
+    label: string;
+    type: "ticketmaster" | "chat" | "connect_ticketmaster";
+    content?: string;
+  }>;
 }
 
 // ─── Classification ────────────────────────────────────────────────────
