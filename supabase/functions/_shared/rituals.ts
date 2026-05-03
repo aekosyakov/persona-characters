@@ -98,14 +98,14 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     title_ru: "City Radar",
     icon: "🎟️",
     category: "events",
-    cadence: { type: "event_based", max_freq_days: 7 },
+    cadence: { type: "weekly", day_of_week: 4 },   // ← was event_based
     required_integrations: ["ticketmaster"],
     requires_city: true,
     output_type: "event_card",
-    default_enabled: false,
+    default_enabled: true,                          // ← was false
     primary_only: true,
     tier_required: "free",
-    shipped: false,
+    shipped: true,                                  // ← was false
   },
 };
 
