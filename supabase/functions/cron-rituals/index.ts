@@ -1,14 +1,18 @@
 // supabase/functions/cron-rituals/index.ts
 //
-// Scheduled by pg_cron every 15 min. Fans out Daily Look ritual to up
-// to 100 users per tick (rate limit). Idempotent via ritual_runs UNIQUE
+// Scheduled by pg_cron every 15 min. Dispatches each per-Primary-character
+// ritual to up to 100 users per tick. Idempotent via ritual_runs UNIQUE
 // constraint on (user_id, character_id, ritual_id, dedup_key).
 //
 // Spec: docs/superpowers/specs/2026-05-03-rituals-design.md § 6
+//       docs/superpowers/specs/2026-05-03-weekly-playlist-design.md § 9
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { runDailyLookForUser, type SubscriptionTier }
-  from "../_shared/ritual_emit.ts";
+import {
+  runDailyLookForUser,
+  runWeeklyPlaylistForUser,
+  type SubscriptionTier,
+} from "../_shared/ritual_emit.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -16,18 +20,28 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const TICK_LIMIT = 100;
 
 function localDateInTimezone(d: Date, timezone: string): string {
-  // Returns "YYYY-MM-DD" in the given IANA timezone.
+  // YYYY-MM-DD in user TZ. Both month and day 2-digit to avoid the
+  // 'Invalid time value' bug from sub-spec H deploy.
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone,
     year: "numeric",
     month: "2-digit",
-    day: "numeric",
+    day: "2-digit",
   }).format(d);
 }
 
 function coerceTier(raw: string | null | undefined): SubscriptionTier {
   return raw === "plus" || raw === "pro" ? raw : "free";
 }
+
+interface RitualStats {
+  delivered: number;
+  skipped: number;
+  failed: number;
+}
+
+const RITUALS = ["daily_look", "weekly_playlist"] as const;
+type RitualKey = typeof RITUALS[number];
 
 Deno.serve(async (_req) => {
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -47,7 +61,10 @@ Deno.serve(async (_req) => {
     });
   }
 
-  const stats = { total: candidates.length, delivered: 0, skipped: 0, failed: 0 };
+  const stats: Record<RitualKey, RitualStats> = {
+    daily_look:      { delivered: 0, skipped: 0, failed: 0 },
+    weekly_playlist: { delivered: 0, skipped: 0, failed: 0 },
+  };
 
   for (const row of candidates) {
     const userId = row.id as string;
@@ -55,27 +72,32 @@ Deno.serve(async (_req) => {
     const timezone = (row.timezone as string | null) || "UTC";
     const userTier = coerceTier(row.subscription_tier as string | null);
     const localDate = localDateInTimezone(now, timezone);
+    const args = { userId, characterId, userTier, timezone, localDate, now };
 
-    try {
-      const outcome = await runDailyLookForUser(supabase, {
-        userId,
-        characterId,
-        userTier,
-        timezone,
-        localDate,
-        now,
-      });
-      if (outcome.kind === "delivered") stats.delivered++;
-      else if (outcome.kind === "skipped") stats.skipped++;
-      else stats.failed++;
-    } catch (err) {
-      console.error("[cron-rituals] runDailyLookForUser threw", err);
-      stats.failed++;
+    for (const ritualName of RITUALS) {
+      try {
+        const outcome = ritualName === "daily_look"
+          ? await runDailyLookForUser(supabase, args)
+          : await runWeeklyPlaylistForUser(supabase, args);
+        if (outcome.kind === "delivered") stats[ritualName].delivered++;
+        else if (outcome.kind === "skipped") stats[ritualName].skipped++;
+        else stats[ritualName].failed++;
+      } catch (err) {
+        console.error(`[cron-rituals] ${ritualName} threw`, err);
+        stats[ritualName].failed++;
+      }
     }
   }
 
-  console.log("[cron-rituals] tick complete", stats);
-  return new Response(JSON.stringify({ ok: true, ...stats }), {
+  console.log("[cron-rituals] tick complete", {
+    total: candidates.length,
+    ...stats,
+  });
+  return new Response(JSON.stringify({
+    ok: true,
+    total: candidates.length,
+    ...stats,
+  }), {
     status: 200,
     headers: { "Content-Type": "application/json" },
   });
