@@ -236,3 +236,57 @@ export async function fetchFeed(
     };
   });
 }
+
+// ─── Week summary ──────────────────────────────────────────────────────
+
+/**
+ * Three rolling-7-day counts for one (user, character) pair, run in parallel.
+ * Each query is a single indexed scan; total wall time ≈ slowest of the three.
+ */
+export async function fetchWeekSummary(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<WeekSummary> {
+  const since = new Date(
+    Date.now() - PULSE.WEEK_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+
+  const [memoriesResult, photosResult, levelsResult] = await Promise.all([
+    supabase
+      .from("character_memories")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .is("archived_at", null)
+      .gte("created_at", since),
+    supabase
+      .from("photo_generation_log")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .gte("generated_at", since),
+    supabase
+      .from("user_level_up_events")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .gte("created_at", since),
+  ]);
+
+  if (memoriesResult.error) {
+    console.error("[pulse] memories count failed", memoriesResult.error);
+  }
+  if (photosResult.error) {
+    console.error("[pulse] photos count failed", photosResult.error);
+  }
+  if (levelsResult.error) {
+    console.error("[pulse] levels count failed", levelsResult.error);
+  }
+
+  return {
+    memories_added: memoriesResult.count ?? 0,
+    photos_generated: photosResult.count ?? 0,
+    levels_gained: levelsResult.count ?? 0,
+  };
+}
