@@ -13,16 +13,18 @@
 //   - validateTakeJson              (Task 5)
 //   - generateDailyTake             (Task 5)
 //   - upsertDailyTake               (Task 5)
+//   - getOrGenerateDailyTake        (Task 5 — orchestrator)
 //
 // Spec: docs/superpowers/specs/2026-05-03-daily-take-design.md
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { DAILY_TAKE, type DailyTakeType } from "./config.ts";
+import { DAILY_TAKE, type DailyTakeType, PRIMARY_CHAT_MODEL } from "./config.ts";
 import {
   bucketForTimestamp,
   type MemoryForRecall,
   selectForPrompt,
 } from "./memory_recall.ts";
+import { callLLM } from "./llm_provider.ts";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -215,4 +217,266 @@ MEMORIES (top ${top.length} by recall score):
 ${memoryBlock}`;
 
   return { system, user };
+}
+
+// ─── Validation ────────────────────────────────────────────────────────
+
+interface ParsedTake {
+  type: DailyTakeType;
+  preview: string;
+  full_text: string;
+}
+
+/**
+ * Parse + shape-check a raw LLM JSON output. Returns null on any failure
+ * (caller logs and treats as generation_failed).
+ */
+export function validateTakeJson(raw: unknown): ParsedTake | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const obj = raw as Record<string, unknown>;
+  const t = obj.type;
+  const preview = obj.preview;
+  const fullText = obj.full_text;
+
+  if (typeof t !== "string") return null;
+  if (!(DAILY_TAKE.TYPES as readonly string[]).includes(t)) return null;
+  if (typeof preview !== "string" || preview.length === 0) return null;
+  if (typeof fullText !== "string" || fullText.length === 0) return null;
+  if (preview.length > DAILY_TAKE.PREVIEW_MAX_CHARS) return null;
+  if (fullText.length > DAILY_TAKE.FULL_TEXT_MAX_CHARS) return null;
+
+  return {
+    type: t as DailyTakeType,
+    preview,
+    full_text: fullText,
+  };
+}
+
+// ─── Generation ────────────────────────────────────────────────────────
+
+interface GenerateArgs {
+  character: CharacterRow;
+  memories: MemoryForRecall[];
+  prevType: DailyTakeType | null;
+  localDateHuman: string;
+  now: Date;
+}
+
+/** Strip code-fence wrappers ("```json … ```") that providers sometimes add. */
+function stripJsonFence(s: string): string {
+  const trimmed = s.trim();
+  const fenceMatch = trimmed.match(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/);
+  return fenceMatch ? fenceMatch[1].trim() : trimmed;
+}
+
+/** Call the LLM router and validate the output. Returns null on failure.
+ *
+ *  Note: we use callLLM (free-form text) rather than callLLMStructured
+ *  because the structured path is hard-bound to ChatReplyStructured
+ *  (reply / suggestions / photo_intent). The router internally handles
+ *  Gemini Flash → Haiku fallback when the model is the global
+ *  PRIMARY_CHAT_MODEL, so passing PRIMARY_CHAT_MODEL is enough — no
+ *  fallbackModel parameter exists or is needed. */
+export async function generateDailyTake(
+  args: GenerateArgs,
+): Promise<ParsedTake | null> {
+  const built = buildDailyTakePrompt(args);
+  let result;
+  try {
+    result = await callLLM({
+      model: PRIMARY_CHAT_MODEL,
+      maxTokens: DAILY_TAKE.MAX_TOKENS,
+      systemPrompt: built.system,
+      messages: [{ role: "user", content: built.user }],
+    });
+  } catch (err) {
+    console.error("[daily_take] LLM call threw", err);
+    return null;
+  }
+  if (!result || typeof result.fullText !== "string") {
+    console.error("[daily_take] LLM returned no fullText", result);
+    return null;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonFence(result.fullText));
+  } catch (err) {
+    console.error(
+      "[daily_take] JSON.parse failed",
+      err,
+      result.fullText.slice(0, 200),
+    );
+    return null;
+  }
+  return validateTakeJson(parsed);
+}
+
+// ─── Write ─────────────────────────────────────────────────────────────
+
+interface UpsertArgs {
+  userId: string;
+  characterId: string;
+  localDate: string;
+  parsed: ParsedTake;
+  memoryIds: string[];
+}
+
+export async function upsertDailyTake(
+  supabase: SupabaseClient,
+  args: UpsertArgs,
+): Promise<DailyTakeRow | null> {
+  const row = {
+    user_id: args.userId,
+    character_id: args.characterId,
+    local_date: args.localDate,
+    type: args.parsed.type,
+    preview: args.parsed.preview,
+    full_text: args.parsed.full_text,
+    memory_ids: args.memoryIds,
+  };
+  const { data, error } = await supabase
+    .from("character_daily_takes")
+    .upsert(row, { onConflict: "user_id,character_id,local_date" })
+    .select()
+    .maybeSingle();
+  if (error) {
+    console.error("[daily_take] upsert failed", error);
+    return null;
+  }
+  return (data as DailyTakeRow | null) ?? null;
+}
+
+// ─── Orchestrator ──────────────────────────────────────────────────────
+
+interface OrchestratorArgs {
+  userId: string;
+  characterId: string;
+  localDate: string;       // YYYY-MM-DD in user's TZ
+  timezone: string;
+  now: Date;
+}
+
+/**
+ * The single public entry point. Returns the spec § 5 response shape.
+ * Cache → relationship gate → memory gate → recall → generate → upsert → return.
+ */
+export async function getOrGenerateDailyTake(
+  supabase: SupabaseClient,
+  args: OrchestratorArgs,
+): Promise<DailyTakeResponse> {
+  const { userId, characterId, localDate, timezone, now } = args;
+
+  // 1. Cache hit?
+  const cached = await lookupCachedTake(supabase, userId, characterId, localDate);
+  if (cached) {
+    return {
+      take: {
+        type: cached.type,
+        preview: cached.preview,
+        full_text: cached.full_text,
+        generated_at: cached.generated_at,
+      },
+    };
+  }
+
+  // 2. Relationship gate
+  const { data: rel, error: relErr } = await supabase
+    .from("relationships")
+    .select("character_id")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .maybeSingle();
+  if (relErr) {
+    console.error("[daily_take] relationship lookup failed", relErr);
+    return { take: null, reason: "generation_failed" };
+  }
+  if (!rel) {
+    return { take: null, reason: "no_relationship" };
+  }
+
+  // 3. Stable memory gate
+  const stableCount = await countStableMemoriesForCharacter(
+    supabase,
+    userId,
+    characterId,
+  );
+  if (stableCount < DAILY_TAKE.MIN_STABLE_MEMORIES) {
+    return {
+      take: null,
+      reason: "low_memory",
+      stable_memory_count: stableCount,
+    };
+  }
+
+  // 4. Fetch character row + memories
+  const { data: character, error: charErr } = await supabase
+    .from("characters")
+    .select("*")
+    .eq("id", characterId)
+    .maybeSingle();
+  if (charErr || !character) {
+    console.error("[daily_take] character lookup failed", charErr);
+    return { take: null, reason: "generation_failed" };
+  }
+
+  const { data: memories, error: memErr } = await supabase
+    .from("memories")
+    .select("id, content, memory_type, created_at, importance, last_used_at, used_count, pinned")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .is("archived_at", null);
+  if (memErr || !memories) {
+    console.error("[daily_take] memory fetch failed", memErr);
+    return { take: null, reason: "generation_failed" };
+  }
+
+  // 5. Anti-repeat hint
+  const prevType = await lookupYesterdaysType(
+    supabase,
+    userId,
+    characterId,
+    localDate,
+  );
+
+  // 6. Generate (note: `timezone` is plumbed in for future use; today
+  //    only the prompt's localDateHuman label consumes it).
+  const localDateHuman = formatLocalDateHuman(localDate, timezone);
+  const parsed = await generateDailyTake({
+    character: character as CharacterRow,
+    memories: memories as MemoryForRecall[],
+    prevType,
+    localDateHuman,
+    now,
+  });
+  if (!parsed) {
+    return { take: null, reason: "generation_failed" };
+  }
+
+  // 7. Persist (memory_ids = the same top-N the prompt actually saw)
+  const top = selectForPrompt(
+    memories as MemoryForRecall[],
+    now,
+    DAILY_TAKE.MEMORY_RECALL_LIMIT,
+  );
+  const memoryIds = top.map((m) => m.id);
+
+  const written = await upsertDailyTake(supabase, {
+    userId,
+    characterId,
+    localDate,
+    parsed,
+    memoryIds,
+  });
+  if (!written) {
+    return { take: null, reason: "generation_failed" };
+  }
+
+  return {
+    take: {
+      type: written.type,
+      preview: written.preview,
+      full_text: written.full_text,
+      generated_at: written.generated_at,
+    },
+  };
 }
