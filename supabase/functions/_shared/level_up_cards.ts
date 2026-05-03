@@ -1,6 +1,7 @@
 // supabase/functions/_shared/level_up_cards.ts
 //
 // Level-up cards in chat — sub-spec G.
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { PHOTO_MENU, SCENE_PACKS } from "./photo_menu.ts";
 import { getModeMetadata } from "./mode_metadata.ts";
 //
@@ -19,9 +20,6 @@ import { getModeMetadata } from "./mode_metadata.ts";
 //   - buildModePayload
 //
 // Spec: docs/superpowers/specs/2026-05-03-level-up-cards-design.md
-//
-// NOTE: SupabaseClient import deferred to the task that adds
-// emitLevelUpCardsForLevel — the pre-commit lint blocks unused imports.
 
 // ─── Envelope (locked across G + H) ────────────────────────────────────
 
@@ -254,4 +252,134 @@ export function buildModePayload(
       mode_id: modeId,
     },
   };
+}
+
+// ─── Emit orchestrator ─────────────────────────────────────────────────
+
+interface EmitArgs {
+  userId: string;
+  characterId: string;
+  level: number;
+  rewardIds: string[];
+  conversationId: string;
+  userTier: SubscriptionTier;
+}
+
+/**
+ * Build and insert level-up cards for ONE level event.
+ *
+ * Call this AFTER record_level_up_event RPC has succeeded. Idempotent
+ * via the `notified_at IS NULL` precondition: if another concurrent
+ * caller already marked the event notified, we exit without writing.
+ */
+export async function emitLevelUpCardsForLevel(
+  supabase: SupabaseClient,
+  args: EmitArgs,
+): Promise<void> {
+  const { userId, characterId, level, rewardIds, conversationId, userTier } = args;
+
+  if (rewardIds.length === 0) {
+    return;
+  }
+
+  // 1. Has this event already been notified? Skip if so.
+  const { data: eventRow, error: eventErr } = await supabase
+    .from("user_level_up_events")
+    .select("notified_at")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("level", level)
+    .maybeSingle();
+
+  if (eventErr) {
+    console.error("[level_up_cards] event lookup failed", eventErr);
+    return;
+  }
+  if (!eventRow) {
+    // Race: RPC fire-and-forget hasn't landed yet. Skip; next call retries.
+    console.warn(
+      `[level_up_cards] no event row yet for (${userId}, ${characterId}, ${level}); skipping`,
+    );
+    return;
+  }
+  if (eventRow.notified_at != null) {
+    return; // already emitted by an earlier path
+  }
+
+  // 2. Load catalog rows for the reward_ids.
+  const { data: catalogRows, error: catErr } = await supabase
+    .from("rewards_catalog")
+    .select("id, type, tier_required, payload, flavor_key")
+    .in("id", rewardIds);
+
+  if (catErr || !catalogRows) {
+    console.error("[level_up_cards] catalog lookup failed", catErr);
+    return;
+  }
+
+  // 3. Classify (with tier filter).
+  const classified = classifyRewards(catalogRows as CatalogRow[], userTier);
+
+  // 4. Load character canon for selfie_pet filtering (only if scene pack triggers).
+  let canon: CharacterCanon | null = null;
+  if (classified.scenePackRewards.length > 0) {
+    const { data: charRow, error: charErr } = await supabase
+      .from("characters")
+      .select("life_details")
+      .eq("id", characterId)
+      .maybeSingle();
+    if (charErr) {
+      console.warn("[level_up_cards] character lookup failed", charErr);
+    } else if (charRow) {
+      const life = (charRow as { life_details?: { pet?: unknown } | null }).life_details;
+      canon = { pet: life?.pet };
+    }
+  }
+
+  // 5. Build payloads.
+  const payloadRows: Array<{ card_kind: CardKind; payload: unknown }> = [];
+
+  if (classified.scenePackRewards.length > 0) {
+    const sp = buildScenePackPayload(level, classified.scenePackRewards, canon);
+    if (sp) payloadRows.push({ card_kind: "scene_pack_unlock", payload: sp });
+  }
+  for (const modeReward of classified.modeRewards) {
+    const mp = buildModePayload(level, modeReward);
+    if (mp) payloadRows.push({ card_kind: "mode_unlock", payload: mp });
+    else console.warn(
+      `[level_up_cards] missing mode metadata for ${modeReward.id}; skipping card`,
+    );
+  }
+
+  // 6. Insert messages rows (one per card). content is NOT NULL → empty string.
+  if (payloadRows.length > 0) {
+    const messageRows = payloadRows.map((pr) => ({
+      conversation_id: conversationId,
+      role: "assistant",
+      content: "",
+      metadata: {
+        kind: "card",
+        card_kind: pr.card_kind,
+        version: 1,
+        payload: pr.payload,
+      },
+    }));
+    const { error: insErr } = await supabase.from("messages").insert(messageRows);
+    if (insErr) {
+      console.error("[level_up_cards] messages insert failed", insErr);
+      return; // do NOT mark notified; next call retries.
+    }
+  }
+
+  // 7. Mark event notified (even if 0 cards — we processed it).
+  const { error: notifyErr } = await supabase
+    .from("user_level_up_events")
+    .update({ notified_at: new Date().toISOString() })
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("level", level)
+    .is("notified_at", null);
+  if (notifyErr) {
+    console.warn("[level_up_cards] notified_at update failed", notifyErr);
+  }
 }
