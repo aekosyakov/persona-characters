@@ -68,8 +68,8 @@ Deno.serve(async (req) => {
   }
   const timezone = (profile.timezone as string) || "UTC";
 
-  // Compute today's local date in the user's TZ. We round-trip via Postgres
-  // to avoid timezone-name parsing in JS Intl (Deno's Intl supports IANA).
+  // Today's local date in the user's TZ. Deno's Intl supports IANA names,
+  // so we format directly instead of round-tripping through Postgres.
   const fmt = new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone,
     year: "numeric",
