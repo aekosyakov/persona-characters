@@ -1403,7 +1403,8 @@ export async function runFridayWatchlistForUser(
       // TvContext.shows[].name (NOT title/show_name) is the in-memory field.
       userShows = (tvCtx?.shows ?? [])
         .map((s) => s.name)
-        .filter((n) => typeof n === "string" && n.length > 0);
+        .filter((n) => typeof n === "string" && n.length > 0)
+        .slice(0, 30);
     }
 
     const charFavorites = characterTvFavorites(
