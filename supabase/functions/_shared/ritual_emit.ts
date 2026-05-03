@@ -27,6 +27,7 @@ import type {
 } from "./level_up_cards.ts";
 import { deriveTopArtists } from "./music_patterns.ts";
 import { getTvContext } from "./tvmaze_context.ts";
+import { type NearbyEvent } from "./concert_context.ts";
 
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
@@ -1527,4 +1528,315 @@ async function markFridayRun(
   if (error) {
     console.warn("[ritual_emit] FW markRun update failed", error);
   }
+}
+
+// ─── Sub-spec K — City Radar helpers ──────────────────────────────────
+
+/** Cadence predicate for sub-spec K (City Radar). */
+export function isThursdayInTimezone(now: Date, timezone: string): boolean {
+  try {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: timezone,
+      weekday: "long",
+    });
+    return fmt.format(now) === "Thursday";
+  } catch {
+    return new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(now) === "Thursday";
+  }
+}
+
+type CityRadarState = "A" | "B" | "C";
+
+interface ProfileForCityRadar {
+  city: string | null;
+  city_lat: number | null;
+  city_lon: number | null;
+}
+
+interface TicketmasterIntegrationRow {
+  context_data: Record<string, unknown> | null;
+}
+
+/**
+ * Sub-spec K state machine:
+ *   A — city_lat or city_lon is null → CTA-only card.
+ *   B — city set, but Ticketmaster integration row missing OR
+ *        context_data.categories is empty → general events.
+ *   C — city set + Ticketmaster categories non-empty → filtered events.
+ */
+export function deriveCityRadarState(
+  profile: ProfileForCityRadar | null,
+  tmIntegration: TicketmasterIntegrationRow | null,
+): CityRadarState {
+  if (!profile || profile.city_lat == null || profile.city_lon == null) return "A";
+  const cats = (tmIntegration?.context_data?.["categories"] as string[] | undefined) ?? [];
+  if (cats.length === 0) return "B";
+  return "C";
+}
+
+/** Maximum size of the per-(user, character) surfaced-events ring buffer. */
+const CITY_RADAR_RING_MAX = 50;
+
+/** Read the last-N surfaced event ids from user_character_rituals.context_data. */
+export function loadSurfacedEventIds(
+  ucrContext: unknown,
+): string[] {
+  if (!ucrContext || typeof ucrContext !== "object") return [];
+  const raw = (ucrContext as Record<string, unknown>)["surfaced_event_ids"];
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((s): s is string => typeof s === "string" && s.length > 0);
+}
+
+/**
+ * Append delivered event ids to the ring buffer, truncate to the
+ * last CITY_RADAR_RING_MAX, and write back. Read-modify-write — last
+ * writer wins. Best-effort dedup.
+ */
+export async function appendSurfacedEventIds(
+  supabase: SupabaseClient,
+  args: RunDailyLookArgs,
+  deliveredIds: string[],
+): Promise<void> {
+  if (deliveredIds.length === 0) return;
+  const { data: ucr } = await supabase
+    .from("user_character_rituals")
+    .select("context_data")
+    .eq("user_id", args.userId)
+    .eq("character_id", args.characterId)
+    .eq("ritual_id", "city_radar")
+    .maybeSingle();
+  const existing = loadSurfacedEventIds(ucr?.context_data);
+  const merged = [...existing, ...deliveredIds].slice(-CITY_RADAR_RING_MAX);
+  const newCtx = {
+    ...((ucr?.context_data as Record<string, unknown>) ?? {}),
+    surfaced_event_ids: merged,
+  };
+  const { error } = await supabase
+    .from("user_character_rituals")
+    .update({ context_data: newCtx })
+    .eq("user_id", args.userId)
+    .eq("character_id", args.characterId)
+    .eq("ritual_id", "city_radar");
+  if (error) console.warn("[ritual_emit] CR ring-buffer update failed", error);
+}
+
+interface CityRadarPromptInput {
+  character: CharacterRow;
+  city: string | null;     // human-readable city name
+  state: CityRadarState;
+  candidates: NearbyEvent[]; // already filtered against ring buffer
+  categories: string[];    // user's picked categories ([] for State B)
+  topArtists: string[];    // empty unless State C with "music"
+  localDateHuman: string;
+}
+
+/** Build the LLM prompt for sub-spec K (City Radar). */
+export function buildCityRadarPrompt(input: CityRadarPromptInput): {
+  system: string;
+  user: string;
+} {
+  const { character, city, state, candidates, categories, topArtists, localDateHuman } = input;
+  const characterName = character.name ?? "the character";
+  const sysPrompt = character.system_prompt ?? "";
+
+  const candidateBlock = candidates.length === 0
+    ? "(no events found nearby)"
+    : candidates.map((c, i) => {
+        const star = c.isTopArtist ? " ⭐ matches user top artist" : "";
+        const priceLabel = c.priceMin != null
+          ? ` · ~${c.priceMin}${c.currency ? " " + c.currency : ""}`
+          : "";
+        return `${i + 1}. ${c.name} — ${c.date} · ${c.venue} · ${c.category}${priceLabel}${star}`;
+      }).join("\n");
+
+  const stateBranch = (() => {
+    if (state === "A") {
+      return [
+        `STATE: NO CITY SET.`,
+        `You don't know the user's city yet. Write a 1-2 sentence Thursday`,
+        `nudge in character voice asking them to set up Ticketmaster + city.`,
+        `NO events. Output: { "text": "<RU 80-180 chars>", "events": [] }.`,
+      ].join("\n");
+    }
+    if (state === "B") {
+      return [
+        `STATE: CITY SET, NO CATEGORY PREFS.`,
+        `The user is in ${city ?? "(unknown)"}. They haven't picked Ticketmaster`,
+        `categories yet, so this is a general scan of what's moving nearby.`,
+        `Pick 1-3 events from the candidates that feel worth flagging`,
+        `regardless of personal taste. Tone: "here's what's happening."`,
+      ].join("\n");
+    }
+    return [
+      `STATE: CITY + CATEGORIES SET.`,
+      `The user is in ${city ?? "(unknown)"}.`,
+      `Their picked Ticketmaster categories: ${categories.join(", ")}.`,
+      `Their recent top artists: ${topArtists.length > 0 ? topArtists.slice(0, 8).join(", ") : "(none recorded)"}.`,
+      `Pick 1-3 events from the candidates that fit their taste.`,
+      `When natural, reference top artists or category. Tone: a friend`,
+      `who knows what they like.`,
+    ].join("\n");
+  })();
+
+  const user = [
+    `Today: ${localDateHuman}.`,
+    ``,
+    stateBranch,
+    ``,
+    `Candidate events nearby (already pre-filtered):`,
+    candidateBlock,
+    ``,
+    `Output STRICT JSON only, no preamble. Schema:`,
+    ``,
+    `{`,
+    `  "text": "<RU primary, 100-220 chars, character voice intro>",`,
+    `  "events": [`,
+    `    {`,
+    `      "name": "<exact name from candidates>",`,
+    `      "date": "<exact date from candidates>",`,
+    `      "venue": "<exact venue from candidates>",`,
+    `      "reason": "<RU, 30-100 chars, character voice>"`,
+    `    }`,
+    `  ]`,
+    `}`,
+    ``,
+    `Rules:`,
+    `- Pick from the provided candidates ONLY. Never invent an event.`,
+    `- 0 events allowed (only when candidates is empty OR State A).`,
+    `- For State A, events MUST be []`,
+    `- 1-3 events otherwise.`,
+    `- name, date, venue must match a candidate exactly (copy/paste).`,
+    `- reason is a single sharp line in character voice.`,
+    `- Don't repeat the same event twice.`,
+    `- Stay in voice as ${characterName}. No fourth wall.`,
+  ].join("\n");
+
+  return {
+    system: sysPrompt,
+    user,
+  };
+}
+
+interface CityRadarOutputEvent {
+  name: string;
+  date: string;
+  venue: string;
+  reason: string;
+}
+
+interface CityRadarOutput {
+  text: string;
+  events: CityRadarOutputEvent[];
+}
+
+/**
+ * Validate LLM JSON output for City Radar. Returns null on hard failure
+ * (caller should retry / mark failed).
+ *
+ * Rules:
+ *   - text length [50, 280]
+ *   - events.length [0, 4] — prompt asks 0-3, allow 4 slack
+ *   - For State A: events.length must be 0
+ *   - For B/C: 1-3 events; each must (name+date) match a candidate;
+ *     non-matching entries are stripped. If we drop below 1, fall back
+ *     to candidates[0..min(2,len)] with a placeholder reason.
+ *   - No duplicate (name, date) pairs
+ */
+export function validateCityRadarOutput(
+  raw: unknown,
+  candidates: NearbyEvent[],
+  state: CityRadarState,
+): CityRadarOutput | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Record<string, unknown>;
+  const text = obj.text;
+  const events = obj.events;
+  if (typeof text !== "string" || text.length < 50 || text.length > 280) return null;
+  if (!Array.isArray(events)) return null;
+
+  if (state === "A") {
+    return { text, events: [] };
+  }
+
+  // Build candidate lookup: key = `${name}|${date}`.
+  const candKey = (e: { name: string; date: string }) => `${e.name}|${e.date}`;
+  const candByKey = new Map<string, NearbyEvent>();
+  for (const c of candidates) candByKey.set(candKey(c), c);
+
+  const seenKeys = new Set<string>();
+  const validated: CityRadarOutputEvent[] = [];
+  for (const ev of events) {
+    if (!ev || typeof ev !== "object") continue;
+    const e = ev as Record<string, unknown>;
+    const name = typeof e.name === "string" ? e.name.trim() : "";
+    const date = typeof e.date === "string" ? e.date.trim() : "";
+    const venue = typeof e.venue === "string" ? e.venue.trim() : "";
+    const reason = typeof e.reason === "string" ? e.reason.trim() : "";
+    if (!name || !date || !venue || !reason) continue;
+    if (name.length > 200 || date.length > 40 || venue.length > 150 || reason.length < 10 || reason.length > 150) continue;
+    const k = `${name}|${date}`;
+    if (seenKeys.has(k)) continue;
+    if (!candByKey.has(k)) continue; // hallucination — drop
+    seenKeys.add(k);
+    validated.push({ name, date, venue, reason });
+    if (validated.length >= 4) break;
+  }
+
+  // Fallback: if LLM produced 0 valid events but we DO have candidates, pick first 2.
+  if (validated.length === 0 && candidates.length > 0) {
+    for (const c of candidates.slice(0, Math.min(2, candidates.length))) {
+      validated.push({
+        name: c.name,
+        date: c.date,
+        venue: c.venue,
+        reason: "что-то рядом, может зацепить",
+      });
+    }
+  }
+
+  return { text, events: validated };
+}
+
+/** Single-attempt LLM call for the City Radar card. */
+async function generateCityRadarOnce(
+  built: BuiltPrompt,
+  candidates: NearbyEvent[],
+  state: CityRadarState,
+  model: string,
+): Promise<CityRadarOutput | null> {
+  let result;
+  try {
+    result = await callLLM({
+      model,
+      maxTokens: 1200,
+      systemPrompt: built.system,
+      messages: [{ role: "user", content: built.user }],
+    });
+  } catch (err) {
+    console.error(`[ritual_emit] CR LLM threw (model=${model})`, err);
+    return null;
+  }
+  if (!result || typeof result.fullText !== "string") return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonFence(result.fullText));
+  } catch {
+    console.error(`[ritual_emit] CR JSON parse failed (model=${model})`);
+    return null;
+  }
+  return validateCityRadarOutput(parsed, candidates, state);
+}
+
+/** PRIMARY → FALLBACK retry for City Radar. */
+export async function generateCityRadar(
+  built: BuiltPrompt,
+  candidates: NearbyEvent[],
+  state: CityRadarState,
+): Promise<CityRadarOutput | null> {
+  const primary = await generateCityRadarOnce(built, candidates, state, PRIMARY_CHAT_MODEL);
+  if (primary) return primary;
+  console.warn(
+    `[ritual_emit] CR primary failed; retrying with ${CHAT_FALLBACK_MODEL}`,
+  );
+  return await generateCityRadarOnce(built, candidates, state, CHAT_FALLBACK_MODEL);
 }
