@@ -399,7 +399,7 @@ export async function runDailyLookForUser(
   ] = await Promise.all([
     supabase
       .from("characters")
-      .select("id, name, display_name, system_prompt, life_details")
+      .select("id, name, system_prompt, life_details")
       .eq("id", characterId)
       .maybeSingle(),
     supabase
