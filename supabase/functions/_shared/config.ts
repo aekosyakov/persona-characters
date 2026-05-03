@@ -521,3 +521,12 @@ export const DAILY_TAKE = {
 } as const;
 
 export type DailyTakeType = typeof DAILY_TAKE.TYPES[number];
+
+// ─── Pulse ("Что впереди" + "Эта неделя", sub-spec F) ────────────────────
+export const PULSE = {
+  // Max number of feed items returned per call.
+  FEED_LIMIT: 10,
+
+  // Rolling window for "Эта неделя" metrics, in days.
+  WEEK_DAYS: 7,
+} as const;
