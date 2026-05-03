@@ -18,7 +18,12 @@
 // Spec: docs/superpowers/specs/2026-05-03-daily-take-design.md
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { DAILY_TAKE, type DailyTakeType, PRIMARY_CHAT_MODEL } from "./config.ts";
+import {
+  CHAT_FALLBACK_MODEL,
+  DAILY_TAKE,
+  type DailyTakeType,
+  PRIMARY_CHAT_MODEL,
+} from "./config.ts";
 import {
   bucketForTimestamp,
   type MemoryForRecall,
@@ -269,32 +274,30 @@ function stripJsonFence(s: string): string {
   return fenceMatch ? fenceMatch[1].trim() : trimmed;
 }
 
-/** Call the LLM router and validate the output. Returns null on failure.
- *
- *  Note: we use callLLM (free-form text) rather than callLLMStructured
- *  because the structured path is hard-bound to ChatReplyStructured
- *  (reply / suggestions / photo_intent). The router internally handles
- *  Gemini Flash → Haiku fallback when the model is the global
- *  PRIMARY_CHAT_MODEL, so passing PRIMARY_CHAT_MODEL is enough — no
- *  fallbackModel parameter exists or is needed. */
-export async function generateDailyTake(
+/** One LLM attempt: call provider, parse JSON, validate. Returns null on any failure. */
+async function generateDailyTakeOnce(
   args: GenerateArgs,
+  built: BuiltPrompt,
+  model: string,
 ): Promise<ParsedTake | null> {
-  const built = buildDailyTakePrompt(args);
+  // args is currently consumed transitively via `built` (the caller already
+  // ran buildDailyTakePrompt); kept as a parameter so future iterations can
+  // log/derive from the originating GenerateArgs without re-threading.
+  void args;
   let result;
   try {
     result = await callLLM({
-      model: PRIMARY_CHAT_MODEL,
+      model,
       maxTokens: DAILY_TAKE.MAX_TOKENS,
       systemPrompt: built.system,
       messages: [{ role: "user", content: built.user }],
     });
   } catch (err) {
-    console.error("[daily_take] LLM call threw", err);
+    console.error(`[daily_take] LLM call threw (model=${model})`, err);
     return null;
   }
   if (!result || typeof result.fullText !== "string") {
-    console.error("[daily_take] LLM returned no fullText", result);
+    console.error(`[daily_take] LLM returned no fullText (model=${model})`, result);
     return null;
   }
   let parsed: unknown;
@@ -302,13 +305,39 @@ export async function generateDailyTake(
     parsed = JSON.parse(stripJsonFence(result.fullText));
   } catch (err) {
     console.error(
-      "[daily_take] JSON.parse failed",
+      `[daily_take] JSON.parse failed (model=${model})`,
       err,
       result.fullText.slice(0, 200),
     );
     return null;
   }
   return validateTakeJson(parsed);
+}
+
+// Generation: Try PRIMARY_CHAT_MODEL (Gemini Flash) first. On throw, missing
+// fullText, malformed JSON, or off-shape JSON, retry once with
+// CHAT_FALLBACK_MODEL (Haiku). Mirror of the fallback shape callLLMStructured
+// implements internally — we can't use that helper because it's hard-bound
+// to ChatReplyStructured (chat-reply schema), and our daily-take JSON shape
+// is different (type/preview/full_text).
+/**
+ * Call the LLM router with manual Gemini → Haiku fallback (mirrors the
+ * fallback shape that callLLMStructured implements internally for chat).
+ * Returns null only if BOTH attempts fail.
+ */
+export async function generateDailyTake(
+  args: GenerateArgs,
+): Promise<ParsedTake | null> {
+  const built = buildDailyTakePrompt(args);
+
+  const primary = await generateDailyTakeOnce(args, built, PRIMARY_CHAT_MODEL);
+  if (primary) return primary;
+
+  console.warn(
+    `[daily_take] primary model ${PRIMARY_CHAT_MODEL} failed, falling back to ${CHAT_FALLBACK_MODEL}`,
+  );
+  const fallback = await generateDailyTakeOnce(args, built, CHAT_FALLBACK_MODEL);
+  return fallback;
 }
 
 // ─── Write ─────────────────────────────────────────────────────────────
