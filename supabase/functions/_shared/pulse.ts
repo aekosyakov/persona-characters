@@ -13,6 +13,7 @@
 // Spec: docs/superpowers/specs/2026-05-03-pulse-feed-design.md
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { PULSE } from "./config.ts";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -94,4 +95,144 @@ export async function lookupUserContext(
     rawTier === "plus" || rawTier === "pro" ? rawTier : "free";
 
   return { level, tier };
+}
+
+// ─── Feed query ────────────────────────────────────────────────────────
+
+const TIER_RANK: Record<SubscriptionTier, number> = {
+  free: 0,
+  plus: 1,
+  pro: 2,
+};
+
+/** Pull the per-type description string out of the flavor jsonb. */
+function flavorDescription(
+  type: RewardType,
+  flavor: Record<string, unknown>,
+): string {
+  switch (type) {
+    case "mode_unlock":
+    case "milestone_credits":
+    case "feature_unlock":
+      return typeof flavor.character_voice_intro === "string"
+        ? flavor.character_voice_intro
+        : "";
+    case "photo_pack":
+      return typeof flavor.character_desc === "string"
+        ? flavor.character_desc
+        : "";
+  }
+}
+
+/** Pull the title from the flavor jsonb; fall back to flavor_key prettified. */
+function flavorTitle(
+  flavorKey: string,
+  flavor: Record<string, unknown>,
+): string {
+  if (typeof flavor.title === "string" && flavor.title.length > 0) {
+    return flavor.title;
+  }
+  // Fallback for missing flavor rows (UGC chars or fresh seeds).
+  return flavorKey;
+}
+
+/**
+ * Build the "Что впереди" feed for one (user, character) pair.
+ *
+ * One SQL query joins rewards_catalog with character_rewards_flavor for
+ * per-character title/desc overrides. Rows are filtered by:
+ *   - level == user_level (state="just_unlocked"), OR
+ *   - level > user_level (state="next")
+ * Both branches require tier_rank(rc.tier_required) <= user_tier_rank.
+ *
+ * Returns at most PULSE.FEED_LIMIT items, ordered by level ASC then
+ * display_order ASC. State is assigned in TS post-fetch.
+ */
+export async function fetchFeed(
+  supabase: SupabaseClient,
+  characterId: string,
+  ctx: UserContext,
+): Promise<FeedItem[]> {
+  const userTierRank = TIER_RANK[ctx.tier];
+
+  // We use raw SQL via .rpc() pattern — no, supabase-js doesn't allow that
+  // for arbitrary queries. Instead, build the LEFT JOIN via two .from()
+  // calls with a CTE workaround? Actually supabase-js's PostgREST cannot
+  // express the LEFT JOIN we need. We split into two queries:
+  //
+  //   1. Fetch matching rewards_catalog rows.
+  //   2. Fetch character_rewards_flavor for those flavor_keys + char_id.
+  //   3. Merge in TS.
+  //
+  // This is two indexed queries (~10ms total), still well under the
+  // 200ms p95 target. Postgres RPC would be marginally faster but adds
+  // a migration we don't need.
+
+  // Step 1: candidate catalog rows. Use OR pattern for the two branches.
+  // Filter ranges are (level == user_level) OR (level > user_level), both
+  // requiring tier covered. Equivalent to (level >= user_level).
+  const { data: catalogRows, error: catErr } = await supabase
+    .from("rewards_catalog")
+    .select("id, level, tier_required, category, type, flavor_key, display_order")
+    .gte("level", ctx.level)
+    .order("level", { ascending: true })
+    .order("display_order", { ascending: true });
+
+  if (catErr) {
+    console.error("[pulse] rewards_catalog fetch failed", catErr);
+    return [];
+  }
+  if (!catalogRows || catalogRows.length === 0) return [];
+
+  // Filter to tier-eligible rows in TS. (Doing this client-side rather
+  // than pushing a CASE comparison through PostgREST keeps the query
+  // simple and the rule visible.)
+  const eligible = catalogRows.filter((r) => {
+    const reqRank = TIER_RANK[r.tier_required as SubscriptionTier] ?? 99;
+    return reqRank <= userTierRank;
+  });
+
+  // Cap at FEED_LIMIT before fetching flavor (saves a few flavor lookups).
+  const capped = eligible.slice(0, PULSE.FEED_LIMIT);
+  if (capped.length === 0) return [];
+
+  // Step 2: flavor for these flavor_keys for this character.
+  const flavorKeys = capped.map((r) => r.flavor_key as string);
+  const { data: flavorRows, error: flavErr } = await supabase
+    .from("character_rewards_flavor")
+    .select("flavor_key, flavor")
+    .eq("character_id", characterId)
+    .in("flavor_key", flavorKeys);
+
+  if (flavErr) {
+    console.error("[pulse] character_rewards_flavor fetch failed", flavErr);
+    // Don't bail — degrade to flavor_key fallback titles.
+  }
+
+  const flavorByKey = new Map<string, Record<string, unknown>>();
+  for (const r of flavorRows ?? []) {
+    flavorByKey.set(
+      r.flavor_key as string,
+      (r.flavor as Record<string, unknown>) ?? {},
+    );
+  }
+
+  // Step 3: assemble FeedItems.
+  return capped.map((r) => {
+    const flavor = flavorByKey.get(r.flavor_key as string) ?? {};
+    const flavorKey = r.flavor_key as string;
+    const type = r.type as RewardType;
+    const state: FeedState =
+      r.level === ctx.level ? "just_unlocked" : "next";
+    return {
+      reward_id: r.id as string,
+      level: r.level as number,
+      category: r.category as RewardCategory,
+      type,
+      state,
+      title: flavorTitle(flavorKey, flavor),
+      description: flavorDescription(type, flavor),
+      tier_required: r.tier_required as SubscriptionTier,
+    };
+  });
 }
