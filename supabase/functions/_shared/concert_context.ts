@@ -20,6 +20,7 @@ const CATEGORY_TO_SEGMENT: Record<string, string> = {
 };
 
 export interface NearbyEvent {
+  id: string;           // Ticketmaster event id (stable across requests)
   name: string;
   artist: string;       // artist or performer name
   category: string;     // "music" | "sports" | "arts"
@@ -55,6 +56,7 @@ export async function findNearbyEvents(
   supabase: SupabaseClient,
   userId: string,
   radiusKm = 100,
+  categoriesOverride?: string[] | null,
 ): Promise<NearbyEvent[] | null> {
   if (!TICKETMASTER_API_KEY) return null;
 
@@ -76,7 +78,20 @@ export async function findNearbyEvents(
     .maybeSingle();
 
   const tmCtx = (tmInt?.context_data ?? {}) as Record<string, unknown>;
-  const categories = (tmCtx.categories as string[]) ?? ["music"];
+  const integrationCategories = (tmCtx.categories as string[]) ?? [];
+  let categories: string[];
+  if (Array.isArray(categoriesOverride)) {
+    // Explicit override: empty array means "all categories"
+    categories = categoriesOverride.length > 0
+      ? categoriesOverride
+      : Object.keys(CATEGORY_TO_SEGMENT);
+  } else {
+    // No override: use integration's categories, defaulting to music
+    // for backward compat with content_triggers callers
+    categories = integrationCategories.length > 0
+      ? integrationCategories
+      : ["music"];
+  }
 
   // Get top_artists for music cross-ref
   const { data: musicInt } = await supabase
@@ -115,6 +130,9 @@ export async function findNearbyEvents(
     const price = priceRanges[0];
 
     allEvents.push({
+      id: typeof e.id === "string" && e.id.length > 0
+        ? e.id
+        : `${e.name}|${dateStr}|${venue?.name ?? ""}`,
       name: e.name,
       artist: artistName,
       category,
