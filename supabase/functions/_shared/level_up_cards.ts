@@ -1,6 +1,7 @@
 // supabase/functions/_shared/level_up_cards.ts
 //
 // Level-up cards in chat — sub-spec G.
+import { PHOTO_MENU, SCENE_PACKS } from "./photo_menu.ts";
 //
 // Emits 2 card kinds today (scene_pack_unlock, mode_unlock).
 // Defines envelope + payload contracts for 4 future ritual kinds
@@ -143,4 +144,73 @@ export function classifyRewards(
   }
 
   return { scenePackRewards, modeRewards };
+}
+
+// ─── scene_pack_unlock payload builder ─────────────────────────────────
+
+interface CharacterCanon {
+  pet?: unknown;
+  // Other fields not needed for chip filtering.
+}
+
+/**
+ * Build the scene_pack_unlock card payload for one level.
+ *
+ * `rewards` are the photo-eligible CatalogRow entries at this level
+ * (already filtered by tier in classifyRewards). Typical input: 1 photo_pack
+ * row, optionally also 1 feature_unlock row (Lv 5 case). The card
+ * groups them — pack metadata is the headline, feature_unlock is implicit
+ * (the chips become accessible).
+ */
+export function buildScenePackPayload(
+  level: number,
+  rewards: CatalogRow[],
+  characterCanon: CharacterCanon | null,
+): ScenePackUnlockPayload | null {
+  if (rewards.length === 0) return null;
+
+  // Find the photo_pack row (if any). feature_unlock alone produces a card
+  // with pack=null and chips drawn from base.
+  const packReward = rewards.find((r) => r.type === "photo_pack");
+  const packId = (packReward?.payload as { pack_id?: string } | null)?.pack_id;
+
+  const packMeta: ScenePackUnlockPayload["pack"] = packId
+    ? (() => {
+        const pack = SCENE_PACKS.find((p) => p.id === packId);
+        if (!pack) return null;
+        return { id: pack.id, name: pack.name, icon: pack.icon };
+      })()
+    : null;
+
+  // Resolve chips that belong to this pack. If pack is null
+  // (feature_unlock-only path), draw from base chips at level 1.
+  const targetPackId = packId ?? "base";
+  const hasPet = characterCanon?.pet != null;
+
+  const chips: ScenePackUnlockPayload["new_chips"] = [];
+  for (const cat of PHOTO_MENU) {
+    for (const sub of cat.subcategories) {
+      if (sub.packId !== targetPackId) continue;
+      // Filter pet chips for petless characters.
+      if (sub.requires?.petInCanon && !hasPet) continue;
+      // Skip spicy on mobile rendering — caller decides; we always include
+      // them in the payload and let the client filter. Actually, the spec
+      // says "spicy hidden on mobile" — but cards land in chat history and
+      // stay visible. Not surfacing spicy here keeps the card consistent
+      // across surfaces.
+      if (sub.category === "spicy") continue;
+      chips.push({
+        id: sub.id,
+        label: sub.label,
+        category: sub.category as "selfie" | "outfit" | "place" | "mood",
+      });
+    }
+  }
+
+  return {
+    level,
+    pack: packMeta,
+    new_chips: chips,
+    cta: { action: "open_photo_menu", label: "Open photo menu" },
+  };
 }
