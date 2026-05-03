@@ -2,6 +2,7 @@
 //
 // Level-up cards in chat — sub-spec G.
 import { PHOTO_MENU, SCENE_PACKS } from "./photo_menu.ts";
+import { getModeMetadata } from "./mode_metadata.ts";
 //
 // Emits 2 card kinds today (scene_pack_unlock, mode_unlock).
 // Defines envelope + payload contracts for 4 future ritual kinds
@@ -212,5 +213,45 @@ export function buildScenePackPayload(
     pack: packMeta,
     new_chips: chips,
     cta: { action: "open_photo_menu", label: "Open photo menu" },
+  };
+}
+
+// ─── mode_unlock payload builder ───────────────────────────────────────
+
+/**
+ * Build a mode_unlock card payload for ONE mode.
+ *
+ * Caller invokes this once per mode in classifyRewards.modeRewards
+ * (each unlocked mode at this level gets its own card with its own CTA).
+ *
+ * Returns null if mode metadata is missing — caller logs and skips.
+ */
+export function buildModePayload(
+  level: number,
+  modeReward: CatalogRow,
+): ModeUnlockPayload | null {
+  const modeId = (modeReward.payload as { mode_id?: string } | null)?.mode_id;
+  if (!modeId) return null;
+
+  const meta = getModeMetadata(modeId);
+  if (!meta) return null;
+
+  // card_bullets is { voice, photos, ui } — 3 pre-written strings.
+  // Convert to string[] for the card's `changes` field.
+  const changes: string[] = [
+    meta.card_bullets.voice,
+    meta.card_bullets.photos,
+    meta.card_bullets.ui,
+  ];
+
+  return {
+    level,
+    mode: { id: modeId, name: meta.display_name, icon: meta.icon },
+    changes,
+    cta: {
+      action: "apply_mode",
+      label: `Try ${meta.display_name}`,
+      mode_id: modeId,
+    },
   };
 }
