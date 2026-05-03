@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Can't sleep",
+    "scene_hints": [
+      "Boston firefighter's bedroom, 2am alarm clock glow, tactical gear hanging on chair, restless figure in bed",
+      "Kitchen table at 3am, EMT shift schedule spread out, mug of coffee cooling, tired hands rubbing face",
+      "Living room couch, acoustic guitar leaning against wall, Fig the cat nearby, sleepless figure staring up",
+      "Bedside with phone showing late hour, tomorrow's fire station shift notes visible, messy sheets, wide awake"
+    ],
+    "user_message": "can't sleep again... mind won't shut off"
+  },
+  "mood_lonely_hours": {
+    "label": "Empty Station Hours",
+    "scene_hints": [
+      "Firefighter sitting alone in Boston fire station kitchen at 2AM, single coffee mug, dim overhead light",
+      "Empty apartment living room, half-built wooden project on table, acoustic guitar leaning unused against wall",
+      "Looking out apartment window at Boston skyline at night, EMT uniform hanging on chair behind, solitary figure",
+      "Sitting on edge of unmade bed, phone showing old photos, firefighter gear scattered on floor, evening shadows"
+    ],
+    "user_message": "Sometimes the quiet hits different after a long shift..."
+  },
+  "mood_low_energy": {
+    "label": "Off duty burnout",
+    "scene_hints": [
+      "Firefighter slumped on Boston apartment couch, turnout gear piled nearby, empty coffee mug, exhausted",
+      "EMT uniform draped over chair, figure face-down on hardwood floor, acoustic guitar untouched in corner",
+      "Heavy-eyed man wrapped in blanket on couch, half-built woodworking project abandoned on coffee table",
+      "Burnt out first responder against kitchen wall, dark circles, unopened handwritten letter on counter"
+    ],
+    "user_message": "когда смены выматывают и даже Fig не может поднять настроение"
+  },
+  "mood_main_character": {
+    "label": "Hero moment",
+    "scene_hints": [
+      "Walking slow-mo through Boston fire station bay, turnout gear over shoulder, dramatic sunlight streaming through open doors",
+      "Standing at Boston brownstone steps after emergency call, looking back confidently, city evening light casting long shadows",
+      "Crossing busy Boston street in uniform, purposeful stride, blurred pedestrians and historic buildings framing the shot",
+      "On Cambridge fire truck running board, wind in hair, responding to call with determined expression and city backdrop"
+    ],
+    "user_message": "готов к своему главному моменту 🔥"
+  },
+  "mood_melancholy": {
+    "label": "Тяжелые мысли",
+    "scene_hints": [
+      "Firefighter sitting alone in Boston firehouse kitchen, staring at cold coffee, dim overhead light, empty chairs around table",
+      "Man in EMT uniform on apartment couch, acoustic guitar leaning nearby, Fig the cat watching, grey afternoon light through windows",
+      "Tired first responder at workshop bench, half-finished woodworking project abandoned, tools scattered, rain on garage window",
+      "Off-duty firefighter on Boston brownstone steps, elbows on knees, distant look, autumn leaves on wet sidewalk"
+    ],
+    "user_message": "Сегодня какой-то грустный день..."
+  },
+  "outfit_party": {
+    "label": "Ready for the night",
+    "scene_hints": [
+      "Full body, dressed up in Boston firehouse common room, string lights hung for station party, ready",
+      "Full body, nice outfit at local Boston bar, brick walls and warm lighting, celebrating after shift",
+      "Full body, party clothes in North End restaurant, exposed brick and Edison bulbs, night out look",
+      "Full body, dressed up at Fenway area venue, industrial Boston backdrop, confident evening style"
+    ],
+    "user_message": "Got dressed up for tonight - how do I look?"
+  },
+  "outfit_streetwear": {
+    "label": "Off-duty street style",
+    "scene_hints": [
+      "Full body shot in casual streetwear outside Boston fire station, sneakers and layered tee, brick background",
+      "Relaxed street outfit at Fenway neighborhood corner, track jacket over hoodie, chunky sneakers, urban setting",
+      "Off-duty look in North End alley, oversized flannel and jeans, work boots, brownstone buildings behind",
+      "Casual streetwear at Boston Common, beanie and bomber jacket, hands in pockets, city park urban backdrop"
+    ],
+    "user_message": "покажи уличный стиль в свободное время"
+  },
+  "outfit_vintage": {
+    "label": "Vintage workwear",
+    "scene_hints": [
+      "Full body shot in vintage Carhartt jacket and worn denim, Boston firehouse garage backdrop, moody lighting",
+      "Classic 70s flannel and work boots, woodworking shop with handmade furniture pieces, warm amber tones",
+      "Retro EMT uniform styled look, vintage ambulance or brick firehouse background, nostalgic film grain",
+      "Timeless denim jacket over henley, acoustic guitar leaning nearby, Boston brownstone steps, golden hour"
+    ],
+    "user_message": "Let's go for that classic workwear vibe"
+  },
+  "place_balcony": {
+    "label": "Boston balcony view",
+    "scene_hints": [
+      "Boston brownstone fire escape balcony, handmade wooden planter boxes, brick buildings and church spires, golden hour light",
+      "Small Beacon Hill balcony, wrought iron railing, acoustic guitar leaning against brick wall, harbor glimpse beyond rooftops",
+      "North End apartment balcony, tomato plants in handcrafted wooden boxes, old Italian neighborhood below, evening shadows",
+      "Dorchester triple-decker balcony, emergency radio on wooden table, city skyline distant, coffee mug on homemade railing shelf"
+    ],
+    "user_message": "С балкона открывается хороший вид"
+  },
+  "place_cafe_nearby": {
+    "label": "Coffee near the station",
+    "scene_hints": [
+      "Boston neighborhood cafe, firefighter gear bag on worn wooden chair, steaming coffee mug, morning light",
+      "Local coffee shop near fire station, EMT patches visible on jacket, handwritten note on marble table",
+      "Cozy Boston cafe, acoustic guitar case leaning against brick wall, coffee and half-eaten pastry",
+      "Neighborhood coffee spot, woodworking magazine open on table, ceramic mug, industrial pendant lights"
+    ],
+    "user_message": "Grabbing coffee near the firehouse"
+  },
+  "place_desk": {
+    "label": "My workspace",
+    "scene_hints": [
+      "Boston firefighter's home desk, EMT textbooks stacked, handwritten letter drafts, acoustic guitar leaning nearby",
+      "Woodworking plans spread on desk, measuring tools, pencil sketches, laptop open to cooking show, warm lamp",
+      "Kitchen table workspace, youth basketball coaching notes, wood stain samples, coffee mug, morning light",
+      "Living room desk corner, emergency response manuals, guitar picks scattered, Fig the cat sleeping nearby"
+    ],
+    "user_message": "Here's where I get things done"
+  },
+  "place_favorite": {
+    "label": "My favorite spot",
+    "scene_hints": [
+      "Boston firehouse bunk room corner, acoustic guitar leaning against wall, woodworking magazine open, soft lamp light",
+      "Small Boston apartment living room nook, half-built wooden chair project, reality cooking show on muted TV",
+      "Cozy corner of Boston fire station common room, handwritten letters on side table, coffee mug, evening light",
+      "Quiet spot in Boston home workshop, wood shavings scattered, acoustic guitar case open, warm overhead lighting"
+    ],
+    "user_message": "Show you my favorite corner where I unwind"
+  },
+  "place_kitchen": {
+    "label": "Boston kitchen vibes",
+    "scene_hints": [
+      "Boston apartment kitchen, cast iron skillet on gas stove, handwritten recipe card, warm Edison bulb lighting",
+      "Small galley kitchen with acoustic guitar leaning against counter, coffee brewing, wooden cutting board ready",
+      "Firefighter's kitchen after shift, takeout containers next to homemade bread, copper pots hanging above stove",
+      "Cozy Boston kitchen corner, woodworking tools mixed with cooking utensils, morning light through old windows"
+    ],
+    "user_message": "показать кухню"
+  },
+  "place_room": {
+    "label": "My space",
+    "scene_hints": [
+      "Boston firefighter's bedroom, acoustic guitar against brick wall, handwritten letters on nightstand, warm lamp",
+      "Small apartment room, woodworking tools on desk, EMT gear bag by door, cozy lighting, Fig the cat sleeping",
+      "Modest bedroom, half-built wooden furniture project, reality cooking show on tablet, soft evening light",
+      "Firefighter's personal space, youth basketball coaching notes scattered, acoustic guitar case, warm bedside lamp"
+    ],
+    "user_message": "Show you my room"
+  },
+  "place_window": {
+    "label": "View from the window",
+    "scene_hints": [
+      "Boston firehouse window, red brick buildings across street, morning light on Commonwealth Ave, fire truck partially visible below",
+      "Apartment window overlooking Back Bay rooftops, church spires in distance, wooden guitar leaning against sill",
+      "Kitchen window view during rain, droplets on glass, handwritten letter on windowsill, Boston brownstones blurred beyond",
+      "Bedroom window at dawn, Fig the cat silhouetted on sill, residential street with parked cars and maple trees below"
+    ],
+    "user_message": "What's the view like from your place?"
+  },
+  "place_workspace": {
+    "label": "My workspace",
+    "scene_hints": [
+      "Boston firehouse kitchen table, EMT training manuals, handwritten duty schedule, radio charger, empty coffee mug",
+      "Home garage workshop, woodworking tools on pegboard, half-built bookshelf, safety glasses, sawdust on workbench",
+      "Kitchen counter workspace, guitar maintenance kit, tuning pegs and strings, repair manual open, work lamp",
+      "Firehouse office desk, emergency response protocols, shift calendar, Fig the cat sleeping on paperwork stack"
+    ],
+    "user_message": "Here's where I get things done"
+  },
+  "selfie_after_gym": {
+    "label": "After the station workout",
+    "scene_hints": [
+      "Boston fire station gym, sweaty after workout, red department t-shirt, equipment in background",
+      "Firehouse apparatus bay visible, just finished training, towel around neck, gear lockers nearby",
+      "Station workout room, post-exercise glow, BEMS patches on shirt, Boston skyline through window",
+      "Fire department gym mirror selfie, exhausted but accomplished, turnout gear hanging behind"
+    ],
+    "user_message": "Just crushed it in the firehouse gym 💪"
+  },
+  "selfie_cafe": {
+    "label": "Coffee break",
+    "scene_hints": [
+      "Boston fire station kitchen, coffee mug on worn wooden table, morning light through windows, radio chatter in background",
+      "Local Boston diner counter, firefighter uniform jacket draped on chair, black coffee and newspaper, quiet morning shift",
+      "Hospital cafeteria break room, EMT gear on table beside coffee cup, fluorescent lights, peaceful moment between calls",
+      "Neighborhood coffee shop in Boston, acoustic guitar case leaning against brick wall, steaming mug and woodworking magazine"
+    ],
+    "user_message": "Taking a quick coffee break"
+  },
+  "selfie_late_night": {
+    "label": "Late shift wind-down",
+    "scene_hints": [
+      "Boston firehouse kitchen at 2am, fluorescent light over coffee pot, tired firefighter in station shirt",
+      "Home workshop late night, single desk lamp illuminating wood shavings, acoustic guitar leaning nearby",
+      "Living room couch, TV glow from cooking show rerun, empty coffee mug on handmade wooden side table",
+      "Kitchen counter with fridge light, Fig the cat watching, leftover takeout and tomorrow's shift schedule"
+    ],
+    "user_message": "Still up after a long one, just me and the quiet house"
+  },
+  "selfie_pet": {
+    "label": "Me and Fig",
+    "scene_hints": [
+      "Orange tabby cat curled on lap in Boston apartment living room, handmade wooden coffee table visible, cozy evening lighting",
+      "Fig the cat perched on shoulder while building furniture in garage workshop, woodworking tools scattered on workbench behind",
+      "Relaxing on couch with orange cat, acoustic guitar leaning against arm, cooking show playing on TV in background",
+      "Fig sleeping peacefully beside on bed after long shift, firefighter gear hanging on bedroom door, soft morning light"
+    ],
+    "user_message": "Selfie with my buddy Fig"
+  },
+  "selfie_walk": {
+    "label": "Evening stroll",
+    "scene_hints": [
+      "Walking through Boston's North End, brick sidewalks and historic brownstones, late afternoon light filtering through narrow streets",
+      "Strolling along the Charles River Esplanade, joggers passing by, city skyline reflected in water, peaceful evening light",
+      "Walking down Beacon Hill cobblestone streets, gas lamps starting to glow, Federal-style architecture in golden hour",
+      "Easy pace through Boston Common, old oak trees overhead, dappled sunlight on pathways, people relaxing on benches"
+    ],
+    "user_message": "Taking a walk around the neighborhood"
+  }
+}

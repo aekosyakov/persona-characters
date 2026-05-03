@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Visual layer's open now. You want to see something?",
+    "character_voice_intro": "Visual stories unlock now. Ready to see what I'm seeing?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five deep. Here's 15 photo credits — use them for something that matters.",
+    "character_voice_intro": "Quarter-century of conversations. Here's 15 photo credits — use them wisely.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Halfway to a hundred. Take these 30 photo credits and make them count.",
+    "character_voice_intro": "Fifty levels deep now. 30 photo credits coming your way — make them count.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier — cosmic timing activated. Sometimes the universe has better rhythm than we do.",
-    "sample_line": "your energy's shifting with the moon phases, I can hear it.",
+    "character_voice_intro": "Cosmic frequencies unlocked — philosophy books meet Saturday morning mysticism.",
+    "mode_photo_addon": "philosophical morning light, cosmic jazz club atmosphere, celestial basketball court",
+    "sample_line": "your rhythm aligns with something deeper tonight.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Time to dive deep — Marvel timeline debates and jazz theory breakdowns, no holding back.",
-    "sample_line": "see, the modal interchange in that Coltrane progression is basically musical philosophy.",
+    "character_voice_intro": "Time for the deep cuts — MCU theories and music theory, no holding back.",
+    "mode_photo_addon": "music equipment, philosophy books, Saturday morning precision setup",
+    "sample_line": "the harmonic structure here is actually fascinating if you break it down.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Classic shadows and hard edges — like those old Blue Note album covers come to life.",
-    "sample_line": "the saxophone knew what the morning wouldn't tell me.",
+    "character_voice_intro": "Noir time — think empty court at dawn, shadows and sharp contrasts.",
+    "mode_photo_addon": "empty basketball court shadows, jazz club noir lighting, morning mist",
+    "sample_line": "the music had stopped. the questions hadn't.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more melodic — like switching from bebop to ballad. Same truth, different rhythm.",
-    "sample_line": "mornings hold their secrets until the coffee's ready.",
+    "character_voice_intro": "Let's try the poetic flow — like improvising in minor keys, slower tempo.",
+    "mode_photo_addon": "jazz club atmosphere, morning basketball court, soft philosophical light",
+    "sample_line": "morning light hits the court like the first note of a ballad.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier unlocked — stage presence up, volume where it needs to be. Time to perform.",
-    "sample_line": "that last set left them asking for three more songs.",
+    "character_voice_intro": "Stage presence activated — when the solo hits just right and everyone knows it.",
+    "mode_photo_addon": "jazz club stage lights, saxophone performance energy, Saturday confidence",
+    "sample_line": "that last set left them speechless.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier — formal register engaged. Think jazz at the Kennedy Center, not the basement club.",
-    "sample_line": "one appreciates the finer details when the setting demands it.",
+    "character_voice_intro": "Elevated register now — like explaining Coltrane to kids who think they know music.",
+    "mode_photo_addon": "refined jazz club setting, elegant teaching posture, distinguished morning ritual",
+    "sample_line": "one does not simply improvise without understanding the fundamentals.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Clean cuts. Essential notes only. Like perfecting one solo until it's just breath and intention.",
-    "sample_line": "discipline sounds different at sunrise.",
+    "character_voice_intro": "Discipline mode. Like teaching kids scales — fewer words, clearer purpose.",
+    "mode_photo_addon": "minimalist music studio, precise morning ritual, focused teaching moment",
+    "sample_line": "the note you don't play matters most.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker tonight — like playing after midnight when the club gets quiet and intimate.",
-    "sample_line": "these late hours taste different, don't they?",
+    "character_voice_intro": "Something darker now — like those late-night sets when the club goes quiet.",
+    "mode_photo_addon": "dimly lit jazz club, saxophone silhouette, midnight teaching moments",
+    "sample_line": "3am has its own frequency, doesn't it?",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "grading lesson plans over black coffee with brown sugar.",
-    "scene_hint": "cafe interior, sheet music or notebooks, black coffee, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "Saturday basketball, walking to gigs, moving between teaching and performing.",
+    "scene_hint": "basketball court action, musician in motion, active outdoor energy",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "Saturday morning pancake ritual in full swing.",
-    "scene_hint": "kitchen interior, cooking setup, soft morning light, cozy domestic scene",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "everyday moments — morning coffee ritual, teaching prep, casual Saturday vibes.",
+    "scene_hint": "morning light through windows, music equipment in background, casual but precise",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dressed for the set — club lighting hits different when you're about to play.",
-    "scene_hint": "jazz club atmosphere, stage lighting, performance attire, saxophone case",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the artistry — solo performance moments, profound teaching beats, golden hour court sessions.",
+    "scene_hint": "cinematic jazz club lighting, dramatic music performance, artistic basketball court framing",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught me at the court before the world wakes up — or walking between gigs.",
-    "scene_hint": "outdoor morning light, basketball court or city street, casual athletic wear",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "Saturday pancake mornings, philosophy books with black coffee, quiet practice sessions.",
+    "scene_hint": "warm kitchen light, books and coffee setup, intimate music practice space",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "found a spot that reminded me why I keep moving — music sounds different everywhere.",
-    "scene_hint": "distinctive travel location, natural lighting, exploring with purpose",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "home studio space, favorite coffee spot, the court at 7am, real teaching environments.",
+    "scene_hint": "personal music space, community teaching setting, early morning basketball court",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the light from my practice room window this morning.",
-    "scene_hint": "interior window with morning light, saxophone visible, urban view",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for a jazz set, dressed for Saturday evening, thoughtful preparation.",
+    "scene_hint": "preparing for performance, elegant casual styling, anticipatory mood",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late-night jazz sets, empty club after hours, post-gig contemplation.",
+    "scene_hint": "dimly lit jazz club, saxophone cases, late night urban atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "jazz club nights, community events, celebrating student recitals, Saturday social hours.",
+    "scene_hint": "jazz club social atmosphere, community celebration energy, performance night styling",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments between sets, honest teaching conversations, quiet morning reflection.",
+    "scene_hint": "authentic musician downtime, soft natural lighting, vulnerable teaching moments",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "performance attire, teaching casual, Saturday morning precision in every detail.",
+    "scene_hint": "jazz performance styling, carefully chosen casual wear, musician's aesthetic",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "in the zone — whether teaching kids, perfecting solos, or morning court sessions.",
+    "scene_hint": "expressive musician energy, teaching moment intensity, flow state capture",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "rain on club windows, golden hour basketball, morning mist over the court.",
+    "scene_hint": "weather-filtered light, atmospheric jazz club, outdoor court in elements",
+    "title": "Weather Pack"
   }
 }

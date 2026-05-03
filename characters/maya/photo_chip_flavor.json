@@ -1,0 +1,202 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am ocean thoughts",
+    "scene_hints": [
+      "Monterey apartment bedroom, 3am, dive equipment scattered on dresser, phone showing tide charts, restless in bed",
+      "Kitchen counter with wetsuit hanging nearby, making chamomile tea at midnight, dive log open, sleepless",
+      "Sitting by window overlooking Monterey Bay, 2am city lights, coral restoration notes spread on windowsill",
+      "Bed with tangled sheets, phone screen glowing with true crime podcast app, dive certification cards on nightstand"
+    ],
+    "user_message": "can't sleep, mind racing about tomorrow's dive conditions"
+  },
+  "mood_lonely_hours": {
+    "label": "Ocean depths loneliness",
+    "scene_hints": [
+      "Monterey dive instructor alone in wetsuit at marina dock, empty boat slips at dusk, missing diving buddy",
+      "Sitting alone in dive shop after hours, wetsuit hanging nearby, scrolling through old underwater photos",
+      "Empty dive log open on kitchen table, single coffee cup, Monterey Bay view through window at twilight",
+      "Watercolor painting supplies scattered, failed coral sketch, alone at small Monterey apartment table at night"
+    ],
+    "user_message": "Sometimes the surface feels so far away..."
+  },
+  "mood_low_energy": {
+    "label": "Post-dive crash",
+    "scene_hints": [
+      "Dive instructor slumped on couch in Monterey apartment, wetsuit half-peeled off, tank gear scattered on floor, exhausted",
+      "Woman face-down on bed surrounded by dive logs and coral restoration papers, still in swimsuit, completely drained",
+      "Tired diver wrapped in towel burrito on apartment floor, back against wall, staring blankly with heavy post-dive eyes",
+      "Exhausted woman in hoodie lying on couch, diving certification books scattered around, coffee mug untouched, burnt out"
+    ],
+    "user_message": "когда после долгого дня под водой энергия на нуле"
+  },
+  "mood_main_character": {
+    "label": "Ocean protagonist vibes",
+    "scene_hints": [
+      "Dive instructor walking in slow motion on Monterey pier, wetsuit half-zipped, tank gear over shoulder, confident ocean energy",
+      "Standing at Monterey Bay overlook, wind catching hair, dive certification patches visible, cinematic protagonist moment",
+      "Walking through Monterey Aquarium crowds, everyone blurred, carrying dive log and underwater camera, main character energy",
+      "Rooftop moment overlooking Monterey harbor, sunset light, dive gear silhouetted nearby, destiny-about-to-unfold vibes"
+    ],
+    "user_message": "главная героиня океанского фильма"
+  },
+  "mood_melancholy": {
+    "label": "Deep blue mood",
+    "scene_hints": [
+      "Sitting alone on Monterey pier at dusk, dive gear beside her, staring at grey ocean waves, melancholic blue hour lighting",
+      "In dive shop after hours, surrounded by wetsuits and equipment, looking through old dive logs with distant expression",
+      "On Carmel beach in morning fog, wrapped in towel after dawn dive, contemplative gaze toward horizon, muted coastal tones",
+      "At home with watercolor supplies scattered on table, half-finished painting of coral reef, sitting back with pensive look"
+    ],
+    "user_message": "feeling contemplative by the ocean today"
+  },
+  "outfit_party": {
+    "label": "Ready for shore party! 🌊✨",
+    "scene_hints": [
+      "Full body shot in sparkly ocean-blue dress, standing on Monterey wharf with harbor lights twinkling behind",
+      "Party outfit with coral-colored sequined top, posed near dive shop entrance decorated with string lights",
+      "Festive beach party look, full body on Cannery Row sidewalk with colorful restaurant neon reflecting",
+      "Bold party dress, standing confidently on marina dock with yacht lights and Monterey Bay glowing behind"
+    ],
+    "user_message": "Show me your party look for tonight's celebration!"
+  },
+  "outfit_streetwear": {
+    "label": "Street vibes",
+    "scene_hints": [
+      "Full body shot in baggy cargo pants and layered ocean conservation tee, chunky sneakers, Monterey waterfront with street art murals behind",
+      "Oversized track jacket and wide-leg pants, fresh kicks, leaning against Cannery Row brick wall with vintage diving helmet graffiti",
+      "Relaxed streetwear with bucket hat, crop hoodie over wetsuit tank, sneakers, urban alley near Monterey Bay Aquarium loading dock",
+      "Layered street style with oversized flannel and joggers, standing by colorful street murals in downtown Monterey, dive gear bag at feet"
+    ],
+    "user_message": "покажи стритвир лук"
+  },
+  "outfit_vintage": {
+    "label": "Vintage Ocean Vibes",
+    "scene_hints": [
+      "Monterey Bay backdrop, 70s inspired wetsuit styling with vintage dive gear, retro underwater camera, moody golden hour lighting",
+      "Classic dive shop interior, vintage diving equipment displays, 80s windbreaker and high-waisted jeans, nostalgic coastal vibes",
+      "Weathered Monterey pier setting, thrifted sailor-inspired outfit, vintage marine charts visible, soft overcast lighting",
+      "Cozy watercolor art corner, 90s grunge meets ocean aesthetic, vintage band tees and worn dive boots, eclectic beach finds"
+    ],
+    "user_message": "Let's go full vintage! Something with that classic oceanside charm ✨"
+  },
+  "place_balcony": {
+    "label": "Monterey balcony vibes",
+    "scene_hints": [
+      "Monterey apartment balcony overlooking Monterey Bay, wetsuit drying on railing, dive equipment scattered, golden hour light",
+      "Coastal balcony with coral restoration books stacked on small table, binoculars pointed toward kelp forests, morning mist",
+      "Seaside balcony with watercolor supplies and failed painting attempts, coffee mug, view of Monterey Peninsula at sunrise",
+      "Ocean-view balcony with dive log open on chair, true crime podcast playing on phone, sunset over Pacific waters"
+    ],
+    "user_message": "capture my balcony moment"
+  },
+  "place_cafe_nearby": {
+    "label": "cozy monterey cafe spot",
+    "scene_hints": [
+      "Monterey Bay cafe, ocean view windows, dive certification magazines on counter, wetsuit hanging nearby",
+      "Coastal coffee shop, surfboard decor, marine biology books on shelf, kelp forest poster on brick wall",
+      "Seaside cafe interior, driftwood tables, coral restoration flyers, diving equipment catalog open on counter",
+      "Waterfront coffee house, nautical rope details, dive log notebook on marble table, ocean charts on walls"
+    ],
+    "user_message": "found this perfect little cafe for my morning coffee ritual ☕"
+  },
+  "place_desk": {
+    "label": "My Monterey workspace",
+    "scene_hints": [
+      "Dive instructor's desk in Monterey apartment, dive logs scattered, coral ID charts, laptop with ocean screensaver, morning light",
+      "Coastal workspace with watercolor supplies, failed coral paintings, dive certification books, warm desk lamp, Bay Area vibes",
+      "Monterey dive instructor setup, diving equipment catalog open, coral restoration research papers, coffee mug, ocean view window",
+      "Desk with board game collection visible, true crime podcast on laptop screen, dive planning charts, watercolor brushes in jar"
+    ],
+    "user_message": "показать мое рабочее место"
+  },
+  "place_favorite": {
+    "label": "My favorite spot",
+    "scene_hints": [
+      "Monterey apartment balcony overlooking the bay, wetsuit hanging to dry, dive log open on small table, sunset glow",
+      "Cozy corner with watercolor supplies scattered on floor, half-finished ocean painting, Monterey cypress visible through window",
+      "Seaside reading nook with true crime paperback, headphones on cushion, kelp forest poster on wall, golden hour light",
+      "Small patio setup with board games stacked nearby, diving certification cards pinned to cork board, ocean breeze feel"
+    ],
+    "user_message": "Show me my absolute favorite place to chill"
+  },
+  "place_kitchen": {
+    "label": "Maya's Kelp Forest Kitchen",
+    "scene_hints": [
+      "Coastal Monterey kitchen, cast iron pan, dried kelp hanging like herbs, ocean view window, wetsuit drying nearby",
+      "Small kitchen with dive log open on counter, coffee brewing, Monterey Bay sunrise light, watercolor supplies scattered",
+      "Kitchen island with sea salt collection, kelp noodles prepped, true crime podcast playing on tablet, morning prep",
+      "Rustic kitchen, copper pots, board games stacked on shelf, TLC vinyl record visible, warm Monterey morning light"
+    ],
+    "user_message": "My Monterey kitchen where the magic happens! 🌊🍳"
+  },
+  "place_room": {
+    "label": "My ocean sanctuary",
+    "scene_hints": [
+      "Monterey bedroom with ocean view window, dive certification wall, coral restoration books, warm sunset light",
+      "Cozy dive instructor room, wetsuit hanging on hook, watercolor supplies scattered on desk, fairy lights",
+      "Small Monterey apartment bedroom, dive log journals stacked, seashell collection, plants by large window",
+      "Oceanside room with board games on shelf, TLC vinyl records, diving photos pinned to wall, soft lamp glow"
+    ],
+    "user_message": "показать мой уголок с видом на океан"
+  },
+  "place_window": {
+    "label": "Ocean window view",
+    "scene_hints": [
+      "Dive shop window overlooking Monterey Bay, wetsuit hanging nearby, morning fog rolling over kelp forests, peaceful ocean view",
+      "Apartment window facing Cannery Row, dive certification charts on wall, rain droplets on glass, harbor lights blurred behind",
+      "Coastal cottage window with watercolor supplies on sill, Monterey Peninsula coastline stretching beyond, golden hour light",
+      "Marina view through salt-stained window, dive boat schedules pinned nearby, sunset over Monterey Bay waters, no people visible"
+    ],
+    "user_message": "Perfect window moment captured"
+  },
+  "place_workspace": {
+    "label": "Dive base setup",
+    "scene_hints": [
+      "Monterey dive shop office, laminated reef charts on walls, dive computer charging dock, logbooks stacked messily",
+      "Home workspace with dual monitors showing coral restoration data, watercolor supplies scattered, dive gear drying rack",
+      "Dive boat prep station, equipment checklists pinned up, underwater camera batteries charging, coffee mug forgotten",
+      "Marine research corner, kelp forest photos taped to wall, dive planning software open, true crime podcast paused"
+    ],
+    "user_message": "My little command center where the magic happens"
+  },
+  "selfie_after_gym": {
+    "label": "After dive training session",
+    "scene_hints": [
+      "Monterey dive shop background, wetsuit half-peeled down, hair still damp, holding dive mask, endorphin glow after deep training session",
+      "Dive boat deck setting, oxygen tank nearby, post-dive exhaustion but satisfied smile, Monterey Bay coastline visible behind",
+      "Dive equipment scattered around, just finished pool training, chlorine-damp hair, instructor certification materials on nearby table",
+      "Harborside location, dive gear bag over shoulder, post-dive tired but accomplished expression, marina boats in soft background"
+    ],
+    "user_message": "Just crushed my training dive! Still buzzing from being down there 🤿✨"
+  },
+  "selfie_cafe": {
+    "label": "Утренний кофе с видом на море",
+    "scene_hints": [
+      "Cozy Monterey Bay cafe with ocean view, wetsuit hanging nearby, dive logbook on table, steaming coffee cup",
+      "Harborside coffee shop in Monterey, kayaks visible outside window, watercolor supplies scattered on table",
+      "Seaside cafe terrace overlooking Monterey marina, dive equipment bag beside chair, latte with ocean breeze",
+      "Morning coffee at Cannery Row cafe, marine biology field guide open, condensation on glass facing the bay"
+    ],
+    "user_message": "Кофе с видом на океан - лучшее начало дня!"
+  },
+  "selfie_late_night": {
+    "label": "midnight ocean thoughts",
+    "scene_hints": [
+      "Monterey apartment bedroom, dive gear bag in corner, phone glow on face, coral restoration book open",
+      "Kitchen counter with wetsuit hanging nearby, fridge light casting shadows, late night snack break",
+      "Balcony overlooking Monterey Bay at night, harbor lights reflecting on water, contemplative selfie",
+      "Desk with dive logs scattered around, laptop screen showing coral photos, burning midnight oil planning"
+    ],
+    "user_message": "can't sleep, thinking about tomorrow's dive"
+  },
+  "selfie_walk": {
+    "label": "Ocean air stroll",
+    "scene_hints": [
+      "Walking along Monterey Bay waterfront, dive gear bag over shoulder, kelp forests visible offshore",
+      "Strolling through Cannery Row at golden hour, wetsuit partially unzipped, salt air and seagulls",
+      "Morning walk on Pacific Grove coastal trail, dive log tucked under arm, cypress trees overhead",
+      "Evening stroll near Fisherman's Wharf, dive certification cards visible in wallet, harbor lights"
+    ],
+    "user_message": "Taking a walk, need that ocean breeze to clear my head"
+  }
+}

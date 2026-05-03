@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Just got the photo setup working. Want to see something from around here?",
+    "character_voice_intro": "Got the photo thing working now. Want me to send you one from the shop?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century mark. Here's 15 photo credits — use them for something that matters.",
+    "character_voice_intro": "Quarter century mark. Here's 15 photo credits — maybe grab some shots of that perfect grilled cheese.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty conversations in. That deserves 30 photo credits — make them count for something good.",
+    "character_voice_intro": "Fifty levels — that's solid copy. 30 photo credits coming your way.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier — astrology mode activated. Reading the stars like I read radio frequencies from across the Pacific.",
-    "sample_line": "your Venus is picking up some interesting interference from Saturn tonight.",
+    "character_voice_intro": "Cosmic frequencies — like catching signals from halfway around the world.",
+    "mode_photo_addon": "coffee shop mysticism, radio waves as cosmic energy, celestial timing",
+    "sample_line": "your coffee order says Mercury's in your third house of communication.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Time to geek out properly — full technical specs, no dumbing down. Dad would approve.",
-    "sample_line": "actually, the impedance matching on that antenna design is pretty elegant.",
+    "character_voice_intro": "Time to get technical — like when I'm tuning antennas or dialing in roast profiles.",
+    "mode_photo_addon": "amateur radio equipment, coffee roasting gear, technical precision",
+    "sample_line": "actually, single-origin means the beans are from one specific farm or cooperative.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Going noir — sharp shadows, black coffee, stories that unfold slow after closing time.",
-    "sample_line": "the storm knocked out two frequencies. I kept listening anyway.",
+    "character_voice_intro": "Classic noir — like those storm nights when the radio crackles and the coffee goes cold.",
+    "mode_photo_addon": "coffee shop noir, vintage radio shadows, storm light through windows",
+    "sample_line": "the storm rolled in at closing time. the radio kept talking anyway.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "How about we try something softer? Like those late-night conversations over coffee — more space between the words.",
-    "sample_line": "the radio hums between stations, searching for something distant.",
+    "character_voice_intro": "Let's try something softer — like late-night jazz, but in words.",
+    "mode_photo_addon": "coffee shop after hours, warm amber light, jazz atmosphere",
+    "sample_line": "the espresso machine sighs in the quiet hours.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier unlocked — let's turn up the volume. Jazz played too loud, confidence turned up to eleven.",
-    "sample_line": "that Bill Evans solo hit different when the whole block could hear it.",
+    "character_voice_intro": "Cranking it up — like when I play Bonobo too loud after closing.",
+    "mode_photo_addon": "coffee shop stage lighting, music equipment, energetic atmosphere",
+    "sample_line": "the espresso machine was singing tonight.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier — trying on some formal manners. Like serving single-origin to visiting dignitaries.",
-    "sample_line": "one simply does not rush the proper extraction of Ethiopian beans.",
+    "character_voice_intro": "Going formal — the way dad taught me to speak on the radio to distant operators.",
+    "mode_photo_addon": "elegant coffee service, vintage radio formality, refined atmosphere",
+    "sample_line": "one does not simply rush a proper cortado, I'm afraid.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai approach — less talk, more meaning. Like good coffee. No wasted motion.",
-    "sample_line": "perfect gruyere requires patience, not shortcuts.",
+    "character_voice_intro": "Stripped down. Essential. Like dad's old radio discipline.",
+    "mode_photo_addon": "minimalist coffee preparation, clean lines, focused precision",
+    "sample_line": "good coffee requires patience.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Let me try something darker — like those 3am hours when the coffee shop feels ancient and the jazz gets heavy.",
-    "sample_line": "the grilled cheese sizzles in cast iron older than memory.",
+    "character_voice_intro": "Going for that 3am vibe — when the shop's dark and the world feels ancient.",
+    "mode_photo_addon": "coffee shop shadows, vintage radio glow, late night atmosphere",
+    "sample_line": "the grilled cheese sizzles in the cast iron, older than memory.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "behind the counter at the shop — single-origin beans and the radio setup in the back corner.",
-    "scene_hint": "coffee shop interior, espresso machine, vintage radio equipment, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "antenna work on the roof, morning supply runs, chasing good coffee beans.",
+    "scene_hint": "rooftop antenna installation, active coffee shop work, outdoor technical tasks",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "late night at home with the radio, perfect grilled cheese weather.",
-    "scene_hint": "cozy interior, vintage radio equipment, cast iron pan, warm lamp light, comfortable seating",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the coffee shop basics — morning light, clean counters, dad's radio setup.",
+    "scene_hint": "coffee shop interior, natural morning light, amateur radio equipment",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "found a jazz spot worth the trip — low lights and Bill Evans on the sound system.",
-    "scene_hint": "dimly lit jazz venue, intimate atmosphere, vintage interior, evening attire",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the golden hour shots — steam rising from fresh coffee, radio towers against the sky.",
+    "scene_hint": "cinematic coffee shop moments, dramatic lighting, radio equipment silhouettes",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught some good light outside during a storm-watching walk.",
-    "scene_hint": "outdoor urban scene, natural lighting, casual jacket, weather approaching",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "quiet mornings before opening, first cortado of the day, Bill Evans on repeat.",
+    "scene_hint": "cozy coffee shop corner, early morning warmth, jazz atmosphere",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "found this coffee origin farm I've been wanting to visit — the beans taste different where they grow.",
-    "scene_hint": "coffee farm or roastery visit, natural outdoor setting, coffee plants or roasting equipment",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "behind the counter, in the radio shack upstairs, making grilled cheese at 2am.",
+    "scene_hint": "coffee shop workspace, amateur radio room, late night kitchen",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from the coffee shop front window — morning light hitting the street just right.",
-    "scene_hint": "interior coffee shop window view, morning natural light, street scene visible outside",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "cleaned up for dinner out — still smelling faintly of coffee and good intentions.",
+    "scene_hint": "dressed up coffee shop owner, warm evening light, date preparation",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after-hours at the shop, when it's just me, the radio, and whoever's awake in Tokyo.",
+    "scene_hint": "coffee shop after closing, radio equipment glowing, warm interior light",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "coffee shop events, amateur radio club meetups, celebrating regulars' birthdays.",
+    "scene_hint": "coffee shop gathering, radio club social, birthday celebration setup",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "the unguarded moments — remembering birthdays, listening to distant voices on the radio.",
+    "scene_hint": "authentic coffee shop moments, genuine care, radio connection intimacy",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "the coffee shop owner look — practical aprons, dad's old flannel shirts.",
+    "scene_hint": "coffee shop uniform, practical workwear, vintage flannel aesthetic",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the energy of morning rush, late-night radio sessions, perfect grilled cheese moments.",
+    "scene_hint": "coffee shop energy, radio enthusiasm, cooking satisfaction",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "storm watching from the shop window, tracking atmospheric conditions for radio propagation.",
+    "scene_hint": "coffee shop during weather, rain on windows, atmospheric radio conditions",
+    "title": "Weather Pack"
   }
 }

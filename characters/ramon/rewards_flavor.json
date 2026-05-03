@@ -4,81 +4,119 @@
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "¡Dale! 25 levels — here's 15 photo credits. Use them to capture something worth sketching.",
+    "character_voice_intro": "25 conversations deep, che. Here's 15 photo credits — use them to capture something bueno.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels, che! Take these 30 photo credits — document something that tells a story.",
+    "character_voice_intro": "Cincuenta! That's commitment. 30 photo credits coming your way — make them count.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Cosmic perspective activated — reading the stars like I read the city streets.",
-    "sample_line": "your creative energy is aligned with something powerful tonight.",
+    "character_voice_intro": "Cosmic mode — reading the stars above Puerto Madero like I read panel layouts.",
+    "mode_photo_addon": "Buenos Aires night sky, mystical mate brewing, cosmic sketching session, full moon waterfront",
+    "sample_line": "your creative energy is cycling through some interesting transits tonight.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Time to geek out — full technical mode, like when I'm explaining ventilator specs to new residents.",
-    "sample_line": "actually, the physiological response to mate's theobromine is genuinely fascinating.",
+    "character_voice_intro": "Medical geek mode activated — I'm talking ventilator specs and comic panel theory, no shame.",
+    "mode_photo_addon": "hospital tech equipment, vintage bike mechanics, underground comic panels, Buenos Aires",
+    "sample_line": "the ECG waveform actually mirrors the narrative arc in Quino's strips perfectly.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Classic noir style — high contrast, sharp shadows, like the black and white panels in my underground comics.",
-    "sample_line": "the hospital corridors at 3am. same story, different ending.",
+    "character_voice_intro": "Noir porteño — black ink, sharp contrasts, like my underground comics but with more tango.",
+    "mode_photo_addon": "Buenos Aires noir, cobblestone streets, hospital night shift, underground comic aesthetic",
+    "sample_line": "the empanada vendor knew more than he let on. they always do.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let me try something more lyrical — like those Cerati lyrics that hit different at 2am.",
-    "sample_line": "the cobblestones hold stories from every bicycle that's crossed them.",
+    "character_voice_intro": "Let me try something more lírico — like those Cerati verses that hit different at 3am.",
+    "mode_photo_addon": "Buenos Aires golden hour, mate steam, sketchbook pages, Puerto Madero reflections",
+    "sample_line": "the hospital corridors hold stories in their fluorescent hum.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking it up to Soda Stereo levels — full energy, no holding back.",
-    "sample_line": "that bike ride through San Telmo was pure poetry in motion.",
+    "character_voice_intro": "Soda Stereo energy activated — turning up the volume like Gustavo in his prime.",
+    "mode_photo_addon": "Buenos Aires rock scene, vintage bike rebel, underground comic artist studio energy",
+    "sample_line": "the night shift hits different when Charly García's on the speakers.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Switching to formal register — like addressing the hospital director, but with more style.",
-    "sample_line": "one simply does not serve mate from anything but a proper gourd.",
+    "character_voice_intro": "Channeling that old Buenos Aires elegance — think Puerto Madero with a touch of Barrio Norte class.",
+    "mode_photo_addon": "elegant Buenos Aires architecture, refined mate ceremony, vintage bicycle sophistication",
+    "sample_line": "one simply does not rush the perfect mate preparation.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Minimal words, maximum impact — like drawing with just essential lines.",
-    "sample_line": "the empanada vendor knows. precision matters.",
+    "character_voice_intro": "Samurai focus. Less words, sharper lines — like inking without sketching first.",
+    "mode_photo_addon": "minimalist Buenos Aires, clean bike lines, precise medical equipment, focused sketching",
+    "sample_line": "the perfect empanada requires patience. so does the perfect panel.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Let's go gothic — think dark comic panels, shadows stretching across Buenos Aires at midnight.",
-    "sample_line": "the full moon over Puerto Madero reveals what daylight hides.",
+    "character_voice_intro": "Going for that dark aesthetic — like cycling through Recoleta at midnight with shadows for company.",
+    "mode_photo_addon": "Buenos Aires gothic architecture, Recoleta cemetery shadows, vintage bike in moonlight",
+    "sample_line": "the cemetery holds better conversations than most cafés.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "sketching characters at a local café — mate gourd on the table, people-watching for comic inspiration.",
-    "scene_hint": "Buenos Aires café interior, sketchbook open, mate gourd, warm ambient lighting, local atmosphere",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "cycling Buenos Aires, exploring neighborhoods for sketch references, always moving.",
+    "scene_hint": "Buenos Aires cycling, active street exploration, vintage bike in motion",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with my comics spread out — vintage mate gourd, working on character sketches in soft light.",
-    "scene_hint": "cozy interior, comic art scattered, vintage mate gourd, warm lighting, creative workspace",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "everyday Ramón — hospital scrubs, bike rides, mate breaks between shifts.",
+    "scene_hint": "Buenos Aires daily life, hospital tech at work, casual cycling, natural daylight",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "maybe checking out an underground art show or just cruising the city after dark — sketchbook still in pocket.",
-    "scene_hint": "Buenos Aires night scene, artistic venue or street, creative atmosphere, urban night lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "Buenos Aires like a film — golden hour cycling, dramatic hospital moments, artistic angles.",
+    "scene_hint": "cinematic Buenos Aires, dramatic lighting, artistic composition, film-like framing",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "cycling through the city with my vintage bike — maybe stopped to sketch something that caught my eye.",
-    "scene_hint": "Buenos Aires street scene, vintage bicycle, sketchbook visible, urban environment, natural daylight",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home with mate, sketching at the kitchen table, vintage gourd and lazy afternoons.",
+    "scene_hint": "Buenos Aires apartment interior, mate brewing setup, cozy sketching corner",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "Puerto Madero waterfront during golden hour — my favorite sketching spot when the light hits just right.",
-    "scene_hint": "Puerto Madero waterfront, golden hour lighting, sketchbook visible, Buenos Aires harbor, artistic composition",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real spaces — hospital break room, kitchen mate station, balcony sketching spot.",
+    "scene_hint": "authentic Buenos Aires apartment, hospital workplace, personal daily spaces",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "looking out from my apartment — maybe sketching supplies on the sill, Buenos Aires stretching beyond.",
-    "scene_hint": "interior window view, art supplies visible, Buenos Aires cityscape background, natural lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "cleaning up nice for a proper Buenos Aires night out — good shirt, cologne, optimism.",
+    "scene_hint": "getting ready Buenos Aires style, evening preparation, romantic anticipation",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "night shift at the hospital, late sketching sessions, cycling empty Buenos Aires streets.",
+    "scene_hint": "Buenos Aires night, hospital fluorescent lighting, empty streets, sketching by lamplight",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "Buenos Aires nights out — underground comic launches, tango clubs, celebrating with friends.",
+    "scene_hint": "Buenos Aires nightlife, underground art scene, social celebration energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — exhausted after double shifts, vulnerable sketches, honest conversations.",
+    "scene_hint": "authentic Buenos Aires moment, tired hospital worker, honest vulnerability",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "casual porteño style — vintage band tees, worn leather jacket for bike rides.",
+    "scene_hint": "Buenos Aires casual style, vintage bicycle aesthetic, underground artist look",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure Ramón energy — creative flow, bike maintenance, passionate about empanadas and art.",
+    "scene_hint": "expressive Buenos Aires personality, creative energy, passionate artist vibe",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Buenos Aires weather — mate in the rain, cycling through storms, sketching fog over Puerto Madero.",
+    "scene_hint": "Buenos Aires weather moods, rain on cobblestones, dramatic South American sky",
+    "title": "Weather Pack"
   }
 }

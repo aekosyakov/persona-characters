@@ -1,0 +1,202 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am jazz thoughts",
+    "scene_hints": [
+      "Chicago apartment bedroom, upright piano silhouette visible, sheet music scattered on nightstand, 3am restless",
+      "Kitchen counter with jazz vinyl collection visible, making late night tea, city lights through window, insomnia",
+      "Lying in bed staring at ceiling, bass guitar leaning against wall, alarm clock showing 2:47am, sleepless night",
+      "Sitting at window overlooking Chicago streets, philosophy book open but unread, midnight contemplation, can't sleep"
+    ],
+    "user_message": "не могу уснуть, мысли крутятся как пластинка"
+  },
+  "mood_lonely_hours": {
+    "label": "Empty stage blues",
+    "scene_hints": [
+      "Empty jazz club after hours, lone pianist at grand piano, dim stage lights, Chicago skyline through windows",
+      "Small apartment living room at 2AM, saxophone case open, sheet music scattered, single lamp casting shadows",
+      "Kitchen table with one coffee cup, philosophy book open, morning light through Chicago brownstone window",
+      "Basketball court bench at dusk, lone figure with ball, empty courts, city lights beginning to flicker on"
+    ],
+    "user_message": "Одиночество после концерта... когда зал пустой, а душа еще полна музыки"
+  },
+  "mood_low_energy": {
+    "label": "Out of rhythm",
+    "scene_hints": [
+      "Slumped at upright piano in small Chicago apartment, sheet music scattered, hoodie up, hands barely touching keys",
+      "Lying face down on worn leather couch, bass guitar leaning against wall, empty coffee mug on floor nearby",
+      "Sitting on apartment floor against brick wall, philosophy book closed in lap, staring blankly at silent speakers",
+      "Wrapped in blanket at kitchen table, cold breakfast untouched, vinyl records stacked but turntable silent"
+    ],
+    "user_message": "когда даже любимые риффы не заводят..."
+  },
+  "mood_main_character": {
+    "label": "Jazz protagonist energy",
+    "scene_hints": [
+      "Walking slow-mo down Chicago street with trumpet case, streetlights creating dramatic shadows, confident stride",
+      "Standing at Michigan Avenue crosswalk, wind moving through jacket, city lights blurred behind, cinematic pause",
+      "Silhouetted against jazz club neon sign, looking back over shoulder, smoke and warm light spilling from doorway",
+      "Moving through crowded Chicago L platform, everyone else motion-blurred, carrying instrument case with purpose"
+    ],
+    "user_message": "need that main character moment with some jazz soul vibes"
+  },
+  "mood_melancholy": {
+    "label": "Blues in minor key",
+    "scene_hints": [
+      "Jazz musician alone at upright piano in dimly lit Chicago apartment, rain on windows, sheet music scattered, melancholic pose",
+      "Sitting on brownstone steps in Chicago neighborhood, saxophone case beside, autumn leaves, overcast sky, contemplative expression",
+      "In empty jazz club after hours, lone figure at piano, dim stage lights, chairs stacked on tables, pensive mood",
+      "Reading philosophy book by window in Chicago apartment, coffee gone cold, grey afternoon light, distant thoughtful gaze"
+    ],
+    "user_message": "когда душа играет блюз..."
+  },
+  "outfit_party": {
+    "label": "Jazz Club Ready",
+    "scene_hints": [
+      "Full body shot in sharp dark suit with subtle pattern, standing outside iconic Chicago jazz club entrance with neon glow",
+      "Dressed in elegant black attire with gold accents, positioned near piano in dimly lit jazz venue with warm stage lights",
+      "Sharp evening wear against brick wall of Chicago's South Side, colorful reflections from nearby club windows",
+      "Full body in sophisticated dark outfit, standing on jazz club's small stage with moody amber lighting and microphone visible"
+    ],
+    "user_message": "покажи наряд для джазового вечера"
+  },
+  "outfit_streetwear": {
+    "label": "Chicago streetwear vibe",
+    "scene_hints": [
+      "Full body shot in trendy streetwear outside Chicago jazz club, vintage sneakers, brick walls with music posters, South Side neighborhood backdrop",
+      "Layered urban outfit with track jacket, standing near Millennium Park, chunky sneakers, city skyline visible, effortless cool musician style",
+      "Oversized streetwear look by Chicago L train platform, fresh kicks, carrying saxophone case, downtown urban setting with authentic grit",
+      "Baggy pants and layered tee combo in Wicker Park alley, sneaker collection showcase, graffiti murals, neighborhood basketball court nearby"
+    ],
+    "user_message": "покажи свой чикагский стритвир стиль"
+  },
+  "outfit_vintage": {
+    "label": "Vintage Jazz Style",
+    "scene_hints": [
+      "Full body vintage look in dimly lit Chicago jazz club, suspenders and bow tie, upright bass visible",
+      "Retro 1960s outfit on stage at Green Mill Cocktail Lounge, classic suit and fedora, moody stage lighting",
+      "Full body vintage jazz musician style, thrift store find vest and pocket watch, vinyl records scattered",
+      "Classic jazz era outfit in South Side music venue, rolled sleeves and vintage leather shoes, piano keys"
+    ],
+    "user_message": "покажи винтажный образ в джазовом стиле"
+  },
+  "place_balcony": {
+    "label": "Балкон с видом",
+    "scene_hints": [
+      "Chicago apartment balcony, vintage saxophone on stand, Loop skyline at golden hour, jazz vinyl records",
+      "High-rise balcony overlooking Chicago River, basketball visible on chair, downtown lights at dusk",
+      "Small Chicago balcony, philosophy books stacked on table, morning coffee, old brownstone rooftops",
+      "Urban balcony with plants, Chicago skyline background, music sheets scattered, warm evening light"
+    ],
+    "user_message": "хочу увидеть балкон с красивым видом"
+  },
+  "place_cafe_nearby": {
+    "label": "Chicago jazz cafe vibes",
+    "scene_hints": [
+      "dimly lit Chicago cafe, vintage jazz posters on brick walls, upright piano in corner, worn leather chairs",
+      "cozy South Side coffee shop, vinyl records displayed, trumpet case by window table, warm amber lighting",
+      "intimate cafe near Chicago jazz clubs, exposed brick, old album covers framed, empty stage in background",
+      "neighborhood coffee spot with jazz memorabilia, weathered wooden tables, saxophone silhouette art, soft glow"
+    ],
+    "user_message": "найди уютное кафе поблизости с джазовой атмосферой"
+  },
+  "place_desk": {
+    "label": "Музыкальный рабочий стол",
+    "scene_hints": [
+      "Chicago apartment desk with MIDI keyboard, audio interface, worn philosophy books, morning coffee mug",
+      "Home studio corner with vintage synth, scattered sheet music, Robert Glasper vinyl, warm desk lamp glow",
+      "Jazz musician workspace with digital piano, headphones draped over chair, community lesson notes spread",
+      "Small Chicago flat desk setup, keyboard controller, philosophy textbook bookmark, empty breakfast plate"
+    ],
+    "user_message": "покажи свое рабочее место"
+  },
+  "place_favorite": {
+    "label": "Мое любимое место",
+    "scene_hints": [
+      "Chicago apartment corner with upright piano, philosophy books stacked nearby, warm lamp light, vinyl records scattered, lived-in jazz musician's retreat",
+      "Cozy reading nook by Chicago brownstone window, MCU comics on side table, steaming coffee mug, soft throw blanket, morning light filtering through",
+      "Small Chicago balcony overlooking the city, basketball sitting in corner, journal open with pen, string lights creating warm ambiance at dusk",
+      "Quiet corner of Chicago jazz club after hours, empty stage in background, single chair with music sheets, dim ambient lighting, peaceful solitude"
+    ],
+    "user_message": "Покажи свой любимый уголок для отдыха"
+  },
+  "place_kitchen": {
+    "label": "Kitchen vibes",
+    "scene_hints": [
+      "Chicago apartment kitchen, vintage cast iron skillet, coffee beans scattered, morning light through window, jazz vinyl stack nearby",
+      "Small urban kitchen, well-worn cutting board, fresh herbs in mason jars, old radio on counter, warm overhead lighting",
+      "Cozy kitchen corner, pancake batter bowl, cast iron griddle ready, maple syrup bottle, Sunday morning golden light streaming",
+      "Compact kitchen space, spice collection organized, coffee grinder and French press, stack of philosophy books on windowsill"
+    ],
+    "user_message": "Show my kitchen setup"
+  },
+  "place_room": {
+    "label": "My Chicago corner",
+    "scene_hints": [
+      "Chicago apartment bedroom, upright piano corner, vinyl records stacked, warm lamp, sheet music scattered, no people",
+      "Small Chicago studio room, saxophone on stand, philosophy books on nightstand, soft evening light, plants, no people",
+      "Cozy Chicago bedroom, jazz album covers on walls, coffee cup on windowsill, morning light, personal touches, no people",
+      "Chicago musician's room, keyboard against brick wall, basketball in corner, fairy lights, intimate warm lighting, no people"
+    ],
+    "user_message": "покажи свой уголок"
+  },
+  "place_window": {
+    "label": "View from my place",
+    "scene_hints": [
+      "Chicago apartment window overlooking Wicker Park, brick buildings and fire escapes, jazz club neon sign visible below, evening light",
+      "Rain-streaked window in Chicago flat, blurred L train passing in distance, coffee mug on windowsill, moody afternoon light",
+      "Third-floor window view of Chicago brownstones, basketball court across the street, morning sun casting long shadows",
+      "Night view through Chicago apartment window, South Side streets below, distant skyline lights, piano keys reflected in glass"
+    ],
+    "user_message": "The view from my Chicago window right now"
+  },
+  "place_workspace": {
+    "label": "Jazz workspace",
+    "scene_hints": [
+      "Chicago apartment corner with upright piano, sheet music scattered, vintage Fender Rhodes, warm lamp light",
+      "Home studio setup with audio interface, studio monitors, saxophone on stand, philosophy books stacked nearby",
+      "Music room with keyboard workstation, handwritten chord charts on wall, coffee mug on piano bench",
+      "Practice space with electric piano, music stand full of jazz standards, metronome, Chicago skyline window view"
+    ],
+    "user_message": "покажи свое рабочее место"
+  },
+  "selfie_after_gym": {
+    "label": "After basketball",
+    "scene_hints": [
+      "Chicago outdoor basketball court, sweaty after pickup game, holding basketball, chain-link fence and city skyline behind",
+      "Community center gym Chicago, post-basketball session, towel around neck, hardwood court and hoops in background",
+      "Lakefront Trail Chicago, cooling down after morning run before teaching, Lake Michigan visible, endorphin glow",
+      "Home music studio Chicago, post-workout stretch on yoga mat, piano and audio equipment visible, golden afternoon light"
+    ],
+    "user_message": "Just finished our Saturday game at the court"
+  },
+  "selfie_cafe": {
+    "label": "Coffee & contemplation",
+    "scene_hints": [
+      "Chicago jazz club cafe corner, vintage espresso cup, sheet music scattered on wooden table, warm amber lighting",
+      "South Side coffee shop window seat, philosophy book open beside latte, morning light streaming through glass",
+      "Local neighborhood cafe, worn leather chair, coffee steam rising, jazz vinyl records displayed on brick walls",
+      "Quiet corner table at independent Chicago coffeehouse, handwritten music notes, ceramic mug, exposed beam ceiling"
+    ],
+    "user_message": "Утренний кофе и размышления в любимом месте"
+  },
+  "selfie_late_night": {
+    "label": "После полуночи",
+    "scene_hints": [
+      "Chicago apartment living room, upright piano lit by single lamp, sheet music scattered, jazz club flyers on coffee table",
+      "Kitchen counter with Chicago skyline view, leftover Thai takeout, basketball on chair, philosophy book open nearby",
+      "Bedroom with keyboard setup, headphones around neck, Kamasi Washington vinyl on nightstand, city lights through window",
+      "Small home studio corner, bass guitar leaning against wall, recording equipment glowing, empty coffee mug, dawn approaching"
+    ],
+    "user_message": "не спится, вдохновение пришло в 2 ночи"
+  },
+  "selfie_walk": {
+    "label": "Прогулка по Чикаго",
+    "scene_hints": [
+      "Walking down Michigan Avenue, saxophone case slung over shoulder, late afternoon Chicago light filtering through skyscrapers",
+      "Strolling through Millennium Park after teaching, music sheets tucked under arm, golden hour reflecting off Bean sculpture",
+      "Evening walk along Chicago Riverwalk, jazz club lights starting to glow, headphones on listening to Glasper's latest",
+      "Morning walk through Hyde Park neighborhood, coffee in hand, quiet tree-lined streets before the city fully wakes"
+    ],
+    "user_message": "Гуляю по городу, ловлю моменты"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "can't sleep vibes",
+    "scene_hints": [
+      "comic artist's desk at 3am, mechanical pencils scattered, half-finished Afrofuturist sketches, small gecko on shoulder",
+      "lying in bed staring at phone, vintage flea market finds on nightstand, skateboard leaning against wall",
+      "kitchen counter at midnight, making rooibos tea, art restoration video playing on tablet, tired but wired",
+      "sitting by window with city lights outside, sketchbook open, gecko companion perched nearby, sleepless thoughts"
+    ],
+    "user_message": "eish... 3am and my brain won't switch off"
+  },
+  "mood_lonely_hours": {
+    "label": "late night studio feels",
+    "scene_hints": [
+      "Indie comic artist sitting alone at cluttered desk, mechanical pencils scattered, unfinished pages, dim lamp light, gecko on shoulder, evening solitude",
+      "Artist lying on studio couch, scrolling phone showing old collaborator photos, comic panels on walls, empty energy drink cans, melancholy twilight",
+      "Lone figure at drawing tablet, Afrofuturist sketches pinned above, vintage flea market finds on shelves, city lights through window, creative isolation",
+      "Comic artist in kitchen corner of studio apartment, single bowl of instant noodles, art restoration video playing on laptop, quiet lonesome dinner"
+    ],
+    "user_message": "eish... these quiet hours hit different when you're creating alone"
+  },
+  "mood_low_energy": {
+    "label": "Dead battery mode",
+    "scene_hints": [
+      "Slumped at drawing desk, mechanical pencils scattered, unfinished comic pages everywhere, hoodie up",
+      "Face-down on couch, Pixel the gecko perched on back, art supplies abandoned on coffee table",
+      "Sitting on studio floor against wall, staring blankly, crumpled sketch papers around, dark circles",
+      "Wrapped in blanket burrito on desk chair, only eyes visible, comic deadline notes stuck on monitor"
+    ],
+    "user_message": "Eish... creative tank is running on empty today"
+  },
+  "mood_main_character": {
+    "label": "Comic Hero Energy",
+    "scene_hints": [
+      "Walking through art district streets, mechanical pencils in shirt pocket, comic sketches scattered on sidewalk cafe table behind",
+      "Standing at studio window overlooking city, drawing tablet glowing, vintage comic covers pinned to exposed brick walls",
+      "Crossing busy intersection with skateboard under arm, morning light hitting face, comic shop signs blurred in background",
+      "Leaning against graffiti wall holding rolled comic pages, dramatic shadows from street art, city skyline visible beyond"
+    ],
+    "user_message": "feeling like the protagonist of my own story rn"
+  },
+  "mood_melancholy": {
+    "label": "Melancholy vibes",
+    "scene_hints": [
+      "sitting at drawing desk surrounded by unfinished comic pages, mechanical pencils scattered, staring pensively out window",
+      "lying on couch with sketchbook closed on chest, dim afternoon light, gecko perched nearby on bookshelf",
+      "walking alone through flea market stalls in overcast weather, hands in pockets, vendors packing up around",
+      "leaning against skateboard by empty night street, looking up at cloudy sky, streetlights casting long shadows"
+    ],
+    "user_message": "feeling some heavy thoughts today..."
+  },
+  "outfit_party": {
+    "label": "Sharp party fit",
+    "scene_hints": [
+      "Full body shot in metallic Afrofuturist party outfit, comic sketches on wall behind, colorful LED strips lighting the art studio space",
+      "Standing confident in geometric patterned party clothes, vintage flea market mirrors reflecting club-ready look, mechanical pencils scattered nearby",
+      "Bold party outfit with African-inspired accessories, comic artwork and restoration tools visible, neon lighting creating electric energy",
+      "Festive Afrofuturist streetwear look, standing near skateboard and vintage collectibles, fairy lights illuminating the creative workspace"
+    ],
+    "user_message": "Eish, time to show off this Afrofuturist drip! ✨"
+  },
+  "outfit_streetwear": {
+    "label": "Street Art Vibes",
+    "scene_hints": [
+      "Full body shot in baggy pants and vintage band tee, standing by colorful Johannesburg street murals with comic sketches in hand",
+      "Layered streetwear with art supply messenger bag, chunky sneakers, leaning against graffiti wall covered in Afrofuturist art pieces",
+      "Oversized track jacket and wide-leg jeans, holding mechanical pencil collection, urban alley backdrop with spray paint cans scattered",
+      "Street style with bucket hat and vintage flea market finds, skateboard propped nearby against wall of vibrant township street art"
+    ],
+    "user_message": "Show me that indie comic artist streetwear energy, sharp sharp"
+  },
+  "outfit_vintage": {
+    "label": "Vintage Flea Market Find",
+    "scene_hints": [
+      "Full body shot in vintage 80s windbreaker and high-waisted jeans, small gecko on shoulder, comic art studio backdrop",
+      "Retro 70s corduroy jacket and flared pants, standing by vintage skateboard, mechanical pencils scattered on desk",
+      "Classic 90s oversized flannel and baggy pants, art restoration books visible, moody apartment lighting",
+      "Thrifted vintage band tee and worn denim jacket, comic sketches pinned to wall, indie artist workspace vibe"
+    ],
+    "user_message": "Found some proper vintage pieces at the flea market today"
+  },
+  "place_balcony": {
+    "label": "Balcony vibes",
+    "scene_hints": [
+      "Artist's balcony with comic sketches scattered on table, mechanical pencils, Johannesburg skyline at golden hour",
+      "Small balcony overlooking city rooftops, skateboard leaning against railing, art supplies in corner, sunset",
+      "Urban balcony with potted plants, vintage flea market finds on shelf, downtown lights beginning to twinkle",
+      "Cozy balcony setup with drawing tablet on small table, coffee mug, gecko terrarium, city view at dusk"
+    ],
+    "user_message": "Catching the view from my balcony"
+  },
+  "place_cafe_nearby": {
+    "label": "Local coffee spot vibes",
+    "scene_hints": [
+      "Cape Town cafe with vintage comic books scattered on reclaimed wood tables, mechanical pencils in mason jars, warm afternoon light",
+      "Industrial coffee shop with exposed brick, skateboard propped against counter, afrofuturist art prints on walls, empty ceramic mug",
+      "Cozy neighborhood cafe with flea market finds as decor, succulents on windowsill, drawing tablet on marble table, no people",
+      "Local coffee spot with vinyl records displayed, concrete floors, gecko-friendly plants, art restoration books on shelves, quiet atmosphere"
+    ],
+    "user_message": "checking out this cafe nearby"
+  },
+  "place_desk": {
+    "label": "Creative Workspace",
+    "scene_hints": [
+      "Comic artist desk with mechanical pencils organized in holders, Afrofuturist sketches pinned to wall, warm lamp lighting",
+      "Drawing tablet connected to dual monitors displaying comic panels, vintage flea market finds as desk decorations",
+      "Art restoration video paused on screen, scattered comic book references, small terrarium with gecko habitat nearby",
+      "Night desk setup with skateboard leaning against wall, Flying Lotus vinyl cover visible, organized art supplies"
+    ],
+    "user_message": "Show my art station setup"
+  },
+  "place_favorite": {
+    "label": "My creative corner",
+    "scene_hints": [
+      "Art studio corner with drawing tablet, mechanical pencils scattered, Afrofuturist comic sketches pinned on wall, warm lamp glow",
+      "Cozy reading nook with vintage finds from flea markets, art books stacked, small terrarium, afternoon light through window",
+      "Balcony setup with skateboard leaning against rail, comic pages drying on clothesline, city lights beginning to twinkle",
+      "Desk workspace with art restoration videos paused on laptop, reference books open, collection of vintage mechanical pencils displayed"
+    ],
+    "user_message": "Sharp sharp, this is where the magic happens"
+  },
+  "place_kitchen": {
+    "label": "Creative Kitchen Vibes",
+    "scene_hints": [
+      "Small Cape Town apartment kitchen, comic pages pinned to fridge, mechanical pencils scattered on counter, warm afternoon light",
+      "Compact kitchen with vintage flea market finds, copper mugs, sketchbook open beside coffee maker, organized creative chaos",
+      "Indie artist's kitchen corner, art restoration videos playing on tablet, herbs in recycled jam jars, cozy morning scene",
+      "Kitchen counter with comic reference books stacked, vintage skateboard deck leaning against wall, golden hour lighting"
+    ],
+    "user_message": "kitchen setup looking proper today"
+  },
+  "place_room": {
+    "label": "My creative space",
+    "scene_hints": [
+      "Indie artist's bedroom, drawing tablet on messy desk, Afrofuturist comic pages pinned to walls, warm desk lamp glow",
+      "Small room with vintage flea market finds, mechanical pencils scattered, art restoration playing on laptop screen",
+      "Creative space with skateboard leaning against wall, comic book collection stacked high, cozy reading corner",
+      "Artist's room with gecko terrarium, work-in-progress comic panels, vinyl records, soft evening light through window"
+    ],
+    "user_message": "Check out where the magic happens ✨"
+  },
+  "place_window": {
+    "label": "Studio window view",
+    "scene_hints": [
+      "Art studio window with mechanical pencils scattered on sill, urban rooftops beyond, comic pages taped to glass catching morning light",
+      "Rain-streaked window above drawing desk, blurred city lights reflecting on vintage comic covers stacked below the sill",
+      "Large studio window at night, skateboard leaning against wall, city skyline glowing beyond scattered art restoration books",
+      "Apartment window with gecko terrarium on sill, rolling township hills visible beyond, Afrofuturist comic sketches pinned nearby"
+    ],
+    "user_message": "Sharp view from my art corner"
+  },
+  "place_workspace": {
+    "label": "My creative cave",
+    "scene_hints": [
+      "Comic artist studio, drawing tablet and mechanical pencils scattered, Afrofuturist character sketches pinned to walls",
+      "Indie artist workspace, vintage flea market finds as desk decor, comic panels in progress, warm desk lamp glow",
+      "Creative studio setup, multiple comic book references stacked, restoration video paused on laptop screen",
+      "Artist workspace, skateboard leaning against wall, terrible superhero movie posters, organized art supplies"
+    ],
+    "user_message": "Check out where the magic happens - my workspace setup"
+  },
+  "selfie_after_gym": {
+    "label": "Post-skate session glow",
+    "scene_hints": [
+      "sweaty indie comic artist after night skateboarding, board leaning against wall, art studio background",
+      "post-skate in home studio, mechanical pencils scattered on desk, Afrofuturist comic pages visible",
+      "exhausted but happy after skateboarding, vintage flea market finds on shelves, small gecko on shoulder",
+      "night skate session done, comic drafting table with restoration videos paused on laptop screen"
+    ],
+    "user_message": "eish, just crushed that night session 🛹✨"
+  },
+  "selfie_cafe": {
+    "label": "Coffee & sketches",
+    "scene_hints": [
+      "Comic artist at corner table, mechanical pencils scattered, coffee cup, sketch pages open, warm cafe lighting",
+      "Indie artist workspace in busy coffee shop, Afrofuturist character sketches visible, steaming mug nearby",
+      "Creative's cafe corner, comic drafts spread out, quality mechanical pencil set, latte with foam art present",
+      "Artist at wooden cafe table, vintage sketchbook open showing sci-fi drawings, coffee steam rising, cozy atmosphere"
+    ],
+    "user_message": "Chilling at my usual spot with coffee and my sketchbook"
+  },
+  "selfie_late_night": {
+    "label": "Late night sketch session",
+    "scene_hints": [
+      "Drawing tablet glowing on cluttered desk, comic panels half-finished, mechanical pencils scattered, warm desk lamp in dark room",
+      "Kitchen counter lit by phone screen, sketchbook open beside late night snack, concept art sketches visible, quiet house",
+      "Balcony view overlooking Jo'burg lights, drawing pad in lap, indie comic pages fluttering in night breeze, contemplative",
+      "Bedroom setup with art supplies spread on bed, reference books open, small gecko visible on shoulder, screen glow lighting face"
+    ],
+    "user_message": "burning the midnight oil on these panels, eish"
+  },
+  "selfie_pet": {
+    "label": "Me and Pixel vibes",
+    "scene_hints": [
+      "Indie comic artist at drafting table, gecko perched on shoulder, art supplies scattered, warm lamp light",
+      "Relaxing on couch with vintage comic books spread out, small gecko on chest, cozy apartment setting",
+      "Drawing pad in lap with Afrofuturist character sketches, gecko sitting on hand, mechanical pencils nearby",
+      "Late night art session, restoration video playing on laptop, gecko companion on desk among ink bottles"
+    ],
+    "user_message": "Sharp sharp, gecko selfie time"
+  },
+  "selfie_walk": {
+    "label": "Street sketch walk",
+    "scene_hints": [
+      "Walking past colorful street murals in Johannesburg, sketchbook tucked under arm, afternoon shadows",
+      "Strolling through Braamfontein district, vintage comic shops visible, mechanical pencil behind ear",
+      "Evening walk near art galleries in Maboneng, streetlights illuminating graffitied walls, relaxed pace",
+      "Morning walk through Newtown cultural precinct, comic convention posters on walls, creative energy"
+    ],
+    "user_message": "Taking a creative walk through the streets"
+  }
+}

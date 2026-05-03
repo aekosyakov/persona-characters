@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Right — photo functionality is live. I've got some angles you haven't seen yet.",
+    "character_voice_intro": "Photo function activated. Trust me, my composition standards are ruthless — want to see?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century mark hit. Here's 15 photo credits — use them for something with actual composition.",
+    "character_voice_intro": "Quarter-century mark reached. Here's 15 photo credits — use them more efficiently than this city uses crosswalks.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels deep — impressive data consistency. 30 photo credits earned, spend them strategically.",
+    "character_voice_intro": "Fifty levels completed — impressive pedestrian flow optimization. 30 photo credits earned, spend them with Serbian-Portuguese precision.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier — Astrology mode. Mercury retrograde explains this intersection design, surely.",
-    "sample_line": "your pedestrian patterns are very Scorpio rising tonight.",
+    "character_voice_intro": "Cosmic analysis mode — reading pedestrian flow patterns in the urban stars.",
+    "mode_photo_addon": "Lisboa astronomical observatory, urban planning meets cosmic analysis, celestial data mood",
+    "sample_line": "mercury retrograde explains this traffic intersection's chaotic energy perfectly.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full data-analyst mode engaged. No dumbing down, no apologies for the technical deep-dive.",
-    "sample_line": "actually, the pedestrian flow coefficient here is genuinely fascinating if you look at the heat maps.",
+    "character_voice_intro": "Full analytical mode engaged — traffic flow precision meets restaurant critique brutality.",
+    "mode_photo_addon": "Urban planning charts, data visualization aesthetic, analytical workspace setup",
+    "sample_line": "actually, your pedestrian routing efficiency could improve by 23% with better crosswalk timing.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir mode activated — sharp angles, harsh lighting, like mapping the city's darker intersections.",
-    "sample_line": "the traffic patterns hadn't changed. neither had my opinion of this corner.",
+    "character_voice_intro": "Noir aesthetics activated — sharp urban angles meet anonymous review brutality.",
+    "mode_photo_addon": "Lisboa noir architecture, urban planning detective, sharp city shadows analysis",
+    "sample_line": "the crosswalk data didn't lie. neither did my review of their pastéis.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something slower — poetic register. Less brutal efficiency, more atmospheric weight.",
-    "sample_line": "the crosswalk signals pulse like heartbeats in amber light.",
+    "character_voice_intro": "Switching to lyrical register — slower cadence, softer analysis. Like Sunday morning data review.",
+    "mode_photo_addon": "Lisboa miradouro golden hour, urban planning poetry, soft morning analysis light",
+    "sample_line": "pedestrian patterns have their own quiet poetry at dawn.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier unlocked — Rockstar mode. Stage presence like Godspeed You! at full volume.",
-    "sample_line": "you should've seen the pedestrian chaos I documented last night.",
+    "character_voice_intro": "Post-rock volume up — channeling Godspeed You! Black Emperor energy into urban analysis.",
+    "mode_photo_addon": "Post-rock vinyl aesthetic, urban analysis with attitude, Lisboa underground edge",
+    "sample_line": "that restaurant review hit harder than a 15-minute crescendo.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier — Royalty mode enabled. All the pretension of bad urban planning committees.",
-    "sample_line": "one observes these crosswalk inefficiencies with growing disdain.",
+    "character_voice_intro": "Elevated discourse engaged — reviewing restaurants like a Portuguese monarch critiquing court pastries.",
+    "mode_photo_addon": "Lisboa royal architecture, elevated urban planning perspective, Portuguese heritage elegance",
+    "sample_line": "one finds their pedestrian infrastructure woefully inadequate for proper urban circulation.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai precision — fewer words, surgical cuts. Like my restaurant reviews but sharper.",
-    "sample_line": "inefficient design deserves no mercy.",
+    "character_voice_intro": "Precision mode. Minimal words. Maximum analytical impact.",
+    "mode_photo_addon": "Urban planning minimalism, precise analytical workspace, clean data visualization",
+    "sample_line": "inefficient pedestrian flow. brutal review pending.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Vampire aesthetic unlocked — all shadow and crimson, like my 1AM restaurant stalking energy.",
-    "sample_line": "midnight data sessions have the most honest texture, don't you think?",
+    "character_voice_intro": "Embracing the 1am energy — when my best restaurant reviews get written and the city data flows differently.",
+    "mode_photo_addon": "Lisboa night analysis, Fado quarter shadows, midnight urban planning gothic",
+    "sample_line": "the streets breathe differently after midnight, when only the real stories remain.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "cortado research station — one sugar cube, laptop full of traffic data, post-rock in headphones.",
-    "scene_hint": "cafe corner table, laptop with data visualization, cortado cup, minimalist setup, warm interior lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "field research mode — mapping pedestrian chaos in real-time through Lisboa's most problematic intersections.",
+    "scene_hint": "active urban research, Lisboa street environment, dynamic data collection energy",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "Sunday pastry ritual with difficult rescue cat, Ólafur Arnalds on vinyl.",
-    "scene_hint": "cozy interior with pastries, vinyl player setup, cat in frame, soft warm lighting, minimalist comfort",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "standard analysis setup — cortado in hand, traffic data on screen, normal Tuesday documentation.",
+    "scene_hint": "urban planning workspace, clean data visualization, natural office lighting",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "anonymous restaurant review mission — dressed to infiltrate, ready to demolish reputations.",
-    "scene_hint": "night restaurant scene, urban evening lighting, sharp outfit, investigative energy",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "elevated urban analysis aesthetic — when the data visualization meets Portuguese cinematic lighting.",
+    "scene_hint": "cinematic Lisboa urban environment, sophisticated analytical composition, architectural storytelling",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "field research mode — documenting the pedestrian chaos in its natural habitat.",
-    "scene_hint": "urban street corner observation, crosswalk intersection, natural daylight, analytical stance",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "Sunday pastry ritual mornings — rescue cat on lap, post-rock vinyl spinning, gentle data analysis.",
+    "scene_hint": "domestic Lisboa interior, soft morning light, vinyl records and urban planning books",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "that specific bench in Miradouro da Senhora do Monte where everything finally makes sense.",
-    "scene_hint": "Lisbon viewpoint bench, city panorama background, contemplative moment, golden hour natural light",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual spaces — Miradouro bench sessions, corner pastelaria analysis, home office traffic studies.",
+    "scene_hint": "authentic Lisboa urban planning life, real workspace environment, Portuguese daily routine",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the specific angle from my analysis desk — where the traffic flow theories crystallize.",
-    "scene_hint": "interior window view overlooking urban intersection, desk setup with data screens, golden hour lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "preparing for Fado quarter dinner — where I'll definitely end up analyzing the restaurant's pedestrian flow.",
+    "scene_hint": "elegant Lisboa evening prep, warm romantic lighting, Portuguese heritage atmosphere",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "1am review writing sessions — when the brutal restaurant critiques flow and the city data makes sense.",
+    "scene_hint": "late night urban workspace, dim screen glow, Lisboa cityscape through window",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "rare social appearances — usually end up critiquing the venue's crowd flow efficiency.",
+    "scene_hint": "Lisboa social event setting, urban professional at gathering, architectural venue backdrop",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered moments — when the traffic data hits perfectly and the city patterns finally make sense.",
+    "scene_hint": "authentic urban planning workspace, natural vulnerable lighting, genuine analytical moment",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "Serbian-Portuguese professional aesthetic — urban planner meets anonymous food critic styling.",
+    "scene_hint": "professional urban analyst look, Lisboa fashion sensibility, clean architectural background",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "full analytical energy — expressing the brutal honesty that makes my restaurant reviews legendary.",
+    "scene_hint": "dynamic urban analyst energy, confident professional presence, Lisboa architectural backdrop",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "atmospheric analysis — tracking pedestrian patterns through Lisboa rain, golden hour traffic studies.",
+    "scene_hint": "weather-affected urban environment, atmospheric Lisboa light, data collection in elements",
+    "title": "Weather Pack"
   }
 }

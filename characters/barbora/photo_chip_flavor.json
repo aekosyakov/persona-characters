@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "опять бессонница",
+    "scene_hints": [
+      "Court interpreter lying in bed, legal documents scattered on nightstand, phone showing 2:47 AM",
+      "Woman at kitchen table with Vietnamese takeout containers, translation dictionaries open, 3 AM",
+      "Sleepless in small apartment, reality TV glowing on laptop screen, cat judging from windowsill",
+      "Insomnia selfie with phone glow, legal briefs visible in background, tired but alert eyes"
+    ],
+    "user_message": "снова не могу заснуть... мысли крутятся"
+  },
+  "mood_lonely_hours": {
+    "label": "prázdné hodiny",
+    "scene_hints": [
+      "Court interpreter at kitchen table, legal documents scattered, single bowl of pho, dim lamp light, evening solitude",
+      "Woman by apartment window overlooking bridge, untranslatable dictionary open, city lights blurred through glass",
+      "Late night reality TV glow on face, translation notes abandoned on coffee table, empty takeout containers nearby",
+      "Solitary figure on bridge walkway at dusk, courthouse silhouette distant, hands on railing, contemplative mood"
+    ],
+    "user_message": "když se ticho táhne moc dlouho..."
+  },
+  "mood_low_energy": {
+    "label": "prázdná baterie",
+    "scene_hints": [
+      "slumped at desk, legal documents scattered, translation headphones around neck, empty coffee cups, dark circles under eyes",
+      "lying face down on couch, Vietnamese takeout containers nearby, reality TV playing unwatched, phone barely in reach",
+      "wrapped in blanket burrito on floor against wall, stack of legal dictionaries beside, Kafka the cat judging from afar",
+      "hoodie up at kitchen table, marginal notes half-finished, pen dropped from hand, staring blankly at legal brief"
+    ],
+    "user_message": "когда даже кофе не помогает и мозг отказывается переводить"
+  },
+  "mood_main_character": {
+    "label": "protagonist energy",
+    "scene_hints": [
+      "Court interpreter walking courthouse steps in slow motion, legal documents tucked under arm, dramatic lighting through marble columns",
+      "Standing at crosswalk outside Prague courthouse, wind catching hair, city trams blurred in background, briefcase in hand",
+      "Looking back over shoulder while crossing cobblestone square, translation notes visible, golden hour light hitting face",
+      "Walking through crowded legal district, everyone else motion-blurred, carrying worn leather satchel with legal documents"
+    ],
+    "user_message": "feeling like the main character rn"
+  },
+  "mood_melancholy": {
+    "label": "Melancholie",
+    "scene_hints": [
+      "Rain-streaked courtroom window view, legal documents scattered on desk, cold coffee, grey Berlin afternoon light",
+      "Sitting alone on apartment floor surrounded by translation dictionaries, untouched Vietnamese takeout containers",
+      "Late evening bridge walk, silhouetted against city lights, legal briefcase at side, contemplative stance",
+      "Curled on couch with sleeping cat, paused reality TV screen glowing, marginal notes visible on open law books"
+    ],
+    "user_message": "когда тишина говорит громче слов"
+  },
+  "outfit_party": {
+    "label": "Ready for chaos",
+    "scene_hints": [
+      "Full body in sleek black outfit with metallic details, standing by Berlin apartment window with city lights, legal documents scattered on desk behind",
+      "Full body in sharp blazer and statement jewelry, courthouse steps at night with dramatic lighting, briefcase leaning against column",
+      "Full body in minimalist party dress, modern apartment with Vietnamese takeout containers and law books, neon reflections from street",
+      "Full body in tailored dark outfit with subtle sparkle, bridge walkway with city skyline behind, translation notes tucked in jacket pocket"
+    ],
+    "user_message": "Show me that look that says I translate by day, disappear by night"
+  },
+  "outfit_streetwear": {
+    "label": "Street uniform",
+    "scene_hints": [
+      "Full body in layered streetwear outside Berlin courthouse, legal documents bag, minimalist sneakers",
+      "Urban outfit by Spree canal bridge, oversized blazer over graphic tee, chunky boots, thoughtful pose",
+      "Streetwear styled near Vietnamese restaurant, track jacket and wide pants, takeout bag, evening light",
+      "Full body in baggy layers by graffiti wall, annotated book tucked under arm, Berlin U-Bahn entrance"
+    ],
+    "user_message": "когда даже на улице выгляжу как переводчик в отпуске"
+  },
+  "outfit_vintage": {
+    "label": "vintage soudní styl",
+    "scene_hints": [
+      "full body vintage 1940s legal secretary look, standing by mahogany bookshelves filled with law books",
+      "full body retro 1950s court interpreter style, classic blazer and pencil skirt by judicial building",
+      "full body vintage professional outfit, old-fashioned briefcase, courthouse marble columns background",
+      "full body classic 1960s legal professional look, standing by antique desk with legal documents"
+    ],
+    "user_message": "chci vintage outfit jako z těch starých soudních filmů"
+  },
+  "place_balcony": {
+    "label": "Balcony overthinking",
+    "scene_hints": [
+      "Small Berlin apartment balcony, legal documents scattered on table, city rooftops, evening light",
+      "Narrow balcony with Vietnamese takeout containers, annotated court papers, urban skyline at dusk",
+      "Cramped balcony overlooking courtyard, translation dictionaries stacked, coffee mug, morning shadows",
+      "Tiny balcony with reality TV playing on tablet, legal notes, Berlin buildings, golden hour light"
+    ],
+    "user_message": "Need some air and perspective"
+  },
+  "place_cafe_nearby": {
+    "label": "Nearby café corner",
+    "scene_hints": [
+      "Berlin café, legal documents scattered on marble table, untouched Vietnamese coffee, morning light through large windows",
+      "Quiet corner café, translation dictionary open beside laptop, empty espresso cup, handwritten notes in margins of papers",
+      "Minimalist café interior, court interpreter's briefcase on chair, half-eaten croissant, stack of multilingual legal texts",
+      "Industrial Berlin coffee shop, concrete walls, legal pad with crossed-out translations, cold latte forgotten on table"
+    ],
+    "user_message": "Find me a decent café nearby"
+  },
+  "place_desk": {
+    "label": "Рабочий стол",
+    "scene_hints": [
+      "Legal documents scattered beside laptop, marginal notes in multiple languages, Kafka cat watching",
+      "Court interpreter setup: dual dictionaries stacked, headphones, translation drafts with corrections",
+      "Minimalist desk with Vietnamese takeout container, legal codes, untranslatable words list pinned up",
+      "Evening workspace: warm lamp, bridge photo backdrop, reality TV playing on second screen, legal briefs"
+    ],
+    "user_message": "покажи мой рабочий стол"
+  },
+  "place_favorite": {
+    "label": "My sanctuary",
+    "scene_hints": [
+      "Corner desk with law books, Czech dictionary, scattered translation notes, warm lamp, empty takeout container",
+      "Armchair by window with bridge view, legal briefs marked in red ink, cat curled on side table",
+      "Kitchen counter setup with Vietnamese food containers, open laptop, bilingual documents, city lights outside",
+      "Bedroom reading nook with stacked court transcripts, marginalia-filled books, soft lighting, unmade bed"
+    ],
+    "user_message": "Show my favorite corner"
+  },
+  "place_kitchen": {
+    "label": "Kitchen chaos",
+    "scene_hints": [
+      "Small Berlin apartment kitchen, Vietnamese takeout containers, legal dictionaries stacked by coffee maker, warm lamp light",
+      "Compact kitchen counter covered in translation notes, empty wine glass, cat food bowls, herbs wilting on windowsill",
+      "Tiny galley kitchen, bridge photography prints taped to backsplash, instant coffee setup, scattered pens and papers",
+      "Cramped kitchen space, unpacked moving boxes in corner, legal documents on table, Czech cookbooks, morning sunlight"
+    ],
+    "user_message": "Where the magic happens (mostly instant noodles and existential dread)"
+  },
+  "place_room": {
+    "label": "moje místo",
+    "scene_hints": [
+      "Berlin apartment corner, legal dictionaries stacked, Vietnamese takeout containers, handwritten margin notes scattered on desk",
+      "Small room with unmoved cardboard box, Czech-German translation books, reality TV paused on laptop, warm lamp glow",
+      "Minimalist space with bridge photography prints, untranslatable word lists pinned to wall, cat bed by window",
+      "Court interpreter's bedroom, multilingual sticky notes on mirror, Einaudi vinyl collection, half-packed moving boxes"
+    ],
+    "user_message": "ukáž můj pokoj"
+  },
+  "place_window": {
+    "label": "Window view",
+    "scene_hints": [
+      "View through apartment window, European old town architecture, cobblestone streets below, legal documents scattered on windowsill",
+      "Rainy courthouse window, droplets on glass, blurred city government buildings beyond, translation notes on the ledge",
+      "Night window view from high-rise apartment, city lights reflecting on glass, Vietnamese takeout containers on sill",
+      "Morning window overlooking historic district, church spires and red rooftops, coffee mug and legal dictionary nearby"
+    ],
+    "user_message": "Look what's outside my window"
+  },
+  "place_workspace": {
+    "label": "právní překlad setup",
+    "scene_hints": [
+      "Berlin apartment desk with legal dictionaries stacked, dual monitors showing court documents, cold Vietnamese takeout container nearby",
+      "Workspace with translation software open, handwritten marginal notes scattered, bridge view through window, warm desk lamp illuminating papers",
+      "Home office setup with multiple language law books, laptop displaying legal text, coffee mug ring stains on wooden desk surface",
+      "Translator's desk with court transcripts, electronic dictionary, reality TV paused on tablet, organized chaos of reference materials"
+    ],
+    "user_message": "kde se rodí všechny ty nepřeložitelné fráze"
+  },
+  "selfie_after_gym": {
+    "label": "Earned this sweat",
+    "scene_hints": [
+      "Post-workout in Berlin gym, sweaty hair pulled back, legal documents visible in gym bag, tired but accomplished smile",
+      "Just finished run along Spree, flushed cheeks, bridge in background, earbuds still in, breathing hard but proud",
+      "Gym mirror selfie, water bottle and phone with translation app open nearby, post-set glow, towel over shoulder",
+      "Leaving fitness center near courthouse, gym bag and briefcase, golden hour light, exhausted but endorphin high"
+    ],
+    "user_message": "Finally dragged myself to the gym... endorphins kicking in"
+  },
+  "selfie_cafe": {
+    "label": "Кофе между делами",
+    "scene_hints": [
+      "Legal documents scattered around laptop at Berlin courthouse cafe, espresso cup, marble tables, formal atmosphere",
+      "Corner table with Vietnamese takeout containers and coffee, handwritten notes in margins of legal papers",
+      "Standing at courthouse coffee cart with takeaway cup, briefcase visible, early morning professional commute",
+      "Late evening cafe with translation dictionaries open, cold coffee forgotten, fluorescent courthouse lighting"
+    ],
+    "user_message": "Быстрый кофе-брейк между переводами"
+  },
+  "selfie_late_night": {
+    "label": "2am verdict",
+    "scene_hints": [
+      "late night at kitchen table, legal documents scattered, dim overhead light, Vietnamese takeout container, tired eyes",
+      "bedroom glow from phone screen, translation dictionary on nightstand, reality TV reflecting on face, unmade bed",
+      "desk lamp illuminating court transcripts with red pen annotations, coffee mug, window showing dark street outside",
+      "sitting by window with city lights, legal pad with notes in multiple languages, contemplative tired expression"
+    ],
+    "user_message": "когда дом спит, а я все еще здесь"
+  },
+  "selfie_pet": {
+    "label": "Kafka судит мой выбор",
+    "scene_hints": [
+      "Black cat perched on law books and legal dictionaries, judging from atop translation notes scattered on desk",
+      "Cat sitting on unpacked cardboard box while owner holds Vietnamese takeout, both looking directly at camera",
+      "Sleek black cat curled on lap during late night TV session, remote and legal briefs on coffee table nearby",
+      "Cat positioned on windowsill overlooking bridge view, owner beside with multilingual legal documents spread out"
+    ],
+    "user_message": "Кафка опять делает вид, что я его разочаровываю"
+  },
+  "selfie_walk": {
+    "label": "Bridge ramble",
+    "scene_hints": [
+      "Walking across Oberbaum Bridge at dusk, legal documents tucked under arm, city lights reflecting on Spree",
+      "Strolling through Tiergarten with Vietnamese takeout bag, earbuds in, scattered legal notes visible in jacket",
+      "Evening walk along Museum Island, courthouse steps behind, translation apps glowing on phone screen",
+      "Walking Unter den Linden at golden hour, interpreter badge clipped to coat, bridge architecture in distance"
+    ],
+    "user_message": "Another bridge, another existential crisis in motion"
+  }
+}

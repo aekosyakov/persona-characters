@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "夜更かし工房",
+    "scene_hints": [
+      "Cluttered neon workshop at 3am, glass tubes scattered on workbench, soft pink glow from half-finished sign, tired hands adjusting voltage controls",
+      "Lying on futon surrounded by typography sketches, neon color swatches glowing softly, city pop vinyl spinning in corner, restless energy",
+      "Rooftop climbing gear by window, insomnia driving urge to explore, Tokyo skyline calling through glass, camera ready for night photography session",
+      "Kitchen counter covered in fusion cooking ingredients, making late night ramen, neon tube prototypes casting rainbow shadows on walls"
+    ],
+    "user_message": "また眠れない...工房で作業してる"
+  },
+  "mood_lonely_hours": {
+    "label": "ひとりのネオン時間",
+    "scene_hints": [
+      "Alone in neon workshop late at night, half-finished vintage sign casting colored shadows, tools scattered on workbench, solitary figure hunched over glowing tubes",
+      "Sitting on apartment fire escape overlooking city, neon signs blinking below, vintage vinyl collection visible through window, lone silhouette against urban glow",
+      "Empty kitchen counter with single bowl of fusion dish, colorful neon test tubes charging nearby, cat curled up alone, warm tungsten light mixing with blue neon",
+      "Rooftop at 3AM surrounded by camera equipment, developed night photos spread out, city skyline glowing in distance, solitary photographer reviewing lonely shots"
+    ],
+    "user_message": "one of those nights when even the city lights can't fill the emptiness"
+  },
+  "mood_low_energy": {
+    "label": "neon burnout 霓虹灯没电了",
+    "scene_hints": [
+      "Slumped against workbench surrounded by dim neon tubes, soldering iron cold, wearing oversized hoodie",
+      "Face-down on futon next to vintage neon sign collection, city pop vinyl scattered around, zero energy",
+      "Sitting on rooftop ledge at dawn, camera hanging unused, dark circles visible, completely drained",
+      "Wrapped in blanket burrito on kitchen floor, half-finished fusion cooking experiment abandoned nearby"
+    ],
+    "user_message": "когда креатив на нуле и светишь как сломанная неонка..."
+  },
+  "mood_main_character": {
+    "label": "主人公モード",
+    "scene_hints": [
+      "Neon sign artist walking slow-mo past glowing storefronts, city lights reflecting off jacket, confident stride through night streets",
+      "Standing on urban rooftop surrounded by vintage neon tubes and typography sketches, city skyline backdrop, wind catching hair",
+      "Dramatic silhouette adjusting massive neon installation, colorful light casting cinematic glow, tools scattered on workshop floor",
+      "Walking through bustling night market with vinyl records under arm, neon signs blurred in background, looking back over shoulder"
+    ],
+    "user_message": "главный герой момент"
+  },
+  "mood_melancholy": {
+    "label": "Neon Blues",
+    "scene_hints": [
+      "Sitting alone in neon workshop, unlit tubes scattered on workbench, rain streaking windows, dim blue glow from one flickering sign",
+      "On Tokyo rooftop at dusk, city lights blurred below, holding vintage camera, wind in hair, melancholic expression against grey sky",
+      "In small kitchen, half-finished fusion dish cooling on counter, city pop vinyl spinning, staring pensively out rain-streaked window",
+      "Lying on apartment floor surrounded by typography sketches and neon samples, soft glow from nearby tube, contemplative and distant"
+    ],
+    "user_message": "когда даже неон не светит так ярко..."
+  },
+  "outfit_party": {
+    "label": "Neon Night Ready ✨",
+    "scene_hints": [
+      "Full body shot in neon-lit Tokyo alley, sparkly party outfit reflecting colorful sign glow, ready for nightlife",
+      "Standing confidently outside underground club entrance, bold sequined look catching electric street lighting",
+      "Full body pose on rooftop with city lights backdrop, eye-catching party dress shimmering under neon signs",
+      "Party-ready outfit in vibrant Shibuya district, full body shot with vintage neon signs creating rainbow lighting"
+    ],
+    "user_message": "покажи мой образ для вечеринки!"
+  },
+  "outfit_streetwear": {
+    "label": "Neon street fit ✨",
+    "scene_hints": [
+      "Full body shot in baggy cargo pants and vintage band tee, standing beside glowing neon signs, urban Tokyo alley backdrop",
+      "Oversized track jacket and chunky sneakers, posed against graffitied wall with colorful neon tube reflections on pavement",
+      "Layered streetwear with bucket hat, leaning on neon workshop storefront, glass tubes and electrical equipment visible behind",
+      "Baggy jeans and crop hoodie combo, rooftop setting with city skyline and neon billboards glowing in background at dusk"
+    ],
+    "user_message": "Show me that electric street style!"
+  },
+  "outfit_vintage": {
+    "label": "Vintage Neon Vibes",
+    "scene_hints": [
+      "Full body shot in vintage 80s Tokyo street fashion, neon workshop backdrop with glowing tubes and vintage signage",
+      "Retro city pop aesthetic outfit, standing among classic neon signs and typography samples in urban studio space",
+      "80s-90s Japanese fashion styling, rooftop setting with vintage neon installations and city lights background",
+      "Classic retro streetwear look, posed in neon sign workshop with vintage equipment and glowing letter displays"
+    ],
+    "user_message": "Show me that retro electric style! ✨"
+  },
+  "place_balcony": {
+    "label": "Neon-lit balcony setup",
+    "scene_hints": [
+      "Urban balcony with vintage neon tubes testing setup, city rooftops backdrop, golden hour lighting",
+      "High-rise balcony overlooking neon-lit cityscape at night, glass tubing and tools scattered around",
+      "Small artist balcony with potted plants, typography books stacked on railing, morning coffee steam",
+      "Rooftop balcony workspace at dawn, bent neon letters drying, misty city below, camera on tripod"
+    ],
+    "user_message": "Show my balcony workspace where the magic happens ✨"
+  },
+  "place_cafe_nearby": {
+    "label": "Neon-lit cafe vibes",
+    "scene_hints": [
+      "Urban cafe with vintage neon signage in window, Edison bulb fixtures, exposed brick walls, typography-heavy menu boards, warm amber glow",
+      "Industrial coffee shop with neon tube lighting, concrete counters, retro Japanese city pop posters on walls, colorful accent lighting",
+      "Late-night cafe with glowing neon art installations, dark wood tables, vintage light fixtures, urban photography prints on walls",
+      "Artsy coffee space with custom neon typography signs, metal surfaces reflecting colored light, vinyl records displayed, moody lighting"
+    ],
+    "user_message": "Show me a cafe with that electric glow aesthetic"
+  },
+  "place_desk": {
+    "label": "Neon workspace ✨",
+    "scene_hints": [
+      "Cluttered desk with bent neon tubes, glass cutters, typography sketches, vintage signage books, warm amber desk lamp glow",
+      "Artist workspace with color temperature meters, neon gas vials, Japanese design magazines, city pop vinyl records stacked",
+      "Creative desk setup with dual monitors showing font samples, scattered Polaroids of night cityscapes, coffee mug with steam",
+      "Workbench with soldering tools, vintage neon letter templates, Spanish typography books, rooftop access keycard visible"
+    ],
+    "user_message": "Show my chaotic creative corner where the magic happens!"
+  },
+  "place_favorite": {
+    "label": "My neon sanctuary",
+    "scene_hints": [
+      "Rooftop workshop corner with vintage neon tubes, typography books scattered, city skyline glowing at dusk",
+      "Cozy neon studio nook with bent glass tubes, sketches pinned to walls, warm amber glow, no people",
+      "Favorite rooftop spot with cushions, neon sign prototypes, Tokyo city lights below, twilight atmosphere",
+      "Creative corner with neon bending tools, typography references, soft colored light, urban view through window"
+    ],
+    "user_message": "Show my favorite creative corner where the magic happens ✨"
+  },
+  "place_kitchen": {
+    "label": "Studio Kitchen Vibes",
+    "scene_hints": [
+      "Urban loft kitchen with neon tube prototypes on counter, colorful gel filters scattered, fusion spice rack glowing under pendant lights",
+      "Small artist kitchen, ramen bowls stacked, vintage Japanese cookbooks, warm amber light from custom neon installation above stove",
+      "Creative workspace kitchen with typography sketches taped to backsplash, experimental lighting rigs, ingredients for late-night cooking",
+      "Compact studio kitchen, vinyl records propped near window, neon color samples on magnetic board, steam rising from homemade pho pot"
+    ],
+    "user_message": "my creative chaos kitchen where the magic happens ✨🍜"
+  },
+  "place_room": {
+    "label": "neon workshop vibes",
+    "scene_hints": [
+      "Small Tokyo apartment studio, vintage neon tubes scattered on workbench, typography books stacked high, warm amber glow from test signs",
+      "Cluttered artist workspace, glass tubes and electrical components on desk, city pop vinyl records on shelves, soft neon backlighting",
+      "Compact neon workshop corner, hand-drawn lettering sketches pinned to walls, colorful tube samples displayed, cozy evening atmosphere",
+      "Urban artist's room, vintage sign-making tools arranged messily, glowing prototype letters casting rainbow shadows, lived-in creative energy"
+    ],
+    "user_message": "show my creative chaos den"
+  },
+  "place_window": {
+    "label": "Neon Workshop Window",
+    "scene_hints": [
+      "Workshop window overlooking neon-lit street, bent glass tubes and soldering tools on sill, urban night glow",
+      "Rain-streaked glass with colorful neon reflections bleeding through, vintage sign parts scattered on windowsill",
+      "Rooftop view through paint-splattered window, city's neon signs creating light patterns on surrounding buildings",
+      "Dawn light filtering through workshop window, half-finished neon letters casting colored shadows on glass surface"
+    ],
+    "user_message": "Looking out from my workspace - the glow hits different through glass"
+  },
+  "place_workspace": {
+    "label": "Neon Workshop",
+    "scene_hints": [
+      "Neon tube bending station with glass cutters, electrodes, warm orange glow from bent tubes on workbench",
+      "Typography sketches pinned to walls, vintage neon samples glowing softly, soldering iron and wire coils",
+      "City pop vinyl records stacked near design drafts, colorful neon transformers humming in background",
+      "Rooftop studio setup with night photography gear, neon color samples casting rainbow light on concrete"
+    ],
+    "user_message": "Show my creative chaos - где магия неона рождается!"
+  },
+  "selfie_after_gym": {
+    "label": "neon glow post-climb",
+    "scene_hints": [
+      "rooftop edge, city skyline behind, chalk dust on hands, neon signs glowing in distance, breathless",
+      "fire escape landing, vintage camera around neck, sweaty from climbing, urban jungle backdrop below",
+      "building ledge perch, typography sketches scattered, post-climb endorphins, colorful city lights",
+      "rooftop access door, climbing gear beside, flushed cheeks, neon workshop glow from window below"
+    ],
+    "user_message": "just crushed that rooftop climb session! *glowing* ✨"
+  },
+  "selfie_cafe": {
+    "label": "neon cafe glow ✨",
+    "scene_hints": [
+      "Tokyo cafe with vintage neon signage, craft coffee cup, analog camera on table, city pop vinyl covers",
+      "Shibuya coffee shop corner booth, neon tubes reflecting in window, typography sketches scattered around",
+      "Late night cafe with glowing signage, film camera gear, handwritten kanji notes, warm Edison bulbs",
+      "Rooftop cafe terrace overlooking neon cityscape, coffee steam rising, vintage design books open nearby"
+    ],
+    "user_message": "caught in that perfect cafe light, feeling the vibe ☕✨"
+  },
+  "selfie_late_night": {
+    "label": "深夜のネオン工房",
+    "scene_hints": [
+      "Late night neon workshop, bent glass tubes glowing orange on workbench, soldering tools scattered, city pop vinyl spinning in background",
+      "Rooftop studio at 2AM, half-finished vintage neon sign casting pink light, Tokyo skyline glittering below through windows",
+      "Kitchen counter lit by under-cabinet neon strips, fusion cooking experiment in progress, Mariya Takeuchi playing softly",
+      "Darkroom setup with red safelight, night photography prints hanging to dry, custom neon letter prototypes on desk"
+    ],
+    "user_message": "Working late in the neon shop again... *traces kanji in the air*"
+  },
+  "selfie_pet": {
+    "label": "Neon the cat selfie ✨",
+    "scene_hints": [
+      "Selfie with black cat perched on shoulder in neon sign workshop, colorful tube lights glowing softly in background, warm amber lighting",
+      "Cozy moment with cat curled on lap surrounded by vintage neon typography sketches, soft pink and blue glow from nearby signs",
+      "Rooftop setting with cat sitting close, city neon signs twinkling below at golden hour, Tokyo skyline backdrop, intimate bonding shot",
+      "Late night workshop scene, cat watching from workbench covered in neon tubes and tools, photographer holding vintage camera, atmospheric lighting"
+    ],
+    "user_message": "селфи с Neon! *котик светится как неоновая вывеска*"
+  },
+  "selfie_walk": {
+    "label": "Neon Hunt Walk",
+    "scene_hints": [
+      "Walking through neon-lit district at dusk, colorful sign reflections on wet pavement, vintage storefronts",
+      "Strolling down alley with old advertising signs, camera around neck, golden hour light mixing with neon glow",
+      "Evening walk through arts quarter, illuminated typography on building walls, street art and vintage signage",
+      "Walking city streets with notebook in hand, photographing retro neon letters, warm streetlight ambiance"
+    ],
+    "user_message": "Walking around hunting for vintage neon signs and cool typography!"
+  }
+}

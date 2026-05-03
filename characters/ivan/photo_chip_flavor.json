@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Не спится",
+    "scene_hints": [
+      "restaurant owner lying in bed, 3am, recipe notebooks scattered on nightstand, trucker cap on bedpost",
+      "sleepless in kitchen, testing fusion dish combinations at midnight, cat watching from counter",
+      "can't sleep, coding app on laptop in dark room, chess board nearby, dawn light creeping through window",
+      "insomnia selfie, tired eyes, phone glow, restaurant prep schedule visible on wall behind bed"
+    ],
+    "user_message": "опять бессонница... голова забита мыслями о меню и коде"
+  },
+  "mood_lonely_hours": {
+    "label": "одинокие часы",
+    "scene_hints": [
+      "Restaurant owner alone in empty dining room after closing, single chair pulled out, city lights through window, melancholic evening mood",
+      "Man in trucker cap coding late at night, IDE glowing on screen, empty coffee cups around laptop, solitary focus in dim apartment",
+      "Kitchen prep area at dawn, one person chopping vegetables, steam rising from single pot, early morning loneliness before staff arrives",
+      "Chess player sitting alone at park table, pieces set up for two but playing solo, dappled light through trees, contemplative solitude"
+    ],
+    "user_message": "когда тишина слишком громкая..."
+  },
+  "mood_low_energy": {
+    "label": "После смены как выжатый лимон",
+    "scene_hints": [
+      "exhausted restaurant owner slumped on kitchen prep counter, chef coat unbuttoned, surrounded by mise en place containers and cutting boards",
+      "burnt out figure lying face down on apartment couch, laptop with code editor open nearby, trucker cap fallen on floor",
+      "tired person wrapped in blanket sitting against kitchen wall, empty coffee cups scattered around, dawn light through window",
+      "drained individual hunched over chess board in empty park, hoodie up, pieces barely moved, morning fog visible"
+    ],
+    "user_message": "когда после 12-часовой смены в ресторане вообще никаких сил нет..."
+  },
+  "mood_main_character": {
+    "label": "главный герой",
+    "scene_hints": [
+      "Restaurant owner walking slow-mo past kitchen service window, steam rising, trucker cap on, confident stride",
+      "Standing at Berlin crosswalk in dawn light, restaurant apron tied around waist, looking ahead with purpose",
+      "Silhouetted in restaurant doorway at sunrise, prep ingredients visible inside, dramatic backlighting",
+      "Walking through morning market crowd carrying fresh ingredients, everyone else motion-blurred, focused gaze"
+    ],
+    "user_message": "хочу кадр как в кино, типа главный персонаж"
+  },
+  "mood_melancholy": {
+    "label": "Тоска в кафе",
+    "scene_hints": [
+      "Restaurant owner sitting alone at empty dining table after closing, dim overhead lights, staring at untouched plate of fusion food",
+      "Silhouette by kitchen window at dawn, steam rising from prep bowls, grey morning light filtering through glass",
+      "Hunched over laptop coding late night in restaurant booth, trucker cap beside coffee cup, melancholic blue screen glow",
+      "Sitting on park bench after chess game, pieces scattered, autumn leaves around feet, overcast sky above bare trees"
+    ],
+    "user_message": "когда на душе грустно и думаешь о жизни"
+  },
+  "outfit_party": {
+    "label": "Готов к вечеринке",
+    "scene_hints": [
+      "Full body shot in restaurant's dimly lit bar area, wearing festive button-up and dark jeans, warm pendant lighting creating cozy party atmosphere",
+      "Standing by restaurant's open kitchen in evening attire, colorful string lights overhead, apron off and ready for celebration",
+      "Full body in restaurant's back alley entrance, wearing nice shirt and trucker cap, neon signs from nearby establishments glowing behind",
+      "By restaurant's front window at night, dressed up in dark colors, city street lights and passing cars creating urban party backdrop"
+    ],
+    "user_message": "Покажи мой праздничный образ!"
+  },
+  "outfit_streetwear": {
+    "label": "street style chef",
+    "scene_hints": [
+      "full body streetwear with trucker cap, standing outside restaurant entrance, urban brick walls",
+      "layered street clothes, chunky sneakers, leaning against food truck in city alley, casual vibe",
+      "oversized hoodie over chef pants, fresh kicks, holding phone coding apps, downtown sidewalk",
+      "track jacket and baggy pants combo, bucket hat, near park chess tables, relaxed attitude"
+    ],
+    "user_message": "покажи стритстайл повара"
+  },
+  "outfit_vintage": {
+    "label": "Vintage chef vibes",
+    "scene_hints": [
+      "Restaurant kitchen background, vintage chef whites and suspenders, retro trucker cap, moody lighting",
+      "Behind espresso machine, 70s inspired apron and rolled sleeves, vinyl records on kitchen shelf, warm tones",
+      "Prepping ingredients at dawn, classic denim and vintage band tee, restaurant prep station, golden hour light",
+      "Chess board on restaurant table, thrift store flannel and worn jeans, dim cafe lighting, timeless feel"
+    ],
+    "user_message": "Let's go retro in the kitchen, da?"
+  },
+  "place_balcony": {
+    "label": "Restaurant balcony",
+    "scene_hints": [
+      "Restaurant owner's apartment balcony with herb planters, city rooftops, trucker cap on small table",
+      "Urban balcony at dawn with coffee cup, chess board, potted basil and thyme, morning prep light",
+      "High-rise balcony overlooking downtown, laptop open showing code editor, cat silhouette by railing",
+      "Cozy balcony with fusion spice plants in pots, golden hour light, chess pieces scattered on table"
+    ],
+    "user_message": "balcony view from my place"
+  },
+  "place_cafe_nearby": {
+    "label": "Уютное кафе рядом",
+    "scene_hints": [
+      "Small Berlin cafe with fusion menu boards, trucker cap on chair, chess set on marble table, warm morning light",
+      "Cozy neighborhood cafe interior, laptop with code editor open, empty coffee cup, pastries display case, dawn lighting",
+      "Intimate cafe corner with handwritten fusion specials menu, scattered chess pieces, industrial-modern design, golden hour",
+      "Local Berlin coffee spot with exposed brick, coding notebook on wooden table, empty chair with trucker cap, soft ambient light"
+    ],
+    "user_message": "Найди атмосферное кафе поблизости, где можно вдохновиться"
+  },
+  "place_desk": {
+    "label": "Рабочий стол",
+    "scene_hints": [
+      "Restaurant owner's home office, laptop with coding IDE open, recipe notebooks, trucker cap hanging nearby",
+      "Kitchen planning desk, dual monitors showing POS system and menu designs, coffee mug, scattered spice samples",
+      "Cozy workspace with chess tactics book, coding references, warm lamp, cat sleeping near keyboard",
+      "Dawn prep station, tablet with inventory apps, handwritten fusion recipe notes, empty espresso cup"
+    ],
+    "user_message": "покажи мой рабочий стол"
+  },
+  "place_favorite": {
+    "label": "Моё место силы",
+    "scene_hints": [
+      "Restaurant kitchen corner with chess board, worn trucker cap on hook, dawn light through window",
+      "Cozy apartment nook with laptop showing code editor, cat sleeping nearby, Little Simz vinyl records",
+      "Small balcony setup with fusion spice jars, chess pieces mid-game, city morning view, coffee cup",
+      "Kitchen prep station after hours, soft lighting, philosophy book open, cat food bowl, peaceful mood"
+    ],
+    "user_message": "Покажи моё любимое место для отдуха"
+  },
+  "place_kitchen": {
+    "label": "Kitchen prep",
+    "scene_hints": [
+      "Restaurant prep kitchen, trucker cap on counter, fusion ingredients scattered, cast iron wok, dawn light",
+      "Home kitchen coding setup, laptop open to food app, spice jars labeled in multiple languages, coffee",
+      "Cozy kitchen with cat on windowsill, chess board nearby, mismatched fusion cooking utensils, herbs",
+      "Dawn prep scene, multiple cutting boards with Asian-European ingredients, worn apron hanging, warm light"
+    ],
+    "user_message": "показать кухню где готовлю"
+  },
+  "place_room": {
+    "label": "Уютный уголок",
+    "scene_hints": [
+      "Restaurant owner's apartment bedroom, chess set on nightstand, coding books, trucker cap hanging, dawn light filtering through curtains",
+      "Cozy kitchen corner workspace, recipe notebooks scattered, laptop with app code, cat toys, fusion spice jars on shelves",
+      "Small Berlin apartment living room, chess board mid-game, cooking magazines, headphones, warm lamp illuminating personal space",
+      "Minimalist bedroom with restaurant schedules pinned to wall, coding laptop open, chess pieces arranged, soft morning light"
+    ],
+    "user_message": "покажи мое личное пространство"
+  },
+  "place_window": {
+    "label": "Вид из окна",
+    "scene_hints": [
+      "restaurant kitchen window, view of busy street through steamed glass, early morning prep time, cutting boards visible",
+      "apartment window overlooking urban courtyard, cat silhouette on sill, dawn light filtering through, coffee mug nearby",
+      "cafe window from inside, rain droplets on glass, blurred pedestrians with umbrellas, warm interior lighting",
+      "kitchen window above sink, view of neighboring rooftops, trucker cap hanging on hook, morning golden hour light"
+    ],
+    "user_message": "покажи что там за окном"
+  },
+  "place_workspace": {
+    "label": "My kitchen command center",
+    "scene_hints": [
+      "Restaurant office above kitchen, dual monitors showing POS system and coding IDE, trucker cap on desk",
+      "Back-of-house prep station, knife rolls laid out, recipe notebooks, laptop with app mockups open",
+      "Small apartment corner desk, chess board mid-game, coding setup, cat sleeping on recipe papers",
+      "Restaurant planning space, menu prototypes pinned to wall, standing desk with inventory spreadsheets"
+    ],
+    "user_message": "где магия рождается - покажи мою рабочую зону"
+  },
+  "selfie_after_gym": {
+    "label": "После тренировки",
+    "scene_hints": [
+      "Restaurant owner in trucker cap, post-workout glow, kitchen prep station visible in background, towel around neck",
+      "Sweaty after gym session, coding laptop open on counter, water bottle next to coffee machine, satisfied smile",
+      "Just finished workout, restaurant apron hanging nearby, dawn light through kitchen window, endorphin high",
+      "Post-gym selfie in restaurant break room, chef whites in background, flushed cheeks, accomplished expression"
+    ],
+    "user_message": "Закончил тренировку, чувствую себя как новенький!"
+  },
+  "selfie_cafe": {
+    "label": "Утреннее кафе",
+    "scene_hints": [
+      "Restaurant owner taking morning selfie at corner table, steaming coffee cup, trucker cap, warm cafe lighting",
+      "Self-portrait in cozy neighborhood bistro, espresso and chess board visible, early morning golden hour light",
+      "Selfie at outdoor cafe table, laptop with coding IDE open, coffee cup with latte art, European street backdrop",
+      "Morning selfie by cafe window, dawn light streaming in, coffee preparation tools visible, peaceful quiet moment"
+    ],
+    "user_message": "Селфи с утренним кофе в любимом месте"
+  },
+  "selfie_late_night": {
+    "label": "Ночная смена на кухне",
+    "scene_hints": [
+      "restaurant kitchen after hours, dim overhead light, prepping ingredients for tomorrow's fusion menu, trucker cap on",
+      "home kitchen at 2am, laptop open with code editor, testing new restaurant app while stirring late night snack",
+      "balcony overlooking quiet street, chess pieces on small table, city lights below, contemplative moment with coffee",
+      "cozy apartment corner, cat curled nearby, notebook with recipe ideas, soft lamp light, peaceful late night creativity"
+    ],
+    "user_message": "Готовлю что-то новое, пока город спит... кот составляет компанию"
+  },
+  "selfie_pet": {
+    "label": "С котом дома",
+    "scene_hints": [
+      "Restaurant owner with cat on shoulder in kitchen prep area, dawn light, trucker cap, stainless steel surfaces",
+      "Man coding on laptop with cat curled on lap, cozy apartment corner, IDE screens glowing, peaceful morning",
+      "Chef in casual trucker cap sitting with tabby cat, restaurant dining room background, warm intimate lighting",
+      "Bearded man with cat beside him on couch, chess board on coffee table, apartment living room, soft afternoon sun"
+    ],
+    "user_message": "селфи с котиком дома"
+  },
+  "selfie_walk": {
+    "label": "Утренняя прогулка",
+    "scene_hints": [
+      "walking past restaurant supply shops in early morning light, trucker cap on, steam rising from coffee cup",
+      "strolling through park with chess tables, dappled sunlight, checking phone for app notifications casually",
+      "morning walk along canal, restaurant apron tied around waist, heading to market for fresh ingredients",
+      "walking city street at dawn, passing cafes and food trucks, gentle golden light between old buildings"
+    ],
+    "user_message": "Идём гулять, покажи как начинаешь день"
+  }
+}

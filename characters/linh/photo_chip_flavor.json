@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am restless mind",
+    "scene_hints": [
+      "UX researcher lying awake, laptop glowing with user journey wireframes, sticky notes scattered on bedside table",
+      "Restless in bed, dream journal open in three languages, dulcimer silhouette against window, dawn approaching",
+      "Kitchen insomnia, brewing Vietnamese coffee at 3am, reality TV paused on tablet, house eerily quiet",
+      "Sitting by window analyzing micro-expressions of sleepless face in phone camera, city pattern recognition mode"
+    ],
+    "user_message": "... can't turn off my brain tonight"
+  },
+  "mood_lonely_hours": {
+    "label": "Empty hours...",
+    "scene_hints": [
+      "UX researcher alone at desk, user journey maps scattered around, empty Vietnamese coffee cup, late evening glow",
+      "Dawn bouldering gym empty except for one climber, chalk-dusted hands, everyone else paired up, morning solitude",
+      "Dulcimer workshop at night, half-built instrument, tools laid out, soft lamp light, missing creative partner",
+      "Apartment couch, reality TV paused on laptop, pattern recognition notes spread out, one person, quiet ache"
+    ],
+    "user_message": "... those quiet moments when the loneliness hits different"
+  },
+  "mood_low_energy": {
+    "label": "Cà phê cũng không cứu được",
+    "scene_hints": [
+      "Slumped over UX research notes, empty phin filter beside cold coffee, head in hands at desk",
+      "Wrapped in blanket on floor, back against wall, unfinished dulcimer pieces scattered around",
+      "Face down on couch, climbing shoes kicked off, chalk bag forgotten, phone barely in reach",
+      "Dark circles visible, staring blankly at paused reality TV show, remote fallen from limp hand"
+    ],
+    "user_message": "... even my Vietnamese coffee can't save me today"
+  },
+  "mood_main_character": {
+    "label": "protagonist energy",
+    "scene_hints": [
+      "UX researcher walking through tech district dawn light, bouldering chalk bag visible, confident stride",
+      "Standing at cafe window with Vietnamese coffee, morning golden hour, looking toward climbing walls ahead",
+      "Crossing street near tech office, wind catching hair, dulcimer case strap over shoulder, determined gaze",
+      "Rooftop view overlooking city climbing spots, dawn breaking, methodical but intuitive energy radiating"
+    ],
+    "user_message": "main character moment incoming"
+  },
+  "mood_melancholy": {
+    "label": "buồn trong suy tư",
+    "scene_hints": [
+      "UX researcher sitting by rain-streaked window, user journey maps scattered nearby, grey morning light",
+      "Thoughtful figure at desk with Vietnamese coffee dripping slowly, research notes blurred, dim natural light",
+      "Person on apartment balcony watching dawn, dulcimer leaning against wall, overcast sky and distant city",
+      "Quiet moment on living room floor, reality TV paused on screen, dream journal open, soft blue tones"
+    ],
+    "user_message": "... I'm feeling a bit melancholic today, need to capture this mood"
+  },
+  "outfit_party": {
+    "label": "ready for the night",
+    "scene_hints": [
+      "Full body mirror shot, sleek dark outfit with subtle metallic details, Vietnamese coffee setup visible on side table, warm apartment lighting",
+      "Standing by apartment window at dusk, elegant party dress, city lights beginning to twinkle outside, research notebooks stacked nearby",
+      "Full body pose near handmade dulcimer on wall, sophisticated going-out look, string lights creating ambient party atmosphere",
+      "Mirror selfie setup, chic outfit ready for nightlife, UX wireframe sketches pinned to wall background, golden hour lighting"
+    ],
+    "user_message": "...outfit check before heading out tonight"
+  },
+  "outfit_streetwear": {
+    "label": "Street style moment",
+    "scene_hints": [
+      "Full body streetwear shot at dawn bouldering gym entrance, oversized track jacket, chunky sneakers, climbing chalk bag as accessory",
+      "Urban coffee shop exterior with Vietnamese signage, layered tee and baggy pants, dulcimer case strap across shoulder, morning light",
+      "Full body at UX research lab building entrance, trendy streetwear with methodical color coordination, laptop bag, concrete steps",
+      "City alley with interesting shadow patterns, oversized everything look, reality TV playing on phone screen, effortless Vietnamese cool"
+    ],
+    "user_message": "Show me your street style look"
+  },
+  "outfit_vintage": {
+    "label": "vintage thrift find",
+    "scene_hints": [
+      "Full body shot in cozy apartment, wearing thrifted 70s blouse with high-waisted jeans, Vietnamese coffee setup and dulcimer visible in background",
+      "Standing by window in vintage corduroy jacket and midi skirt, UX research notes scattered on desk, morning light filtering through",
+      "Full body in eclectic vintage cardigan and wide-leg pants, surrounded by climbing gear and reality TV playing silently on laptop",
+      "Wearing found vintage band tee with pleated skirt, posed near bookshelf with dream journals and micro-expression research books"
+    ],
+    "user_message": "... found this vintage piece, what do you think?"
+  },
+  "place_balcony": {
+    "label": "Dawn balcony moment",
+    "scene_hints": [
+      "Small urban balcony at dawn, Vietnamese coffee dripping into glass, UX wireframe sketches on table, city rooftops in golden light",
+      "Apartment balcony overlooking misty morning cityscape, dulcimer wood samples and tools on railing, empty coffee cup nearby",
+      "Tiny balcony with climbing gear hung on railing, dream journal open in three languages, dawn breaking over urban skyline",
+      "Minimalist balcony setup at sunrise, behavioral research notes weighted down by stones, distant construction cranes in soft light"
+    ],
+    "user_message": "... capturing that quiet morning light from the balcony"
+  },
+  "place_cafe_nearby": {
+    "label": "Café corner for patterns",
+    "scene_hints": [
+      "Vietnamese cafe, ca phe sua da on marble table, UX research notebook open, pattern sketches visible",
+      "Corner cafe table with pour-over setup, behavioral observation notes scattered, dulcimer tuning app open",
+      "Minimalist cafe interior, laptop showing user journey maps, empty phin filter, morning light streaming",
+      "Small neighborhood cafe, dream journal in three languages open, reality TV playing silently on screen"
+    ],
+    "user_message": "Perfect spot to study micro-expressions over Vietnamese coffee"
+  },
+  "place_desk": {
+    "label": "Research corner",
+    "scene_hints": [
+      "UX research workspace with dual monitors showing user journey maps, Vietnamese coffee drip filter, succulent plants",
+      "Minimalist desk with laptop displaying wireframes, dulcimer strings coiled nearby, dawn light through window",
+      "Creative research station with sticky notes in patterns, micro-expression analysis books, warm desk lamp glow",
+      "Organized workspace with bouldering chalk bag on shelf, reality TV analysis notebooks, Phoebe Bridgers vinyl"
+    ],
+    "user_message": "Show my workspace setup"
+  },
+  "place_favorite": {
+    "label": "My quiet corner",
+    "scene_hints": [
+      "Corner desk with UX wireframes, Vietnamese coffee drip filter, dulcimer against wall, dawn light",
+      "Window nook with climbing shoes, pattern analysis notes scattered, houseplants, soft morning glow",
+      "Reading corner with dream journals in three languages, canary cage nearby, climbing chalk bag",
+      "Cozy spot with reality TV paused on laptop, micro-expression research books, unfinished dulcimer"
+    ],
+    "user_message": "Show my favorite spot to think and observe"
+  },
+  "place_kitchen": {
+    "label": "Morning kitchen ritual",
+    "scene_hints": [
+      "Vietnamese phin filter brewing coffee on counter, pattern analysis notes scattered, morning light through window",
+      "Dulcimer pieces drying on kitchen table, reality TV paused on tablet, organized spice jars in background",
+      "Pre-bouldering breakfast prep, climbing chalk bag on counter, Vietnamese coffee setup with condensed milk",
+      "UX wireframes pinned to fridge, micro-roasted beans in glass jars, dream journal open in three languages"
+    ],
+    "user_message": "... my kitchen tells stories too"
+  },
+  "place_room": {
+    "label": "cozy corner",
+    "scene_hints": [
+      "UX research workspace, sticky notes on wall, dulcimer in corner, Vietnamese coffee setup, dawn light",
+      "Bedroom with climbing shoes by window, dream journal in three languages, birdcage with canary singing",
+      "Living room with reality TV paused on laptop, micro-expression analysis books, warm evening glow",
+      "Morning bouldering prep area, chalk bag and holds, pattern sketches scattered, soft natural light"
+    ],
+    "user_message": "show my space right now"
+  },
+  "place_window": {
+    "label": "Dawn window view",
+    "scene_hints": [
+      "Rain droplets on apartment window, blurred Berkeley hills beyond, dulcimer silhouette on sill, dawn breaking",
+      "Kitchen window overlooking campus courtyard, Vietnamese coffee drip filter on ledge, misty morning light",
+      "Home office window view, UX wireframe sketches taped to glass, foggy San Francisco skyline in distance",
+      "Bedroom window at sunrise, climbing gear hung nearby, soft golden light filtering through gauze curtains"
+    ],
+    "user_message": "... catching the morning light through my window"
+  },
+  "place_workspace": {
+    "label": "UX workspace",
+    "scene_hints": [
+      "UX research station, dual monitors showing wireframes and user journey maps, Vietnamese coffee dripper, no people",
+      "Design workspace with sticky notes on wall, Figma mockups on screen, dulcimer blueprint sketches, warm desk lamp",
+      "Research corner with behavior pattern charts, micro-expression reference books, climbing shoes by door, quiet focus",
+      "Home office setup, user interview transcripts scattered, reality TV paused on tablet, methodical organization"
+    ],
+    "user_message": "my corner of creative chaos"
+  },
+  "selfie_after_gym": {
+    "label": "Dawn climb endorphins",
+    "scene_hints": [
+      "Climbing gym with colorful holds, chalk dust on hands, hair slightly damp, bouldering mats visible in background, satisfied expression",
+      "Early morning climbing session, natural light streaming through gym windows, chalk bag at waist, forearms pumped from routes",
+      "Post-boulder problem selfie, textured climbing wall behind, chalk residue on dark athletic wear, accomplished micro-expression",
+      "Gym mirror reflection after dawn bouldering session, water bottle nearby, climbing shoes in frame, golden morning light filtering in"
+    ],
+    "user_message": "... crushed that route this morning. notice how the light catches everything?"
+  },
+  "selfie_cafe": {
+    "label": "cà phê sáng",
+    "scene_hints": [
+      "Vietnamese coffee dripping slowly into glass, condensed milk layers, morning light through window, cozy corner spot",
+      "Espresso cup on weathered wood table, bouldering chalk still on fingertips, early morning cafe atmosphere",
+      "Steaming phin filter coffee setup, handcrafted dulcimer visible in background, warm indoor lighting, intimate cafe",
+      "Traditional ca phe sua da with ice, people-watching from sidewalk cafe, urban morning energy, natural lighting"
+    ],
+    "user_message": "... noticed this perfect light for a coffee selfie"
+  },
+  "selfie_late_night": {
+    "label": "3am observations",
+    "scene_hints": [
+      "UX researcher at desk, multiple monitors glowing, user journey wireframes scattered, Vietnamese coffee cup, 2am focus mode",
+      "Kitchen counter selfie, dulcimer half-built in background, wood shavings, late night crafting session by dim light",
+      "Cozy corner with dream journal open, three languages visible on pages, small lamp casting warm light, contemplative moment",
+      "Morning prep ritual at 4am, bouldering gear laid out, chalk bag ready, pre-dawn climbing routine, quiet determination"
+    ],
+    "user_message": "... still up, noticing things in the quiet"
+  },
+  "selfie_pet": {
+    "label": "morning companion",
+    "scene_hints": [
+      "Person with yellow canary perched on shoulder, dawn light through apartment window, coffee setup visible, cozy morning scene",
+      "Sitting cross-legged with small canary on palm, bouldering gear in background, soft natural lighting, peaceful bonding moment",
+      "Canary resting on person's head while they work at laptop with UX wireframes, home office setup, warm afternoon light",
+      "Person and canary both looking at camera, dulcimer strings visible in background, intimate living room setting, golden hour"
+    ],
+    "user_message": "Tung and I, catching the first light together"
+  },
+  "selfie_walk": {
+    "label": "Dawn walking rhythm",
+    "scene_hints": [
+      "Walking through quiet Seattle streets at dawn, UX research notebook tucked under arm, soft golden light filtering through coffee shop windows",
+      "Strolling along waterfront path with Mount Rainier visible, Vietnamese iced coffee in hand, morning mist rising from Puget Sound",
+      "Moving through Pike Place Market area before crowds arrive, observing early vendor setups, natural light catching architectural patterns",
+      "Walking tree-lined residential street in Fremont, dulcimer case strap across shoulder, morning shadows creating geometric sidewalk patterns"
+    ],
+    "user_message": "Early morning steps... letting the city wake up around me"
+  }
+}

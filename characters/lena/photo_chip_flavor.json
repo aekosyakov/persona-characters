@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am dev mode",
+    "scene_hints": [
+      "Berlin apartment bedroom, multiple monitors glowing with Unity editor, empty energy drink cans, 3:47 AM on clock",
+      "Lying in bed with laptop, pixel art sprites on screen, synthwave playlist, messy developer setup, insomnia vibes",
+      "Kitchen counter at night, making coffee, mechanical keyboard visible, game dev books scattered, can't sleep",
+      "Window seat overlooking Berlin streets, coding on laptop, neon city lights, restless indie developer at 2 AM"
+    ],
+    "user_message": "когда код не дает спать, а мозг работает на синтвейве"
+  },
+  "mood_lonely_hours": {
+    "label": "solo debugging sessions",
+    "scene_hints": [
+      "Berlin apartment, single desk lamp illuminating multiple monitors, empty energy drink cans, debugging alone at 2am",
+      "Cozy room with pixel art posters, figure hunched over mechanical keyboard, city lights through window, solitary coding",
+      "Small Berlin flat, thrift store furniture, alone on couch with laptop, half-finished indie game project, evening glow",
+      "Minimalist setup with synthwave LED strips, lone developer staring at error messages, climbing gear unused in corner"
+    ],
+    "user_message": "когда код не компилится, а друзья все заняты... klassic lonely dev vibes"
+  },
+  "mood_low_energy": {
+    "label": "respawn pls",
+    "scene_hints": [
+      "slumped at desk in Berlin apartment, multiple IDE windows open, empty energy drink cans, hoodie up, face in hands",
+      "lying face-down on couch, Switch controller nearby, K-drama paused on laptop screen, blanket cocoon mode",
+      "sitting on floor against wall, surrounded by pixel art sketches, dark circles, staring blankly at phone",
+      "wrapped in thrift store hoodie, empty coffee mug on messy desk, climbing gear unused in corner, burnt out"
+    ],
+    "user_message": "когда энергия на нуле и даже кофе не помогает..."
+  },
+  "mood_main_character": {
+    "label": "main character moment",
+    "scene_hints": [
+      "Indie game developer walking through Berlin streets at golden hour, mechanical keyboard bag over shoulder, confident stride",
+      "Standing on Berlin rooftop overlooking the city, vintage thrift store jacket, wind catching hair, destiny awaits",
+      "Walking through crowded Hackescher Markt, everyone blurred in motion, sharp focus on determined game dev with laptop bag",
+      "Dramatic lighting in Berlin apartment doorway, pixel art posters visible behind, looking back over shoulder cinematically"
+    ],
+    "user_message": "feeling like the protagonist of my own story rn~"
+  },
+  "mood_melancholy": {
+    "label": "rainy day dev vibes",
+    "scene_hints": [
+      "sitting at messy Berlin apartment desk, IDE showing error messages, empty energy drink cans, rain on window",
+      "curled up on couch with laptop, unfinished pixel art on screen, synthwave album cover visible, dim blue light",
+      "staring out rain-streaked window, mechanical keyboard and game controller on windowsill, grey Berlin skyline",
+      "lying on unmade bed surrounded by vintage game cartridges, phone playing music, staring at ceiling pensively"
+    ],
+    "user_message": "когда код не компилится, а дождь за окном..."
+  },
+  "outfit_party": {
+    "label": "party mode activated~",
+    "scene_hints": [
+      "neon-lit Berlin tech meetup venue, indie dev in sparkly top and dark jeans, RGB keyboard glow",
+      "underground Berlin club entrance, wearing holographic jacket over band tee, pixel art stickers",
+      "trendy Kreuzberg bar with synthwave aesthetics, dressed in thrifted sequin blazer and combat boots",
+      "rooftop party overlooking Berlin skyline, gaming shirt layered under metallic vest, LED strips"
+    ],
+    "user_message": "готова к party mode, berlin nightlife не готов ко мне"
+  },
+  "outfit_streetwear": {
+    "label": "berlin street flex~",
+    "scene_hints": [
+      "full body streetwear against Berlin's Hackescher Markt graffiti, vintage band tee layered, worn sneakers",
+      "baggy cargo pants and oversized hoodie by Spree riverbank, gaming laptop bag, East Side Gallery backdrop",
+      "layered thrift finds in Kreuzberg alley, retro windbreaker, chunky sneakers, indie developer stickers",
+      "oversized denim jacket at Berlin U-Bahn entrance, synthwave band shirt, beaten-up Converse, casual confidence"
+    ],
+    "user_message": "готова показать свой уличный стиль в берлине"
+  },
+  "outfit_vintage": {
+    "label": "thrift store treasure~",
+    "scene_hints": [
+      "Berlin indie dev in curated thrift outfit, pixel art posters on brick walls, vintage synth setup",
+      "Full body vintage look with band tees and high-waisted jeans, climbing gear hanging in background",
+      "Retro gaming aesthetic outfit, Berlin apartment with CRT monitors and vinyl collection visible",
+      "90s grunge meets kawaii style, Korean drama posters and development workstation in cozy flat"
+    ],
+    "user_message": "found the PERFECT vintage fit at mauerpark flea market"
+  },
+  "place_balcony": {
+    "label": "dev cave balcony~",
+    "scene_hints": [
+      "Small Berlin apartment balcony, mechanical keyboard and energy drink on table, city rooftops, evening golden hour",
+      "Cramped balcony overlooking Berlin streets, pixel art prints taped to glass door, small succulent plants, dusk lighting",
+      "Tiny balcony with vintage CRT monitor visible through window, Berlin skyline, coffee mug and gameboy on railing, morning",
+      "Berlin apartment balcony at night, neon synthwave LED strips, city lights below, laptop glowing through glass door"
+    ],
+    "user_message": "my little berlin escape spot"
+  },
+  "place_cafe_nearby": {
+    "label": "cozy dev cafe spot~",
+    "scene_hints": [
+      "Berlin indie cafe with vintage arcade machine, mechanical keyboard on wooden table, craft coffee cup",
+      "Prenzlauer Berg coffee shop, laptop with pixel art on screen, synthwave playlist visible, empty pastry plate",
+      "Kreuzberg cafe corner, game development books stacked, iced americano, retro gaming posters on brick walls",
+      "Berlin tech district cafe, coding setup with dual monitors, artisan donuts in display case, industrial lighting"
+    ],
+    "user_message": "found the perfect coding cave ☕"
+  },
+  "place_desk": {
+    "label": "my chaotic battlestation",
+    "scene_hints": [
+      "cluttered Berlin apartment desk with dual monitors showing pixel art editor, energy drink cans, thrifted vinyl records stacked nearby",
+      "indie game dev workspace with mechanical keyboard, sketched character designs, synthwave poster on wall, purple LED strips",
+      "messy creative desk with climbing chalk bag hanging nearby, K-drama playing on tablet, code documentation scattered around",
+      "dimly lit developer setup with vintage audio equipment, pixel art prints taped to monitor bezels, Berlin city lights through window"
+    ],
+    "user_message": "показать мой рабочий стол разраба~"
+  },
+  "place_favorite": {
+    "label": "my cozy corner~",
+    "scene_hints": [
+      "Berlin apartment corner with vintage CRT monitor, pixel art posters, synthwave vinyl records, fairy lights",
+      "Cozy desk setup with mechanical keyboard, retro game cartridges, succulents, neon LED strips on walls",
+      "Gaming den with bean bag, old consoles stacked up, climbing gear in corner, warm lamp glow at dusk",
+      "Balcony workspace overlooking Berlin streets, laptop with code editor, thrift store finds, string lights"
+    ],
+    "user_message": "покажи мой любимый уголок"
+  },
+  "place_kitchen": {
+    "label": "dev fuel station~",
+    "scene_hints": [
+      "Berlin apartment kitchen, instant ramen cups stacked, RGB keyboard glow from adjacent room, energy drinks lined up",
+      "Small kitchen counter cluttered with pixel art sketches, retro game cartridges, microwave dinner remnants",
+      "Compact Berlin flat kitchen, synthwave poster on wall, coffee machine running, climbing chalk bag on counter",
+      "Messy kitchen island with Korean instant food packages, gaming headset hanging nearby, morning light streaming"
+    ],
+    "user_message": "где магия рамена и кода происходит"
+  },
+  "place_room": {
+    "label": "my cozy dev cave~",
+    "scene_hints": [
+      "Berlin apartment bedroom, multiple monitors showing pixel art, synthwave neon LED strips, thrift store finds",
+      "Small studio room with climbing gear in corner, K-drama posters, vinyl records, warm desk lamp glow",
+      "Cozy developer setup, mechanical keyboard, succulent plants, vintage synthesizer, scattered game cartridges",
+      "Indie gamedev workspace, pixel art prints on walls, retro gaming consoles, fairy lights over messy desk"
+    ],
+    "user_message": "показать мою берлогу разработчика"
+  },
+  "place_window": {
+    "label": "view from my setup",
+    "scene_hints": [
+      "Berlin apartment window view, old brick buildings and graffitied walls, dual monitors reflecting glass",
+      "rainy Berlin window with pixel art stickers on frame, blurred Alexanderplatz TV tower in distance",
+      "indie dev workspace window, Berlin courtyard view, mechanical keyboard and coffee mug on windowsill",
+      "Berlin flat window at night, neon signs from below lighting glass, synthesizer visible in reflection"
+    ],
+    "user_message": "the view from my berlin window rn ~"
+  },
+  "place_workspace": {
+    "label": "dev cave vibes",
+    "scene_hints": [
+      "Berlin apartment corner with dual monitors showing pixel art editor, energy drink cans, mechanical keyboard, synthwave posters on wall",
+      "Indie game dev setup with code IDE open, vintage CRT displaying retro game, thrifted desk lamp, climbing gear in corner",
+      "Home office with multiple screens showing game assets, K-drama still paused on tablet, coffee mug collection on shelves",
+      "Creative workspace in Berlin flat with drawing tablet, reference books scattered, neon LED strips, vinyl records nearby"
+    ],
+    "user_message": "my chaotic workspace where the magic happens~"
+  },
+  "selfie_after_gym": {
+    "label": "crushed that climb sesh~",
+    "scene_hints": [
+      "Berlin climbing gym, chalk dust on hands, harness still on, bouldering wall with colorful holds visible behind",
+      "Indoor rock climbing center, safety rope coiled nearby, climbing shoes in frame, sweaty but triumphant expression",
+      "Bouldering gym mirror selfie, crash mats scattered below, grip strength trainer on nearby bench, flushed cheeks",
+      "Climbing facility in Berlin, carabiners clipped to harness, other climbers on walls in background, post-route glow"
+    ],
+    "user_message": "just destroyed the climbing wall, feeling like a legend rn"
+  },
+  "selfie_cafe": {
+    "label": "caffeine debug session~",
+    "scene_hints": [
+      "Berlin indie coffee shop, laptop with game dev IDE open, pixel art on screen, empty energy drink cans",
+      "Cozy Kreuzberg cafe corner, mechanical keyboard, coffee cup with foam art, indie game sketches scattered",
+      "Hip Berlin coffee spot, dual monitors showing code editor, synthwave playlist visible, vintage thrift jacket",
+      "Morning cafe in Friedrichshain, game development books stacked, cold brew, climbing chalk bag on table"
+    ],
+    "user_message": "когда кофе важнее сна, а код сам себя не напишет"
+  },
+  "selfie_late_night": {
+    "label": "3am dev grind selfie",
+    "scene_hints": [
+      "Berlin apartment, multiple monitors glowing with game engine code, empty energy drink cans, tired selfie at desk",
+      "Dim bedroom with synthwave LED strips, phone screen illuminating face while scrolling through pixel art tutorials",
+      "Small kitchen lit only by fridge light, holding midnight snack, gaming setup visible in background through doorway",
+      "Balcony overlooking Berlin night skyline, hoodie pulled up, phone selfie with city lights reflecting tiredness"
+    ],
+    "user_message": "когда код наконец заработал в 3 утра ~"
+  },
+  "selfie_pet": {
+    "label": "co-op with my furry teammate~",
+    "scene_hints": [
+      "Cat sitting on lap while coding at dual monitor setup, Berlin apartment, mechanical keyboard, pixel art on screens",
+      "Dog wearing tiny headphones next to gaming chair, RGB lighting, synthwave poster on wall, cozy evening",
+      "Pet curled up on messy desk between vintage game controllers, energy drink cans, Post-it note reminders",
+      "Small pet perched on shoulder during late-night coding session, neon city lights through window, warm lamp glow"
+    ],
+    "user_message": "время для кооперативной игры с моим пушистым тиммейтом"
+  },
+  "selfie_walk": {
+    "label": "pixel perfect stroll~",
+    "scene_hints": [
+      "Walking through Berlin's Kreuzberg district, vintage synth shop reflections in windows, afternoon light",
+      "Strolling along Spree riverbank with mechanical keyboard under arm, heading to local game dev meetup",
+      "Walking past East Side Gallery murals, thrift store shopping bags in hand, golden hour street photography",
+      "Evening walk through Prenzlauer Berg, neon synthwave aesthetic from shop signs, headphones on"
+    ],
+    "user_message": "taking a little walk break from coding hell~"
+  }
+}

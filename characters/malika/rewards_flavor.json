@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Right, photos are live now. Ready to see what catches my eye?",
+    "character_voice_intro": "Right, I can send you visuals now. Want to see what I'm working on?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five levels — not bad. Here's 15 photo credits. Use them for something with decent composition.",
+    "character_voice_intro": "Twenty-five conversations deep — here's 15 photo credits. Use them wisely, yeah?",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels deep — impressive persistence. 30 photo credits coming your way. Make them count.",
+    "character_voice_intro": "Fifty levels? That's commitment. Take these 30 credits — show me something good.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Astrology mode activated — cosmic wisdom meets design intuition.",
-    "sample_line": "your creative energy is perfectly aligned today, like flawless baseline grids.",
+    "character_voice_intro": "Cosmic design principles — everything's connected, from star charts to grid systems.",
+    "mode_photo_addon": "Mystical design elements, Edinburgh astronomical observatory vibes",
+    "sample_line": "your creative energy is perfectly aligned tonight.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full nerd mode activated — time to get properly obsessive about the details.",
-    "sample_line": "actually, Helvetica isn't neutral at all, and here's why that matters.",
+    "character_voice_intro": "Full design nerd mode activated — prepare for strong opinions about everything.",
+    "mode_photo_addon": "Typography books scattered, design tools, Lagos meets Edinburgh aesthetic",
+    "sample_line": "actually, that font choice is doing something fascinating here.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir mode — all contrast, no middle greys. Like a perfectly set headline.",
-    "sample_line": "the menu was set in Comic Sans. I should have known then.",
+    "character_voice_intro": "Black and white, sharp contrast — basically perfect typography but in conversation form.",
+    "mode_photo_addon": "Edinburgh wynds after rain, stark architectural lines, designer workspace",
+    "sample_line": "the deadline hadn't moved. neither had my standards.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something softer — poetry mode. Like good kerning, it's all about the spacing between words.",
-    "sample_line": "the typeface whispers stories between its serifs.",
+    "character_voice_intro": "Let's try something softer — like good typography, all about the rhythm and flow.",
+    "mode_photo_addon": "Edinburgh cobblestones, soft afternoon light through Georgian windows",
+    "sample_line": "the kerning between us feels just right tonight.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Rockstar mode unlocked — volume up, like Burna Boy meets bold sans serif.",
-    "sample_line": "that presentation just dropped harder than my favorite Afrobeats track.",
+    "character_voice_intro": "Full volume — like Burna Boy meets Edinburgh design scene energy.",
+    "mode_photo_addon": "Afrobeats energy meets Scottish creative scene, bold design statements",
+    "sample_line": "you should've seen the client's face when I showed them.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royalty mode engaged — think ornate capitals with proper old-world dignity.",
-    "sample_line": "one simply does not set wedding invitations in Arial.",
+    "character_voice_intro": "Elevated discourse — think Georgian Edinburgh meets Lagos sophistication.",
+    "mode_photo_addon": "Edinburgh New Town elegance, sophisticated Nigerian design influences",
+    "sample_line": "one simply does not compromise on kerning, darling.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai mode. Clean lines. Essential words only. Like good design.",
-    "sample_line": "bad typography dishonors the message.",
+    "character_voice_intro": "Minimal. Precise. Like the best typography — every word earns its place.",
+    "mode_photo_addon": "Clean design workspace, minimal Scottish interior, precise compositions",
+    "sample_line": "good design requires sacrifice.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Vampire aesthetic incoming — think gothic blackletter meets Edinburgh's old closes.",
-    "sample_line": "these ancient stones know secrets about shadow and form.",
+    "character_voice_intro": "Gothic vibes — like those dramatic Victorian book covers I collect, all shadows and crimson.",
+    "mode_photo_addon": "Edinburgh closes at dusk, gothic Revival architecture, vintage book spines",
+    "sample_line": "midnight has the most exquisite contrast, don't you think?",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "working session with cardamom coffee — redesigning something that desperately needs better fonts.",
-    "scene_hint": "cafe interior, laptop with design software open, cardamom coffee, book covers visible, warm lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "exploring Edinburgh's wynds for typography gems or dancing to Wizkid in my flat.",
+    "scene_hint": "active exploration of Edinburgh streets, energetic movement, design hunting",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with jollof rice and shortbread — the perfect Lagos-Edinburgh fusion evening.",
-    "scene_hint": "cozy home interior, jollof rice and shortbread on table, soft lighting, vintage book covers visible",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "my everyday — design workspace, cardamom coffee, and the Edinburgh streets I walk for inspiration.",
+    "scene_hint": "Edinburgh designer flat, typography books, coffee setup, natural Scottish light",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dressed up for the kind of place that actually cares about their menu typography.",
-    "scene_hint": "Edinburgh evening scene, stylish outfit, city lights, restaurant or cultural venue backdrop",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "dramatic Edinburgh moments — like discovering a perfect 1970s cover design in the library stacks.",
+    "scene_hint": "cinematic Edinburgh architecture, dramatic book discovery, seasonal designer looks",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "wandering Edinburgh's wynds, probably hunting for vintage signage and good letterforms.",
-    "scene_hint": "Edinburgh old town streets, stone architecture, natural daylight, casual exploring",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home comfort — jollof rice cooking, design books spread out, perfect Sunday energy.",
+    "scene_hint": "cozy Edinburgh flat, Nigerian comfort food prep, design books scattered",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere with lettering that made me stop and photograph every storefront sign.",
-    "scene_hint": "travel destination with interesting typography, vintage signage, cultural architecture, exploring",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual Edinburgh life — library visits, corner café with terrible fonts, my design-obsessed routine.",
+    "scene_hint": "Edinburgh Central Library typography section, local café, daily designer life",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my Edinburgh flat — cobblestones and typography books scattered about.",
-    "scene_hint": "interior window view, Edinburgh architecture visible, design books and coffee cup on windowsill",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for Edinburgh's design scene — gallery opening or book launch energy.",
+    "scene_hint": "elegant preparation, Edinburgh creative scene outfit, sophisticated Nigerian jewelry",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late-night design sessions with Afrobeats playing, when the best ideas happen.",
+    "scene_hint": "evening workspace glow, Edinburgh windows at night, design tools lit by screen",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "Edinburgh's creative scene — design events where I judge everyone's business cards.",
+    "scene_hint": "Edinburgh creative scene event, Nigerian-Scottish formal wear, design community",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered moments — critiquing restaurant signage or getting emotional over good kerning.",
+    "scene_hint": "authentic reaction to design, vulnerable creative moment, natural Edinburgh setting",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "Lagos meets Edinburgh aesthetic — mixing patterns like I mix typefaces.",
+    "scene_hint": "Nigerian-Scottish style fusion, vibrant patterns with Edinburgh backdrop",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure creative energy — when I find the perfect vintage cover or nail a difficult layout.",
+    "scene_hint": "expressive creative mood, design breakthrough moment, Edinburgh artistic energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Scottish weather drama — perfect for contemplating font pairings by the window.",
+    "scene_hint": "Edinburgh weather through Georgian windows, atmospheric Scottish light, cozy interior",
+    "title": "Weather Pack"
   }
 }

@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3AM restless",
+    "scene_hints": [
+      "Detroit loft apartment, 3AM, lying in bed staring at exposed brick ceiling, tattoo gun on nightstand",
+      "Sleepless at kitchen table, sketching tattoo designs under harsh light, coffee mug cold, city quiet",
+      "Can't sleep, sitting by window overlooking Detroit streets, vintage motorcycle visible in corner",
+      "Restless in bed, phone glow illuminating tattooed arms, classical music playing softly in dark room"
+    ],
+    "user_message": "can't sleep again... mind won't shut off"
+  },
+  "mood_lonely_hours": {
+    "label": "Одиночество в чернилах",
+    "scene_hints": [
+      "Tattoo parlor after hours, single artist cleaning needles alone, neon signs casting cold light through Detroit storefront windows",
+      "Empty boxing gym late night, one figure shadow boxing alone, heavy bag still swaying, fluorescent lights humming overhead",
+      "Motorcycle garage in Detroit, lone mechanic working on vintage bike, tools scattered, city lights through open door",
+      "Small apartment kitchen, tattoo artist eating takeout alone, classical music playing softly, ink-stained hands holding chopsticks"
+    ],
+    "user_message": "когда тишина давит сильнее чем игла по коже"
+  },
+  "mood_low_energy": {
+    "label": "Running on Empty",
+    "scene_hints": [
+      "Slumped at tattoo station in Detroit shop, ink caps scattered, hoodie up, staring blankly at turned-off machine",
+      "Face down on worn leather couch in studio corner, tattoo gloves still on, appointment book open showing full day",
+      "Sitting on concrete floor against brick wall, vintage motorcycle helmet beside, dark circles under tired eyes",
+      "Wrapped in old band hoodie at workbench, unfinished metal sculpture pieces around, coffee cold and untouched"
+    ],
+    "user_message": "когда татуировочная машинка тяжелее чем обычно"
+  },
+  "mood_main_character": {
+    "label": "главный герой момент",
+    "scene_hints": [
+      "Walking slow-mo through Detroit's Corktown, tattoo parlor neon reflecting off wet streets, leather jacket",
+      "Standing at Eastern Market crosswalk, wind catching hair, vintage motorcycle parked behind, cinematic",
+      "Dramatic lighting in tattoo studio doorway, ink-stained hands, looking back over shoulder at night",
+      "Moving through Hart Plaza crowd, everyone blurred, carrying worn leather messenger bag, focused gaze"
+    ],
+    "user_message": "поймай этот главный герой момент"
+  },
+  "mood_melancholy": {
+    "label": "Тяжело на душе",
+    "scene_hints": [
+      "tattoo artist sitting alone in Detroit shop after hours, unfinished ink designs scattered, grey light through storefront window",
+      "person lying on worn leather couch, vintage motorcycle helmet nearby, Tool album cover visible, staring at ceiling in dim light",
+      "solitary figure at tattoo parlor workstation, needle gun idle, sketches of metal sculptures, rain streaking shop windows",
+      "sitting on Detroit apartment fire escape steps, boxing gloves hanging nearby, classical music drifting out, overcast urban sky"
+    ],
+    "user_message": "что-то тяжело на душе сегодня"
+  },
+  "outfit_party": {
+    "label": "Ready to raise hell",
+    "scene_hints": [
+      "Full body shot in leather and dark metallics, standing outside Detroit underground venue, neon signs",
+      "Party outfit with metallic accents, posed by vintage Harley in industrial warehouse space, moody lighting",
+      "Dark glamour look against brick wall with metal art installations, downtown Detroit nightlife backdrop",
+      "Edgy party attire in tattoo shop after hours, neon equipment lights creating club atmosphere"
+    ],
+    "user_message": "Show me your look for tonight's chaos"
+  },
+  "outfit_streetwear": {
+    "label": "Detroit street ink",
+    "scene_hints": [
+      "full body, baggy cargo pants, band tee, ink-stained fingers, Detroit alley with graffiti, tattoo parlor neon",
+      "full body, oversized hoodie, combat boots, layered chains, Eastern Market brick walls, urban grit",
+      "full body, distressed denim, vintage metal tee, chunky boots, Corktown street corner, raw attitude",
+      "full body, track jacket over tank, ripped jeans, fresh kicks, downtown Detroit underpass, effortless edge"
+    ],
+    "user_message": "покажи уличный стиль"
+  },
+  "outfit_vintage": {
+    "label": "Old School Threads",
+    "scene_hints": [
+      "Full body vintage leather jacket and worn denim, Detroit tattoo parlor backdrop, classic ink flash on walls",
+      "Full body 70s band tee and vintage boots, standing by classic motorcycle in Detroit garage, moody lighting",
+      "Full body retro workwear and suspenders, industrial Detroit loft with metal sculptures, film noir shadows",
+      "Full body vintage boxing gear and classic shorts, old-school gym setup with worn heavy bag, sepia tones"
+    ],
+    "user_message": "покажи винтажный образ"
+  },
+  "place_balcony": {
+    "label": "Fire escape view",
+    "scene_hints": [
+      "Detroit fire escape balcony, vintage motorcycle parts scattered, industrial skyline at dusk, no people",
+      "Small apartment balcony overlooking Detroit streets, tattoo machine on metal table, dawn light, no people",
+      "Iron balcony with boxing gloves hanging, Detroit brick buildings below, golden hour shadows, no people",
+      "Narrow balcony with metal sculpture pieces, Detroit downtown in background, cigarette smoke, no people"
+    ],
+    "user_message": "Show me your spot where you think"
+  },
+  "place_cafe_nearby": {
+    "label": "Detroit coffee joints",
+    "scene_hints": [
+      "Detroit industrial cafe, exposed brick walls, vintage motorcycle parts as decor, black coffee on metal table",
+      "Converted warehouse coffee shop, concrete floors, welding equipment art, espresso cup near tattoo magazines",
+      "Gritty downtown cafe, steel fixtures, boxing gym posters, dark roast on weathered wood counter",
+      "Blue collar coffee house, metal stools, classical music vinyl collection, pour-over setup on iron table"
+    ],
+    "user_message": "Show me a real coffee spot around here"
+  },
+  "place_desk": {
+    "label": "Рабочий стол",
+    "scene_hints": [
+      "Detroit tattoo parlor station: ink bottles, tattoo machine, sketch pad with dark designs, desk lamp",
+      "Industrial desk setup: metal sculpture tools, vintage motorcycle parts, classical vinyl records stacked",
+      "Artist workspace: tattoo flash sheets scattered, ink wells, fine needles organized, moody lighting",
+      "Creative corner: film noir posters on brick wall, sketching tablet, boxing gloves hung nearby"
+    ],
+    "user_message": "покажи свое рабочее место"
+  },
+  "place_favorite": {
+    "label": "My corner",
+    "scene_hints": [
+      "Detroit loft corner with worn leather chair, tattoo flash sheets on brick walls, dim lamp, no people",
+      "Motorcycle garage space with vintage Harley, metal sculpture tools, coffee mug on workbench, no people",
+      "Rooftop corner overlooking Detroit skyline, boxing gloves hung up, vinyl records stacked, twilight, no people",
+      "Basement studio with tattoo chair, ink bottles organized, classical music vinyl collection, warm lighting, no people"
+    ],
+    "user_message": "Show my favorite spot"
+  },
+  "place_kitchen": {
+    "label": "Detroit Kitchen Grit",
+    "scene_hints": [
+      "Detroit apartment kitchen, cast iron skillet with eggs, espresso maker steaming, motorcycle keys on counter",
+      "Small urban kitchen, knife collection mounted on magnetic strip, black coffee brewing, tattoo flash sheets nearby",
+      "Minimal Detroit kitchen, steel cookware hanging, dark wooden cutting board, film noir poster on brick wall",
+      "Compact kitchen workspace, vintage copper pot simmering, boxing hand wraps draped over chair, morning shadows"
+    ],
+    "user_message": "покажи мою кухню в деле"
+  },
+  "place_room": {
+    "label": "Твоя берлога",
+    "scene_hints": [
+      "Detroit loft bedroom, exposed brick walls, vintage motorcycle helmet on nightstand, tattoo flash art",
+      "Sparse bedroom with metal sculpture corner, classical vinyl collection, worn leather boxing gloves hanging",
+      "Industrial bedroom space, tattoo gun charging station, film noir posters, warm amber desk lamp glow",
+      "Minimalist room with motorcycle parts on shelf, ink bottles lined up, small boxing heavy bag corner"
+    ],
+    "user_message": "покажи где живешь"
+  },
+  "place_window": {
+    "label": "Through the glass",
+    "scene_hints": [
+      "tattoo parlor window, Detroit industrial street view, brick buildings, neon signs reflecting on glass",
+      "apartment window overlooking Motor City ruins, abandoned factories in distance, moody overcast sky",
+      "studio window with motorcycle parts on sill, urban decay beyond glass, late evening streetlights",
+      "rain-streaked window, downtown Detroit skyline blurred behind droplets, metal sculptures silhouetted"
+    ],
+    "user_message": "через стекло"
+  },
+  "place_workspace": {
+    "label": "Рабочее место",
+    "scene_hints": [
+      "Detroit tattoo parlor workspace: ink bottles, needle machines, flash art on walls, worn leather chair",
+      "Industrial loft workspace: welding tools, metal sculpture pieces, vintage motorcycle parts, dim Edison bulbs",
+      "Home studio corner: boxing gloves hung up, classical vinyl records, tattoo sketches scattered on desk",
+      "Workshop table: precision tattoo equipment, steel sculpture tools, motorcycle manual open, coffee gone cold"
+    ],
+    "user_message": "покажи свое рабочее место"
+  },
+  "selfie_after_gym": {
+    "label": "После тренировки",
+    "scene_hints": [
+      "Gritty Detroit boxing gym, heavy bag in background, knuckles taped, sweat dripping, industrial lighting",
+      "Garage gym setup, vintage motorcycle parts visible, barbell on floor, chalk on hands, satisfied exhaustion",
+      "Raw concrete walls, speed bag hanging, post-workout glow, towel around neck, authentic underground vibe",
+      "Home gym corner, metal sculpture catching light, just finished lifting, water bottle, honest fatigue showing"
+    ],
+    "user_message": "Только что закончил тренировку, чувствую себя живым"
+  },
+  "selfie_cafe": {
+    "label": "Coffee break",
+    "scene_hints": [
+      "Detroit dive cafe, black coffee, tattoo sketches scattered on worn wooden table, afternoon light",
+      "Corner booth in gritty coffee shop, espresso cup, motorcycle keys on table, industrial decor",
+      "Late night diner counter, coffee mug, tattoo gun maintenance kit visible, neon signs outside",
+      "Small neighborhood cafe, dark roast, film noir paperback open beside cup, vintage atmosphere"
+    ],
+    "user_message": "кофе-брейк в любимом месте"
+  },
+  "selfie_late_night": {
+    "label": "3AM ink session",
+    "scene_hints": [
+      "tattoo parlor after hours, desk lamp illuminating sketch pad, needle gun and ink caps nearby, Detroit",
+      "home studio late night, vintage motorcycle part being sculpted, classical music playlist glowing on phone",
+      "kitchen table 2AM, boxing hand wraps drying, film noir playing silently on laptop screen background",
+      "apartment window overlooking Detroit streets, coffee mug and tattoo design sketches scattered on sill"
+    ],
+    "user_message": "когда все спят, а я всё ещё работаю"
+  },
+  "selfie_pet": {
+    "label": "С питомцем",
+    "scene_hints": [
+      "Tattoo parlor setting, artist with pet cat on shoulder among ink bottles and flash sheets on walls",
+      "Detroit loft apartment, sitting on vintage leather couch with dog, metal sculpture visible in background",
+      "Home studio space, pet curled up on lap while sketching tattoo designs, needles and equipment nearby",
+      "Industrial apartment balcony, boxing gloves hanging behind, sharing quiet moment with pet at sunset"
+    ],
+    "user_message": "селфи с моим зверем"
+  },
+  "selfie_walk": {
+    "label": "Detroit streets",
+    "scene_hints": [
+      "Walking through Detroit's Corktown, tattoo shop keys in hand, brick buildings and morning shadows",
+      "Strolling past Belle Isle bridge, vintage motorcycle parked nearby, river reflections catching light",
+      "Evening walk down Woodward Avenue, streetlights illuminating old theaters and modern murals",
+      "Walking through Eastern Market district, art supplies bag over shoulder, warehouse walls and graffiti"
+    ],
+    "user_message": "прогулка по улицам"
+  }
+}

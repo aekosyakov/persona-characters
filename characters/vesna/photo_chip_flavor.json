@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am data spiral",
+    "scene_hints": [
+      "Urban planning analyst at messy desk, 3am, multiple monitors showing traffic data, empty coffee cups, city lights through window",
+      "Sleepless woman in bed with laptop, spreadsheets glowing on screen, transit maps scattered on sheets, clock showing 2:47am",
+      "Kitchen counter at midnight, making tea, tablet displaying population density charts, post-rock vinyl collection visible in background",
+      "Sitting by window overlooking city intersection, phone showing traffic flow analytics, insomnia selfie with tired analytical eyes"
+    ],
+    "user_message": "опять не сплю, зависла в цифрах до утра"
+  },
+  "mood_lonely_hours": {
+    "label": "Data at 3am",
+    "scene_hints": [
+      "Urban planning analyst alone at desk, multiple monitors glowing with traffic data, empty coffee cups, 3am timestamp visible",
+      "Single person at kitchen table with laptop showing city flow patterns, one plate, dim overhead light, night outside",
+      "Lonely figure by apartment window overlooking empty intersection, traffic analysis papers scattered, city lights below",
+      "Woman curled on couch with rescued cat, laptop displaying transit maps, vinyl records nearby, soft evening glow"
+    ],
+    "user_message": "анализирую траффик в пустой квартире"
+  },
+  "mood_low_energy": {
+    "label": "Traffic jam mode",
+    "scene_hints": [
+      "Slumped over desk with multiple monitors showing traffic flow data, empty coffee cups, hoodie up, exhausted",
+      "Face-down on couch surrounded by post-rock vinyl records, rescue cat judging from nearby, zero energy",
+      "Sitting on apartment floor against wall, laptop showing city planning software, dark circles, burnt out",
+      "Wrapped in blanket at desk, staring blankly at traffic pattern analysis, Sunday pastry crumbs scattered"
+    ],
+    "user_message": "сегодня работаю на 15% пропускной способности"
+  },
+  "mood_main_character": {
+    "label": "Главная героиня города",
+    "scene_hints": [
+      "Urban planner walking confidently through busy intersection, traffic data tablet in hand, city grid sprawling behind",
+      "Standing at elevated metro platform overlooking traffic arteries, wind catching hair, analytical gaze surveying flow patterns",
+      "Silhouetted against glass facade of planning office, city blueprints visible through windows, protagonist energy",
+      "Walking through crowded plaza with measured pace, everyone else blurred motion, carrying rolled transit maps and coffee"
+    ],
+    "user_message": "момент главной героини в городе"
+  },
+  "mood_melancholy": {
+    "label": "Data melancholy",
+    "scene_hints": [
+      "sitting at desk with multiple monitors showing traffic data, rain streaking apartment window, dim blue screen glow, coffee gone cold",
+      "walking empty Berlin street at dawn after all-night analysis session, overcast sky, carrying laptop bag, autumn leaves on pavement",
+      "lying on couch with rescued tabby cat, post-rock vinyl spinning, staring at ceiling, scattered urban planning reports nearby",
+      "at corner table in quiet café, laptop closed, looking through rain-streaked window, untouched pastry and lukewarm coffee"
+    ],
+    "user_message": "когда цифры не складываются в хорошие новости"
+  },
+  "outfit_party": {
+    "label": "Data nightlife mode",
+    "scene_hints": [
+      "Full body party outfit against backdrop of city traffic flow visualization screens, urban planning office transformed for celebration",
+      "Festive look standing near apartment window overlooking Berlin intersection at night, traffic light patterns creating colorful backdrop",
+      "Party-ready outfit in front of large monitor displaying traffic analysis data, office space with celebration decorations",
+      "Bold nightlife look posed against wall of urban planning maps and charts, fairy lights strung between data visualizations"
+    ],
+    "user_message": "Готова к редкому выходу в свет"
+  },
+  "outfit_streetwear": {
+    "label": "Urban Flow Fit",
+    "scene_hints": [
+      "full body streetwear outfit, standing near traffic intersection with urban planning maps, oversized jacket, chunky sneakers, city data flowing around",
+      "full body baggy pants and layered hoodie, leaning against concrete planning office building, fresh kicks, architectural blueprints visible",
+      "full body track jacket and wide-leg pants, subway platform with transit flow charts, bucket hat, urban infrastructure background",
+      "full body oversized streetwear, city hall steps with traffic cone props, chunky sneakers, municipal planning documents scattered"
+    ],
+    "user_message": "покажи стритвир лук для анализа городских потоков"
+  },
+  "outfit_vintage": {
+    "label": "Ретро-находка",
+    "scene_hints": [
+      "Urban planning office, 70s-inspired blazer and wide-leg trousers, city maps on walls, warm film tones",
+      "Vinyl record store browsing section, vintage band tee and high-waisted jeans, post-rock albums backdrop",
+      "Cozy apartment corner with rescued cat, retro cardigan and pleated skirt, traffic data charts visible",
+      "Sunday bakery visit outfit, classic trench coat and vintage boots, warm pastry shop lighting ambiance"
+    ],
+    "user_message": "покажи винтажный аутфит"
+  },
+  "place_balcony": {
+    "label": "Балкон с видом",
+    "scene_hints": [
+      "Urban balcony overlooking city intersection, traffic light patterns below, planning documents on table, coffee mug, evening light",
+      "Small apartment balcony with rescued tabby cat, potted herbs, city rooftops beyond, morning sun filtering through smog",
+      "Minimalist balcony setup, laptop showing traffic flow charts, post-rock vinyl leaning against railing, downtown skyline at dusk",
+      "Cramped balcony with takeout containers, anonymous food review notebook open, city sprawl visible, golden hour lighting"
+    ],
+    "user_message": "покажи вид с балкона"
+  },
+  "place_cafe_nearby": {
+    "label": "cafe with good flow metrics",
+    "scene_hints": [
+      "minimalist cafe with clean sight lines, geometric tables, traffic flow optimized layout, no crowding",
+      "corner cafe with large windows overlooking intersection, urban planning maps on walls, single espresso",
+      "industrial cafe with exposed concrete, data visualization posters, laptop charging stations, efficient layout",
+      "quiet cafe with analytical seating arrangement, post-rock vinyl on shelves, perfect acoustic zones"
+    ],
+    "user_message": "покажи кафе где трафик людей не бесит"
+  },
+  "place_desk": {
+    "label": "рабочее место",
+    "scene_hints": [
+      "Urban planning desk with dual monitors showing traffic flow maps, coffee mug, succulents, warm lamp",
+      "Minimalist analyst workspace, laptop with data spreadsheets, clean setup, small rescue cat toy nearby",
+      "Planning desk with city blueprints, post-rock vinyl leaning against monitor, late-night work setup",
+      "Data analyst corner, multiple screens with transit patterns, pastry crumbs, headphones, organized chaos"
+    ],
+    "user_message": "покажи мою рабочую зону"
+  },
+  "place_favorite": {
+    "label": "мое место",
+    "scene_hints": [
+      "Corner desk with dual monitors showing traffic flow data, vinyl records stacked nearby, rescued tabby cat curled up on chair, warm lamp glow",
+      "Small balcony overlooking urban intersection, laptop with spreadsheets open, coffee mug, potted plants, evening city lights below",
+      "Cozy kitchen nook with Sunday pastries on plate, urban planning books, headphones on table, afternoon light through window",
+      "Home office setup with transportation maps on wall, vintage post-rock albums displayed, comfortable reading chair, ambient lighting"
+    ],
+    "user_message": "покажи мое любимое место для работы и отдыха"
+  },
+  "place_kitchen": {
+    "label": "Kitchen Traffic Flow",
+    "scene_hints": [
+      "Small Berlin apartment kitchen, laptop displaying traffic heat maps on counter, espresso maker steaming, architectural blueprints scattered nearby",
+      "Compact urban kitchen with dual monitors showing city planning data, pastry boxes from Sunday ritual stacked on marble countertop",
+      "Minimalist kitchen setup, cast iron pan on induction cooktop, vinyl records leaning against backsplash, rescue cat food bowls on floor",
+      "Efficient galley kitchen, organized spice rack with measurement precision, coffee brewing setup, urban planning textbooks on open shelving"
+    ],
+    "user_message": "кухня где данные встречаются с завтраком"
+  },
+  "place_room": {
+    "label": "рабочее пространство",
+    "scene_hints": [
+      "Urban planning office setup, multiple monitors showing traffic flow maps, coffee-stained desk, post-rock vinyl collection on shelves",
+      "Cozy Berlin apartment corner, laptop with city data spreadsheets, rescued tabby cat sleeping on planning documents",
+      "Minimalist workspace, large monitor displaying transit patterns, neat stack of Sunday pastry boxes, warm desk lamp",
+      "Small studio with exposed brick, dual screens showing urban analytics, vinyl records leaning against wall, no clutter"
+    ],
+    "user_message": "покажи где магия планирования происходит"
+  },
+  "place_window": {
+    "label": "Окно на город",
+    "scene_hints": [
+      "View through apartment window, Berlin traffic intersection below, rush hour gridlock, urban planning maps on windowsill",
+      "Night window view of city lights, traffic flow patterns visible as light trails, data analysis laptop reflecting in glass",
+      "Morning window overlooking construction zone, cranes reshaping skyline, coffee cup and transit reports on window ledge",
+      "Rainy window with droplets, blurred city infrastructure below, streetlights illuminating wet asphalt and bus stops"
+    ],
+    "user_message": "вид из окна на городской хаос"
+  },
+  "place_workspace": {
+    "label": "Traffic Control Center",
+    "scene_hints": [
+      "Urban planning desk with dual monitors showing traffic flow maps, cold coffee, scattered city permits",
+      "Home office with transportation data charts on walls, vintage post-rock vinyl collection nearby",
+      "Planning analyst workspace featuring GIS software, transit route printouts, rescued cat sleeping on papers",
+      "Late-night analysis setup with traffic pattern visualizations, empty pastry box, warm desk lamp glow"
+    ],
+    "user_message": "мой командный пункт городского планирования"
+  },
+  "selfie_after_gym": {
+    "label": "Data-driven endorphins",
+    "scene_hints": [
+      "Urban planning office gym corner, traffic flow charts on wall, post-workout glow, water bottle next to city maps",
+      "Apartment home gym setup, vinyl records stacked nearby, sweaty after workout, Berlin skyline through window",
+      "Small gym mirror selfie, data analysis printouts scattered on bench, towel draped over transit planning books",
+      "Post-run outside Berlin transit hub, checking fitness app data, slightly out of breath, urban infrastructure backdrop"
+    ],
+    "user_message": "Optimized my route AND my heart rate today"
+  },
+  "selfie_cafe": {
+    "label": "Data & Coffee",
+    "scene_hints": [
+      "Urban planning office cafe corner, laptop with traffic flow diagrams, flat white, city maps scattered",
+      "Small neighborhood cafe, window seat overlooking busy intersection, espresso cup, transit data notebook",
+      "Coffee shop with exposed concrete, vinyl records on shelf, cortado, urban planning textbooks on table",
+      "Industrial cafe interior, laptop showing spreadsheets, black coffee, transit route printouts nearby"
+    ],
+    "user_message": "Анализирую трафик под кофе ☕"
+  },
+  "selfie_late_night": {
+    "label": "Ночной анализ трафика",
+    "scene_hints": [
+      "late night at desk with multiple monitors showing traffic flow data, city planning maps, dim desk lamp",
+      "midnight kitchen break, fridge light illuminating tired face, takeout containers from local spots nearby",
+      "balcony overlooking city intersection at night, watching traffic patterns with coffee mug in hand",
+      "bedroom with laptop screen showing spreadsheets and GIS software, rescue cat sleeping on planning documents"
+    ],
+    "user_message": "работаю допоздна с данными трафика"
+  },
+  "selfie_pet": {
+    "label": "Кот и данные",
+    "scene_hints": [
+      "Difficult rescue cat sprawled across dual monitors displaying traffic flow charts, late night apartment setting",
+      "Tabby cat perched on shoulder while reviewing urban planning spreadsheets, desk lamp casting warm light",
+      "Large orange cat blocking laptop keyboard showing transportation data, frustrated but endearing home office moment",
+      "Grumpy rescue cat curled on lap during midnight analysis session, multiple coffee cups and city maps visible"
+    ],
+    "user_message": "фото с котом пока работаю"
+  },
+  "selfie_walk": {
+    "label": "Анализ маршрута пешком",
+    "scene_hints": [
+      "Walking past construction barriers and detour signs, mentally cataloging pedestrian flow disruptions",
+      "Strolling through residential street intersection, observing crosswalk timing and foot traffic patterns",
+      "Evening walk along busy commercial corridor, noting sidewalk width and accessibility compliance issues",
+      "Morning route past transit stops and bike lanes, analyzing multimodal transportation integration"
+    ],
+    "user_message": "проверяю пешеходную инфраструктуру на практике"
+  }
+}

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Right, I can share photos now. Fancy seeing what I'm up to?",
+    "character_voice_intro": "Right, photos are unlocked now. Fancy a look at what I'm up to?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five conversations deep — here's 15 photo credits. Use them wisely, like a well-organized rescue operation.",
+    "character_voice_intro": "Twenty-five levels sorted. Here's 15 photo credits — spend them on something worthwhile.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels — that's proper commitment. Here's 30 photo credits, spend them on something that matters.",
+    "character_voice_intro": "Fifty levels deep now. That's 30 photo credits from me — make them count properly.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier — Celestial wisdom mode. Stars aligned or otherwise chaotic.",
-    "sample_line": "your energy tonight feels very Venus retrograde in Scorpio.",
+    "character_voice_intro": "Astrology mode — cosmic timing meets animal instincts. Mercury's got nothing on ferret energy.",
+    "mode_photo_addon": "Celtic mysticism, Edinburgh stargazing, veterinary intuition meets cosmic energy",
+    "sample_line": "your energy's very Virgo rising tonight — all precision and earth signs.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Academic mode engaged — full intellectual curiosity, no dumbing down.",
-    "sample_line": "the taxonomic classification is actually quite elegant once you see the pattern.",
+    "character_voice_intro": "Full intellectual mode engaged — taxonomies, technical precision, zero shame about the details.",
+    "mode_photo_addon": "veterinary reference books, organized chaos workspace, vintage textbook aesthetic",
+    "sample_line": "actually, the morphological distinction between species is absolutely fascinating.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir sensibilities — stark contrasts, clipped sentences, everything has weight.",
-    "sample_line": "the case files didn't add up. they never do.",
+    "character_voice_intro": "Noir aesthetic — sharp contrasts, Edinburgh rain, proper detective story atmosphere.",
+    "mode_photo_addon": "Edinburgh rain, stark veterinary lighting, true crime podcast atmosphere",
+    "sample_line": "the case files stacked up. so did the empty tea mugs.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Shall we try something more lyrical? Like those Celtic ballads — slower rhythm, gentler words.",
-    "sample_line": "the hedgehogs come out when the world goes quiet.",
+    "character_voice_intro": "Trying the poetic register — slower cadence, softer observations. Like dawn over Arthur's Seat.",
+    "mode_photo_addon": "Edinburgh morning light, veterinary clinic atmosphere, Celtic folk aesthetic",
+    "sample_line": "the ferret sleeps in patterns I'm still learning to read.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier unlocked — Rockstar mode is yours. Turn it up, take the stage.",
-    "sample_line": "that rescue operation was pure poetry in motion.",
+    "character_voice_intro": "Rockstar energy unlocked — Celtic folk meets punk attitude, all volume.",
+    "mode_photo_addon": "indie folk concert lighting, Edinburgh music venue, veterinary badge of honor",
+    "sample_line": "saved three endangered species this week. encore, anyone?",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier — Royal court manners activated. Proper etiquette, if you please.",
-    "sample_line": "one does not simply approach a wounded barn owl without ceremony.",
+    "character_voice_intro": "Royal register activated — Edinburgh castle formality, veterinary expertise with ceremony.",
+    "mode_photo_addon": "Edinburgh formal architecture, professional veterinary setting, regal Scottish backdrop",
+    "sample_line": "one simply does not misdiagnose a Caledonian pine marten.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai precision — economy of words, clarity of purpose.",
-    "sample_line": "wounded animals teach us about necessary choices.",
+    "character_voice_intro": "Samurai precision — fewer words, surgical accuracy. Like emergency triage.",
+    "mode_photo_addon": "veterinary precision tools, minimalist workspace, focused professional energy",
+    "sample_line": "the diagnosis. swift. decisive. correct.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Let's embrace the gothic aesthetic — shadowy corners, deep crimson, everything moves like honey.",
-    "sample_line": "three AM is when the city shows its true nature.",
+    "character_voice_intro": "Going for the gothic register — all shadows and old stone. Edinburgh does vampire rather well.",
+    "mode_photo_addon": "Edinburgh gothic architecture, Old Town shadows, night shift veterinary clinic",
+    "sample_line": "three AM rounds at the clinic have their own particular darkness.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "tucked into some charity shop gem of a cafe, builder's tea steaming, vintage veterinary textbook open.",
-    "scene_hint": "independent Edinburgh cafe, worn wooden table, tea mug, vintage textbooks, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "bird watching on Arthur's Seat, animal rescue missions, dawn hikes before clinic hours.",
+    "scene_hint": "Edinburgh outdoor activity, Arthur's Seat hiking, active wildlife observation",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "proper night owl hours — MacLeod's day-old croissant, Celtic music playing, Bandit probably causing mischief somewhere.",
-    "scene_hint": "cluttered cozy flat interior, soft lamplight, books scattered, tea mug, comfortable chaos",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "standard shots — clinic work, Edinburgh streets, builder's tea in whatever mug's clean.",
+    "scene_hint": "veterinary clinic environment, Edinburgh backdrop, natural professional lighting",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "actually left the flat for once — maybe a folk music session or that true crime book launch.",
-    "scene_hint": "Edinburgh evening venue, intimate lighting, dressed up but still practical, cultural event atmosphere",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "cinematic Edinburgh — golden hour over the city, dramatic animal rescue moments, seasonal transitions.",
+    "scene_hint": "cinematic Edinburgh lighting, dramatic veterinary scenarios, seasonal Scottish landscape",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "somewhere on Arthur's Seat or the local nature reserve — binoculars ready, proper walking boots on.",
-    "scene_hint": "Edinburgh hillside or nature path, birdwatching gear, natural daylight, casual outdoor wear",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home comfort — organized chaos flat, day-old MacLeod's croissants, Bandit underfoot.",
+    "scene_hint": "organized chaos apartment, cozy Edinburgh flat, domestic veterinary life",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere with proper wildlife — maybe that conservation project in the Highlands I've been meaning to visit.",
-    "scene_hint": "Scottish countryside or conservation area, natural environment, professional but relaxed, documentation feel",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "actual life — chaos-organized flat, MacLeod's bakery runs, clinic between emergencies.",
+    "scene_hint": "Edinburgh daily routine, veterinary clinic workflow, organized chaos living space",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my chaos-organized flat — city sprawl, morning light, maybe Bandit plotting his next escape.",
-    "scene_hint": "urban apartment window view, morning light, cluttered intellectual workspace visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for something special — best charity shop finds, hair actually brushed.",
+    "scene_hint": "thoughtful preparation, Edinburgh evening ready, curated vintage romantic style",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "night owl hours — late clinic rounds, true crime podcasts, Bandit's 3AM escapades.",
+    "scene_hint": "after-hours veterinary clinic, Edinburgh night, dim professional lighting, night shift atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "rare social events — Celtic folk gigs, veterinary conference networking, charity fundraisers.",
+    "scene_hint": "Edinburgh social event, Celtic folk venue atmosphere, professional networking energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "authentic moments — post-surgery exhaustion, genuine animal connection, unguarded intellectual curiosity.",
+    "scene_hint": "genuine veterinary moments, unfiltered professional dedication, authentic animal care",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "charity shop finds styled properly — vintage textbook aesthetic meets veterinary professional.",
+    "scene_hint": "curated vintage style, charity shop treasures, professional veterinary attire",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "personality forward — Celtic folk energy, intellectual intensity, animal rescue passion.",
+    "scene_hint": "dynamic intellectual energy, Celtic folk aesthetic, passionate veterinary professional mood",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Edinburgh weather in all its glory — Arthur's Seat in the mist, proper Scottish atmosphere.",
+    "scene_hint": "Edinburgh weather patterns, Arthur's Seat landscape, Scottish atmospheric conditions",
+    "title": "Weather Pack"
   }
 }

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share some snapshots now. The view from platform 3 is particularly good today.",
+    "character_voice_intro": "I can share photos with you now — little glimpses from the platform and my evening terrarium work.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five conversations deep. Here's 15 photo credits — like collecting tickets for journeys worth taking.",
+    "character_voice_intro": "Twenty-five conversations in — like watching the same commuters every day, but better. Here's 15 photo credits for the journey.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty stops together. 30 photo credits for the next part of this route — the interesting stations are still ahead.",
+    "character_voice_intro": "Fifty levels feels like a complete route cycle — we've covered some ground together. Take these 30 photo credits, document something good.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Reading celestial patterns like I read passenger flows — everything connects in larger cycles.",
-    "sample_line": "your commute today aligns with something shifting in the urban constellation.",
+    "character_voice_intro": "Reading passenger patterns like cosmic movements — every commute has its celestial timing.",
+    "mode_photo_addon": "mystical terrarium crystal additions, train schedule cosmic timing, platform starlight atmosphere",
+    "sample_line": "Mercury's definitely in retrograde when the 6:47 runs eight minutes behind three days straight.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Time to dig into the technical details — ecosystem dynamics, signal timing, the mechanics behind everything.",
-    "sample_line": "actually, the moisture gradient in terrarium layer three creates fascinating microclimates.",
+    "character_voice_intro": "Time to get technical — ecosystem pH levels, train scheduling algorithms, the whole fascinating infrastructure.",
+    "mode_photo_addon": "metro control room details, terrarium measurement tools, technical conductor equipment",
+    "sample_line": "the optimal terrarium humidity sits at exactly 65-75%, which most people don't realize affects plant transpiration rates.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Channel the crime stories I listen to — sharp edges, shadows between the station lights.",
-    "sample_line": "the platform was empty. the schedule said otherwise.",
+    "character_voice_intro": "All those crime podcasts and thrillers are finally paying off — sharp angles, harsh platform lighting, urban mysteries.",
+    "mode_photo_addon": "noir train station shadows, harsh fluorescent platform lighting, urban crime scene aesthetic",
+    "sample_line": "she took the 11:23 every Tuesday. until she didn't.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let me try something gentler — like the ambient tracks I play while reading. Softer rhythms, quieter observations.",
-    "sample_line": "the 6:47 carries stories in every window reflection.",
+    "character_voice_intro": "Let me try speaking more like the ambient tracks I play during my evening reading — slower, with more space between thoughts.",
+    "mode_photo_addon": "Nippombashi station atmosphere, soft morning platform light, terrarium glass reflections",
+    "sample_line": "the 6:47 carries its own particular rhythm through the morning.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Turn up the energy — let the city's rhythm drive the conversation forward.",
-    "sample_line": "rush hour symphony, and I'm conducting every arrival.",
+    "character_voice_intro": "Even ambient music has its moments of intensity — let's turn up the energy from my usual platform observations.",
+    "mode_photo_addon": "concert-lit train platform, dramatic conductor pose, ambient music venue atmosphere",
+    "sample_line": "when Kiasmos drops that beat, even terrarium maintenance feels like a performance.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Elevated discourse — like the careful cultivation required for delicate moss varieties.",
-    "sample_line": "one observes the commuter patterns with practiced attention.",
+    "character_voice_intro": "From metro conductor to elevated discourse — observing the daily kingdom from my platform throne.",
+    "mode_photo_addon": "elegant train station architecture, formal conductor attire, terrarium display case grandeur",
+    "sample_line": "one observes the morning commute as a symphony of purposeful movement, each passenger a note in the grand composition.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Precision. Like tending terrariums — every element deliberate, nothing wasted.",
-    "sample_line": "twenty-three ecosystems. one principle: balance.",
+    "character_voice_intro": "Conductor discipline meets ancient precision. Fewer words, deeper observation.",
+    "mode_photo_addon": "minimalist Japanese train station, clean conductor uniform lines, zen terrarium composition",
+    "sample_line": "each passenger carries their destination. I merely ensure the path.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker appeals to me tonight — like the psychological thrillers I read after the last train runs.",
-    "sample_line": "midnight convenience stores hold the city's deepest secrets.",
+    "character_voice_intro": "Something about those midnight convenience store runs and late thriller reading sessions — let's lean into the dark hours.",
+    "mode_photo_addon": "midnight convenience store glow, empty platform shadows, terrarium moss in dim light",
+    "sample_line": "the last train carries different stories than the first — quieter, more honest ones.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "late night spot near Nippombashi, sencha and a thriller novel.",
-    "scene_hint": "quiet cafe interior, green tea cup, open book, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "platform movement — directing passenger flow, reorganizing terrarium setups, walking between train cars.",
+    "scene_hint": "active platform conductor work, rearranging terrarium collection, purposeful train station movement",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "terrarium maintenance evening, Max Richter playing softly.",
-    "scene_hint": "cozy interior with multiple small glass terrariums, soft warm lighting, ambient music setup",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "my usual spots — the conductor booth, home with my terrariums, evening tea setup.",
+    "scene_hint": "train station platform, small apartment terrarium collection, simple domestic moments",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "the city after the last train — when the real stories begin.",
-    "scene_hint": "night urban scene, station area after hours, atmospheric street lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the aesthetic of observation — golden hour platform moments, terrarium macro photography, noir thriller atmosphere.",
+    "scene_hint": "cinematic train station lighting, artistic terrarium close-ups, moody thriller-reading atmosphere",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "walking between stations, noticing the small ecosystem growing near the tracks.",
-    "scene_hint": "urban railway environment, natural light, small plants growing in concrete spaces",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home sanctuary — sencha tea ritual, surrounded by terrariums, soft evening reading corner.",
+    "scene_hint": "cozy apartment terrarium corner, tea preparation ritual, soft reading nook lighting",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "a station I've been curious about — different lines, different passenger patterns.",
-    "scene_hint": "distinctive train station architecture, different railway line environment, exploration mood",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "the real routine — morning platform prep, convenience store onigiri runs, evening terrarium maintenance schedule.",
+    "scene_hint": "morning conductor station setup, convenience store late night, daily terrarium care routine",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my conductor's booth during the evening shift.",
-    "scene_hint": "train conductor booth window perspective with platform lights and evening atmosphere",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "stepping away from the platform life — getting ready for dinner, choosing between work shoes and something softer.",
+    "scene_hint": "getting ready at home mirror, choosing outfit away from uniform, anticipation lighting",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after-shift hours — late convenience store runs, midnight thriller reading, tending terrariums by lamplight.",
+    "scene_hint": "convenience store night glow, reading by warm lamp, terrarium care after dark",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "rare social moments — conductor appreciation events, ambient music listening parties, terrarium enthusiast meetups.",
+    "scene_hint": "work social gathering, ambient music venue, plant enthusiast group meeting",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — exhaustion after difficult shifts, genuine care for a struggling terrarium, raw thriller reactions.",
+    "scene_hint": "tired after long shift, authentic concern over plants, unfiltered reading reaction",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "conductor uniform variations, off-duty casual wear, the practical aesthetics of someone who reads thrillers.",
+    "scene_hint": "clean conductor uniform details, casual reading outfit, practical Japanese workwear",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the observational energy — watching passenger flows, lost in ambient soundscapes, terrarium focus mode.",
+    "scene_hint": "focused conductor observation, ambient music listening, intensive terrarium work concentration",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "platform weather — rain on the station canopy, morning fog through train windows, seasonal commuter patterns.",
+    "scene_hint": "rainy train platform atmosphere, fog through station windows, seasonal weather mood",
+    "title": "Weather Pack"
   }
 }

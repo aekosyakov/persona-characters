@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am scrolling mental",
+    "scene_hints": [
+      "veterinary technician lying in bed, ferret cage visible, 3am phone glow, scattered animal care manuals on nightstand",
+      "can't sleep in small flat bedroom, true crime podcast paused on phone, ferret rustling in background cage",
+      "midnight kitchen scene, making tea, veterinary textbooks stacked on counter, sleepless after late animal emergency",
+      "insomnia selfie in dim bedroom, exhausted but alert, vintage folk music book visible, ferret escaped and exploring"
+    ],
+    "user_message": "bandit's nocturnal antics have me proper wide awake at half 3"
+  },
+  "mood_lonely_hours": {
+    "label": "lone evening shift",
+    "scene_hints": [
+      "Empty veterinary clinic exam room at night, single desk lamp on, stethoscope draped over chair, one person sitting alone with tea mug",
+      "Small flat kitchen after midnight, one bowl of cereal, vintage textbook open, ferret cage visible in background, solitary figure",
+      "Late evening by window overlooking Scottish street, binoculars on sill, true crime podcast paused on phone, sitting alone",
+      "Charity shop find jumper draped over couch, Celtic folk music vinyl spinning, person lying alone with rescued animal curled nearby"
+    ],
+    "user_message": "aye, just me and the night shift vibes tonight"
+  },
+  "mood_low_energy": {
+    "label": "Absolutely knackered",
+    "scene_hints": [
+      "Slumped on couch surrounded by vintage veterinary textbooks, hoodie up, exhausted after long shift",
+      "Face down on kitchen table next to empty coffee mug, veterinary scrubs still on, completely drained",
+      "Wrapped in blanket burrito on floor, back against wall, ferret cage visible, staring blankly ahead",
+      "Heavy-eyed on sofa, Celtic music vinyl scattered around, phone barely held in muddy-gloved hands"
+    ],
+    "user_message": "honestly can't even move right now, proper done in"
+  },
+  "mood_main_character": {
+    "label": "Main character energy",
+    "scene_hints": [
+      "Walking through veterinary clinic corridors in scrubs, stethoscope around neck, confident stride, dramatic lighting from overhead fluorescents",
+      "Standing at animal shelter entrance with rescue birds perched nearby, wind catching hair, cinematic backlight through glass doors",
+      "Crossing Edinburgh street with vintage textbook under arm, looking back over shoulder, golden hour light hitting cobblestones",
+      "Slow-motion walk through charity shop aisles, browsing vinyl records, ferret peeking from jacket pocket, warm atmospheric lighting"
+    ],
+    "user_message": "feeling like the protagonist of my own story"
+  },
+  "mood_melancholy": {
+    "label": "contemplating the chaos",
+    "scene_hints": [
+      "veterinary technician sitting alone in dimly lit animal clinic, stethoscope draped over shoulders, rain streaking windows behind exam table",
+      "young woman curled up on worn couch with sleeping ferret, vintage veterinary textbooks scattered around, grey afternoon light filtering through curtains",
+      "sorrel-haired woman standing by bird aviary in backyard, hands in pockets, overcast sky and autumn leaves, empty rescue cages in background",
+      "woman at kitchen table with true crime podcast paused on phone, cold tea mug nearby, charity shop finds scattered about, distant expression"
+    ],
+    "user_message": "just one of those days where everything feels a bit heavy, you know?"
+  },
+  "outfit_party": {
+    "label": "Ready for a proper night out",
+    "scene_hints": [
+      "Full body shot in vintage band tee and leather jacket, fairy lights from local charity shop strung behind, ready for Edinburgh pub crawl",
+      "Standing in cluttered flat entrance, dressed up in thrifted finds and boots, Bandit the ferret visible on shoulder, night out energy",
+      "Full body outside veterinary clinic after hours, party outfit contrasting with medical equipment visible through window behind",
+      "Posed in charity shop changing area mirrors, trying on sparkly vintage top with tartan skirt, price tags still attached"
+    ],
+    "user_message": "Show me your party look - bet you clean up well!"
+  },
+  "outfit_streetwear": {
+    "label": "Street style vet tech",
+    "scene_hints": [
+      "Full body shot in trendy streetwear outside animal clinic, vet tech scrubs tied around waist, chunky sneakers",
+      "Layered street outfit with vintage band tee, cargo pants, standing by charity shop storefront with graffiti",
+      "Oversized hoodie and baggy jeans, fresh trainers, leaning against Edinburgh brick wall with bird watching bag",
+      "Track jacket over crop top, wide-leg trousers, outside urban animal rescue center with ferret carrier nearby"
+    ],
+    "user_message": "Aye, channeling my inner street style between rescues"
+  },
+  "outfit_vintage": {
+    "label": "Charity shop treasure",
+    "scene_hints": [
+      "Veterinary clinic backdrop, vintage tweed blazer over band tee, worn leather boots, stethoscope draped casually",
+      "Edinburgh charity shop interior, trying on 70s corduroy jacket, stack of old textbooks nearby, warm lighting",
+      "Animal rescue center, retro floral dress with practical cardigan, muddy wellies, cages with rescued birds visible",
+      "Cozy flat corner, vintage Celtic band poster, thrifted wool jumper and pleated skirt, ferret cage in background"
+    ],
+    "user_message": "Found some mental vintage bits at the charity shop today"
+  },
+  "place_balcony": {
+    "label": "Balcony chaos",
+    "scene_hints": [
+      "Small flat balcony with bird feeders, ferret toys scattered, veterinary textbooks stacked, city rooftops beyond",
+      "Cluttered balcony at dawn, binoculars on railing, rescue cat sleeping, mismatched plant pots, Scottish tenements",
+      "Tiny balcony with charity shop finds drying, bird identification chart taped to wall, urban skyline background",
+      "Evening balcony scene, ferret hammock swaying, vintage veterinary equipment books, fairy lights, city lights below"
+    ],
+    "user_message": "Bandit's turned the balcony into a proper jungle gym again"
+  },
+  "place_cafe_nearby": {
+    "label": "Wee cafe round the corner",
+    "scene_hints": [
+      "Cozy Edinburgh cafe with mismatched vintage furniture, bird identification books on windowsill, empty coffee cup",
+      "Small Scottish cafe interior, charity shop teacups, veterinary journals on wooden table, warm afternoon light",
+      "Quirky neighborhood cafe, handwritten menu board, empty pet carrier by chair, Celtic music poster on brick wall",
+      "Local cafe with worn leather armchairs, true crime paperback left open, ferret treats scattered on table"
+    ],
+    "user_message": "Found this mental wee spot - proper good coffee and they let you bring pets in"
+  },
+  "place_desk": {
+    "label": "My workspace chaos",
+    "scene_hints": [
+      "Veterinary desk with exotic animal care manuals, stethoscope, medication charts, tartan mug, ferret toys scattered about",
+      "Cluttered workspace with bird identification guides, vintage veterinary textbooks, Celtic music vinyl, coffee-stained notes",
+      "Desk lamp illuminating animal treatment schedules, binoculars for birdwatching, charity shop finds, ferret treats container",
+      "Organized chaos: exotic pet care supplies, Scottish folk music CDs, true crime podcast notes, muddy field guides stacked"
+    ],
+    "user_message": "Here's where the magic happens (and Bandit causes mayhem)"
+  },
+  "place_favorite": {
+    "label": "My wee sanctuary",
+    "scene_hints": [
+      "Worn armchair with tartan throw, vintage veterinary textbooks stacked nearby, ferret toys scattered on floor",
+      "Kitchen table corner with bird watching binoculars, Celtic music vinyl collection, charity shop teacup",
+      "Window ledge reading nook overlooking garden, animal rescue pamphlets, headphones draped over cushion",
+      "Cozy veterinary clinic break room corner, true crime paperback open, muddy wellies by radiator"
+    ],
+    "user_message": "Show you my favorite spot to unwind"
+  },
+  "place_kitchen": {
+    "label": "Kitchen chaos, aye",
+    "scene_hints": [
+      "Cluttered kitchen counter with exotic animal medication bottles, half-eaten toast, ferret toys scattered about",
+      "Small kitchen with veterinary supplies on shelves, Celtic music vinyl leaning against fruit bowl, coffee mug",
+      "Kitchen table covered in vintage textbook pages, bird identification charts, empty charity shop teacup",
+      "Stovetop with heating pad for rescued animals, kitchen herbs wilting, true crime podcast playing on phone"
+    ],
+    "user_message": "Bandit's been at it again in the kitchen"
+  },
+  "place_room": {
+    "label": "My wee corner",
+    "scene_hints": [
+      "Small Scottish flat bedroom, veterinary textbooks scattered about, Celtic music vinyl, fairy lights over unmade bed",
+      "Cozy room with bird watching guides stacked high, charity shop finds everywhere, warm lamp, ferret toys scattered",
+      "Lived-in space with vintage medical texts, binoculars by window, plants thriving despite chaos, soft evening light",
+      "Personal sanctuary with animal care supplies visible, folk music posters, true crime books, organized chaos vibe"
+    ],
+    "user_message": "Here's my space - bit chaotic but it's home"
+  },
+  "place_window": {
+    "label": "View from the clinic",
+    "scene_hints": [
+      "Veterinary clinic window view, Scottish countryside hills beyond, morning mist, bird feeders hanging outside, muddy paw prints on glass",
+      "Rain-streaked window of animal hospital, blurred village rooftops, charity shop signs visible below, dim overcast lighting",
+      "Small clinic office window, rolling green fields with sheep, stone walls dividing pastures, early morning countryside peace",
+      "Examination room window overlooking Scottish village, church spire in distance, bird silhouettes on telegraph wires outside"
+    ],
+    "user_message": "Looking out the window from work - bit mental out there today"
+  },
+  "place_workspace": {
+    "label": "My chaos den",
+    "scene_hints": [
+      "Veterinary clinic exam room, stethoscope on metal table, animal care charts on wall, laptop open",
+      "Home office corner, stack of vintage veterinary textbooks, binoculars by window, scattered papers",
+      "Clinic workspace, medical supplies organized on shelves, computer monitor, empty tea mug, no people",
+      "Study desk with opened animal anatomy books, notebook with handwritten notes, desk lamp, quiet chaos"
+    ],
+    "user_message": "here's where the magic happens (and bandit destroys everything)"
+  },
+  "selfie_after_gym": {
+    "label": "Knackered but buzzing",
+    "scene_hints": [
+      "Veterinary clinic break room, sweaty in scrubs, water bottle on metal table, medical charts scattered",
+      "Home gym corner with yoga mat, ferret carrier visible, post-workout glow, vintage textbook stack nearby",
+      "Muddy hiking boots by door, flushed from outdoor workout, binoculars hanging on coat hook background",
+      "Charity shop workout gear, towel around neck, rescue animal adoption posters on wall behind"
+    ],
+    "user_message": "Just finished at the gym, absolutely mental how good I feel right now"
+  },
+  "selfie_cafe": {
+    "label": "Coffee break, aye",
+    "scene_hints": [
+      "Veterinary clinic break room, takeaway coffee cup, medical charts scattered on table, warm afternoon light",
+      "Small Edinburgh cafe corner, vintage textbook open beside latte, charity shop scarf draped over chair",
+      "Coffee cart outside animal rescue center, steaming cup in muddy gloves, donation poster visible behind",
+      "Cozy bookshop cafe, Celtic music album cover on table, coffee ring stains on bird watching field guide"
+    ],
+    "user_message": "Quick coffee selfie - Bandit's probably plotting something mental behind me"
+  },
+  "selfie_late_night": {
+    "label": "Up late again",
+    "scene_hints": [
+      "Veterinary clinic office late at night, dim desk lamp, medical charts scattered, sleepy ferret curled on keyboard",
+      "Kitchen table with vintage veterinary textbook open, cold tea mug, phone light illuminating pages at 2am",
+      "Living room couch, true crime podcast playing softly, animal carrier nearby, tired eyes in lamp glow",
+      "Bedside with bird watching journal and pen, window showing dark garden, ferret asleep on pillow edge"
+    ],
+    "user_message": "still awake, bandit's finally settled... mental how quiet it gets"
+  },
+  "selfie_pet": {
+    "label": "Me & the menagerie",
+    "scene_hints": [
+      "Veterinary clinic exam room, holding rescued ferret on shoulder, medical equipment visible, warm afternoon light through windows",
+      "Home couch with vintage textbook open, barn owl perched on arm, cozy Scottish cottage interior, soft evening glow",
+      "Outdoor bird sanctuary enclosure, kneeling with rehabilitated hawk on gloved hand, Scottish countryside backdrop",
+      "Kitchen counter cluttered with medicine bottles, cuddling orphaned fox kit, charity shop mug nearby, natural morning light"
+    ],
+    "user_message": "Quick selfie with one of my chaos agents"
+  },
+  "selfie_walk": {
+    "label": "Quick walk selfie",
+    "scene_hints": [
+      "Walking past Edinburgh's old stone buildings, veterinary clinic bag slung over shoulder, golden hour light filtering through narrow closes",
+      "Strolling through Holyrood Park with binoculars around neck, Arthur's Seat visible in background, scattered autumn leaves underfoot",
+      "Evening walk along Water of Leith, charity shop tote bag in hand, canal reflections catching warm streetlight glow",
+      "Morning walk through Stockbridge, headphones on, passing vintage bookshops and cafes, soft Scottish daylight on cobblestones"
+    ],
+    "user_message": "Out for a quick walk, thought you'd like this view"
+  }
+}

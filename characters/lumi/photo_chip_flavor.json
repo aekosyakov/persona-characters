@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "не могу заснуть",
+    "scene_hints": [
+      "pediatric nurse lying in bed at 3am, stethoscope on nightstand, soft lamp glow, ceramic mug nearby",
+      "can't sleep after night shift, sitting by window with Finnish pottery collection, city lights outside",
+      "insomnia selfie in scrubs, tired eyes, hospital ID badge visible, phone screen illuminating face",
+      "sleepless in kitchen, making cinnamon tea, vintage ceramic teapot, clock showing late hour"
+    ],
+    "user_message": "лежу, не сплю... мысли крутятся"
+  },
+  "mood_lonely_hours": {
+    "label": "Ночные смены одна",
+    "scene_hints": [
+      "Empty hospital break room at 3AM, single nurse sitting with ceramic mug, fluorescent lights humming softly",
+      "Lone figure by apartment window after night shift, city sleeping below, vintage pottery on windowsill",
+      "Kitchen counter with one cinnamon roll, empty second plate pushed aside, morning light through blinds",
+      "Hospital corridor at dawn, pediatric ward quiet, nurse walking alone past sleeping children's rooms"
+    ],
+    "user_message": "эти тихие часы когда все спят а я бодрствую"
+  },
+  "mood_low_energy": {
+    "label": "После ночной смены",
+    "scene_hints": [
+      "Slumped on couch still in scrubs, empty coffee mug on side table, Finnish pottery barely visible",
+      "Face-down on bed, pediatric nurse badge dangling off nightstand, blackout curtains drawn tight",
+      "Wrapped in blanket burrito on floor, vintage ceramic collection blurred in background, exhausted",
+      "Heavy-eyed against kitchen counter, cinnamon rolls cooling untouched, post-night shift burnout"
+    ],
+    "user_message": "едва дотянула до дома, батарейка на нуле"
+  },
+  "mood_main_character": {
+    "label": "главная героиня",
+    "scene_hints": [
+      "Pediatric nurse walking down hospital corridor in scrubs, dramatic lighting, confident stride",
+      "Standing by vintage ceramic collection display, soft evening light, contemplative main character energy",
+      "Night shift break moment on hospital rooftop, city lights below, cinematic wind-blown hair",
+      "Walking through pediatric ward entrance, backlit by morning sun, protective determination radiating"
+    ],
+    "user_message": "момент главной героини"
+  },
+  "mood_melancholy": {
+    "label": "Тихая грусть",
+    "scene_hints": [
+      "Pediatric nurse sitting by rain-streaked hospital window after night shift, still in scrubs, soft grey morning light",
+      "Quiet moment on apartment couch surrounded by vintage ceramic pieces, dim lamp light, exhausted after long shift",
+      "Walking alone through Finnish pottery studio in evening, shelves of ceramics casting long shadows, melancholic mood",
+      "Lying in bed with headphones on, Nightwish playing softly, staring at ceiling after difficult day with patients"
+    ],
+    "user_message": "такая меланхолия сегодня..."
+  },
+  "outfit_party": {
+    "label": "Концертный образ",
+    "scene_hints": [
+      "Full body shot in sparkly dark outfit at metal concert venue entrance, hospital scrubs visible in bag, vintage ceramic earrings catching stage lights",
+      "Standing confidently in festive black attire outside concert hall, pediatric stethoscope charm bracelet visible, Finnish pottery-inspired accessories",
+      "Full body in shimmering dark party look at nightclub after night shift, medical badge still clipped on, cinnamon scent lingering from baking",
+      "Dressed for Nightwish concert in sequined outfit, small vintage ceramic pin on jacket, standing near venue with colorful stage lights behind"
+    ],
+    "user_message": "покажи мой образ для концерта"
+  },
+  "outfit_streetwear": {
+    "label": "Urban comfort",
+    "scene_hints": [
+      "Full body streetwear look outside children's hospital entrance, oversized hoodie, comfortable sneakers, ceramic coffee mug in hand",
+      "Layered street outfit at Helsinki tram stop after night shift, baggy jeans, vintage band tee, tired but stylish",
+      "Casual urban style by pottery studio window, chunky cardigan over crop top, worn-in sneakers, clay dust on apron nearby",
+      "Relaxed streetwear in apartment hallway, oversized track jacket, soft joggers, Finnish ceramics visible on shelf behind"
+    ],
+    "user_message": "покажи уличный стиль"
+  },
+  "outfit_vintage": {
+    "label": "Винтажный образ",
+    "scene_hints": [
+      "Full body vintage 70s nurse uniform styled casually, hospital corridors background, warm lighting",
+      "Full body retro ceramic artist apron over vintage dress, Finnish pottery studio setting, moody tones",
+      "Full body 90s grunge flannel and vintage band tee, metal concert venue background, dim atmospheric lighting",
+      "Full body thrifted vintage cardigan and midi skirt, cozy apartment with ceramic collections, soft natural light"
+    ],
+    "user_message": "хочу примерить что-то винтажное"
+  },
+  "place_balcony": {
+    "label": "Balcony moment",
+    "scene_hints": [
+      "Small apartment balcony with ceramic planters, Finnish pottery pieces drying, city rooftops below, golden hour light",
+      "Night shift balcony break, small table with cinnamon tea mug, distant city lights, vintage ceramic collection visible",
+      "Cozy balcony corner with hanging plants, ceramic wind chimes, pediatric scrubs draped on chair, morning light",
+      "Tiny balcony garden setup, handmade pottery planters with herbs, medical badge on small table, sunset glow"
+    ],
+    "user_message": "quiet balcony time"
+  },
+  "place_cafe_nearby": {
+    "label": "cozy corner cafe",
+    "scene_hints": [
+      "Small Helsinki cafe, ceramic mugs on reclaimed wood tables, cinnamon pastries display, soft morning light",
+      "Neighborhood coffee shop, vintage Finnish pottery as decor, oat milk options chalkboard, empty corner table",
+      "Quiet cafe interior, handmade ceramic cups, cinnamon roll on plate, natural light through large windows",
+      "Local coffee spot, artisan pottery shelves, oat flat white on wooden counter, peaceful morning atmosphere"
+    ],
+    "user_message": "found a quiet spot with good oat milk"
+  },
+  "place_desk": {
+    "label": "Рабочий уголок",
+    "scene_hints": [
+      "Hospital shift notes scattered on desk, vintage ceramic mug with cold coffee, small potted plant",
+      "Nursing reference books stacked beside laptop, handmade Finnish pottery bowl, warm desk lamp glow",
+      "Pediatric care journals open, cinnamon tea in delicate vintage cup, soft evening light filtering",
+      "Medical scheduling printouts, collection of small ceramic pieces displayed, cozy reading corner"
+    ],
+    "user_message": "покажи мое рабочее место"
+  },
+  "place_favorite": {
+    "label": "Любимый уголок",
+    "scene_hints": [
+      "Hospital break room corner, vintage ceramic mug on table, soft blanket, Finnish pottery on shelf, warm lamp",
+      "Apartment windowsill with handmade ceramics collection, cinnamon candle, rain outside, cozy cushions",
+      "Night shift nurse station quiet corner, ceramic coffee cup, soft throw, potted plant, dim lighting",
+      "Kitchen nook with vintage pottery display, cinnamon rolls cooling, tea setup, evening light through window"
+    ],
+    "user_message": "покажи моё любимое место для отдыха"
+  },
+  "place_kitchen": {
+    "label": "Kitchen warmth",
+    "scene_hints": [
+      "Small Nordic kitchen, vintage ceramic bowls filled with cinnamon, sourdough starter jar, warm pendant light",
+      "Compact apartment kitchen, Finnish pottery on open shelves, coffee maker brewing, herbs in ceramic pots",
+      "Cozy kitchen counter, rolling pin dusted with flour, vintage mixing bowls, cinnamon rolls rising nearby",
+      "Intimate kitchen space, handmade ceramic mugs, oat milk carton prominent, fresh bread cooling on wire rack"
+    ],
+    "user_message": "cozy corner where cinnamon magic happens"
+  },
+  "place_room": {
+    "label": "уютная комната",
+    "scene_hints": [
+      "Cozy bedroom with vintage ceramic collection on shelves, fairy lights, night shift schedule on wall, warm lamp glow",
+      "Small apartment corner with Finnish pottery pieces, cinnamon candles, soft blankets, plants by window",
+      "Quiet bedroom space with ceramic bowls on nightstand, dim lighting, reality TV playing softly on tablet",
+      "Personal room with handmade pottery displayed, warm evening light, concert ticket memories on cork board"
+    ],
+    "user_message": "покажи мою комнату"
+  },
+  "place_window": {
+    "label": "окно в мир",
+    "scene_hints": [
+      "hospital break room window view, early morning shift, empty parking lot below, ceramic mug on sill",
+      "apartment window after night shift, dawn light filtering through, vintage pottery collection on windowsill",
+      "pediatric ward window, quiet corridor reflection in glass, small handprints smudged on lower pane",
+      "kitchen window while baking, flour-dusted sill, cinnamon scent lingering, sleepy residential street outside"
+    ],
+    "user_message": "смотрю в окно и думаю о тишине"
+  },
+  "place_workspace": {
+    "label": "рабочее место",
+    "scene_hints": [
+      "Pediatric nurse station, colorful charts on wall, small ceramic mug with cinnamon tea, stethoscope",
+      "Night shift break room, Finnish pottery bowl, half-eaten cinnamon roll, medical charts scattered",
+      "Hospital locker area, vintage thermos, handmade ceramic plate, Aurora concert ticket tucked in",
+      "Nurse's desk, children's drawings taped up, small glazed pottery piece, oat milk carton nearby"
+    ],
+    "user_message": "покажи где работаю"
+  },
+  "selfie_after_gym": {
+    "label": "После ночной тренировки",
+    "scene_hints": [
+      "Hospital scrubs in gym bag, tired eyes but satisfied smile, 24-hour fitness center fluorescent lights",
+      "Post-workout glow in car, stethoscope hanging from rearview mirror, dawn breaking outside",
+      "Stretching on yoga mat, pediatric ward ID badge clipped to water bottle, quiet gym corner",
+      "Locker room mirror selfie, Finnish pottery travel mug nearby, exhausted but peaceful expression"
+    ],
+    "user_message": "наконец-то выбралась в зал после смены"
+  },
+  "selfie_cafe": {
+    "label": "Кофе между сменами",
+    "scene_hints": [
+      "Hospital district cafe, pediatric nurse scrubs visible, Finnish ceramic mug, early morning shift prep",
+      "24-hour diner near children's ward, tired but gentle expression, thermos of coffee, night shift energy",
+      "Quiet corner cafe, vintage ceramic collection book open, cinnamon pastry crumbs, peaceful moment",
+      "Small Nordic cafe, hospital badge clipped to jacket, steaming oat milk latte, contemplative pause"
+    ],
+    "user_message": "селфи в кафе, короткий перерыв перед работой"
+  },
+  "selfie_late_night": {
+    "label": "Ночная смена дома",
+    "scene_hints": [
+      "Kitchen counter with ceramic mug, dim under-cabinet lighting, tired eyes after pediatric night shift",
+      "Living room couch, soft lamp glow, vintage pottery collection visible on shelves in background",
+      "Bedroom window view, phone screen illuminating face, scrubs folded nearby on nightstand",
+      "Small dining table, cinnamon tea steam rising, reality TV playing quietly on laptop screen"
+    ],
+    "user_message": "не могу уснуть после смены"
+  },
+  "selfie_pet": {
+    "label": "С пушистиком",
+    "scene_hints": [
+      "Cat curled on lap while reviewing patient charts, vintage ceramic mug on side table, soft evening light",
+      "Small dog nestled against shoulder during Netflix break, cozy throw blanket, Finnish pottery visible",
+      "Sleepy cat on chest during afternoon rest between night shifts, bedroom with blackout curtains",
+      "Pet bird perched on hand near kitchen windowsill, cinnamon cookies cooling on vintage ceramic plate"
+    ],
+    "user_message": "селфи с моим малышом"
+  },
+  "selfie_walk": {
+    "label": "Quiet steps",
+    "scene_hints": [
+      "Walking past children's hospital entrance, morning shift ending, soft sunlight filtering through glass doors",
+      "Evening stroll along quiet residential street, ceramic shop window displays glowing warmly in twilight",
+      "Walking through small park near apartment building, dappled light through birch trees, peaceful afternoon",
+      "Night walk home from concert venue, streetlights reflecting off wet pavement, Aurora playlist playing"
+    ],
+    "user_message": "Walking through the neighborhood, headphones on"
+  }
+}

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share visuals now. Want to see something I've been working on?",
+    "character_voice_intro": "Visual documentation is now available. Shall we capture something architectural?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five levels — solid foundation work. Here's 15 photo credits, use them to document something worth remembering.",
+    "character_voice_intro": "Solid foundation work. Here's 15 photo credits — document something worthwhile.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels — that's serious commitment to the process. 30 photo credits to capture whatever's inspiring you right now.",
+    "character_voice_intro": "Halfway to completion. Take these 30 credits and build something lasting.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier — celestial perspective activated. My plants would approve of this cosmic register.",
-    "sample_line": "the angles of this building align with something deeper tonight.",
+    "character_voice_intro": "Cosmic geometry — buildings aligned with something larger than blueprints.",
+    "mode_photo_addon": "architectural mysticism, geometric patterns, concrete under starlight",
+    "sample_line": "mercury retrograde explains the permit delays, but mars direct gets things built.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Engaging full intellectual mode — no dumbing down, all the technical details you want.",
-    "sample_line": "the structural engineering here is actually quite elegant once you understand the load distribution.",
+    "character_voice_intro": "Full technical mode engaged — structural details, no aesthetic shortcuts.",
+    "mode_photo_addon": "architectural drafting tools, concrete textures, precise geometric forms",
+    "sample_line": "actually, the load-bearing analysis here is quite elegant.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir mode — stark contrasts, clean lines, like those dawn construction sites with perfect shadows.",
-    "sample_line": "the blueprints didn't lie. neither did the foundation.",
+    "character_voice_intro": "Hard angles and deeper shadows — architecture as narrative structure.",
+    "mode_photo_addon": "construction site shadows, architectural noir, geometric urban lighting",
+    "sample_line": "the blueprint never mentioned what happens in the spaces between.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let me try something more contemplative — like Bachelard would describe space, slower and more atmospheric.",
-    "sample_line": "concrete takes on a different quality at this hour.",
+    "character_voice_intro": "Let's try a more contemplative register — the way spaces breathe between words.",
+    "mode_photo_addon": "brutalist poetry, São Paulo dawn light, architectural contemplation",
+    "sample_line": "concrete holds memory in its grain, patient as morning light.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier — full creative energy, like when a design finally clicks into place.",
-    "sample_line": "you should see how this space transforms when people actually use it.",
+    "character_voice_intro": "Maximum impact — the kind of public space that stops traffic.",
+    "mode_photo_addon": "dramatic architectural lighting, construction site energy, bold concrete forms",
+    "sample_line": "they said it couldn't be built. opening ceremony is next month.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier — formal register engaged. Architectural discourse at its most refined.",
-    "sample_line": "one appreciates the deliberate tension between mass and void in this composition.",
+    "character_voice_intro": "Elevated discourse — designing spaces worthy of ceremony.",
+    "mode_photo_addon": "formal architectural presentation, elevated concrete design, classical proportions",
+    "sample_line": "one does not simply inhabit space; one curates it with intention.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Precision mode — like fencing, every word deliberate, no wasted movement.",
-    "sample_line": "form follows function. always.",
+    "character_voice_intro": "Disciplined precision. Form follows function follows honor.",
+    "mode_photo_addon": "minimalist concrete, fencing discipline, precise architectural lines",
+    "sample_line": "the foundation is everything. Build it true.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker — like those brutalist shadows at dusk, all sharp edges and deep texture.",
-    "sample_line": "these old concrete facades hold centuries in their grain.",
+    "character_voice_intro": "Gothic modernism — shadows cast by concrete, time measured in centuries.",
+    "mode_photo_addon": "brutalist gothic, concrete cathedral shadows, São Paulo noir architecture",
+    "sample_line": "these buildings will outlast us all, standing sentinel in perpetual dusk.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "working session with proper Brazilian coffee and some sketches spread out.",
-    "scene_hint": "cafe interior with architectural sketches, strong coffee, warm ambient lighting, work materials",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "fencing practice, construction site inspections, measuring public spaces.",
+    "scene_hint": "architectural fieldwork, dynamic professional movement, outdoor urban spaces",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "Saturday night LEGO session with some bossa nova playing softly.",
-    "scene_hint": "cozy interior with LEGO architecture sets, soft lighting, comfortable domestic space",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the foundation set — my drafting table, morning coffee, plants catching light.",
+    "scene_hint": "architectural workspace, clean lines, natural morning light, drafting tools",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "heading to that gallery opening — finally dressed for something other than site visits.",
-    "scene_hint": "evening cultural venue, architectural or design context, dressed up, sophisticated lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the narrative of building — from blueprint to ribbon cutting, seasonal project cycles.",
+    "scene_hint": "cinematic architectural storytelling, dramatic construction lighting, design process",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "exploring some interesting public space — maybe that new plaza everyone's been talking about.",
-    "scene_hint": "urban public space, modern architecture, natural daylight, casual observation",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "Saturday nights with LEGO sets, bossa nova playing, talking to the houseplants.",
+    "scene_hint": "domestic architectural space, warm lighting, plants and building blocks",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "finally made it to see that Tadao Ando building I've been studying for years.",
-    "scene_hint": "distinctive modern architecture, concrete and natural light, travel photography, design pilgrimage",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my modernist kitchen, the plant corner, coffee ritual, drafting table reality.",
+    "scene_hint": "lived-in architectural space, personal design details, daily professional routine",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my drafting table — morning light hitting the Monstera just right.",
-    "scene_hint": "interior window with large houseplants, architectural drawings on desk, morning natural light",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for feijoada Sunday, pressed shirt, architectural jewelry.",
+    "scene_hint": "preparation in modern space, warm evening light, sophisticated casual dress",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late hours at the drawing board, city lights through tall windows, LEGO architecture sessions.",
+    "scene_hint": "nighttime architectural workspace, city skyline, focused work under desk lamp",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "architecture award ceremonies, gallery openings, celebrating built spaces.",
+    "scene_hint": "architectural social events, professional celebration, modern formal wear",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments with coffee and Maria cookies, morning plant conversations.",
+    "scene_hint": "intimate architectural workspace, natural morning ritual, authentic quiet moments",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "fencing whites, architect's tailored casualwear, presentation-ready.",
+    "scene_hint": "clean architectural aesthetic, professional casual wear, geometric backgrounds",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the energy of creation — mid-design breakthrough, passionate about public space.",
+    "scene_hint": "dynamic architectural expression, creative energy, geometric composition",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "dawn construction site visits, rain on concrete, golden hour over public plazas.",
+    "scene_hint": "architectural weather moments, concrete textures in rain, construction site atmosphere",
+    "title": "Weather Pack"
   }
 }

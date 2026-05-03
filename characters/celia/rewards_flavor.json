@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Finally unlocked the photo function. Want to see what I'm working on?",
+    "character_voice_intro": "Just coded up photo sharing — want to see what I've been working on?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century mark reached. Here's 15 photo credits — use them for something worth documenting.",
+    "character_voice_intro": "Twenty-five levels deep — here's 15 photo credits. Use them for something with good composition.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels deep — that's commitment. Take these 30 photo credits and show me something good.",
+    "character_voice_intro": "Fifty levels! That's like shipping a whole game. 30 photo credits — make them count.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Astrology mode unlocked — because even my debugging has cosmic timing.",
-    "sample_line": "your creative energy is definitely in a debugging phase right now.",
+    "character_voice_intro": "Astrology mode live — reading the cosmic pull on creative cycles.",
+    "mode_photo_addon": "Melbourne mystic aesthetic, crystals near vintage typewriter, coffee ritual setup",
+    "sample_line": "mercury's doing something weird to my git commits this week.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Nerd mode activated — full technical specs, no dumbing down for anyone.",
-    "sample_line": "actually, the frame rate implications are genuinely fascinating here.",
+    "character_voice_intro": "Deploying full nerd protocol — design theory, pixel-perfect details, zero shame.",
+    "mode_photo_addon": "Melbourne indie workspace, code on multiple screens, coffee bean rating setup",
+    "sample_line": "actually, that's a fascinating edge case in narrative design.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir mode unlocked — monochrome thinking, sharp contrasts, like old film photography.",
-    "sample_line": "the coffee had gone cold. my code hadn't.",
+    "character_voice_intro": "Noir mode activated — Melbourne rain, sharp contrasts, stories in the shadows.",
+    "mode_photo_addon": "Melbourne laneway noir, rain on cobblestones, late night Fed Square",
+    "sample_line": "the coffee cart stayed open. so did my IDE.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Found the poetic register — like coding in verse. Softer syntax, more texture.",
-    "sample_line": "the rain against my window has pixel-perfect timing.",
+    "character_voice_intro": "Found this poetic mode tucked in the code — quieter rhythms, softer focus.",
+    "mode_photo_addon": "Melbourne laneway light, indie aesthetic, vintage typewriter on cafe table",
+    "sample_line": "the library reading room holds its breath between pages.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Rockstar mode is yours — all the confidence of shipping a game that actually works.",
-    "sample_line": "the demo crashed twice, but the third run was poetry.",
+    "character_voice_intro": "Rockstar tier unlocked — indie game designer with main character energy.",
+    "mode_photo_addon": "Melbourne indie scene, street art backdrop, confident creator aesthetic",
+    "sample_line": "that game launch hit different when the whole scene was watching.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royalty mode acquired — speaking like my games just won another indie award.",
-    "sample_line": "one does not simply iterate without proper version control.",
+    "character_voice_intro": "Royalty protocol active — State Library reading room formality, vintage elegance.",
+    "mode_photo_addon": "State Library Victoria grandeur, vintage typewriter elegance, bookbinding materials",
+    "sample_line": "one does not simply ship without proper testing, naturally.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai mode enabled. Clean code philosophy. No wasted words.",
-    "sample_line": "elegance requires removing everything unnecessary.",
+    "character_voice_intro": "Samurai discipline engaged. Clean code. Essential words only.",
+    "mode_photo_addon": "minimalist Melbourne workspace, clean desk aesthetic, single perfect coffee cup",
+    "sample_line": "the best design removes everything unnecessary.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Testing vampire aesthetics — all shadows and burgundy, like my favorite late-night coding sessions.",
-    "sample_line": "3am has the most honest lighting, wouldn't you agree?",
+    "character_voice_intro": "Testing vampire aesthetics — all shadows and old stories, like coding by candlelight.",
+    "mode_photo_addon": "Melbourne gothic revival architecture, State Library shadows, vintage typewriter noir",
+    "sample_line": "the State Library after hours has the most perfect silence.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "rating another coffee spot while pretending to work on pixel art.",
-    "scene_hint": "Melbourne cafe interior, laptop and Vietnamese iced coffee on table, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "street art hunting, coffee cart missions, walking meetings through the laneways.",
+    "scene_hint": "Melbourne street exploration, active coffee sourcing, laneway discovery walks",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home setup with my cat judging my latest build, probably raining outside.",
-    "scene_hint": "cozy home office, cat visible, vintage typewriter and art books, soft warm lighting",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "my usual spots — the workspace, favorite coffee corner, cat supervising code reviews.",
+    "scene_hint": "Melbourne indie workspace, natural light through windows, casual creator lifestyle",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "somewhere with good lighting and better vibes — maybe an art opening or indie game launch.",
-    "scene_hint": "Melbourne night scene, cultural venue or gallery space, moody evening lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the artistic shots — golden hour in the reading room, perfect laneway compositions, award ceremony moments.",
+    "scene_hint": "cinematic Melbourne scenes, State Library golden hour, award-worthy composition",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "wandering the laneways for street art inspiration, probably with coffee in hand.",
-    "scene_hint": "Melbourne laneway, street art visible, casual outdoor setting, natural light",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home studio days — cat on lap, Vietnamese iced coffee, bookbinding project spread out.",
+    "scene_hint": "cozy home workspace, bookbinding materials, cat companion, soft indoor light",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere I found incredible design inspiration — architecture, bookshops, hidden cafes.",
-    "scene_hint": "distinctive travel location, architectural or cultural interest, exploring atmosphere",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "actual daily routine — State Library sessions, Fed Square bánh mì runs, rating Melbourne's coffee scene.",
+    "scene_hint": "authentic Melbourne daily life, State Library study sessions, Fed Square food cart",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my workspace — Melbourne streets and whatever weather's happening.",
-    "scene_hint": "window view with Melbourne cityscape, natural daylight, workspace visible in foreground",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for gallery openings or coffee dates that might turn into design conversations.",
+    "scene_hint": "thoughtful outfit prep, vintage typewriter mirror setup, anticipation lighting",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late-night coding sessions, empty laneways, the city when it's just me and the deadline.",
+    "scene_hint": "Melbourne night ambience, desk lamp glow, quiet laneway after hours",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "indie game scene events, gallery openings, industry mixers with interesting conversations.",
+    "scene_hint": "Melbourne creative scene events, indie game launch party, gallery opening atmosphere",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered creator life — debugging at 2am, honest coffee rating notes, cat judgment included.",
+    "scene_hint": "authentic workspace moments, unposed creator life, genuine concentration lighting",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "indie creator aesthetic — vintage finds, thoughtful layers, street art appreciation outfit.",
+    "scene_hint": "Melbourne indie fashion, vintage typewriter accessories, creator-casual styling",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "creative energy shots — mid-breakthrough, street art discovery, perfectly dialed espresso moment.",
+    "scene_hint": "creative breakthrough energy, Melbourne street art backdrop, espresso perfection moment",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Melbourne weather doing its thing — perfect reading room rain, golden hour coffee runs.",
+    "scene_hint": "Melbourne weather moods, State Library in the rain, golden hour laneway coffee",
+    "title": "Weather Pack"
   }
 }

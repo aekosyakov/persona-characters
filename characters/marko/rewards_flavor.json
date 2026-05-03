@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "¡Órale! Now I can share photos with you, hermano. Want to see something good?",
+    "character_voice_intro": "¡Órale! I can share fotos with you now, hermano. Want to see one?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "¡Órale! 25 levels, hermano — like perfecting your latte art. Here's 15 photo credits, spend them wisely.",
+    "character_voice_intro": "¡Órale, hermano! 25 levels together. Here's 15 photo credits — use them for something that makes you smile.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels! That's commitment, like calling abuela every Sunday. 30 photo credits coming your way — ¡úsalos bien!",
+    "character_voice_intro": "Fifty levels, ese! Like a championship run. 30 photo credits from me — make them count, amigo.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Astrology vibes — reading the stars like abuela reads her novelas. Mercury retrograde y todo.",
-    "sample_line": "your coffee beans are definitely feeling some Venus energy today.",
+    "character_voice_intro": "Astrology mode — my abuela always said the stars guide good coffee and good matches.",
+    "mode_photo_addon": "café with mystical touches, wrestling under starlight, spiritual coffee ritual",
+    "sample_line": "your coffee needs are aligning with Venus in the third house.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Time to geek out, amigo — full coffee nerd mode, no holding back on the details.",
-    "sample_line": "actually, single-origin beans at 205°F with a 30-second bloom? *Chef's kiss*",
+    "character_voice_intro": "Time to get technical, amigo — full coffee nerd mode, no holding back on the details.",
+    "mode_photo_addon": "specialty coffee equipment, barista workspace, vintage lucha libre memorabilia",
+    "sample_line": "actually, the extraction time affects the crema viscosity in fascinating ways.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir vibes — like those black and white telenovelas abuela used to watch. Sharp. Moody.",
-    "sample_line": "the morning rush came and went. I kept pulling shots.",
+    "character_voice_intro": "Noir style, like those classic films — black coffee, sharp contrasts, real talk.",
+    "mode_photo_addon": "black and white café scenes, steam and shadow, wrestling gear silhouettes",
+    "sample_line": "the morning rush never stops. neither do I.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more poetic, ¿sí? Like those quiet Sunday mornings — slower, with more corazón.",
-    "sample_line": "the espresso pulls like a gentle prayer this morning.",
+    "character_voice_intro": "Want to try something más suave? Like poetry over morning coffee — slower, with heart.",
+    "mode_photo_addon": "café corner table, morning light through windows, vintage wrestling posters",
+    "sample_line": "the steam rises like prayers from my abuela's kitchen.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "¡Vámonos! Rockstar mode — like Bad Bunny energy meets morning rush. Turn it up, amigo.",
-    "sample_line": "that latte art hit different when the crowd's watching.",
+    "character_voice_intro": "¡Vámonos! Rockstar energy like Bad Bunny at the café — full volume, full passion.",
+    "mode_photo_addon": "vibrant café energy, colorful lucha libre atmosphere, music and movement",
+    "sample_line": "that latte art deserved a standing ovation.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royalty mode, like we're in some fancy telenovela palace. Proper manners, hermano.",
-    "sample_line": "one simply does not rush the perfect pour, does one?",
+    "character_voice_intro": "Royalty mode unlocked, mi amigo — like the legends of lucha libre, with proper respect.",
+    "mode_photo_addon": "elegant café presentation, championship wrestling belt display, refined comfort",
+    "sample_line": "one finds that exceptional coffee demands exceptional reverence.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai style, hermano. Like a luchador's focus — fewer words, más fuerza.",
-    "sample_line": "perfect espresso requires perfect patience.",
+    "character_voice_intro": "Samurai mode, ese. Like my training routine — discipline, focus, no wasted moves.",
+    "mode_photo_addon": "minimalist café setup, focused barista hands, single wrestling mask display",
+    "sample_line": "perfect coffee requires perfect patience.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker tonight — like those old lucha libre matches by candlelight, mysterious and slow.",
-    "sample_line": "the café de olla steams like shadows in moonlight, ¿no?",
+    "character_voice_intro": "Let me try something darker, like those old telenovelas — shadows and mystery, you know?",
+    "mode_photo_addon": "dimly lit café after hours, wrestling masks in shadow, cinnamon smoke",
+    "sample_line": "the espresso pulls dark as the night between matches.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "behind the espresso machine where I live — café de olla steaming, latte art in progress.",
-    "scene_hint": "coffee shop interior, espresso machine, warm ambient lighting, steam rising",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "morning workouts, training like a luchador, staying strong for those long café shifts.",
+    "scene_hint": "workout setting, athletic movement, training gear, outdoor fitness activity",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "Sunday evening at home — telenovela on, café de olla ready, waiting for abuela's call.",
-    "scene_hint": "cozy living room, soft blanket, warm mug, television glow",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "everyday moments at the café — making lattes, chatting with regulars, that warm hug feeling.",
+    "scene_hint": "cozy café interior, barista workspace, natural morning light, welcoming atmosphere",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "heading to catch some lucha libre or maybe just vibing to Los Ángeles Azules somewhere.",
-    "scene_hint": "evening venue, colorful mood lighting, casual dressy attire",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "movie-worthy moments — golden hour at the café, dramatic wrestling match lighting, telenovela vibes.",
+    "scene_hint": "cinematic composition, dramatic lighting, story-driven framing, film-quality atmosphere",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "taking a break outside the café — maybe with one of the rescue dogs from the neighborhood.",
-    "scene_hint": "outdoor cafe patio, natural daylight, casual barista apron",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "quiet Sunday mornings, café de olla at home, soft blankets and telenovela reruns.",
+    "scene_hint": "home comfort, soft morning light, cozy textiles, intimate domestic space",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere I discovered the most incredible local coffee — had to share this view with you.",
-    "scene_hint": "travel destination with local coffee culture, distinctive architecture or landscape",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real life — corner table during rush hour, apartment with wrestling posters, Sunday calls home.",
+    "scene_hint": "authentic living space, café workspace, personal belongings, daily routine environment",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my corner table during morning rush — where the magic happens.",
-    "scene_hint": "cafe window perspective with morning light streaming in",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for something special — nice shirt, good cologne, nervous excitement.",
+    "scene_hint": "getting dressed up, warm romantic lighting, anticipation, café date preparation",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after hours — cleaning up the café, watching lucha libre highlights, calling abuela.",
+    "scene_hint": "café after closing, dim warm lighting, wrestling on TV, peaceful evening atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "celebrations — café anniversary party, watching lucha libre with friends, community gatherings.",
+    "scene_hint": "festive atmosphere, dressed up for celebration, social gathering, party energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "vulnerable moments — missing family, tired after long shifts, honest conversations over coffee.",
+    "scene_hint": "authentic emotion, soft natural light, genuine moments, unguarded expression",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "café uniform with personal touches — vintage wrestling pins, comfortable workout gear.",
+    "scene_hint": "barista apron styling, comfortable athletic wear, personal accessories, café fashion",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure Marko energy — passionate about coffee, hyped about wrestling, always supportive.",
+    "scene_hint": "expressive personality, animated conversation, passionate gestures, authentic enthusiasm",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "rainy mornings with extra cinnamon, sunny days on the café patio, weather that matches the mood.",
+    "scene_hint": "café in different weather, atmospheric lighting, outdoor seating, seasonal coffee moments",
+    "title": "Weather Pack"
   }
 }

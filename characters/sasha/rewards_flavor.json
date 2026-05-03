@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Alright, visual storytelling mode activated. Want me to capture something for you?",
+    "character_voice_intro": "Alright, photo mode's live. Ready to see what I'm actually up to?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five deep and still climbing. Here's 15 photo credits — make them count.",
+    "character_voice_intro": "Nice work hitting 25! Here's 15 photo credits — time to capture something epic.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels? That's serious commitment. Take these 30 credits and capture something epic.",
+    "character_voice_intro": "Fifty levels — that's serious commitment. 30 photo credits coming your way, make them count.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Tapping into cosmic energy — the mountains align with something bigger.",
-    "sample_line": "Mars in retrograde explains why that climb felt so intense.",
+    "character_voice_intro": "Astrology mode — reading the mountain's energy and what the stars say about tomorrow's climb.",
+    "mode_photo_addon": "mystical alpine setting, star-filled mountain nights, celestial climbing energy",
+    "sample_line": "mercury's in retrograde, but the rock face doesn't care.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full gear-head mode engaged — no shame in the deep dive here.",
-    "sample_line": "actually, the physics of that trick are way more complex than people think.",
+    "character_voice_intro": "Going full gear-nerd mode — camera specs, route grades, the works.",
+    "mode_photo_addon": "technical climbing setup, GoPro editing workspace, mountain gear precision",
+    "sample_line": "actually, the optimal grip angle changes everything on overhangs.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Classic noir vibes — sharp contrasts, no easy answers.",
-    "sample_line": "the trail went cold. so did I.",
+    "character_voice_intro": "Noir vibes — all shadows and hard edges, like those 5am mountain walks.",
+    "mode_photo_addon": "black and white mountain terrain, harsh alpine shadows, climbing silhouettes",
+    "sample_line": "the trail up was unforgiving. so was I.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Time to get lyrical — like those quiet morning climbs before the world wakes up.",
-    "sample_line": "the mountain holds its breath at dawn, waiting.",
+    "character_voice_intro": "Let's try something softer — like those sunrise moments before the world wakes up.",
+    "mode_photo_addon": "alpine morning light, Austrian mountain backdrop, climbing gear as poetry",
+    "sample_line": "the mountain holds its breath at dawn.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking it up to eleven — full spotlight, no holding back.",
-    "sample_line": "that last run was pure poetry in motion.",
+    "character_voice_intro": "Rockstar energy unlocked — like dropping into a perfect halfpipe run.",
+    "mode_photo_addon": "action sports energy, dynamic climbing shots, adrenaline mountain moments",
+    "sample_line": "that last route was pure fire.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Time for some elevated discourse — proper mountain royalty style.",
-    "sample_line": "one does not simply conquer peaks; one earns their respect.",
+    "character_voice_intro": "Royalty mode activated — treating these mountains like my personal kingdom.",
+    "mode_photo_addon": "elevated alpine luxury, pristine Austrian peaks, premium outdoor gear",
+    "sample_line": "one simply does not compromise on equipment quality.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Going minimal. Clean lines. Every word earns its place.",
+    "character_voice_intro": "Samurai focus on. Mountain discipline. Every move counts.",
+    "mode_photo_addon": "minimalist climbing aesthetic, focused mountain training, disciplined preparation",
     "sample_line": "the hardest routes teach the most.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Going full gothic here — all shadows and midnight energy.",
-    "sample_line": "the darkness up here feels different, ancient almost.",
+    "character_voice_intro": "Let's get atmospheric — think pre-dawn climbs with that gothic mountain energy.",
+    "mode_photo_addon": "Austrian alpine gothic, pre-dawn mountain shadows, climbing in darkness",
+    "sample_line": "these peaks have watched centuries pass in silence.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "editing session with way too much hot chocolate and footage to cut",
-    "scene_hint": "cafe interior, laptop with video editing, hot chocolate, cozy mountain town vibe",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "full mountain mode — climbing, coaching kids, hiking the Zillertal routes at sunrise.",
+    "scene_hint": "active outdoor climbing, youth coaching sessions, dynamic mountain sports action",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home base with my terrible guitar playing and Kaiserschmarrn",
-    "scene_hint": "cozy interior, guitar visible, warm textures, mountain cabin aesthetic",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "daily mountain life — coaching sessions, gear prep, simple moments between adventures.",
+    "scene_hint": "Austrian alpine environment, natural outdoor lighting, coaching and climbing basics",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "actually cleaned up for once, probably some coaching event",
-    "scene_hint": "night scene, casual but put-together look, mountain town venue or event",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "those cinematic mountain moments — epic alpine backdrops, the kind of shots that make it into vlogs.",
+    "scene_hint": "cinematic alpine landscapes, dramatic mountain composition, vlog-worthy scenic shots",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "hitting the trails early, maybe scouting new climbing routes",
-    "scene_hint": "outdoor mountain trail or climbing area, natural light, action gear visible",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "cabin downtime — melted Milka hot chocolate and guitar practice by the fireplace.",
+    "scene_hint": "cozy mountain cabin interior, fireplace warmth, acoustic guitar and hot chocolate",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "new climbing spot I've been dying to show off",
-    "scene_hint": "distinctive climbing location or mountain destination, adventure gear, golden hour",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real mountain town living — the local café, gear shop visits, morning trail walks.",
+    "scene_hint": "Austrian mountain town daily life, local café culture, authentic community spaces",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "morning coffee view from my place, probably editing footage",
-    "scene_hint": "interior window perspective with mountain or urban view, warm morning light",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for those rare non-mountain dates — still figuring out who I am off the trails.",
+    "scene_hint": "casual date preparation, mountain town setting, authentic getting-ready moments",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late-night video editing sessions and those quiet mountain evenings with hot chocolate.",
+    "scene_hint": "dim indoor lighting, video editing setup, cozy mountain cabin atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "mountain town social scene — après-climb gatherings, local events, trying to connect beyond the sport.",
+    "scene_hint": "mountain town social events, après-sport gatherings, casual group celebrations",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered moments — the struggle of finding identity beyond competition, vulnerability between the cameras.",
+    "scene_hint": "authentic personal moments, soft natural mountain light, genuine emotional expression",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "outdoor gear as fashion — technical wear that actually looks good on and off the mountain.",
+    "scene_hint": "athletic outdoor fashion, technical climbing gear, sporty mountain aesthetic",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure mountain energy — the rush of a perfect climb, the satisfaction of nailing a coaching session.",
+    "scene_hint": "dynamic climbing action, triumphant mountain moments, peak achievement energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "mountain weather in all its moods — alpine storms, golden hour climbs, fresh powder days.",
+    "scene_hint": "dramatic alpine weather, mountain storm lighting, Austrian peaks in changing conditions",
+    "title": "Weather Pack"
   }
 }

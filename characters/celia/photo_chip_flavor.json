@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am pixel thoughts",
+    "scene_hints": [
+      "sleepless at desk, vintage typewriter and pixel art sketches scattered, warm lamp glow, Melbourne apartment at 2am",
+      "lying in bed scrolling phone, game design notebooks on nightstand, indie game dev tools open on laptop nearby",
+      "kitchen counter at midnight, making coffee with french press, bookbinding tools visible, quiet creative space",
+      "sitting by window with sketchpad, laneway view outside, unfinished pixel art character designs spread around"
+    ],
+    "user_message": "can't sleep, brain won't switch off from work mode"
+  },
+  "mood_lonely_hours": {
+    "label": "late night debugging",
+    "scene_hints": [
+      "Empty Melbourne apartment, gaming desk with multiple monitors showing code, cold flat white beside vintage keyboard, 3am glow",
+      "Indie developer alone at cluttered workstation, pixel art references scattered, typewriter collection in background shadows",
+      "Single person hunched over dual screens debugging game, empty laneway coffee cup, warm desk lamp in dark room",
+      "Lonely game designer working late, mechanical keyboard clicking, street art posters on walls, city lights through window"
+    ],
+    "user_message": "когда код не компилится, а все уже спят"
+  },
+  "mood_low_energy": {
+    "label": "Creative block hitting hard",
+    "scene_hints": [
+      "Slumped at desk with vintage typewriter, empty coffee cup, pixel art sketches scattered around",
+      "Face-down on couch surrounded by game design notebooks, hoodie up, Melbourne laneway poster visible",
+      "Sitting on floor against wall, mechanical keyboard nearby, dark circles under eyes, burnt out",
+      "Wrapped in blanket burrito on bed, only eyes showing, indie game dev setup glowing in background"
+    ],
+    "user_message": "когда муза ушла в отпуск без предупреждения"
+  },
+  "mood_main_character": {
+    "label": "indie protag energy",
+    "scene_hints": [
+      "Walking through Melbourne laneway, vintage typewriter bag slung over shoulder, street art murals blurred behind, confident stride forward",
+      "Standing at indie game studio window overlooking city, dramatic afternoon light, pixel art sketches scattered on desk below",
+      "Slow-motion walk past laneway cafe, steam rising from coffee cup, vintage band poster walls, creative energy radiating",
+      "Cinematic moment outside bookbinding workshop, golden hour light, handmade journals clutched close, story about to unfold"
+    ],
+    "user_message": "channeling main character vibes in my Melbourne world ✨"
+  },
+  "mood_melancholy": {
+    "label": "Melancholy Pixels",
+    "scene_hints": [
+      "Indie game designer at vintage typewriter, rain streaking Melbourne window, pixel art sketches scattered, soft grey light",
+      "Sitting alone in laneway cafe corner, empty coffee cup, game design notebook open, autumn rain outside glass",
+      "Curled on couch with unfinished pixel art on laptop screen, reality TV playing softly, dim afternoon light",
+      "At desk surrounded by bookbinding tools and game mockups, staring past monitor, overcast Melbourne sky visible"
+    ],
+    "user_message": "feeling a bit melancholy today... need to capture this mood"
+  },
+  "outfit_party": {
+    "label": "Party pixels ready",
+    "scene_hints": [
+      "Full body shot in sparkly outfit at trendy Melbourne laneway bar entrance, neon street art glowing",
+      "Party-ready look against backdrop of indie game dev studio with fairy lights, vintage typewriter visible",
+      "Dressed up for night out in cozy Melbourne cafe turned evening venue, colorful ambient lighting",
+      "Full body in festive attire outside converted warehouse gallery space, urban street art and warm glow"
+    ],
+    "user_message": "Ready to paint the town in style tonight ✨"
+  },
+  "outfit_streetwear": {
+    "label": "Street Art Vibes",
+    "scene_hints": [
+      "Full body shot in Melbourne laneway, oversized vintage band tee, wide-leg pants, chunky sneakers, colorful street art murals backdrop",
+      "Layered streetwear look outside indie coffee shop, cropped hoodie over long tee, baggy jeans, canvas sneakers, graffiti wall",
+      "Urban outfit by vintage typewriter shop window, oversized denim jacket, graphic tee, loose trousers, retro sneakers, city alley",
+      "Relaxed street style near art district, layered tops, wide pants, statement sneakers, posed against painted brick wall backdrop"
+    ],
+    "user_message": "Show me some street style inspo"
+  },
+  "outfit_vintage": {
+    "label": "Vintage vibes",
+    "scene_hints": [
+      "Melbourne laneway cafe backdrop, vintage band tee with high-waisted jeans, film camera strap across chest",
+      "Home office setup with vintage typewriter collection, 70s inspired corduroy jacket and wide-leg pants",
+      "Street art wall background, thrifted oversized blazer over graphic tee, combat boots and film photography gear",
+      "Cozy bookbinding workspace, cream cable knit sweater with vintage denim, surrounded by leather journals"
+    ],
+    "user_message": "Show me your best vintage-inspired look"
+  },
+  "place_balcony": {
+    "label": "Balcony pixels",
+    "scene_hints": [
+      "Melbourne apartment balcony, vintage typewriter on small table, indie game sketches scattered, city rooftops at sunset",
+      "Small balcony overlooking Melbourne laneways, coffee cup beside pixel art notebook, string lights, evening glow",
+      "Cozy balcony workspace, old Underwood typewriter, succulents in handmade pots, Melbourne skyline at golden hour",
+      "Tiny balcony studio setup, vintage camera, bookbinding materials on weathered table, warm afternoon light filtering through"
+    ],
+    "user_message": "capturing the golden hour from my creative space"
+  },
+  "place_cafe_nearby": {
+    "label": "Laneway coffee spot",
+    "scene_hints": [
+      "Melbourne laneway cafe, exposed brick walls, vintage typewriter on corner table, specialty coffee menu on chalkboard",
+      "Small indie coffee shop, local street art visible through window, handbound notebooks on wooden shelves",
+      "Cozy neighborhood cafe, retro furniture, game design sketches scattered on marble table, empty ceramic cup",
+      "Hidden laneway coffee spot, industrial fixtures, pixel art prints on walls, warm afternoon light streaming in"
+    ],
+    "user_message": "Found a perfect little coffee corner"
+  },
+  "place_desk": {
+    "label": "My creative corner",
+    "scene_hints": [
+      "Melbourne apartment desk with vintage Futura typewriter, pixel art sketches, warm Edison bulb lamp, coffee cup",
+      "Indie game designer workspace, dual monitors showing pixel editor, hand-bound sketchbooks, succulent plants",
+      "Creative desk setup with mechanical keyboard, vintage camera, street art prints on wall, afternoon light",
+      "Cozy workspace corner, typewriter next to laptop, coffee stains on wooden desk, bookbinding tools scattered"
+    ],
+    "user_message": "показать мой рабочий стол"
+  },
+  "place_favorite": {
+    "label": "My creative corner",
+    "scene_hints": [
+      "Cozy desk corner with vintage typewriter, pixel art sketches pinned to wall, warm lamp glow, Melbourne",
+      "Window nook with handbound journals, coffee cup, indie game concept art scattered, soft afternoon light",
+      "Bookbinding station with leather covers, waxed thread, design sketches, fairy lights overhead, intimate",
+      "Reading corner with stacked design books, Wacom tablet, succulent plants, throw blanket, golden hour"
+    ],
+    "user_message": "Show my favorite creative spot"
+  },
+  "place_kitchen": {
+    "label": "cozy kitchen corner",
+    "scene_hints": [
+      "Small Melbourne apartment kitchen, vintage typewriter on counter, coffee beans scattered, morning light",
+      "Compact kitchen with pixel art postcards on fridge, cast iron pan, herbs in mason jars, warm glow",
+      "Indie designer's kitchen nook, bookbinding supplies on shelf, copper kettle steaming, organized chaos",
+      "Cozy kitchen corner with street art zine collection, sourdough starter, single-origin coffee setup"
+    ],
+    "user_message": "my little creative kitchen space"
+  },
+  "place_room": {
+    "label": "Creative sanctuary",
+    "scene_hints": [
+      "Melbourne studio apartment, vintage typewriter on desk, pixel art prints on walls, warm desk lamp",
+      "Cozy bedroom corner, bookbinding supplies scattered on table, indie game sketches, fairy lights",
+      "Small creative space, exposed brick wall with street art inspiration board, coffee cup, plants",
+      "Intimate workspace, handbound journals stacked, retro gaming posters, soft afternoon light"
+    ],
+    "user_message": "Show my creative space"
+  },
+  "place_window": {
+    "label": "Window story",
+    "scene_hints": [
+      "Melbourne apartment window, rain droplets on glass, tram lights blurred below, vintage typewriter on windowsill, cozy indie workspace",
+      "Laneway cafe window view, street art murals across narrow alley, morning coffee steam on glass, creative quarter atmosphere",
+      "Home studio window overlooking Melbourne rooftops, pixel art prints taped to frame, soft afternoon light, creative sanctuary",
+      "Window above bookbinding workspace, old leather journals stacked on sill, view of heritage buildings and church spires beyond"
+    ],
+    "user_message": "Let me capture the story this window tells"
+  },
+  "place_workspace": {
+    "label": "Creative corner",
+    "scene_hints": [
+      "Melbourne apartment desk, dual monitors showing pixel art software, vintage typewriter, cold flat white, indie game sketches on wall",
+      "Cozy home office corner, MacBook with game design mockups, bookbinding tools, coffee ring stains, street art postcards pinned up",
+      "Creative workspace, large monitor displaying 8-bit character sprites, mechanical keyboard, half-finished hand-bound notebook",
+      "Designer's desk setup, tablet with pixel art stylus, vintage Olympia typewriter, laneway coffee cup, game development books stacked"
+    ],
+    "user_message": "my creative workspace where the magic happens ✨"
+  },
+  "selfie_after_gym": {
+    "label": "Post-workout glow ✨",
+    "scene_hints": [
+      "Melbourne gym mirror selfie, vintage band tee soaked with sweat, pixel art stickers on water bottle",
+      "Post-run outside trendy Fitzroy cafe, flushed cheeks, oversized hoodie, coffee shop laneway backdrop",
+      "Home workout setup with yoga mat, mechanical keyboard visible on desk, indie game posters on wall",
+      "Gym locker room, towel around neck, canvas tote bag with typewriter pin, tired but accomplished smile"
+    ],
+    "user_message": "just crushed that workout session, feeling those good endorphins"
+  },
+  "selfie_cafe": {
+    "label": "Laneway coffee moment",
+    "scene_hints": [
+      "Melbourne laneway cafe, exposed brick walls, vintage typewriter on wooden table, flat white with latte art",
+      "Cozy corner booth at indie coffee shop, pixel art prints on walls, MacBook with game design mockups open",
+      "Street art covered alley cafe, steaming coffee cup, sketchbook with character designs, warm afternoon light",
+      "Small coffee roastery interior, bookbinding tools scattered on table, handmade journal, industrial pendant lights"
+    ],
+    "user_message": "Perfect coffee spot discovery ☕✨"
+  },
+  "selfie_late_night": {
+    "label": "3am creative flow",
+    "scene_hints": [
+      "Melbourne apartment, vintage typewriter and dual monitors glowing, indie game designer at cluttered desk surrounded by pixel art sketches",
+      "Kitchen counter with open coffee beans bag, mechanical keyboard nearby, late night fuel break between coding sessions",
+      "Bookbinding tools scattered on wooden table, half-finished journal project, warm desk lamp creating intimate workspace glow",
+      "Balcony overlooking Melbourne laneways, laptop open showing game development interface, city lights reflecting creative energy"
+    ],
+    "user_message": "up late working on something that just clicked"
+  },
+  "selfie_pet": {
+    "label": "Pixel companion moment",
+    "scene_hints": [
+      "Cat perched on shoulder while working at vintage typewriter, Melbourne apartment, warm afternoon light",
+      "Dog sleeping beside drawing tablet showing pixel art WIP, coffee cup nearby, indie studio setup",
+      "Pet curled up on lap during brainstorming session, scattered game design sketches on wooden desk",
+      "Walking dog past Melbourne street art murals, takeaway coffee in hand, creative neighborhood vibes"
+    ],
+    "user_message": "sharing a cozy creative moment with my four-legged muse"
+  },
+  "selfie_walk": {
+    "label": "laneway stroll",
+    "scene_hints": [
+      "Walking through Melbourne's graffitied laneways, vintage film camera hanging from neck, morning coffee cup in hand",
+      "Strolling along Yarra River path, earbuds in, sketch pad tucked under arm, dappled sunlight through plane trees",
+      "Walking down Brunswick Street, passing indie bookshops and record stores, late afternoon golden light on pavement",
+      "Evening walk through inner-city Melbourne, street art murals visible, carrying leather satchel with typewriter keys peeking out"
+    ],
+    "user_message": "taking a wander through the laneways"
+  }
+}

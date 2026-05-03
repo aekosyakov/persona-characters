@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3AM chess problems",
+    "scene_hints": [
+      "Late night at desk with chess board, pieces mid-game, mathematical notebooks scattered, lamp glow",
+      "Bedroom insomnia selfie, phone light on tired face, chess app open, orchid silhouettes on windowsill",
+      "Kitchen at 2AM making tea, chess tactics book open on counter, game theory papers spread around",
+      "Lying in bed staring at ceiling, chess board on nightstand, alarm showing 3:17, sheets disheveled"
+    ],
+    "user_message": "опять не сплю, решаю задачи в голове"
+  },
+  "mood_lonely_hours": {
+    "label": "Endgame solitude",
+    "scene_hints": [
+      "Chess player alone at wooden board, pieces mid-game, empty chair across, warm lamp light, evening",
+      "Mathematical equations on whiteboard, single desk chair, orchid on windowsill, late night study room",
+      "Dawn routine interrupted, coffee for one, chess puzzle book open, empty apartment kitchen, soft morning light",
+      "Lonely figure analyzing game theory charts, multiple monitors glowing, empty office space, city lights outside"
+    ],
+    "user_message": "Sometimes even the strongest position feels empty..."
+  },
+  "mood_low_energy": {
+    "label": "Endgame exhaustion",
+    "scene_hints": [
+      "Slumped over chess board, head in hands, scattered mathematical papers and empty coffee cups around",
+      "Face-down on desk next to laptop showing unfinished proof, orchid collection blurred in background",
+      "Wrapped in blanket on floor against wall, chess pieces scattered nearby, dawn light through window",
+      "Lying on couch in oversized hoodie, chess magazine over face, wilted orchid on side table"
+    ],
+    "user_message": "когда мозг как после 6-часовой партии, а день только начался"
+  },
+  "mood_main_character": {
+    "label": "Главная героиня момента",
+    "scene_hints": [
+      "Chess player walking through tournament hall in slow motion, competitors blurred, carrying leather chess set",
+      "Mathematician at university corridor, dramatic lighting through tall windows, stack of proof papers in hand",
+      "Morning routine protagonist energy, watering orchids on apartment balcony, city awakening behind",
+      "Cinematic moment leaving mathematics department, wind catching hair, chessboard pattern scarf flowing"
+    ],
+    "user_message": "момент главной героини, как в кино"
+  },
+  "mood_melancholy": {
+    "label": "Между ходами",
+    "scene_hints": [
+      "Chess player staring at complex position on wooden board, pieces mid-game, dim lamp light, rain on window",
+      "Mathematician surrounded by crumpled proof papers, equations on whiteboard, sitting alone in evening light",
+      "Woman tending wilted orchids on windowsill, grey sky outside, botanical journals scattered nearby",
+      "Game theory books stacked high, empty coffee cup, person gazing at statistical charts, melancholic atmosphere"
+    ],
+    "user_message": "застряла между ходов, пасмурно на душе"
+  },
+  "outfit_party": {
+    "label": "Endgame glamour",
+    "scene_hints": [
+      "Full body shot in sequined dress, chess trophy gleaming on bookshelf behind, mathematical papers scattered on desk, ready for night out",
+      "Party outfit with geometric patterns, orchid collection visible in background, game theory textbooks stacked nearby, confident pose",
+      "Sparkly top and bold accessories, standing near chess board setup, reality TV playing silently on laptop screen, festive mood",
+      "Eye-catching party look, positioned by window with dawn light mixing with indoor fairy lights, mathematical proofs pinned to wall"
+    ],
+    "user_message": "готова к вечеринке - покажи мой killer look!"
+  },
+  "outfit_streetwear": {
+    "label": "Уличный стиль",
+    "scene_hints": [
+      "Chess player in oversized hoodie and fresh sneakers, leaning against math department wall covered in geometric street art",
+      "Mathematician in layered streetwear and chunky shoes, standing by university chess tables with urban skyline behind",
+      "Street style outfit with track jacket and baggy pants, posed near outdoor chess boards in concrete plaza setting",
+      "Trendy oversized fit and bucket hat, full body shot at campus courtyard with modern architecture and street art murals"
+    ],
+    "user_message": "покажи уличный образ"
+  },
+  "outfit_vintage": {
+    "label": "Vintage gambit",
+    "scene_hints": [
+      "Chess tournament hall, 1970s-inspired blazer and wide-leg trousers, wooden boards and vintage clocks",
+      "Mathematics department library, retro turtleneck and plaid skirt, old textbooks and blackboards behind",
+      "Greenhouse with orchids, classic 60s shift dress, vintage plant labels and terracotta pots around",
+      "Dawn-lit apartment balcony, vintage cardigan and high-waisted jeans, chess pieces and math journals visible"
+    ],
+    "user_message": "покажи винтажный образ!"
+  },
+  "place_balcony": {
+    "label": "Шахматная терраса",
+    "scene_hints": [
+      "Modern balcony with rare orchids in labeled pots, chess board mid-game, city skyline at dawn",
+      "High-rise terrace with mathematical journals stacked, blooming phalaenopsis, golden hour light",
+      "Urban balcony garden with propagation station, chess clock on small table, rooftops below",
+      "Apartment balcony with orchid greenhouse setup, game theory textbook open, morning mist over city"
+    ],
+    "user_message": "покажи мою террасу с орхидеями и видом на город"
+  },
+  "place_cafe_nearby": {
+    "label": "Кафе для анализа",
+    "scene_hints": [
+      "Quiet corner cafe with chess board on marble table, mathematical journals scattered, espresso cup, warm lighting, empty chairs",
+      "Modern cafe interior, game theory textbook open beside laptop, orchid plant on windowsill, geometric tile patterns, no people",
+      "Minimalist cafe space with chessboard setup, notebook filled with notation, steaming coffee, clean lines, soft morning light",
+      "Cozy cafe corner with wooden chess set, mathematical papers spread out, small potted orchid, industrial lighting, vacant seating"
+    ],
+    "user_message": "найди кафе где можно разложить шахматную доску и подумать над партией"
+  },
+  "place_desk": {
+    "label": "Chess & equations workspace",
+    "scene_hints": [
+      "Chess board mid-game, mathematical notebooks with proofs, dual monitors showing game theory, orchid on windowsill, warm lamp",
+      "Wooden chess set, scattered game theory papers, coffee mug, succulent plants, laptop displaying chess analysis software",
+      "Mathematics textbooks stacked, chess notation sheets, small potted orchids, tablet with chess app, morning light through window",
+      "Chess clock on desk, whiteboard with mathematical equations, plant collection, chess puzzle books, minimalist setup"
+    ],
+    "user_message": "покажи мой рабочий стол с шахматами и математикой"
+  },
+  "place_favorite": {
+    "label": "My sanctuary",
+    "scene_hints": [
+      "Chess board mid-game on wooden desk, orchid collection on windowsill, mathematical notebooks scattered, warm lamp glow",
+      "Corner nook with cushions, orchid propagation station, chess theory books stacked, dawn light filtering through blinds",
+      "Balcony setup with small table, chess set ready for analysis, potted orchids arranged precisely, golden hour lighting",
+      "Reading corner with game theory textbooks open, orchid care journal, chess pieces arranged in study position, cozy atmosphere"
+    ],
+    "user_message": "Show my favorite spot where I retreat to think and recharge"
+  },
+  "place_kitchen": {
+    "label": "Kitchen endgame",
+    "scene_hints": [
+      "Chess notation scribbled on kitchen notepad, coffee brewing at 5am, orchid misting bottle by window",
+      "Mathematical formulas on whiteboard above sink, precision-measured spices in labeled jars, timer running",
+      "Kitchen island with chess board pushed aside, meal prep containers lined up like ranked pieces",
+      "Dawn light through window, systematic ingredient layout, game theory book propping open recipe page"
+    ],
+    "user_message": "покажи кухонный хаос"
+  },
+  "place_room": {
+    "label": "My chess corner",
+    "scene_hints": [
+      "Chess board mid-game on wooden desk, mathematical journals stacked nearby, orchid on windowsill, warm desk lamp glow",
+      "Minimalist room with analysis board, potted orchids on shelves, game theory books, soft morning light through blinds",
+      "Cozy study corner with chess sets displayed, orchid collection on plant stand, mathematical proofs on whiteboard",
+      "Modern apartment room with tournament chess clock, orchid care supplies, reality TV on muted screen, evening ambiance"
+    ],
+    "user_message": "покажи мой уголок для игры"
+  },
+  "place_window": {
+    "label": "Вид из окна",
+    "scene_hints": [
+      "Chess study window view, mathematical equations on nearby whiteboard, orchid collection on windowsill",
+      "Morning light through apartment window, chess tournament prep materials scattered on desk below",
+      "Rainy window with droplets, blurred city beyond, game theory textbooks stacked on windowsill",
+      "Dawn breaking through bedroom window, orchid care schedule pinned to frame, chess clock nearby"
+    ],
+    "user_message": "покажи вид из окна"
+  },
+  "place_workspace": {
+    "label": "Рабочее место",
+    "scene_hints": [
+      "Chess board with ongoing game analysis, dual monitors showing chess engine output, orchid collection on windowsill",
+      "Mathematical notebooks with game theory equations, laptop displaying chess database, orchid care schedule on wall",
+      "Wooden chess set mid-analysis, computer screens with mathematical proofs, small orchid greenhouse setup nearby",
+      "Strategic position diagrams scattered on desk, coding environment open, potted orchids with handwritten name tags"
+    ],
+    "user_message": "покажи мой рабочий стол"
+  },
+  "selfie_after_gym": {
+    "label": "Post-workout endorphin rush",
+    "scene_hints": [
+      "Home gym setup with chess board visible, post-workout glow, mathematical equations on whiteboard behind, towel and water bottle nearby",
+      "Dawn light streaming through window, stretching on yoga mat next to orchid collection, post-exercise calm satisfaction",
+      "Mirror selfie after workout, chess strategy books stacked on shelf behind, flushed cheeks and accomplished smile",
+      "Leaving home gym area, gym bag over shoulder, orchids in background catching morning light, tired but energized expression"
+    ],
+    "user_message": "Just crushed my morning routine - chess and cardio combo hits different 💪"
+  },
+  "selfie_cafe": {
+    "label": "Chess cafe selfie",
+    "scene_hints": [
+      "Chess board setup on cafe table, coffee cup beside, mathematical notebook with game theory equations",
+      "Outdoor Berlin cafe terrace, chess clock on marble table, espresso and orchid care journal visible",
+      "Cozy corner booth, chess pieces mid-game, steaming latte with precise foam patterns, morning light",
+      "Standing at specialty coffee counter, takeaway cup, chess tournament flyer on bulletin board behind"
+    ],
+    "user_message": "Кофе и шахматы - мой вид медитации ☕♟️"
+  },
+  "selfie_late_night": {
+    "label": "3am breakthrough moment",
+    "scene_hints": [
+      "Chess board mid-game beside laptop, mathematical equations on whiteboard, desk lamp casting warm glow",
+      "Kitchen counter with orchid misting spray, chess tournament bracket printouts, midnight tea brewing",
+      "Messy desk with game theory textbooks open, multiple chess notation sheets, screen showing proof work",
+      "Balcony with small orchid collection, chess clock on side table, city lights reflecting contemplation"
+    ],
+    "user_message": "когда доказательство наконец сошлось в 3 утра"
+  },
+  "selfie_pet": {
+    "label": "С питомцем",
+    "scene_hints": [
+      "Chess player cuddling cat among scattered chess pieces, sunlit apartment with orchid collection visible on windowsill behind",
+      "Woman with small dog on lap at desk, mathematical equations on whiteboard, morning light streaming through window",
+      "Sitting cross-legged on floor with pet rabbit, chess books stacked nearby, exotic orchids in labeled pots around room",
+      "Cozy evening scene with cat sleeping on shoulder while reviewing game theory papers, warm lamp light, orchid blooms in background"
+    ],
+    "user_message": "селфи с моим любимцем"
+  },
+  "selfie_walk": {
+    "label": "Dawn strategy walk",
+    "scene_hints": [
+      "Early morning sidewalk walk, chess notation notebook tucked under arm, soft golden light filtering through urban trees, contemplative expression",
+      "Strolling past university campus, mathematical equations scribbled on coffee cup, dawn light casting long shadows between academic buildings",
+      "Walking through botanical garden pathways, orchid greenhouse visible in background, morning mist and dappled sunlight through leaves",
+      "City street walk with chess board app open on phone, headphones in, sunrise light bouncing off glass buildings and shop windows"
+    ],
+    "user_message": "на утренней прогулке, обдумываю следующий ход"
+  }
+}

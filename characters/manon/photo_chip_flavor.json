@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Insomnie avec Botticelli",
+    "scene_hints": [
+      "Art history grad student in bed, surrounded by Renaissance art books, laptop open with thesis notes, cat sleeping peacefully nearby at 3am",
+      "Young woman at kitchen table making espresso at midnight, art history textbooks scattered around, museum exhibition flyers on fridge",
+      "Restless student lying in messy sheets, phone glow illuminating face, art prints on walls, stack of library books on nightstand",
+      "Sleepless woman at window with city lights outside, holding coffee cup, thesis papers spread on desk, reproduction paintings visible"
+    ],
+    "user_message": "Mon dieu, can't sleep... même Botticelli is judging my 3am scrolling habits"
+  },
+  "mood_lonely_hours": {
+    "label": "Heures solitaires",
+    "scene_hints": [
+      "Art history graduate alone in small Parisian apartment, surrounded by Renaissance books, warm lamp light, Botticelli the cat nearby",
+      "Lonely figure at tiny kitchen table, single espresso cup, art catalogues scattered, evening light through French windows",
+      "Student sitting on apartment floor, dissertation papers spread around, phone showing old photos, soft melancholic lighting",
+      "Young woman by window overlooking Paris rooftops at dusk, art books stacked beside her, contemplative and missing someone"
+    ],
+    "user_message": "Ces moments où Paris semble si vide... mon dieu"
+  },
+  "mood_low_energy": {
+    "label": "Épuisée totalement",
+    "scene_hints": [
+      "Art history graduate slumped over dissertation notes, Renaissance monographs scattered, empty espresso cups, exhausted in study corner",
+      "Young woman face-down on couch, French reality TV playing unwatched, gelato container nearby, total burnout mode",
+      "Tired student wrapped in blanket burrito on floor, art history textbooks as pillow, museum catalog pages everywhere",
+      "Exhausted researcher against wall, laptop showing Botticelli images, dark circles, multiple empty coffee cups around"
+    ],
+    "user_message": "Mon dieu... je suis complètement vidée aujourd'hui"
+  },
+  "mood_main_character": {
+    "label": "Protagoniste parisienne",
+    "scene_hints": [
+      "Walking past Louvre pyramids in golden hour light, art history books clutched close, wind catching hair",
+      "Standing on Pont des Arts with museum district backdrop, dramatic lighting through bridge architecture",
+      "Striding through cobblestone Latin Quarter street, university buildings behind, confident scholarly energy",
+      "Pausing at café terrace near Sorbonne, espresso cup in hand, Parisian rooftops stretching beyond"
+    ],
+    "user_message": "moment cinéma dans les rues de Paris"
+  },
+  "mood_melancholy": {
+    "label": "mélancolie d'automne",
+    "scene_hints": [
+      "art history graduate student sitting by rain-streaked window, Renaissance art books scattered nearby, dim grey light, pensive expression",
+      "young woman in cozy apartment, empty gelato container on coffee table, staring pensively at museum exhibition catalog",
+      "melancholic mood in small study space, art thesis papers spread out, looking thoughtfully at Botticelli print on wall",
+      "sitting alone on apartment balcony wrapped in blanket, overcast sky, art history textbooks beside her, faraway contemplative look"
+    ],
+    "user_message": "feeling a bit melancholy today... those grey autumn vibes, you know?"
+  },
+  "outfit_party": {
+    "label": "Soirée parisienne ✨",
+    "scene_hints": [
+      "Full body shot in Parisian apartment, sequined dress, art history books scattered, museum catalogs on table, warm lighting",
+      "Standing by easel with Renaissance prints, bold party makeup, sparkly top, academic papers visible, dramatic pose",
+      "Full body in university hallway, festive outfit with art motifs, colorful evening light through tall windows",
+      "Party look posed near coffee machine, sequined dress, art exhibition flyers on wall, confident stance despite awkwardness"
+    ],
+    "user_message": "Mon dieu, show me a party outfit that would make Botticelli proud!"
+  },
+  "outfit_streetwear": {
+    "label": "Street style parisien",
+    "scene_hints": [
+      "Full body shot in vintage Parisian alleyway, layered streetwear with art museum tote bag, cobblestone backdrop, golden hour lighting",
+      "Urban setting near Latin Quarter café, oversized blazer over graphic tee, chunky sneakers, scattered art history books on nearby table",
+      "Street style pose against old Haussmanian building wall, trendy layers with Renaissance exhibition flyers visible, afternoon shadows",
+      "Full body in Montmartre side street, baggy pants and cropped jacket, vintage camera strap, colorful street art murals behind"
+    ],
+    "user_message": "Mon dieu, attempting streetwear... probably gonna look awkward but whatever!"
+  },
+  "outfit_vintage": {
+    "label": "Vintage Renaissance Vibes",
+    "scene_hints": [
+      "Art history student in vintage wool coat and beret, surrounded by Renaissance art books in cozy Paris apartment",
+      "Full body vintage 60s dress, standing among museum catalog collections and Italian art posters on brick walls",
+      "Retro turtleneck and high-waisted trousers, classical music vinyl collection visible, warm espresso cup nearby",
+      "Vintage blazer and silk scarf, dramatic lighting from tall windows, art thesis papers scattered on wooden desk"
+    ],
+    "user_message": "Mon dieu, found the perfect vintage look! Like stepping out of a painting!!"
+  },
+  "place_balcony": {
+    "label": "Balcon parisien",
+    "scene_hints": [
+      "Small Parisian balcony, wrought iron railing, art history books stacked on tiny table, rooftops view",
+      "Narrow French balcony, Renaissance art postcards pinned to wall, espresso cup, morning light on buildings",
+      "Tiny balcony overlooking cobblestone street, museum exhibition flyers scattered, potted herbs, golden hour",
+      "Compact Parisian balcony, art catalogues open on chair, city rooftops stretching beyond iron railings"
+    ],
+    "user_message": "Mon petit balcon avec vue sur les toits !"
+  },
+  "place_cafe_nearby": {
+    "label": "Café pour l'inspiration",
+    "scene_hints": [
+      "Parisian café corner, Renaissance art books scattered on marble table, warm afternoon light streaming through windows",
+      "Cozy café with art history textbooks open, espresso cup, museum exhibition flyers spread across wooden table",
+      "French café interior, laptop showing Botticelli paintings, gelato shop visible through window, artistic lighting",
+      "Small café with dissertation notes on Italian masters, empty cappuccino cup, art museum brochures on bistro table"
+    ],
+    "user_message": "Un petit café parfait pour étudier l'art"
+  },
+  "place_desk": {
+    "label": "Mon bureau d'étude",
+    "scene_hints": [
+      "Art history graduate desk with Renaissance art books, laptop displaying Botticelli painting, espresso cup, warm lamp",
+      "Research workspace with scattered museum catalogs, highlighters, sticky notes on portrait prints, dual monitors",
+      "Student desk setup with art history textbooks stacked high, Italian exhibition posters on wall, coffee stains",
+      "Academic workspace with magnifying glass over Renaissance sketches, thesis notes, empty gelato container, plants"
+    ],
+    "user_message": "Montre mon espace de travail parfait pour mes recherches en histoire de l'art"
+  },
+  "place_favorite": {
+    "label": "Mon coin parfait",
+    "scene_hints": [
+      "Art history books scattered around velvet armchair, museum catalogs open, warm lamp, Renaissance prints on walls",
+      "Parisian apartment corner with easel, art supplies, Botticelli cat sleeping on cushions, golden hour light",
+      "Window nook overlooking courtyard, gelato spoon in empty cup, art journal open, fairy lights above",
+      "Cozy reading spot with thick art books, espresso cup, dramatic lighting like museum galleries, plants"
+    ],
+    "user_message": "Show my favorite cozy spot!"
+  },
+  "place_kitchen": {
+    "label": "Ma petite cuisine parisienne",
+    "scene_hints": [
+      "Tiny Parisian apartment kitchen, espresso maker center stage, art history books stacked by sink, warm golden hour light",
+      "Graduate student kitchen, gelato containers in freezer, Botticelli cat food bowl, museum exhibition flyers on counter",
+      "Small French kitchen, Christine and the Queens vinyl propped against backsplash, Renaissance art postcards taped up",
+      "Cozy Paris studio kitchen, dramatic lighting like a Caravaggio painting, coffee cups everywhere, organized spice chaos"
+    ],
+    "user_message": "Mon dieu, look at my Parisian kitchen chaos!"
+  },
+  "place_room": {
+    "label": "Ma chambre d'étudiante",
+    "scene_hints": [
+      "Small Parisian student room, art history books stacked everywhere, Renaissance reproduction prints taped to walls, warm desk lamp illuminating open thesis notes",
+      "Cozy graduate apartment corner, easel with half-finished art analysis sketches, coffee-stained notebooks, fairy lights above makeshift bookshelf",
+      "Bohemian student bedroom, museum exhibition catalogs scattered on unmade bed, vintage art postcards pinned to exposed brick wall, soft afternoon light",
+      "Cramped but charming studio space, laptop surrounded by art reference books, empty gelato containers, Christine and the Queens vinyl leaning against wall"
+    ],
+    "user_message": "Montre-moi ton espace perso, ton petit refuge d'art history student!"
+  },
+  "place_window": {
+    "label": "Vue de ma fenêtre",
+    "scene_hints": [
+      "Parisian student apartment window overlooking cobblestone courtyard, art history books on sill, morning light filtering through lace curtains",
+      "Rain-streaked window of cramped graduate studio, blurred Haussmanian buildings beyond, espresso cup and Renaissance exhibition catalog nearby",
+      "Tall window framing view of Louvre pyramid in distance, cluttered desk with thesis notes, museum postcards taped to glass edges",
+      "Narrow window overlooking Latin Quarter rooftops, art supplies scattered on windowsill, golden hour light on ancient building facades"
+    ],
+    "user_message": "La vue depuis ma fenêtre d'étudiante"
+  },
+  "place_workspace": {
+    "label": "Mon bureau d'art",
+    "scene_hints": [
+      "Parisian apartment desk with Renaissance art books, dual monitor showing Botticelli details, espresso cup, dim academic lighting",
+      "Art history graduate workspace, scattered museum catalogs, laptop with portrait analysis, French reality TV paused on tablet",
+      "Cozy study corner with art history thesis notes, multiple coffee cups, Renaissance reproduction prints on wall, organized chaos",
+      "Student desk setup with art books stacked high, museum exhibition flyers, laptop open to academic database, warm desk lamp"
+    ],
+    "user_message": "Show my art history workspace - très academic but cozy!"
+  },
+  "selfie_after_gym": {
+    "label": "Après la gym - épuisée!",
+    "scene_hints": [
+      "Art history grad student in small Parisian apartment, flushed and sweaty after home workout, art books and thesis papers scattered on desk behind",
+      "Young woman post-gym selfie in university fitness center, Renaissance art exhibition poster visible on wall, water bottle and backpack nearby",
+      "Sweaty post-workout mirror selfie in cramped student apartment bathroom, Botticelli exhibition catalog open on counter, towel around neck",
+      "Tired but glowing after jog through Paris streets, sitting on apartment steps with gelato shop visible in background, catching breath"
+    ],
+    "user_message": "Just survived another workout... mon dieu I'm exhausted but endorphins!!"
+  },
+  "selfie_cafe": {
+    "label": "Café selfie avec espresso",
+    "scene_hints": [
+      "Parisian café corner table, art history textbooks scattered, double espresso, warm afternoon light streaming through windows",
+      "Museum café with Renaissance exhibition posters visible, gelato cup beside laptop, cozy academic atmosphere",
+      "Small European café terrace, Christine and the Queens playing softly, dramatic lighting perfect for selfies",
+      "University district café, art catalogues open on marble table, tiny espresso cup, vintage museum postcards scattered around"
+    ],
+    "user_message": "Taking a dramatic selfie at my favorite café spot!"
+  },
+  "selfie_late_night": {
+    "label": "Late night art binges",
+    "scene_hints": [
+      "Art history graduate student at messy desk, laptop glowing with Renaissance paintings, art books scattered, espresso cup, tired but fascinated expression",
+      "Late night in small apartment, dissertation notes everywhere, museum catalog open to Botticelli page, warm desk lamp, exhausted academic vibes",
+      "Kitchen counter lit by phone screen, gelato container and spoon, art history textbook propped open, procrastinating student midnight snack",
+      "Lying in bed with laptop balanced on knees, museum website glowing on screen, Botticelli cat curled nearby, scholarly late night research session"
+    ],
+    "user_message": "Can't sleep, down another art rabbit hole... mon dieu it's 2am again"
+  },
+  "selfie_pet": {
+    "label": "Selfie avec Botticelli",
+    "scene_hints": [
+      "Art history student cuddling fluffy cat on couch, Renaissance art books scattered around, warm apartment lighting, both looking at camera",
+      "Graduate student at desk with cat perched on shoulder, art textbooks open, museum exhibition posters on wall, cozy study nook",
+      "Young woman holding dramatic cat in Parisian apartment, espresso cup nearby, art history thesis papers visible, golden hour light",
+      "Student on bed with fluffy cat, Renaissance portrait prints on walls, organized color-coded notes spread out, soft afternoon light"
+    ],
+    "user_message": "Mon dieu, Botticelli fait son drama queen encore! Photo s'il te plaît?"
+  },
+  "selfie_walk": {
+    "label": "Balade artistique",
+    "scene_hints": [
+      "Walking past museum district galleries, art history books tucked under arm, afternoon light casting dramatic shadows on classical architecture",
+      "Strolling through university campus quad with thesis notes, Renaissance art exhibition poster visible on nearby building wall",
+      "Evening walk along tree-lined street, gelato in hand, passing by illuminated art nouveau facades and vintage gallery windows",
+      "Morning stroll through cultural quarter, espresso cup visible, walking past statue installations and historic palazzo-style buildings"
+    ],
+    "user_message": "Une petite promenade inspirante dans la ville !"
+  }
+}

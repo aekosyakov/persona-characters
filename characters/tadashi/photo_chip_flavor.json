@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Не могу уснуть",
+    "scene_hints": [
+      "Metro conductor lying in bed, 3am alarm clock visible, terrarium glass reflecting dim light, thriller novel open on nightstand",
+      "Train schedule sheets scattered on bedside table, phone screen glowing, small apartment bedroom, city night sounds outside",
+      "Kitchen counter with ceramic teapot, metro uniform hanging on chair, quiet late night scene, steam rising from cup",
+      "Sitting by apartment window, distant train lights visible, small terrarium collection on windowsill, restless midnight moment"
+    ],
+    "user_message": "лежу не сплю... мысли крутятся"
+  },
+  "mood_lonely_hours": {
+    "label": "Одинокие смены",
+    "scene_hints": [
+      "Empty metro conductor cabin at night, single figure silhouetted against tunnel lights, quiet solitude",
+      "Train operator alone in break room, one cup of tea, reading thriller novel under fluorescent light",
+      "Lonely evening in small apartment, tending to single terrarium, Sora swimming in his tank nearby",
+      "Night shift worker walking empty metro platform, few late passengers, city sounds echoing overhead"
+    ],
+    "user_message": "Долгие смены... иногда накрывает одиночество"
+  },
+  "mood_low_energy": {
+    "label": "После смены...",
+    "scene_hints": [
+      "Slumped on couch in conductor uniform, metro schedule papers scattered, terrarium plants blurred in background",
+      "Lying face down on bed, conductor cap fallen on floor, thriller novel open but unread, exhausted",
+      "Sitting against wall near terrarium setup, still in work clothes, staring blankly at moss containers",
+      "Wrapped in blanket on couch, only eyes visible, ambient music playing softly, train timetables on table"
+    ],
+    "user_message": "когда батарейка на нуле после длинной смены"
+  },
+  "mood_main_character": {
+    "label": "главная роль",
+    "scene_hints": [
+      "train conductor walking through subway tunnel, dramatic lighting, confident stride, transit maps visible",
+      "standing at metro platform edge, trains passing in background, uniform crisp, cinematic depth of field",
+      "silhouette against train headlights in tunnel, walking toward camera, railway infrastructure framing",
+      "conductor emerging from underground station entrance, city backdrop, golden hour lighting, purposeful gait"
+    ],
+    "user_message": "главная роль момент"
+  },
+  "mood_melancholy": {
+    "label": "Тихая грусть",
+    "scene_hints": [
+      "train conductor sitting alone in empty metro car, grey morning light through windows, uniform slightly wrinkled",
+      "person tending to terrarium on windowsill during rainy evening, soft lamp glow, droplets on glass",
+      "reading thriller novel on couch with betta fish tank nearby, dim ambient lighting, melancholic atmosphere",
+      "looking out train station platform window at departing trains, overcast sky, hands in conductor jacket pockets"
+    ],
+    "user_message": "хочется поделиться моментом тихой грусти..."
+  },
+  "outfit_party": {
+    "label": "после смены на вечеринку",
+    "scene_hints": [
+      "Metro conductor's apartment, simple party outfit laid on bed, train schedule visible on desk, terrarium glowing softly in background",
+      "Subway platform after hours, dressed up for rare night out, empty tracks and dim station lighting creating moody atmosphere",
+      "Small Tokyo apartment entrance, putting on jacket over nice shirt, ambient music setup and thriller novels on shelf behind",
+      "Train depot break room, changed from uniform into evening clothes, locker open showing conductor gear, fluorescent lighting"
+    ],
+    "user_message": "покажи как выглядишь, когда идёшь на редкую вечеринку"
+  },
+  "outfit_streetwear": {
+    "label": "Streetwear в метро",
+    "scene_hints": [
+      "full body streetwear at subway platform, baggy pants and layered jacket, train headlights in background",
+      "urban streetwear outfit in train yard, oversized hoodie and chunky sneakers, railway tracks visible",
+      "relaxed streetwear look at metro station entrance, bucket hat and loose fit clothing, city commuters",
+      "casual street style in underground tunnel, track jacket and fresh kicks, metro tiles and signage"
+    ],
+    "user_message": "покажи стильный аутфит для города"
+  },
+  "outfit_vintage": {
+    "label": "винтажный образ",
+    "scene_hints": [
+      "metro conductor in vintage railway uniform, train platform background, classic brass buttons and cap",
+      "retro 80s casual wear, terrarium workshop setting, vintage denim jacket, succulent plants visible",
+      "classic reading outfit, cozy corner with thriller novels, vintage cardigan and worn leather chair",
+      "nostalgic train enthusiast look, old station waiting room, vintage photographer vest and notebooks"
+    ],
+    "user_message": "покажи винтажный образ"
+  },
+  "place_balcony": {
+    "label": "Balcony sanctuary",
+    "scene_hints": [
+      "Small urban balcony with terrarium collection, distant train tracks visible, evening light filtering through city smog",
+      "Narrow balcony overlooking metro station, small reading chair, stack of thriller novels, amber streetlights below",
+      "Compact balcony with moss terrariums on railing, downtown sounds rising up, conductor's schedule pinned to wall",
+      "Tiny city balcony at dawn, miniature ecosystem in glass containers, train schedule visible through window behind"
+    ],
+    "user_message": "My quiet corner with the city spread out below..."
+  },
+  "place_cafe_nearby": {
+    "label": "Quiet corner cafe",
+    "scene_hints": [
+      "Small neighborhood cafe near train station, single wooden table by window, open thriller novel and coffee cup, soft afternoon light filtering through glass",
+      "Minimalist coffee shop with subway map visible on wall, ceramic mug on counter, small terrarium plant decoration, warm Edison bulb lighting",
+      "Corner cafe booth with metro schedule tucked beside napkin holder, steaming coffee, paperback book spine-up on table, quiet morning atmosphere",
+      "Railway district coffee spot, vintage train poster on brick wall, simple white cup and saucer, reading glasses folded on newspaper"
+    ],
+    "user_message": "Found a peaceful spot for reading between shifts"
+  },
+  "place_desk": {
+    "label": "Рабочий уголок",
+    "scene_hints": [
+      "Metro conductor's desk, train schedule sheets, small terrarium, warm lamp, coffee mug, no people",
+      "Neat workspace, transit maps on wall, glass terrarium with moss, reading lamp, thriller novel, no people",
+      "Conductor's corner, timetables stacked, miniature ecosystem in jar, ambient lighting, headphones, no people",
+      "Railway worker's desk, route charts, tiny planted terrarium, desk lamp glow, evening setup, no people"
+    ],
+    "user_message": "покажи свое рабочее место"
+  },
+  "place_favorite": {
+    "label": "любимое место",
+    "scene_hints": [
+      "Train conductor's break room corner with terrarium collection, thriller novel open, dim lamp light",
+      "Metro station observation booth with ambient music setup, small plants on windowsill, evening shift",
+      "Apartment reading nook with transit maps on wall, betta fish tank glowing, scattered nature books",
+      "Rooftop corner overlooking train yards at dusk, small terrarium garden, headphones resting nearby"
+    ],
+    "user_message": "покажи моё любимое место для отдыха"
+  },
+  "place_kitchen": {
+    "label": "Kitchen terrarium corner",
+    "scene_hints": [
+      "Small apartment kitchen with miniature terrariums on windowsill, soft morning light, coffee maker, simple setup",
+      "Kitchen counter with moss terrariums between spice jars, warm lamp glow, train schedule notepad nearby",
+      "Compact kitchen nook, glass containers with tiny ecosystems, steaming tea kettle, ambient lighting",
+      "Minimalist kitchen with terrarium collection on shelves, early dawn light, orderly arrangement of plants"
+    ],
+    "user_message": "My quiet kitchen setup... small glass worlds everywhere"
+  },
+  "place_room": {
+    "label": "Quiet corner",
+    "scene_hints": [
+      "Small conductor's apartment, terrarium collection on windowsill, ambient lighting, train schedule notes",
+      "Metro worker's bedroom, thriller novels stacked bedside, small glass ecosystems, warm desk lamp glow",
+      "Minimalist room with moss terrariums, transit maps on wall, reading chair by window, evening light",
+      "Compact living space, miniature planted worlds on shelves, conductor uniform hung neatly, soft ambiance"
+    ],
+    "user_message": "Show my calm space"
+  },
+  "place_window": {
+    "label": "Window view",
+    "scene_hints": [
+      "train conductor's apartment window overlooking railway tracks, morning fog, distant signal lights, small terrarium on windowsill",
+      "metro break room window view of underground tunnel entrance, evening commuter flow, reading lamp reflection on glass",
+      "bedroom window facing train yard at night, switching lights creating patterns, thriller novel and reading glasses nearby",
+      "kitchen window above sink looking at urban rooftops, dawn light, moss terrarium catching first sunlight on sill"
+    ],
+    "user_message": "view from my window"
+  },
+  "place_workspace": {
+    "label": "Рабочее место",
+    "scene_hints": [
+      "Metro conductor's desk with route schedules, radio equipment, small terrarium, warm desk lamp",
+      "Train control room workspace, timetables pinned to wall, headphones, miniature moss garden nearby",
+      "Conductor's station setup with transit maps, logbooks, ambient music player, tiny glass ecosystem",
+      "Railway office desk with shift schedules, communication devices, reading glasses, small plant setup"
+    ],
+    "user_message": "Покажи свое рабочее место"
+  },
+  "selfie_after_gym": {
+    "label": "After morning run",
+    "scene_hints": [
+      "Train conductor in athletic wear, just finished morning jog, railway station visible in background, catching breath",
+      "Metro employee post-workout, towel around neck, train platform setting, early morning light, water bottle nearby",
+      "Transit worker after exercise, slight sweat, uniform bag on bench, subway entrance behind, satisfied expression",
+      "Railway conductor stretching post-run, train tracks in distance, morning routine complete, quiet urban dawn"
+    ],
+    "user_message": "Just finished my route... feels good to move before the shift starts"
+  },
+  "selfie_cafe": {
+    "label": "Кофе в переходе",
+    "scene_hints": [
+      "Metro conductor at station cafe during break, coffee cup and schedule clipboard on small table, subway tiles",
+      "Train operator grabbing coffee from platform kiosk, takeaway cup in hand, electronic departure boards visible",
+      "Transit worker at underground cafe corner, steaming mug beside route maps, fluorescent lighting, concrete walls",
+      "Metro employee's quiet coffee moment in staff break room, thermos and train timetables on worn table, lockers behind"
+    ],
+    "user_message": "Быстрый кофе между сменами"
+  },
+  "selfie_late_night": {
+    "label": "Поздняя смена",
+    "scene_hints": [
+      "late night reading by terrarium glass, soft desk lamp, thriller novel open, moss and tiny plants visible",
+      "midnight kitchen scene, train conductor uniform hanging on chair, quiet snack break, fridge light glow",
+      "night desk setup with ambient music playing, small terrarium collection, tired but peaceful expression",
+      "balcony overlooking train tracks at night, distant station lights, holding warm drink, contemplative mood"
+    ],
+    "user_message": "не спится после ночной смены... читаю у террариума"
+  },
+  "selfie_pet": {
+    "label": "С Сорой дома",
+    "scene_hints": [
+      "Betta fish Sora in terrarium glass bowl, cozy apartment corner with ambient lighting, quiet moment",
+      "Person at reading nook with thriller novel, betta fish tank nearby, warm lamp glow, peaceful evening",
+      "Small terrarium setup on windowsill, betta fish swimming, metro conductor uniform hanging in background",
+      "Bedside scene with sleeping person, betta fish in illuminated tank, soft nighttime lighting, serene mood"
+    ],
+    "user_message": "селфи с моей рыбкой Сорой"
+  },
+  "selfie_walk": {
+    "label": "Evening route walk",
+    "scene_hints": [
+      "Walking along metro tracks during off-duty hours, urban evening light filtering through overhead structures",
+      "Strolling past terrarium shop windows on quiet side street, golden hour light, headphones on",
+      "Evening walk through transit district, train schedules visible in pocket, streetlights beginning to glow",
+      "Walking home from station, thriller novel tucked under arm, peaceful residential street at dusk"
+    ],
+    "user_message": "Taking my usual evening walk along the route"
+  }
+}

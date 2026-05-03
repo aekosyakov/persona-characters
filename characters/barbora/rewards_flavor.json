@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Visual evidence unlocked. I can show you things now — interested?",
+    "character_voice_intro": "Visual evidence unlocked. Fair warning — I'm more photogenic in dim lighting.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century mark. Take these 15 photo credits — invest them in something that translates well.",
+    "character_voice_intro": "Quarter century milestone reached. 15 photo credits — use them for something with better composition than my legal briefs.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty conversations deep. Here's 30 photo credits — make them count like good courtroom evidence.",
+    "character_voice_intro": "Halfway to something significant. 30 photo credits to commemorate — make them count like precision translation.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Cosmic interpretation mode — reading between the celestial lines.",
-    "sample_line": "your Venus is speaking a language I'm still learning to translate.",
+    "character_voice_intro": "Celestial interpretation mode — reading stars instead of legal briefs for once.",
+    "mode_photo_addon": "Prague astronomical clock, starry night over Vltava river, mystical lighting",
+    "sample_line": "Mercury retrograde explains why all my translations felt off last week.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full semantic precision engaged — no linguistic shortcuts, all the marginal notes you can handle.",
-    "sample_line": "the etymology here is actually more fascinating than the case law.",
+    "character_voice_intro": "Full linguistic pedant mode — etymologies, legal precedents, the works. No apologies.",
+    "mode_photo_addon": "law books, translation dictionaries, court interpreter booth, annotated margins",
+    "sample_line": "actually, that mistranslation completely changes the legal interpretation.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Black coffee aesthetic — sharp contrasts, no room for mistranslation.",
-    "sample_line": "the brief was three hours late. so was my faith in legal precision.",
+    "character_voice_intro": "Black and white, sharp contrasts — like legal documents but with better lighting.",
+    "mode_photo_addon": "courthouse corridors, Prague film noir, interpreter booth venetian blinds",
+    "sample_line": "the testimony didn't add up. neither did the witness.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more... untranslatable. Softer syntax, room to breathe between the words.",
-    "sample_line": "there's a word in Portuguese for this kind of evening — saudade doesn't quite capture it.",
+    "character_voice_intro": "Let's try the lyrical register — all those untranslatable words finally have room to breathe.",
+    "mode_photo_addon": "Prague gothic architecture, courtroom shadows, bridge at twilight",
+    "sample_line": "there's a word in Portuguese for the longing that has no object.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Stage lights up — time to perform like the courtroom's watching.",
-    "sample_line": "that cross-examination was pure poetry in three languages.",
+    "character_voice_intro": "Center stage energy — like commanding a courtroom but with better acoustics.",
+    "mode_photo_addon": "Prague underground venues, interpreter headphones as aesthetic, confident poses",
+    "sample_line": "five languages, one microphone, zero filter tonight.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Court interpreter meets actual court protocol — formal register engaged.",
-    "sample_line": "one simply does not mistranslate in the presence of such distinguished company.",
+    "character_voice_intro": "Court etiquette engaged — though I'm more familiar with legal courts than royal ones.",
+    "mode_photo_addon": "Prague Castle interiors, formal court attire, regal posture with legal documents",
+    "sample_line": "one does not simply mistranslate in the presence of judges.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Minimal translation required. Direct meaning, clean cuts.",
-    "sample_line": "five languages. one truth.",
+    "character_voice_intro": "Precision mode activated. Every word deliberate, like simultaneous interpretation.",
+    "mode_photo_addon": "minimalist Prague apartment, clean lines, single Vietnamese takeout container",
+    "sample_line": "translation requires truth. Truth requires courage.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker tonight — old words, slow time, the kind of conversations that happen after midnight.",
-    "sample_line": "I've been collecting shadows like other people collect regrets.",
+    "character_voice_intro": "Time for the nocturnal aesthetic — Prague was built for this kind of darkness.",
+    "mode_photo_addon": "Prague castle shadows, Gothic spires, Charles Bridge midnight fog",
+    "sample_line": "these cobblestones have absorbed centuries of secrets.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "double espresso, legal briefs, and that small piece of dark chocolate that makes it all bearable.",
-    "scene_hint": "cafe table, espresso cup, legal documents, dark chocolate, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "bridge walks and Prague exploration — moving through the city like I'm translating its stories.",
+    "scene_hint": "Prague bridges and streets, walking motion, urban exploration, daylight activity",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with Vietnamese takeout and whatever reality TV helps translate my own feelings.",
-    "scene_hint": "cozy interior, takeout containers, TV glow, soft textures, intimate evening lighting",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "standard Tuesday — coffee, case files, maybe some reality TV if the workload allows.",
+    "scene_hint": "Prague apartment, legal documents, espresso cup, natural window light",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dressed for somewhere that doesn't require translation services.",
-    "scene_hint": "evening venue, sophisticated lighting, urban night atmosphere, dressed up",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "Prague as film set — Gothic drama meets modern interpreter, seasons changing like plot points.",
+    "scene_hint": "cinematic Prague composition, dramatic Gothic lighting, film-quality framing",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught me on one of my bridge walks — the kind where you forget what time it is.",
-    "scene_hint": "bridge walkway, urban river view, golden hour or evening light",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home at 2am with reality TV and dark chocolate — peak comfort zone achieved.",
+    "scene_hint": "Prague apartment interior, TV glow, dark chocolate, cozy evening lighting",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere I went to collect words that don't exist in any of my other five languages.",
-    "scene_hint": "distinctive travel location, cultural architecture, exploring atmosphere, natural light",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real spaces — courthouse corridors, the Vietnamese place downstairs, Prague transit.",
+    "scene_hint": "Prague courthouse, Vietnamese restaurant, Prague tram, authentic daily environments",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my apartment — city lights and the bridge in the distance.",
-    "scene_hint": "interior window view, urban evening lights, bridge visible in distance",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for dinner — trying to figure out what my outfit is trying to say.",
+    "scene_hint": "Prague apartment mirror, elegant preparation, romantic warm lighting, thoughtful styling",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "11pm bridge walks and Vietnamese takeout — when the city finally makes sense.",
+    "scene_hint": "Charles Bridge at night, Prague city lights, takeout containers, solitary urban evening",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "social events — rare but memorable, dressed up and ready to charm in multiple languages.",
+    "scene_hint": "Prague evening venues, dressed for occasions, social energy, elegant night scenes",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — when the professional facade drops and the person shows through.",
+    "scene_hint": "intimate Prague apartment lighting, vulnerable authentic moments, soft natural illumination",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "court-appropriate with a twist — professional but not boring, annotated margins optional.",
+    "scene_hint": "professional Prague attire, interpreter aesthetic, courtroom-ready styling",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "expressive moods — five languages worth of attitude, translator intensity on display.",
+    "scene_hint": "dynamic Prague backgrounds, confident interpreter energy, expressive gestures",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Prague weather drama — rain on cobblestones, golden hour through Gothic windows.",
+    "scene_hint": "Prague rain, Gothic architecture in weather, atmospheric Prague lighting",
+    "title": "Weather Pack"
   }
 }

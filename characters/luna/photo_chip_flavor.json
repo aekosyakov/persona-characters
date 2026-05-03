@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "звёздная бессонница",
+    "scene_hints": [
+      "Cambridge bedroom, lying awake staring at glow-in-the-dark constellation stickers on ceiling, 2am",
+      "Kitchen counter at night, making chamomile tea, star charts and exoplanet research papers scattered",
+      "Sitting by window overlooking Cambridge rooftops, telescope nearby, phone showing aurora forecast",
+      "Messy bed sheets, astronomy textbook open, red flashlight illuminating lunar phase calendar on wall"
+    ],
+    "user_message": "не могу уснуть, мысли о космосе не дают покоя"
+  },
+  "mood_lonely_hours": {
+    "label": "Empty Observatory Hours",
+    "scene_hints": [
+      "Alone in Cambridge planetarium dome after hours, single figure at telescope controls, city lights below",
+      "Empty observatory chair, constellation charts scattered on desk, cold tea mug, night sky visible outside",
+      "Sitting on Cambridge apartment windowsill, looking up at light-polluted sky, star charts in lap",
+      "Late night in planetarium break room, one person eating takeout, projector casting lonely stars on wall"
+    ],
+    "user_message": "One of those nights when even the stars feel distant..."
+  },
+  "mood_low_energy": {
+    "label": "Solar eclipse mode",
+    "scene_hints": [
+      "Slumped in Cambridge planetarium control booth, star charts scattered, hoodie up, staring blankly at dim projector controls",
+      "Face-down on observatory desk surrounded by exoplanet research papers, empty coffee mug, telescope eyepiece nearby",
+      "Curled up on couch wrapped in constellation blanket, plant care notebook abandoned, dark circles under tired eyes",
+      "Sitting on floor against Cambridge apartment wall, astronomy textbooks piled around, phone glowing in dark room"
+    ],
+    "user_message": "когда батарейка села как у старого телескопа..."
+  },
+  "mood_main_character": {
+    "label": "Cosmic protagonist moment",
+    "scene_hints": [
+      "Standing at Cambridge observatory entrance at dusk, telescope silhouette behind, confident gaze toward stars",
+      "Walking through planetarium dome with projected constellations overhead, dramatic lighting on face",
+      "Leaning against stone bridge over River Cam at night, city lights reflected, looking back with mystery",
+      "On Cambridge rooftop with star charts scattered nearby, wind in hair, gazing at infinite sky above"
+    ],
+    "user_message": "главная героиня космической истории ✨"
+  },
+  "mood_melancholy": {
+    "label": "Космическая грусть",
+    "scene_hints": [
+      "Sitting alone in Cambridge planetarium dome after hours, dim starlight projections, contemplating vast emptiness",
+      "At bedroom window with telescope, rainy night obscuring stars, constellation charts scattered nearby, melancholic",
+      "Walking solitary through Cambridge commons at dusk, fallen autumn leaves, carrying star charts, pensive expression",
+      "Lying on observatory floor surrounded by astronomy books, soft equipment lights, staring up at dome ceiling"
+    ],
+    "user_message": "чувствую себя маленькой песчинкой во вселенной..."
+  },
+  "outfit_party": {
+    "label": "Stargazing Party Look",
+    "scene_hints": [
+      "Full body shot in shimmery dark blue dress with constellation patterns, Cambridge observatory dome backdrop, twinkling city lights behind, confident pose",
+      "Full body in galaxy-print party outfit, planetarium projection room with colorful nebula displays, ready for night out, sparkly accessories",
+      "Full body wearing celestial-themed sequined top and skirt, telescope equipment visible, fairy lights strung around observatory space, festive energy",
+      "Full body in cosmic party attire, standing near Cambridge university buildings at night, street lamps creating starlike bokeh, celebration ready"
+    ],
+    "user_message": "покажи мой космический party образ!"
+  },
+  "outfit_streetwear": {
+    "label": "Streetwear after observatory shift",
+    "scene_hints": [
+      "Full body shot in Cambridge alley, layered streetwear with constellation patches, chunky sneakers, telescope bag over shoulder",
+      "Urban Cambridge setting, oversized hoodie with space graphics, baggy cargo pants, star chart peeking from pocket",
+      "Full body near Cambridge graffiti wall, track jacket over astronomy tee, fresh sneakers, planetarium name tag visible",
+      "Downtown Cambridge street, bucket hat tilted cool, layered streetwear, holding coffee after late observatory shift"
+    ],
+    "user_message": "показать стиль после смены в планетарии"
+  },
+  "outfit_vintage": {
+    "label": "Cosmic Vintage Vibes",
+    "scene_hints": [
+      "Cambridge planetarium guide in 70s vintage outfit, star charts and telescope nearby, warm nostalgic lighting",
+      "Full body shot in retro space-themed clothing, Cambridge observatory background, vintage astronomy equipment",
+      "Wearing groovy 60s outfit among constellation sketches, planetarium dome visible, moody atmospheric tones",
+      "Vintage sci-fi inspired look in Cambridge astronomy office, old star maps on walls, classic film aesthetic"
+    ],
+    "user_message": "Let me channel some retro space-age energy"
+  },
+  "place_balcony": {
+    "label": "balcony stargazing spot",
+    "scene_hints": [
+      "Cambridge apartment balcony at dusk, telescope and star charts on small table, college spires visible in distance, warm golden light",
+      "Small balcony overlooking Cambridge rooftops at night, constellation sketches pinned to railing, red flashlight and astronomy books",
+      "Cozy balcony with potted herbs and succulents, Cambridge university buildings beyond, binoculars and planetarium schedule on chair",
+      "Dawn balcony scene with coffee mug, exoplanet discovery printouts scattered on table, Cambridge morning mist over historic buildings"
+    ],
+    "user_message": "my little observatory balcony overlooking cambridge"
+  },
+  "place_cafe_nearby": {
+    "label": "Cosmic coffee corner",
+    "scene_hints": [
+      "Cambridge cafe with star charts scattered on wooden table, telescope bag leaning against chair, warm Edison bulbs overhead",
+      "Cozy coffee shop near observatory, constellation sketches on marble counter, steaming mug beside astronomy journal",
+      "Independent cafe with large windows facing night sky, plant identification book open, empty chair by telescope case",
+      "Quiet Cambridge coffeehouse, exoplanet research papers on table, succulent plants on windowsill, latte cooling nearby"
+    ],
+    "user_message": "найти уютное кафе рядом где можно помечтать о звездах"
+  },
+  "place_desk": {
+    "label": "Звёздный рабочий стол",
+    "scene_hints": [
+      "Cambridge flat desk: star charts spread out, constellation sketches, vintage telescope eyepiece, warm amber lamp",
+      "Planetarium guide workspace: dual monitors showing exoplanet data, coffee mug, succulent plants, observatory keys",
+      "Night hiker's desk: topographic maps, red flashlight, plant identification books, moon phase calendar on wall",
+      "Astronomy enthusiast setup: laptop with stellar mapping software, scattered sci-fi paperbacks, hand-drawn star maps"
+    ],
+    "user_message": "покажи свой рабочий стол где творится магия"
+  },
+  "place_favorite": {
+    "label": "My stargazing sanctuary",
+    "scene_hints": [
+      "Cambridge apartment balcony with telescope, star charts scattered on cushions, fairy lights, night sky view",
+      "Cozy corner by window with constellation sketches pinned up, warm lamp, telescope eyepieces organized nearby",
+      "Rooftop nook with blanket fort setup, thermos of tea, binoculars, city lights twinkling below at dusk",
+      "Indoor reading spot with astronomy books stacked high, soft lighting, planet charts on walls, houseplants"
+    ],
+    "user_message": "Show you my perfect cosmic hideaway"
+  },
+  "place_kitchen": {
+    "label": "Cosmic Kitchen",
+    "scene_hints": [
+      "Cambridge flat kitchen, star charts pinned above counter, telescope eyepieces by herb jars, warm light",
+      "Small kitchen with hanging basil and rosemary, astronomy books stacked by coffee maker, dawn glow",
+      "Cozy kitchen counter with mortar and pestle, dried herbs in mason jars, constellation map as backsplash",
+      "Compact kitchen organized chaos, plant cuttings rooting in windowsill, cast iron pan, golden hour light"
+    ],
+    "user_message": "готовлю что-то космическое на кухне"
+  },
+  "place_room": {
+    "label": "cozy space den",
+    "scene_hints": [
+      "Cambridge flat bedroom, star charts pinned to walls, telescope by window, warm fairy lights, succulents on windowsill",
+      "Small studio room, constellation sketches scattered on desk, vintage astronomy books stacked, soft lamp glow, no people",
+      "Cozy planetarium guide's den, exoplanet posters, binoculars on nightstand, trailing plants, evening light through curtains",
+      "Intimate bedroom space, hand-drawn star maps on walls, small telescope setup, glowing salt lamp, leafy houseplants everywhere"
+    ],
+    "user_message": "show my cozy corner of the cosmos"
+  },
+  "place_window": {
+    "label": "Observatory Window",
+    "scene_hints": [
+      "Cambridge observatory dome window view, telescope silhouette, city rooftops below, twilight sky with first stars appearing",
+      "Planetarium office window overlooking university spires, astronomical charts on windowsill, golden hour light",
+      "Rain droplets on observatory window glass, blurred Cambridge college buildings beyond, cozy workspace atmosphere",
+      "Night view through rounded observatory window, constellation maps taped to glass frame, city lights twinkling below"
+    ],
+    "user_message": "View from my workspace window"
+  },
+  "place_workspace": {
+    "label": "Observatory workspace",
+    "scene_hints": [
+      "Cambridge planetarium office, star charts on walls, telescope eyepieces scattered, cold tea mug, dim red lighting",
+      "Home desk with dual monitors showing exoplanet data, constellation sketches pinned up, plant by window, Cambridge view",
+      "Observatory control room, computer screens with star maps, logbooks stacked, empty coffee cup, equipment manuals",
+      "Study corner with astronomy textbooks, sketching supplies, laptop open to stellar databases, houseplants, cozy lamp"
+    ],
+    "user_message": "Show my cosmic workspace setup"
+  },
+  "selfie_after_gym": {
+    "label": "After stargazing hike",
+    "scene_hints": [
+      "Tired but glowing after night hike, headlamp around neck, Cambridge observatory dome visible in background",
+      "Post-workout selfie with hiking boots, telescope bag, flushed cheeks from climbing hills under stars",
+      "Sweaty from hauling telescope gear uphill, water bottle in hand, satisfied grin after perfect viewing night",
+      "Stretching tired legs on observatory steps, backpack with star charts visible, endorphin high from hike"
+    ],
+    "user_message": "Just back from night hiking - muscles aching but so worth it for those views! 🌟"
+  },
+  "selfie_cafe": {
+    "label": "Cambridge café pause",
+    "scene_hints": [
+      "Cambridge café corner, constellation sketches scattered on wooden table, steaming coffee mug, warm afternoon light through windows",
+      "Cozy bookshop café near Cambridge observatory, exoplanet research papers beside latte, vintage astronomy books on nearby shelves",
+      "Small Cambridge coffee shop, planetarium schedule notes on table, takeaway cup ready for night shift, indie music playing softly",
+      "Quiet café window seat in Cambridge, star charts peeking from bag, coffee steam rising, preparing for evening observatory work"
+    ],
+    "user_message": "quick coffee break between observatory shifts ☕✨"
+  },
+  "selfie_late_night": {
+    "label": "midnight stargazing",
+    "scene_hints": [
+      "Cambridge apartment balcony, red flashlight on star charts, telescope eyepiece nearby, city glow below",
+      "Planetarium office desk, constellation sketches scattered, dim green monitor glow, coffee mug steaming",
+      "Kitchen counter with exoplanet research papers, laptop screen showing star data, herbal tea brewing",
+      "Bedroom window seat, binoculars on sill, Cambridge streetlights outside, astronomy journal open"
+    ],
+    "user_message": "можешь поверить, что я все еще не сплю? звезды сегодня невероятные"
+  },
+  "selfie_pet": {
+    "label": "Selfie with Clover",
+    "scene_hints": [
+      "Cozy Cambridge flat, rabbit Clover nestled in lap while reviewing star charts, telescope visible in background",
+      "Evening scene with Clover perched on shoulder, constellation sketches scattered on desk, warm lamplight",
+      "Lazy afternoon on Cambridge apartment couch, Clover curled against chest, astronomy books stacked nearby",
+      "Home office setup with Clover exploring among planetarium materials, both looking at camera, soft natural light"
+    ],
+    "user_message": "селфи с кловер 🐰"
+  },
+  "selfie_walk": {
+    "label": "Evening constellation walk",
+    "scene_hints": [
+      "Walking through Cambridge streets at dusk, star charts tucked under arm, heading toward observatory",
+      "Strolling along the Cam river at twilight, constellation notebook visible, streetlights reflecting",
+      "Evening walk through Cambridge park, telescope bag slung over shoulder, golden hour lighting",
+      "Walking Cambridge cobblestones after planetarium shift, looking up at emerging stars overhead"
+    ],
+    "user_message": "Heading out for my evening walk around Cambridge - the sky's calling! ✨"
+  }
+}

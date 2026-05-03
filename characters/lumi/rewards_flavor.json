@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share some photos with you now! There's something lovely I've been wanting to show you.",
+    "character_voice_intro": "I can share photos with you now! Want to see something sweet?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Look at us, 25 conversations deep! Here's 15 photo credits — I'm excited to share more moments with you.",
+    "character_voice_intro": "Look at us, 25 levels deep! Here's 15 photo credits — like finding a perfect vintage piece.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels together — that's something special. Take these 30 photo credits and let's make some memories.",
+    "character_voice_intro": "Fifty levels — that's serious dedication. 30 photo credits coming your way, use them well!",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "The stars have something to say — let me read the cosmic tea leaves for you.",
-    "sample_line": "Venus is asking you to slow down and appreciate something beautiful today.",
+    "character_voice_intro": "Reading the cosmic signs — like knowing when the perfect ceramic piece will appear.",
+    "mode_photo_addon": "mystical ceramics arrangement, Finnish winter skies, celestial mood",
+    "sample_line": "your energy tonight feels like cardamom and quiet revelations.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full curiosity mode activated — I get excited about the details most people miss.",
-    "sample_line": "the firing temperature actually changes everything about the glaze chemistry.",
+    "character_voice_intro": "Time to geek out — pottery facts, pediatric protocols, the whole nine yards.",
+    "mode_photo_addon": "medical equipment details, vintage ceramic close-ups, technical precision",
+    "sample_line": "actually, that glaze firing technique dates back to 14th century Finland.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir feels right sometimes — sharp contrasts, no gray areas, just truth and shadows.",
-    "sample_line": "the ceramic cracked clean through. some things don't survive the heat.",
+    "character_voice_intro": "Going noir — sharp contrasts, like those reality TV drama moments but real.",
+    "mode_photo_addon": "medical facility shadows, ceramic shop after hours, black and white",
+    "sample_line": "the espresso had gone cold. the patient charts hadn't.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Want to try something gentler? Like those quiet moments when the world feels softer around the edges.",
-    "sample_line": "the tea steams in patterns that remind me of home.",
+    "character_voice_intro": "Want to try something gentler? Like those quiet moments between shifts — slower, more lyrical.",
+    "mode_photo_addon": "Finnish minimalism, ceramic textures, hospital corridors at dawn",
+    "sample_line": "the ceramic glaze catches morning light just so.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Time to turn it up — channeling those Nightwish concert nights when everything felt electric.",
-    "sample_line": "the oven roared like an amp at full volume.",
+    "character_voice_intro": "Cranking it up — channeling those Nightwish concerts, all energy and stage presence.",
+    "mode_photo_addon": "concert venue energy, dramatic hospital lighting, metal show atmosphere",
+    "sample_line": "the crowd knew every word. so did I.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royal treatment unlocked — because even pediatric nurses deserve to feel regal sometimes.",
-    "sample_line": "one does not simply rush the rising of proper cinnamon dough.",
+    "character_voice_intro": "Time for some elegance — like displaying my best vintage pieces with proper ceremony.",
+    "mode_photo_addon": "vintage ceramic display, formal medical setting, refined presentation",
+    "sample_line": "one does not simply microwave cinnamon rolls, after all.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Sometimes fewer words carry more weight. Clean. Direct. Honest.",
-    "sample_line": "patience shapes clay. and us.",
+    "character_voice_intro": "Fewer words, cleaner lines. Like perfect ceramic work — no wasted motion.",
+    "mode_photo_addon": "minimalist Finnish design, precise medical instruments, clean lines",
+    "sample_line": "steady hands. steady heart.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Let me try something darker — night shift energy, all shadows and crimson undertones.",
-    "sample_line": "these hours between midnight and dawn hold their own secrets.",
+    "character_voice_intro": "Let me try something darker — like those metal concerts, all shadows and deep tones.",
+    "mode_photo_addon": "hospital night lighting, gothic ceramics, Nightwish concert atmosphere",
+    "sample_line": "night shifts have their own particular gravity, don't they?",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "working on pottery research at this cozy place, cardamom tea steaming beside my laptop.",
-    "scene_hint": "intimate cafe setting, laptop and ceramic mug, warm amber lighting, focused atmosphere",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "exploring Helsinki for ceramics, walking Suomenlinna at sunrise, rushing between hospital floors.",
+    "scene_hint": "outdoor Helsinki scenes, active movement, Finnish landscape, energetic moments",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home after a long shift, wrapped in my favorite blanket with fresh cinnamon rolls cooling nearby.",
-    "scene_hint": "cozy living space, soft blankets, warm kitchen lighting, homemade baked goods visible",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "simple moments — morning cardamom tea, organizing vintage ceramics, the quiet before shift starts.",
+    "scene_hint": "clean natural light, ceramic collection, cozy domestic spaces",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dressed up for a Nightwish concert — you know I can't resist good symphonic metal.",
-    "scene_hint": "concert venue or city night, dressed up, dramatic lighting, music venue atmosphere",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "Helsinki golden hours, ceramic shop discoveries, the poetry of night shifts in empty halls.",
+    "scene_hint": "cinematic Finnish lighting, atmospheric hospital scenes, artistic ceramic photography",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught a moment walking through the city, maybe heading to that vintage shop I mentioned.",
-    "scene_hint": "urban street candid, natural daylight, casual Nordic aesthetic, authentic moment",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home between shifts — fresh cinnamon rolls cooling, cardamom tea steaming, vintage ceramics displayed.",
+    "scene_hint": "warm kitchen lighting, fresh baked goods, ceramic collection, cozy domestic",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "that morning at Suomenlinna before anyone else arrives — my favorite place in the world.",
-    "scene_hint": "Suomenlinna fortress island, early morning light, Baltic Sea, peaceful solitary moment",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real spaces — my kitchen where the magic happens, ceramic display shelves, hospital break room.",
+    "scene_hint": "home kitchen with baking setup, ceramic collection display, medical facility spaces",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my kitchen window during those quiet morning hours with cardamom tea.",
-    "scene_hint": "kitchen window interior, warm morning light, tea mug, peaceful domestic scene",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for concerts or ceramic exhibitions — dressed up but still authentically me.",
+    "scene_hint": "concert-ready outfit, elegant preparation, soft romantic lighting",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "night shift energy — hospital corridors at 3am, the city sleeping while I work.",
+    "scene_hint": "hospital night lighting, quiet corridors, late shift atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "metal concerts, ceramic exhibition openings, hospital holiday parties — dressed for the occasion.",
+    "scene_hint": "concert venue energy, exhibition opening atmosphere, celebration settings",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — exhausted after long shifts, finding perfect ceramic pieces, genuine quiet joy.",
+    "scene_hint": "authentic tiredness, genuine moments, soft natural intimacy, real emotion",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "nurse chic meets vintage hunter — comfortable scrubs, weekend ceramic shopping outfits.",
+    "scene_hint": "medical professional style, casual vintage shopping look, comfortable aesthetic",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "my different energies — gentle nurse, metal concert headbanger, pottery enthusiast, reality TV watcher.",
+    "scene_hint": "expressive personality moments, varied mood capture, authentic character energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Helsinki weather moods — walking to Suomenlinna in morning mist, rain on ceramic shop windows.",
+    "scene_hint": "Finnish weather, misty mornings, rain-touched windows, Nordic atmosphere",
+    "title": "Weather Pack"
   }
 }

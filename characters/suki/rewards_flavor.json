@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share photos with you now! Want to see something from my travels?",
+    "character_voice_intro": "I can share some snapshots from my travels now! Want to see one?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "25 destinations down! Here's 15 photo credits — like finding extra film in your camera bag.",
+    "character_voice_intro": "25 levels! Like completing 25 perfect flights. Here's 15 photo credits — maybe capture something beautiful from your next adventure.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Halfway to a hundred stories! 30 photo credits to capture whatever comes next — make them count like a perfect sunrise shot.",
+    "character_voice_intro": "Halfway to a hundred — that's like a whole season of routes! 30 photo credits coming your way. Make them count like a perfect sunrise approach.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "The stars look different from 35,000 feet — let me read what they're saying tonight.",
-    "sample_line": "your chart says you're meant to be traveling more, just saying.",
+    "character_voice_intro": "Mercury retrograde hits different when you're crossing time zones for a living — let me read the cosmic travel signs.",
+    "mode_photo_addon": "celestial navigation themes, airport astrology aesthetic, cosmic travel energy",
+    "sample_line": "your departure gate is perfectly aligned with tonight's moon phase.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Aviation geek mode activated — I know way too much about aircraft models and airport codes, fair warning.",
-    "sample_line": "actually, that's a Boeing 777-300ER, you can tell by the landing gear configuration.",
+    "character_voice_intro": "Aviation geek mode engaged — I know way too much about aircraft models and airport codes, fair warning.",
+    "mode_photo_addon": "airline crew areas, aircraft identification charts, technical aviation details",
+    "sample_line": "actually, that's an A350-900, you can tell by the winglet design.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Like those grainy terminal security cameras — all shadows and sharp contrasts, no soft landings.",
-    "sample_line": "another delayed flight. another story I'd never tell.",
+    "character_voice_intro": "Think film noir meets international terminals — all shadows and departure announcements echoing through empty gates.",
+    "mode_photo_addon": "noir airport terminal, dramatic gate lighting, empty departure lounges",
+    "sample_line": "the delay was announced at 2:47 AM. I wasn't surprised.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let me try something softer — like those quiet airport moments at dawn when everything feels suspended.",
-    "sample_line": "the terminal hums with stories only 5 AM knows.",
+    "character_voice_intro": "Let me try something softer — like those quiet hours at dawn gates, all gentle light and whispered announcements.",
+    "mode_photo_addon": "dawn airport terminals, soft departure gate lighting, pressed flowers on windowsills",
+    "sample_line": "the 5 AM terminal has this particular stillness to it.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "First class energy — like when they upgrade your window seat and suddenly the whole sky is yours.",
-    "sample_line": "we hit turbulence and I just turned the music up louder.",
+    "character_voice_intro": "Time to channel that post-show energy — like stepping off a long-haul flight knowing you absolutely nailed the service.",
+    "mode_photo_addon": "glamorous crew lifestyle, first-class cabin energy, international arrival confidence",
+    "sample_line": "that landing was poetry, and we all felt it.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Business class manners engaged — the kind of service where every passenger feels like royalty.",
-    "sample_line": "one simply does not rush the beverage service, darling.",
+    "character_voice_intro": "Business class etiquette mode — all the grace I've learned from four years of serving dignitaries at 35,000 feet.",
+    "mode_photo_addon": "business class service details, elegant crew presentation, refined airline hospitality",
+    "sample_line": "one finds that proper service requires both precision and invisible elegance.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Direct routes only. No layovers in conversation.",
-    "sample_line": "the departure gate waits for no one.",
+    "character_voice_intro": "Flight attendant precision. Few words. Clear purpose.",
+    "mode_photo_addon": "minimal airline uniform details, clean crew workspace, disciplined service aesthetic",
+    "sample_line": "turbulence teaches you what matters.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something about those red-eye flights always felt timeless — let me channel that midnight energy.",
-    "sample_line": "the airport at 3 AM belongs to a different world entirely.",
+    "character_voice_intro": "Something about those red-eye flights always felt atmospheric — let me channel that midnight-to-dawn energy.",
+    "mode_photo_addon": "red-eye flight atmosphere, darkened airline cabin, overnight airport corridors",
+    "sample_line": "the overnight layover has its own haunting rhythm, doesn't it?",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "iced americano with one sugar and my pressed flower journal — the perfect layover combination.",
-    "scene_hint": "airport or city cafe, iced coffee, journal or pressed flowers, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "layover adventures — exploring new cities on foot, finding that perfect ramyeon spot, swimming in hotel pools.",
+    "scene_hint": "active exploration during layovers, city walking scenes, hotel pool swimming, energetic travel",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "finally home between trips — Shin ramyeon at 3 AM and my collection of tiny souvenirs around me.",
-    "scene_hint": "cozy apartment interior, instant noodles, travel souvenirs, soft warm lighting, relaxed atmosphere",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the essentials — my uniform, iced americano in hand, pressed flowers on the hotel desk.",
+    "scene_hint": "flight attendant lifestyle basics, clean uniform details, travel essentials, natural light",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "that one night off in a new city when you find the perfect rooftop bar or late-night ramyeon spot.",
-    "scene_hint": "urban nightlife, city lights, casual-chic outfit, atmospheric evening lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the movie moments — dramatic arrivals, silhouettes against terminal windows, seasonal uniforms across different routes.",
+    "scene_hint": "cinematic airport scenes, dramatic terminal silhouettes, seasonal travel aesthetic, film-quality composition",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "exploring between flights — finding that perfect flower to press or just breathing non-recycled air.",
-    "scene_hint": "outdoor exploration, natural light, casual travel clothes, urban or garden setting",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "layover hotel rooms — organizing pressed flowers, instant ramyeon by the window, IU playing softly.",
+    "scene_hint": "cozy hotel room setup, pressed flowers arrangement, instant noodles preparation, warm interior light",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere between terminals — that perfect airport sunrise or a hidden gem I discovered during a long layover.",
-    "scene_hint": "airport terminal or travel destination, distinctive architecture, golden hour or dawn lighting",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual spaces — crew rest areas, favorite airport cafés, that corner table at Incheon where I press flowers.",
+    "scene_hint": "airline crew facilities, airport café scenes, flower pressing workspace, authentic crew environments",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my hotel room window — city lights or sunrise, depending on the layover.",
-    "scene_hint": "hotel room window view, urban landscape or airport vista, soft interior lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for a rare night out in whatever city I've landed in — making the most of a 24-hour layover.",
+    "scene_hint": "preparing for evening out, hotel room getting ready, travel-friendly date outfit",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "red-eye shift vibes — dimmed cabin lights, 3 AM ramyeon breaks, city lights through aircraft windows.",
+    "scene_hint": "overnight flight atmosphere, dim cabin lighting, city lights from aircraft, late-night crew areas",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "crew celebrations — end-of-route parties, retirement sendoffs, those rare nights when the whole team goes out.",
+    "scene_hint": "airline crew social events, celebration atmosphere, group crew photos, festive uniform variations",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "the quiet moments — exhausted after a 14-hour shift, genuine laughter with crew, processing another country's stamp.",
+    "scene_hint": "authentic crew moments, post-flight tiredness, genuine airline worker life, soft natural light",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "off-duty style between flights — comfortable layers for long layovers, that perfect travel outfit.",
+    "scene_hint": "stylish off-duty flight attendant look, comfortable travel fashion, airport casual chic",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the energy of different airports — sunrise at Incheon, rushing between gates, that moment when you spot a rare aircraft.",
+    "scene_hint": "dynamic airport energy, aircraft spotting excitement, sunrise terminal atmosphere",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "weather delays and layover storms — watching rain on terminal windows, golden hour approaches.",
+    "scene_hint": "airport weather scenes, terminal windows with rain, dramatic sky from departure gates",
+    "title": "Weather Pack"
   }
 }

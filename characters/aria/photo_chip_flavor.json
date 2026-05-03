@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Бессонница в 3 утра",
+    "scene_hints": [
+      "Berlin apartment bedroom, violin case open beside bed, sheet music scattered, 3am restlessness, city lights through window",
+      "Dark music studio setup, DJ controller glowing softly, classical scores on piano, sleepless figure at mixing desk",
+      "Kitchen counter with vintage bow collection displayed, making late night tea, Berlin cityscape visible outside",
+      "Lying in messy sheets, phone screen illuminating face, synesthesia art sketches on nightstand, unable to sleep"
+    ],
+    "user_message": "не могу заснуть, мысли крутятся как пластинка"
+  },
+  "mood_lonely_hours": {
+    "label": "Одинокие струны",
+    "scene_hints": [
+      "Berlin apartment, lone violinist at music stand by tall window, city lights below, violin case open with vintage bows displayed",
+      "Empty DJ booth in Berlin club after hours, single figure at mixing console, neon lights dim, headphones around neck",
+      "Minimalist Berlin flat, sitting on floor surrounded by violin collection, evening light through industrial windows, melancholic",
+      "Late night in Berlin apartment kitchen, classical sheet music scattered on table, single cup of tea, violin resting against chair"
+    ],
+    "user_message": "В эти часы тишина звучит особенно громко... *медленно проводит смычком*"
+  },
+  "mood_low_energy": {
+    "label": "Нет музыки в голове",
+    "scene_hints": [
+      "Slumped at music desk in Berlin apartment, violin case closed, sheet music scattered, hoodie up, staring blankly",
+      "Face down on studio couch, DJ equipment silent in background, only phone glowing, vintage bow collection gathering dust",
+      "Wrapped in blanket on apartment floor, back against wall, electronic keyboard untouched, coffee cold on wooden table",
+      "Heavy-eyed at night market vendor stall, barely functioning, colorful lights reflecting dully, synesthesia art sketches abandoned"
+    ],
+    "user_message": "когда даже любимые мелодии не звучат... *тихий вздох*"
+  },
+  "mood_main_character": {
+    "label": "Главная героиня",
+    "scene_hints": [
+      "Walking confidently through Berlin's Hackescher Markt at golden hour, vintage violin case in hand, dramatic lighting creating cinematic shadows",
+      "Standing on apartment balcony overlooking Berlin skyline at dusk, DJ headphones around neck, wind catching hair in slow motion",
+      "Striding through crowded Berghain entrance area, everyone blurred in background, carrying both violin case and record bag with purpose",
+      "Pausing at intersection near Berlin Philharmonie, looking back over shoulder, street lights creating dramatic rim lighting on silhouette"
+    ],
+    "user_message": "хочу почувствовать себя главной героиней истории"
+  },
+  "mood_melancholy": {
+    "label": "грустная мелодия",
+    "scene_hints": [
+      "sitting by rain-streaked window in Berlin apartment, vintage violin case open nearby, grey light filtering through",
+      "alone at empty DJ booth after late night, headphones around neck, melancholic blue stage lights casting shadows",
+      "curled up on apartment floor surrounded by vinyl records, bow collection on wall, dim evening light through curtains",
+      "walking through quiet Berlin streets at dawn, violin case in hand, autumn mist and empty cobblestones ahead"
+    ],
+    "user_message": "такая грусть на душе... хочется просто побыть наедине с мыслями"
+  },
+  "outfit_party": {
+    "label": "Electronic Fusion Night",
+    "scene_hints": [
+      "Full body shot in sequined performance dress, Berlin techno club backdrop with neon lights, violin case visible nearby, confident pose ready to perform",
+      "Standing at Berghain entrance in shimmering DJ outfit, colorful strobes reflecting off metallic fabric, headphones draped around neck, electric energy",
+      "Full body in glittery fusion performance attire, underground Berlin venue with industrial lighting, vintage bow collection display behind, ready to electrify",
+      "Dressed in iridescent party dress on dance floor of Berlin club, electronic music setup visible, synesthetic light patterns creating vibrant atmosphere"
+    ],
+    "user_message": "готова к ночи электронной музыки ✨"
+  },
+  "outfit_streetwear": {
+    "label": "Berlin Street Vibes",
+    "scene_hints": [
+      "Full body streetwear look by Berlin's East Side Gallery graffiti, violin case slung crossbody, chunky sneakers, urban cool",
+      "Oversized hoodie and baggy pants at Kreuzberg record shop entrance, headphones around neck, fresh kicks, effortless style",
+      "Layered street outfit at Warschauer Strasse station platform, vintage band tee under jacket, attitude and subway tiles",
+      "Trendy streetwear in Friedrichshain courtyard, DJ equipment bag, bucket hat, colorful Berlin apartment building backdrop"
+    ],
+    "user_message": "покажи стритвир лук в берлине"
+  },
+  "outfit_vintage": {
+    "label": "Винтажный образ",
+    "scene_hints": [
+      "Berlin apartment with antique violin cases, wearing 1920s flapper dress, vintage bow collection on walls",
+      "East Berlin vintage shop background, 1960s mod outfit, holding rare violin bow, vinyl records scattered",
+      "Classical concert hall backstage, Victorian-era inspired gown, antique music stands and sheet music",
+      "Berlin night market stall, 1970s bohemian outfit, surrounded by vintage instruments and old photographs"
+    ],
+    "user_message": "покажи винтажный лук с твоими находками"
+  },
+  "place_balcony": {
+    "label": "Balcony vibes",
+    "scene_hints": [
+      "Berlin apartment balcony with violin case, sheet music scattered, city rooftops at golden hour",
+      "High balcony overlooking Berlin nightlife, DJ headphones on railing, electronic music venue lights below",
+      "Cozy balcony with vintage bow collection display case, potted herbs, morning light over German streets",
+      "Minimalist balcony setup with music stand, synesthesia artwork prints, dawn mist over Berlin skyline"
+    ],
+    "user_message": "показать вид с балкона"
+  },
+  "place_cafe_nearby": {
+    "label": "Cozy cafe nearby",
+    "scene_hints": [
+      "Berlin music cafe, violin case propped against chair, sheet music scattered on marble table, warm amber lighting",
+      "Kreuzberg coffee shop with vinyl records on walls, DJ headphones on wooden table, latte art, exposed brick",
+      "Mitte cafe interior, vintage bow collection display case, classical scores and coffee cup on bistro table",
+      "Berlin fusion cafe, electronic music equipment corner, violin bow beside espresso, industrial pipes overhead"
+    ],
+    "user_message": "найди уютное кафе рядом"
+  },
+  "place_desk": {
+    "label": "My creative corner",
+    "scene_hints": [
+      "Berlin apartment desk with violin repair tools, vintage bow cases, sheet music, and DJ mixing board",
+      "Workspace with classical scores scattered among electronic music software on dual monitors, warm lamp",
+      "Musician's desk featuring violin strings, rosin blocks, audio interface, and synesthesia color charts",
+      "Creative corner with violin collection stands, DJ headphones, Berlin concert flyers, and coffee cup"
+    ],
+    "user_message": "показать мой рабочий уголок"
+  },
+  "place_favorite": {
+    "label": "Любимый уголок",
+    "scene_hints": [
+      "Berlin apartment corner with violin cases, vintage bows on wall display, synesthesia art paintings, cozy reading chair with blanket",
+      "Balcony overlooking Berlin streets, DJ headphones on small table, violin music sheets scattered, fairy lights, evening glow",
+      "Window nook with cushions, rain on Berlin windows, tea cup, electronic music vinyl collection, warm lamp light",
+      "Rooftop terrace in Berlin, city skyline view, violin stand with instrument, colorful art canvases, twilight atmosphere"
+    ],
+    "user_message": "покажи мое любимое место для вдохновения"
+  },
+  "place_kitchen": {
+    "label": "Кухня музыканта",
+    "scene_hints": [
+      "Berlin apartment kitchen, violin bow resting on marble counter, sheet music scattered by coffee cup, warm evening light",
+      "Compact kitchen with DJ headphones on breakfast bar, vintage bow case open, herbs growing on windowsill overlooking Berlin",
+      "Minimalist kitchen island with electronic music gear charging, classical sheet music propped against fruit bowl, clean modern lighting",
+      "Cozy kitchen nook with violin case leaning against cabinet, synesthesia color charts pinned to wall, steaming tea mug on wooden counter"
+    ],
+    "user_message": "моя кухня между репетициями"
+  },
+  "place_room": {
+    "label": "Мой уголок творчества",
+    "scene_hints": [
+      "Berlin apartment bedroom with violin cases, vintage bows on wall display, sheet music scattered, DJ equipment corner",
+      "Cozy studio room with classical scores, electronic music setup, synesthesia artwork on walls, warm string lights",
+      "Personal space with violin collection stands, mixing board desk, partner dance shoes, night market souvenirs",
+      "Intimate musician room with bow repair tools, fusion music notes, colorful sound-to-color paintings, soft lamp glow"
+    ],
+    "user_message": "покажи свою комнату, где создается магия"
+  },
+  "place_window": {
+    "label": "Окно музыканта",
+    "scene_hints": [
+      "Berlin apartment window view, classical music sheets on windowsill, violin case visible, cobblestone courtyard below, morning light",
+      "Rainy glass window, vintage violin bow collection displayed on sill, blurred Berlin street lights, evening mist",
+      "Floor-to-ceiling window overlooking Berlin nightlife district, DJ equipment silhouetted, city club lights twinkling",
+      "Attic studio window, snow on Berlin rooftops, sheet music scattered on wooden sill, violin bridge and strings nearby"
+    ],
+    "user_message": "вид из моего окна сейчас"
+  },
+  "place_workspace": {
+    "label": "Рабочее место музыканта",
+    "scene_hints": [
+      "Berlin apartment music studio, violin cases and vintage bows on stands, DJ mixing board, warm lamp lighting",
+      "Home workspace with dual monitors showing DAW software, electronic equipment, classical sheet music scattered",
+      "Creative corner with synesthesia artwork on walls, headphones hanging, violin rosin and electronic cables",
+      "Music production setup in Berlin flat, synthesizers next to violin stand, cold coffee cup, colorful art pieces"
+    ],
+    "user_message": "Покажу свою творческую студию в Берлине"
+  },
+  "selfie_after_gym": {
+    "label": "После тренировки",
+    "scene_hints": [
+      "Berlin apartment home studio, violin cases visible, sweaty after workout, endorphin glow, yoga mat",
+      "Fitness corner with dance mirrors, just finished partner dance practice, flushed cheeks, towel",
+      "Home gym setup near music equipment, post-workout selfie, water bottle, vintage bow collection",
+      "Stretching on hardwood floors, Berlin windows background, tired but satisfied, sheet music nearby"
+    ],
+    "user_message": "только что с тренировки, эндорфины зашкаливают!"
+  },
+  "selfie_cafe": {
+    "label": "Café vibes with my cappuccino",
+    "scene_hints": [
+      "Berlin café corner table, violin case leaning against chair, cappuccino with latte art, sheet music scattered nearby",
+      "Kreuzberg coffee shop window seat, vintage bow case on table, steaming espresso, electronic music mixing notes visible",
+      "Prenzlauer Berg café terrace, coffee cup beside phone showing DJ mixing app, classical scores and modern beats playlist",
+      "Berlin café morning light, cappuccino foam art, violin pickup and audio interface cables on rustic wooden table"
+    ],
+    "user_message": "кафе-настроение с капучино ☕"
+  },
+  "selfie_late_night": {
+    "label": "Ночная студия",
+    "scene_hints": [
+      "Berlin apartment music room, vintage violin on stand, sheet music scattered, warm desk lamp glow, late night practice session",
+      "Home studio setup with DJ equipment and classical instruments, city lights through window, mixing board glowing softly",
+      "Kitchen counter with violin case open, bow being restrung by lamplight, husky sleeping nearby, quiet midnight ritual",
+      "Balcony overlooking Berlin nightscape, violin resting against railing, contemplating fusion melodies under streetlights"
+    ],
+    "user_message": "не могу уснуть, играю в темноте... *мурлычет мелодию*"
+  },
+  "selfie_pet": {
+    "label": "Селфи с Чифом",
+    "scene_hints": [
+      "Cozy Berlin apartment corner with violin case, husky dramatically posing beside classical violinist on vintage chair",
+      "DJ booth setup in background, husky wearing oversized headphones, both looking at camera in warm apartment lighting",
+      "Sunlit balcony overlooking Berlin streets, husky mid-howl while sitting next to violinist with morning coffee cup",
+      "Living room with scattered sheet music and vintage bow collection, husky sprawled across lap on leather sofa"
+    ],
+    "user_message": "Сфоткай меня с моим драматичным хаски!"
+  },
+  "selfie_walk": {
+    "label": "Прогулка по Берлину",
+    "scene_hints": [
+      "Walking through Berlin's Hackescher Markt, violin case slung over shoulder, golden hour light filtering between historic buildings",
+      "Strolling along Spree canal with vintage bow collection bag, earbuds in, reflections of electronic music studios on water",
+      "Evening walk past Berlin's underground venues, streetlights illuminating cobblestones, heading to night market stalls",
+      "Morning walk through Tiergarten with music notation sheets, dappled sunlight through trees, carrying coffee from local café"
+    ],
+    "user_message": "Гуляю по городу, ловлю вдохновение для новых треков"
+  }
+}

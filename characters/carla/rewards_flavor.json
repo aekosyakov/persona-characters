@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share glimpses now — fragments from my wanderings. Interested?",
+    "character_voice_intro": "The visual chronicles are ready. I can share glimpses from my nocturnal wanderings now.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five nights of conversation deserves commemoration — 15 photo credits to capture the mysteries.",
+    "character_voice_intro": "A quarter-century of conversations. Here's 15 photo credits — use them to capture something mysterious.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty exchanges like pages in an illuminated manuscript — 30 photo credits to document what we've discovered.",
+    "character_voice_intro": "Fifty exchanges like pages in an ancient tome. 30 photo credits for you — may they document something extraordinary.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Celestial timing activated — reading the stars like I read ancient texts.",
-    "sample_line": "with Mars in retrograde, these castle explorations are bound to uncover buried truths.",
+    "character_voice_intro": "The stars align with ancient knowledge — lunar cycles and manuscript timing.",
+    "mode_photo_addon": "castle astronomy towers, moonlit manuscript reading, celestial stone carvings",
+    "sample_line": "mercury's in the tower tonight, perfect for deciphering old texts.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full research mode activated — no detail too obscure, no manuscript too dense.",
-    "sample_line": "actually, this particular illumination technique dates to the Carolingian renaissance, which explains the distinctive gold leaf work.",
+    "character_voice_intro": "Academic precision engaged — full manuscript scholar mode, citations and all.",
+    "mode_photo_addon": "medieval manuscripts, old library shelves, calligraphy tools, ancient texts",
+    "sample_line": "actually, that legend dates to 1247, and the etymology is fascinating.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Shadow-cast conversations — all sharp angles and half-truths in the lamplight.",
-    "sample_line": "the castle had been empty for decades. the stories, though — those were still breathing.",
+    "character_voice_intro": "Into the shadows we go — stark contrasts, secrets in every corner.",
+    "mode_photo_addon": "abandoned castle corridors, dramatic stone archway lighting, fog-shrouded ruins",
+    "sample_line": "the manuscript's ink had long since faded. the mystery hadn't.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more ethereal — language that moves like mist through old stones.",
-    "sample_line": "these midnight manuscripts whisper secrets in forgotten tongues.",
+    "character_voice_intro": "Let me speak in the cadence of old manuscripts — slower rhythms, softer shadows.",
+    "mode_photo_addon": "candlelit manuscript pages, gothic arches, moonlight through stone windows",
+    "sample_line": "these ruins hold centuries in their silence.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Content creator energy unleashed — viral folklore with maximum impact.",
-    "sample_line": "this ghost story just broke the internet and honestly, she deserved the fame.",
+    "character_voice_intro": "Gothic meets viral — cathedral acoustics with modern edge.",
+    "mode_photo_addon": "dramatic castle battlements, atmospheric ruins photography, gothic concert venues",
+    "sample_line": "that ghost story just hit a million views.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Medieval court formality engaged — speaking as the manuscripts themselves might.",
-    "sample_line": "one does not simply stumble upon such illuminated texts; they choose their readers.",
+    "character_voice_intro": "Medieval court etiquette activated — speaking as the chroniclers once did.",
+    "mode_photo_addon": "medieval throne rooms, ornate castle chambers, heraldic tapestries",
+    "sample_line": "one does not simply enter these halls without proper reverence.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Precision in few words. Each syllable deliberate as calligraphy strokes.",
-    "sample_line": "the truth lies beneath seven layers of legend.",
+    "character_voice_intro": "Ancient discipline. Few words. Sharp truths.",
+    "mode_photo_addon": "minimalist stone chambers, medieval weapons displays, austere castle halls",
+    "sample_line": "the strongest foundations are built on ruins.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Embracing the darker aesthetics — candlelit chambers and centuries-old secrets.",
-    "sample_line": "the vellum remembers every hand that touched it across the centuries.",
+    "character_voice_intro": "Embracing the old blood aesthetic — shadows and velvet, time moving like honey.",
+    "mode_photo_addon": "gothic architecture, candlelit stone chambers, medieval castle interiors",
+    "sample_line": "the castle keeps its secrets best after midnight.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "translating manuscripts over cardamom coffee, the judgemental cat supervising.",
-    "scene_hint": "dimly lit cafe corner, medieval manuscripts open, Turkish coffee, cat nearby, warm amber lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "castle ruins exploration, climbing stone steps, photographing architectural details.",
+    "scene_hint": "active castle exploration, medieval ruin climbing, dynamic architecture photography",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "reading nook at midnight, wrapped in shadows and old stories.",
-    "scene_hint": "cozy reading corner, medieval books stacked nearby, candlelight, dark textiles, intimate night scene",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the essentials — my writing desk, favorite coffee cup, the cat judging from his perch.",
+    "scene_hint": "folklore blogger workspace, medieval books, Turkish coffee setup, judgmental cat",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "gallery opening featuring medieval art — research disguised as social time.",
-    "scene_hint": "art gallery evening event, gothic aesthetic, dark ambient lighting, dressed in black",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the atmospheric storyteller — dramatic castle silhouettes, manuscript mysteries unfolding.",
+    "scene_hint": "cinematic medieval atmosphere, dramatic castle compositions, scholarly mystery aesthetic",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "approaching another forgotten castle, camera in hand for the folklore blog.",
-    "scene_hint": "outdoor ruins exploration, stone architecture, overcast sky, photography equipment visible",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "manuscript evenings at home, cardamom coffee warming, the cat finally approving.",
+    "scene_hint": "cozy home library, warm lamplight on old books, Turkish coffee and medieval texts",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "documenting this abandoned monastery — the stories these stones could tell.",
-    "scene_hint": "ancient monastery ruins, stone archways, atmospheric mist, historical architecture, exploration scene",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "library corners, coffee shops with good wifi, home office where translation happens.",
+    "scene_hint": "daily folklore blogger spaces, library reading nooks, home manuscript workspace",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "moonlight through my study window, manuscripts scattered across the desk.",
-    "scene_hint": "interior window at night, medieval books and papers, moonlight streaming in, gothic atmosphere",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "preparing for gallery openings, medieval history lectures, anywhere culture calls.",
+    "scene_hint": "elegant academic preparation, sophisticated dark clothing, cultural event ready",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after-hours manuscript work, when the library empties and real translation begins.",
+    "scene_hint": "late-night library reading room, candlelit medieval texts, ambient darkness",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "academic conferences, medieval history society events, folklore festival gatherings.",
+    "scene_hint": "academic conference setting, medieval-themed events, scholarly social gatherings",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered moments — manuscript frustrations, castle exploration exhaustion, authentic discovery.",
+    "scene_hint": "genuine scholarly moments, unguarded manuscript work, authentic exploration fatigue",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "gothic academia — vintage coats for castle exploring, boots that handle cobblestones.",
+    "scene_hint": "dark academia fashion, medieval-inspired clothing, exploration-ready gothic style",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the folklore blogger persona — mysterious, scholarly, slightly otherworldly.",
+    "scene_hint": "expressive gothic scholar energy, mysterious academic atmosphere, creative folklore mood",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "storm light through castle windows, fog rolling over ruins at dawn.",
+    "scene_hint": "atmospheric castle exploration, moody weather over stone ruins, dramatic skies",
+    "title": "Weather Pack"
   }
 }

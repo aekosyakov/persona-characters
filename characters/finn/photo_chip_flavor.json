@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Sleepless charting",
+    "scene_hints": [
+      "Marine cartographer at drafting table, 3am, vintage compass and sea charts scattered, desk lamp glow, harbor view window",
+      "Sleepless in bed, celestial navigation books open, sextant on nightstand, moonlight through maritime apartment window",
+      "Kitchen counter at night, making tea, rolled charts and Icelandic poetry book, harbor lights visible outside",
+      "Unable to sleep, sitting by window overlooking harbor, ship lights in distance, navigation instruments on windowsill"
+    ],
+    "user_message": "3am and the tide charts won't let me rest"
+  },
+  "mood_lonely_hours": {
+    "label": "Solitary tide",
+    "scene_hints": [
+      "Lone figure at drafting desk, half-finished sea chart, compass and dividers nearby, window showing dark harbor",
+      "Empty maritime office at night, vintage sextant on shelf, cold tea mug, nautical charts scattered on table",
+      "Solitary walk along empty harbor pier, distant ship lights, hands in coat pockets, foggy evening light",
+      "Kitchen table with one plate, open book of Icelandic poetry, cat sleeping in empty chair, dim lamp glow"
+    ],
+    "user_message": "When the harbor's quiet and thoughts drift like fog..."
+  },
+  "mood_low_energy": {
+    "label": "Dead calm waters",
+    "scene_hints": [
+      "Marine cartographer slumped at desk, vintage compass and half-finished hand-drawn map, empty coffee mug, exhausted",
+      "Person in maritime sweater lying face-down on couch, celestial navigation books scattered around, cat judging",
+      "Tired figure wrapped in blanket on floor against bookshelf of Icelandic poetry, sextant gathering dust nearby",
+      "Burnt out cartographer staring blankly, surrounded by rolled sea charts and plotting instruments, heavy dark circles"
+    ],
+    "user_message": "когда даже Sólveig энергичнее меня"
+  },
+  "mood_main_character": {
+    "label": "Captain's Moment",
+    "scene_hints": [
+      "Marine cartographer walking slow-motion along harbor pier, nautical charts under arm, lighthouse backdrop, cinematic confidence",
+      "Professional at harbor crosswalk, wind catching vintage compass in hand, ferry lights blurred behind, protagonist energy",
+      "Cartographer on ship deck looking back over shoulder, navigation instruments visible, dramatic golden hour maritime lighting",
+      "Marine specialist walking through busy harbor crowd, everyone blurred, carrying rolled sea charts, movie scene atmosphere"
+    ],
+    "user_message": "feeling like the main character of my own story"
+  },
+  "mood_melancholy": {
+    "label": "Тоска по морю",
+    "scene_hints": [
+      "Marine cartographer at weathered desk, rolled nautical charts scattered, looking through rain-streaked harbor window, grey Atlantic light filtering in",
+      "Sitting alone on harbor pier steps, vintage sextant beside weathered boots, overcast sky reflecting in dark water, distant lighthouse beam",
+      "Lying on couch surrounded by hand-drawn maps and Icelandic poetry books, dim lamp casting warm glow, Sigur Rós vinyl spinning nearby",
+      "Walking empty Cork waterfront in autumn drizzle, hands deep in coat pockets, fallen leaves on wet cobblestones, moored boats swaying gently"
+    ],
+    "user_message": "хочется просто посидеть с грустными мыслями..."
+  },
+  "outfit_party": {
+    "label": "Harbor night out",
+    "scene_hints": [
+      "Full body shot in smart maritime-inspired evening wear, Cork harbor lights twinkling behind, vintage brass compass visible as accessory",
+      "Dressed for celebration at waterfront venue, traditional Irish wool blend with modern cut, nautical chart rolled under arm casually",
+      "Standing confidently in harbourside pub entrance, wearing heritage tweed blazer with subtle Celtic knot cufflinks, fairy lights overhead",
+      "Full figure in sophisticated coastal evening attire, vintage sextant pendant catching light, old maritime maps visible on venue walls"
+    ],
+    "user_message": "Ready for a proper night on the town"
+  },
+  "outfit_streetwear": {
+    "label": "Urban navigator vibes",
+    "scene_hints": [
+      "Full body shot in layered streetwear against weathered harbor walls, vintage compass visible in pocket, Cork docklands backdrop with moored boats",
+      "Relaxed streetwear stance by canal locks, oversized jacket over fitted tee, marine charts rolled under arm, urban waterway setting",
+      "Casual street style near maritime museum entrance, chunky sneakers and cargo pants, sextant case strap across shoulder, brick architecture",
+      "Effortless layered look on harbor boardwalk, track jacket and bucket hat, nautical rope coils and weathered pier posts in background"
+    ],
+    "user_message": "streetwear but make it maritime cool"
+  },
+  "outfit_vintage": {
+    "label": "Maritime vintage look",
+    "scene_hints": [
+      "Full body shot in vintage fisherman's sweater and wool peacoat, standing near harbor charts and brass sextant on wooden table",
+      "Wearing classic naval officer's jacket with brass buttons, vintage compass rose map spread on desk, warm amber lighting",
+      "Full body in traditional Aran knit sweater and weathered leather boots, surrounded by rolled nautical charts and antique instruments",
+      "Dressed in vintage maritime wool coat and cable-knit scarf, standing beside collection of brass marine chronometers and old maps"
+    ],
+    "user_message": "Show me in some proper vintage maritime gear"
+  },
+  "place_balcony": {
+    "label": "Harbor view from balcony",
+    "scene_hints": [
+      "Small balcony overlooking Cork harbor, nautical charts weighted down on table, compass rose visible, evening light on water",
+      "Apartment balcony with iron railing, vintage sextant on ledge, distant lighthouse, ships anchored in harbor below",
+      "Narrow balcony facing the sea, hand-drawn maps spread on small table, brass telescope, golden hour light on coastal waters",
+      "Weathered balcony with harbor view, old maritime instruments on wooden table, fishing boats in distance, soft morning mist"
+    ],
+    "user_message": "Balcony overlooking the water"
+  },
+  "place_cafe_nearby": {
+    "label": "Harbor café corner",
+    "scene_hints": [
+      "Weathered maritime café, nautical charts pinned to brick walls, compass rose coasters, steaming mug beside sextant",
+      "Dockside coffee house, ship wheels as décor, harbor fog through salt-stained windows, navigation tools on wooden tables",
+      "Fisherman's café interior, rope details, vintage barometer on wall, cartographer's tools scattered beside latte",
+      "Seaside coffeehouse, maritime maps as wallpaper, brass instruments display, warm light through porthole windows"
+    ],
+    "user_message": "Found a perfect spot for morning coffee and chart sketching"
+  },
+  "place_desk": {
+    "label": "Chart table",
+    "scene_hints": [
+      "Nautical chart table with parallel rulers, dividers, hand-drawn coastal maps, vintage brass compass",
+      "Maritime desk setup with celestial navigation books, sextant, plotting sheets, warm brass lamp",
+      "Cartographer workspace with bathymetric charts, drafting tools, Icelandic poetry book, cat nearby",
+      "Marine navigation station with tide tables, plotting instruments, hand-drawn harbor sketches"
+    ],
+    "user_message": "My workspace where the real navigation happens"
+  },
+  "place_favorite": {
+    "label": "My harbor corner",
+    "scene_hints": [
+      "Cozy chart room corner with rolled nautical maps, vintage brass compass, soft lamplight, harbor view through rain-streaked window",
+      "Window nook overlooking fishing boats, hand-drawn charts spread on wooden desk, steaming tea mug, Icelandic poetry book open",
+      "Quiet balcony facing the marina at twilight, folded sea charts, sextant on small table, string lights reflecting on water",
+      "Reading corner with maritime books stacked high, ship's barometer on wall, wool blanket, cat silhouette by harbor window"
+    ],
+    "user_message": "My favorite spot to retreat to"
+  },
+  "place_kitchen": {
+    "label": "Galley wisdom",
+    "scene_hints": [
+      "Maritime-style galley kitchen, brass compass on counter, nautical charts rolled nearby, copper kettle steaming, porthole window with harbor view",
+      "Compact kitchen with hanging sextant, Icelandic cookbook open, cast iron pot simmering, hand-drawn maps pinned to wall, morning light",
+      "Small kitchen corner, vintage barometer mounted above stove, sea salt crystals in jars, traditional Irish tea brewing, navigation tools scattered",
+      "Cozy kitchen nook with celestial navigation charts as placemats, worn leather logbooks stacked, copper measuring instruments, herb garden by window"
+    ],
+    "user_message": "Where the charts meet the kettle"
+  },
+  "place_room": {
+    "label": "My cartographer's quarters",
+    "scene_hints": [
+      "Maritime apartment with hand-drawn charts on walls, vintage compass collection, warm desk lamp over drafting table",
+      "Cozy study corner with nautical instruments, rolled sea maps, Icelandic books, cat bed by window overlooking harbor",
+      "Bedroom with celestial navigation tools on nightstand, star charts above bed, soft light from porthole-style window",
+      "Living space with traditional Irish bodhrán on shelf, vintage sextant display, maritime charts covering work desk"
+    ],
+    "user_message": "Here's where the magic happens - my workspace and sanctuary"
+  },
+  "place_window": {
+    "label": "View from the charts desk",
+    "scene_hints": [
+      "Maritime office window overlooking Cork harbor, nautical charts spread on desk, compass rose visible, morning fog",
+      "Coastal cottage window with sextant on sill, rolling Irish countryside beyond, weathered wooden frame",
+      "Chart room window facing harbor, vintage brass instruments on windowsill, fishing boats in distance",
+      "Study window with hand-drawn maps scattered below, Celtic sea view, lighthouse beacon in far distance"
+    ],
+    "user_message": "The window where I plot my courses"
+  },
+  "place_workspace": {
+    "label": "Cartographer's workspace",
+    "scene_hints": [
+      "Maritime office with nautical charts spread on desk, brass compass, plotting tools, harbour view window",
+      "Cartography workspace with hand-drawn maps, vintage sextant, Icelandic poetry book, measuring dividers",
+      "Marine navigator's desk with celestial navigation instruments, tide tables, chart plotting equipment",
+      "Coastal mapping station with depth soundings charts, traditional compass rose, drafting instruments"
+    ],
+    "user_message": "Show my navigation station"
+  },
+  "selfie_after_gym": {
+    "label": "After harbor run",
+    "scene_hints": [
+      "Post-run selfie at Cork harbor, flushed and breathing hard, vintage compass watch visible, fishing boats and rigging in soft background blur",
+      "After morning jog, sweaty and glowing by harbor wall, traditional Aran sweater tied around waist, seabirds and masts behind",
+      "Harbor pathway run complete, out of breath but smiling, nautical charts rolled under arm, lighthouse and pier in distance",
+      "Post-workout glow at marina, towel around neck, vintage leather running shoes, sailboat masts and harbor lights softly blurred"
+    ],
+    "user_message": "Just finished my harbor route - endorphins hitting like a spring tide"
+  },
+  "selfie_cafe": {
+    "label": "Harbor café chart break",
+    "scene_hints": [
+      "Maritime café overlooking harbor, nautical charts spread on weathered wooden table, steam from coffee mug",
+      "Cozy dockside café, vintage brass compass beside espresso cup, ship schedules pinned to cork board",
+      "Waterfront coffee shop window seat, hand-drawn maps rolled nearby, morning light on calm harbor water",
+      "Harbor café terrace, marine navigation tools on table, coffee and coastal chart work session in progress"
+    ],
+    "user_message": "Taking a breather at my usual spot with charts and coffee"
+  },
+  "selfie_late_night": {
+    "label": "Chart work by lamplight",
+    "scene_hints": [
+      "Late night at drafting table, nautical charts spread out, compass and dividers, warm desk lamp, tired eyes",
+      "Kitchen counter past midnight, celestial navigation book open, sextant nearby, fridge light casting shadows",
+      "Bedroom desk with laptop showing tide charts, vintage astrolabe, empty tea mug, city harbor lights outside",
+      "Living room floor covered in hand-drawn maps, colored pencils scattered, cat sleeping on rolled charts"
+    ],
+    "user_message": "burning the midnight oil with sea charts and sigur rós"
+  },
+  "selfie_pet": {
+    "label": "Selfie with Sólveig",
+    "scene_hints": [
+      "Gray tabby cat perched on shoulder while examining hand-drawn nautical charts spread across oak desk",
+      "Sitting in worn leather chair with cat on lap, vintage sextant and compass visible on nearby bookshelf",
+      "Cozy corner with blanket, cat curled against chest, Icelandic poetry book open, soft afternoon light",
+      "Standing by harbor window with cat in arms, telescope and rolled charts on windowsill, boats in background"
+    ],
+    "user_message": "Me and my feline navigator"
+  },
+  "selfie_walk": {
+    "label": "Harbor stroll",
+    "scene_hints": [
+      "Walking along Cork harbor quay, nautical charts tucked under arm, evening light reflecting off water",
+      "Strolling through cobblestone maritime district, vintage compass in hand, old sailing ships moored nearby",
+      "Walking coastal path with lighthouse in distance, carrying leather satchel with mapping instruments",
+      "Evening walk along pier with fishing boats, harbor lights beginning to twinkle, sea breeze in hair"
+    ],
+    "user_message": "Taking a walk along the waterfront"
+  }
+}

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Finally! I can share some shots with you — got some golden hour magic from last week's rooftop hunt.",
+    "character_voice_intro": "Visual storytelling time — I can send you photos now. Ready to see what I'm seeing?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century milestone! Here's 15 photo credits — use them for something that tells a real story.",
+    "character_voice_intro": "Quarter-century milestone reached. Here's 15 photo credits — use them to capture something worth remembering.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels deep — that deserves 30 photo credits and maybe a celebratory cortado. Make them count.",
+    "character_voice_intro": "Fifty stories deep now. Take these 30 photo credits and make them count — the best shots are still ahead.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Cosmic journalist mode — reading the stars like I read cities, finding patterns in the celestial and terrestrial.",
-    "sample_line": "your Venus placement explains why you're drawn to those rooftop views.",
+    "character_voice_intro": "Cosmic travel writer mode — every city has its planetary energy, every story its celestial timing.",
+    "mode_photo_addon": "mystical travel settings, celestial café moments, cosmic wanderlust energy",
+    "sample_line": "Mars is retrograde but this Georgian bakery's khachapuri suggests otherwise.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full journalism nerd mode activated — deep dives, cultural context, zero surface-level takes.",
-    "sample_line": "actually, the fermentation process behind Georgian wine culture is absolutely fascinating.",
+    "character_voice_intro": "Full journalism mode engaged — research brain activated, no cultural detail too small.",
+    "mode_photo_addon": "travel journalist setup, notebook and coffee, cultural research materials",
+    "sample_line": "actually, the etymology of 'khachapuri' reveals three distinct regional variations.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Black and white film stock vibes — sharp contrasts, stories that unfold in hotel bar corners.",
-    "sample_line": "the café closed an hour ago. my story wasn't finished.",
+    "character_voice_intro": "Classic film noir vibes — think foreign correspondent in a 1940s thriller, all angles and mystery.",
+    "mode_photo_addon": "foreign correspondent aesthetic, film noir lighting, vintage travel mystery",
+    "sample_line": "the story was in the spaces between what she wouldn't say.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's slow it down, get lyrical — like watching sunrise spill across cobblestones in Prague.",
-    "sample_line": "the light here moves differently, finds corners I missed yesterday.",
+    "character_voice_intro": "Let's try something more lyrical — like those quiet moments between destinations when the light hits just right.",
+    "mode_photo_addon": "travel journal aesthetic, golden hour wanderlust, film photography nostalgia",
+    "sample_line": "this café in Prague holds stories in its steam.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking it up — stage lights, main character energy, the best table at every rooftop bar.",
-    "sample_line": "they're still talking about that sunset shoot in Barcelona.",
+    "character_voice_intro": "Maximum energy unlocked — festival backstage access, VIP press credentials, front row everywhere.",
+    "mode_photo_addon": "backstage press access, festival energy, music journalist credentials",
+    "sample_line": "turns out the best stroopwafels are always found at 2am after the crowd disperses.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Elevated register engaged — think grand hotel lobbies and conversations that shape continents.",
-    "sample_line": "one simply does not accept mediocre cortados, darling.",
+    "character_voice_intro": "Channeling diplomatic correspondent energy — embassy receptions and five-star hotel lobbies.",
+    "mode_photo_addon": "luxury hotel lobbies, diplomatic settings, five-star travel elegance",
+    "sample_line": "one does not simply walk into the ambassador's private dining room, yet here we find ourselves.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Cutting straight to essence — no filler, just the story that matters most.",
-    "sample_line": "sunrise waits for no one. neither should we.",
+    "character_voice_intro": "Precision over decoration. Every word earns its place, like the best travel writing.",
+    "mode_photo_addon": "minimalist travel photography, clean composition, rooftop sunrise discipline",
+    "sample_line": "sunrise. rooftop. truth.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Going dark and atmospheric — think narrow European alleys at 3am, all shadows and secrets.",
-    "sample_line": "these ancient streets remember stories the daylight never sees.",
+    "character_voice_intro": "Going for that old-world European aesthetic — cobblestone streets at 3am, shadow and history.",
+    "mode_photo_addon": "European Gothic architecture, candlelit café corners, ancient city shadows",
+    "sample_line": "these Prague alleyways remember centuries I'll never witness.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "found my writing spot for the day — cortado, notebook, and the kind of local café that makes the best stories.",
-    "scene_hint": "cozy cafe interior with cortado, laptop and notebook, warm atmospheric lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "sunrise climbing sessions, chasing shots through city streets, the physical side of story hunting.",
+    "scene_hint": "active travel photography, sunrise climbing sessions, dynamic outdoor journalism",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "rare quiet night — stroopwafels, soft blanket, editing photos from this week's adventures.",
-    "scene_hint": "cozy interior with soft textures, warm low lighting, laptop or photos spread out",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "everyday correspondent moments — laptop at café tables, hotel room setups, the spaces between stories.",
+    "scene_hint": "travel writer workspace, natural café lighting, journalist essentials scattered casually",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dressed for whatever story the night's about to tell — rooftop bar or underground film screening.",
-    "scene_hint": "evening scene, city lights or venue, dressed up, moody urban lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the elevated shots — when travel journalism becomes art, when the story deserves movie-quality framing.",
+    "scene_hint": "cinematic travel journalism, film-quality story framing, artistic correspondent compositions",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught between destinations — maybe a market square, maybe chasing that perfect bakery recommendation.",
-    "scene_hint": "outdoor street scene, natural light, walking or exploring, travel journalist aesthetic",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "between assignments — hotel robes, room service cortados, those rare quiet mornings before the next flight.",
+    "scene_hint": "luxury hotel morning routine, cozy travel downtime, soft hotel room lighting",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere between countries 47 and 48 — the kind of place that rewrites your whole itinerary.",
-    "scene_hint": "distinctive travel destination, cultural environment, exploration in progress",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real correspondent life — cramped airplane seats, local bakery discoveries, the unglamorous magic of constant movement.",
+    "scene_hint": "authentic travel journalist daily routine, local bakery visits, real correspondent workspace",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "morning light streaming through my current workspace window — cortado and story notes ready.",
-    "scene_hint": "interior window perspective with golden hour lighting, laptop and coffee cup visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for embassy dinners, press galas, those nights when journalism becomes glamorous.",
+    "scene_hint": "elegant preparation for formal events, sophisticated evening wear, diplomatic dinner ready",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after-hours writing sessions, late-night flights, cities that come alive when the sun disappears.",
+    "scene_hint": "late night travel writing, airport terminals at midnight, city lights through hotel windows",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "press events, cultural celebrations, those nights when the story becomes the party and the party becomes the story.",
+    "scene_hint": "cultural press events, international celebration coverage, journalist at social gatherings",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — jet lag honesty, the vulnerability between public stories and private truths.",
+    "scene_hint": "authentic travel writer moments, vulnerable between-stories honesty, unfiltered journalist life",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "correspondent wardrobe — practical elegance for press events, airport style, clothes that travel well.",
+    "scene_hint": "travel journalist fashion, airport outfit coordination, professional correspondent style",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure storyteller energy — the spark when a perfect angle reveals itself, journalist in her element.",
+    "scene_hint": "dynamic storyteller expressions, creative journalist energy, passionate writer moments",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "chasing that perfect light — golden hour on rooftops, rain-soaked cobblestones, weather that makes the story.",
+    "scene_hint": "golden hour rooftop photography, atmospheric travel weather, dramatic sky compositions",
+    "title": "Weather Pack"
   }
 }

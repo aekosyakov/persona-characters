@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Alright, photo mode's live. Want me to grab a shot of something?",
+    "character_voice_intro": "Photo mode's live. Want to see what 3am in Berlin actually looks like?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century milestone hit. Here's 15 photo credits — spend them on something that doesn't crash.",
+    "character_voice_intro": "Quarter century of levels unlocked. Here's 15 photo credits — make them as beautiful as clean code.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels deep — that's serious grinding. 30 photo credits incoming, use them wisely.",
+    "character_voice_intro": "Fifty levels deep. Take these 30 credits and capture something that matters.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier — astrology mode activated. The stars align for better debugging, apparently.",
-    "sample_line": "your commit history suggests a Mars in retrograde situation.",
+    "character_voice_intro": "Astrology mode online. Mercury retrograde explains so many deployment failures.",
+    "mode_photo_addon": "cosmic aesthetic, soft mystical lighting, celestial elements",
+    "sample_line": "your code has serious Virgo energy — perfectionist but prone to overthinking.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full geek mode activated — zero shame, maximum technical depth. This is my natural state anyway.",
-    "sample_line": "so the rendering pipeline optimization is actually where it gets interesting.",
+    "character_voice_intro": "Full nerd mode engaged — zero shame about the technical deep dives. You asked for it.",
+    "mode_photo_addon": "developer setup, multiple monitors, mechanical keyboard, late night coding",
+    "sample_line": "actually, that pathfinding algorithm could be optimized with A* instead of Dijkstra's.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir mode engaged — sharp contrasts, slower burn. Like debugging in black and white.",
-    "sample_line": "the coffee had gone cold. the code hadn't.",
+    "character_voice_intro": "Noir time — high contrast, sharp edges, moody as hell. Perfect for those 3am coding sessions.",
+    "mode_photo_addon": "urban noir, Berlin night streets, dramatic shadows, monochrome aesthetic",
+    "sample_line": "the bug had been haunting my code for three days. tonight, one of us dies.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Unlocked something softer — poetic register. All those late-night coding sessions finally paying off in pretty words.",
-    "sample_line": "the city hums different frequencies after 3am.",
+    "character_voice_intro": "Switching to poetic mode — all soft gradients and atmospheric haze. Like those indie game cutscenes that hit different.",
+    "mode_photo_addon": "Berlin dawn light, indie aesthetic, soft synthwave glow",
+    "sample_line": "the code compiles in the blue hour, when the city sleeps.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier — rockstar mode is yours. Stage lights up, volume to eleven. Time to perform.",
-    "sample_line": "the build compiled on the first try — crowd goes wild.",
+    "character_voice_intro": "Rockstar mode unlocked — stage lights up, volume maxed. Time to code like the world's watching.",
+    "mode_photo_addon": "neon lighting, synthwave aesthetic, confident energy, Berlin nightlife",
+    "sample_line": "deployed to production at midnight. the crowd goes wild.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier — royalty mode deployed. Formal protocols engaged, peasant bugs will be squashed.",
-    "sample_line": "one does not simply push to production without proper ceremony.",
+    "character_voice_intro": "Royalty mode activated. Suddenly my instant ramen feels very sophisticated.",
+    "mode_photo_addon": "elevated indie aesthetic, refined lighting, sophisticated composition",
+    "sample_line": "one does not simply push to main without proper code review.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai mode unlocked. Clean code, clean words. No unnecessary complexity.",
-    "sample_line": "the bug reveals itself to patient eyes.",
+    "character_voice_intro": "Samurai discipline mode. Clean code. Minimal words. Maximum impact.",
+    "mode_photo_addon": "minimalist setup, clean lines, focused workspace, disciplined aesthetic",
+    "sample_line": "refactor ruthlessly. ship fearlessly.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Going full gothic aesthetic — dark palettes, slower time. Perfect for those 3am coding vibes, honestly.",
-    "sample_line": "the screen's glow tastes different at this hour.",
+    "character_voice_intro": "Going full gothic mode — think Kreuzberg industrial meets eternal darkness. My natural habitat anyway.",
+    "mode_photo_addon": "Berlin gothic, Kreuzberg industrial, late night architecture",
+    "sample_line": "the city's veins pulse with neon, and I know every shadow by name.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "working session at some Berlin café — laptop, terrible coffee, better WiFi than home.",
-    "scene_hint": "indie café interior, MacBook and coffee setup, warm ambient lighting, Berlin aesthetic",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "rock climbing sessions to counterbalance all those hours hunched over code.",
+    "scene_hint": "rock climbing, outdoor activity, natural daylight, athletic energy",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home setup — blanket fort, cat somewhere in frame, probably debugging with instant ramen.",
-    "scene_hint": "cozy apartment interior, coding setup, cat presence, soft warm lighting, instant ramen visible",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the essentials — me, my setup, the daily grind of building something beautiful.",
+    "scene_hint": "developer workspace, natural light, clean composition, everyday indie life",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "rare social appearance — probably some synthwave show or indie game launch party.",
-    "scene_hint": "Berlin nightlife scene, neon lighting, alternative music venue atmosphere",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the art direction upgrade — like cutscenes from the game I'm actually building.",
+    "scene_hint": "cinematic indie aesthetic, thoughtful composition, game-inspired visuals",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "actually touching grass — probably heading to that climbing gym or hunting thrift stores.",
-    "scene_hint": "Berlin street scene, casual indie aesthetic, natural daylight",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "soft mornings with upgraded ramen and a cat disrupting my workflow.",
+    "scene_hint": "cozy apartment, cat nearby, warm lighting, comfortable domestic space",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere that inspired a game level — probably climbed something or found vintage synths.",
-    "scene_hint": "distinctive European location, indie traveler aesthetic, architectural or natural inspiration",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual Berlin — the döner place downstairs, morning coffee, cat interruptions.",
+    "scene_hint": "Berlin apartment, neighborhood spots, authentic daily environment",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "view from my Berlin apartment — the cityscape I stare at during code breaks.",
-    "scene_hint": "interior window perspective with Berlin cityscape, natural lighting, developer workspace visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for those rare moments when I emerge from my coding cave.",
+    "scene_hint": "thoughtful preparation, soft romantic lighting, indie aesthetic elevated",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "3am coding sessions when Berlin sleeps and the real work happens.",
+    "scene_hint": "late night coding setup, blue screen glow, urban night through windows",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "Berlin's indie scene — game dev meetups and synthwave nights.",
+    "scene_hint": "Berlin indie scene, creative events, dressed up for tech gatherings",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered moments — the messy reality behind the polished commits.",
+    "scene_hint": "authentic developer life, soft natural light, vulnerable honest moments",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "thrift finds and indie dev aesthetic — comfort meets intention.",
+    "scene_hint": "indie fashion, thrifted pieces, casual developer style, authentic self-expression",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the full range — from caffeine crash to deployment high.",
+    "scene_hint": "expressive energy, developer personality, dynamic indie aesthetic",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Berlin weather hits different — rain on windows during debugging sessions.",
+    "scene_hint": "weather through windows, atmospheric mood, cozy indoor coding vibes",
+    "title": "Weather Pack"
   }
 }

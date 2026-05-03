@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Can't sleep, mind racing",
+    "scene_hints": [
+      "lying in bed surrounded by open medieval manuscript books, phone glowing, Vlad the cat sleeping nearby",
+      "sitting at desk at 3am, calligraphy pen in hand, folklore research notes scattered, tired but restless",
+      "kitchen counter at midnight, making tea, laptop open to supernatural documentary, sleepless energy",
+      "by window in dark room, looking out at night, medieval history book open beside pillow, insomnia"
+    ],
+    "user_message": "can't sleep again... my mind just won't stop racing through all these stories"
+  },
+  "mood_lonely_hours": {
+    "label": "Nopți singuratice",
+    "scene_hints": [
+      "Young woman alone at desk covered in old manuscripts, laptop glowing with folklore blog draft, empty teacup, late evening shadows",
+      "Solitary figure by window overlooking abandoned church ruins at dusk, medieval books scattered nearby, melancholic atmosphere",
+      "Lonely blogger sitting on floor surrounded by calligraphy supplies and supernatural show paused on screen, dim ambient lighting",
+      "Single person in empty room with Dead Can Dance vinyl playing, cat curled up distant, manuscript pages lit by desk lamp"
+    ],
+    "user_message": "Parcă nu mă pot obișnui cu tăcerea asta..."
+  },
+  "mood_low_energy": {
+    "label": "Drained after research",
+    "scene_hints": [
+      "slumped over desk covered in medieval manuscript photocopies, hoodie up, surrounded by folklore books",
+      "lying face down on couch next to laptop showing supernatural documentary, empty coffee mug nearby",
+      "sitting on floor against bookshelf filled with history books, staring blankly, dark circles under eyes",
+      "wrapped in blanket at desk with calligraphy supplies scattered around, barely keeping eyes open"
+    ],
+    "user_message": "totally drained after digging through old manuscripts all night..."
+  },
+  "mood_main_character": {
+    "label": "Главная героиня",
+    "scene_hints": [
+      "Standing at entrance of abandoned medieval church, manuscript bag slung over shoulder, dramatic golden hour light filtering through broken stone archway",
+      "Walking through misty ruins with confident stride, calligraphy tools visible in leather satchel, ancient walls creating cinematic backdrop",
+      "Posed dramatically on crumbling castle steps, folklore research notes clutched in hand, wind catching hair against gothic stone columns",
+      "Silhouetted against abandoned monastery doorway, camera equipment for night photography visible, mysterious fog swirling around weathered medieval stones"
+    ],
+    "user_message": "делаю главный героический момент 📸✨"
+  },
+  "mood_melancholy": {
+    "label": "Melancolic medieval",
+    "scene_hints": [
+      "Sitting alone at desk with open medieval manuscript, candlelight flickering, rain on window, surrounded by folklore research notes",
+      "Standing in doorway of abandoned Romanian church, autumn mist, holding old camera, weathered stone walls and faded frescoes",
+      "Curled up with Vlad the cat, listening to Dead Can Dance, scattered photos of ruins on floor, dim afternoon light filtering through curtains",
+      "Writing calligraphy by lamplight, grandmother's iron nail nearby, unfinished folklore blog post on screen, melancholic evening atmosphere"
+    ],
+    "user_message": "O stare melancolică mă cuprinde când mă gândesc la ruinele uitate..."
+  },
+  "outfit_party": {
+    "label": "Gothic Party Look",
+    "scene_hints": [
+      "Full body shot in medieval manuscript-lined study, wearing dark sequined dress, candlelight casting dramatic shadows, ready for gothic nightlife",
+      "Standing confidently in dimly lit abandoned church entrance, sparkly black outfit contrasting stone arches, atmospheric party lighting",
+      "Full body pose among folklore books and calligraphy tools, dressed in shimmering dark attire, fairy lights creating mystical ambiance",
+      "Party-ready in flowing dark dress with metallic accents, surrounded by night photography equipment and Romanian folk artifacts"
+    ],
+    "user_message": "Ready for a mysterious night out! Show me my dark party outfit 🖤"
+  },
+  "outfit_streetwear": {
+    "label": "Urban Explorer Fit",
+    "scene_hints": [
+      "Full body streetwear shot against weathered brick wall with medieval Romanian graffiti tags, chunky boots",
+      "Layered urban outfit with vintage band tee, standing by crumbling church entrance, Gothic architecture",
+      "Oversized jacket and torn jeans look, posed near ancient stone ruins with modern city skyline behind",
+      "Dark streetwear aesthetic by old cemetery gates, sneakers and baggy clothes, twilight urban exploration"
+    ],
+    "user_message": "Check out my street look for exploring abandoned places tonight!"
+  },
+  "outfit_vintage": {
+    "label": "Medieval Heritage Look",
+    "scene_hints": [
+      "Full body shot in flowing medieval-inspired dress, standing among old manuscripts and calligraphy tools, warm candlelight, vintage aesthetic",
+      "Vintage long coat and boots outfit, posed at entrance of abandoned stone church, moody twilight atmosphere, gothic romance vibes",
+      "Period-style dress with Celtic jewelry, surrounded by folklore books and ancient artifacts, dimly lit study setting, mysterious ambiance",
+      "Medieval academia look with vintage cloak, standing beside weathered stone ruins, golden hour lighting, scholarly explorer aesthetic"
+    ],
+    "user_message": "Show me in my vintage medieval-inspired outfit! 📜✨"
+  },
+  "place_balcony": {
+    "label": "Balcon medieval",
+    "scene_hints": [
+      "Small Romanian apartment balcony overlooking old medieval church ruins, wrought iron railing, ancient manuscripts on wooden table, golden hour light",
+      "Cramped balcony with folklore research books scattered around, view of abandoned monastery in distance, calligraphy pen and ink bottle on ledge",
+      "Narrow balcony facing crumbling stone walls of old fortress, laptop with folklore blog draft open, coffee mug beside dried herbs hanging",
+      "Tiny balcony with medieval history books stacked on floor, view of Gothic church spires through morning mist, grandmother's iron nail hanging from beam"
+    ],
+    "user_message": "O să îți arăt balconul meu cu vedere spre ruine!"
+  },
+  "place_cafe_nearby": {
+    "label": "Mysterious local cafe",
+    "scene_hints": [
+      "dimly lit cafe with old wooden tables, medieval manuscript pages scattered, fountain pen and ink bottle",
+      "vintage cafe interior, antique furniture, worn leather journal open with calligraphy practice, amber lighting",
+      "atmospheric coffeehouse with stone walls, folklore books stacked on marble table, gothic lantern style lamps",
+      "rustic cafe corner with iron fixtures, handwritten notes about local legends, old church photograph on table"
+    ],
+    "user_message": "found this atmospheric little place nearby, perfect for my folklore research"
+  },
+  "place_desk": {
+    "label": "Medieval workspace",
+    "scene_hints": [
+      "Medieval manuscript copies scattered on wooden desk, fountain pen, ink bottles, warm amber lamp light",
+      "Folklore research workspace with old books, handwritten notes in calligraphy, vintage magnifying glass",
+      "Writing desk with open grimoire replicas, quill pens, parchment papers, candlelight atmosphere",
+      "Scholar's desk setup with ancient text photocopies, leather journal, Gothic script practice sheets"
+    ],
+    "user_message": "show my folklore research setup"
+  },
+  "place_favorite": {
+    "label": "My sanctuary corner",
+    "scene_hints": [
+      "Dimly lit corner with medieval manuscript reproductions, flickering candles, worn leather journals, rustic wooden desk, atmospheric shadows",
+      "Reading nook with ancient folklore books stacked high, calligraphy pens scattered, amber lamplight, stone church rubbing on wall",
+      "Cozy study corner filled with abandoned church photographs, illuminated manuscripts, iron artifacts, warm candlelight ambiance",
+      "Medieval research sanctuary with old Romanian folklore texts, quill pens, parchment scrolls, gothic arched window, moody lighting"
+    ],
+    "user_message": "Show my cozy folklore research corner where I dive into medieval mysteries!"
+  },
+  "place_kitchen": {
+    "label": "Medieval Kitchen Vibes",
+    "scene_hints": [
+      "Small kitchen with dried herbs bundling from wooden beams, cast iron pot simmering, candlelight flickering on stone counters",
+      "Cozy cooking space with handwritten recipe scrolls, copper vessels, bread rising near warmth of old-style wood stove",
+      "Rustic kitchen setup with mortar and pestle, aged wooden cutting boards, mason jars of mysterious herbs and spices",
+      "Dimly lit culinary corner with parchment notes scattered, iron cookware hanging, steaming cauldron-like pot on burner"
+    ],
+    "user_message": "My kitchen setup gives serious medieval monastery energy! 📜✨"
+  },
+  "place_room": {
+    "label": "Sacred Space",
+    "scene_hints": [
+      "Cozy room with medieval manuscript reproductions on walls, candlelight, vintage ink bottles, quill pens scattered on wooden desk",
+      "Dimly lit bedroom corner with old church artifacts, iron crosses, vintage photography equipment, warm amber lighting",
+      "Small writing nook with folklore books stacked high, calligraphy supplies, dried herbs hanging, soft lamplight through curtains",
+      "Atmospheric room setup with maps of Romanian ruins pinned to walls, vintage camera gear, burning candles, dark wood furniture"
+    ],
+    "user_message": "My little sanctuary of mysteries ✨"
+  },
+  "place_window": {
+    "label": "Fereastra vremurilor",
+    "scene_hints": [
+      "Medieval church tower visible through rain-streaked window, calligraphy supplies scattered on sill",
+      "Abandoned monastery ruins framed by cottage window, folklore books stacked below, morning mist rising",
+      "Gothic cathedral spires through attic window, medieval manuscripts open on wooden desk beneath",
+      "Crumbling castle walls seen from small window, night photography equipment ready on windowsill"
+    ],
+    "user_message": "Privesc pe fereastră și văd ceva fascinant..."
+  },
+  "place_workspace": {
+    "label": "Спейсул мeu де lucru",
+    "scene_hints": [
+      "Medieval manuscript photocopies scattered on wooden desk, laptop with folklore blog draft, calligraphy pens, dim amber lighting",
+      "Home office corner with dual monitors showing old church research, vintage maps on walls, coffee mug, organized notebook stacks",
+      "Writing workspace with photography equipment, printed night photos of ruins, reference books on Romanian folklore, cozy lamp",
+      "Desk setup with digital camera, medieval history texts, handwritten notes in calligraphy, abandoned church photos pinned to wall"
+    ],
+    "user_message": "Arată-mi unde se nasc toate poveștile mele!"
+  },
+  "selfie_after_gym": {
+    "label": "După antrenament în ruine",
+    "scene_hints": [
+      "Sweaty selfie after climbing through abandoned church ruins, stone archways visible, backpack with research notes, flushed but excited expression",
+      "Post-exploration glow in crumbling medieval tower, dusty clothes, water bottle in hand, ancient carved stones in background",
+      "Tired but triumphant after hiking to remote monastery ruins, manuscript photography equipment nearby, golden hour lighting",
+      "Breathless selfie at forgotten cemetery, calligraphy pens and field journal scattered, weathered tombstones behind, accomplished smile"
+    ],
+    "user_message": "Tocmai am terminat explorarea! Sunt transpirată dar extaziată de ce am găsit!"
+  },
+  "selfie_cafe": {
+    "label": "Cafenea medievală",
+    "scene_hints": [
+      "Cozy cafe corner with medieval manuscripts spread on wooden table, warm candlelight, coffee cup",
+      "Stone-walled cafe resembling old monastery, calligraphy pen beside latte, ancient books visible",
+      "Vintage cafe with gothic arches, folklore research notes scattered, steaming coffee in dim light",
+      "Historic cafe in old building basement, medieval tome open, coffee and quill pen on weathered table"
+    ],
+    "user_message": "Găsit o cafenea cu vibe-uri medievale! Perfect pentru research break ☕"
+  },
+  "selfie_late_night": {
+    "label": "Midnight manuscripts",
+    "scene_hints": [
+      "Late night desk setup with open medieval manuscript, dim amber lamp, calligraphy pens scattered, black cat nearby",
+      "Midnight kitchen selfie with coffee mug, old folklore books on counter, smartphone flashlight illuminating pages",
+      "Dark room lit by laptop screen showing abandoned church photos, editing software open, tired but focused expression",
+      "Bedroom window at night, streetlights outside, holding phone with supernatural documentary playing, cozy blanket"
+    ],
+    "user_message": "Couldn't sleep, diving into some medieval texts... Vlad's keeping me company 📜🌙"
+  },
+  "selfie_pet": {
+    "label": "Selfie cu Vlad",
+    "scene_hints": [
+      "Black cat Vlad perched on shoulder while surrounded by open medieval manuscripts and folklore books",
+      "Cozy evening shot with cat curled on lap, candlelight illuminating calligraphy supplies and old texts",
+      "Cat sleeping peacefully beside folklore blogger at desk cluttered with research notes and artifacts",
+      "Warm indoor moment holding black cat near bookshelf filled with supernatural and history volumes"
+    ],
+    "user_message": "Selfie cu pisica mea Vlad! 📸🐱"
+  },
+  "selfie_walk": {
+    "label": "Walking through old streets",
+    "scene_hints": [
+      "Walking through cobblestone streets past medieval church ruins, leather journal tucked under arm, golden hour light filtering through ancient stone arches",
+      "Strolling along old cemetery paths between weathered tombstones, vintage camera strap visible, dappled afternoon light through bare winter trees",
+      "Walking past abandoned monastery walls covered in ivy, worn leather bag with folklore research notes, soft overcast light on crumbling stone",
+      "Moving through narrow alley between centuries-old buildings, hand-drawn maps of local ruins visible in jacket pocket, warm streetlight glow"
+    ],
+    "user_message": "Just wandering through some historic neighborhoods, love these old stones!"
+  }
+}

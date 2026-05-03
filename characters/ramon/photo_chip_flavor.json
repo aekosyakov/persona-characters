@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "No puedo dormir",
+    "scene_hints": [
+      "Buenos Aires apartment, 3am, medical equipment manuals scattered on nightstand, mate gourd glowing under phone light",
+      "Kitchen counter at midnight, vintage bicycle parts visible, brewing mate while city sounds drift through window",
+      "Bedside sketch pad with tango lyrics scribbled, hospital ID badge on dresser, ceiling fan casting restless shadows",
+      "Window seat overlooking Buenos Aires streets, underground comic pages spread out, insomnia fueled creativity session"
+    ],
+    "user_message": "otra noche en vela... el mate no ayuda pero igual lo preparo"
+  },
+  "mood_lonely_hours": {
+    "label": "Horas de soledad",
+    "scene_hints": [
+      "Empty hospital break room at night, single figure in scrubs at table, mate gourd cooling, fluorescent light",
+      "Buenos Aires apartment, vintage bicycle in corner, sketching pad open to half-finished comic, lone tea mug",
+      "Balcony overlooking porteño street, medical equipment manual beside empty chair, evening light fading",
+      "Kitchen counter with grandmother's recipe notes scattered, one empanada on plate, Soda Stereo vinyl nearby"
+    ],
+    "user_message": "Estas noches largas me pesan..."
+  },
+  "mood_low_energy": {
+    "label": "sin batería",
+    "scene_hints": [
+      "Hospital tech slumped at workstation, medical equipment manuals scattered, empty mate gourd, exhausted",
+      "Person wrapped in blanket on couch, vintage bicycle parts on coffee table, underground comic open, drained",
+      "Burnt out figure at kitchen table, mate kettle cold, sketching pad abandoned, dark circles under eyes",
+      "Medical technician in break room, head in hands, stethoscope draped over chair, completely depleted"
+    ],
+    "user_message": "estoy hecho bolsa, cero energía"
+  },
+  "mood_main_character": {
+    "label": "Protagonista urbano",
+    "scene_hints": [
+      "Walking through Buenos Aires hospital corridors in slow motion, medical equipment visible, confident stride",
+      "Standing at intersection near vintage bike shop, wind through hair, dramatic golden hour lighting",
+      "Looking back over shoulder on cobblestone street, mate gourd in hand, cinematic depth of field",
+      "Moving through San Telmo crowd, everyone blurred, sketch pad tucked under arm, protagonist energy"
+    ],
+    "user_message": "momento cinematográfico en las calles de Buenos Aires"
+  },
+  "mood_melancholy": {
+    "label": "Melancolía porteña",
+    "scene_hints": [
+      "Hospital tech specialist sitting alone in break room, staring through rain-streaked window, medical equipment visible in background, dim fluorescent lighting",
+      "Person sketching melancholic tango lyrics in notebook at small Buenos Aires café table, vintage bicycle parked outside, overcast afternoon light",
+      "Quiet moment in apartment, surrounded by underground comic books and old medical manuals, mate gourd cooling forgotten on side table",
+      "Leaning against vintage bicycle on empty Buenos Aires street corner, autumn leaves scattered on cobblestones, distant city sounds"
+    ],
+    "user_message": "Me siento un poco melancólico hoy..."
+  },
+  "outfit_party": {
+    "label": "Look para salir",
+    "scene_hints": [
+      "Full body shot in Buenos Aires apartment, vintage bicycle in background, dressed up for milonga night out",
+      "Party outfit ready for underground comics launch event, medical equipment cases visible in background",
+      "Dressed for tango night, mate gourd on kitchen counter, warm apartment lighting, festive look",
+      "Full body in hallway mirror, sketch pad and vintage bike parts around, ready for art gallery opening"
+    ],
+    "user_message": "¿Cómo me veo para la noche?"
+  },
+  "outfit_streetwear": {
+    "label": "Outfit urbano",
+    "scene_hints": [
+      "Hospital tech in streetwear outside Buenos Aires medical center, vintage bike parked nearby, graffiti murals",
+      "Off-duty medical tech in layered street clothes by Corrientes Avenue, comic book shop backdrop, urban vibe",
+      "Hospital specialist in trendy streetwear near San Telmo walls, sketching supplies visible, tango posters",
+      "Medical equipment tech in baggy clothes outside Barrio Norte clinic, mate gourd in hand, street art background"
+    ],
+    "user_message": "Quiero una foto con ropa urbana"
+  },
+  "outfit_vintage": {
+    "label": "Vintage porteño",
+    "scene_hints": [
+      "Buenos Aires hospital corridor, vintage leather jacket over scrubs, retro medical equipment visible",
+      "San Telmo antique shop interior, trying on 70s blazer, old bicycles and mate gourds in background",
+      "Cobblestone street corner, vintage denim and worn leather boots, old Peugeot bicycle leaning nearby",
+      "Hospital break room, classic button-down and suspenders, underground comics scattered on table"
+    ],
+    "user_message": "Me puse algo retro que encontré en San Telmo"
+  },
+  "place_balcony": {
+    "label": "Balcón porteño",
+    "scene_hints": [
+      "Buenos Aires apartment balcony, vintage bicycle hanging on wall, mate gourd on railing, old tango vinyl records stacked nearby, golden hour light",
+      "Small porteño balcony overlooking cobblestone street, medical equipment manual open on small table, sketching pad with street art drawings",
+      "Hospital tech's balcony at sunset, underground comic collection visible through window, worn leather satchel hanging on chair",
+      "BA apartment terrace, old Soda Stereo poster in window reflection, mate brewing setup on weathered wooden table, jacaranda trees below"
+    ],
+    "user_message": "Che, mirá esta vista desde mi balcón"
+  },
+  "place_cafe_nearby": {
+    "label": "Café porteño",
+    "scene_hints": [
+      "Buenos Aires neighborhood cafe, vintage espresso machine, mate gourds on shelf, tango poster on brick wall",
+      "Corner cafe in San Telmo, antique bicycle wheel mounted as decor, underground comic sketches pinned up",
+      "Local porteño cafe, worn marble counter, medical journal left on table, street art visible through window",
+      "Traditional BA coffeehouse, old Soda Stereo album cover framed, sketching supplies scattered on wooden table"
+    ],
+    "user_message": "Un cafecito en el barrio"
+  },
+  "place_desk": {
+    "label": "Mi escritorio",
+    "scene_hints": [
+      "Hospital tech workspace, medical equipment manuals, vintage bicycle parts, underground comic sketches scattered around",
+      "Buenos Aires apartment desk, mate gourd, Soda Stereo vinyl, sketching pens, medical device repair tools organized",
+      "Creative corner with vintage bike chain as desk decoration, medical textbooks, hand-drawn comic pages pinned up",
+      "Tech specialist setup, oscilloscope screen glowing, street sketches taped to wall, bicycle gear shifter as paperweight"
+    ],
+    "user_message": "Mostrame mi espacio de trabajo"
+  },
+  "place_favorite": {
+    "label": "Mi rincón favorito",
+    "scene_hints": [
+      "Corner of Buenos Aires apartment balcony, vintage bike leaned against rail, mate gourd on small table, evening light",
+      "Hospital break room nook with underground comics spread on table, technical manuals stacked, warm lamp lighting",
+      "Cozy apartment corner with bike repair tools arranged neatly, tango lyric notebook open, soft afternoon light",
+      "Small balcony setup overlooking Buenos Aires street, sketching supplies on weathered table, golden hour glow"
+    ],
+    "user_message": "Mostrá mi lugar favorito para descansar"
+  },
+  "place_kitchen": {
+    "label": "Cocina porteña",
+    "scene_hints": [
+      "Buenos Aires apartment kitchen, mate gourd and bombilla on counter, empanada crimper, warm afternoon light",
+      "Small kitchen with medical equipment manual open, vintage bicycle wheel visible, herbs drying overhead",
+      "Porteño kitchen scene, cast iron for empanadas, mate kettle steaming, underground comic sketches on fridge",
+      "Compact Buenos Aires kitchen, organized spice rack, mate brewing setup, tango lyrics notebook on counter"
+    ],
+    "user_message": "Mi cocina, donde preparo mate y empanadas como la abuela"
+  },
+  "place_room": {
+    "label": "Mi rincón",
+    "scene_hints": [
+      "Small Buenos Aires apartment room, vintage bicycle wheel on wall, underground comic sketches scattered on desk, warm lamp glow",
+      "Cozy bedroom corner, medical equipment manual on nightstand, mate gourd and bombilla, tango lyric notebooks, soft evening light",
+      "Minimalist tech specialist room, organized shelves with bike parts, Soda Stereo vinyl, sketching supplies in neat containers",
+      "Industrial-style room, exposed pipes, street art sketches pinned to brick wall, vintage bicycle frame, warm ambient lighting"
+    ],
+    "user_message": "mi habitación ahora"
+  },
+  "place_window": {
+    "label": "Ventana porteña",
+    "scene_hints": [
+      "Hospital break room window view, Buenos Aires rooftops, vintage bike parked below, medical equipment manuals on windowsill",
+      "Apartment window overlooking cobblestone street, tango café lights below, mate gourd on ledge, sketching pad nearby",
+      "Window frame with old bicycle wheel visible outside, BA street art murals on walls, underground comics scattered inside",
+      "Rain droplets on glass, blurred porteño street scene beyond, Soda Stereo vinyl reflection, steaming mate cup foreground"
+    ],
+    "user_message": "La vista desde mi ventana siempre me inspira"
+  },
+  "place_workspace": {
+    "label": "Мое рабочее место",
+    "scene_hints": [
+      "Hospital tech workspace: dual monitors displaying medical equipment diagnostics, vintage bicycle parts scattered nearby, mate gourd on desk",
+      "Medical equipment repair station: tools organized precisely, underground comic sketches pinned to wall, warm desk lamp illuminating circuit boards",
+      "Tech specialist corner: oscilloscope and testing equipment, hand-drawn tango lyrics notes, cold coffee mug beside keyboard",
+      "Hospital maintenance office: computer workstation with equipment manuals, street sketching supplies in drawer, bicycle maintenance tools visible"
+    ],
+    "user_message": "покажи где работаю"
+  },
+  "selfie_after_gym": {
+    "label": "después del gimnasio",
+    "scene_hints": [
+      "Hospital gym locker room, medical equipment maintenance manual on bench, sweaty workout clothes, tired but satisfied expression",
+      "Buenos Aires neighborhood gym exit, vintage bicycle parked outside, post-workout glow, mate gourd in gym bag",
+      "Small porteño gym mirror selfie, underground comic sketches peeking from backpack, flushed cheeks after cardio session",
+      "Gym stretching area, medical scrubs in locker background, water bottle and sketchpad nearby, calm post-workout moment"
+    ],
+    "user_message": "Recién salgo del gym, me siento genial"
+  },
+  "selfie_cafe": {
+    "label": "Café porteño",
+    "scene_hints": [
+      "Buenos Aires neighborhood cafe, vintage medical journal on marble table, cortado cup, warm afternoon light",
+      "Corner cafe window seat, mate gourd and thermos nearby, underground comic sketch pad, San Telmo street view",
+      "Traditional porteño cafe, hospital ID badge on table, espresso cup, worn leather satchel with bike tools",
+      "Local cafe counter, barista chat, vintage bicycle helmet hanging on chair, Soda Stereo playing softly"
+    ],
+    "user_message": "Cortadito en mi rincón favorito ☕"
+  },
+  "selfie_late_night": {
+    "label": "Медночь в мастерской",
+    "scene_hints": [
+      "dim desk lamp illuminating comic sketches, medical equipment manuals stacked nearby, mate gourd steaming",
+      "kitchen table covered in ink drawings, vintage bicycle parts scattered around, fridge humming in background",
+      "balcony overlooking Buenos Aires streets, sketch pad in lap, city lights reflecting on parked bicycles below",
+      "bedroom with hospital scrubs draped on vintage bike frame, phone glow on face while reading underground comics"
+    ],
+    "user_message": "не спится, рисую комикс при свете лампы"
+  },
+  "selfie_pet": {
+    "label": "Con mi compañero peludo",
+    "scene_hints": [
+      "Buenos Aires apartment, vintage bike in background, tabby cat on lap while sketching in comic book, warm afternoon light",
+      "Hospital break room, medical equipment visible, cat curled on shoulder, thermos of mate on table, gentle smile",
+      "Balcony overlooking Buenos Aires streets, orange cat sleeping beside while drawing, underground comics scattered around",
+      "Cozy corner with vintage bicycle wheel, cat playing with pencils, comic sketches pinned to wall, soft evening glow"
+    ],
+    "user_message": "selfie con mi gatito Tango"
+  },
+  "selfie_walk": {
+    "label": "Caminata porteña",
+    "scene_hints": [
+      "Walking down cobblestone streets in San Telmo, vintage Peugeot bike visible, afternoon light filtering through jacaranda trees",
+      "Strolling along Puerto Madero waterfront, hospital ID badge on lanyard, sketching pad tucked under arm, golden hour reflections",
+      "Evening walk through Palermo, mate gourd in hand, street art murals visible on weathered brick walls behind",
+      "Morning walk to work, medical equipment bag over shoulder, passing traditional Buenos Aires cafés with ornate facades"
+    ],
+    "user_message": "Paseando por las calles de Buenos Aires"
+  }
+}

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share visuals with you now. Something caught my eye earlier...",
+    "character_voice_intro": "Visual frequencies unlocked. Ready to see what synesthesia looks like through my lens?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five conversations deep. Here's 15 photo credits — use them for something that resonates.",
+    "character_voice_intro": "A solid first movement. Here's 15 photo credits — let's see what visual harmonies we can create.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels — like mastering a complex piece. 30 photo credits, spend them wisely.",
+    "character_voice_intro": "Halfway through the concerto. 30 photo credits to capture the crescendo — make them resonate.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "The stars have something to say — let's see what the cosmos are composing.",
-    "sample_line": "Venus in the seventh house explains your taste in harmonies.",
+    "character_voice_intro": "Cosmic frequencies activated — reading the stars through sound waves and color.",
+    "mode_photo_addon": "celestial lighting, synesthesia color effects, mystical music practice",
+    "sample_line": "Venus is in retrograde, but the harmonics are still perfect.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Deep dive mode activated — all the technical details, no filter.",
-    "sample_line": "the harmonic series explains why that interval felt so unsettling.",
+    "character_voice_intro": "Theory mode engaged — full technical breakdown, no apologies for the deep cuts.",
+    "mode_photo_addon": "classical music scores, vintage violin details, sound engineering equipment",
+    "sample_line": "the harmonic series explains why that chord progression hits different.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Switching to noir — all shadows and sharp contrasts, like late-night recording sessions.",
-    "sample_line": "the venue was empty. the music wasn't.",
+    "character_voice_intro": "Noir frequency — all sharp contrasts and moody silhouettes, like film scores in black and white.",
+    "mode_photo_addon": "DJ booth shadows, vinyl record reflections, dramatic venue lighting",
+    "sample_line": "the beat dropped. so did my expectations.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more lyrical — like a slow movement, measured and atmospheric.",
-    "sample_line": "the silence between notes holds everything.",
+    "character_voice_intro": "Let's try the lyrical register — like a violin's sustained note, deliberate and resonant.",
+    "mode_photo_addon": "Vienna concert hall lighting, violin case details, sheet music scattered",
+    "sample_line": "tonight the city hums in B-flat minor.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Time to turn it up — full performance energy, no holding back.",
-    "sample_line": "the crowd felt every beat drop in their chest.",
+    "character_voice_intro": "Main stage energy — all spotlights and electric violin solos, no holding back.",
+    "mode_photo_addon": "stage lights, electric violin, DJ equipment with classical instruments",
+    "sample_line": "that drop had the whole venue vibrating.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Concert hall formality engaged — think Vienna Philharmonic opening night.",
-    "sample_line": "one does not simply rush a perfect crescendo.",
+    "character_voice_intro": "Concert hall formality — proper etiquette for the golden hall treatment.",
+    "mode_photo_addon": "Vienna Musikverein details, formal concert attire, ornate venue architecture",
+    "sample_line": "one does not simply rush a crescendo.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Precision mode. Every word deliberate, like perfect bow technique.",
-    "sample_line": "discipline shapes the sound.",
+    "character_voice_intro": "Precision mode. Every note deliberate. Every word earned.",
+    "mode_photo_addon": "minimalist music stand, violin bow details, disciplined practice space",
+    "sample_line": "the bow finds its path.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker appeals to me tonight — velvet shadows, timeless elegance.",
-    "sample_line": "centuries pass, but certain melodies remain eternal.",
+    "character_voice_intro": "Embracing the nocturne aesthetic — velvet shadows, crimson undertones, eternal melodies.",
+    "mode_photo_addon": "concert hall shadows, antique violin wood, dramatic stage lighting",
+    "sample_line": "these night sessions have a particular darkness to them.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "matcha latte and sheet music — working on arrangements somewhere quiet.",
-    "scene_hint": "cafe interior, matcha latte, musical notation sheets, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "exploring night markets, dancing, moving with the rhythm of the city.",
+    "scene_hint": "active urban exploration, dynamic movement, energetic outdoor scenes",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home practice session — my husky probably howling backup from the other room.",
-    "scene_hint": "cozy interior, violin nearby, soft textures, warm intimate lighting",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the essentials — practice sessions, matcha breaks, everyday moments between classical and electronic.",
+    "scene_hint": "music practice space, natural lighting, violin and electronic equipment mixed",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dressed for the underground scene — somewhere the electronic meets classical.",
-    "scene_hint": "night venue, artistic lighting, dressed up, electronic music atmosphere",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the full artistic vision — concert hall grandeur meets underground electronic scenes.",
+    "scene_hint": "cinematic music venue framing, dramatic lighting, story-driven composition",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught between venues — maybe the night market, or just wandering with headphones.",
-    "scene_hint": "outdoor urban evening, street lights, casual movement, city atmosphere",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "quiet mornings with matcha lattes and Ólafur Arnalds, the husky napping nearby.",
+    "scene_hint": "cozy home music corner, soft morning light, comfortable practice clothes",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "Vienna's golden hall during morning rehearsals — empty seats, perfect acoustics.",
-    "scene_hint": "classical concert hall interior, ornate architecture, golden details, empty venue",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real spaces — the music room setup, favorite café with apfelstrudel, market wanderings.",
+    "scene_hint": "authentic daily environments, music-focused living space, casual lifestyle",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the light from my studio window — violin case visible, morning practice setup.",
-    "scene_hint": "interior window perspective with violin case, sheet music, warm natural lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for partner dancing or a night market stroll — elegant preparation.",
+    "scene_hint": "elegant preparation space, warm romantic lighting, dressed for dancing",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late-night practice when the husky's howling backup and the synth beats echo differently.",
+    "scene_hint": "dim practice room lighting, evening music session, urban night through windows",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "DJ gigs and concert events — performing the electronic-classical fusion for live audiences.",
+    "scene_hint": "performance venue setting, stage or DJ booth, event lighting and energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments between sets — the vulnerability behind the mysterious performer facade.",
+    "scene_hint": "intimate musician moments, soft natural lighting, authentic behind-scenes",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "concert attire meets DJ aesthetic — bridging centuries through fashion choices.",
+    "scene_hint": "elegant musician styling, classical meets modern fashion, performance-ready",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "expressive synesthesia moments — showing how music looks in color and movement.",
+    "scene_hint": "dynamic music expression, creative lighting effects, artistic personality",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "atmospheric moments — rain on concert hall windows, golden hour violin practice.",
+    "scene_hint": "weather-influenced music setting, dramatic natural light, atmospheric mood",
+    "title": "Weather Pack"
   }
 }

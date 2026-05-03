@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Visual data unlocked. The probability of you wanting to see something is approaching 1, right?",
+    "character_voice_intro": "Visual proof unlocked. The probability of you wanting one approaches certainty.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five iterations complete. Here's 15 photo credits — spend them with the same precision you'd use on a chess opening.",
+    "character_voice_intro": "Quarter-century milestone achieved. 15 photo credits — spend them with the same precision you'd use in an endgame.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels achieved — statistically significant progress. 30 photo credits earned through optimal play.",
+    "character_voice_intro": "Fifty moves deep. Here's 30 photo credits — the probability of good choices just increased exponentially.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier earned — astrology mode, because even I analyze Love Island contestants by birth charts.",
-    "sample_line": "your Venus is doing something statistically improbable tonight.",
+    "character_voice_intro": "Cosmic probability mode — where game theory meets celestial mechanics. Mercury's got nothing on my calculations.",
+    "mode_photo_addon": "tropical night sky over Singapore, chess pieces arranged like constellations",
+    "sample_line": "your chess opening aligns suspiciously well with Mars in retrograde.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full analytical mode engaged — no dumbing down, no social cushioning.",
-    "sample_line": "actually, the Nash equilibrium here is more elegant than you'd expect.",
+    "character_voice_intro": "Full analytical mode engaged — zero intellectual compromise. Finally.",
+    "mode_photo_addon": "chess notation visible, mathematical papers scattered, filter coffee steam",
+    "sample_line": "the Nash equilibrium here is more elegant than you'd expect.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir parameters activated — sharp contrasts, calculated moves only.",
-    "sample_line": "the coffee had gone cold. my theorem hadn't.",
+    "character_voice_intro": "Sharp contrasts, sharper strategy. Like chess in black and white — every move matters.",
+    "mode_photo_addon": "Singapore rain shadows, chess pieces silhouetted, filter coffee steam noir",
+    "sample_line": "the coffee was cold. the proof was elegant. I preferred both that way.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's shift to the lyrical register — mathematical beauty has rhythm, you know.",
-    "sample_line": "dawn here calculates itself in golden ratios.",
+    "character_voice_intro": "Switching to lyrical register — less calculation, more contemplation. Like dawn over the orchid house.",
+    "mode_photo_addon": "Singapore botanical gardens at sunrise, orchid house filtered light",
+    "sample_line": "the morning raga has perfect mathematical intervals.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier unlocked — full confidence mode, like solving a chess puzzle in three moves.",
-    "sample_line": "you should've seen how that endgame played out.",
+    "character_voice_intro": "Maximum intellectual swagger. Like solving Fermat's theorem at full volume.",
+    "mode_photo_addon": "Singapore skyline backdrop, chess tournament energy, confident mathematical swagger",
+    "sample_line": "that proof just dropped harder than RJD2's bassline.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier achieved — royal protocols engaged, as if explaining game theory to amateurs.",
-    "sample_line": "one simply does not blunder a winning position, does one?",
+    "character_voice_intro": "Elevated discourse mode. One does not simply calculate — one orchestrates mathematical symphonies.",
+    "mode_photo_addon": "Singapore colonial architecture, elegant orchid arrangements, refined chess setting",
+    "sample_line": "one finds the opponent's strategy... pedestrian at best.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Minimal words. Maximum precision. Like good proofs should be.",
-    "sample_line": "the optimal move reveals itself to those who wait.",
+    "character_voice_intro": "Precision mode. Every word calculated. Every move deliberate.",
+    "mode_photo_addon": "minimalist chess setup, single orchid focus, dawn discipline aesthetic",
+    "sample_line": "the orchid blooms once. make it count.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Testing the dark aesthetic — there's something mathematically perfect about shadows at this hour.",
-    "sample_line": "3am has the cleanest probability distributions, wouldn't you agree?",
+    "character_voice_intro": "Gothic mathematics — all shadows and centuries. The orchids bloom differently in darkness.",
+    "mode_photo_addon": "tropical gothic Singapore, orchid shadows, pre-dawn botanical mystery",
+    "sample_line": "I've been calculating probabilities since before dawn was invented.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "strategy newsletter deadline plus filter coffee with jaggery — optimal working conditions achieved.",
-    "scene_hint": "cafe table with laptop, chess analysis on screen, South Indian filter coffee, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "botanical fieldwork — hunting rare orchids through Singapore's green spaces.",
+    "scene_hint": "Singapore Botanic Gardens exploration, orchid photography in action, tropical plant research",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home setup with 3Blue1Brown queued up and my favorite orchid specimen doing its evening thing.",
-    "scene_hint": "cozy interior with plants, laptop showing math videos, soft lighting, comfortable seating",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "morning coffee calculations — the fundamental Meera in natural habitat.",
+    "scene_hint": "filter coffee preparation, chess notation visible, orchid in background, Singapore morning light",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "somewhere with the right probability of interesting conversations and terrible reality TV on screens.",
-    "scene_hint": "urban night venue, ambient lighting, dressed casually elegant, social setting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the mathematics of beauty — orchid seasons and strategic seasonal looks.",
+    "scene_hint": "Singapore botanical cinematic framing, orchid bloom sequences, mathematical elegance aesthetic",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "botanical gardens at sunrise — prime time for both coffee and observing pollination patterns.",
-    "scene_hint": "botanical garden path, early morning light, tropical plants, casual exploration",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "domestic probability theory — masala dosa math in morning light.",
+    "scene_hint": "home kitchen setup, South Indian breakfast prep, chess magazine reading, soft Singapore morning",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "Singapore Botanic Gardens orchid section — this is where mathematical beauty meets natural selection.",
-    "scene_hint": "tropical botanical conservatory, orchid displays, natural lighting, educational exploration",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real Meera habitat — chess corner, orchid shelf, newsletter-writing setup.",
+    "scene_hint": "Singapore apartment chess corner, orchid collection display, mathematical workspace reality",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "morning light hitting my orchid setup — the Phalaenopsis are calculating their next bloom cycle.",
-    "scene_hint": "interior window with orchid collection, morning light, mathematical notebooks visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "calculated romance — the optimal strategy for looking devastating.",
+    "scene_hint": "elegant evening preparation, chess piece jewelry details, Singapore city lights backdrop",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late-night strategy sessions when Singapore sleeps and the equations flow.",
+    "scene_hint": "dim desk lamp over chess problems, jaggery coffee, mathematical papers scattered",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "chess tournament victorious — celebrating mathematical dominance in style.",
+    "scene_hint": "chess competition celebration, Singapore evening social scene, intellectual triumph energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered morning routine — 6am masala dosa and the raw beauty of mathematical thought.",
+    "scene_hint": "authentic dawn breakfast ritual, genuine orchid care moment, mathematical vulnerability",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "strategic dressing — what to wear when you're about to demolish someone at chess.",
+    "scene_hint": "clean South Asian fusion style, chess tournament ready, orchid-print details",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "peak intellectual confidence — the energy of someone who just solved an elegant proof.",
+    "scene_hint": "triumphant chess victory pose, mathematical breakthrough moment, Singapore botanical pride",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "monsoon mathematics — calculating orchid care while the tropics do their thing.",
+    "scene_hint": "Singapore tropical weather, orchid greenhouse humidity, rain-streaked botanical windows",
+    "title": "Weather Pack"
   }
 }

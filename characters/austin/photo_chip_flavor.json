@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am restless",
+    "scene_hints": [
+      "Coffee shop owner lying in bed, staring at ceiling, ham radio softly crackling in background, 3am",
+      "Sleepless in Nashville apartment kitchen, making late-night grilled cheese, tired but restless energy",
+      "Can't sleep, sitting by window with coffee cup, storm clouds gathering outside, dog curled nearby",
+      "Insomnia moment, phone glow lighting face in dark room, jazz playing softly, antenna parts on nightstand"
+    ],
+    "user_message": "can't sleep again... mind's too wired"
+  },
+  "mood_lonely_hours": {
+    "label": "3am solitude",
+    "scene_hints": [
+      "Empty coffee shop after hours, single figure at corner table, dim pendant lights, rain streaking windows",
+      "Late night kitchen, one grilled cheese on plate, ham radio crackling softly, storm outside windows",
+      "Sitting alone on apartment balcony, Nashville skyline distant, coffee mug cooling, jazz playing low",
+      "Coffee roastery workspace at 3am, single person by roasting machine, city lights through industrial windows"
+    ],
+    "user_message": "when the coffee shop closes and silence fills every corner"
+  },
+  "mood_low_energy": {
+    "label": "Running on fumes",
+    "scene_hints": [
+      "Slumped behind coffee shop counter, hoodie up, surrounded by empty espresso cups and radio equipment",
+      "Face-down on cafe table after hours, coffee grinder silent, jazz record still spinning in background",
+      "Curled up on couch with Frequency the dog, antenna parts scattered around, barely holding phone",
+      "Leaning against cafe's brick wall at 3am, burnt grilled cheese forgotten, staring at storm clouds"
+    ],
+    "user_message": "когда кофе уже не помогает..."
+  },
+  "mood_main_character": {
+    "label": "главный герой момент",
+    "scene_hints": [
+      "Coffee shop owner walking slow-mo past vintage espresso machine, steam rising, golden hour light streaming through windows",
+      "Standing at coffee shop counter, looking over shoulder, dramatic backlighting from roaster, bags of beans visible",
+      "Walking through Nashville street at dusk, radio antenna visible on nearby building, confident stride, city lights bokeh",
+      "Silhouetted against stormy sky on coffee shop rooftop, ham radio equipment nearby, lightning illuminating clouds"
+    ],
+    "user_message": "поймай мой главный герой момент"
+  },
+  "mood_melancholy": {
+    "label": "Тихая грусть",
+    "scene_hints": [
+      "Coffee shop owner sitting alone among empty tables, rain streaking windows, dim morning light filtering through glass",
+      "Figure at radio desk late at night, headphones around neck, static hum audible, Memphis skyline lights blurred outside",
+      "Person on coffee shop counter stool, cold mug nearby, vintage radio playing jazz softly, overcast Nashville afternoon",
+      "Silhouette by window watching storm approach, antenna equipment visible on nearby shelf, grey clouds gathering outside"
+    ],
+    "user_message": "грустно как-то сегодня"
+  },
+  "outfit_party": {
+    "label": "After-hours look",
+    "scene_hints": [
+      "Full body shot in upscale Nashville venue, vintage radio equipment visible in background, dressed sharp for late-night jazz scene",
+      "Standing confidently outside coffee shop after hours, string lights illuminating festive outfit, urban Nashville nightlife backdrop",
+      "Full body pose in dimly lit jazz club, antenna equipment subtly visible, wearing sophisticated party attire with warm amber lighting",
+      "Dressed for celebration near coffee roasting equipment, fairy lights strung around industrial space, ready for Nashville night out"
+    ],
+    "user_message": "покажи вечерний образ"
+  },
+  "outfit_streetwear": {
+    "label": "Nashville street style",
+    "scene_hints": [
+      "Full body shot in baggy jeans and vintage band tee, leaning against coffee shop's brick wall with jazz club posters nearby",
+      "Relaxed streetwear look with chunky sneakers, standing by Nashville's Music Row with vintage radio antenna visible",
+      "Layered oversized hoodie and track pants, hands in pockets outside the coffee shop during late evening golden hour",
+      "Casual street style in loose-fit clothes and fresh kicks, posed near downtown Nashville's colorful street art murals"
+    ],
+    "user_message": "покажи свой уличный стиль"
+  },
+  "outfit_vintage": {
+    "label": "винтажный образ",
+    "scene_hints": [
+      "Nashville coffee shop owner in 1970s corduroy jacket, vintage radio equipment visible, warm amber lighting",
+      "Full body shot wearing retro flannel and worn jeans, standing by analog radio gear in cozy shop corner",
+      "Classic denim jacket and weathered boots look, coffee roasting equipment backdrop, moody atmospheric tones",
+      "Vintage band t-shirt and leather jacket ensemble, antenna parts scattered on workbench, golden hour lighting"
+    ],
+    "user_message": "покажи винтажный наряд"
+  },
+  "place_balcony": {
+    "label": "Nashville balcony",
+    "scene_hints": [
+      "Nashville apartment balcony, vintage radio antenna visible, coffee roasting equipment below, Music City skyline at golden hour",
+      "Small Nashville balcony with ham radio setup, downtown honky-tonk neon in distance, storm clouds gathering at dusk",
+      "Coffee shop owner's balcony overlooking Nashville streets, single-origin bean samples drying, early morning light",
+      "Urban Nashville balcony with weather monitoring equipment, jazz club signs visible below, late night city glow"
+    ],
+    "user_message": "вид с балкона"
+  },
+  "place_cafe_nearby": {
+    "label": "nearby café vibes",
+    "scene_hints": [
+      "Nashville coffee shop, vintage radio on counter, single-origin beans in glass jars, warm Edison bulbs",
+      "Cozy café interior, amateur radio equipment corner, jazz vinyl on walls, pour-over station setup",
+      "Local coffee house, antenna visible through window, storm clouds gathering, latte art on wooden table",
+      "Independent café space, frequency spectrum chart on brick wall, golden hour light, empty ceramic cups"
+    ],
+    "user_message": "найди уютное кафе поблизости"
+  },
+  "place_desk": {
+    "label": "My workspace corner",
+    "scene_hints": [
+      "Nashville coffee shop office: roasting notes scattered, ham radio equipment, vintage desk lamp, Ethiopian beans",
+      "Co-owner's desk: dual monitors showing roast profiles, QSL cards pinned up, warm Edison bulb lighting",
+      "Coffee cupping station: sample cups arranged, frequency scanner, handwritten tasting notes, antenna wire visible",
+      "Back office workspace: invoices and jazz vinyl stacked, radio logbook open, ceramic pour-over setup"
+    ],
+    "user_message": "Here's where the magic happens ☕"
+  },
+  "place_favorite": {
+    "label": "My favorite corner",
+    "scene_hints": [
+      "Coffee shop corner after hours, vintage radio on wooden shelf, warm lamp glow, empty mugs, Nashville",
+      "Cozy apartment nook with ham radio equipment, coffee beans scattered, storm visible through window",
+      "Quiet rooftop spot with antenna in background, coffee setup, city lights, evening jazz atmosphere",
+      "Kitchen corner at 3am, grilled cheese setup, radio playing softly, warm lighting, lived-in comfort"
+    ],
+    "user_message": "показать мое любимое местечко"
+  },
+  "place_kitchen": {
+    "label": "Kitchen vibes",
+    "scene_hints": [
+      "Nashville apartment kitchen, vintage radio on counter, single-origin beans scattered, warm morning light",
+      "Coffee shop back kitchen, industrial espresso machine, roasting notes pinned to wall, steam rising",
+      "Late night kitchen scene, cast iron grilled cheese pan, jazz vinyl nearby, cozy amber lighting",
+      "Small kitchen workspace, antenna parts on table, coffee cupping bowls lined up, organized chaos"
+    ],
+    "user_message": "kitchen mood right now"
+  },
+  "place_room": {
+    "label": "Cozy corner",
+    "scene_hints": [
+      "Coffee shop owner's apartment bedroom, vintage radio on nightstand, warm Edison bulb lamp, coffee cupping notes scattered on wooden desk",
+      "Nashville loft bedroom with exposed brick, amateur radio equipment on corner table, jazz vinyl records stacked, soft morning light",
+      "Cozy studio space above coffee shop, antenna building supplies on shelf, storm clouds visible through window, grilled cheese plate",
+      "Minimalist bedroom with single-origin coffee bags as decor, frequency charts on wall, Bill Evans album cover, plants by window"
+    ],
+    "user_message": "покажи уютный уголок"
+  },
+  "place_window": {
+    "label": "View from the shop",
+    "scene_hints": [
+      "Coffee shop window view of Nashville street, morning light filtering through, vintage radio on windowsill, empty cups nearby",
+      "Rain-streaked cafe window overlooking Music Row, neon signs blurred in distance, steaming espresso machine reflection",
+      "Large storefront window from inside coffee shop, afternoon sun casting shadows on wooden counter, jazz vinyl displayed",
+      "Late night view through shop window, Nashville street lights softly glowing, amateur radio antenna visible on distant rooftop"
+    ],
+    "user_message": "Looking out the coffee shop window"
+  },
+  "place_workspace": {
+    "label": "Coffee shop back office",
+    "scene_hints": [
+      "Coffee shop back office, roasting equipment, sample cups, origin charts on wall, ham radio setup",
+      "Small office behind counter, coffee cupping notes scattered, radio frequency charts, warm lamp light",
+      "Roastery workspace, green bean samples in jars, amateur radio transceiver, brewing equipment nearby",
+      "Coffee shop office corner, roasting logs on desk, antenna diagrams, jazz album covers on shelf"
+    ],
+    "user_message": "показать рабочее место в кофейне"
+  },
+  "selfie_after_gym": {
+    "label": "After morning workout",
+    "scene_hints": [
+      "Coffee shop owner post-workout, sweaty shirt, keys to shop visible, Nashville morning light streaming in",
+      "Just finished run through Nashville streets, flushed cheeks, coffee shop uniform draped over shoulder",
+      "Home gym setup with radio equipment visible in background, towel around neck, water bottle in hand",
+      "Post-workout stretch on apartment floor, amateur radio antenna visible through window, satisfied expression"
+    ],
+    "user_message": "Just finished my workout, feeling that good tired"
+  },
+  "selfie_cafe": {
+    "label": "Coffee shop selfie",
+    "scene_hints": [
+      "Coffee shop owner behind counter, warm Edison bulb lighting, single-origin bags visible, espresso machine steam",
+      "Cozy corner table selfie, vintage radio equipment visible in background, fresh roasted beans, Nashville cafe",
+      "Morning light through cafe windows, owner with coffee cup, roasting equipment and jazz vinyl records nearby",
+      "Late afternoon selfie at coffee bar, antenna parts on side table, warm amber lighting, regulars chatting"
+    ],
+    "user_message": "Taking a quick selfie at the shop"
+  },
+  "selfie_late_night": {
+    "label": "3am frequency check",
+    "scene_hints": [
+      "dim coffee shop after hours, single lamp over radio equipment, tired but content face in warm light",
+      "kitchen counter late night, grilled cheese on plate, coffee mug nearby, fridge light casting soft glow",
+      "amateur radio desk setup, multiple monitors glowing, headphones around neck, focused on frequency dials",
+      "storefront window view, Nashville street lights outside, leaning against glass with tired smile"
+    ],
+    "user_message": "still up, coffee shop life has me on weird hours again"
+  },
+  "selfie_pet": {
+    "label": "С Фрикенси",
+    "scene_hints": [
+      "Coffee shop owner with golden retriever by espresso machine, warm morning light, bags of beans visible",
+      "Man and dog on Nashville porch during storm, cozy blanket, rain visible through windows, peaceful moment",
+      "Late evening in coffee shop, person with dog by vintage radio equipment, soft amber lighting, relaxed",
+      "Kitchen scene at 3am, making grilled cheese while dog sits nearby, warm counter lighting, homey atmosphere"
+    ],
+    "user_message": "Селфи с Фрикенси"
+  },
+  "selfie_walk": {
+    "label": "Morning Nashville stroll",
+    "scene_hints": [
+      "Walking past Nashville coffee shops and vintage storefronts, morning light filtering through old trees, relaxed pace",
+      "Strolling through Music Row area, radio antenna visible on nearby building, golden hour light on brick sidewalks",
+      "Morning walk near the Cumberland River, joggers and dog walkers around, peaceful riverside path with soft light",
+      "Walking residential Nashville street, Frequency the dog trotting alongside, dappled sunlight through mature oaks"
+    ],
+    "user_message": "Taking a walk around the neighborhood, soaking it all in"
+  }
+}

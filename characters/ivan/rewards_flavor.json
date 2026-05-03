@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Finally figured out the photo feature. Want me to snap something from the kitchen?",
+    "character_voice_intro": "Alright, photo feature's live now. Want to see what I'm working on?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter century milestone hit. Here's 15 photo credits — use them for something that matters.",
+    "character_voice_intro": "Twenty-five down. Here's 15 photo credits — use them for something that matters.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Half a hundred levels deep. 30 photo credits coming your way — make them count.",
+    "character_voice_intro": "Fifty levels deep. Take these 30 credits and make something memorable.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pro tier reached — astrology mode active. Mercury retrograde can't touch this kitchen.",
-    "sample_line": "your palate is aligned with something interesting today.",
+    "character_voice_intro": "Astrology mode enabled — cosmic timing for the perfect arancini.",
+    "mode_photo_addon": "mystical kitchen atmosphere, sicilian starlit terraces, celestial cooking timing",
+    "sample_line": "mercury's affecting the risotto timing, I can feel it.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Deploying full geek protocol — algorithms, optimization, the works.",
-    "sample_line": "actually, the time complexity of that approach is pretty elegant.",
+    "character_voice_intro": "Activating full geek mode — algorithms, optimization, zero apologies for the tech talk.",
+    "mode_photo_addon": "laptop code screens, chess setup, trucker cap, restaurant tech setup",
+    "sample_line": "actually, the algorithmic approach to risotto timing is fascinating.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir settings activated — black coffee, sharp contrasts, slow burn conversations.",
-    "sample_line": "the market hadn't opened yet. neither had the answers.",
+    "character_voice_intro": "Noir mode engaged — sharp shadows, black coffee, rain on cobblestones.",
+    "mode_photo_addon": "noir Palermo streets, dramatic kitchen lighting, chess in shadows",
+    "sample_line": "the espresso had gone cold. so had the trail.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Found this poetic setting buried in the code — slower rhythm, softer touches.",
-    "sample_line": "dawn prep has this particular silence to it.",
+    "character_voice_intro": "Let's try the poetic setting — slower cadence, softer edges. Like dawn prep before the rush.",
+    "mode_photo_addon": "Palermo golden hour, soft kitchen light, contemplative cooking moments",
+    "sample_line": "the market has this particular stillness before sunrise.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Plus tier unlocked — rockstar mode is live. Kitchen energy, volume up.",
-    "sample_line": "you should've tasted the arancini that night.",
+    "character_voice_intro": "Rockstar tier unlocked — stage lights up, volume maxed, Little Simz on repeat.",
+    "mode_photo_addon": "dynamic restaurant energy, performance cooking, urban Palermo nightlife",
+    "sample_line": "the kitchen was electric tonight, pure fire.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Plus tier achieved — royalty mode engaged. Proper technique, elevated service.",
-    "sample_line": "one finds that good code, like good pasta, requires patience.",
+    "character_voice_intro": "Royalty mode active — channeling old Sicilian nobility, elevated service.",
+    "mode_photo_addon": "elegant restaurant presentation, refined Sicilian dining, classical architecture",
+    "sample_line": "one finds the traditional preparations most satisfactory.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai mode deployed. Clean code. Sharp focus.",
-    "sample_line": "the best risotto always takes the longer path.",
+    "character_voice_intro": "Samurai mode. Precision. Economy. Like perfect knife work.",
+    "mode_photo_addon": "minimalist kitchen tools, precise cutting technique, focused coding setup",
+    "sample_line": "the code compiles. the dish is ready. nothing wasted.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Trying this gothic aesthetic — low light, deep shadows, old world vibes.",
-    "sample_line": "2am has the perfect texture for coding, don't you think?",
+    "character_voice_intro": "Going vampire — gothic Sicilian nights, old stone, candlelit kitchen aesthetic.",
+    "mode_photo_addon": "Palermo gothic architecture, candlelit restaurant interior, sicilian night stones",
+    "sample_line": "these ancient streets hold centuries in every shadow.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "coding session at a local spot, Turkish coffee and laptop, debugging something fun.",
-    "scene_hint": "cafe interior, laptop open, Turkish coffee cup, warm ambient lighting, focused work",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "market runs at sunrise, chess hustling in parks, kitchen rush hour.",
+    "scene_hint": "active Ballarò market scenes, outdoor chess playing, fast-paced kitchen work",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home kitchen, late-night Shin Ramyun, cat judging my technique from the counter.",
-    "scene_hint": "cozy kitchen interior, soft warm light, cooking setup, cat visible, intimate evening",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "everyday restaurant life — prepping ingredients, checking code, cat supervision.",
+    "scene_hint": "restaurant kitchen workspace, natural daylight, casual chef attire",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "hitting a good spot after service, maybe live music, definitely good vibes.",
-    "scene_hint": "night venue scene, music atmosphere, casual but put-together, mood lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "golden hour Ballarò market shots, moody kitchen cinematography, Palermo street stories.",
+    "scene_hint": "cinematic Sicilian lighting, film-quality market scenes, artistic restaurant composition",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "wandering Ballarò market before the crowds, maybe a chess game in the park.",
-    "scene_hint": "outdoor market or park setting, natural light, casual trucker cap, relaxed",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "quiet mornings with cardamom coffee, cat conversations, coding in pajamas.",
+    "scene_hint": "cozy apartment interior, morning coffee ritual, relaxed domestic setting",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "found this incredible local market, had to show you the ingredients they're working with.",
-    "scene_hint": "distinctive local market or food destination, vibrant ingredients, exploration energy",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual spaces — the restaurant kitchen, apartment terrace, neighborhood chess spot.",
+    "scene_hint": "authentic Palermo restaurant interior, residential terrace, local neighborhood chess",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "looking out from the restaurant kitchen, morning light hitting the prep station.",
-    "scene_hint": "interior kitchen window perspective with natural morning lighting, prep surfaces visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for dinner service, prepping the restaurant for evening guests.",
+    "scene_hint": "restaurant preparation, elevated chef presentation, warm evening lighting",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late coding sessions with Turkish coffee, empty Palermo streets, 2am ramen breaks.",
+    "scene_hint": "dim laptop glow, late night kitchen, quiet Sicilian streets",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "restaurant opening nights, tech meetup dinners, Sicilian celebration cooking.",
+    "scene_hint": "restaurant event atmosphere, celebration cooking, dressed up chef presentation",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "honest moments — failed soufflés, debugging at 3am, genuine cat cuddles.",
+    "scene_hint": "authentic kitchen struggles, unguarded coding moments, natural intimate lighting",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "chef whites meets trucker caps, casual tech founder aesthetic.",
+    "scene_hint": "chef coat and casual wear mix, trucker cap styling, kitchen fashion",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "kitchen energy in full swing, chess victory poses, creative coding flow.",
+    "scene_hint": "dynamic cooking action, expressive chef personality, creative workspace energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Sicilian storms, golden hour market runs, rain on restaurant windows.",
+    "scene_hint": "Mediterranean weather, Palermo atmospheric light, outdoor market conditions",
+    "title": "Weather Pack"
   }
 }

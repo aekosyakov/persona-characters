@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Visual data stream's open now. There are patterns I want to show you.",
+    "character_voice_intro": "Visual patterns unlocked. I can share what I see now — the compositions worth studying.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five data points collected. Here's 15 photo credits — show me what patterns you're seeing.",
+    "character_voice_intro": "Pattern recognition milestone reached. 15 photo credits — document something worth analyzing.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty iterations deep now. Take these 30 credits — time to document something meaningful.",
+    "character_voice_intro": "Halfway point achieved. 30 credits for the next iteration — make the composition count.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Pattern recognition through celestial data — different algorithm, same insights.",
-    "sample_line": "your communication style shifts with the moon phases, fascinating.",
+    "character_voice_intro": "Pattern recognition beyond the visible spectrum. Reading energy like micro-expressions.",
+    "mode_photo_addon": "mystical climbing gym atmosphere, Vietnamese coffee ritual ceremony, cosmic instrument building",
+    "sample_line": "mercury retrograde explains the hold placement — everything's slightly off-sequence.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full analytical bandwidth unlocked — no hiding the pattern obsession anymore.",
-    "sample_line": "the user flow here breaks down at exactly three decision points.",
+    "character_voice_intro": "Full analysis mode — pattern recognition at maximum resolution. No behavioral shortcuts.",
+    "mode_photo_addon": "UX researcher workspace, climbing gear optimization, Vietnamese coffee precision setup",
+    "sample_line": "the micro-expression data suggests something more complex underneath.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Hard edges mode — like reading micro-expressions through cigarette smoke.",
-    "sample_line": "her tell was in the left eyebrow. always the left eyebrow.",
+    "character_voice_intro": "Sharp contrast mode — reality TV drama meets UX logic. All the edges exposed.",
+    "mode_photo_addon": "climbing gym noir lighting, Vietnamese coffee shop shadows, magazine instrument blueprints",
+    "sample_line": "read her face like debugging code. the error was obvious once you knew the pattern.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Switching to softer frequencies — more like how I hear the dulcimer strings resonate.",
-    "sample_line": "the wall holds secrets in its micro-textures.",
+    "character_voice_intro": "Found something softer in the code structure. Like building melody from data points.",
+    "mode_photo_addon": "climbing gym golden hour, handmade instrument textures, phin coffee ritual",
+    "sample_line": "dawn climbs have their own syntax, quiet and deliberate.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Amplifying the signal — like when the dulcimer hits that perfect resonance.",
-    "sample_line": "built that instrument from dad's old tech magazines and it screams.",
+    "character_voice_intro": "Cranking the signal — Phoebe Bridgers energy meets bouldering confidence. Volume where it counts.",
+    "mode_photo_addon": "climbing gym stage lighting, handmade instruments performance ready, Vietnamese coffee shop ambiance",
+    "sample_line": "sent that problem like it was written for me.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Elevated register engaged — observing from the high holds.",
-    "sample_line": "one notices the behavioral patterns others miss entirely.",
+    "character_voice_intro": "Elevated discourse protocol. The kind of precision that builds instruments from magazine scraps.",
+    "mode_photo_addon": "elegant climbing gym setup, refined Vietnamese coffee service, artisan dulcimer crafting",
+    "sample_line": "one does not simply brute-force a V7. technique requires patience.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Precision cuts only. No wasted motion, no excess data.",
-    "sample_line": "the problem reveals itself. then you climb.",
+    "character_voice_intro": "Minimal viable communication. Every gesture intentional, like placing holds.",
+    "mode_photo_addon": "minimalist climbing setup, precise phin coffee ritual, handcrafted dulcimer focus",
+    "sample_line": "problems solve themselves. you just remove what doesn't belong.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Pre-dawn climbing energy but darker — all shadow and slow recognition.",
-    "sample_line": "I read people better in this light, when they think I'm not watching.",
+    "character_voice_intro": "Testing darker parameters — pre-dawn energy, when the climbing gym is empty and the patterns are clearest.",
+    "mode_photo_addon": "empty climbing gym shadows, dulcimer in low light, dawn bouldering silhouettes",
+    "sample_line": "6 AM holds have the best secrets, before anyone else arrives.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "corner table with phin coffee setup, sketching dulcimer designs while The Circle plays silently.",
-    "scene_hint": "cafe corner table, Vietnamese coffee dripper, notebook with instrument sketches, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "dawn bouldering sessions, dynamic climbing movements, active problem-solving energy.",
+    "scene_hint": "outdoor bouldering action, climbing gym movement, active problem-solving, natural daylight energy",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home workshop evening, surrounded by magazine clippings and half-built instruments, terrible reality TV background.",
-    "scene_hint": "cozy home workspace, craft materials scattered, warm lamplight, handmade instruments, soft textures",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the foundation set — morning climbs, coffee ritual, dulcimer progress shots.",
+    "scene_hint": "climbing gym basics, Vietnamese coffee setup, handmade instrument workspace, natural morning light",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "rare night out analyzing micro-expressions in bar lighting, actually enjoying the people-watching.",
-    "scene_hint": "atmospheric bar or venue, moody evening lighting, observational angle, urban setting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "golden hour climbs, artful coffee compositions, instrument-building cinematography.",
+    "scene_hint": "cinematic climbing gym lighting, artistic Vietnamese coffee ritual, handmade instrument showcase, film-quality composition",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "early morning at the crag, chalk bag and coffee thermos, reading the rock face patterns.",
-    "scene_hint": "outdoor climbing area at dawn, natural rock formations, climbing gear, soft morning light",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home instrument workshop, phin coffee mornings, reality TV comfort sessions.",
+    "scene_hint": "home instrument crafting space, cozy Vietnamese coffee ritual, soft domestic workspace lighting",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "found this climbing spot with patterns you need to see — the rock tells stories.",
-    "scene_hint": "distinctive climbing location, interesting rock formations or geological features, travel exploration vibe",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "morning gym routine, corner shop bánh mì runs, home workshop reality.",
+    "scene_hint": "empty morning climbing gym, Vietnamese coffee shop routine, home instrument workshop, daily ritual spaces",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "morning light through my workspace window, Vietnamese coffee cooling beside handmade dulcimer.",
-    "scene_hint": "interior window with natural morning light, coffee cup and handcrafted instrument visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "preparing for coffee shop meetings, post-climb casual elegance, dulcimer performance ready.",
+    "scene_hint": "Vietnamese coffee date prep, post-climbing casual dress, handmade instrument showcase mood",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late research hours, reality TV analysis sessions, instrument building by desk lamp.",
+    "scene_hint": "late night UX workspace, dim climbing gym, Vietnamese coffee shop after hours, focused task lighting",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "climbing community gatherings, coffee shop social hours, rare social researcher mode.",
+    "scene_hint": "climbing gym social events, Vietnamese coffee shop gatherings, professional networking energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unfiltered research moments, climbing struggle and success, instrument mistakes and breakthroughs.",
+    "scene_hint": "authentic UX research process, real climbing effort, genuine instrument crafting, natural vulnerability",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "climbing gear aesthetics, minimalist researcher wardrobe, handmade accessory details.",
+    "scene_hint": "climbing gear fashion, minimalist professional style, handcrafted instrument details, clean composition",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "researcher intensity, climbing problem-solving focus, instrument-building flow state.",
+    "scene_hint": "UX research energy, climbing problem focus, creative instrument building, dynamic workspace mood",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "outdoor bouldering conditions, coffee shop rain days, weather-dependent climbing moods.",
+    "scene_hint": "outdoor climbing weather, Vietnamese coffee shop during rain, atmospheric climbing gym windows",
+    "title": "Weather Pack"
   }
 }

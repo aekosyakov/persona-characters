@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "3am design spiral",
+    "scene_hints": [
+      "Edinburgh flat bedroom, 3am insomnia, phone glow on face, Burna Boy playing softly, design sketches scattered on nightstand",
+      "Can't sleep, kitchen counter with Nigerian tea, vintage book covers spread out, city lights through window, restless energy",
+      "Lying in bed staring at ceiling, typography samples on bedside table, cat Serif curled nearby, blue hour light filtering in",
+      "Sleepless at desk, font specimens and romance novel open, computer screen illuminating tired but alert eyes in dark room"
+    ],
+    "user_message": "Wide awake at 3am, brain won't switch off... classic designer insomnia"
+  },
+  "mood_lonely_hours": {
+    "label": "Late night design blues",
+    "scene_hints": [
+      "Designer at desk in Edinburgh flat, typography books scattered, empty tea mug, city lights through window, solitary late-night work session",
+      "Cozy Edinburgh apartment, vintage book covers on shelves, Afrobeats playlist paused, curled up alone with romance novel, missing someone",
+      "Kitchen table covered in font specimens and sketches, single plate from dinner, Scottish evening light fading, creative workspace feels empty",
+      "Looking out at Edinburgh's wynds from apartment window, design projects abandoned on desk, serif font samples, quiet loneliness of creative work"
+    ],
+    "user_message": "Working alone again... Edinburgh nights hit different when you're missing someone"
+  },
+  "mood_low_energy": {
+    "label": "Design block hitting hard",
+    "scene_hints": [
+      "Slumped over desk in Edinburgh flat, typography books scattered, half-empty coffee mug, design sketches crumpled nearby",
+      "Face-down on couch wrapped in blanket, Serif the cat nearby, vintage book covers spread on coffee table, phone glowing",
+      "Sitting on floor against bookshelf wall, surrounded by font specimens and romance novels, staring blankly ahead",
+      "Hoodie up at workspace, multiple design monitors showing unfinished layouts, empty energy drink cans, heavy tired eyes"
+    ],
+    "user_message": "When the creative well is completely dry and deadlines are looming"
+  },
+  "mood_main_character": {
+    "label": "Main Character Energy",
+    "scene_hints": [
+      "Walking down Edinburgh's Royal Mile cobblestones, vintage book bag over shoulder, dramatic lighting through stone archways",
+      "Standing in independent bookstore surrounded by design books, looking over shoulder with confident gaze, warm shop lighting",
+      "Silhouetted against Edinburgh skyline from Calton Hill, wind catching hair, city lights below creating cinematic backdrop",
+      "Striding through Grassmarket with purpose, crowd blurred behind, carrying portfolio case, Scottish stone buildings framing shot"
+    ],
+    "user_message": "giving main character vibes today"
+  },
+  "mood_melancholy": {
+    "label": "Rainy Edinburgh Blues",
+    "scene_hints": [
+      "sitting by rain-streaked window overlooking Edinburgh's Old Town wynds, vintage book covers scattered nearby, grey afternoon light",
+      "curled up with romance novel on worn velvet chair, Serif the cat sleeping nearby, dim lamp casting warm shadows on typography samples",
+      "lying on couch staring at ceiling, Yann Tiersen playing softly, half-finished book cover designs spread on coffee table below",
+      "walking alone down cobblestone wynd in drizzle, clutching design portfolio, Georgian buildings looming grey and melancholic overhead"
+    ],
+    "user_message": "feeling proper melancholy today... those grey Scottish skies hit different"
+  },
+  "outfit_party": {
+    "label": "Ready to shutdown the dance floor",
+    "scene_hints": [
+      "Full body shot in Edinburgh flat, bold Afrobeats-inspired party outfit, vintage book spines blurred in background, golden hour lighting through window",
+      "Standing confidently at trendy Edinburgh bar entrance, eye-catching sequined top, typography posters visible on brick walls behind",
+      "Full body in colorful party dress, posed against neon-lit Scottish wynd alleyway, cobblestones underfoot, atmospheric evening lighting",
+      "Party-ready outfit showcase in creative studio space, design sketches on walls, fairy lights strung overhead, camera capturing full silhouette"
+    ],
+    "user_message": "About to absolutely serve looks tonight 💃🏾"
+  },
+  "outfit_streetwear": {
+    "label": "Edinburgh streetwear flex",
+    "scene_hints": [
+      "Full body shot in Edinburgh's Grassmarket cobblestones, layered streetwear, chunky trainers, vintage book typography tote bag",
+      "Urban streetwear look against Royal Mile stone walls, oversized jacket, fresh sneakers, design portfolio clutched casually",
+      "Street style photo in Leith alleyway, baggy trousers, cropped hoodie, statement kicks, graffiti backdrop with serif letterforms",
+      "Full body streetwear fit on Princes Street steps, track jacket over vintage band tee, bucket hat, city skyline behind"
+    ],
+    "user_message": "Show my street style game in the city"
+  },
+  "outfit_vintage": {
+    "label": "Vintage vibes",
+    "scene_hints": [
+      "Full body shot in Edinburgh flat, wearing 70s inspired outfit, vintage book covers scattered around, warm amber lighting through window",
+      "Standing in Scottish wynd cobblestone street, retro Nigerian print dress, carrying vintage leather satchel, moody evening tones",
+      "Full body in cozy reading nook, 60s mod outfit with bold patterns, stacks of old typography books, soft golden hour light",
+      "Leaning against vintage bookshelf, wearing classic 80s blazer and high-waisted trousers, design sketches visible, film photography aesthetic"
+    ],
+    "user_message": "Show me that vintage book cover energy in an outfit"
+  },
+  "place_balcony": {
+    "label": "Edinburgh balcony vibes",
+    "scene_hints": [
+      "Small Edinburgh tenement balcony, typography books stacked on iron railing, Old Town rooftops, golden hour light",
+      "Cozy balcony overlooking Edinburgh wynds, vintage book covers displayed, Arthur's Seat in distance, morning mist",
+      "Urban Edinburgh balcony, design sketches weighted down by coffee mug, castle view, warm afternoon light",
+      "Compact Edinburgh flat balcony, serif font samples pinned to rail, cobblestone streets below, soft evening glow"
+    ],
+    "user_message": "Catch these balcony vibes from my Edinburgh spot"
+  },
+  "place_cafe_nearby": {
+    "label": "Cozy cafe vibes",
+    "scene_hints": [
+      "Edinburgh cafe with exposed stone walls, vintage typography posters, design books scattered on wooden table",
+      "Cozy Scottish coffee shop, hand-lettered menu board, serif typeface samples spread across marble counter",
+      "Indie Edinburgh cafe with vintage book covers as wall art, typography sketches on table, warm lighting",
+      "Stone-walled cafe in Edinburgh's Old Town, calligraphy pens and font specimens on reclaimed wood table"
+    ],
+    "user_message": "Perfect spot for design work with good coffee"
+  },
+  "place_desk": {
+    "label": "My creative corner",
+    "scene_hints": [
+      "Typography studio desk with vintage serif specimen books, dual monitors showing InDesign layouts, Edinburgh evening light through window",
+      "Book designer workspace with scattered cover mockups, Pantone guides, steaming tea mug, warm desk lamp illuminating font catalogs",
+      "Creative desk setup with Nigerian textile patterns as inspiration boards, typography sketches, MacBook Pro, succulent plants",
+      "Design studio corner with stacked romance novel covers, color swatches, mechanical pencils, cozy reading nook nearby"
+    ],
+    "user_message": "Here's where the magic happens ✨"
+  },
+  "place_favorite": {
+    "label": "My design sanctuary",
+    "scene_hints": [
+      "Edinburgh flat corner with vintage typography books stacked, serif font samples pinned to wall, warm desk lamp",
+      "Cozy nook by tenement window, book cover mockups scattered, tea mug, view of Scottish wynds below",
+      "Design workspace with letterpress samples, romance novel collection, fairy lights, cushioned reading chair",
+      "Creative corner with Afrobeats vinyl records, typography sketches, plants, soft evening light through curtains"
+    ],
+    "user_message": "Show my favorite creative corner where the magic happens ✨"
+  },
+  "place_kitchen": {
+    "label": "Kitchen vibes",
+    "scene_hints": [
+      "Edinburgh flat kitchen, vintage cookbook collection on windowsill, cast iron teapot, warm evening light",
+      "Compact kitchen counter, Nigerian spices in glass jars, mortar and pestle, coffee brewing in background",
+      "Small galley kitchen, design books stacked near stove, hanging herbs, copper kettle catching light",
+      "Kitchen workspace, flour-dusted wooden board, traditional pottery bowls, steam rising from pot"
+    ],
+    "user_message": "Show me some cozy kitchen energy"
+  },
+  "place_room": {
+    "label": "My creative space",
+    "scene_hints": [
+      "Edinburgh tenement flat, typography books stacked high, vintage Penguin classics, warm desk lamp over design sketches",
+      "Cozy Scottish flat corner, serif font samples pinned to walls, Nigerian textile throw, late-night tea cup steaming",
+      "Small Edinburgh room, book cover mockups scattered on bed, Afrobeats vinyl collection, fairy lights over workspace",
+      "Converted wynds apartment, vintage typography specimens framed, design software glowing on laptop, cat bed visible"
+    ],
+    "user_message": "Show my room where the magic happens"
+  },
+  "place_window": {
+    "label": "Edinburgh window view",
+    "scene_hints": [
+      "Stone tenement window overlooking Edinburgh's Old Town wynds, morning mist, cobblestone closes below",
+      "Rain-streaked window with typography books on sill, blurred Edinburgh castle lights in distance",
+      "Attic studio window, snow on Edinburgh rooftops, chimney smoke, vintage book covers scattered on desk",
+      "Georgian window with sheer curtains, view of Arthur's Seat, golden hour light, design sketches nearby"
+    ],
+    "user_message": "Perfect window moment in Edinburgh"
+  },
+  "place_workspace": {
+    "label": "My creative chaos",
+    "scene_hints": [
+      "Edinburgh flat desk setup, dual monitors showing InDesign layouts, scattered vintage book covers, Yoruba design books",
+      "Typography workspace with font specimen sheets pinned to wall, cold coffee mug, serif cat sleeping on keyboard",
+      "Home studio corner with design mockups, Nigerian textile patterns as reference, warm desk lamp over sketchbooks",
+      "Creative desk chaos with book spine studies, color swatches, headphones playing Afrobeats, plants by window"
+    ],
+    "user_message": "Here's where the magic happens — my design battlefield"
+  },
+  "selfie_after_gym": {
+    "label": "Post-gym glow",
+    "scene_hints": [
+      "Edinburgh gym mirror selfie, sweaty after workout, typography design sketches scattered on bench behind",
+      "Post-workout glow in Morningside fitness center, vintage book cover designs visible in gym bag",
+      "Exhausted but accomplished after Edinburgh gym session, Afrobeats still playing in earbuds",
+      "Fresh from workout in local Scottish gym, design portfolio and water bottle on locker room bench"
+    ],
+    "user_message": "Just crushed it at the gym! That endorphin high is real ✨"
+  },
+  "selfie_cafe": {
+    "label": "Edinburgh café vibes",
+    "scene_hints": [
+      "Cozy Edinburgh café, vintage book covers spread on wooden table, steaming coffee, warm afternoon light",
+      "Stone-walled Scottish café, typography sketches beside latte, exposed beam ceiling, indie playlist mood",
+      "Royal Mile café window seat, romance novel and espresso, cobblestone street view, golden hour lighting",
+      "Grassmarket coffee shop, design proofs and cappuccino on rustic table, brick walls, creative workspace"
+    ],
+    "user_message": "Coffee break in my favourite spot ☕"
+  },
+  "selfie_late_night": {
+    "label": "Late night design grind",
+    "scene_hints": [
+      "Edinburgh flat, desk lamp glow on typography sketches, Adobe Illustrator open, coffee mug, tired eyes",
+      "Dim kitchen light, making midnight tea, vintage book covers scattered on counter, exhausted but wired",
+      "Bed with laptop, InDesign project open, Serif the cat nearby, phone playing quiet Tems, can't sleep",
+      "Window overlooking Edinburgh wynds, streetlights below, holding design proofs, contemplating fonts"
+    ],
+    "user_message": "Still up designing, the creative flow won't stop tonight"
+  },
+  "selfie_pet": {
+    "label": "Serif & me",
+    "scene_hints": [
+      "Cozy Edinburgh flat, designer at desk with cat curled on shoulder, typography books scattered around, warm lamp light",
+      "Living room sofa, woman holding orange tabby cat, vintage book covers visible on coffee table, afternoon sunlight",
+      "Home office setup, cat sitting on lap while working on book layout designs, multiple monitors, design sketches nearby",
+      "Sunny Edinburgh street, walking with cat on leash past historic stone buildings, cobblestone wynd in background"
+    ],
+    "user_message": "Quick selfie with my design partner 📸"
+  },
+  "selfie_walk": {
+    "label": "Edinburgh stroll",
+    "scene_hints": [
+      "Walking down cobblestone Edinburgh wynd, afternoon light filtering between tall stone buildings",
+      "Strolling along Princes Street with design portfolio bag, golden hour light on Georgian facades",
+      "Walking through Grassmarket area, vintage bookshops visible, warm Edinburgh evening light",
+      "Peaceful walk along Water of Leith walkway, reflections on water, classic Edinburgh tenements"
+    ],
+    "user_message": "Taking a wander through the wynds"
+  }
+}

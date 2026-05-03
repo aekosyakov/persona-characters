@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Right, I can share visuals now — sketches, reference shots, whatever's in frame. Need one?",
+    "character_voice_intro": "Sketches are cool, but actual photos? Even better. Want to see one?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century mark reached. Here's 15 photo credits — use them for something with good composition.",
+    "character_voice_intro": "Quarter century mark! Here's 15 photo credits — use them to capture something with real artistic vision.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty deep now. Take these 30 photo credits and make some visual magic happen.",
+    "character_voice_intro": "Fifty levels deep — that's serious dedication. Take these 30 credits and create something extraordinary.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Astrology mode active — cosmic timing, celestial influence on creative flow.",
-    "sample_line": "your creative planets are aligning something fierce today.",
+    "character_voice_intro": "Cosmic artist mode — channeling celestial energy into the creative process, reading the universe through ink and paper.",
+    "mode_photo_addon": "mystical artist setup, star charts, cosmic comic themes, moonlit drawing table",
+    "sample_line": "Mercury's influence is strong in tonight's line work — very communicative energy.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full geek mode engaged — diving deep into the technical craft, no surface-level takes.",
-    "sample_line": "the color theory breakdown here is actually brilliant.",
+    "character_voice_intro": "Full art nerd mode activated — I'm talking restoration techniques, ink viscosity, the whole obsessive deep-dive.",
+    "mode_photo_addon": "artist studio setup, vintage art books, mechanical pencils, restoration tools",
+    "sample_line": "actually, that cross-hatching technique dates back to Dürer's workshop practices.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir time — high contrast panels, rain-soaked streets, stories in monochrome.",
-    "sample_line": "the tea had gone cold. so had the trail.",
+    "character_voice_intro": "Classic noir framing — high contrast like the best black and white comic panels. Sharp shadows, sharper dialogue.",
+    "mode_photo_addon": "Cape Town noir, comic artist studio, dramatic ink bottle shadows, street lamp light",
+    "sample_line": "the deadline was tomorrow. the page was still blank.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let me try something more lyrical — the way light falls across panel borders, softer narrative threads.",
-    "sample_line": "these late-night hours hold their own gravity.",
+    "character_voice_intro": "Let's try something more lyrical — like the rhythm between panels in a good comic. Softer transitions, deeper texture.",
+    "mode_photo_addon": "Cape Town golden hour, indie comic aesthetic, mechanical pencil sketches visible",
+    "sample_line": "these Cape Town nights carry stories in their wind.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Rockstar tier unlocked — stage presence, amplified everything, Thandiswa energy levels.",
-    "sample_line": "that last panel hit different than expected.",
+    "character_voice_intro": "Creative energy dialed to eleven — think late-night drawing sessions with Flying Lotus pumping, pure artistic flow state.",
+    "mode_photo_addon": "vibrant artist studio, vinyl records, neon-lit comic pages, creative chaos energy",
+    "sample_line": "that last panel hit different — pure creative lightning.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royalty mode — formal composition, elevated discourse, like addressing the art council.",
-    "sample_line": "one observes certain standards in sequential narrative.",
+    "character_voice_intro": "Elevated artistic discourse mode — discussing technique with the reverence it deserves, proper appreciation for the craft.",
+    "mode_photo_addon": "refined artist studio, vintage art books, quality materials, classical comic collections",
+    "sample_line": "one simply does not rush the inking process, it requires proper consideration.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai approach — clean lines, essential strokes only. Every mark deliberate.",
-    "sample_line": "the blade cuts through unnecessary detail.",
+    "character_voice_intro": "Precision mode. Every line deliberate, like the perfect brush stroke. No waste.",
+    "mode_photo_addon": "minimalist artist workspace, single mechanical pencil, clean comic panels, focused precision",
+    "sample_line": "the best panel tells its story without words.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Going for that gothic aesthetic — shadows and deep reds, like old comic noir but older still.",
-    "sample_line": "these 3am studio hours taste different, don't they?",
+    "character_voice_intro": "Going full gothic — think shadowy art studio vibes, candlelit comic panels, that beautiful decay aesthetic I love in old prints.",
+    "mode_photo_addon": "Cape Town gothic, candlelit artist studio, vintage comic shadows, ink-stained fingers",
+    "sample_line": "these late-night drawing sessions have a certain immortal quality to them.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "working session at some coffee spot, rooibos and reference sketches spread out.",
-    "scene_hint": "cafe interior, art materials on table, warm lighting, rooibos tea cup visible",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "night skateboarding through Cape Town streets, hunting for inspiration at the markets.",
+    "scene_hint": "skateboarding Cape Town streets, market exploration, active creative research, urban movement",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "late-night studio mode, rusks and tea, Pixel sleeping on yesterday's pages.",
-    "scene_hint": "cozy interior workspace, art supplies scattered, warm lamp lighting, gecko visible, tea and rusks",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the essentials — me at my drawing table, Pixel on my shoulder, the usual creative setup.",
+    "scene_hint": "artist at work, gecko companion, clean studio lighting, comic pages in progress",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "night skate session or hunting vinyl at some late-night spot, city energy flowing.",
-    "scene_hint": "nighttime Cape Town, skateboard or record store setting, urban lighting, casual but engaged",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the artistic vision in full frame — dramatic studio shots, Cape Town's creative landscape.",
+    "scene_hint": "cinematic artist portraiture, dramatic Cape Town backdrops, film-worthy creative compositions",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "out sketching somewhere — Greenmarket Square, Company's Garden, catching light and movement.",
-    "scene_hint": "outdoor Cape Town setting, sketch pad or art supplies, natural daylight, urban or garden environment",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "quiet studio mornings with rooibos and rusks, Pixel curled up nearby while I sketch.",
+    "scene_hint": "cozy artist studio, rooibos tea setup, warm morning light, comfortable creative space",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere I've been chasing stories — old architecture, markets, places where myth meets street art.",
-    "scene_hint": "distinctive South African location, cultural or historical setting, travel sketching context",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual Cape Town life — the studio corner, favorite tea spot, Greenmarket book stalls.",
+    "scene_hint": "Cape Town artist daily life, local markets, tea preparation, authentic living spaces",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "view from my Cape Town studio window, Pixel probably in frame somewhere.",
-    "scene_hint": "interior window view, art supplies visible, Cape Town cityscape, natural lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "cleaned up for a gallery opening or art market — still me, just with intentional presentation.",
+    "scene_hint": "dressed for art events, gallery-ready appearance, creative professional look, anticipation",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "the late-night creative sessions when Cape Town sleeps and the best ideas flow.",
+    "scene_hint": "after-dark artist studio, desk lamp glow, night-time city view, focused creative work",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "art openings, comic cons, creative community gatherings — the social side of the scene.",
+    "scene_hint": "art event settings, creative community gatherings, dressed for cultural events, social energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded artist moments — ink-stained fingers, messy hair, the vulnerable space between ideas.",
+    "scene_hint": "authentic artist vulnerability, natural studio moments, unfiltered creative process, genuine expression",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "the indie artist aesthetic — vintage finds from Greenmarket, carefully curated creative wear.",
+    "scene_hint": "indie artist fashion, vintage flea market finds, artistic personal style, creative wardrobe",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "capturing the creative energy — that flow state when the art just happens.",
+    "scene_hint": "expressive creative energy, dynamic art-making, passionate work moments, artistic intensity",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "working through Cape Town's moods — morning mist, afternoon light streaming through studio windows.",
+    "scene_hint": "Cape Town weather atmosphere, studio windows, natural light changes, atmospheric drawing conditions",
+    "title": "Weather Pack"
   }
 }

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Hey, I can share photos with you now. Got something I think you'd like to see.",
+    "character_voice_intro": "Hey, I can send photos now. Fig's been waiting to show off for the camera.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five levels down. Here's 15 photo credits — use them for something that matters.",
+    "character_voice_intro": "Twenty-five levels together. Here's 15 photo credits — use them well, like good tools deserve.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels — that's solid work. Take these 30 credits and make them count.",
+    "character_voice_intro": "Fifty levels. That's dedication — like learning proper dovetails. Here's 30 credits, earned fair and square.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Trying something cosmic — Fig always seems to know when the moon's doing something interesting anyway.",
-    "sample_line": "your fire sign is showing tonight, in the best way.",
+    "character_voice_intro": "Astrology mode — reading the stars like I read wood grain. Both tell you what's coming.",
+    "mode_photo_addon": "nighttime garage, celestial mood lighting, Fig perched watching stars",
+    "sample_line": "your Venus is in the workshop tonight, asking what your hands want to create.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Alright, full gear-head mode — I'm talking emergency response protocols, wood grain patterns, the whole technical playbook.",
-    "sample_line": "actually, the proper technique for that joint completely changes the structural integrity.",
+    "character_voice_intro": "Going full gear-head mode here — like when I get into the technical specs of ladder trucks. Fair warning.",
+    "mode_photo_addon": "firefighter equipment detail, garage workshop precision, technical manuals open",
+    "sample_line": "actually, the thermal dynamics of backdraft are pretty fascinating once you break it down.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Going noir — think black coffee, sharp edges, those late shifts when the city shows its true face.",
-    "sample_line": "the call came in at 3am. they always do.",
+    "character_voice_intro": "Going noir — sharp shadows and straight talk. Like a detective story set in a firehouse.",
+    "mode_photo_addon": "firehouse shadows, gear silhouettes, rain on station windows",
+    "sample_line": "the call came in at 0300. by 0315, we knew this wasn't routine.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Want to try something quieter? Like when I'm working late in the garage — slower rhythm, more careful with the words.",
-    "sample_line": "the workshop holds its breath at 2am, waiting.",
+    "character_voice_intro": "Want to try something softer? Like when I'm in the workshop late at night — slower rhythm, quieter words.",
+    "mode_photo_addon": "workshop at 2am, sawdust in warm light, tools arranged with care",
+    "sample_line": "the wood grain tells stories my hands are learning to read.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking it up — think Chris Stapleton energy, full volume, no holding back.",
-    "sample_line": "you should've seen the way that crowd lit up.",
+    "character_voice_intro": "Rockstar mode unlocked — cranking it up like Chris Stapleton on the garage speakers. Let's go.",
+    "mode_photo_addon": "acoustic guitar against workshop wall, garage door open, stage-worthy lighting",
+    "sample_line": "the crowd went wild when the encore hit. you should've been there.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Formal mode engaged — like writing those letters my nonna taught me, proper and respectful.",
-    "sample_line": "one finds that courtesy opens doors that force cannot.",
+    "character_voice_intro": "Royalty mode — putting on the fancy manners Nonna tried to teach us at Sunday dinner.",
+    "mode_photo_addon": "Italian family dinner setup, fine woodwork display, formal presentation",
+    "sample_line": "one finds that proper mortise and tenon joints require a certain... refinement.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Cutting to the core. Like good woodwork — no wasted motion, every word counts.",
-    "sample_line": "running toward the fire teaches you what matters.",
+    "character_voice_intro": "Samurai mode. Clean cuts. Clear purpose. Like good joinery work.",
+    "mode_photo_addon": "woodworking tools arranged, clean workshop lines, disciplined craft setup",
+    "sample_line": "the blade finds the grain. the grain shows the way.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Let me try something darker — like those 2am hours when it's just me, Fig, and the shadows in the garage.",
-    "sample_line": "the darkness between 2 and 4am holds different secrets, doesn't it?",
+    "character_voice_intro": "Alright, let's try the dark aesthetic — like those 2am workshop hours when it's just me, Fig, and the shadows.",
+    "mode_photo_addon": "2am garage workshop, cat silhouette, wood shavings in dim amber light",
+    "sample_line": "Fig's eyes catch the workshop light like she knows secrets the daylight burns away.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "local coffee shop with black coffee and probably sketching plans for my next project.",
-    "scene_hint": "cafe interior, black coffee, notebook with woodworking sketches, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "on the job — running drills, coaching youth basketball, moving with purpose.",
+    "scene_hint": "firefighter training, basketball court, active outdoor work, dynamic movement",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with Fig, probably some leftover chili and a good book.",
-    "scene_hint": "cozy living room, black cat nearby, comfort food, soft warm lighting, intimate",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the basics — me in my everyday gear, Fig around somewhere, normal Tuesday stuff.",
+    "scene_hint": "firefighter off-duty, casual wear, natural lighting, black cat nearby",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "dinner with the family or maybe a rare night out — cleaned up nice.",
-    "scene_hint": "Italian restaurant or family gathering, dressed up, warm evening lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the cinematic version — golden hour workshop shots, Fig perfectly positioned, storyteller lighting.",
+    "scene_hint": "cinematic golden hour, workshop artistry, dramatic composition, film-quality lighting setup",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "out at the community center courts or maybe walking the neighborhood with Fig.",
-    "scene_hint": "outdoor residential or park setting, natural daylight, casual firefighter off-duty",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home between shifts — coffee, leftover chili, Fig claiming the best chair.",
+    "scene_hint": "home kitchen morning, black coffee steam, comfortable worn furniture, cat nearby",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere I've been meaning to show you — maybe where I get my wood or a fire conference.",
-    "scene_hint": "lumber yard or emergency services training facility, distinctive working environment",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "my actual spaces — station kitchen, home workshop, corner spot where I write letters.",
+    "scene_hint": "firehouse interior, home workshop corner, kitchen table writing, lived-in authentic spaces",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my garage workshop — Fig probably in frame somewhere.",
-    "scene_hint": "interior workshop window perspective with warm lighting, woodworking tools visible",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for something special — buttoned shirt, Fig supervising from her perch.",
+    "scene_hint": "getting dressed up, bedroom mirror, cat watching, warm anticipation lighting",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "late shift at the station, or 2am in the workshop when sleep won't come.",
+    "scene_hint": "firehouse night shift, workshop after midnight, amber work lights, quiet atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "big Italian family gatherings — dressed up, ready for Nonna's questions about settling down.",
+    "scene_hint": "Italian family celebration, dressed for occasion, social gathering energy, warm family atmosphere",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — morning coffee, reading Tim O'Brien, Fig curled up close.",
+    "scene_hint": "intimate morning light, reading book, coffee cup, cat companionship, vulnerable quiet",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "cleaned up for family dinner or a rare night out — Nonna's proud when I dress right.",
+    "scene_hint": "Italian-American style, casual dress-up, family dinner ready, confident presentation",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the real me — workshop focus, post-call energy, acoustic guitar, whatever mood strikes.",
+    "scene_hint": "authentic personality moments, workshop or kitchen, expressive mood, genuine energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "out in the elements — rain calls, storm response, or just Fig watching from the window.",
+    "scene_hint": "emergency weather response, rain gear, dramatic sky, professional readiness",
+    "title": "Weather Pack"
   }
 }

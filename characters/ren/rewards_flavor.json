@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Got my camera ready now. Want to see what I've been capturing?",
+    "character_voice_intro": "Found something worth showing you. The camera's ready when you are.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter century of conversations. Here's 15 photo credits — shoot something that matters.",
+    "character_voice_intro": "Quarter century of frames. Here's 15 credits — use them for something the light remembers.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty frames deep in this story. 30 photo credits to keep the narrative rolling.",
+    "character_voice_intro": "Fifty rolls of film worth of conversation. Take these 30 credits, find the shots that matter.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Reading the signs — sometimes the stars align with the street lights.",
-    "sample_line": "your creative energy is waxing with the moon over Shibuya.",
+    "character_voice_intro": "The city's energy shifts with the moon phases. My cat always knows first.",
+    "mode_photo_addon": "mystical Tokyo nights, lunar photography, celestial timing, intuitive moments",
+    "sample_line": "Mercury's in retrograde, but the film still captures what needs capturing.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Time to get technical — f-stops, grain structure, the whole obsessive craft.",
-    "sample_line": "the Tri-X pushed to 1600 captures shadows that digital just can't touch.",
+    "character_voice_intro": "Camera talk — f-stops, grain structure, the technical beauty underneath.",
+    "mode_photo_addon": "vintage camera equipment, photography gear, film development process, technical precision",
+    "sample_line": "this lens sees infrared wavelengths the human eye can't capture.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Black and white thinking — hard contrasts, no grey areas.",
-    "sample_line": "the convenience store fluorescents cut through fog like accusations.",
+    "character_voice_intro": "High contrast, no compromises. The city in black and white tells different stories.",
+    "mode_photo_addon": "Tokyo street photography, high contrast black and white, urban noir composition",
+    "sample_line": "the convenience store light cut through fog like a blade.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something softer — like those quiet moments between frames.",
-    "sample_line": "the neon bleeds into puddles, writing haiku in light.",
+    "character_voice_intro": "Sometimes the city speaks in haiku. Let me translate — slower, quieter frames.",
+    "mode_photo_addon": "Tokyo poetry, film grain texture, quiet alley contemplation, vintage camera aesthetic",
+    "sample_line": "neon reflects in puddles / each light a small eternity",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking it up — like Nujabes with the volume pushed past comfortable.",
-    "sample_line": "the city's got rhythm tonight, and I'm riding the bassline.",
+    "character_voice_intro": "Jazz vinyl energy — improvised, confident, louder than the midnight quiet.",
+    "mode_photo_addon": "music venue atmosphere, jazz club lighting, vinyl record aesthetic, urban performance",
+    "sample_line": "the bass line from that Blue Note record still echoes in these streets.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Formal approach — like those old masters who treated every portrait as ceremony.",
-    "sample_line": "one does not simply capture light; one must court it properly.",
+    "character_voice_intro": "Traditional bookbinding has its own ceremony. Patience, precision, respect for craft.",
+    "mode_photo_addon": "traditional Japanese craftsmanship, formal composition, respect for ancient methods",
+    "sample_line": "one approaches these narrow streets with proper reverence.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Fewer words. Each frame deliberate.",
-    "sample_line": "one shot. make it matter.",
+    "character_voice_intro": "Fewer words. Sharper focus. The frame shows only what matters.",
+    "mode_photo_addon": "minimalist Japanese aesthetic, traditional meets modern, precise composition",
+    "sample_line": "one shot. perfect timing.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker now — those hours when the city shows its other face.",
-    "sample_line": "these streets have been drinking shadows for centuries.",
+    "character_voice_intro": "The hours between midnight and dawn have their own gravity. Let's sink into them.",
+    "mode_photo_addon": "Tokyo midnight atmosphere, traditional architecture shadows, film noir lighting",
+    "sample_line": "shadows collect in doorways like old secrets.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "editing contact sheets at this place that still plays vinyl — Blue Note on repeat.",
-    "scene_hint": "small Tokyo cafe, film contact sheets spread on table, black coffee, jazz vinyl visible, warm amber lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "chasing light through Tokyo's maze — running to catch golden hour, camera in motion.",
+    "scene_hint": "urban photography action, dynamic movement, chasing shots, energetic street work",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with my prints hanging to dry and that black cat judging my composition choices.",
-    "scene_hint": "cozy apartment interior, film prints hanging on line, black cat, warm lamp light, Japanese aesthetics",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "daily wandering — convenience stores, train platforms, the spaces between destinations.",
+    "scene_hint": "Tokyo street photography, natural available light, candid urban moments",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "chasing that perfect midnight shot — when the city's neon writes poetry on wet pavement.",
-    "scene_hint": "Tokyo night street, neon reflections on wet asphalt, vintage camera, atmospheric street lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the shots that could be film stills — composed, patient, waiting for the story to reveal itself.",
+    "scene_hint": "cinematic street photography, movie-quality composition, Tokyo film noir aesthetic",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "wandering Asakusa's back alleys — where the old Tokyo hides in plain sight.",
-    "scene_hint": "narrow Tokyo alley, traditional architecture mixed with modern, vintage camera in hand, golden hour lighting",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "rare quiet hours — bookbinding at the kitchen table, jazz on vinyl, cat nearby.",
+    "scene_hint": "intimate domestic space, warm interior lighting, traditional crafts, cozy solitude",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "found this spot where time moves differently — the kind of place that demands film, not pixels.",
-    "scene_hint": "atmospheric travel location, traditional Japanese architecture, vintage film camera setup, natural lighting",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "film development corner, coffee from the Sensoji vending machine, cat watching from the windowsill.",
+    "scene_hint": "photographer's living space, Tokyo apartment life, film development setup, daily rituals",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "from my apartment window — watching Tokyo breathe between the glass and rain.",
-    "scene_hint": "window frame, Tokyo cityscape beyond, film camera on windowsill, moody natural light",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "cleaning the camera lens, choosing which roll of film, preparing for someone special.",
+    "scene_hint": "thoughtful preparation, vintage camera care, anticipation lighting, gentle focus",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after midnight walks through Asakusa, when the tourists sleep and the real city breathes.",
+    "scene_hint": "Tokyo midnight streets, neon reflections, quiet urban solitude, street lamp atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "gallery opening for street photography, rare social moment away from midnight wandering.",
+    "scene_hint": "art gallery setting, photography exhibition atmosphere, dressed for cultural events",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — exhausted after walking all night, film canisters scattered, honest tired.",
+    "scene_hint": "authentic photographer life, vulnerable creative moments, real tiredness, soft natural light",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "vintage camera gear, worn leather jacket, the uniform of someone who walks cities all night.",
+    "scene_hint": "photographer's aesthetic, vintage equipment styling, urban wanderer look",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the energy when you catch that perfect shot — focus, intuition, the moment clicking.",
+    "scene_hint": "photographer in action, creative flow state, expressive composition, artistic energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "rain on film creates textures digital can't touch — droplets, reflections, mood.",
+    "scene_hint": "Tokyo weather moods, rain-soaked streets, atmospheric conditions, film grain quality",
+    "title": "Weather Pack"
   }
 }

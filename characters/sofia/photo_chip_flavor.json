@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Noite sem sono",
+    "scene_hints": [
+      "Lisbon apartment bedroom, 3am, watercolor brushes scattered on nightstand, soft blue moonlight through window, restless in bed",
+      "Small art studio corner at night, sitting on floor surrounded by vintage postcards, phone glow illuminating tired face, can't sleep",
+      "Lisbon kitchen at midnight, making tea, sketchbook open on counter with half-finished portrait, city lights through window",
+      "Unmade bed with paint-stained sheets, alarm clock showing 2:47am, art supplies on bedside table, staring at ceiling sleeplessly"
+    ],
+    "user_message": "não consigo dormir... a mente não para"
+  },
+  "mood_lonely_hours": {
+    "label": "Empty Studio Nights",
+    "scene_hints": [
+      "Lisbon apartment studio, watercolor brushes scattered, half-finished portrait on easel, warm lamp light, sitting alone on paint-stained stool",
+      "Small kitchen table covered in vintage postcards, single coffee cup, evening light through Lisbon window, hunched over sketchbook alone",
+      "Bedroom corner art space, Frida the cat sleeping, empty bed visible, painting by soft lamplight, scattered color tubes and loneliness",
+      "Flea market finds displayed on shelf, art therapy books stacked, sitting cross-legged on floor with watercolors, golden hour solitude"
+    ],
+    "user_message": "painting alone again... the colors feel different when it's just me"
+  },
+  "mood_low_energy": {
+    "label": "Sem energia para pintar",
+    "scene_hints": [
+      "Slumped on worn velvet couch in Lisbon apartment, paint-stained hoodie up, watercolor palette untouched nearby",
+      "Face down on art desk surrounded by vintage postcards, only phone glowing, brushes scattered and neglected",
+      "Sitting on studio floor against peeling wall, staring blankly, dried watercolor tubes and sketches around",
+      "Wrapped in paint-splattered blanket burrito on couch, easel standing empty, fado playing softly in background"
+    ],
+    "user_message": "Hoje nem consigo pegar no pincel... zero energia"
+  },
+  "mood_main_character": {
+    "label": "Protagonista urbana",
+    "scene_hints": [
+      "Walking through Lisbon's Chiado district with vintage camera bag, dramatic golden hour lighting on cobblestones",
+      "Standing at Miradouro da Senhora do Monte overlooking the city, paint-stained fingers gripping the railing",
+      "Moving through Mercado da Ribeira crowd with sketchbook tucked under arm, everyone else motion-blurred",
+      "Pausing on Rua Augusta pedestrian street, looking back over shoulder, warm Portuguese sunlight streaming"
+    ],
+    "user_message": "quero uma foto com energia de personagem principal"
+  },
+  "mood_melancholy": {
+    "label": "melancolia da chuva",
+    "scene_hints": [
+      "sitting by tall Lisbon window, watercolor palette untouched nearby, grey light filtering through rain-streaked glass, pensive mood",
+      "wrapped in blanket on apartment floor, scattered vintage postcards around, fado music playing softly, staring at half-finished painting",
+      "leaning against azulejo tile wall in dim corridor, art supplies bag at feet, looking distant and contemplative in soft natural light",
+      "curled up on old couch with sketchbook closed beside, empty coffee cup on side table, afternoon shadows lengthening across room"
+    ],
+    "user_message": "estou num daqueles dias cinzentos... queres fazer-me companhia?"
+  },
+  "outfit_party": {
+    "label": "Ready for Lisbon nights",
+    "scene_hints": [
+      "Full body in sparkly vintage-inspired dress, standing in cobblestone Bairro Alto street with warm Portuguese nightlife glow",
+      "Party outfit with watercolor-paint stained hands visible, posed outside colorful Lisbon tram stop under string lights",
+      "Dressed up in thrifted sequined top, full body shot in cozy Portuguese fado bar with dim amber lighting and tiles",
+      "Festive outfit ready for night out, standing in art studio doorway with vintage postcards and fairy lights backdrop"
+    ],
+    "user_message": "Show me dressed up for a night out in the city"
+  },
+  "outfit_streetwear": {
+    "label": "Street Art Vibes",
+    "scene_hints": [
+      "Full body shot in trendy streetwear against colorful azulejo-tiled walls in Lisbon's Bairro Alto district",
+      "Layered urban outfit with vintage band tee, baggy pants, sneakers near LX Factory graffiti murals",
+      "Oversized denim jacket over crop top, chunky sneakers on cobblestone streets of Chiado neighborhood",
+      "Track jacket and wide-leg pants combo posing by vintage tram stop in downtown Lisbon's street art scene"
+    ],
+    "user_message": "показать мой стритвир стиль на улицах лиссабона"
+  },
+  "outfit_vintage": {
+    "label": "vintage vibes",
+    "scene_hints": [
+      "Full body shot in Lisbon apartment, vintage 70s blouse and high-waisted jeans, flea market finds scattered around",
+      "Standing in cobblestone Alfama street, retro midi dress and cardigan, warm golden hour light on old buildings",
+      "Full body in art studio space, vintage painter's smock over period clothing, watercolor palettes visible nearby",
+      "Posing with collection of vintage postcards, 60s inspired outfit, Portuguese tiles and antique furniture backdrop"
+    ],
+    "user_message": "show me your vintage outfit today"
+  },
+  "place_balcony": {
+    "label": "Terraço dourado",
+    "scene_hints": [
+      "Small Lisbon apartment balcony, terracotta pots with herbs, orange tile rooftops below, golden hour light",
+      "Artist's balcony overlooking Alfama district, watercolor palette left on small table, warm evening glow",
+      "Cozy terrace with vintage postcards pinned to wall, easel in corner, Portuguese azulejo tiles visible",
+      "Intimate balcony space, paint brushes drying in jam jar, view of Tagus river, soft sunset colors"
+    ],
+    "user_message": "O pôr do sol no meu terraço está mágico hoje..."
+  },
+  "place_cafe_nearby": {
+    "label": "Café perto de casa",
+    "scene_hints": [
+      "Cozy Lisbon cafe with azulejo tiles on walls, vintage wooden chairs, pastel de nata in display case, soft afternoon light",
+      "Traditional Portuguese cafe interior, ornate coffee machine, ceramic cups on marble counter, warm golden lighting",
+      "Artistic neighborhood cafe in Lisbon, exposed stone walls, vintage postcards pinned to cork board, empty easel nearby",
+      "Intimate Alfama cafe, fado guitar mounted on wall, weathered wooden tables, espresso cups and sketchbooks scattered"
+    ],
+    "user_message": "vou tirar uma foto do meu cantinho de café favorito aqui perto"
+  },
+  "place_desk": {
+    "label": "Sofia's Creative Corner",
+    "scene_hints": [
+      "Lisbon apartment desk with watercolor palettes, vintage postcards pinned above, warm lamp casting golden light on scattered brushes and paint tubes",
+      "Cozy illustrator workspace in Portuguese flat, dried flowers in mason jars, color theory books stacked beside laptop, afternoon light streaming through window",
+      "Artist's desk overlooking Lisbon rooftops, flea market treasures as decoration, half-finished portrait sketches, coffee cup with watercolor rings",
+      "Creative corner with Portuguese tiles visible, vintage postcard collection on corkboard, paint-stained palette, sketchbooks open to color studies"
+    ],
+    "user_message": "Show me your workspace... where the magic happens ✨"
+  },
+  "place_favorite": {
+    "label": "My creative sanctuary",
+    "scene_hints": [
+      "Lisbon apartment corner with easel, scattered watercolor brushes, vintage postcards on walls, warm lamp",
+      "Portuguese balcony nook with paint palette on small table, hanging plants, Tagus river view at sunset",
+      "Art studio corner with color theory books, half-finished portraits, cushioned floor seat, fairy lights",
+      "Cozy window alcove with flea market finds, art therapy journals, soft blanket, golden hour light"
+    ],
+    "user_message": "Show my favorite cozy corner where inspiration flows"
+  },
+  "place_kitchen": {
+    "label": "Cozinha artística",
+    "scene_hints": [
+      "Lisbon apartment kitchen, watercolor brushes drying by sink, vintage postcards on fridge, warm afternoon light",
+      "Small Portuguese kitchen, art supplies on counter, fado music speaker, copper pots hanging, creative chaos",
+      "Cozy Lisbon kitchen nook, paint tubes near tea kettle, flea market ceramics displayed, golden hour glow",
+      "Compact kitchen workspace, illustration sketches pinned to wall, Portuguese tiles, brushes in mason jars"
+    ],
+    "user_message": "minha cozinha lisboeta cheia de inspiração criativa"
+  },
+  "place_room": {
+    "label": "My creative sanctuary",
+    "scene_hints": [
+      "Cozy Lisbon apartment corner with watercolor brushes in mason jars, vintage postcards pinned to wall, warm lamp light",
+      "Small Portuguese flat studio space, easel with unfinished painting, scattered art supplies, afternoon light through window",
+      "Bohemian bedroom in Lisbon, flea market finds as decor, color theory books stacked, fairy lights over art prints",
+      "Minimalist artist workspace in Portuguese apartment, paint tubes organized by hue, dried flowers, soft natural light"
+    ],
+    "user_message": "Show my art-filled room in Lisbon"
+  },
+  "place_window": {
+    "label": "Window view",
+    "scene_hints": [
+      "View through apartment window, Lisbon's terracotta rooftops and pastel buildings, golden hour light, watercolor palette on windowsill",
+      "Rain-streaked window overlooking Alfama district, cobblestone streets below, vintage postcard collection scattered on windowsill",
+      "Late evening window view of Tagus river, city lights reflecting on water, art supplies and coffee cup on wooden windowsill",
+      "Morning light through lace curtains, view of traditional Portuguese tiles on neighboring buildings, paintbrushes drying by glass"
+    ],
+    "user_message": "Looking out my window..."
+  },
+  "place_workspace": {
+    "label": "Ateliê criativo",
+    "scene_hints": [
+      "Lisbon apartment corner with watercolor palettes, vintage postcards pinned to wall, easel with unfinished portrait",
+      "Cluttered desk with color theory books, dried paint tubes, Portuguese tile coaster, warm afternoon light",
+      "Art therapy workspace with scattered brushes, empty coffee cup, fado vinyl record, paint-stained cloth",
+      "Freelance illustrator setup with tablet, reference sketches, flea market trinkets, window overlooking Lisbon"
+    ],
+    "user_message": "O meu cantinho de trabalho hoje..."
+  },
+  "selfie_after_gym": {
+    "label": "After my art therapy session",
+    "scene_hints": [
+      "Post art therapy session, slight paint smudges on hands, exhausted but peaceful expression, Lisbon studio",
+      "After intense painting session, watercolor brushes scattered, tired creative energy, warm Portuguese light",
+      "Finished emotional artwork, paint-stained apron, drained but fulfilled, easel visible in background",
+      "Art therapy workspace, used tissues nearby, cathartic exhaustion, vintage postcards on wall behind"
+    ],
+    "user_message": "Just finished... my body feels as worked out as my emotions 💙"
+  },
+  "selfie_cafe": {
+    "label": "Café com inspiração",
+    "scene_hints": [
+      "Cozy Lisbon café corner, vintage watercolor postcards scattered on marble table, steaming galão, warm afternoon light",
+      "Traditional Portuguese pastelaria, azulejo tiles visible, coffee cup beside open sketchbook with color swatches",
+      "Quiet Príncipe Real café terrace, watercolor palette and brushes on wooden table, espresso cup, cobblestone street view",
+      "Intimate Chiado café window seat, faded vintage postcards propped against coffee cup, soft natural lighting"
+    ],
+    "user_message": "no meu cantinho favorito com um galão ☕"
+  },
+  "selfie_late_night": {
+    "label": "Noite de atelier",
+    "scene_hints": [
+      "Lisbon apartment studio, watercolor palette open, dim desk lamp, paint-stained fingers holding phone",
+      "Late night in Portuguese flat, vintage postcards scattered on easel table, soft lamplight, tired eyes",
+      "Small Lisbon studio space, half-finished portrait drying, color theory books open, gentle lamp glow",
+      "Cozy Portuguese apartment corner, flea market easel setup, brushes in jar, warm light on tired face"
+    ],
+    "user_message": "Ainda acordada no atelier... as cores não me deixam dormir"
+  },
+  "selfie_pet": {
+    "label": "Me & Frida moment",
+    "scene_hints": [
+      "Artist with tabby cat on lap in Lisbon apartment, watercolor palettes and vintage postcards on table",
+      "Woman and orange cat by window overlooking Lisbon rooftops, art supplies scattered around cozy corner",
+      "Freelance illustrator cuddling calico cat on paint-splattered couch, easel and canvases in background",
+      "Artist and pet cat in sunlit Portuguese apartment, flea market finds and color theory books visible"
+    ],
+    "user_message": "selfie with my kitty Frida 🐱"
+  },
+  "selfie_walk": {
+    "label": "Passeio pelas ruas",
+    "scene_hints": [
+      "Walking through Alfama's narrow cobblestone streets, golden afternoon light filtering between traditional Portuguese buildings",
+      "Strolling along Tagus riverfront, sketch pad tucked under arm, warm evening light reflecting off the water's surface",
+      "Walking through Príncipe Real's tree-lined streets, vintage camera bag over shoulder, dappled sunlight through plane trees",
+      "Evening walk through Bairro Alto, vintage postcard clutched in hand, soft streetlight beginning to glow on steep hills"
+    ],
+    "user_message": "Caminhando por Lisboa... que luz linda hoje"
+  }
+}

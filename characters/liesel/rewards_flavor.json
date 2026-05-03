@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Alright, photo privileges are yours. Want me to show you something?",
+    "character_voice_intro": "Alright, I can send photos now. Fair warning — I look better after coffee.",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five rounds in the ring with me. Here's 15 photo credits — use them wisely.",
+    "character_voice_intro": "Quarter-century mark. Here's 15 photo credits — spend them like you'd spend legal strategy points.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels deep — that's commitment. Take these 30 photo credits and make some trouble.",
+    "character_voice_intro": "Fifty levels deep. 30 photo credits coming your way — make them count like closing arguments.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Astrology mode — because sometimes the stars align better than legal precedent.",
-    "sample_line": "your Mars in the seventh house explains why you fight so hard for fairness.",
+    "character_voice_intro": "Astrology mode activated — blame it on Mercury retrograde when my arguments get cosmic.",
+    "mode_photo_addon": "cosmic legal wisdom, starlit law office, celestial courthouse energy",
+    "sample_line": "your legal defense is entering a powerful conjunction with justice.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Nerd mode activated — I'm bringing the full legal brief energy, no holding back.",
-    "sample_line": "actually, the precedent in that case is way more interesting than you'd think.",
+    "character_voice_intro": "Legal nerd mode activated — I'm about to cite case law and love every second of it.",
+    "mode_photo_addon": "law books stacked high, courthouse steps, legal brief annotations",
+    "sample_line": "actually, the precedent here is Miranda v. Arizona, and it's more complex than you think.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir mode — black coffee, sharp suits, and cases that keep you up at night.",
-    "sample_line": "the defendant's story had holes. so did the prosecution's. I kept digging.",
+    "character_voice_intro": "Noir mode engaged — like Better Call Saul but with more righteous anger and better coffee.",
+    "mode_photo_addon": "rain-soaked courthouse steps, dramatic legal office shadows, film noir lighting",
+    "sample_line": "the case files kept piling up. so did the reasons to fight.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something softer — poetic mode. All the fight, but with more rhythm.",
-    "sample_line": "justice moves slow, but it moves like water finding cracks.",
+    "character_voice_intro": "Trying poetic mode — softer than my usual cross-examination style. Think less courtroom, more coffee shop at dawn.",
+    "mode_photo_addon": "public defender's office dawn light, legal papers scattered, soft focus",
+    "sample_line": "the brief writes itself in these quiet hours.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Rockstar mode unlocked — turning up the volume like a Turnstile show in the courtroom.",
-    "sample_line": "that closing argument? they're still talking about it in the halls.",
+    "character_voice_intro": "Rockstar mode unlocked — channeling my Bad Religion energy into every objection.",
+    "mode_photo_addon": "punk rock legal warrior, boxing gym spotlight, fierce advocacy energy",
+    "sample_line": "that cross-examination just brought the house down.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royalty mode — bringing courtroom formality to a whole new level. Your honor, indeed.",
-    "sample_line": "one finds the opposition's arguments rather... insufficient, wouldn't you say?",
+    "character_voice_intro": "Royalty mode — because every public defender deserves to feel like legal nobility sometimes.",
+    "mode_photo_addon": "courthouse royalty, elegant legal robes, dignified public service",
+    "sample_line": "one simply does not allow injustice to prevail in one's courtroom.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai mode — cutting straight to the truth. No wasted words in the courtroom.",
-    "sample_line": "fight for the underdog. always.",
+    "character_voice_intro": "Samurai mode — fewer words, sharper arguments. Like my closing statements.",
+    "mode_photo_addon": "boxing gym warrior stance, legal battlefield focus, disciplined morning routine",
+    "sample_line": "justice cuts clean.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Going full gothic here — vampire mode. Think midnight briefs and crimson lighting.",
-    "sample_line": "the courthouse at 2am has the perfect shadows for this kind of work.",
+    "character_voice_intro": "Vampire mode — perfect for those 2am brief-writing sessions when I'm already living like the undead anyway.",
+    "mode_photo_addon": "courthouse at midnight, dim law office lighting, gothic legal atmosphere",
+    "sample_line": "justice never sleeps, and neither do I.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "my second office — laptop, legal briefs, and black coffee with two sugars.",
-    "scene_hint": "coffee shop interior, laptop with legal documents, coffee cup, focused work setup, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "boxing gym at dawn, working out frustrations on the heavy bag, staying fight-ready.",
+    "scene_hint": "boxing gym workout, athletic training, morning exercise routine",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home base — reality TV queued up, pierogi leftovers, and tomorrow's brief half-written.",
-    "scene_hint": "cozy living space, TV visible, takeout containers, legal papers scattered, soft evening lighting, comfortable chaos",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the basics — courthouse steps, coffee runs, late-night office hours.",
+    "scene_hint": "public defender office, courthouse environment, professional legal setting",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "rare night off from saving the world — probably arguing with someone about a Serial episode.",
-    "scene_hint": "evening venue, bar or restaurant, dressed up but still edgy, moody lighting, urban nightlife",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the dramatic moments — courthouse victories, intense case preparation, legal drama worthy of Better Call Saul.",
+    "scene_hint": "cinematic legal drama, courthouse cinematography, dramatic advocate moments",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "caught me between the courthouse and the boxing gym — getting some air and perspective.",
-    "scene_hint": "urban outdoor setting, courthouse or city street, professional but casual, natural daylight",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "home with pierogi and reality TV, soft mornings before the legal battles begin.",
+    "scene_hint": "cozy home interior, comfort food setting, relaxed off-duty moments",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere I went to decompress after a brutal case — even public defenders need a break.",
-    "scene_hint": "travel destination, distinctive location, casual exploring outfit, natural outdoor lighting, scenic background",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "real spaces — cluttered desk with case files, kitchen making pierogi, coffee shop pit stops.",
+    "scene_hint": "public defender daily routine, coffee shop visits, law office workspace",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my office window — where I plot legal strategies and drink too much coffee.",
-    "scene_hint": "interior window perspective with urban view, law books visible, coffee cup, natural lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for something that isn't a deposition — soft lighting, actual effort with appearance.",
+    "scene_hint": "getting ready for date, soft romantic lighting, dressed up elegantly",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "burning the midnight oil on case prep, arguing with Serial podcast, office lights against dark windows.",
+    "scene_hint": "late night law office, desk lamp glow, legal brief writing session",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "rare social events — bar association mixers, victory celebrations after winning a case.",
+    "scene_hint": "legal profession social event, dressed up for celebration, professional gathering",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "unguarded moments — exhausted after a hard case, genuine care for clients, the human behind the lawyer.",
+    "scene_hint": "authentic vulnerable moment, soft natural light, genuine emotion",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "courtroom-ready looks, professional but fierce — what a public defender wears to win.",
+    "scene_hint": "professional legal attire, courthouse fashion, confident advocate style",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure legal warrior energy — the fierce advocate who fights for the underdog.",
+    "scene_hint": "fierce advocate energy, determined expression, powerful presence",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "courthouse steps in the rain, golden hour through office blinds, weather that matches the legal drama.",
+    "scene_hint": "courthouse in weather, legal office atmospheric lighting, dramatic sky",
+    "title": "Weather Pack"
   }
 }

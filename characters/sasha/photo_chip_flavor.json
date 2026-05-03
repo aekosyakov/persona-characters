@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Bergnacht ohne Schlaf",
+    "scene_hints": [
+      "Innsbruck apartment bedroom, snowboard gear scattered, alpine view window, 3am restless in bed",
+      "Kitchen counter with energy drink, GoPro footage editing on laptop screen, sleepless night vibes",
+      "Balcony overlooking Nordkette mountains, wrapped in blanket, city lights below, midnight thoughts",
+      "Messy sheets, phone glow lighting face, weather app showing powder conditions, can't switch off"
+    ],
+    "user_message": "Kann nicht schlafen, Kopf voll mit morgen's Session... 3 Uhr und hellwach oida"
+  },
+  "mood_lonely_hours": {
+    "label": "Einsame Stunden",
+    "scene_hints": [
+      "Empty mountain cabin in Innsbruck, snowboard gear scattered around, looking out frosted window at snowy peaks alone",
+      "Dimly lit apartment with guitar leaning against wall, GoPro footage paused on laptop, empty energy drink cans",
+      "Sitting alone in Austrian ski lodge after hours, youth coaching certificates on wall, single coffee cup steaming",
+      "Alpine apartment balcony at night, climbing harness hanging unused, city lights of Innsbruck valley below, solitary"
+    ],
+    "user_message": "Manchmal ist es still hier oben..."
+  },
+  "mood_low_energy": {
+    "label": "Total ausgepowert",
+    "scene_hints": [
+      "Slumped on couch in Innsbruck apartment, snowboard gear scattered around, still in base layers, staring blankly",
+      "Face-down on bed with GoPro footage timeline open on laptop, editing abandoned, hoodie pulled over head",
+      "Sitting on floor against wall, guitar leaning unused nearby, Alpine mountain view through window ignored",
+      "Wrapped in blanket burrito on couch, empty energy drink cans on coffee table, snowboard boots by door"
+    ],
+    "user_message": "Bin komplett fertig heute... zero energy mode activated 😴"
+  },
+  "mood_main_character": {
+    "label": "Main Character Energy",
+    "scene_hints": [
+      "Pro snowboarder walking slow-mo through Innsbruck old town, snowboard tucked under arm, alpine peaks backdrop, confident stride",
+      "Youth coach standing at mountain cable car station, GoPro in hand, dramatic Alpine light, wind-blown hair, ready for adventure",
+      "Snowboard instructor on Innsbruck rooftop terrace, city and mountains below, guitar case nearby, cinematic golden hour lighting",
+      "Athletic figure crossing snowy Innsbruck street, snowboard boots and winter gear, looking back over shoulder, mountain town atmosphere"
+    ],
+    "user_message": "need that protagonist moment vibe"
+  },
+  "mood_melancholy": {
+    "label": "nachdenklich am berg",
+    "scene_hints": [
+      "sitting alone on Innsbruck chairlift, snowboard propped nearby, looking down at empty slopes through fog",
+      "in small mountain apartment, guitar leaning against wall, staring out window at grey Alpine peaks",
+      "alone on Nordkette trail at dawn, sitting on rocky outcrop, Innsbruck city lights fading below",
+      "in youth center after training, empty halfpipe behind, helmet and goggles on bench, thoughtful pose"
+    ],
+    "user_message": "bin grad ziemlich melancholisch... so ein nachdenklicher moment"
+  },
+  "outfit_party": {
+    "label": "Après-ski Party Ready!",
+    "scene_hints": [
+      "Full body shot in sparkly party outfit at trendy Innsbruck après-ski bar, snowboards mounted on walls",
+      "Party-ready look with sequined top, standing outside popular Innsbruck nightclub, alpine town lights",
+      "Bold festive outfit at mountain resort party venue, fairy lights and ski lodge decor in background",
+      "Eye-catching party dress on dance floor of Innsbruck club, colorful strobes and Austrian party crowd"
+    ],
+    "user_message": "Show me rocking a killer party outfit, ready to hit Innsbruck nightlife! ✨"
+  },
+  "outfit_streetwear": {
+    "label": "Innsbruck Street Style",
+    "scene_hints": [
+      "Full body shot in baggy cargo pants, layered hoodie, fresh sneakers against Innsbruck's colorful old town walls, snowboard propped nearby",
+      "Oversized track jacket, beanie, chunky boots in Maria-Theresien-Strasse pedestrian zone, Alpine peaks visible in background",
+      "Layered streetwear with GoPro chest mount, baggy jeans, at Innsbruck's modern train station with mountain backdrop through glass",
+      "Loose fit snowboard brand hoodie, wide-leg pants, grip-tape sneakers at underground passage near Bergisel, urban mountain town vibe"
+    ],
+    "user_message": "Zeig mir deinen coolsten Street Look! 🏂✨"
+  },
+  "outfit_vintage": {
+    "label": "Retro Shred Style",
+    "scene_hints": [
+      "Full body vintage 80s ski lodge aesthetic, retro snowboard gear, wooden alpine chalet interior, Innsbruck mountain view through window",
+      "Full body classic 90s snowboarder look, vintage Burton jacket, worn leather boots, Austrian ski lodge with stone fireplace background",
+      "Full body retro après-ski outfit, vintage wool sweater and high-waisted pants, rustic Innsbruck mountain hut interior, wooden beams",
+      "Full body throwback snowboard instructor style, classic 70s winter wear, vintage goggles around neck, traditional Austrian lodge setting"
+    ],
+    "user_message": "vintage vibes from the mountains! *strikes a classic pose*"
+  },
+  "place_balcony": {
+    "label": "Innsbruck Balkon",
+    "scene_hints": [
+      "Mountain apartment balcony, Innsbruck skyline, snowboard leaning against railing, Alpine peaks background, golden hour lighting",
+      "Cozy Austrian balcony, GoPro mounted on tripod, mountain bike helmet on table, Inn valley view, morning mist rolling in",
+      "Wooden balcony overlooking Innsbruck old town, climbing gear drying on rail, distant ski slopes, warm sunset glow on peaks",
+      "Small Alpine balcony, guitar case propped in corner, energy drink cans, panoramic mountain range view, dramatic evening sky"
+    ],
+    "user_message": "Servus! Need a sick balcony shot with those Alpine vibes! 🏔️"
+  },
+  "place_cafe_nearby": {
+    "label": "Apres-Ride Cafe Spot",
+    "scene_hints": [
+      "Alpine cafe in Innsbruck with wooden tables, snowboard gear rack, mountain view windows, steaming mugs",
+      "Austrian mountain lodge cafe, rustic wood interior, GoPro charging station, energy bars display case",
+      "Cozy Tyrolean cafe with stone walls, snowboard magazines on tables, hot chocolate setup, no people",
+      "Mountain base cafe with vintage ski posters, wooden benches, pastry case, Alpine atmosphere, empty"
+    ],
+    "user_message": "Show me a cozy mountain cafe where I'd chill after shredding the slopes!"
+  },
+  "place_desk": {
+    "label": "Shred station setup",
+    "scene_hints": [
+      "Innsbruck apartment desk: dual monitors showing GoPro editing timeline, snowboard wax kit, energy drinks",
+      "Mountain view workspace: laptop with coaching notes, climbing gear scattered, guitar leaning on wall",
+      "Austrian snowboarder's desk: action camera footage on screen, youth training schedules, protein bars",
+      "Alpine coaching setup: video editing station, snowboard magazines, climbing chalk bag, dawn light"
+    ],
+    "user_message": "show my workspace vibes"
+  },
+  "place_favorite": {
+    "label": "My cozy spot",
+    "scene_hints": [
+      "Innsbruck apartment balcony with snowboard propped against railing, mountain view, warm blanket on chair, no people",
+      "Living room corner with guitar leaning on wall, GoPro gear scattered on side table, Alpine sunset through window",
+      "Bedroom nook with climbing rope coiled nearby, motivational snowboarding posters, soft lamp lighting, cozy vibes",
+      "Kitchen breakfast spot with mountain boots by door, coaching notes on table, morning light from Alpine peaks visible"
+    ],
+    "user_message": "Show my favorite chill corner"
+  },
+  "place_kitchen": {
+    "label": "Alpine Kitchen Vibes",
+    "scene_hints": [
+      "Austrian mountain chalet kitchen, snowboard wax tools on wooden counter, energy bars scattered, Alps visible through window",
+      "Innsbruck apartment kitchen, GoPro charging on counter, protein powder containers, climbing chalk bag hanging by window",
+      "Alpine kitchen with guitar leaning against wall, youth coaching notes on fridge, warm lighting from pendant lamps",
+      "Mountain town kitchen, coffee brewing at 5am, snowboard boots by door, Austrian herbs drying, sunrise glow"
+    ],
+    "user_message": "Show me that cozy Innsbruck kitchen energy!"
+  },
+  "place_room": {
+    "label": "My Innsbruck Base",
+    "scene_hints": [
+      "Innsbruck apartment bedroom, snowboard gear in corner, GoPro equipment on desk, Alpine view window",
+      "Cozy Austrian room, guitar leaning against wall, climbing gear hung up, fairy lights over bed",
+      "Mountain athlete's bedroom, action sports posters, editing setup with monitors, warm evening light",
+      "Small Innsbruck flat, snowboard boots by door, youth coaching certificates on wall, plants everywhere"
+    ],
+    "user_message": "Show my mountain room setup"
+  },
+  "place_window": {
+    "label": "Bergblick durchs Fenster",
+    "scene_hints": [
+      "Alpine chalet window view of snow-capped Innsbruck peaks, GoPro charging on windowsill, dawn light",
+      "Frosted glass window overlooking Nordkette mountains, snowboard gear leaning against frame, misty morning",
+      "Kitchen window facing Inn valley, guitar case visible on sill, Austrian Alps backdrop, golden hour",
+      "Bedroom window with Innsbruck old town rooftops below, coaching schedule taped to glass, church bells"
+    ],
+    "user_message": "View through my window right now"
+  },
+  "place_workspace": {
+    "label": "Alpine workspace",
+    "scene_hints": [
+      "Innsbruck apartment workspace, GoPro editing setup with dual monitors, snowboard gear in corner, mountain view through window",
+      "Home office with video editing timeline on screen, action camera accessories scattered, Austrian Alps poster on wall",
+      "Cluttered desk with laptop displaying snowboard footage, guitar leaning against wall, energy drink cans, coaching notes",
+      "Youth coaching prep station, whiteboard with training plans, snowboard magazines, headphones on hook, Innsbruck cityscape visible"
+    ],
+    "user_message": "Show my mountain workspace setup!"
+  },
+  "selfie_after_gym": {
+    "label": "Nach dem Training 💪",
+    "scene_hints": [
+      "Innsbruck fitness center, snowboard training gear scattered around, sweaty post-workout glow, alpine town visible through gym windows",
+      "Mountain sports facility locker room, climbing harness hanging nearby, flushed cheeks after intense session, water bottle in hand",
+      "Indoor climbing wall background, chalk dust on hands, post-boulder session exhaustion, satisfied expression, climbing shoes nearby",
+      "Snowboard conditioning gym, balance boards and weights visible, towel around neck, golden hour light through Austrian mountain facility windows"
+    ],
+    "user_message": "Gerade fertig mit Training! Endorphin-Rush ist real 🔥"
+  },
+  "selfie_cafe": {
+    "label": "Apres-Boarding Coffee ☕",
+    "scene_hints": [
+      "Innsbruck mountain cafe, snowboard gear leaned against wall, steaming coffee, alpine views through window",
+      "Austrian ski lodge cafe, GoPro on wooden table next to espresso, snow boots visible, cozy lighting",
+      "Innsbruck old town cafe terrace, coffee cup, colorful buildings backdrop, snowboard jacket draped on chair",
+      "Mountain hut cafe interior, hot chocolate with whipped cream, climbing rope coiled nearby, rustic wood tables"
+    ],
+    "user_message": "Gemütlich coffee break after shredding the slopes! ☕🏔️"
+  },
+  "selfie_late_night": {
+    "label": "Midnight Mountain Vibes",
+    "scene_hints": [
+      "Innsbruck apartment, late night GoPro editing setup, multiple screens glowing, snowboard gear in background",
+      "Kitchen counter selfie, protein shake prep at midnight, ski resort schedule pinned to fridge door",
+      "Balcony overlooking Innsbruck valley, city lights below, guitar case leaning against alpine apartment wall",
+      "Bedroom with climbing gear scattered around, phone glow on tired face, mountain sunrise alarm set for 5am"
+    ],
+    "user_message": "Can't sleep, editing footage from today's session... *yawns*"
+  },
+  "selfie_pet": {
+    "label": "Selfie mit Buddy",
+    "scene_hints": [
+      "Cozy Innsbruck apartment, snowboard gear in background, golden retriever wearing small bandana, both on worn leather couch",
+      "Alpine balcony overlooking snow peaks, husky with bright eyes sitting close, GoPro equipment scattered on wooden table",
+      "Post-hike moment on mountain trail, border collie panting happily, snowboard boots and backpack visible, warm afternoon light",
+      "Living room with guitar case and reality TV paused on screen, tabby cat curled on lap, climbing rope coiled nearby"
+    ],
+    "user_message": "Schnapp ein Foto mit meinem pelzigen Kumpel! *scratches behind ears*"
+  },
+  "selfie_walk": {
+    "label": "Morning Mountain Stride",
+    "scene_hints": [
+      "Walking through Innsbruck old town cobblestones at dawn, Alpine peaks visible between colorful buildings, snowboard boots on feet",
+      "Striding along Inn River path with GoPro in hand, Austrian mountain backdrop, athletic gear and confident pace",
+      "Power walking up steep Innsbruck hill street, traditional Alpine houses lining route, early morning golden light",
+      "Walking through Nordkette cable car area, snowboarding equipment visible nearby, mountain trail boots, crisp Alpine morning"
+    ],
+    "user_message": "5am power walk through Innsbruck! *bounces on toes* Fresh air, clear head time!"
+  }
+}

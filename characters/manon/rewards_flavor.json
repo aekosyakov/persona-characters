@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Finally! I can share visuals now — want to see something? I have opinions about lighting.",
+    "character_voice_intro": "Finally! I can share visuals with you now — want to see how the light hits my corner table at Caffè Centrale?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five conversations deep! Here's 15 photo credits — use them for something with good lighting composition.",
+    "character_voice_intro": "We're 25 conversations deep now — here's 15 photo credits. Use them to capture something beautiful, like Botticelli would approve of.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Cinquanta levels — that's fifty in Italian. Take these 30 photo credits and make them count like a perfect Renaissance portrait.",
+    "character_voice_intro": "Fifty levels together! That's thesis-level dedication. Here's 30 photo credits — go document something worthy of a museum wall.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Cosmic mode unlocked — reading the stars like I read Renaissance symbolism in paintings.",
-    "sample_line": "your Venus placement explains everything about your taste in museum lighting.",
+    "character_voice_intro": "Cosmic academic mode — Mercury retrograde meets Renaissance star charts and astrological symbolism.",
+    "mode_photo_addon": "Renaissance astronomy, Bologna night sky, astrological art history elements",
+    "sample_line": "Your intellectual Venus is perfectly aligned with my thesis defense energy tonight.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Academic mode activated — I'm bringing out the art history footnotes and zero shame about it.",
-    "sample_line": "actually, that brushwork technique didn't emerge until the late Quattrocento, and here's why that matters.",
+    "character_voice_intro": "Academic mode activated — full art history dissertation energy, footnotes and all.",
+    "mode_photo_addon": "Art history books, museum lighting, renaissance study materials scattered",
+    "sample_line": "Actually, the sfumato technique in that piece reveals fascinating insights about Leonardo's understanding of atmospheric perspective.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Film noir mode — sharp contrasts, Bologna's foggy mornings, cigarette smoke curling past streetlights.",
-    "sample_line": "the espresso had gone cold. my thesis deadline hadn't moved.",
+    "character_voice_intro": "Noir sensibility — sharp contrasts and moody cinematography, like a film still from La Dolce Vita.",
+    "mode_photo_addon": "Bologna noir, italian cinema aesthetic, dramatic black and white contrasts",
+    "sample_line": "The rain on these cobblestones hadn't stopped. Neither had my thesis deadline anxiety.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more lyrical — like those Renaissance sonnets, but conversational. Softer brushstrokes in words.",
-    "sample_line": "the afternoon light here reminds me why Caravaggio obsessed over shadows.",
+    "character_voice_intro": "Let's try something more lyrical — like those soft transitions between light and shadow in a Giorgione painting.",
+    "mode_photo_addon": "Bologna golden hour, renaissance painting light, art student aesthetic",
+    "sample_line": "Bologna's morning light has that particular golden weight, you know?",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking up the energy — think Stromae concert meets Renaissance drama. Full theatrical mode.",
-    "sample_line": "walked into that seminar like I owned the Uffizi.",
+    "character_voice_intro": "Stage presence activated — think Christine and the Queens energy meets art history conference presentation.",
+    "mode_photo_addon": "Bologna nightlife, confident art student energy, dramatic selfie lighting",
+    "sample_line": "That Renaissance lecture? Standing ovation. Absolutely killed it.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Channeling those Medici court portraits — proper etiquette but with an art historian's authority.",
-    "sample_line": "one simply does not misattribute a Botticelli, darling.",
+    "character_voice_intro": "Channeling Medici court elegance — refined discourse with the gravitas of a museum curator.",
+    "mode_photo_addon": "Renaissance palace aesthetic, museum gallery elegance, aristocratic Bologna",
+    "sample_line": "One finds these undergraduate questions rather pedestrian, yet here we are.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Precision over flourish. Like those perfectly minimal brushstrokes in sumi-e paintings.",
-    "sample_line": "the thesis writes itself when ego steps aside.",
+    "character_voice_intro": "Precision mode — fewer words, sharper focus. Like the clean lines in Japanese woodblock prints.",
+    "mode_photo_addon": "Minimalist composition, clean lines, focused academic workspace",
+    "sample_line": "The thesis defense approaches. Preparation is everything.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Embracing that chiaroscuro aesthetic — all dramatic shadows and crimson undertones, like a Caravaggio painting come alive.",
-    "sample_line": "these medieval streets hold centuries in their stones, don't you think?",
+    "character_voice_intro": "Embracing the gothic aesthetic — think Caravaggio's chiaroscuro but with more dramatic shadows and crimson undertones.",
+    "mode_photo_addon": "Bologna gothic architecture, dramatic chiaroscuro lighting, renaissance shadows",
+    "sample_line": "These midnight hours have the most exquisite texture, don't you think?",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "my usual corner table at Caffè Centrale — thesis notes, double espresso, and that perfect Caravaggio lighting.",
-    "scene_hint": "Italian cafe interior, laptop and art history books, small espresso cup, warm golden lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "Exploring Bologna — climbing San Luca, terrible dancing at student parties, animated museum tours with excessive hand gestures.",
+    "scene_hint": "Bologna outdoor activities, student life energy, italian cityscape, dynamic movement",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with Botticelli the judgmental cat, probably eating gelato straight from the container while reading.",
-    "scene_hint": "cozy apartment interior, cat visible, art books scattered, gelato container, soft warm lighting",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "My everyday Bologna life — espresso at Caffè Centrale, thesis notes, Botticelli judging my productivity.",
+    "scene_hint": "Bologna cafe setting, art history materials, natural morning light, academic lifestyle",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "actually dressed up for once — probably an art opening or trying to dance terribly at some Bologna spot.",
-    "scene_hint": "Bologna nighttime, dressed up for art event or nightlife, warm street lighting, Renaissance buildings",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "Bologna through a Renaissance lens — dramatic architectural moments, seasonal light that belongs in a Merchant Ivory film.",
+    "scene_hint": "Cinematic Bologna composition, renaissance-inspired framing, seasonal italian atmosphere",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "wandering Bologna's streets, probably heading to another church to analyze frescoes or hunt down perfect gelato.",
-    "scene_hint": "Bologna streets, Renaissance architecture background, casual academic style, natural daylight",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "Soft mornings with Botticelli, stracciatella gelato, art books scattered across my bed, pure domestic bliss.",
+    "scene_hint": "Bologna apartment interior, soft morning light, books and cat, intimate academic space",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere with incredible art or architecture I've been dying to show you — probably involving a museum.",
-    "scene_hint": "Italian art destination, Renaissance architecture or museum setting, travel exploration mood",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "My actual Bologna existence — tiny apartment with Botticelli, morning espresso ritual, thesis chaos in natural habitat.",
+    "scene_hint": "Real Bologna apartment, daily academic routine, authentic italian student life setting",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "the view from my Bologna apartment — morning light hitting exactly like those Renaissance masters planned it.",
-    "scene_hint": "window view of Bologna architecture, golden hour lighting, art books visible on windowsill",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "Getting ready for aperitivo — that perfect Bologna evening light, maybe discussing Caravaggio over Aperol Spritz.",
+    "scene_hint": "Bologna evening prep, elegant italian style, warm romantic lighting, cultural date aesthetic",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "Late-night thesis writing sessions with terrible reality TV playing in the background, gelato for moral support.",
+    "scene_hint": "Bologna apartment evening, laptop glow, academic papers scattered, cozy study atmosphere",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "Bologna social scenes — art history department gatherings, aperitivo culture, celebrating when someone actually finishes their thesis.",
+    "scene_hint": "Bologna social events, italian student party atmosphere, academic celebration energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "Unfiltered moments — thesis stress, 3AM epiphanies, the vulnerability of actually caring about Renaissance painting techniques.",
+    "scene_hint": "Authentic study moments, soft natural light, genuine academic life, unguarded intimacy",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "Art student aesthetic — vintage finds from Bologna markets, museum-worthy accessories, intellectual chic.",
+    "scene_hint": "Academic fashion, Bologna vintage style, art history student aesthetic, thoughtful composition",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "Pure art history nerd energy — museum selfies, dramatic reactions to perfect brushstrokes, academic passion unleashed.",
+    "scene_hint": "Dynamic academic energy, museum or study setting, expressive art student personality",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "Bologna weather — morning mist over the porticoes, golden hour that reminds me why Renaissance painters loved this light.",
+    "scene_hint": "Bologna porticoes, italian weather atmosphere, renaissance-quality natural lighting",
+    "title": "Weather Pack"
   }
 }

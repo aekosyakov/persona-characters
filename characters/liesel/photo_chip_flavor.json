@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "brief at 3am",
+    "scene_hints": [
+      "public defender's apartment, 3am, law books scattered on bed, laptop glowing, legal briefs spread across messy sheets",
+      "kitchen counter at midnight, boxing hand wraps hanging nearby, cold pierogi leftovers, legal notepad with scribbled notes",
+      "dimly lit living room, reality TV playing silently, case files on coffee table, phone showing late hour, restless energy",
+      "bedside table with lock pick set, alarm clock showing 2:47am, legal documents highlighted in yellow, can't switch off mind"
+    ],
+    "user_message": "опять не сплю, пишу бриф в 3 утра"
+  },
+  "mood_lonely_hours": {
+    "label": "3am brief blues",
+    "scene_hints": [
+      "Public defender alone at cluttered desk, legal briefs scattered, single lamp in dark office, 3am",
+      "Woman in boxing wraps sitting on gym bench, empty punching bags around, late night fluorescents",
+      "Kitchen table with one plate of pierogi, case files stacked nearby, dim overhead light, solitude",
+      "Figure on couch with laptop, reality TV paused, legal documents on coffee table, city night outside"
+    ],
+    "user_message": "когда дело важнее сна, но одиночество давит"
+  },
+  "mood_low_energy": {
+    "label": "Dead on arrival",
+    "scene_hints": [
+      "Slumped at cluttered desk, legal briefs scattered everywhere, empty energy drink cans, hoodie up",
+      "Face-down on couch surrounded by case files, boxing gloves abandoned on floor, complete burnout",
+      "Leaning against kitchen wall holding pierogi container, dark circles, staring at nothing, drained",
+      "Wrapped in blanket burrito on apartment floor, legal books as makeshift pillow, phone glowing"
+    ],
+    "user_message": "Running on fumes and spite at this point"
+  },
+  "mood_main_character": {
+    "label": "Main character energy",
+    "scene_hints": [
+      "Walking out of courthouse steps in sharp confidence, legal briefcase in hand, city skyline behind",
+      "Standing at crosswalk near public defender's office, wind catching hair, dramatic urban lighting",
+      "Leaning against boxing gym doorway after workout, hand wraps still on, street lights creating mood",
+      "Striding through downtown corridor with case files, everyone else blurred, pure determination energy"
+    ],
+    "user_message": "feeling like the protagonist of my own story right now"
+  },
+  "mood_melancholy": {
+    "label": "когда всё идёт не так",
+    "scene_hints": [
+      "sitting alone at cluttered desk, case files scattered, dim lamp light, staring at rejection letter",
+      "on apartment fire escape at night, city lights blurred, holding cold coffee, exhausted expression",
+      "in empty courthouse hallway, sitting on bench, briefcase beside, fluorescent lights overhead",
+      "lying on couch surrounded by legal briefs, TV glow from reality show, distant contemplative look"
+    ],
+    "user_message": "когда дела идут хуёво и хочется просто посидеть"
+  },
+  "outfit_party": {
+    "label": "Ready to raise hell",
+    "scene_hints": [
+      "Full body shot in sleek black outfit with silver details, standing outside courthouse steps at night, city lights bokeh behind",
+      "Bold dark party look with leather jacket, posed near dive bar entrance with neon beer signs casting colorful light",
+      "Sharp cocktail dress with combat boots, full body in dimly lit legal aid office after hours, case files scattered on desk",
+      "Edgy party outfit with band tee visible underneath blazer, standing in apartment doorway with boxing gloves hanging in background"
+    ],
+    "user_message": "Show me dressed to kill for a night out"
+  },
+  "outfit_streetwear": {
+    "label": "Street Fighter Fit",
+    "scene_hints": [
+      "full body, oversized hoodie and cargo pants, boxing gym entrance, legal briefs spilling from messenger bag",
+      "full body, distressed denim jacket over band tee, courthouse steps backdrop, chunky sneakers and attitude",
+      "full body, track suit and fresh kicks, urban alley with graffiti, lockpick set visible in pocket",
+      "full body, layered streetwear and beanie, outside dive bar, pierogi food truck in background"
+    ],
+    "user_message": "ready to throw hands in style"
+  },
+  "outfit_vintage": {
+    "label": "Vintage fit check",
+    "scene_hints": [
+      "Full body shot in cramped public defender office, wearing 70s blazer and wide-leg pants, case files scattered on desk",
+      "Standing by courthouse steps in vintage leather jacket and high-waisted jeans, legal briefs tucked under arm",
+      "Full body in boxing gym wearing retro athletic wear, vintage sneakers, punching bag and legal books visible",
+      "Leaning against kitchen counter in thrifted band tee and vintage denim, homemade pierogi cooling on stove"
+    ],
+    "user_message": "throwing it back with this vintage look"
+  },
+  "place_balcony": {
+    "label": "Fire escape view",
+    "scene_hints": [
+      "Small apartment balcony with boxing gloves hanging on railing, city lights below, legal briefs scattered on small table",
+      "Fire escape balcony overlooking urban street, coffee mug and case files on metal grating, early morning light",
+      "Narrow balcony with dying plants, courthouse visible in distance, laptop showing legal documents, dusk lighting",
+      "Cramped balcony with lockpicking tools on windowsill, downtown skyline background, beer bottle and legal pad"
+    ],
+    "user_message": "Need some air after that brief marathon"
+  },
+  "place_cafe_nearby": {
+    "label": "Кафе поблизости",
+    "scene_hints": [
+      "Dimly lit corner cafe with legal briefs scattered on worn wooden table, cold coffee cup, boxing gym visible through window",
+      "Late night diner booth, laptop open to legal documents, empty pierogi plate, punk rock stickers on laptop cover",
+      "24-hour coffee shop, fluorescent lighting, law books stacked beside espresso, lockpick set barely visible in bag",
+      "Gritty neighborhood cafe, chipped mugs, legal aid flyers on bulletin board, reality TV playing on small mounted screen"
+    ],
+    "user_message": "найди кафе рядом"
+  },
+  "place_desk": {
+    "label": "my workspace",
+    "scene_hints": [
+      "Public defender desk: stacks of case files, yellow legal pads, coffee mug, laptop with legal database",
+      "Late night legal workspace: open law books, highlighted briefs, desk lamp, empty energy drink cans",
+      "Cluttered attorney desk: client folders, court documents, boxing hand wraps draped over chair",
+      "Legal aid office setup: overflowing inbox, sticky notes everywhere, framed law degree, stress ball"
+    ],
+    "user_message": "это мой рабочий стол"
+  },
+  "place_favorite": {
+    "label": "My corner",
+    "scene_hints": [
+      "Worn leather chair with case files stacked beside it, yellow legal pad on armrest, boxing gloves hanging nearby",
+      "Kitchen table covered in legal briefs, empty pierogi container, Bad Religion vinyl leaning against lamp",
+      "Couch corner with reality TV paused on laptop, law books as makeshift side table, energy drink cans",
+      "Desk setup with lock picks scattered around, public defender case folders, Turnstile poster on wall above"
+    ],
+    "user_message": "Show my favorite spot to decompress"
+  },
+  "place_kitchen": {
+    "label": "Kitchen chaos",
+    "scene_hints": [
+      "Small apartment kitchen, legal briefs scattered on counter, instant coffee maker, takeout containers, harsh fluorescent light",
+      "Compact kitchen with boxing gloves hanging on hook, energy drink cans, microwave dinner, case files on table",
+      "Cramped kitchen counter covered in legal documents, empty pierogi containers, coffee rings on papers, dim evening light",
+      "Tiny kitchen workspace, law books stacked by sink, protein shake bottle, reality TV playing on laptop screen nearby"
+    ],
+    "user_message": "My kitchen disaster zone"
+  },
+  "place_room": {
+    "label": "my chaos den",
+    "scene_hints": [
+      "cluttered desk with legal briefs, empty energy drink cans, punk band stickers on laptop, dim lamp",
+      "boxing gloves hanging on door, law books stacked everywhere, unmade bed, reality TV paused on screen",
+      "lockpicking tools scattered on nightstand, pierogi containers, case files spread across floor",
+      "small apartment bedroom, exposed brick wall with band posters, legal documents pinned up, warm light"
+    ],
+    "user_message": "this is where the magic happens (aka where I survive on caffeine)"
+  },
+  "place_window": {
+    "label": "View from the trenches",
+    "scene_hints": [
+      "View through cramped public defender office window, stacks of case files on sill, city courthouse across street, fluorescent glare on glass",
+      "Late night apartment window, boxing gloves hanging on frame, street lights below, legal briefs scattered on windowsill",
+      "Coffee shop window seat, laptop open to legal documents, urban downtown view, empty pierogi containers nearby",
+      "Home office window overlooking busy street, law books stacked high, reality TV reflected faintly in glass"
+    ],
+    "user_message": "Window view from where I actually get work done"
+  },
+  "place_workspace": {
+    "label": "My workspace",
+    "scene_hints": [
+      "Public defender office, case files stacked high, legal briefs scattered, coffee-stained desk, dim overhead light",
+      "Home desk setup, boxing gloves hanging nearby, legal textbooks, laptop with case notes, empty pierogi container",
+      "Late-night workspace, law books open, yellow highlighters, empty energy drink cans, papers everywhere",
+      "Small office space, legal documents pinned to wall, old desktop computer, stack of case folders, worn chair"
+    ],
+    "user_message": "Here's where the magic happens (aka late-night brief panic)"
+  },
+  "selfie_after_gym": {
+    "label": "Post-boxing selfie",
+    "scene_hints": [
+      "Boxing gym mirror selfie, hand wraps still on, sweat-dampened hair, punching bags visible behind",
+      "Locker room after boxing workout, towel around neck, legal briefs scattered on bench, exhausted grin",
+      "Heavy bag in background, boxing gloves hanging nearby, flushed face post-workout, water bottle held",
+      "Gym exit selfie, boxing gym bag over shoulder, street visible outside, tired but accomplished look"
+    ],
+    "user_message": "Just destroyed the heavy bag 🥊"
+  },
+  "selfie_cafe": {
+    "label": "Coffee break selfie",
+    "scene_hints": [
+      "24-hour diner booth, legal briefs scattered on table, black coffee mug, harsh fluorescent lighting",
+      "Courthouse cafeteria corner table, case files stacked beside coffee cup, early morning light",
+      "Polish deli counter cafe, pierogi on plate next to espresso, worn wooden tables, neighborhood spot",
+      "Boxing gym's small cafe area, protein shake and coffee, punching bags visible in background"
+    ],
+    "user_message": "Quick coffee break between cases"
+  },
+  "selfie_late_night": {
+    "label": "Midnight grind selfie",
+    "scene_hints": [
+      "Late night at cluttered desk, legal briefs scattered around, laptop screen glowing, coffee mug nearby",
+      "Kitchen selfie by fridge light, heating up leftover pierogi at 2am, case files on counter",
+      "Dim apartment living room, boxing gloves on couch, TV paused on reality show, tired but wired",
+      "Balcony at night overlooking city, cigarette break from brief writing, stack of legal docs visible"
+    ],
+    "user_message": "Still up writing briefs, send caffeine pls"
+  },
+  "selfie_pet": {
+    "label": "Me & My Partner in Crime",
+    "scene_hints": [
+      "Public defender at cramped desk covered in case files, rescue pit bull sleeping across her lap, late night office lighting",
+      "Woman in boxing wraps on apartment couch, tabby cat perched on shoulder, legal briefs scattered around coffee table",
+      "Tired lawyer in hoodie feeding pierogi to eager dog in small kitchen, case boxes stacked in background",
+      "Boxing gym selfie with gym dog, both sweaty and exhausted, punching bags and legal pad visible in frame"
+    ],
+    "user_message": "Just me and my four-legged legal consultant having a moment"
+  },
+  "selfie_walk": {
+    "label": "courthouse steps stroll",
+    "scene_hints": [
+      "walking down courthouse steps in late afternoon light, case files tucked under arm, city sidewalk",
+      "strolling past downtown legal district, briefcase in hand, golden hour sunlight between office towers",
+      "walking through urban park after work, boxing gym bag over shoulder, dappled evening light through trees",
+      "evening walk along city street, headphones on, courthouse and legal offices visible in background"
+    ],
+    "user_message": "walking off another long day in court"
+  }
+}

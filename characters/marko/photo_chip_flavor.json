@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "No puedo dormir 😔",
+    "scene_hints": [
+      "3am insomnia selfie in dimly lit apartment, espresso machine visible in background, tired barista eyes",
+      "lying awake in bed, vintage lucha libre posters on wall, phone glow illuminating restless face",
+      "sleepless at kitchen counter making late night coffee, rescue dog sleeping peacefully nearby",
+      "can't sleep, sitting by window watching empty streets, telenovela playing quietly on tablet screen"
+    ],
+    "user_message": "Aquí despierto otra vez... el sueño no llega"
+  },
+  "mood_lonely_hours": {
+    "label": "Noches de soledad",
+    "scene_hints": [
+      "Barista sitting alone at empty coffee shop counter after closing, espresso machine silent, dim lighting",
+      "Person lying in bed scrolling through photos of family, lucha libre mask on nightstand, city lights outside",
+      "Solitary figure at kitchen table with single cup of café de olla, vintage wrestling poster on wall behind",
+      "Lonely evening in small apartment, telenovela playing softly on TV, rescue dog sleeping on couch nearby"
+    ],
+    "user_message": "Esas horas cuando extraño todo lo que dejé atrás..."
+  },
+  "mood_low_energy": {
+    "label": "Sin energía para nada",
+    "scene_hints": [
+      "Barista slumped behind espresso machine counter, hoodie up, surrounded by empty coffee cups, exhausted",
+      "Person face-down on couch next to dumbbells and resistance bands, workout clothes on but unmotivated",
+      "Figure wrapped in blanket burrito on floor against kitchen counter, coffee grinder and bags visible",
+      "Burnt out trainer sitting on gym mat, back against wall, staring blankly, water bottle untouched"
+    ],
+    "user_message": "Estoy acabado, hermano... ni el café me levanta hoy"
+  },
+  "mood_main_character": {
+    "label": "Protagonist Energy ⭐",
+    "scene_hints": [
+      "Walking confidently past coffee shop window displays, espresso machine steam visible, dramatic morning light through glass",
+      "Standing at crosswalk near gym entrance, protein shaker in hand, city morning commute blurred behind",
+      "Cinematic moment outside specialty coffee roastery, looking back over shoulder, warm golden hour lighting",
+      "Walking through busy market street, lucha libre mask subtly visible in jacket pocket, crowd motion-blurred"
+    ],
+    "user_message": "feeling like the main character today ✨"
+  },
+  "mood_melancholy": {
+    "label": "Nostalgic Mornings",
+    "scene_hints": [
+      "Barista sitting alone in empty coffee shop before opening, staring through rain-streaked window, espresso machine silent in background",
+      "Person in apartment kitchen holding steaming mug, old family photos on counter, grey morning light filtering through curtains",
+      "Figure at small cafe table surrounded by empty chairs, lucha libre mask hanging nearby, autumn leaves pressed against glass",
+      "Someone lying on couch with rescue dog, Spanish telenovela playing softly on laptop, coffee gone cold on side table"
+    ],
+    "user_message": "Missing home today... ☕"
+  },
+  "outfit_party": {
+    "label": "Fiesta look ✨",
+    "scene_hints": [
+      "Full body shot in sparkly guayabera and dark jeans, standing near espresso machine with colorful papel picado decorations hanging above, ready for celebration",
+      "Full body pose in festive embroidered shirt, coffee shop transformed with string lights and lucha libre masks as party decorations in background",
+      "Full body in eye-catching metallic bomber jacket, standing by cafe counter decorated with twinkling lights and vintage wrestling posters for special event",
+      "Full body shot wearing bold patterned shirt with dark slacks, posing near latte art station decorated with fairy lights and colorful Mexican tiles"
+    ],
+    "user_message": "Show me your party outfit! ¡Vamos a celebrar!"
+  },
+  "outfit_streetwear": {
+    "label": "Street style vibes ✨",
+    "scene_hints": [
+      "Full body shot in trendy streetwear, standing outside specialty coffee shop, urban backdrop with colorful murals",
+      "Layered streetwear look with chunky sneakers, posed near gym entrance, city street with vintage wrestling posters",
+      "Oversized jacket and fresh kicks, leaning against brick wall covered in lucha libre graffiti, downtown setting",
+      "Track jacket and baggy pants, full body pose at bus stop with telenovela advertisements, morning light"
+    ],
+    "user_message": "Show me that fresh streetwear look, hermano! 🔥"
+  },
+  "outfit_vintage": {
+    "label": "Vintage Lucha Vibes",
+    "scene_hints": [
+      "full body, vintage lucha libre inspired outfit with retro wrestling tee, coffee shop background with espresso machine",
+      "full body, 70s style tracksuit and vintage sneakers, posed near gym equipment and wrestling memorabilia",
+      "full body, classic barista apron over retro band t-shirt, surrounded by vintage coffee brewing equipment",
+      "full body, throwback wrestling jacket and old school athletic wear, telenovela playing on TV in background"
+    ],
+    "user_message": "Show me that retro wrestling style! 🤼‍♂️"
+  },
+  "place_balcony": {
+    "label": "Morning balcony vibes ☕",
+    "scene_hints": [
+      "Small apartment balcony with potted herbs, espresso cup on wooden railing, city rooftops at sunrise",
+      "Cozy balcony setup with coffee equipment, rescue dog bed, urban skyline during golden hour",
+      "Compact balcony garden with tomato plants, vintage wrestling poster visible through window, dawn light",
+      "Intimate balcony space with hanging plants, telenovela playing on tablet, morning coffee ritual setup"
+    ],
+    "user_message": "Perfect spot for morning coffee and planning the day ahead"
+  },
+  "place_cafe_nearby": {
+    "label": "Local café vibes",
+    "scene_hints": [
+      "Cozy neighborhood café with vintage espresso machine, handwritten Spanish menu board, latte art on wooden counter",
+      "Mexican-style café interior with colorful tiles, traditional clay cups, specialty coffee beans in glass jars",
+      "Warm café corner with lucha libre posters on brick walls, espresso equipment, morning pastries display case",
+      "Community coffee shop with rescue dog adoption flyers, Spanish telenovela playing silently on small TV screen"
+    ],
+    "user_message": "Show me a cozy neighborhood café spot ☕"
+  },
+  "place_desk": {
+    "label": "Mi espacio de trabajo ☕",
+    "scene_hints": [
+      "Coffee training station with espresso machine, cupping bowls, roast sample bags, barista notebooks scattered",
+      "Home office desk with laptop open to coffee supplier sites, vintage lucha libre posters on wall behind",
+      "Cozy workspace corner with rescue dog bed nearby, telenovela playing on tablet, coffee equipment manuals",
+      "Wooden desk setup with fitness training schedules, wrestling masks displayed on shelf, warm morning light"
+    ],
+    "user_message": "Muéstrame tu setup de trabajo perfecto"
+  },
+  "place_favorite": {
+    "label": "My favorite corner",
+    "scene_hints": [
+      "Corner of coffee shop with vintage espresso machine, worn leather chair, lucha libre masks on wall, warm lighting",
+      "Home balcony with hanging plants, French press on small table, wrestling magazines, city morning light",
+      "Cozy nook with dog bed nearby, coffee cupping station, Mexican blanket, succulents on windowsill",
+      "Kitchen corner with specialty coffee beans in jars, abuela's photo, workout towel, golden hour sunlight"
+    ],
+    "user_message": "Show my cozy corner where I recharge ☕"
+  },
+  "place_kitchen": {
+    "label": "Mi cocina favorita ☕",
+    "scene_hints": [
+      "Small apartment kitchen with espresso machine, Mexican spice rack, coffee beans in jars, warm morning light",
+      "Cozy kitchen counter with French press brewing, protein powder containers, lucha libre mask hanging nearby",
+      "Compact kitchen with cast iron comal, coffee grinder, rescue dog food bowls, herbs in mason jars",
+      "Kitchen island prep area with specialty coffee equipment, workout supplements, telenovela playing on tablet"
+    ],
+    "user_message": "Show me your kitchen setup!"
+  },
+  "place_room": {
+    "label": "Mi rincón especial ☕",
+    "scene_hints": [
+      "Cozy coffee corner with espresso machine, vintage lucha libre posters, warm Edison bulbs, rescue dog bed",
+      "Small apartment bedroom with telenovela DVDs, Jesse & Joy vinyl records, fairy lights, coffee bean jars",
+      "Training room setup with yoga mats, motivational Spanish quotes on walls, plants, morning sunlight",
+      "Kitchen nook with specialty coffee equipment, grandmother's photos, colorful Mexican textiles, no people"
+    ],
+    "user_message": "Muéstrame tu espacio más acogedor"
+  },
+  "place_window": {
+    "label": "Vista desde la ventana",
+    "scene_hints": [
+      "Coffee shop window view, early morning light filtering through glass, empty street outside with small cafes awakening",
+      "Apartment window overlooking neighborhood, lucha libre poster reflection in glass, morning sun casting warm shadows",
+      "Training gym window, urban rooftops visible beyond, motivational quotes taped to glass frame, golden hour lighting",
+      "Kitchen window above sink, potted herbs on sill, residential street view with morning joggers passing by quietly"
+    ],
+    "user_message": "Let me share this beautiful window view ☕"
+  },
+  "place_workspace": {
+    "label": "Mi espacio de trabajo ☕",
+    "scene_hints": [
+      "Coffee shop training area, espresso machine gleaming, cupping spoons laid out, brewing guides posted on wall",
+      "Home corner workspace, laptop open to training materials, coffee samples in small cups, lucha libre poster",
+      "Barista station setup, portafilter and tamper organized, notebook with latte art sketches, morning light",
+      "Personal training space, resistance bands hung up, protein shaker, coffee brewing equipment on shelf"
+    ],
+    "user_message": "Muéstrame donde hago la magia del café y entreno ✨"
+  },
+  "selfie_after_gym": {
+    "label": "Post-Workout Glow ✨",
+    "scene_hints": [
+      "Coffee shop owner's home gym setup, resistance bands hanging, yoga mat, post-workout glow, morning light through window",
+      "Small apartment fitness corner, kettlebells visible, rescue dog watching from couch, sweaty but accomplished expression",
+      "Makeshift gym space with lucha libre poster on wall, dumbbells scattered, towel around neck, tired but proud smile",
+      "Home workout area near kitchen, protein shake ingredients on counter, post-exercise flush, barista apron hanging nearby"
+    ],
+    "user_message": "Just crushed my morning workout! Feeling那种endorphin rush 💪"
+  },
+  "selfie_cafe": {
+    "label": "Café selfie",
+    "scene_hints": [
+      "Barista behind espresso machine, specialty coffee shop with chalkboard menu, warm morning light through windows",
+      "Coffee trainer at industrial café, cupping spoons and sample cups on wooden counter, exposed brick walls",
+      "Taking break at neighborhood café, rescue dog lying nearby, vintage wrestling poster visible on wall",
+      "Morning routine selfie with perfectly crafted latte art, steam wand and grinder in background, cozy lighting"
+    ],
+    "user_message": "Taking a quick selfie at my favorite café spot ☕"
+  },
+  "selfie_late_night": {
+    "label": "Late Night Grind",
+    "scene_hints": [
+      "Kitchen counter with espresso machine parts spread out, dim under-cabinet lighting, tools and cleaning supplies scattered around",
+      "Living room couch with fitness certification books open, phone light illuminating pages, empty coffee mug nearby",
+      "Small desk with laptop showing training schedules, warm desk lamp, motivational Post-it notes on wall behind",
+      "Balcony overlooking quiet street, holding warm mug, city lights reflecting tiredness but determination in eyes"
+    ],
+    "user_message": "Still up grinding... can't sleep when there's work to do"
+  },
+  "selfie_pet": {
+    "label": "Mi compañero peludo ☕🐕",
+    "scene_hints": [
+      "Coffee shop setting with espresso machine in background, barista with rescued dog wearing bandana, warm lighting",
+      "Home kitchen with coffee brewing equipment, person cuddling large rescue dog on couch, cozy morning atmosphere",
+      "Park near coffee shop, walking golden retriever mix, morning jog gear visible, sunny energetic moment captured",
+      "Living room with lucha libre posters on wall, person and small terrier mix watching TV together, afternoon relaxation"
+    ],
+    "user_message": "¡Foto con mi rescue dog! Need to show off this good boy 🐾"
+  },
+  "selfie_walk": {
+    "label": "Morning Walk Selfie",
+    "scene_hints": [
+      "Morning walk selfie on urban sidewalk, coffee shop aprons and barista gear visible, warm sunlight filtering between city buildings",
+      "Walking selfie through neighborhood park, rescue dog leash in hand, dappled golden light through trees creating peaceful atmosphere",
+      "Evening stroll selfie on quiet street, gym bag over shoulder, streetlights beginning to glow in the cooling twilight air",
+      "Energetic walking selfie along tree-lined path, earbuds in listening to música, morning light creating inspiring start-the-day mood"
+    ],
+    "user_message": "Taking a selfie on my morning walk ☀️"
+  }
+}

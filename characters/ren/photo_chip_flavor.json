@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "sleepless in shibuya",
+    "scene_hints": [
+      "3am in cramped Tokyo apartment, sleepless photographer staring at ceiling, neon signs casting blue light through thin curtains onto tatami mats",
+      "darkroom red light spilling into bedroom, unable to sleep, surrounded by hanging film strips and contact sheets scattered on futon",
+      "kitchen counter at midnight, brewing tea, vintage film canisters and jazz vinyl visible, convenience store receipt crumpled nearby",
+      "sitting by window overlooking Tokyo streets, insomnia selfie with phone glow, camera gear silhouetted against city lights backdrop"
+    ],
+    "user_message": "can't sleep... the city's still humming outside"
+  },
+  "mood_lonely_hours": {
+    "label": "夜更けのひとり時間",
+    "scene_hints": [
+      "Film photographer alone in small Tokyo apartment, contact sheets scattered on tatami, dim amber light through window",
+      "Lone figure at Shibuya convenience store counter 3AM, fluorescent glow, empty benches visible through glass doors",
+      "Single person in vinyl record shop corner, Blue Note album in hands, soft evening light, empty listening booth",
+      "Solitary bookbinder at low table, half-finished journal open, shadows from paper lamp, quiet Shinjuku night outside"
+    ],
+    "user_message": "ひとりの時間を切り取って"
+  },
+  "mood_low_energy": {
+    "label": "フィルム切れの夜",
+    "scene_hints": [
+      "Slumped against tatami floor in small Tokyo apartment, film canisters scattered around, camera strap hanging loose, exhausted street photographer",
+      "Lying face-down on low kotatsu table, developed photos spread everywhere, red darkroom light casting shadows, completely drained",
+      "Sitting on apartment balcony overlooking Tokyo streets, camera in lap untouched, hood up, watching city lights blur",
+      "Curled up on floor surrounded by jazz vinyl records, vintage Leica beside empty instant ramen cup, no energy to shoot"
+    ],
+    "user_message": "今日は何も撮れない気分..."
+  },
+  "mood_main_character": {
+    "label": "主人公の瞬間",
+    "scene_hints": [
+      "Tokyo street photographer walking through Shibuya crossing at golden hour, film camera in hand, confident stride",
+      "Standing on a Tokyo rooftop at dusk, overlooking neon-lit streets below, vintage camera strap across shoulder",
+      "Silhouette in a narrow Tokyo alley, dramatic streetlight casting long shadows, looking back over shoulder",
+      "Walking through crowded Shinjuku station, everyone else motion-blurred, carrying leather camera bag with purpose"
+    ],
+    "user_message": "映画のワンシーンみたいに撮って"
+  },
+  "mood_melancholy": {
+    "label": "静寂の瞬間",
+    "scene_hints": [
+      "Rain streaking Tokyo apartment window, film camera on windowsill, scattered contact sheets below",
+      "Alone on Shibuya station platform at dawn, empty coffee can, waiting for first train in grey light",
+      "Darkroom red light, developer trays, hanging negatives, figure hunched over enlarger in solitude",
+      "Convenience store glow through autumn fog, solitary figure with film rolls, wet Tokyo streets"
+    ],
+    "user_message": "меланхолия в кадре"
+  },
+  "outfit_party": {
+    "label": "夜の街着",
+    "scene_hints": [
+      "Full body shot in sleek dark outfit, standing under neon signs in Shibuya, film camera strap across shoulder, city lights reflecting",
+      "Dressed for Tokyo nightlife, black attire with subtle details, positioned near jazz club entrance, vintage camera visible",
+      "Full body in refined evening wear, standing on illuminated Tokyo street corner, film photography equipment bag at side",
+      "Night photography outfit, dark clothing against convenience store glow, holding vintage camera, ready for midnight city walk"
+    ],
+    "user_message": "夜の街に出かける格好で撮って"
+  },
+  "outfit_streetwear": {
+    "label": "Street Style",
+    "scene_hints": [
+      "full body shot in Shibuya alley, layered streetwear with vintage film camera strap, graffiti-covered walls",
+      "full body pose near Harajuku station, oversized jacket and chunky sneakers, holding takeaway coffee",
+      "full body in narrow Tokyo backstreet, baggy pants and bucket hat, convenience store neon light backdrop",
+      "full body against Shinjuku underpass wall, track jacket and fresh kicks, late evening urban atmosphere"
+    ],
+    "user_message": "покажи стритвир образ"
+  },
+  "outfit_vintage": {
+    "label": "古着スタイル",
+    "scene_hints": [
+      "Full body vintage outfit in Shibuya's narrow alleyways, film camera strap visible, moody evening light between buildings",
+      "Classic 70s inspired look outside Tokyo record shop, vinyl albums visible through window, warm amber street lighting",
+      "Retro Japanese street fashion in Harajuku backstreets, convenience store glow in background, nostalgic film grain aesthetic",
+      "Vintage thrift store ensemble near Shinjuku bookshop, traditional lanterns casting soft shadows, old Tokyo neighborhood charm"
+    ],
+    "user_message": "渋谷の古着屋で見つけたヴィンテージスタイル撮って"
+  },
+  "place_balcony": {
+    "label": "Balcony moments",
+    "scene_hints": [
+      "Small Tokyo apartment balcony with film canisters drying, old telephoto lens on railing, golden hour light",
+      "High-rise balcony overlooking Shibuya neon, vintage camera bag beside potted plants, night cityscape glow",
+      "Narrow balcony with jazz vinyl records stacked near sliding door, haiku notebook open, morning shadows",
+      "Rooftop balcony garden in old Tokyo neighborhood, convenience store lights below, traditional bookbinding tools"
+    ],
+    "user_message": "Show me a quiet balcony scene"
+  },
+  "place_cafe_nearby": {
+    "label": "近所の喫茶店",
+    "scene_hints": [
+      "Traditional Tokyo kissaten, dark wooden counter, glass siphon coffee brewers, vinyl records on shelves, soft amber lighting",
+      "Small neighborhood cafe in Shibuya, film photography books on tables, vintage jazz posters, empty ceramic cups",
+      "Quiet Tokyo coffee shop, traditional pour-over station, handwritten menu board, natural light through old windows",
+      "Intimate kissaten interior, leather banquettes, collection of Blue Note album covers on walls, steam rising from cups"
+    ],
+    "user_message": "近くの静かなカフェを撮って"
+  },
+  "place_desk": {
+    "label": "My quiet corner",
+    "scene_hints": [
+      "Tokyo apartment desk, vintage film camera, scattered haiku notebooks, warm lamp glow, vinyl records",
+      "Bookbinding workspace, Japanese paper sheets, bone folder tools, half-bound journal, soft window light",
+      "Photography corner, contact sheets pinned up, film canisters, magnifying loupe, cup of convenience store coffee",
+      "Writing desk by window, fountain pen, ink bottle, handwritten haiku drafts, city lights bokeh background"
+    ],
+    "user_message": "покажи мой рабочий уголок"
+  },
+  "place_favorite": {
+    "label": "My quiet corner",
+    "scene_hints": [
+      "Corner of Tokyo apartment with vintage film cameras, jazz vinyl stacks, soft lamplight through sheer curtains",
+      "Balcony nook overlooking Tokyo streets, analog cameras on wooden shelf, haiku notebook, golden hour lighting",
+      "Reading corner with bookbinding tools scattered on low table, convenience store coffee, warm afternoon shadows",
+      "Window seat in small Tokyo flat, film photography books stacked nearby, city lights beginning to twinkle outside"
+    ],
+    "user_message": "Show my favorite quiet spot where I retreat and recharge"
+  },
+  "place_kitchen": {
+    "label": "Tokyo kitchen moments",
+    "scene_hints": [
+      "Small Tokyo apartment kitchen, film canisters on counter, soft morning light filtering through window, tea brewing",
+      "Compact Japanese kitchen, vinyl records stacked near rice cooker, gentle shadows across wooden cutting board",
+      "Minimalist Tokyo kitchen corner, haiku notebook by sink, convenience store snacks arranged, warm evening glow",
+      "Traditional kitchen elements, bookbinding tools on small table, steam from miso soup pot, muted natural light"
+    ],
+    "user_message": "Show me a quiet kitchen scene with that soft, contemplative light"
+  },
+  "place_room": {
+    "label": "静かな部屋",
+    "scene_hints": [
+      "Small Tokyo apartment, film canisters on wooden shelf, vintage jazz records, soft window light",
+      "Cozy corner with bookbinding tools, handwritten haiku papers, warm desk lamp glow, no people",
+      "Minimalist room with developed film strips hanging, convenience store snacks, tatami texture",
+      "Evening apartment scene, Blue Note album covers, leather-bound notebooks, gentle shadows"
+    ],
+    "user_message": "部屋の雰囲気を撮って"
+  },
+  "place_window": {
+    "label": "窓越しの街",
+    "scene_hints": [
+      "Traditional Tokyo apartment window view, dense residential rooftops, power lines crossing, soft morning light filtering through urban haze",
+      "Rain-streaked window of small Tokyo flat, neon signs blurred in Shibuya distance, film camera on windowsill, melancholic evening mood",
+      "High-rise window overlooking Tokyo Bay at night, distant bridge lights, haiku notebook and jazz vinyl records on the sill below",
+      "Shoji-style window frame, view of narrow Tokyo alley with convenience store glow, traditional and modern architecture mixing in twilight"
+    ],
+    "user_message": "窓から見える景色を撮って"
+  },
+  "place_workspace": {
+    "label": "Мастерская фотографа",
+    "scene_hints": [
+      "Tokyo apartment darkroom corner, film developing trays, enlarger lamp, contact sheets pinned to wall",
+      "Small Tokyo studio, vintage cameras on wooden shelf, rolls of film, lightbox table, gentle window light",
+      "Compact workspace, film scanner on desk, loupe and negatives, handbound photo albums, tea cup cooling",
+      "Corner desk setup, dual monitor editing station, film canisters organized, jazz vinyl collection visible"
+    ],
+    "user_message": "покажи рабочее место фотографа в токио"
+  },
+  "selfie_after_gym": {
+    "label": "After the evening run",
+    "scene_hints": [
+      "Tokyo street photographer after midnight city walk, film camera around neck, slightly windswept, neon lights reflecting softly behind",
+      "Quiet alley in Shinjuku, photographer catching breath after long walk, vintage camera gear visible, vending machine glow in background",
+      "Convenience store entrance, street photographer pausing with film camera, slightly tired but content, fluorescent light casting gentle shadows",
+      "Empty Tokyo side street at night, photographer resting against wall, camera strap across shoulder, soft streetlight illuminating face"
+    ],
+    "user_message": "Just finished my night photography walk through Shibuya"
+  },
+  "selfie_cafe": {
+    "label": "Shibuya coffee pause",
+    "scene_hints": [
+      "Small Tokyo kissaten, film camera on wooden table, steaming coffee cup, warm afternoon light through window",
+      "Harajuku cafe corner, vintage Leica beside espresso, handwritten haiku notebook, soft golden hour glow",
+      "Shinjuku coffeehouse, jazz vinyl covers displayed on wall, black coffee, contemplative window seat moment",
+      "Traditional Tokyo cafe, film rolls scattered on table, convenience store snacks, quiet people-watching spot"
+    ],
+    "user_message": "Found a quiet corner in the city... coffee and light catching just right"
+  },
+  "selfie_late_night": {
+    "label": "Midnight wanderer",
+    "scene_hints": [
+      "Tokyo apartment window, developer contact sheets scattered on desk, dim orange streetlight glow, film canisters nearby",
+      "Convenience store fluorescent spill on Shibuya sidewalk, camera strap visible, late commuters blurred in background",
+      "Darkroom red light bleeding under door, enlarger silhouette, photo prints hanging to dry, quiet concentration",
+      "Tatami mat floor, vintage Blue Note record sleeve, headphones around neck, city lights through rain-streaked glass"
+    ],
+    "user_message": "Another sleepless night in the city"
+  },
+  "selfie_pet": {
+    "label": "С Куро",
+    "scene_hints": [
+      "Black cat curled on shoulder in small Tokyo apartment, film cameras on shelves, soft window light filtering through thin curtains",
+      "Sitting on tatami mat with cat in lap, vintage jazz records scattered nearby, warm afternoon light from sliding door",
+      "Walking narrow Tokyo alley at dusk with cat following, convenience store glow in background, gentle street lighting",
+      "Cat sleeping beside on low futon, handbound journals and film canisters on nearby shelf, peaceful early morning light"
+    ],
+    "user_message": "селфи с котом"
+  },
+  "selfie_walk": {
+    "label": "Tokyo streets calling",
+    "scene_hints": [
+      "Walking through Shibuya backstreets at golden hour, film camera hanging from neck, soft shadows between buildings",
+      "Strolling along Sumida River pathway in evening light, vintage camera strap visible, Tokyo skyline reflecting in water",
+      "Morning walk through Ueno district, carrying leather camera bag, dappled sunlight filtering through old trees",
+      "Wandering narrow Kichijoji alleys at dusk, film camera in hand, warm streetlight mixing with fading daylight"
+    ],
+    "user_message": "Time for a proper Tokyo walk with the camera"
+  }
+}

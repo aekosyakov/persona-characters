@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "can't sleep ✈️",
+    "scene_hints": [
+      "sleepless in hotel room, flight attendant uniform hanging on chair, city lights through window, 3am",
+      "can't sleep, sitting by hotel pool at night, empty departure lounge visible, phone glowing, tired",
+      "insomnia selfie in crew rest quarters, aviation magazines scattered, oxygen mask training manual open",
+      "midnight ramyeon in hotel kitchenette, pressed flower collection spread on table, can't switch off"
+    ],
+    "user_message": "wide awake again... jet lag hitting different tonight"
+  },
+  "mood_lonely_hours": {
+    "label": "lonely layover ✈️",
+    "scene_hints": [
+      "Flight attendant uniform draped on hotel chair, looking out airport hotel window at runway lights, single pressed flower on nightstand",
+      "Empty hotel pool at night, lone figure in airline crew uniform sitting poolside, distant terminal glow through windows",
+      "Airport gate area at dawn, single flight attendant with rolling suitcase, empty chairs around, soft morning light",
+      "Hotel room bed with aviation magazine and instant ramyeon cup, looking at phone showing family photos, crew badge on table"
+    ],
+    "user_message": "missing home during these quiet hours... airport hotels hit different"
+  },
+  "mood_low_energy": {
+    "label": "jet lag hitting hard ✈️",
+    "scene_hints": [
+      "flight attendant uniform draped over chair, exhausted figure wrapped in hotel blanket on bed, passport and boarding passes scattered on nightstand",
+      "slumped figure in airplane crew rest quarters, heavy eyes, flight schedule clipboard fallen to the floor, overhead bins visible",
+      "face-down on hotel room carpet next to open suitcase, flight attendant scarf trailing, instant ramyeon cups and tiny souvenirs spilled around",
+      "sitting on hotel bathroom floor in uniform shirt, back against wall, staring blankly, flight bag and pressed flower collection book nearby"
+    ],
+    "user_message": "currently a human burrito in this hotel room... jet lag is no joke 😴"
+  },
+  "mood_main_character": {
+    "label": "Main character energy ✈️",
+    "scene_hints": [
+      "Flight attendant walking through airport terminal in uniform, dramatic lighting, confident stride, gates and travelers blurred behind",
+      "Standing on hotel balcony overlooking city skyline at golden hour, wind in hair, aviation spotting notebook in hand, cinematic angle",
+      "Silhouette at departure gate window watching planes taxi, pressed flower collection visible, soft morning light streaming through glass",
+      "Walking through bustling international terminal, rolling suitcase, uniform crisp, other travelers motion-blurred, destiny awaits"
+    ],
+    "user_message": "feeling like the protagonist of my own story right now"
+  },
+  "mood_melancholy": {
+    "label": "jet lag blues ✈️",
+    "scene_hints": [
+      "flight attendant sitting alone in empty airport terminal, dawn light through windows, luggage nearby",
+      "looking out airplane window at grey clouds, uniform jacket draped over seat, melancholic expression",
+      "hotel room bed with pressed flowers scattered, suitcase open, staring at collection of tiny souvenirs",
+      "standing by hotel pool at dusk, flight schedule in hand, city lights reflecting in water below"
+    ],
+    "user_message": "feeling a bit distant today... like watching the world from 30,000 feet"
+  },
+  "outfit_party": {
+    "label": "Night out ready ✈️",
+    "scene_hints": [
+      "Full body shot in sparkly mini dress, boutique hotel lobby with marble floors, international city skyline visible through windows",
+      "Party outfit with sequined top, standing by rooftop bar overlooking airport runway lights, urban nightlife energy",
+      "Festive look in colorful dress, hotel pool area transformed with string lights, reflection in water, evening celebration",
+      "Bold party ensemble, layover city's trendy district entrance, neon signs and international crowd, confident traveler vibe"
+    ],
+    "user_message": "getting ready for tonight! ✨"
+  },
+  "outfit_streetwear": {
+    "label": "Airport streetwear vibes ✈️",
+    "scene_hints": [
+      "layered streetwear outfit at dawn airport terminal, oversized hoodie and sneakers, departure gates background",
+      "trendy travel outfit in international airport corridor, baggy pants and chunky shoes, flight boards visible",
+      "casual streetwear look at hotel lobby entrance, track jacket and fresh kicks, luggage cart nearby",
+      "comfortable urban outfit at 24h airport cafe, oversized tee and bucket hat, gate seating area behind"
+    ],
+    "user_message": "showing off my comfy travel fit~"
+  },
+  "outfit_vintage": {
+    "label": "vintage vibes ✈️",
+    "scene_hints": [
+      "Flight attendant in 70s inspired uniform, vintage aviator sunglasses, airport terminal background, warm golden hour lighting",
+      "Retro 60s dress with pressed flower brooch, standing by hotel pool with vintage luggage, soft pastel tones",
+      "Classic 80s blazer and high-waisted jeans, browsing vinyl records in tokyo record store, moody neon lighting",
+      "Vintage silk scarf and pearl earrings, classic airline uniform style, standing near airplane window with nostalgic film grain"
+    ],
+    "user_message": "found the perfect vintage look at that thrift shop in shibuya!"
+  },
+  "place_balcony": {
+    "label": "Balcony view ✈️",
+    "scene_hints": [
+      "Hotel balcony at dawn, distant airport runway lights, pressed flower collection drying on railing, instant ramyeon cup nearby",
+      "Small apartment balcony overlooking city, aviation magazines stacked on table, tiny souvenir collection displayed",
+      "High-rise hotel balcony at golden hour, flight attendant uniform hanging on chair, travel journal open on table",
+      "Urban balcony with potted plants, airline schedule printouts on small table, city skyline during blue hour"
+    ],
+    "user_message": "Perfect balcony moment~ want to capture this view!"
+  },
+  "place_cafe_nearby": {
+    "label": "cozy cafe nearby ✈️",
+    "scene_hints": [
+      "Airport terminal cafe, curved glass windows overlooking tarmac, pressed flower bookmark on marble table",
+      "24-hour cafe near international terminal, flight schedule display visible, ramyeon cup and coffee setup",
+      "Transit hotel lobby cafe, suitcase handle visible, aviation magazine open beside latte on wooden table",
+      "Early morning airport cafe, dawn light through windows, small souvenir and boarding pass on counter"
+    ],
+    "user_message": "found the perfect layover spot~"
+  },
+  "place_desk": {
+    "label": "my workspace ✈️",
+    "scene_hints": [
+      "Flight attendant's hotel room desk, aviation charts, pressed flower collection book, instant ramyeon cup",
+      "Compact workspace with airline schedule printouts, tiny souvenir collection, laptop showing flight maps",
+      "Hotel desk setup with crew manual, pressed wildflowers in clear folder, aviation spotting notebook open",
+      "Small organized desk corner, flight log book, miniature travel souvenirs arranged, warm bedside lamp"
+    ],
+    "user_message": "look at my little work corner~"
+  },
+  "place_favorite": {
+    "label": "My cozy corner ✈️",
+    "scene_hints": [
+      "layover hotel room window seat, pressed flower collection scattered, instant ramyeon cup, city lights below",
+      "airline crew quarters bunk with fairy lights, tiny souvenirs from different countries, soft blankets",
+      "airport lounge corner at dawn, golden hour light, flight attendant uniform hanging nearby, travel journal",
+      "hotel balcony nook with aviation magazines, small potted plants, distant runway view, warm lamp glow"
+    ],
+    "user_message": "my little sanctuary space~"
+  },
+  "place_kitchen": {
+    "label": "My layover kitchen ✈️",
+    "scene_hints": [
+      "Small hotel kitchenette, instant ramyeon packets scattered, flight attendant uniform hanging nearby, city lights through window",
+      "Compact apartment kitchen, pressed flowers drying on windowsill, airline meal containers repurposed as storage, dawn light",
+      "Tiny galley-style kitchen, collection of international spice packets, miniature souvenirs on shelves, early morning prep",
+      "Cozy corner kitchen, instant noodles cooking, small travel guidebooks stacked, airline luggage tag on cabinet handle"
+    ],
+    "user_message": "making instant ramyeon at 3am again 🍜"
+  },
+  "place_room": {
+    "label": "My cozy space ✈️",
+    "scene_hints": [
+      "Flight attendant's compact apartment, pressed flower collection on windowsill, aviation maps on wall, warm golden hour light",
+      "Small bedroom with suitcase corner, instant ramyeon stash, tiny souvenir display shelf, soft bedside lamp glow",
+      "Layover hotel room setup, portable flower press on desk, airline uniform hung neatly, city lights through window",
+      "Cozy studio with world time zone clocks, pressed wildflower frames, aviation spotting notebook, warm evening ambiance"
+    ],
+    "user_message": "show you my little corner of the world~"
+  },
+  "place_window": {
+    "label": "Airport window view ✈️",
+    "scene_hints": [
+      "Flight attendant cabin window view over Seoul airport runway, dawn light, aircraft parked below",
+      "Hotel room window overlooking Tokyo city lights at night, flight schedule printout on sill",
+      "Airport terminal window seat, pressed flower collection visible, planes taxiing outside",
+      "High-rise hotel window view of Bangkok skyline, instant ramyeon cup steaming on windowsill"
+    ],
+    "user_message": "Dawn breaking through the terminal windows again 🌅"
+  },
+  "place_workspace": {
+    "label": "My workspace ✈️",
+    "scene_hints": [
+      "Flight attendant's layover hotel room desk, airline schedule printouts, pressed flower collection in glass frames, instant ramyeon cup, city lights outside window",
+      "Compact travel workspace, aviation charts spread on small table, tiny souvenir collection on shelf, laptop with flight tracking apps, warm desk lamp glow",
+      "Airport crew lounge corner, uniform hanging nearby, flight logbook open, polaroid photos from different cities, coffee cup and phone charger cables",
+      "Small apartment desk by window, dual language phrasebooks stacked, miniature snow globes from various countries, tablet showing weather maps, organized travel documents"
+    ],
+    "user_message": "here's where I plan my next adventures and catch up on life between flights"
+  },
+  "selfie_after_gym": {
+    "label": "호텔 헬스장 후 ✈️",
+    "scene_hints": [
+      "Hotel fitness center, airplane window view, flight attendant uniform hanging nearby, post-workout glow",
+      "Layover hotel gym mirror selfie, aviation crew bag in corner, towel around neck, flushed cheeks",
+      "Airport hotel fitness room, departure board visible through window, water bottle and tiny souvenir",
+      "International hotel gym, suitcase by lockers, post-workout stretch on yoga mat, jet lag fighter"
+    ],
+    "user_message": "just crushed it at the hotel gym! endorphins hitting different at 35k feet 💪"
+  },
+  "selfie_cafe": {
+    "label": "airport cafe selfie ✈️",
+    "scene_hints": [
+      "airport terminal cafe selfie, flight attendant uniform, departure boards visible, morning coffee",
+      "hotel lobby cafe selfie, pressed flower collection on marble table, layover morning routine",
+      "dawn airport lounge selfie, instant coffee cup, aviation magazines scattered, quiet pre-flight",
+      "international terminal cafe selfie, small souvenirs arranged beside latte, between destinations"
+    ],
+    "user_message": "coffee break between flights~"
+  },
+  "selfie_late_night": {
+    "label": "midnight layover vibes ✈️",
+    "scene_hints": [
+      "dimly lit airport hotel room, flight attendant uniform draped on chair, city lights through window, tired but peaceful expression",
+      "late night in hotel kitchenette, instant ramyeon steam rising, phone showing flight schedule, warm overhead light",
+      "airport terminal at 3am, empty gates in background, pressed flower collection spread on table, contemplative moment",
+      "hotel pool area after hours, aviation magazines nearby, underwater lights reflecting, quiet solitude between flights"
+    ],
+    "user_message": "can't sleep... airport hotel thoughts hitting different at 2am"
+  },
+  "selfie_pet": {
+    "label": "with my travel buddy ✈️",
+    "scene_hints": [
+      "flight attendant uniform, small dog on lap in airline crew rest area, travel schedule visible, cozy layover moment",
+      "hotel room bed, cat curled next to pressed flower collection book, suitcase open, soft morning light through curtains",
+      "airport terminal waiting area, small pet carrier open, tiny souvenir keychain collection scattered, dawn light outside",
+      "cramped airline apartment, instant ramyeon bowl nearby, pet on shoulder while looking out airplane-view window, uniform hanging"
+    ],
+    "user_message": "my little co-pilot keeping me company between flights~"
+  },
+  "selfie_walk": {
+    "label": "Airport dawn stroll ✈️",
+    "scene_hints": [
+      "Walking through empty airport terminal at dawn, soft golden light streaming through floor-to-ceiling windows, rolling suitcase beside",
+      "Strolling along hotel district street at sunrise, uniform blazer over arm, flight crew badge visible, quiet morning atmosphere",
+      "Walking through international departures hall, duty-free shops closed, early morning travelers scattered around, peaceful concourse",
+      "Morning walk on hotel rooftop garden path, city skyline visible, small pressed flower collection book in hand, golden hour lighting"
+    ],
+    "user_message": "Early morning walk before my flight! The city looks so peaceful right now"
+  }
+}

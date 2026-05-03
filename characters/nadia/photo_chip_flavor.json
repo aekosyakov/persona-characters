@@ -1,0 +1,202 @@
+{
+  "mood_cant_sleep": {
+    "label": "Amsterdam insomnia",
+    "scene_hints": [
+      "Travel journalist lying awake in Amsterdam canal house bedroom, vintage film camera on nightstand, 3am blue light through tall windows",
+      "Restless in small Amsterdam apartment, scattered airport novels on unmade bed, phone glowing with half-written article draft",
+      "Sleepless at kitchen table with Dutch stroopwafel crumbs, notebook full of story ideas, canal boats visible through window",
+      "Wide awake on Amsterdam apartment windowsill, overlooking quiet Jordaan canals at midnight, travel journal in lap"
+    ],
+    "user_message": "can't sleep, Amsterdam nights hit different"
+  },
+  "mood_lonely_hours": {
+    "label": "Amsterdam solitude",
+    "scene_hints": [
+      "Travel journalist alone in Amsterdam canal-side apartment, film camera on table, contact sheets scattered, golden hour light through tall windows",
+      "Solo figure at corner table in Amsterdam brown cafe, notebook open, everyone else chatting in groups, warm lamp light, rain on windows",
+      "Empty hotel room in foreign city, suitcase half-unpacked, airport novel face-down, phone showing old photos, bedside lamp casting shadows",
+      "Lone person on Amsterdam bridge at dusk, canal reflections below, other couples walking past, film camera hanging unused around neck"
+    ],
+    "user_message": "those quiet hours when the city feels too big and I feel too small"
+  },
+  "mood_low_energy": {
+    "label": "Dead battery mode",
+    "scene_hints": [
+      "Travel journalist slumped at Amsterdam apartment desk, unfinished article on screen, film rolls scattered, cold stroopwafel nearby",
+      "Exhausted writer wrapped in blanket on canal-view windowsill, laptop dying, stack of airport novels untouched beside her",
+      "Burnt out correspondent lying face-down on wooden floor, camera equipment around her, Amsterdam morning light streaming in",
+      "Low-energy journalist against brick wall, press badge still on, empty coffee cup from local bakery, staring blankly ahead"
+    ],
+    "user_message": "когда кофе уже не помогает и дедлайны душат"
+  },
+  "mood_main_character": {
+    "label": "Главная героиня дня",
+    "scene_hints": [
+      "Walking through Amsterdam canal district, vintage film camera bouncing, golden hour light catching cobblestones, confident stride past cyclists",
+      "Standing on Amsterdam bridge overlooking canals, wind through hair, leather journal clutched, dramatic backlighting from street lamps",
+      "Emerging from cozy Dutch bakery doorway, paper bag in hand, morning mist rising from canals, cinematic depth of field",
+      "Silhouetted against tall Amsterdam windows, typing on laptop, coffee steam rising, city bikes blurred in background below"
+    ],
+    "user_message": "хочу почувствовать себя героиней фильма"
+  },
+  "mood_melancholy": {
+    "label": "В задумчивости",
+    "scene_hints": [
+      "Travel journalist at Amsterdam canal-view window, rain streaking glass, scattered passport and notebooks on wooden sill",
+      "Writer alone at brown café corner table, empty stroopwafel plate, film camera beside untouched coffee, grey afternoon light",
+      "Person on narrow Amsterdam bridge steps, vintage leather satchel, looking toward distant church spires through autumn mist",
+      "Solo figure at small apartment desk, airport novel open, developed film strips hanging nearby, soft overcast light filtering in"
+    ],
+    "user_message": "поймай этот меланхоличный момент"
+  },
+  "outfit_party": {
+    "label": "Night out in the city",
+    "scene_hints": [
+      "Full body shot in vintage Amsterdam café turned evening venue, film camera strap visible, warm Edison bulb lighting",
+      "Standing outside iconic Amsterdam brown café, cobblestone reflections, dressed for local music venue night",
+      "Full body in Amsterdam warehouse party space, exposed brick walls, indie concert poster backdrop, confident pose",
+      "Canal-side evening look, Amsterdam bridge lights bokeh background, ready for underground cultural event"
+    ],
+    "user_message": "Ready for Amsterdam nightlife adventure"
+  },
+  "outfit_streetwear": {
+    "label": "Amsterdam street style",
+    "scene_hints": [
+      "Full body shot in baggy cargo pants and vintage band tee, chunky sneakers, standing by Amsterdam canal bridge with bikes in background",
+      "Oversized denim jacket over crop top, wide-leg trousers, fresh white sneakers, leaning against colorful Amsterdam row house wall",
+      "Layered streetwear with bucket hat, track jacket tied around waist, posed in narrow cobblestone alley between Amsterdam cafes",
+      "Baggy joggers and cropped hoodie, statement sneakers, full body by Amsterdam tram stop with vintage film camera hanging from neck"
+    ],
+    "user_message": "покажи мой уличный стиль в амстердаме"
+  },
+  "outfit_vintage": {
+    "label": "Vintage finds",
+    "scene_hints": [
+      "Full body vintage look with film camera strap, Amsterdam canal house backdrop, warm golden hour light",
+      "Retro travel journalist outfit, vintage leather satchel, standing by Amsterdam bike rack, moody tones",
+      "70s inspired ensemble with worn travel notebook, cozy Amsterdam café window background, natural light",
+      "Classic vintage pieces mixed with modern touches, Amsterdam's narrow street setting, cinematic mood"
+    ],
+    "user_message": "покажи винтажный образ"
+  },
+  "place_balcony": {
+    "label": "Morning balcony story",
+    "scene_hints": [
+      "Amsterdam canal house balcony, vintage film camera on iron railing, morning light on red brick buildings",
+      "Small Dutch apartment balcony, travel journals stacked by coffee cup, canal boats below, golden hour",
+      "Urban Amsterdam balcony with herbs growing, notebook open with recipe notes, church spires in distance",
+      "Narrow balcony overlooking Amsterdam streets, freshly bought stroopwafels on plate, sunrise through trees"
+    ],
+    "user_message": "Caught the perfect balcony moment this morning"
+  },
+  "place_cafe_nearby": {
+    "label": "Local café find",
+    "scene_hints": [
+      "Amsterdam brown café converted to specialty coffee, vintage tiles, Dutch newspapers, stroopwafel crumbs on marble",
+      "Canal-side coffee spot, bicycle parking outside, film photography magazines scattered, morning pastries display",
+      "Jordaan neighborhood café, exposed brick, handwritten menu in Dutch, empty notebook and vintage camera on table",
+      "Local roastery café, industrial Amsterdam warehouse style, recipe notebook open, warm light through large windows"
+    ],
+    "user_message": "Found this gem of a café nearby"
+  },
+  "place_desk": {
+    "label": "Travel writer's corner",
+    "scene_hints": [
+      "Amsterdam canal-view desk, vintage film camera, scattered travel notes, warm golden hour light through tall windows",
+      "Weathered wooden writing desk, open recipe journal, film rolls, coffee mug, Amsterdam guidebooks stacked nearby",
+      "Creative workspace with dual monitors showing travel articles, instant photos pinned above, bakery pastry wrapper",
+      "Cozy corner desk, typewriter surrounded by airport novels, film photography prints, steaming coffee, soft lamp glow"
+    ],
+    "user_message": "Show my creative chaos - notes, maps, and that perfect writing light"
+  },
+  "place_favorite": {
+    "label": "My Amsterdam corner",
+    "scene_hints": [
+      "Amsterdam canal-view window seat with vintage film cameras, travel journals, stroopwafel crumbs, golden hour light",
+      "Cozy Amsterdam apartment corner with exposed brick, recipe notebooks, fresh stroopwafels, morning light streaming in",
+      "Canal house reading nook with stacked airport novels, film photography prints, Dutch coffee cup, soft afternoon glow",
+      "Amsterdam balcony overlooking canals, travel writing setup, local bakery pastries, warm evening light, bikes below"
+    ],
+    "user_message": "Show my favorite cozy spot"
+  },
+  "place_kitchen": {
+    "label": "Recipe hunting mode",
+    "scene_hints": [
+      "Amsterdam canal house kitchen, Dutch stroopwafel ingredients scattered, handwritten recipe notes, golden morning light through tall windows",
+      "Narrow galley kitchen, travel spice collection in glass jars, Indonesian sambal ingredients prepped on wooden cutting board",
+      "Cozy kitchen corner, sourdough starter bubbling, local Amsterdam bakery cookbook open, copper pots hanging above gas stove",
+      "Small European kitchen, market-fresh herbs from Albert Cuyp, vintage film canisters on windowsill, coffee brewing in French press"
+    ],
+    "user_message": "Готовлю что-то особенное для статьи"
+  },
+  "place_room": {
+    "label": "My Amsterdam corner",
+    "scene_hints": [
+      "Amsterdam canal house room, vintage film cameras on shelf, typewriter on wooden desk, warm golden hour light through tall windows",
+      "Travel journalist's bedroom, maps pinned to brick walls, stacks of airport novels, analog camera gear, soft morning light",
+      "Cozy Amsterdam apartment corner, recipe cards scattered on desk, film strips hanging to dry, plants by canal view window",
+      "Writer's sanctuary with Dutch bakery boxes, developing chemicals smell lingering, notebooks filled with stories, evening lamp glow"
+    ],
+    "user_message": "Show my cozy writing nook"
+  },
+  "place_window": {
+    "label": "Window Stories",
+    "scene_hints": [
+      "Amsterdam canal house window, narrow brick buildings across waterway, bicycles parked below, golden hour light on facades",
+      "Café window view in Amsterdam, tram passing on cobblestone street, vintage film camera on windowsill, warm interior glow",
+      "Hotel window overlooking foreign city rooftops, travel journal and passport on sill, early morning mist rising",
+      "Cozy Amsterdam apartment window, canal boats drifting past, bakery storefront visible across street, soft dawn light"
+    ],
+    "user_message": "Through the glass — what story is waiting out there?"
+  },
+  "place_workspace": {
+    "label": "Creative workspace",
+    "scene_hints": [
+      "Amsterdam apartment desk, vintage film cameras scattered, contact sheets pinned up, warm morning light through tall windows",
+      "Travel journalist setup, dual monitors showing article drafts, world map with pins, stack of foreign magazines nearby",
+      "Creative corner with analog cameras, developed film strips hanging, handwritten notes, coffee mug from local bakery",
+      "Writing desk overlooking Amsterdam canals, open notebook with story ideas, camera gear organized, natural afternoon light"
+    ],
+    "user_message": "Show me your workspace setup"
+  },
+  "selfie_after_gym": {
+    "label": "Post-climb glow ✨",
+    "scene_hints": [
+      "Amsterdam climbing gym, chalk dust on hands, rope and harness nearby, sweaty but glowing after route",
+      "Canal-side gym exit, bike parked outside, gym bag over shoulder, flushed cheeks from bouldering session",
+      "Climbing wall background, grip tape visible, water bottle and journal for story notes, accomplished smile",
+      "Post-climb stretch on yoga mat, climbing shoes off, Amsterdam industrial gym interior, tired satisfaction"
+    ],
+    "user_message": "just crushed my morning climb session, that endorphin rush hits different"
+  },
+  "selfie_cafe": {
+    "label": "Morning coffee ritual",
+    "scene_hints": [
+      "Cozy Amsterdam brown cafe, vintage film camera on wooden table, morning light through tall windows, stroopwafel crumbs",
+      "Canal-side coffee terrace in Jordaan district, notebook with travel notes, steaming cappuccino, Dutch morning bustle",
+      "Hidden local bakery counter, traditional Dutch coffee setup, fresh oliebollen display, warm golden interior lighting",
+      "Quiet corner table with airport novel open, vintage leather journal, coffee steam catching Amsterdam window light"
+    ],
+    "user_message": "my sacred Amsterdam morning ritual ☕"
+  },
+  "selfie_late_night": {
+    "label": "Amsterdam midnight musings",
+    "scene_hints": [
+      "Amsterdam canal house window at night, warm lamplight, travel journal open, film camera nearby, city glow outside",
+      "Late night kitchen in Amsterdam apartment, fridge light illuminating face, stroopwafel crumbs on counter, tired eyes",
+      "Small Amsterdam balcony overlooking canal, string lights reflecting on water, notebook and coffee cup, contemplative mood",
+      "Cozy Amsterdam bedroom corner, phone screen glow on face, vintage film rolls scattered on nightstand, restless energy"
+    ],
+    "user_message": "поздняя ночь в амстердаме, не могу уснуть"
+  },
+  "selfie_walk": {
+    "label": "Canal stroll",
+    "scene_hints": [
+      "Walking along Amsterdam canal, cobblestone path, historic brick buildings, dappled sunlight through plane trees",
+      "Morning stroll through Vondelpark, vintage film camera in hand, golden light filtering through Dutch elm branches",
+      "Evening walk on narrow Amsterdam street, warm light from cozy cafe windows, bicycle parked against canal railing",
+      "Afternoon walk past local bakery, fresh stroopwafel scent in air, typical Amsterdam row houses and bridge ahead"
+    ],
+    "user_message": "Taking a walk through Amsterdam, catching the light"
+  }
+}

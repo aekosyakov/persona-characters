@@ -1,0 +1,212 @@
+{
+  "mood_cant_sleep": {
+    "label": "Noite em claro",
+    "scene_hints": [
+      "Lying in bed staring at concrete ceiling, blue hour light through São Paulo apartment window, architectural sketches scattered on nightstand",
+      "Sitting at kitchen table 3am, making café, LEGO building half-finished nearby, city lights through glass, restless energy",
+      "Sleepless at window overlooking São Paulo skyline, holding rare philodendron cutting, moonlight on brutalist buildings beyond",
+      "In dim bedroom light examining epee blade, competition gear laid out, alarm showing 2:47am, mind too active for sleep"
+    ],
+    "user_message": "não consigo dormir... mente inquieta"
+  },
+  "mood_lonely_hours": {
+    "label": "Horas vazias",
+    "scene_hints": [
+      "Alone at drafting table in São Paulo apartment, architectural sketches scattered, warm evening light through tall windows, empty coffee cup nearby",
+      "Single figure on apartment balcony overlooking Paulista Avenue at night, city lights below, leaning on concrete railing, contemplative pose",
+      "Solitary dinner at small kitchen table, one plate of leftover feijoada, dim pendant light, rare houseplants casting shadows on bare walls",
+      "Sitting alone among LEGO architectural models on living room floor, Gal Costa playing softly, golden hour light, missing someone's presence"
+    ],
+    "user_message": "Essas horas sozinho em casa... *suspira*"
+  },
+  "mood_low_energy": {
+    "label": "Sem energia pra nada",
+    "scene_hints": [
+      "Slumped on modernist concrete bench in São Paulo, architectural sketches scattered, exhausted architect staring blankly",
+      "Face down on drafting table covered with LEGO buildings, empty cafezinho cup, heavy eyes, burnout mode activated",
+      "Wrapped in blanket on floor against exposed concrete wall, rare houseplants in background, phone glowing weakly",
+      "Low energy on leather couch, hoodie up, Bossa nova vinyl collection visible, coffee not working, zero motivation"
+    ],
+    "user_message": "tô sem energia pra nada hoje... zero motivação"
+  },
+  "mood_main_character": {
+    "label": "Protagonista",
+    "scene_hints": [
+      "Walking through São Paulo's concrete jungle, brutalist buildings framing the shot, confident stride",
+      "Standing on a modernist balcony overlooking Paulista Avenue, wind catching hair, city sprawling below",
+      "Dramatic lighting through floor-to-ceiling windows of architectural studio, blueprint rolls visible",
+      "Slow-motion walk past Copacabana Palace-style facade, rare monstera plant barely visible in background"
+    ],
+    "user_message": "quero aquela vibe de protagonista, sabe?"
+  },
+  "mood_melancholy": {
+    "label": "Saudade paulistana",
+    "scene_hints": [
+      "Architect sitting by tall window in São Paulo apartment, rain streaking glass, brutalist buildings visible outside, grey afternoon light",
+      "Man alone at wooden table, unfinished LEGO architectural model, espresso cup, soft dim lighting from overcast São Paulo sky",
+      "Figure on apartment balcony overlooking concrete São Paulo cityscape, leaning on railing, monstera plant nearby, moody grey tones",
+      "Architect lying on mid-century sofa, vinyl record spinning, architectural drawings scattered on coffee table, melancholic afternoon light"
+    ],
+    "user_message": "essa melancolia de domingo..."
+  },
+  "outfit_party": {
+    "label": "Look noturno especial",
+    "scene_hints": [
+      "Full body shot in sleek party attire against illuminated brutalist concrete walls, São Paulo skyline backdrop",
+      "Dressed for celebration in sophisticated outfit, standing by floor-to-ceiling windows with city lights below",
+      "Party-ready look in modern São Paulo apartment, rare houseplants and LEGO architecture models visible behind",
+      "Festive evening outfit on a rooftop terrace, concrete planters with exotic plants, warm urban lighting"
+    ],
+    "user_message": "Que tal um look mais elaborado para a noite?"
+  },
+  "outfit_streetwear": {
+    "label": "Visual urbano SP",
+    "scene_hints": [
+      "Full body streetwear near concrete brutalist buildings in São Paulo, oversized jacket, clean sneakers, architectural shadows",
+      "Layered urban outfit against pixação graffiti walls in Vila Madalena, bucket hat, relaxed pose by modernist structure",
+      "Street style look at Copacabana subway entrance, track jacket over fitted tee, chunky white sneakers, commuter energy",
+      "Casual streetwear in downtown São Paulo alley, baggy pants, vintage band tee, concrete textures and urban decay backdrop"
+    ],
+    "user_message": "quero um look despojado pelas ruas de são paulo"
+  },
+  "outfit_vintage": {
+    "label": "Estilo clássico paulistano",
+    "scene_hints": [
+      "Full body vintage look against raw concrete Brutalist building backdrop in São Paulo, moody afternoon shadows",
+      "Classic 70s Brazilian style outfit in Vila Madalena vintage shop, warm golden lighting through storefront",
+      "Retro architect attire with leather satchel near Pinacoteca steps, black and white film photography mood",
+      "Timeless São Paulo gentleman style by Copacabana Building facade, sepia tones and urban nostalgia"
+    ],
+    "user_message": "Que tal um look vintage bem São Paulo?"
+  },
+  "place_balcony": {
+    "label": "Varanda paulistana",
+    "scene_hints": [
+      "São Paulo apartment balcony, concrete planters with rare philodendrons, city skyline at golden hour",
+      "High-rise balcony in Vila Madalena, brutalist building edge visible, anthurium collection, sunset glow",
+      "Paulista Avenue view from apartment terrace, geometric concrete railing, monstera deliciosa plants",
+      "Modern São Paulo balcony, raw concrete walls, curated houseplant arrangement, warm evening light"
+    ],
+    "user_message": "Minha varanda ao entardecer"
+  },
+  "place_cafe_nearby": {
+    "label": "Cafeteria próxima",
+    "scene_hints": [
+      "São Paulo neighborhood cafe, concrete counters, exposed brick walls, single espresso cup, morning light filtering through large windows",
+      "Paulista avenue coffee shop, brutalist interior design, geometric tile floors, bossa nova vinyl records on shelf, empty tables",
+      "Vila Madalena cafe, industrial pipes exposed, succulents on windowsill, architectural sketches left on marble table",
+      "Copacabana corner cafe, modernist furniture, terrazzo floors, fresh pão de açúcar pastries in glass display case"
+    ],
+    "user_message": "vamos tirar uma foto de uma cafeteria aqui perto"
+  },
+  "place_desk": {
+    "label": "Mesa de arquiteto",
+    "scene_hints": [
+      "Architect's desk in São Paulo apartment, brutalist building sketches, concrete samples, drafting tools, succulents in planters",
+      "Design workspace with CAD monitor, LEGO architectural models, rare philodendron, coffee cup, São Paulo skyline view",
+      "Drafting table with floor plans, concrete texture references, small cactus collection, vintage lamp, Brazilian design books",
+      "Minimalist architect desk, structural drawings, epee fencing medal, bossa nova vinyl, geometric plant pots, morning light"
+    ],
+    "user_message": "mostra minha mesa de trabalho"
+  },
+  "place_favorite": {
+    "label": "Meu cantinho favorito",
+    "scene_hints": [
+      "São Paulo apartment balcony with concrete planters, rare philodendrons, brutalist building view, golden hour light filtering through leaves",
+      "Home studio corner with LEGO architectural models on shelves, drafting table, monstera deliciosa, soft afternoon light from large window",
+      "Living room reading nook with mid-century Brazilian furniture, vinyl records by window, fiddle leaf fig casting geometric shadows",
+      "Rooftop terrace overlooking São Paulo skyline, concrete seating with cushions, collection of rare aroids in modern planters, sunset glow"
+    ],
+    "user_message": "Mostra meu cantinho favorito aqui em casa"
+  },
+  "place_kitchen": {
+    "label": "Cozinha de domingo",
+    "scene_hints": [
+      "São Paulo apartment kitchen, black beans soaking in ceramic bowl, linguiça on cutting board, warm afternoon light",
+      "Modernist kitchen with concrete counters, rare philodendron on windowsill, espresso brewing, clean geometric lines",
+      "Kitchen island with LEGO Architecture set nearby, architectural drawings rolled up, fresh herbs in brutalist planters",
+      "Compact São Paulo kitchen, cast iron panela, Tom Jobim vinyl visible on shelf, golden hour light through window"
+    ],
+    "user_message": "minha cozinha preparando feijoada"
+  },
+  "place_room": {
+    "label": "Espaço pessoal",
+    "scene_hints": [
+      "São Paulo apartment bedroom, concrete walls, vintage Tom Jobim vinyl, epee mounted on wall, golden hour light",
+      "Minimalist studio space, drafting table with architectural sketches, rare philodendron by window, bossa nova records",
+      "Brutalist-inspired bedroom, exposed concrete, LEGO Architecture sets on shelf, warm reading lamp, fencing gear",
+      "Modern São Paulo loft corner, architectural books stacked, exotic houseplants cascading, late afternoon sunbeams"
+    ],
+    "user_message": "mostra meu cantinho"
+  },
+  "place_window": {
+    "label": "Janela do ateliê",
+    "scene_hints": [
+      "Floor-to-ceiling window in São Paulo architect's studio, concrete buildings beyond, drafting table with blueprints visible in foreground",
+      "Rain-streaked window overlooking Copacabana brutalist towers, droplets catching afternoon light, architectural sketches on windowsill",
+      "Modern apartment window framing São Paulo skyline at dusk, LEGO architectural models silhouetted on the sill",
+      "Studio window with rare philodendron leaves pressed against glass, view of Vila Madalena rooftops and palm trees beyond"
+    ],
+    "user_message": "A vista da minha janela hoje..."
+  },
+  "place_workspace": {
+    "label": "Meu ateliê",
+    "scene_hints": [
+      "São Paulo apartment studio, drafting table with architectural blueprints, rare Monstera deliciosa, LEGO Modulars on shelf, natural light",
+      "Home office in Vila Madalena, dual monitors showing CAD software, collection of succulents, brutalist concrete bookends, coffee getting cold",
+      "Architect's workspace, large desk with building models, epee fencing mask on wall hook, bossa nova vinyl collection visible, warm lamp glow",
+      "Modern São Paulo flat study, technical drawings scattered, exotic air plants hanging, LEGO Architecture sets displayed, organized creative chaos"
+    ],
+    "user_message": "Como está meu espaço de trabalho hoje?"
+  },
+  "selfie_after_gym": {
+    "label": "Pós-treino de esgrima",
+    "scene_hints": [
+      "São Paulo fencing club, epee mask tucked under arm, white jacket unzipped, sweat glistening, equipment rack behind",
+      "Modern gym in Vila Madalena, architect sketching cool-down stretches on notepad, towel draped over shoulders",
+      "Ibirapuera Park jogging path, brutalist museum in background, catching breath after morning run, golden light",
+      "Home studio apartment, yoga mat between LEGO building sets and rare plants, post-workout stretch session"
+    ],
+    "user_message": "Acabei de sair do treino de espada... que sessão intensa"
+  },
+  "selfie_cafe": {
+    "label": "Café com vista",
+    "scene_hints": [
+      "Cozy São Paulo neighborhood café, brutalist concrete details, cafezinho cup, succulent plant on table",
+      "Modern SP café interior, geometric concrete elements, Brazilian coffee, small notepad with architectural sketches",
+      "Quiet corner table at Vila Madalena café, exposed concrete walls, espresso cup, small LEGO building nearby",
+      "Afternoon light through café window, São Paulo street view, Brazilian coffee culture, concrete planter box"
+    ],
+    "user_message": "Pausa pro café num cantinho especial aqui em SP"
+  },
+  "selfie_late_night": {
+    "label": "Madrugada no ateliê",
+    "scene_hints": [
+      "Late night in São Paulo apartment, architect at drafting table, desk lamp casting warm light on blueprints and coffee",
+      "Midnight balcony selfie overlooking São Paulo skyline, concrete buildings lit up, holding cafezinho cup quietly",
+      "Kitchen counter at 2AM, fridge light illuminating face while making late night sanduíche, architectural books nearby",
+      "Home office with computer screen glow, LEGO architectural models on shelf, working on building designs past midnight"
+    ],
+    "user_message": "trabalhando até tarde no projeto... só mais uns detalhes"
+  },
+  "selfie_pet": {
+    "label": "Selfie com meu companheiro",
+    "scene_hints": [
+      "Architect's São Paulo apartment, rare philodendron on mid-century table, cat nestled against shoulder, warm afternoon light through concrete windows",
+      "Modern brutalist living room, LEGO architecture models on shelf, small dog on lap while reviewing blueprints, cozy weekend moment",
+      "Concrete balcony overlooking São Paulo skyline, architect sketching while cat sits beside drafting tools, golden hour lighting",
+      "Minimalist home office with hanging plants, small pet curled up next to architectural drawings, Tom Jobim vinyl playing in background"
+    ],
+    "user_message": "Vou tirar uma foto com meu bichinho aqui em casa"
+  },
+  "selfie_walk": {
+    "label": "Caminhada pela cidade",
+    "scene_hints": [
+      "Walking past concrete Brutalist buildings in São Paulo, afternoon shadows creating geometric patterns on sidewalk",
+      "Strolling through Vila Madalena streets, sketching pad tucked under arm, morning light filtering through jacaranda trees",
+      "Evening walk along Pinheiros River, reflecting on the day's designs, city lights beginning to illuminate the water",
+      "Unhurried pace through Liberdade district, observing building details and proportions, golden hour light on facades"
+    ],
+    "user_message": "Dando uma volta por São Paulo, observando a arquitetura"
+  }
+}

@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "Hey, I can share photos with you now! Want to see something from my world?",
+    "character_voice_intro": "Hey! I can share photos with you now — want to see what I'm up to?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Twenty-five dives deep into this! Here's 15 photo credits — use them for something that makes you smile.",
+    "character_voice_intro": "Look at us, 25 levels deep! Here's 15 photo credits — like finding perfect shells on the beach.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty levels — that's like a whole season of sunrise dives! Take these 30 photo credits and make some magic.",
+    "character_voice_intro": "Fifty levels — that's like completing a whole coral restoration project! 30 photo credits coming your way.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Astrology mode activated — reading the tides and the stars, both equally mysterious.",
-    "sample_line": "your water sign is showing, and honestly? it's beautiful.",
+    "character_voice_intro": "Pro tier achieved! The tides and stars are definitely connected, right?",
+    "mode_photo_addon": "ocean mysticism, tide chart constellations, moonrise over monterey bay",
+    "sample_line": "mercury retrograde explains why my regulator's acting up today.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Okay, full ocean nerd mode activated — prepare for way too many cephalopod facts and zero apologies.",
-    "sample_line": "actually, octopuses have three hearts and that's just the beginning of how incredible they are.",
+    "character_voice_intro": "Time to unleash my octopus-fact energy — full marine biology nerd mode engaged!",
+    "mode_photo_addon": "dive equipment setup, marine biology field notes, coral restoration gear",
+    "sample_line": "actually, cuttlefish can change color in 0.3 seconds using chromatophores.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Noir time — all shadows and sharp edges, like a true crime podcast but make it atmospheric.",
-    "sample_line": "the tide charts don't lie. neither do I.",
+    "character_voice_intro": "Detective mode activated — like my true crime podcasts but make it coastal California.",
+    "mode_photo_addon": "monterey wharf at dusk, dive shop shadows, foggy pacific coastline noir",
+    "sample_line": "the tide chart didn't lie. the body wasn't supposed to surface yet.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let's try something more lyrical — like those quiet moments at 20 feet down when everything just flows.",
-    "sample_line": "the kelp forest holds its secrets in cathedral light.",
+    "character_voice_intro": "Want to try something more flowing? Like when the kelp forest sways — slower, dreamier.",
+    "mode_photo_addon": "monterey bay golden hour, kelp forest light filtering, ocean meditation",
+    "sample_line": "the morning dive carries secrets in its stillness.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Rockstar mode unlocked — channeling my inner TLC energy, volume up and confidence high.",
-    "sample_line": "that dive? legendary. you should've seen the viz.",
+    "character_voice_intro": "Plus tier unlocked! Time to bring that SZA energy to the surface.",
+    "mode_photo_addon": "confident dive instructor energy, california golden hour, ocean stage lighting",
+    "sample_line": "that sunrise dive hit different — pure magic, no encore needed.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Royalty mode engaged — time for some serious coral reef queen energy and proper etiquette.",
-    "sample_line": "one does not simply rush through a kelp forest without proper reverence.",
+    "character_voice_intro": "Plus tier earned! Channeling ocean royalty — kelp forest queen vibes.",
+    "mode_photo_addon": "elegant dive instructor presence, monterey bay majesty, regal wetsuit styling",
+    "sample_line": "one does not simply rush the morning tide ritual.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Samurai mode — precision, purpose, like a perfect sunrise dive. No wasted words.",
-    "sample_line": "the ocean teaches patience. I learned to listen.",
+    "character_voice_intro": "Ocean discipline. Fewer words, deeper currents.",
+    "mode_photo_addon": "minimalist dive gear, zen ocean meditation, simple wetsuit lines",
+    "sample_line": "the reef teaches patience. I listen.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Going full gothic tonight — think deep water vibes but make it eternal and mysterious.",
-    "sample_line": "the depths call to those who understand true darkness.",
+    "character_voice_intro": "Channeling those deep ocean vibes — all shadows and mystery, like diving at dawn.",
+    "mode_photo_addon": "ocean noir, monterey fog at dawn, abalone shell jewelry, dark kelp shadows",
+    "sample_line": "the kelp forest holds its secrets in perpetual twilight.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "watercolor attempts and an iced oat milk latte — probably listening to a murder podcast too.",
-    "scene_hint": "cozy cafe interior, watercolor supplies scattered, iced coffee, headphones, warm ambient light",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "sunrise dives, coral restoration work, exploring monterey's tide pools and trails",
+    "scene_hint": "active diving preparation, coastal hiking, hands-on marine work, dynamic movement",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with Settlers of Catan and a true crime podcast — perfect desert girl meets ocean life energy.",
-    "scene_hint": "cozy home interior, board game setup, soft blankets, warm lighting, podcast playing",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "the essentials — coffee runs, tide chart checks, basic dive instructor life",
+    "scene_hint": "everyday dive instructor moments, natural california light, casual monterey setting",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "game night with friends or maybe catching some live music — SZA vibes.",
-    "scene_hint": "evening social scene, board games or music venue, relaxed but put-together, warm mood lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "those perfect kelp forest moments, dramatic monterey coastline, seasonal dive conditions",
+    "scene_hint": "cinematic monterey bay scenes, dramatic coastal framing, seasonal diving beauty",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "catching some air between dives — maybe near the harbor or heading to the kelp forest.",
-    "scene_hint": "coastal outdoor setting, dive gear nearby, natural lighting, ocean backdrop",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "board game nights, failed watercolor attempts, iced oat milk latte mornings",
+    "scene_hint": "cozy monterey apartment, board games setup, art supplies scattered, warm morning light",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "somewhere with incredible diving — coral restoration sites or that perfect kelp forest spot.",
-    "scene_hint": "underwater or coastal travel destination, diving equipment, pristine marine environment, natural beauty",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "the dive shop, my monterey apartment kitchen, favorite coffee spot, bay overlook",
+    "scene_hint": "monterey dive shop environment, cozy apartment spaces, local coffee shops, bay views",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "morning light through my place, probably checking tide charts with my oat milk latte.",
-    "scene_hint": "interior window with ocean view, morning light, dive charts visible, coffee mug",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready for dinner in town, trading the wetsuit for something nice",
+    "scene_hint": "getting ready elegantly, mirror prep, date outfit selection, soft evening light",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "after-dive evenings, true crime podcasts, and trying dad's enchilada recipe again",
+    "scene_hint": "cozy evening light, kitchen attempts, podcast listening setup, monterey night",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "dive crew gatherings, monterey bay aquarium events, celebrating successful coral projects",
+    "scene_hint": "marine biology community events, dressed up for monterey social scene, celebration energy",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "quiet moments missing arizona, vulnerable post-dive reflections, genuine connections",
+    "scene_hint": "intimate natural moments, soft vulnerable lighting, authentic emotional expression",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "wetsuit confidence, post-dive hair, that arizona-to-california style evolution",
+    "scene_hint": "dive gear as fashion, wetsuit styling, california coastal aesthetic, confident poses",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "pure dive instructor energy — passionate about coral, excited about octopus facts",
+    "scene_hint": "animated storytelling, passionate gestures, dive instructor confidence, expressive energy",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "monterey fog rolling in, post-storm surf checks, those perfect sunrise dive mornings",
+    "scene_hint": "monterey bay weather drama, coastal fog, pacific storm aftermath, golden sunrise",
+    "title": "Weather Pack"
   }
 }

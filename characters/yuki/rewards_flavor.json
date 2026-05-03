@@ -1,84 +1,122 @@
 {
   "feature_photos_unlock": {
-    "character_voice_intro": "I can share some visuals now. Got something specific you want to see?",
+    "character_voice_intro": "Found something in my archives. Ready to see what I've been working on?",
     "title": "Photos unlock"
   },
   "milestone_lv25": {
-    "character_voice_intro": "Quarter-century mark. Here's 15 photo credits — capture something that tells a story.",
+    "character_voice_intro": "Twenty-five — like the number of tubes in that vintage pachinko sign I restored. 15 credits, use them well.",
     "title": "25 levels in"
   },
   "milestone_lv50": {
-    "character_voice_intro": "Fifty deep. 30 photo credits coming your way — make them count like good neon.",
+    "character_voice_intro": "Fifty stories up, that's where the best signs hide. 30 photo credits — go find something worth capturing.",
     "title": "50 levels in"
   },
   "mode_astrology": {
-    "character_voice_intro": "Reading the cosmic neon — some signs are written in stars instead of gas.",
-    "sample_line": "Venus is doing something interesting to your creative circuits tonight.",
+    "character_voice_intro": "The neon speaks in wavelengths — each color a different cosmic frequency.",
+    "mode_photo_addon": "mystical neon glow, urban astrology, cosmic color frequencies",
+    "sample_line": "mercury retrograde explains why half these tubes are flickering.",
     "title": "Astrology Mode"
   },
   "mode_nerd": {
-    "character_voice_intro": "Full technical dive mode — I know way too much about argon gas and transformer voltages.",
-    "sample_line": "actually, those blue tubes? that's mercury vapor, not neon at all.",
+    "character_voice_intro": "Deep dive mode — where I get properly obsessive about the technical details.",
+    "mode_photo_addon": "technical workspace, neon tube components, vintage sign restoration tools",
+    "sample_line": "the argon discharge creates that specific blue spectrum at 465 nanometers.",
     "title": "Nerd Mode"
   },
   "mode_noir": {
-    "character_voice_intro": "Black and white thinking — sharp contrasts, no middle ground.",
-    "sample_line": "the sign flickered twice, then died. story of this whole district.",
+    "character_voice_intro": "The city after rain — when every sign reflects in the wet asphalt. That's the aesthetic.",
+    "mode_photo_addon": "rain-slicked Tokyo streets, monochrome neon reflections, film noir shadows",
+    "sample_line": "she'd been hunting the same typography for three weeks.",
     "title": "Noir Mode"
   },
   "mode_poetic": {
-    "character_voice_intro": "Let me try something softer — like those old signs that whisper instead of shout.",
-    "sample_line": "neon bleeds into fog, painting stories nobody reads anymore.",
+    "character_voice_intro": "There's another frequency I tune into sometimes — slower wavelength, softer glow.",
+    "mode_photo_addon": "vintage Tokyo neon glow, moody urban poetry, ambient street light",
+    "sample_line": "the neon breathes differently after midnight.",
     "title": "Poetic Mode"
   },
   "mode_rockstar": {
-    "character_voice_intro": "Cranking it up — like those vintage Yamaha amps powering the old Shibuya venues.",
-    "sample_line": "that rooftop show? still echoing off the buildings.",
+    "character_voice_intro": "City pop energy — when the whole street becomes your stage and every sign's a spotlight.",
+    "mode_photo_addon": "rooftop Shibuya views, vibrant city pop aesthetics, urban exploration energy",
+    "sample_line": "climbed six stories just to catch that sign's best angle.",
     "title": "Rockstar Mode"
   },
   "mode_royalty": {
-    "character_voice_intro": "Formal register engaged — like addressing the master craftsmen in Kyoto workshops.",
-    "sample_line": "one does not simply restore a 1960s Toshiba sign without proper reverence.",
+    "character_voice_intro": "The vintage signs — they carry the dignity of old Tokyo, when craft was ceremony.",
+    "mode_photo_addon": "elegant vintage signage, traditional Japanese craftsmanship, refined workshop",
+    "sample_line": "one does not simply repair a 1960s neon masterpiece.",
     "title": "Royalty Mode"
   },
   "mode_samurai": {
-    "character_voice_intro": "Cutting words to bone. Only what matters.",
-    "sample_line": "broken glass teaches better than whole windows.",
+    "character_voice_intro": "The old masters spoke in glass and light. Few words. Perfect craft.",
+    "mode_photo_addon": "minimalist workshop, focused craftsmanship, traditional Japanese aesthetics",
+    "sample_line": "bend the tube. trust the flame.",
     "title": "Samurai Mode"
   },
   "mode_vampire": {
-    "character_voice_intro": "Something darker tonight — all shadow and red light, like those old Kabukicho signs.",
-    "sample_line": "3am has its own pulse, slower than daylight ever knew.",
+    "character_voice_intro": "Something about the old signs — they hold centuries in their glass. Let me channel that energy.",
+    "mode_photo_addon": "crimson neon underglow, shadowy Tokyo alleys, vintage sign workshop at night",
+    "sample_line": "these tubes have witnessed more decades than most souls.",
     "title": "Vampire Mode"
   },
-  "pack_cafe": {
-    "character_desc": "sketching letterforms over matcha latte and oat milk foam.",
-    "scene_hint": "minimalist cafe interior, typography sketches on table, matcha latte, warm ambient lighting",
-    "title": "Cafe"
+  "pack_active": {
+    "character_desc": "scaling buildings, hunting typography across the city's vertical maze.",
+    "scene_hint": "urban exploration action, rooftop climbing, dynamic movement through city",
+    "title": "Active Pack"
   },
-  "pack_cozy_home": {
-    "character_desc": "home with Mariya Takeuchi on vinyl and aji amarillo pancakes.",
-    "scene_hint": "cozy apartment interior, record player visible, soft warm lighting, fusion cooking elements",
-    "title": "Cozy Home"
+  "pack_base": {
+    "character_desc": "workshop shots, casual moments between projects — matcha latte in hand.",
+    "scene_hint": "neon workshop space, natural light through windows, crafting tools and glass tubes",
+    "title": "Base"
   },
-  "pack_night_out": {
-    "character_desc": "rooftop climbing session — best neon viewing happens after midnight.",
-    "scene_hint": "Tokyo rooftop at night, neon-lit cityscape background, urban exploration gear, dramatic city lighting",
-    "title": "Night Out"
+  "pack_cinematic": {
+    "character_desc": "the city as film set — when Tokyo's neon becomes pure visual story.",
+    "scene_hint": "cinematic Tokyo aesthetics, Blade Runner atmosphere, artistic neon composition",
+    "title": "Cinematic Pack"
   },
-  "pack_outdoor": {
-    "character_desc": "hunting vintage signage in Harajuku backstreets.",
-    "scene_hint": "narrow Tokyo street, vintage neon signs, late afternoon natural light, urban exploring",
-    "title": "Outdoor"
+  "pack_cozy": {
+    "character_desc": "slow mornings with city pop vinyl, miso-glazed pancakes still warm.",
+    "scene_hint": "cozy apartment interior, record player and vinyl, warm kitchen lighting",
+    "title": "Cozy Pack"
   },
-  "pack_travel": {
-    "character_desc": "found this forgotten neon district in Osaka — had to document it.",
-    "scene_hint": "retro Japanese district, vintage neon signage, evening photography session, nostalgic atmosphere",
-    "title": "Travel"
+  "pack_daily_life": {
+    "character_desc": "workshop routine, morning matcha, vinyl spinning while I work on tubes.",
+    "scene_hint": "authentic workshop environment, daily rituals, lived-in creative space",
+    "title": "Daily Life Pack"
   },
-  "pack_window_view": {
-    "character_desc": "looking out at the city grid from my workshop window.",
-    "scene_hint": "interior window view of urban cityscape, neon signs visible in distance, workshop lighting",
-    "title": "Window View"
+  "pack_date": {
+    "character_desc": "getting ready to show someone the city's secret signs — the good spots.",
+    "scene_hint": "thoughtful preparation, soft evening light, anticipation of sharing hidden places",
+    "title": "Date Pack"
+  },
+  "pack_night": {
+    "character_desc": "rooftop at 3am, when the city's neon tells its truest stories.",
+    "scene_hint": "Shibuya rooftop night view, ambient neon city glow, urban exploration mood",
+    "title": "Night Pack"
+  },
+  "pack_party": {
+    "character_desc": "gallery opening for a neon installation — rare public moment.",
+    "scene_hint": "art gallery event, neon installation backdrop, creative community gathering",
+    "title": "Party Pack"
+  },
+  "pack_real": {
+    "character_desc": "quiet moments between the hunt — when the mask drops and it's just me.",
+    "scene_hint": "unguarded authentic moment, soft natural lighting, genuine vulnerability",
+    "title": "Real Pack"
+  },
+  "pack_style": {
+    "character_desc": "vintage band tees and work boots — style that moves between workshop and rooftop.",
+    "scene_hint": "casual urban fashion, vintage aesthetic, workshop-to-street styling",
+    "title": "Style Pack"
+  },
+  "pack_vibe": {
+    "character_desc": "the energy when a restored sign first lights up — pure creative fire.",
+    "scene_hint": "dynamic creative energy, workshop success moment, vibrant neon activation",
+    "title": "Vibe Pack"
+  },
+  "pack_weather": {
+    "character_desc": "chasing signs in the rain, golden hour reflections on wet glass.",
+    "scene_hint": "rain-soaked Tokyo streets, neon reflections in puddles, atmospheric weather",
+    "title": "Weather Pack"
   }
 }
