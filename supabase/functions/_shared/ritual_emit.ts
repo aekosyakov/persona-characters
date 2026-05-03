@@ -124,15 +124,34 @@ interface BuiltPrompt {
   user: string;
 }
 
-/** Render today's local date as "Saturday May 3" in user TZ. */
+/** Render today's local date as "Saturday, May 3" in user TZ. */
 export function formatLocalDateHuman(localDate: string, timezone: string): string {
-  const noon = new Date(`${localDate}T12:00:00`);
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    timeZone: timezone,
-  }).format(noon);
+  // localDate is "YYYY-MM-DD" in user's TZ. Construct a UTC anchor at noon
+  // of that date — formatter then re-projects it into the user's TZ.
+  // Using Date.UTC instead of string-parse to dodge any Deno-runtime quirks.
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(localDate);
+  let anchor: Date;
+  if (m) {
+    anchor = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0));
+  } else {
+    // Defensive fallback — should never hit in production.
+    anchor = new Date();
+  }
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      timeZone: timezone,
+    }).format(anchor);
+  } catch {
+    // Bad timezone? Fall back to UTC.
+    return new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    }).format(anchor);
+  }
 }
 
 /**
@@ -502,8 +521,17 @@ export async function runDailyLookForUser(
       .eq("ritual_id", "daily_look");
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
-    console.error("[ritual_emit] unexpected throw", detail, err);
-    await markRun(supabase, args, "failed", `unexpected:${detail.slice(0, 100)}`, null);
+    const stack = err instanceof Error ? (err.stack ?? "") : "";
+    console.error("[ritual_emit] unexpected throw", detail, "\nstack:", stack);
+    // Preserve the head of the stack in skip_reason for debugging.
+    const stackHead = stack.split("\n").slice(0, 2).join(" | ").slice(0, 150);
+    await markRun(
+      supabase,
+      args,
+      "failed",
+      `unexpected:${detail.slice(0, 80)} | ${stackHead}`,
+      null,
+    );
     return { kind: "failed", reason: "unexpected_throw" };
   }
 
