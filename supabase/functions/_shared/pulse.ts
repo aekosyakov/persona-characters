@@ -290,3 +290,37 @@ export async function fetchWeekSummary(
     levels_gained: levelsResult.count ?? 0,
   };
 }
+
+// ─── Orchestrator ──────────────────────────────────────────────────────
+
+interface OrchestratorArgs {
+  userId: string;
+  characterId: string;
+}
+
+/**
+ * The single public entry point. Returns the spec § 5 response shape.
+ * Resolves user context, then runs feed and week-summary in parallel.
+ */
+export async function getPulseData(
+  supabase: SupabaseClient,
+  args: OrchestratorArgs,
+): Promise<PulseResponse> {
+  const { userId, characterId } = args;
+
+  // Step 1: user context (sequential — feed/week need level+tier).
+  const ctx = await lookupUserContext(supabase, userId, characterId);
+
+  // Step 2: feed + week run in parallel.
+  const [feed, week] = await Promise.all([
+    fetchFeed(supabase, characterId, ctx),
+    fetchWeekSummary(supabase, userId, characterId),
+  ]);
+
+  return {
+    current_level: ctx.level,
+    current_tier: ctx.tier,
+    feed,
+    week,
+  };
+}
