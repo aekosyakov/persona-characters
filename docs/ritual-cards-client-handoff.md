@@ -1,20 +1,39 @@
-# Ritual Cards — Client Handoff
+# Ritual + Level-up Cards — Client Handoff
 
 **For:** `persona_ai` Flutter client.
-**Server status:** Sub-specs H/I/J/K shipped. 4 ritual card kinds firing in production via pg_cron.
+**Server status:** All 6 card kinds shipped and running. Real cards are landing in `messages` rows on remote NOW.
 
-## What's new
+## Server status — verified live
 
-The server now pushes 4 new card kinds into chat as `assistant` messages with empty `content` and a `metadata.kind="card"` envelope. Each card is a one-shot, character-voiced bubble that lands at a fixed cadence in the user's timezone:
+```
+card_kind           │ total emitted │ status
+────────────────────┼───────────────┼──────────────────────────────
+daily_look          │       16      │ ✅ running (every day)
+weekly_playlist     │        2      │ ✅ running (Mondays)
+mode_unlock         │        1      │ ✅ running (on level-up)
+scene_pack_unlock   │        0      │ ✅ wired, awaits a user hitting a pack-unlock level
+friday_watchlist    │        0      │ ✅ armed, fires Friday in user TZ
+city_radar          │        0      │ ✅ armed, fires Thursday in user TZ
+```
 
-| `card_kind` | When it fires | Source |
+Counts are real production data as of 2026-05-03 21:30 UTC. If the client polls `messages WHERE metadata->>'kind' = 'card'` against the remote DB right now, the 19 already-delivered cards are visible.
+
+**There is no client work blocked on the server.** The full envelope contract has been live since sub-spec G shipped, and four new payloads have been added on top of it. Client work is purely a renderer that detects `metadata.kind == "card"` and dispatches on `card_kind`.
+
+## What this doc covers
+
+The server pushes cards into chat as `assistant` messages with empty `content` and a `metadata.kind="card"` envelope. Each card is a one-shot, character-voiced bubble. Some fire on a fixed cadence in the user's timezone (rituals); some fire on level-up triggers (sub-spec G unlocks).
+
+| `card_kind` | Trigger | Source |
 |---|---|---|
-| `daily_look` | Every day in user TZ | Daily mode photo prompt — sub-spec H |
-| `weekly_playlist` | Every Monday in user TZ | Apple Music recap + recommendations — sub-spec I |
-| `friday_watchlist` | Every Friday in user TZ | TVMaze-anchored show recommendations — sub-spec J |
-| `city_radar` | Every Thursday in user TZ | Ticketmaster nearby events — sub-spec K |
+| `scene_pack_unlock` | On level-up to a Scene Pack milestone | Sub-spec G (level-up reward card) |
+| `mode_unlock` | On level-up to a Mode milestone | Sub-spec G (level-up reward card) |
+| `daily_look` | Every day in user TZ | Sub-spec H (ritual) |
+| `weekly_playlist` | Every Monday in user TZ | Sub-spec I (ritual — Apple Music) |
+| `friday_watchlist` | Every Friday in user TZ | Sub-spec J (ritual — TVMaze) |
+| `city_radar` | Every Thursday in user TZ | Sub-spec K (ritual — Ticketmaster) |
 
-These reuse the **same `messages.metadata` envelope** that sub-spec G's `scene_pack_unlock` and `mode_unlock` cards already use. If your client already renders G's cards via `metadata.kind === "card"`, plumbing for these 4 is the same — you just need new payload types and CTA handlers.
+All 6 share the **same `messages.metadata` envelope**. Client work is one renderer that switches on `card_kind` — not 6 separate features.
 
 ---
 
@@ -47,9 +66,72 @@ If `kind` is not in the known set, render a graceful fallback (e.g., the card ti
 
 `version` is always `1` today. Treat unknown versions as a sentinel to fall back rather than crash.
 
+### Delivery channel — no new infrastructure
+
+Cards arrive via the **existing realtime subscription on `messages`** (or whatever channel your client already uses to watch the conversation with the Primary character). Server-side this is just a normal `INSERT INTO messages` — RLS, realtime, and ordering are unchanged.
+
+What this means for the client:
+- **No new SSE field.** `chat-stream` is unaffected; cards are not part of the streaming chat reply path.
+- **No new polling.** If you already get realtime updates for new assistant messages, you'll get cards.
+- **No new endpoint.** The server inserts the row; the client reads it like any other message.
+- **Ordering:** cards interleave with regular chat replies by `created_at`. They appear "from" the character at whatever moment the cron tick or level-up fires.
+
+The only client-side change is the renderer: when `metadata.kind == "card"`, render the card widget instead of the text bubble.
+
 ---
 
-## 2. `daily_look` — daily photo prompt (sub-spec H)
+## 2. `scene_pack_unlock` — Scene Pack reward (sub-spec G)
+
+**Trigger:** User levels up to a level that unlocks a new photo Scene Pack. Fires from `xp_engine.ts` after the level write commits.
+
+```jsonc
+{
+  "card_kind": "scene_pack_unlock",
+  "version": 1,
+  "payload": {
+    "level": 12,
+    "pack": { "id": "winter_evenings", "name": "Winter Evenings", "icon": "❄️" },
+    "new_chips": [
+      { "id": "fireplace_cozy", "label": "fireplace", "category": "place" },
+      { "id": "cocoa_steam",    "label": "cocoa",     "category": "mood" }
+    ],
+    "cta": { "action": "open_photo_menu", "label": "Try it" }
+  }
+}
+```
+
+Note: `pack` may be `null` if the milestone unlocks chips that aren't part of any pack — render the `new_chips` list with a neutral title like "New looks unlocked" in that case.
+
+**CTA:** `cta.action === "open_photo_menu"` → open the photo menu, ideally scrolled to the new pack/chip.
+
+---
+
+## 3. `mode_unlock` — Mode reward (sub-spec G)
+
+**Trigger:** User levels up to a level that unlocks a new Mode (communication style). Fires from `xp_engine.ts`.
+
+```jsonc
+{
+  "card_kind": "mode_unlock",
+  "version": 1,
+  "payload": {
+    "level": 18,
+    "mode": { "id": "playful", "name": "Playful", "icon": "😜" },
+    "changes": [
+      "punchier voice, more teasing",
+      "occasional emoji",
+      "shorter sentences when she's amused"
+    ],
+    "cta": { "action": "apply_mode", "label": "Try Playful", "mode_id": "playful" }
+  }
+}
+```
+
+**CTA:** `cta.action === "apply_mode"` → call your existing apply-mode flow with `cta.mode_id`.
+
+---
+
+## 4. `daily_look` — daily photo prompt (sub-spec H)
 
 **Cadence:** Once per day in the user's local TZ.
 **Always emits** when the user has unlocked chips for their level + tier (every active user).
@@ -85,7 +167,7 @@ If `kind` is not in the known set, render a graceful fallback (e.g., the card ti
 
 ---
 
-## 3. `weekly_playlist` — Monday music drop (sub-spec I)
+## 5. `weekly_playlist` — Monday music drop (sub-spec I)
 
 **Cadence:** Every Monday in user's local TZ.
 **State machine:** server emits one of two variants distinguished by `actions[0].type`.
@@ -132,7 +214,7 @@ Identical shape; only `actions[0]` changes:
 
 ---
 
-## 4. `friday_watchlist` — Friday TV picks (sub-spec J)
+## 6. `friday_watchlist` — Friday TV picks (sub-spec J)
 
 **Cadence:** Every Friday in user's local TZ.
 **State machine:** two variants distinguished by `actions[0].type`.
@@ -178,7 +260,7 @@ When connected with ≥2 shows in the user's watchlist, the LLM uses that watchl
 
 ---
 
-## 5. `city_radar` — Thursday nearby events (sub-spec K)
+## 7. `city_radar` — Thursday nearby events (sub-spec K)
 
 **Cadence:** Every Thursday in user's local TZ.
 **State machine:** three variants distinguished by `actions[0].type` and `events.length`.
@@ -249,18 +331,7 @@ The server doesn't expose the state name in the payload — `actions[0].type` te
 
 ---
 
-## 6. Sub-spec G cards (existing)
-
-The server has been emitting these since sub-spec G shipped:
-
-- `scene_pack_unlock` — fires when user levels up to a milestone that unlocks a new photo Scene Pack. Payload: `level`, `pack { id, name, icon }`, `new_chips[]`, `cta { action: "open_photo_menu", label }`.
-- `mode_unlock` — fires when user levels up to a milestone that unlocks a new Mode. Payload: `level`, `mode { id, name, icon }`, `changes[]`, `cta { action: "apply_mode", label, mode_id }`.
-
-If your client doesn't render these yet, fix that too — same envelope. Source of truth for both: `supabase/functions/_shared/level_up_cards.ts`.
-
----
-
-## 7. Action types — handler dispatch table
+## 8. Action types — handler dispatch table
 
 Every card has an `actions: [{label, type, content?}]` array. The `type` field is the discriminator for what tapping the button should do:
 
@@ -281,7 +352,7 @@ Every card has an `actions: [{label, type, content?}]` array. The `type` field i
 
 ---
 
-## 8. Cadence + delivery details
+## 9. Cadence + delivery details
 
 - **Trigger:** `pg_cron` runs `cron-rituals` every 15 minutes globally. Each tick scans up to 100 active users and dispatches all 4 rituals per user. Each ritual has its own day-of-week gate, so non-applicable rituals skip with no DB write.
 - **TZ:** Each user's local day-of-week is computed from `profiles.timezone`. A user in Tokyo gets Friday Watchlist before a user in LA — same calendar Friday, different walltimes.
@@ -291,7 +362,7 @@ Every card has an `actions: [{label, type, content?}]` array. The `type` field i
 
 ---
 
-## 9. Edge cases worth handling
+## 10. Edge cases worth handling
 
 | Case | What client sees | Suggested behavior |
 |---|---|---|
@@ -307,7 +378,7 @@ Every card has an `actions: [{label, type, content?}]` array. The `type` field i
 
 ---
 
-## 10. Source of truth (server)
+## 11. Source of truth (server)
 
 - **Type definitions:** `supabase/functions/_shared/level_up_cards.ts`
 - **Daily Look orchestrator:** `supabase/functions/_shared/ritual_emit.ts` — `runDailyLookForUser`
@@ -322,17 +393,71 @@ Pin questions on this doc, not the specs — specs assume server context and ful
 
 ---
 
-## 11. Quick verification recipes
+## 12. Quick verification recipes — force a card to fire on demand
 
-**Force a card delivery for testing:**
-The server has smoke harnesses that bypass the cadence gate via a synthetic `now`:
+The fastest way to develop the renderer is to make the server emit a card at will and watch it land in the chat. Two paths:
 
-- `scripts/smoke_friday_watchlist.ts <user_id> <character_id> [tz]`
-- `scripts/smoke_city_radar.ts <user_id> <character_id> [tz] [date_iso]`
+### A. Use a smoke harness (recommended for ritual cards)
 
-These insert real `messages` rows into the conversation, so the client can pick up the new bubble live. Cleanup is documented inside each script.
+Each ritual has a smoke script that bypasses the cadence gate via a synthetic `now`:
 
-**Inspect a recent card on remote:**
+```bash
+# From the persona-characters repo:
+deno run --allow-env --allow-net --allow-read \
+  scripts/smoke_friday_watchlist.ts <user_id> <character_id> [tz]
+
+deno run --allow-env --allow-net --allow-read \
+  scripts/smoke_city_radar.ts <user_id> <character_id> [tz] [date_iso]
+```
+
+These INSERT a real `messages` row, so any client subscribed to that conversation picks up the bubble immediately. Cleanup queries are documented inline in each script — run them after testing so you don't pollute the user's chat history with synthetic cards.
+
+Smoke scripts for `daily_look` and `weekly_playlist` aren't built yet but the same pattern applies — file an ask if you need one.
+
+### B. Direct INSERT for renderer testing (any card kind)
+
+If you just want to test the renderer with a specific payload shape and don't care about the server logic, INSERT a hand-crafted `messages` row:
+
+```sql
+-- Find the conversation id you want to inject into
+SELECT id FROM conversations
+WHERE user_id = '<your_user_id>' AND character_id = '<character_id>'
+ORDER BY last_message_at DESC LIMIT 1;
+
+-- Inject a synthetic card (substitute your conversation_id + payload)
+INSERT INTO messages (conversation_id, role, content, metadata)
+VALUES (
+  '<conversation_id>',
+  'assistant',
+  '',
+  jsonb_build_object(
+    'kind', 'card',
+    'card_kind', 'city_radar',
+    'version', 1,
+    'payload', jsonb_build_object(
+      'title', 'City Radar',
+      'text', 'тестовый карточка чтобы проверить рендер',
+      'events', jsonb_build_array(
+        jsonb_build_object(
+          'name', 'Justice (Live)',
+          'date', '2026-09-14',
+          'venue', 'Ziggo Dome',
+          'reason', 'те самые',
+          'url', 'https://www.ticketmaster.com/'
+        )
+      ),
+      'actions', jsonb_build_array(
+        jsonb_build_object('label', 'Open Ticketmaster', 'type', 'ticketmaster'),
+        jsonb_build_object('label', 'Discuss', 'type', 'chat', 'content', 'почему такой выбор?')
+      )
+    )
+  )
+);
+```
+
+The realtime subscription delivers it to the client like any other message.
+
+### Inspect already-delivered cards
 
 ```sql
 SELECT m.created_at, m.metadata->>'card_kind' AS kind, m.metadata->'payload' AS payload
@@ -341,5 +466,18 @@ JOIN conversations c ON c.id = m.conversation_id
 WHERE c.user_id = '<user_id>'
   AND m.metadata->>'kind' = 'card'
 ORDER BY m.created_at DESC
-LIMIT 5;
+LIMIT 10;
 ```
+
+19 cards have already been delivered to real users on remote — those are real renderable test data right now without firing anything new.
+
+---
+
+## 13. Suggested implementation order for the client
+
+1. **Detection layer.** In your existing message-list rendering pipeline, add a branch: if `metadata.kind == "card"`, route to a `CardRenderer` instead of the text bubble. Unknown `card_kind` → fall back gracefully (placeholder, never crash).
+2. **Action dispatcher.** Build a single `dispatchCardAction(type, content?, payload)` that maps every `type` from § 8 to a handler. The thread mentioned reusing `PulseAction` and existing dispatch helpers — that's the right shape; cards' actions are the same kind of thing as Pulse CTAs.
+3. **Render the existing G cards first.** `mode_unlock` is the only card kind with verified production deliveries beyond the rituals. If your client is already wired for level-up moments, this is one row to fetch and render. Use it to prove the dispatch pipeline before tackling the more complex ritual cards.
+4. **Then the rituals.** `daily_look` is the highest-volume — 16 already in production, perfect end-to-end test fodder. `weekly_playlist` and `friday_watchlist` are structural twins. `city_radar` has the most variants (3 states) — do it last.
+5. **Smoke each one** via § 12 recipes before considering it done. The synthetic INSERT lets you test edge cases (empty events, unknown action type, missing `url`) without waiting for a real server fire.
+6. **Empty/error states** — § 10 covers them. Don't over-engineer; the character voice in `payload.text` already handles "nothing this week" framing.
