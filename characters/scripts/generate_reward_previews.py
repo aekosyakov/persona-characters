@@ -19,15 +19,33 @@ Spec: docs/superpowers/specs/2026-05-04-pulse-reward-preview-imagery-design.md
 """
 
 import argparse
+import io
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG_PATH = ROOT / "characters" / "_shared" / "rewards_catalog.json"
 PROMPTS_PATH = ROOT / "characters" / "_shared" / "reward_preview_prompts.json"
 STYLE_PATH   = ROOT / "characters" / "_shared" / "style_directive.json"
+
+# Match the .env-loading pattern used by other scripts in characters/scripts/
+# (e.g. generate_avatars.py) so GEMINI_API_KEY[/_2/_3], SUPABASE_URL, and
+# SUPABASE_SERVICE_ROLE_KEY pick up from .env automatically.
+try:
+    from dotenv import load_dotenv  # type: ignore[import-not-found]
+    for _candidate in (ROOT / ".env", ROOT / ".env.development"):
+        if _candidate.is_file():
+            load_dotenv(_candidate)
+            break
+except ImportError:
+    pass
+
+# Local cache directory for generated JPEGs. The upload step in Task 7
+# reads from here. Listed in .gitignore.
+LOCAL_CACHE = ROOT / "characters" / "_shared" / "reward_previews_cache"
 
 # Catalog row types that should receive a generated preview. Drip is
 # synthesised client-side; milestones intentionally render text-with-icon.
@@ -52,6 +70,64 @@ def _style_suffix() -> str:
 def compose_prompt(scene_phrase: str, style_suffix: str) -> str:
     """Compose the final Gemini prompt: '{scene}. {style}.'"""
     return f"{scene_phrase.strip().rstrip('.')}. {style_suffix.strip().rstrip('.')}."
+
+
+def _gemini_keys() -> list[str]:
+    keys = [
+        os.environ[k]
+        for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")
+        if os.environ.get(k)
+    ]
+    if not keys:
+        sys.stderr.write(
+            "No GEMINI_API_KEY[/_2/_3] env var set. Add at least one to .env.\n"
+        )
+        sys.exit(2)
+    return keys
+
+
+def generate_preview(prompt: str, out_path: Path) -> None:
+    """Generate one 16:9 image via Gemini, save as JPEG q92 at out_path.
+
+    Mirrors the rotation pattern in gallery_manager.py:_generate_concept_portrait
+    and the JPEG q92 convention used across characters/scripts/."""
+    from google import genai
+    from google.genai import types as genai_types
+    from PIL import Image as PILImage
+
+    keys = _gemini_keys()
+    last_err: Exception | None = None
+    for i, key in enumerate(keys):
+        try:
+            client = genai.Client(api_key=key)
+            resp = client.models.generate_content(
+                model="gemini-3-pro-image-preview",
+                contents=[prompt],
+                config=genai_types.GenerateContentConfig(
+                    response_modalities=["IMAGE"],
+                    image_config=genai_types.ImageConfig(aspect_ratio="16:9"),
+                ),
+            )
+            for part in resp.candidates[0].content.parts:
+                if part.inline_data is None:
+                    continue
+                img = PILImage.open(io.BytesIO(part.inline_data.data)).convert("RGB")
+                # Target ~1280x720 (16:9). Resize down only — never upscale.
+                if img.width > 1280:
+                    h = round(img.height * (1280 / img.width))
+                    img = img.resize((1280, h), PILImage.LANCZOS)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                img.save(out_path, "JPEG", quality=92)
+                return
+            raise RuntimeError("Gemini returned no inline_data")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            msg = str(e)
+            if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and i < len(keys) - 1:
+                time.sleep(1)
+                continue
+            raise
+    raise last_err  # type: ignore[misc]
 
 
 def load_targets() -> list[dict]:
@@ -136,12 +212,26 @@ def main() -> int:
         print("\nDry run — no Gemini calls, no uploads, no DB updates.")
         return 0
 
-    # Generation, upload, and DB UPDATE land in Tasks 6 and 7. The skeleton
-    # exits here so this commit is bisectable.
-    sys.stderr.write(
-        "Generation not implemented in this commit — pass --dry-run to preview.\n"
-    )
-    return 1
+    LOCAL_CACHE.mkdir(parents=True, exist_ok=True)
+    failures: list[tuple[str, str]] = []
+    for t in targets:
+        out_path = LOCAL_CACHE / f"{t['flavor_key']}.jpg"
+        print(f"  generating {t['flavor_key']} → {out_path}")
+        try:
+            generate_preview(t["prompt"], out_path)
+            size_kb = out_path.stat().st_size // 1024
+            print(f"    ok ({size_kb} KB)")
+        except Exception as e:  # noqa: BLE001
+            print(f"    FAILED: {e}", file=sys.stderr)
+            failures.append((t["flavor_key"], str(e)))
+
+    if failures:
+        print(f"\n{len(failures)} failures:", file=sys.stderr)
+        for k, err in failures:
+            print(f"  {k}: {err}", file=sys.stderr)
+        return 1
+    print(f"\nGenerated {len(targets)} images into {LOCAL_CACHE}")
+    return 0
 
 
 if __name__ == "__main__":
