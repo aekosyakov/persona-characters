@@ -13,7 +13,8 @@
 //
 // Spec: docs/superpowers/specs/2026-05-03-rituals-design.md § 6
 
-import { PHOTO_MENU } from "./photo_menu.ts";
+import { findSubcategoryById, PHOTO_MENU } from "./photo_menu.ts";
+import { pickOutfit } from "./outfit_pools.ts";
 import {
   selectForPrompt, bucketForTimestamp, type MemoryForRecall,
 } from "./memory_recall.ts";
@@ -456,7 +457,7 @@ export async function runDailyLookForUser(
     ] = await Promise.all([
       supabase
         .from("characters")
-        .select("id, name, system_prompt, life_details, visual_identity")
+        .select("id, name, system_prompt, life_details, visual_identity, canon, gender")
         .eq("id", characterId)
         .maybeSingle(),
       supabase
@@ -521,27 +522,47 @@ export async function runDailyLookForUser(
       return { kind: "failed", reason: "payload_build_failed" };
     }
 
-    // 10.5. Generate photo. HARD REQUIREMENT — if gen fails, abort the
-    // card delivery (no photo = no daily_look). NO credit charge —
-    // initial daily_look photo is free per the v1 spec.
+    // 10.5. Generate photo using the SAME prompt structure as a user-
+    // tapped photo menu chip (chat_core.ts:1660-1700). HARD REQUIREMENT
+    // — if gen fails, abort the card delivery (no photo = no daily_look).
+    // NO credit charge — initial daily_look photo is free per v1 spec.
+    //
+    // Description = sceneHint (random pick from subcategory pool)
+    //               + ", <character.city>"  (if canon.current_city set)
+    //               + ", <outfit>"          (for non-place categories)
+    //
+    // Style/mode atmosphere is deferred to V1.5 to avoid pulling in the
+    // restyle_pipeline module.
     let photoUrl: string | null = null;
     let photoPath: string | null = null;
     try {
+      const subId = payload.photo_request.subcategory;
+      const resolved = findSubcategoryById(subId);
+      const sceneHint = resolved?.sub.scene_hint ?? "casual setting, natural light";
+      const canon = (character as { canon?: Record<string, unknown> | null }).canon ?? null;
+      const charCity = (canon?.["current_city"] as string | undefined) ?? "";
+      const charGender = (character as { gender?: string }).gender ?? "female";
+      const cityStr = charCity ? `, ${charCity}` : "";
+      const isScene = payload.photo_request.category === "place";
+
+      let outfitStr = "";
+      if (!isScene) {
+        outfitStr = ", " + pickOutfit(subId, charGender);
+      }
+
+      const description = `${sceneHint}${cityStr}${outfitStr}`;
+      // Propagate the resolved scene_hint into the payload so a future
+      // "More" regenerate can reuse it (V1.5).
+      payload.photo_request.scene_hint = sceneHint;
+      console.log(`[ritual_emit] daily_look prompt: ${description.slice(0, 120)}`);
+
       const visualIdentity = (character as { visual_identity?: unknown }).visual_identity as
         | Record<string, string>
         | null
         | undefined;
-      const photoBytes = payload.photo_request.category === "place"
-        ? await generateSceneImage(
-            payload.photo_request.scene_hint,
-            "atmosphere",
-            characterId,
-          )
-        : await generateCharacterImage(
-            characterId,
-            payload.photo_request.scene_hint,
-            visualIdentity ?? null,
-          );
+      const photoBytes = isScene
+        ? await generateSceneImage(description, "atmosphere", characterId)
+        : await generateCharacterImage(characterId, description, visualIdentity ?? null);
       if (photoBytes) {
         const upload = await uploadGeneratedSelfie(photoBytes, userId, characterId);
         if (upload?.signedUrl && upload.storagePath) {
