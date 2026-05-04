@@ -524,8 +524,13 @@ export type DailyTakeType = typeof DAILY_TAKE.TYPES[number];
 
 // ─── Pulse ("Что впереди" + "Эта неделя", sub-spec F) ────────────────────
 export const PULSE = {
-  // Max number of feed items returned per call.
-  FEED_LIMIT: 10,
+  // Max number of feed items returned per call. Bound by the longest
+  // possible progression: ~50 levels × (catalog + drip) ≈ 50 items max.
+  FEED_LIMIT: 50,
+
+  // Highest level surfaced in the feed. Drip items are synthesized up to
+  // this level; mirrors the catalog's max reward level.
+  MAX_LEVEL: 50,
 
   // Rolling window for "Эта неделя" metrics, in days.
   WEEK_DAYS: 7,

@@ -14,6 +14,7 @@
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { PULSE } from "./config.ts";
+import { dripAmountForLevel } from "./credits_drip.ts";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -32,7 +33,8 @@ export type RewardType =
   | "mode_unlock"
   | "photo_pack"
   | "milestone_credits"
-  | "feature_unlock";
+  | "feature_unlock"
+  | "level_drip"; // synthesized server-side; not a catalog row.
 
 export interface FeedItem {
   reward_id: string;
@@ -121,6 +123,9 @@ function flavorDescription(
       return typeof flavor.character_desc === "string"
         ? flavor.character_desc
         : "";
+    case "level_drip":
+      // Synthesized at the call site; never reaches this branch in practice.
+      return "";
   }
 }
 
@@ -177,14 +182,21 @@ function flavorTitle(
 /**
  * Build the "Что впереди" feed for one (user, character) pair.
  *
- * One SQL query joins rewards_catalog with character_rewards_flavor for
- * per-character title/desc overrides. Rows are filtered by:
- *   - level == user_level (state="just_unlocked"), OR
- *   - level > user_level (state="next")
- * Both branches require tier_rank(rc.tier_required) <= user_tier_rank.
+ * Two reward sources are merged:
+ *   1. rewards_catalog rows at level >= user_level, tier-eligible
+ *   2. synthesized "+N photo credits" items for every "empty" level in
+ *      (user_level, MAX_LEVEL] — i.e. every level with no catalog row.
+ *      Mirrors xp_engine.ts drip rule (credits_drip.ts:dripAmountForLevel)
+ *      so the feed reflects what the user actually earns at level-up.
+ *
+ * Per-character title/description for catalog rows comes from
+ * character_rewards_flavor; drip rows are synthesized purely from the
+ * level + amount and don't hit the flavor table.
  *
  * Returns at most PULSE.FEED_LIMIT items, ordered by level ASC then
- * display_order ASC. State is assigned in TS post-fetch.
+ * (catalog before drip at same level via display_order). State is
+ * "just_unlocked" only for catalog rows at exactly user_level; drips are
+ * always strictly future ("next").
  */
 export async function fetchFeed(
   supabase: SupabaseClient,
@@ -193,22 +205,9 @@ export async function fetchFeed(
 ): Promise<FeedItem[]> {
   const userTierRank = TIER_RANK[ctx.tier];
 
-  // We use raw SQL via .rpc() pattern — no, supabase-js doesn't allow that
-  // for arbitrary queries. Instead, build the LEFT JOIN via two .from()
-  // calls with a CTE workaround? Actually supabase-js's PostgREST cannot
-  // express the LEFT JOIN we need. We split into two queries:
-  //
-  //   1. Fetch matching rewards_catalog rows.
-  //   2. Fetch character_rewards_flavor for those flavor_keys + char_id.
-  //   3. Merge in TS.
-  //
-  // This is two indexed queries (~10ms total), still well under the
-  // 200ms p95 target. Postgres RPC would be marginally faster but adds
-  // a migration we don't need.
-
-  // Step 1: candidate catalog rows. Use OR pattern for the two branches.
-  // Filter ranges are (level == user_level) OR (level > user_level), both
-  // requiring tier covered. Equivalent to (level >= user_level).
+  // Step 1: candidate catalog rows.
+  // Range is (level == user_level) OR (level > user_level) — equivalent to
+  // (level >= user_level). Tier filter is applied client-side after.
   const { data: catalogRows, error: catErr } = await supabase
     .from("rewards_catalog")
     .select("id, level, tier_required, category, type, flavor_key, display_order")
@@ -220,59 +219,83 @@ export async function fetchFeed(
     console.error("[pulse] rewards_catalog fetch failed", catErr);
     return [];
   }
-  if (!catalogRows || catalogRows.length === 0) return [];
 
-  // Filter to tier-eligible rows in TS. (Doing this client-side rather
-  // than pushing a CASE comparison through PostgREST keeps the query
-  // simple and the rule visible.)
-  const eligible = catalogRows.filter((r) => {
+  const eligible = (catalogRows ?? []).filter((r) => {
     const reqRank = TIER_RANK[r.tier_required as SubscriptionTier] ?? 99;
     return reqRank <= userTierRank;
   });
 
-  // Cap at FEED_LIMIT before fetching flavor (saves a few flavor lookups).
-  const capped = eligible.slice(0, PULSE.FEED_LIMIT);
-  if (capped.length === 0) return [];
+  // Step 2: flavor for catalog rows (only the ones we'll keep).
+  // We fetch flavor for all eligible rows up front — cheaper than two
+  // round-trips. PULSE.FEED_LIMIT bounds the worst case.
+  const flavorKeys = eligible.map((r) => r.flavor_key as string);
+  let flavorByKey = new Map<string, Record<string, unknown>>();
+  if (flavorKeys.length > 0) {
+    const { data: flavorRows, error: flavErr } = await supabase
+      .from("character_rewards_flavor")
+      .select("flavor_key, flavor")
+      .eq("character_id", characterId)
+      .in("flavor_key", flavorKeys);
 
-  // Step 2: flavor for these flavor_keys for this character.
-  const flavorKeys = capped.map((r) => r.flavor_key as string);
-  const { data: flavorRows, error: flavErr } = await supabase
-    .from("character_rewards_flavor")
-    .select("flavor_key, flavor")
-    .eq("character_id", characterId)
-    .in("flavor_key", flavorKeys);
+    if (flavErr) {
+      console.error("[pulse] character_rewards_flavor fetch failed", flavErr);
+      // Don't bail — degrade to flavor_key fallback titles.
+    }
 
-  if (flavErr) {
-    console.error("[pulse] character_rewards_flavor fetch failed", flavErr);
-    // Don't bail — degrade to flavor_key fallback titles.
-  }
-
-  const flavorByKey = new Map<string, Record<string, unknown>>();
-  for (const r of flavorRows ?? []) {
-    flavorByKey.set(
-      r.flavor_key as string,
-      (r.flavor as Record<string, unknown>) ?? {},
+    flavorByKey = new Map(
+      (flavorRows ?? []).map((r) => [
+        r.flavor_key as string,
+        (r.flavor as Record<string, unknown>) ?? {},
+      ]),
     );
   }
 
-  // Step 3: assemble FeedItems.
-  return capped.map((r) => {
+  // Step 3: assemble catalog FeedItems. Track levels that have at least
+  // one catalog reward — those levels are NOT empty, so no drip there.
+  const catalogItems: FeedItem[] = eligible.map((r) => {
     const flavor = flavorByKey.get(r.flavor_key as string) ?? {};
     const flavorKey = r.flavor_key as string;
     const type = r.type as RewardType;
-    const state: FeedState =
-      r.level === ctx.level ? "just_unlocked" : "next";
     return {
       reward_id: r.id as string,
       level: r.level as number,
       category: r.category as RewardCategory,
       type,
-      state,
+      state: r.level === ctx.level ? "just_unlocked" : "next",
       title: flavorTitle(flavorKey, flavor),
       description: flavorDescription(type, flavor),
       tier_required: r.tier_required as SubscriptionTier,
     };
   });
+
+  const catalogLevels = new Set(catalogItems.map((i) => i.level));
+
+  // Step 4: synthesize drip items for empty levels in (ctx.level, MAX_LEVEL].
+  // Strictly future — no drip at user's current level (that level's drip,
+  // if any, was already credited by xp_engine when they crossed it).
+  const dripItems: FeedItem[] = [];
+  for (let lvl = ctx.level + 1; lvl <= PULSE.MAX_LEVEL; lvl++) {
+    if (catalogLevels.has(lvl)) continue;
+    const amount = dripAmountForLevel(lvl);
+    dripItems.push({
+      reward_id: `lvl_drip_${lvl}`,
+      level: lvl,
+      category: "photo",
+      type: "level_drip",
+      state: "next",
+      title: amount === 1 ? "+1 photo credit" : `+${amount} photo credits`,
+      description: "",
+      tier_required: "free",
+    });
+  }
+
+  // Step 5: merge + level-sort + cap. Catalog rows precede drips at the
+  // same level (drips are only synthesized on levels with no catalog row,
+  // so this only matters as a defensive ordering rule).
+  const merged = [...catalogItems, ...dripItems].sort(
+    (a, b) => a.level - b.level,
+  );
+  return merged.slice(0, PULSE.FEED_LIMIT);
 }
 
 // ─── Week summary ──────────────────────────────────────────────────────

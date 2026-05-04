@@ -345,11 +345,14 @@ Soft progression — не считаем руками, но чем выше ур
 - More button (1 credit за More)
 - photo generation confirmation
 - upgrade/paywall screen
+- Pulse tab "Что впереди" feed: каждый "пустой" уровень
+  показывается как "+N photo credits" (drip), milestones как
+  "+15 / +30 photo credits". Surfaces the silent xp_engine
+  grants so the user sees the full progression.
 
 НЕ ПОКАЗЫВАТЬ:
 - верхний бар чата
 - Memory tab
-- Pulse tab
 - Insights tab
 ```
 
