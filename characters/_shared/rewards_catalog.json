@@ -17,7 +17,7 @@
   {"id": "pack_date",             "level": 19, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "date"},       "flavor_key": "pack_date",             "display_order": 0},
   {"id": "pack_vibe",             "level": 22, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "vibe"},       "flavor_key": "pack_vibe",             "display_order": 0},
   {"id": "pack_real",             "level": 25, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "real"},       "flavor_key": "pack_real",             "display_order": 0},
-  {"id": "pack_active",           "level": 28, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "active"},     "flavor_key": "pack_active",           "display_order": 0},
+  {"id": "pack_active",           "level": 30, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "active"},     "flavor_key": "pack_active",           "display_order": 0},
   {"id": "pack_daily_life",       "level": 32, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "daily_life"}, "flavor_key": "pack_daily_life",       "display_order": 0},
   {"id": "pack_party",            "level": 36, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "party"},      "flavor_key": "pack_party",            "display_order": 0},
   {"id": "pack_cinematic",        "level": 40, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "cinematic"},  "flavor_key": "pack_cinematic",        "display_order": 0},
@@ -27,6 +27,6 @@
 
   {"id": "ritual_daily_look",       "level": 3,  "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "daily_look"},       "flavor_key": "ritual_daily_look",       "display_order": 0},
   {"id": "ritual_weekly_playlist",  "level": 8,  "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "weekly_playlist"},  "flavor_key": "ritual_weekly_playlist",  "display_order": 0},
-  {"id": "ritual_friday_watchlist", "level": 14, "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "friday_watchlist"}, "flavor_key": "ritual_friday_watchlist", "display_order": 0},
-  {"id": "ritual_city_radar",       "level": 20, "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "city_radar"},       "flavor_key": "ritual_city_radar",       "display_order": 0}
+  {"id": "ritual_friday_watchlist", "level": 15, "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "friday_watchlist"}, "flavor_key": "ritual_friday_watchlist", "display_order": 0},
+  {"id": "ritual_city_radar",       "level": 21, "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "city_radar"},       "flavor_key": "ritual_city_radar",       "display_order": 0}
 ]

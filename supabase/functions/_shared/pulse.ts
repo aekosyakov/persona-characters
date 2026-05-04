@@ -46,6 +46,12 @@ export interface FeedItem {
   title: string;
   description: string;
   tier_required: SubscriptionTier;
+  /** Optional secondary line for credit milestones folded onto a non-milestone
+   *  reward at the same level. e.g. "+15 photo credits" rendered under a
+   *  Real Pack title at Lv 25. NULL when the level has no fold-in milestone
+   *  OR when the milestone itself IS the main reward (lone milestone level
+   *  like Lv 50 — title becomes "+30 photo credits", bonus stays null). */
+  bonus: string | null;
 }
 
 export interface WeekSummary {
@@ -190,6 +196,51 @@ function flavorTitle(
 }
 
 /**
+ * Fold a milestone_credits item into the bonus field of a non-milestone item
+ * at the same level. Returns one item per level whenever exactly one of each
+ * exists; otherwise returns the inputs unchanged.
+ *
+ * Examples:
+ *   Lv 25: [pack_real, milestone_lv25] → [pack_real { bonus: "+15 photo credits" }]
+ *   Lv 50: [milestone_lv50]            → [milestone_lv50 { bonus: null }]
+ *   Lv 28: [mode_noir, pack_active]    → both emitted separately (no milestone
+ *                                          → no bonus to fold; this is a
+ *                                          content-side issue to be solved by
+ *                                          moving one of the rows in catalog,
+ *                                          not by render-time merging.)
+ */
+function foldMilestoneBonus(items: FeedItem[]): FeedItem[] {
+  const byLevel = new Map<number, FeedItem[]>();
+  for (const item of items) {
+    const arr = byLevel.get(item.level) ?? [];
+    arr.push(item);
+    byLevel.set(item.level, arr);
+  }
+
+  const out: FeedItem[] = [];
+  for (const group of byLevel.values()) {
+    if (group.length === 1) {
+      out.push(group[0]);
+      continue;
+    }
+    const milestones = group.filter((i) => i.type === "milestone_credits");
+    const others = group.filter((i) => i.type !== "milestone_credits");
+    if (milestones.length === 1 && others.length === 1) {
+      // The classic Lv 25 case. Use the milestone's title as the bonus
+      // string (it already renders as "+15 photo credits" via DEFAULT_TITLES
+      // or per-character flavor). Drop the milestone item itself.
+      out.push({ ...others[0], bonus: milestones[0].title });
+    } else {
+      // 2+ non-milestone rewards on a single level (content drift) — emit
+      // separately so the user at least sees both. Operator should fix the
+      // catalog rather than the render code.
+      out.push(...group);
+    }
+  }
+  return out;
+}
+
+/**
  * Build the "Что впереди" feed for one (user, character) pair.
  *
  * Two reward sources are merged:
@@ -262,7 +313,7 @@ export async function fetchFeed(
 
   // Step 3: assemble catalog FeedItems. Track levels that have at least
   // one catalog reward — those levels are NOT empty, so no drip there.
-  const catalogItems: FeedItem[] = eligible.map((r) => {
+  const rawCatalogItems: FeedItem[] = eligible.map((r) => {
     const flavor = flavorByKey.get(r.flavor_key as string) ?? {};
     const flavorKey = r.flavor_key as string;
     const type = r.type as RewardType;
@@ -275,8 +326,17 @@ export async function fetchFeed(
       title: flavorTitle(flavorKey, flavor),
       description: flavorDescription(type, flavor),
       tier_required: r.tier_required as SubscriptionTier,
+      bonus: null,
     };
   });
+
+  // Step 3.5: fold milestone_credits onto a non-milestone reward at the same
+  // level. Lv 25 today is the canonical case — pack_real (main) +
+  // milestone_lv25 (+15 credits) collapse into one feed item with bonus
+  // populated. Lv 50 stays as a lone milestone (main itself), bonus=null.
+  // If a level has multiple non-milestone rewards (catalog drift), we emit
+  // them as separate rows — that's a content fix, not a render fix.
+  const catalogItems = foldMilestoneBonus(rawCatalogItems);
 
   const catalogLevels = new Set(catalogItems.map((i) => i.level));
 
@@ -296,6 +356,7 @@ export async function fetchFeed(
       title: amount === 1 ? "+1 photo credit" : `+${amount} photo credits`,
       description: "",
       tier_required: "free",
+      bonus: null,
     });
   }
 

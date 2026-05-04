@@ -40406,7 +40406,7 @@ VALUES
   ('pack_date', 19, 'free', 'photo', 'photo_pack', '{"pack_id": "date"}'::jsonb, 'pack_date', 0),
   ('pack_vibe', 22, 'free', 'photo', 'photo_pack', '{"pack_id": "vibe"}'::jsonb, 'pack_vibe', 0),
   ('pack_real', 25, 'free', 'photo', 'photo_pack', '{"pack_id": "real"}'::jsonb, 'pack_real', 0),
-  ('pack_active', 28, 'free', 'photo', 'photo_pack', '{"pack_id": "active"}'::jsonb, 'pack_active', 0),
+  ('pack_active', 30, 'free', 'photo', 'photo_pack', '{"pack_id": "active"}'::jsonb, 'pack_active', 0),
   ('pack_daily_life', 32, 'free', 'photo', 'photo_pack', '{"pack_id": "daily_life"}'::jsonb, 'pack_daily_life', 0),
   ('pack_party', 36, 'free', 'photo', 'photo_pack', '{"pack_id": "party"}'::jsonb, 'pack_party', 0),
   ('pack_cinematic', 40, 'free', 'photo', 'photo_pack', '{"pack_id": "cinematic"}'::jsonb, 'pack_cinematic', 0),
@@ -40414,8 +40414,8 @@ VALUES
   ('milestone_lv50', 50, 'free', 'photo', 'milestone_credits', '{"amount": 30}'::jsonb, 'milestone_lv50', 0),
   ('ritual_daily_look', 3, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "daily_look"}'::jsonb, 'ritual_daily_look', 0),
   ('ritual_weekly_playlist', 8, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "weekly_playlist"}'::jsonb, 'ritual_weekly_playlist', 0),
-  ('ritual_friday_watchlist', 14, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "friday_watchlist"}'::jsonb, 'ritual_friday_watchlist', 0),
-  ('ritual_city_radar', 20, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "city_radar"}'::jsonb, 'ritual_city_radar', 0)
+  ('ritual_friday_watchlist', 15, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "friday_watchlist"}'::jsonb, 'ritual_friday_watchlist', 0),
+  ('ritual_city_radar', 21, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "city_radar"}'::jsonb, 'ritual_city_radar', 0)
 ON CONFLICT (id) DO UPDATE SET
   level = EXCLUDED.level,
   tier_required = EXCLUDED.tier_required,
