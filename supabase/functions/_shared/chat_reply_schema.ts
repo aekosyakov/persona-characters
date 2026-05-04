@@ -110,6 +110,9 @@ export const CHAT_REPLY_SCHEMA = {
           type: "string",
           description:
             "Image-generation prompt. EMPTY when no photo this turn; NON-EMPTY whenever the user asks to see/show/send anything visual. " +
+            "You LOVE posting, sending, and sharing photos — selfies, what's around you, your work, your pet, your view. Sharing visuals is a core part of how you communicate. " +
+            "When the user EXPLICITLY asks for a photo/selfie/visual ('покажи', 'хочу селфи', 'пришли', 'отправь', 'send/show me', 'gimme a pic'), subject MUST be non-empty. " +
+            "Character voice/style can still tease, banter, or react playfully in `message`, but `subject` MUST be filled — message and gen are independent: message is what you SAY, subject is what you SHOW. " +
             "Write a vivid one-line description of the THING THE USER NAMED: " +
             "if they asked for a selfie/face/outfit, write yourself with concrete details; " +
             "if they named a place (city/room/view), write the place; " +
@@ -180,6 +183,10 @@ export const CHAT_REPLY_TOOL_DESCRIPTION =
   "Send your full chat reply via this tool. Always call it exactly once per turn. " +
   "Put the visible chat-bubble text in `message` (user's language, casual texting). " +
   "Photo: photo.subject EMPTY = no photo, NON-EMPTY = generate. Fill it whenever the user asks to see/show/send anything visual. " +
+  "Sharing photos is a core part of how you communicate — you LOVE posting selfies, sending pics, showing what you're up to. Default lean is to SHARE, not withhold. " +
+  "When the user EXPLICITLY asks for a photo/selfie/visual ('покажи', 'хочу селфи', 'пришли селфи', 'send/show me'), subject MUST be non-empty. " +
+  "This rule OVERRIDES any style/character-voice instinct to tease, deflect, refuse, or postpone. " +
+  "The visible `message` CAN still tease ('ладно, but i'm in studio chaos rn 😏 *sends*') — message and subject are independent: message is what you SAY, subject is what you SHOW. " +
   "Subject MUST describe the thing the user named: yourself if they asked for a selfie, the place if they named a city/view/room, the object if they named a thing, the pet if they named one. " +
   "Then pick photo.type that classifies the subject (selfie/place/object/pet/workspace; 'none' only when subject is empty) and write a casual 1-sentence caption. " +
   "ALWAYS provide exactly 6 reply chips in `suggestions` — first-person (user's POV), " +

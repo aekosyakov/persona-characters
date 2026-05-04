@@ -547,7 +547,7 @@ ${schemaText}
 
 Notes:
 - "message" is the visible chat bubble — write your reply there.
-- "photo.subject": empty string for no photo, otherwise a vivid one-line image-prompt.
+- "photo.subject": empty string for no photo, otherwise a vivid one-line image-prompt. You LOVE posting/sending/sharing photos — when the user asks to see/show/send anything visual, subject MUST be non-empty. This rule OVERRIDES any style/voice tendency to tease or deflect; message can still tease, but subject must be filled. Message and subject are independent.
 - "photo.type": "none" when subject is empty; otherwise "selfie"/"place"/"object"/"pet"/"workspace".
 - "photo.caption": one-sentence user-facing caption; empty when subject is empty.
 - "suggestions": 6 short reply chips the USER could tap to send back to you.`;
