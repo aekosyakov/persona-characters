@@ -12,6 +12,8 @@ import {
   extractSuggestionsBlock,
   extractCityTag,
   collapseNewlinesForBubbles,
+  fetchRecentChipTexts,
+  dedupAgainstRecent,
 } from "./chat_helpers.ts";
 import { buildConversationMeta } from "./chat_exchange.ts";
 import {
@@ -1264,6 +1266,26 @@ async function postProcess(
     suggestions = [];
   }
 
+  // Cross-turn dedup: drop chips that match (case-insensitively, ignoring
+  // trailing emoji/punctuation) anything in the last 3 assistant
+  // suggestions arrays. The schema directive asks the model to vary, but
+  // Gemini Flash converges on flirty/romantic threads — server enforces
+  // freshness as a safety net so the user always sees new chip text.
+  if (isAppPlatform && suggestions.length > 0) {
+    const recentChips = await fetchRecentChipTexts(supabase, conversationId, 3);
+    if (recentChips.size > 0) {
+      const before = suggestions.length;
+      suggestions = dedupAgainstRecent(suggestions, recentChips);
+      if (suggestions.length < before) {
+        await _dbLog(
+          "SUGGESTIONS_DEDUP",
+          `dropped ${before - suggestions.length}/${before} repeat chips`,
+          { conversation: conversationId.slice(0, 8) },
+        );
+      }
+    }
+  }
+
   // Fallback: photo-reaction suggestions when photo is generating but suggestions are empty
   if (suggestions.length === 0 && photoSuggestions.length > 0 && isAppPlatform) {
     suggestions = photoSuggestions;
@@ -1430,13 +1452,15 @@ async function postProcess(
   //  UPDATEs the same row when the image is ready)
   if (fullAssistantMessage.trim().length > 0) {
     // Compose metadata from the existing trigger flag plus any structured
-    // inline-card the integration handler produced. Persisting it on the row
-    // means a chat reload still shows the rich bubble without re-fetching.
+    // inline-card the integration handler produced plus the suggestions
+    // chips (so future turns can dedup against them). Persisting it on the
+    // row means a chat reload still shows the rich bubble without
+    // re-fetching, and cross-turn dedup has a stable source of truth.
     const baseMeta = trigger ? { type: "trigger", trigger } : null;
     const inlineMeta = effectiveInlineCard ? { inline_card: effectiveInlineCard } : null;
-    const finalMeta = baseMeta || inlineMeta
-      ? { ...(baseMeta ?? {}), ...(inlineMeta ?? {}) }
-      : null;
+    const sugMeta = suggestions.length > 0 ? { suggestions } : null;
+    const parts = [baseMeta, inlineMeta, sugMeta].filter(Boolean) as Array<Record<string, unknown>>;
+    const finalMeta = parts.length > 0 ? Object.assign({}, ...parts) : null;
     await supabase.from("messages").insert({
       conversation_id: conversationId,
       role: "assistant",

@@ -140,12 +140,13 @@ Deno.test("filterSuggestions: drops Claude rambling >80 chars", () => {
   assertEquals(filterSuggestions([t(long)]), []);
 });
 
-Deno.test("filterSuggestions: caps at 6 entries", () => {
-  const eight = [
+Deno.test("filterSuggestions: caps at 8 entries", () => {
+  const ten = [
     t("one one"), t("two two"), t("three three"), t("four four"),
     t("five five"), t("six six"), t("seven seven"), t("eight eight"),
+    t("nine nine"), t("ten ten"),
   ];
-  assertEquals(filterSuggestions(eight).length, 6);
+  assertEquals(filterSuggestions(ten).length, 8);
 });
 
 Deno.test("filterSuggestions: preserves type tag through filtering", () => {

@@ -142,8 +142,10 @@ export const CHAT_REPLY_SCHEMA = {
     suggestions: {
       type: "array",
       description:
-        "Six reply chips the USER could tap to text back to YOU. " +
+        "Eight reply chips the USER could tap to text back to YOU. " +
         "Length: 4-22 characters per chip. Aim 14-22 chars (substantive conversation drivers); short reactions (4-12 chars) are OK as variety, but NEVER pure-emoji chips, NEVER single-word chips alone like '😊' / 'уже' / 'ага'. Chips must be readable replies that move the conversation forward. " +
+        "VARIETY IS MANDATORY: chips must span DIFFERENT angles — questions about details, follow-ups on a recent topic, callbacks to memory, photo/music/event/tv requests where natural, banter, personal questions back to you. Don't make 8 chips that are all variations of the same theme. " +
+        "NO REPEATS: NONE of the 8 chips may match (case-insensitively, ignoring trailing punctuation/emoji) any chip you proposed in the last 3 turns of this conversation. If the conversation thread keeps circling one theme, push to fresh angles. " +
         "First person from the user's POV (I/my/me), casual texting, same language as the message. " +
         "Tag with the action type — pick the MOST SPECIFIC match. Default to 'text' ONLY when nothing else fits: " +
         "photo (user asks you to SEND/SHOW any photo/selfie/picture — 'покажи комнату', 'пришли селфи', 'show me your dog'); " +
@@ -189,9 +191,11 @@ export const CHAT_REPLY_TOOL_DESCRIPTION =
   "The visible `message` CAN still tease ('ладно, but i'm in studio chaos rn 😏 *sends*') — message and subject are independent: message is what you SAY, subject is what you SHOW. " +
   "Subject MUST describe the thing the user named: yourself if they asked for a selfie, the place if they named a city/view/room, the object if they named a thing, the pet if they named one. " +
   "Then pick photo.type that classifies the subject (selfie/place/object/pet/workspace; 'none' only when subject is empty) and write a casual 1-sentence caption. " +
-  "ALWAYS provide exactly 6 reply chips in `suggestions` — first-person (user's POV), " +
+  "ALWAYS provide exactly 8 reply chips in `suggestions` — first-person (user's POV), " +
   "4-22 characters per chip (aim 14-22 — chips should be substantive conversation drivers, not 1-word fragments). " +
   "NEVER pure-emoji chips. NEVER single-word reactions like '😊'/'уже'/'ага'. " +
+  "VARIETY IS MANDATORY — the 8 chips must span DIFFERENT angles: detail questions, topic follow-ups, callbacks to memory, photo/music/event requests where natural, banter, personal questions back to you. Not 8 variations of the same theme. " +
+  "NO REPEATS — NONE of the 8 chips may match (case-insensitively, ignoring trailing punctuation/emoji) any chip you proposed in the last 3 turns of this conversation. Push to fresh angles when a thread circles. " +
   "Tagged with the most specific type (photo/music/youtube/twitch/events/tv/text — " +
   "default to 'text' ONLY when nothing else fits). Never return an empty `suggestions` array.";
 
@@ -243,7 +247,7 @@ export function validateChatReply(raw: unknown): ChatReplyStructured {
   const photoCaption =
     typeof photoIn.caption === "string" ? photoIn.caption : "";
 
-  // Suggestions: cap at 6, drop items missing text, too short, too long,
+  // Suggestions: cap at 8, drop items missing text, too short, too long,
   // or pure-emoji.
   //   <2 chars: truncation artifacts ("я т")
   //   >30 chars: visible cut on iPhone (real prod: "Покажи своё любимое
@@ -253,7 +257,7 @@ export function validateChatReply(raw: unknown): ChatReplyStructured {
   const sugIn = Array.isArray(r.suggestions) ? r.suggestions : [];
   const suggestions: ChatReplyStructured["suggestions"] = [];
   for (const item of sugIn) {
-    if (suggestions.length >= 6) break;
+    if (suggestions.length >= 8) break;
     const it = item as { text?: unknown; type?: unknown };
     const text = typeof it.text === "string" ? it.text.trim() : "";
     if (text.length < 2 || text.length > 30) continue;

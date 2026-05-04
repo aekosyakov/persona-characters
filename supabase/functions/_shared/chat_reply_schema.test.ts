@@ -174,8 +174,8 @@ Deno.test("validateChatReply: bogus photo type coerces to 'none'", () => {
   assertEquals(r.photo.type, "none");
 });
 
-Deno.test("validateChatReply: suggestions clamped to 6", () => {
-  const items = Array.from({ length: 10 }, (_, i) => ({
+Deno.test("validateChatReply: suggestions clamped to 8", () => {
+  const items = Array.from({ length: 12 }, (_, i) => ({
     text: `reply ${i}`,
     type: "text",
   }));
@@ -184,9 +184,9 @@ Deno.test("validateChatReply: suggestions clamped to 6", () => {
     photo: { type: "none", caption: "" },
     suggestions: items,
   });
-  assertEquals(r.suggestions.length, 6);
+  assertEquals(r.suggestions.length, 8);
   assertEquals(r.suggestions[0].text, "reply 0");
-  assertEquals(r.suggestions[5].text, "reply 5");
+  assertEquals(r.suggestions[7].text, "reply 7");
 });
 
 Deno.test("validateChatReply: suggestion with bad type → falls back to 'text'", () => {

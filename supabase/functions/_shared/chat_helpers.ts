@@ -28,7 +28,7 @@
  *  artifact. >80 = Claude rambling, won't fit a chip. */
 const SUGGESTION_MIN_LEN = 4;
 const SUGGESTION_MAX_LEN = 80;
-const SUGGESTION_MAX_COUNT = 6;
+const SUGGESTION_MAX_COUNT = 8;
 
 /** All suggestion types Claude is allowed to tag. Keep in sync with the
  *  `## Reply Suggestions` section in system_prompt_builder.ts and with the
@@ -87,6 +87,60 @@ export function filterSuggestions(raw: TypedSuggestion[]): TypedSuggestion[] {
   return raw
     .filter((s) => s.text.length >= SUGGESTION_MIN_LEN && s.text.length <= SUGGESTION_MAX_LEN)
     .slice(0, SUGGESTION_MAX_COUNT);
+}
+
+/** Normalize a chip text for cross-turn dedup. Lowercase, trim, drop
+ *  trailing punctuation/emoji/whitespace so "ты мне нравишься?" and
+ *  "ты мне нравишься 😏" collide with "ты мне нравишься". */
+export function normalizeChipForDedup(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[\p{P}\p{S}\s]+$/gu, "")
+    .replace(/^[\p{P}\p{S}\s]+/gu, "");
+}
+
+/** Fetch the union of `metadata.suggestions[].text` from the last
+ *  `lookback` assistant messages on this conversation, normalized for
+ *  dedup. Used to make the LLM's chips fresh across turns even when
+ *  the prompt directive didn't fully comply.
+ */
+export async function fetchRecentChipTexts(
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
+  conversationId: string,
+  lookback = 3,
+): Promise<Set<string>> {
+  const out = new Set<string>();
+  try {
+    const { data } = await supabase
+      .from("messages")
+      .select("metadata")
+      .eq("conversation_id", conversationId)
+      .eq("role", "assistant")
+      .order("created_at", { ascending: false })
+      .limit(lookback);
+    for (const row of (data ?? []) as Array<{ metadata: Record<string, unknown> | null }>) {
+      const sugs = row.metadata?.["suggestions"];
+      if (!Array.isArray(sugs)) continue;
+      for (const s of sugs) {
+        const t = (s as { text?: string }).text;
+        if (typeof t === "string" && t.length > 0) {
+          out.add(normalizeChipForDedup(t));
+        }
+      }
+    }
+  } catch { /* best-effort dedup; never block the reply */ }
+  return out;
+}
+
+/** Drop suggestions whose normalized text matches anything in `recent`. */
+export function dedupAgainstRecent(
+  suggestions: TypedSuggestion[],
+  recent: Set<string>,
+): TypedSuggestion[] {
+  if (recent.size === 0) return suggestions;
+  return suggestions.filter((s) => !recent.has(normalizeChipForDedup(s.text)));
 }
 
 /** Pull the `<<SUGGESTIONS>>` block out of Claude's reply.
