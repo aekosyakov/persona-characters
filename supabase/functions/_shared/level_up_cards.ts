@@ -143,7 +143,12 @@ const TIER_RANK: Record<SubscriptionTier, number> = {
 
 interface CatalogRow {
   id: string;
-  type: "mode_unlock" | "photo_pack" | "milestone_credits" | "feature_unlock";
+  type:
+    | "mode_unlock"
+    | "photo_pack"
+    | "milestone_credits"
+    | "feature_unlock"
+    | "ritual_unlock";
   tier_required: SubscriptionTier;
   payload: Record<string, unknown> | null;
   flavor_key: string;
@@ -177,7 +182,14 @@ export function classifyRewards(
   const modeRewards: CatalogRow[] = [];
 
   for (const r of eligible) {
-    if (r.type === "photo_pack" || r.type === "feature_unlock") {
+    if (
+      r.type === "photo_pack" ||
+      r.type === "feature_unlock" ||
+      r.type === "ritual_unlock"
+    ) {
+      // ritual_unlock celebrates alongside scene_pack / feature_unlock —
+      // same shape (single celebration card per level), client renders
+      // ritual icon from payload.ritual_id.
       scenePackRewards.push(r);
     } else if (r.type === "mode_unlock") {
       modeRewards.push(r);

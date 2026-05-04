@@ -5,12 +5,13 @@
 // _shared/memory_recall.ts from the Memory V1 work.
 
 export type Tier = "free" | "plus" | "pro";
-export type Category = "photo" | "voice" | "style";
+export type Category = "photo" | "voice" | "style" | "ritual";
 export type RewardType =
   | "mode_unlock"
   | "photo_pack"
   | "milestone_credits"
-  | "feature_unlock";
+  | "feature_unlock"
+  | "ritual_unlock";
 
 export interface CatalogRow {
   id: string;

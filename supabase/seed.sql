@@ -40411,7 +40411,11 @@ VALUES
   ('pack_party', 36, 'free', 'photo', 'photo_pack', '{"pack_id": "party"}'::jsonb, 'pack_party', 0),
   ('pack_cinematic', 40, 'free', 'photo', 'photo_pack', '{"pack_id": "cinematic"}'::jsonb, 'pack_cinematic', 0),
   ('milestone_lv25', 25, 'free', 'photo', 'milestone_credits', '{"amount": 15}'::jsonb, 'milestone_lv25', 0),
-  ('milestone_lv50', 50, 'free', 'photo', 'milestone_credits', '{"amount": 30}'::jsonb, 'milestone_lv50', 0)
+  ('milestone_lv50', 50, 'free', 'photo', 'milestone_credits', '{"amount": 30}'::jsonb, 'milestone_lv50', 0),
+  ('ritual_daily_look', 3, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "daily_look"}'::jsonb, 'ritual_daily_look', 0),
+  ('ritual_weekly_playlist', 8, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "weekly_playlist"}'::jsonb, 'ritual_weekly_playlist', 0),
+  ('ritual_friday_watchlist', 14, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "friday_watchlist"}'::jsonb, 'ritual_friday_watchlist', 0),
+  ('ritual_city_radar', 20, 'free', 'ritual', 'ritual_unlock', '{"ritual_id": "city_radar"}'::jsonb, 'ritual_city_radar', 0)
 ON CONFLICT (id) DO UPDATE SET
   level = EXCLUDED.level,
   tier_required = EXCLUDED.tier_required,
@@ -40421,7 +40425,7 @@ ON CONFLICT (id) DO UPDATE SET
   flavor_key = EXCLUDED.flavor_key,
   display_order = EXCLUDED.display_order;
 
-DELETE FROM public.rewards_catalog WHERE id NOT IN ('mode_poetic', 'mode_nerd', 'mode_vampire', 'mode_noir', 'mode_samurai', 'mode_rockstar', 'mode_royalty', 'mode_astrology', 'pack_base', 'pack_night', 'pack_weather', 'pack_style', 'pack_cozy', 'pack_date', 'pack_vibe', 'pack_real', 'pack_active', 'pack_daily_life', 'pack_party', 'pack_cinematic', 'milestone_lv25', 'milestone_lv50');
+DELETE FROM public.rewards_catalog WHERE id NOT IN ('mode_poetic', 'mode_nerd', 'mode_vampire', 'mode_noir', 'mode_samurai', 'mode_rockstar', 'mode_royalty', 'mode_astrology', 'pack_base', 'pack_night', 'pack_weather', 'pack_style', 'pack_cozy', 'pack_date', 'pack_vibe', 'pack_real', 'pack_active', 'pack_daily_life', 'pack_party', 'pack_cinematic', 'milestone_lv25', 'milestone_lv50', 'ritual_daily_look', 'ritual_weekly_playlist', 'ritual_friday_watchlist', 'ritual_city_radar');
 
 -- =============================================================================
 -- CHARACTER REWARDS FLAVOR (per-character × flavor_key matrix)

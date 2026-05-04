@@ -23,5 +23,10 @@
   {"id": "pack_cinematic",        "level": 40, "tier_required": "free",      "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "cinematic"},  "flavor_key": "pack_cinematic",        "display_order": 0},
 
   {"id": "milestone_lv25",        "level": 25, "tier_required": "free",      "category": "photo", "type": "milestone_credits", "payload": {"amount": 15},            "flavor_key": "milestone_lv25",        "display_order": 0},
-  {"id": "milestone_lv50",        "level": 50, "tier_required": "free",      "category": "photo", "type": "milestone_credits", "payload": {"amount": 30},            "flavor_key": "milestone_lv50",        "display_order": 0}
+  {"id": "milestone_lv50",        "level": 50, "tier_required": "free",      "category": "photo", "type": "milestone_credits", "payload": {"amount": 30},            "flavor_key": "milestone_lv50",        "display_order": 0},
+
+  {"id": "ritual_daily_look",       "level": 3,  "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "daily_look"},       "flavor_key": "ritual_daily_look",       "display_order": 0},
+  {"id": "ritual_weekly_playlist",  "level": 8,  "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "weekly_playlist"},  "flavor_key": "ritual_weekly_playlist",  "display_order": 0},
+  {"id": "ritual_friday_watchlist", "level": 14, "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "friday_watchlist"}, "flavor_key": "ritual_friday_watchlist", "display_order": 0},
+  {"id": "ritual_city_radar",       "level": 20, "tier_required": "free",      "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "city_radar"},       "flavor_key": "ritual_city_radar",       "display_order": 0}
 ]

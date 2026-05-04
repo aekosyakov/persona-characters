@@ -52,6 +52,7 @@ interface RitualResponseItem {
 
 function requirementLabel(def: RitualDefinition, state: RitualState): string | null {
   if (state === "not_implemented_yet") return "Coming soon";
+  if (state === "locked_level") return `Reach Lv ${def.unlock_level}`;
   if (state === "needs_integration") {
     if (def.category === "music") return "Needs Music";
     if (def.category === "tv") return "Needs TV";
@@ -92,16 +93,23 @@ Deno.serve(async (req) => {
   // ─── Fetch user's Primary + ritual state rows ─────────────────────────
   const service = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  const [{ data: profile }, { data: ucrRows }] = await Promise.all([
+  const [{ data: profile }, { data: ucrRows }, { data: rel }] = await Promise.all([
     service.from("profiles").select("primary_character_id").eq("id", userId).maybeSingle(),
     service
       .from("user_character_rituals")
       .select("ritual_id, enabled, state, next_run_at, last_run_at")
       .eq("user_id", userId)
       .eq("character_id", characterId),
+    service
+      .from("relationship_levels")
+      .select("level")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .maybeSingle(),
   ]);
 
   const isPrimary = profile?.primary_character_id === characterId;
+  const userLevel = (rel?.level as number | undefined) ?? 1;
   const stateByRitual = new Map<string, {
     enabled: boolean; state: string; next_run_at: string | null; last_run_at: string | null;
   }>();
@@ -131,6 +139,14 @@ Deno.serve(async (req) => {
     if (!def.shipped) {
       state = "not_implemented_yet";
       enabled = false;
+    } else if (userLevel < def.unlock_level) {
+      // Level-gated: cron-rituals skips dispatching until the user
+      // crosses unlock_level. Stored state (if any) is overridden so the
+      // UI consistently shows "Reach Lv N" until the gate clears.
+      state = "locked_level";
+      enabled = stored?.enabled ?? def.default_enabled;
+      lastRunAt = stored?.last_run_at ?? null;
+      nextRunAt = stored?.next_run_at ?? null;
     } else if (stored) {
       state = stored.state as RitualState;
       enabled = stored.enabled;

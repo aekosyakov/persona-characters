@@ -27,13 +27,14 @@ export interface UserContext {
 
 export type FeedState = "just_unlocked" | "next";
 
-export type RewardCategory = "photo" | "voice" | "style";
+export type RewardCategory = "photo" | "voice" | "style" | "ritual";
 
 export type RewardType =
   | "mode_unlock"
   | "photo_pack"
   | "milestone_credits"
   | "feature_unlock"
+  | "ritual_unlock"
   | "level_drip"; // synthesized server-side; not a catalog row.
 
 export interface FeedItem {
@@ -116,6 +117,7 @@ function flavorDescription(
     case "mode_unlock":
     case "milestone_credits":
     case "feature_unlock":
+    case "ritual_unlock":
       return typeof flavor.character_voice_intro === "string"
         ? flavor.character_voice_intro
         : "";
@@ -166,6 +168,14 @@ const DEFAULT_TITLES: Record<string, string> = {
   // Milestones — surface the credit grant in the title (payload.amount).
   "milestone_lv25": "+15 photo credits",
   "milestone_lv50": "+30 photo credits",
+
+  // Rituals — keep in sync with _shared/rituals.ts RITUAL_DEFINITIONS.
+  // Title here is the level-up card / Pulse-feed copy; Daily Look itself
+  // continues to render with its own icon and description.
+  "ritual_daily_look": "Daily Look",
+  "ritual_weekly_playlist": "Weekly Playlist",
+  "ritual_friday_watchlist": "Friday Watchlist",
+  "ritual_city_radar": "City Radar",
 };
 
 /** Pull the title from the flavor jsonb; fall back to default by flavor_key. */

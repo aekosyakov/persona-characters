@@ -23,8 +23,16 @@ export type StoredRitualState =
   | "locked_tier"
   | "not_enough_data";
 
-/** Computed states returned by GET /rituals. Adds the V1 stub marker. */
-export type RitualState = StoredRitualState | "not_implemented_yet";
+/** Computed states returned by GET /rituals. Adds two computed-only markers:
+ *   - "not_implemented_yet": ritual exists in catalog but cron-rituals
+ *     doesn't fire it yet (shipped:false definitions).
+ *   - "locked_level": user's relationship_level < ritual.unlock_level.
+ *     Computed at read time; never stored. The cron dispatcher skips
+ *     dispatching the ritual entirely until the user crosses unlock_level. */
+export type RitualState =
+  | StoredRitualState
+  | "not_implemented_yet"
+  | "locked_level";
 
 export interface RitualDefinition {
   id: RitualId;
@@ -44,6 +52,11 @@ export interface RitualDefinition {
   tier_required: "free" | "plus" | "pro";
   /** True if cron-rituals knows how to fire this ritual today. False = stub. */
   shipped: boolean;
+  /** Minimum relationship_level required for the ritual to fire. Below this,
+   *  cron skips dispatch and GET /rituals returns state="locked_level". The
+   *  unlock is also surfaced in the Pulse "Что впереди" feed via the matching
+   *  ritual_unlock row in rewards_catalog. */
+  unlock_level: number;
 }
 
 export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
@@ -61,6 +74,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,
+    unlock_level: 3,
   },
   weekly_playlist: {
     id: "weekly_playlist",
@@ -76,6 +90,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,
+    unlock_level: 8,
   },
   friday_watchlist: {
     id: "friday_watchlist",
@@ -91,6 +106,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,
+    unlock_level: 14,
   },
   city_radar: {
     id: "city_radar",
@@ -106,6 +122,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,                                  // ← was false
+    unlock_level: 20,
   },
 };
 

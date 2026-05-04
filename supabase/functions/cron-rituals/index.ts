@@ -15,6 +15,7 @@ import {
   runWeeklyPlaylistForUser,
   type SubscriptionTier,
 } from "../_shared/ritual_emit.ts";
+import { RITUAL_DEFINITIONS } from "../_shared/rituals.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -78,7 +79,28 @@ Deno.serve(async (_req) => {
     const localDate = localDateInTimezone(now, timezone);
     const args = { userId, characterId, userTier, timezone, localDate, now };
 
+    // Per-user-character relationship level. Drives the unlock_level gate
+    // below. Missing row → level 1 (defensive; the user must have at
+    // least joined the character to be a valid candidate).
+    const { data: rel } = await supabase
+      .from("relationship_levels")
+      .select("level")
+      .eq("user_id", userId)
+      .eq("character_id", characterId)
+      .maybeSingle();
+    const userLevel = (rel?.level as number | undefined) ?? 1;
+
     for (const ritualName of RITUALS) {
+      // Level gate — skip silent (no ritual_run row) until the user crosses
+      // the unlock threshold. The unlock itself is announced via the
+      // ritual_unlock row in rewards_catalog (level-up celebration card +
+      // Pulse "Что впереди" feed).
+      const def = RITUAL_DEFINITIONS[ritualName];
+      if (userLevel < def.unlock_level) {
+        stats[ritualName].skipped++;
+        continue;
+      }
+
       try {
         let outcome;
         switch (ritualName) {
