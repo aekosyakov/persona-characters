@@ -52,6 +52,11 @@ export interface FeedItem {
    *  OR when the milestone itself IS the main reward (lone milestone level
    *  like Lv 50 — title becomes "+30 photo credits", bonus stays null). */
   bonus: string | null;
+  /** Per-flavor_key hero image hosted in Supabase Storage's
+   *  rewards-previews bucket. Null for synthesised drip rows and for
+   *  milestone_credits rows that didn't receive a generated preview.
+   *  See docs/superpowers/specs/2026-05-04-pulse-reward-preview-imagery-design.md. */
+  preview_image_url: string | null;
 }
 
 export interface WeekSummary {
@@ -212,7 +217,7 @@ function flavorTitle(
  *                                          moving one of the rows in catalog,
  *                                          not by render-time merging.)
  */
-function foldMilestoneBonus(items: FeedItem[]): FeedItem[] {
+export function foldMilestoneBonus(items: FeedItem[]): FeedItem[] {
   const byLevel = new Map<number, FeedItem[]>();
   for (const item of items) {
     const arr = byLevel.get(item.level) ?? [];
@@ -232,6 +237,8 @@ function foldMilestoneBonus(items: FeedItem[]): FeedItem[] {
       // The classic Lv 25 case. Use the milestone's title as the bonus
       // string (it already renders as "+15 photo credits" via DEFAULT_TITLES
       // or per-character flavor). Drop the milestone item itself.
+      // Spread preserves others[0].preview_image_url (catalog hero) and
+      // others[0].bonus=null is overwritten by the milestone title.
       out.push({ ...others[0], bonus: milestones[0].title });
     } else {
       // 2+ non-milestone rewards on a single level (content drift) — emit
@@ -274,7 +281,7 @@ export async function fetchFeed(
   // (level >= user_level). Tier filter is applied client-side after.
   const { data: catalogRows, error: catErr } = await supabase
     .from("rewards_catalog")
-    .select("id, level, tier_required, category, type, flavor_key, display_order")
+    .select("id, level, tier_required, category, type, flavor_key, display_order, preview_image_url")
     .gte("level", ctx.level)
     .order("level", { ascending: true })
     .order("display_order", { ascending: true });
@@ -330,6 +337,7 @@ export async function fetchFeed(
       description: flavorDescription(type, flavor),
       tier_required: r.tier_required as SubscriptionTier,
       bonus: null,
+      preview_image_url: (r.preview_image_url as string | null) ?? null,
     };
   });
 
@@ -360,6 +368,7 @@ export async function fetchFeed(
       description: "",
       tier_required: "free",
       bonus: null,
+      preview_image_url: null,
     });
   }
 

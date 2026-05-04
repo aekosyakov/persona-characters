@@ -1,0 +1,86 @@
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { foldMilestoneBonus, type FeedItem } from "./pulse.ts";
+
+function mockItem(over: Partial<FeedItem>): FeedItem {
+  return {
+    reward_id: "x",
+    level: 1,
+    category: "photo",
+    type: "photo_pack",
+    state: "next",
+    title: "X",
+    description: "",
+    tier_required: "free",
+    bonus: null,
+    preview_image_url: null,
+    ...over,
+  };
+}
+
+Deno.test("foldMilestoneBonus: lone non-milestone item passes through unchanged", () => {
+  const items = [mockItem({
+    reward_id: "pack_night",
+    level: 5,
+    type: "photo_pack",
+    title: "Night Pack",
+    preview_image_url: "https://cdn/x/pack_night.webp",
+  })];
+  const out = foldMilestoneBonus(items);
+  assertEquals(out.length, 1);
+  assertEquals(out[0].title, "Night Pack");
+  assertEquals(out[0].bonus, null);
+  assertEquals(out[0].preview_image_url, "https://cdn/x/pack_night.webp");
+});
+
+Deno.test("foldMilestoneBonus: lone milestone item passes through; bonus stays null", () => {
+  const items = [mockItem({
+    reward_id: "milestone_lv50",
+    level: 50,
+    type: "milestone_credits",
+    title: "+30 photo credits",
+    preview_image_url: null,
+  })];
+  const out = foldMilestoneBonus(items);
+  assertEquals(out.length, 1);
+  assertEquals(out[0].title, "+30 photo credits");
+  assertEquals(out[0].bonus, null);
+  assertEquals(out[0].preview_image_url, null);
+});
+
+Deno.test("foldMilestoneBonus: pack + milestone at same level → one item, bonus from milestone, preview from pack", () => {
+  const items = [
+    mockItem({
+      reward_id: "pack_real",
+      level: 25,
+      type: "photo_pack",
+      title: "Real Pack",
+      preview_image_url: "https://cdn/x/pack_real.webp",
+    }),
+    mockItem({
+      reward_id: "milestone_lv25",
+      level: 25,
+      type: "milestone_credits",
+      title: "+15 photo credits",
+      preview_image_url: null,
+    }),
+  ];
+  const out = foldMilestoneBonus(items);
+  assertEquals(out.length, 1);
+  assertEquals(out[0].reward_id, "pack_real");
+  assertEquals(out[0].title, "Real Pack");
+  assertEquals(out[0].bonus, "+15 photo credits");
+  assertEquals(out[0].preview_image_url, "https://cdn/x/pack_real.webp");
+});
+
+Deno.test("foldMilestoneBonus: two non-milestones at same level emit separately (catalog drift)", () => {
+  const items = [
+    mockItem({ reward_id: "mode_noir",   level: 28, type: "mode_unlock" }),
+    mockItem({ reward_id: "pack_active", level: 28, type: "photo_pack" }),
+  ];
+  const out = foldMilestoneBonus(items);
+  assertEquals(out.length, 2);
+  assertEquals(
+    out.map((i) => i.reward_id).sort(),
+    ["mode_noir", "pack_active"],
+  );
+});
