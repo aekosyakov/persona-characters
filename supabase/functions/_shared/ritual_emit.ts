@@ -521,10 +521,11 @@ export async function runDailyLookForUser(
       return { kind: "failed", reason: "payload_build_failed" };
     }
 
-    // 10.5. Generate photo. Optional — failure is non-fatal; the card
-    // ships text-only and the client hides itself when photo_url is null
-    // (per docs/daily-look-photo-handoff.md § 4). NO credit charge —
+    // 10.5. Generate photo. HARD REQUIREMENT — if gen fails, abort the
+    // card delivery (no photo = no daily_look). NO credit charge —
     // initial daily_look photo is free per the v1 spec.
+    let photoUrl: string | null = null;
+    let photoPath: string | null = null;
     try {
       const visualIdentity = (character as { visual_identity?: unknown }).visual_identity as
         | Record<string, string>
@@ -544,18 +545,21 @@ export async function runDailyLookForUser(
       if (photoBytes) {
         const upload = await uploadGeneratedSelfie(photoBytes, userId, characterId);
         if (upload?.signedUrl && upload.storagePath) {
-          payload.photo_url = upload.signedUrl;
-          payload.photo_storage_path = upload.storagePath;
-        } else {
-          console.warn("[ritual_emit] daily_look photo upload returned null");
+          photoUrl = upload.signedUrl;
+          photoPath = upload.storagePath;
         }
-      } else {
-        console.warn("[ritual_emit] daily_look photo gen returned null bytes");
       }
     } catch (photoErr) {
       const detail = photoErr instanceof Error ? photoErr.message : String(photoErr);
-      console.warn("[ritual_emit] daily_look photo gen threw — emitting text-only card", detail);
+      console.warn("[ritual_emit] daily_look photo gen threw", detail);
     }
+    if (!photoUrl || !photoPath) {
+      console.warn("[ritual_emit] daily_look photo gen failed — aborting card");
+      await markRun(supabase, args, "failed", "photo_gen_failed", null);
+      return { kind: "failed", reason: "photo_gen_failed" };
+    }
+    payload.photo_url = photoUrl;
+    payload.photo_storage_path = photoPath;
 
     // 11. Insert messages row (card).
     const { error: msgErr } = await supabase.from("messages").insert({

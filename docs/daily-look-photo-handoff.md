@@ -96,12 +96,14 @@ V1: ignore this. Always generate. Lazy generation with pending card is V1.5+ and
 
 ## 4. Wire-format compatibility
 
-The new fields are **optional on the type** so:
-- Generation failure → emit the card with text + `photo_url: null`. Client hides it.
-- Pre-deploy in-flight cards (the existing 16) remain unchanged. Client already hides them.
+The new fields are **optional on the type** for forward-compat, but **on the server side they're hard-required**. Server contract:
+
+- **Photo gen succeeds** → emit card with `photo_url` + `photo_storage_path` populated. Both always present in real payloads.
+- **Photo gen fails** (generator returns null, upload fails, network throws) → **NO CARD EMITTED**. The `ritual_runs` row is marked `status='failed', skip_reason='photo_gen_failed'`. The user sees nothing for that day; tomorrow's daily_look retries.
+- Pre-deploy in-flight cards (the existing 16) remain unchanged. Client null-hide path stays as defensive scaffolding but should never trigger going forward.
 - Old client builds reading the new payload won't break — they just don't render the photo.
 
-Once this server change ships, the existing 16 production cards remain photo-less (they were generated before the schema change). They'll continue rendering as nothing on the client until they age out of chat history. Optionally backfill them by regenerating photos for cards from the last N days, but not required — daily_look fires daily, so users will see fresh ones within 24h.
+Once this server change ships, the existing 16 production cards remain photo-less (they were generated before the schema change). The client null-hide path takes care of them; they age out of chat history naturally. No backfill needed — daily_look fires daily, so users see fresh ones within 24h.
 
 ---
 
