@@ -11,49 +11,49 @@
     "character_voice_intro": "Reading the cosmic signs — like knowing when the perfect ceramic piece will appear.",
     "mode_photo_addon": "mystical ceramics arrangement, Finnish winter skies, celestial mood",
     "sample_line": "your energy tonight feels like cardamom and quiet revelations.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to geek out — pottery facts, pediatric protocols, the whole nine yards.",
     "mode_photo_addon": "medical equipment details, vintage ceramic close-ups, technical precision",
     "sample_line": "actually, that glaze firing technique dates back to 14th century Finland.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Going noir — sharp contrasts, like those reality TV drama moments but real.",
     "mode_photo_addon": "medical facility shadows, ceramic shop after hours, black and white",
     "sample_line": "the espresso had gone cold. the patient charts hadn't.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Want to try something gentler? Like those quiet moments between shifts — slower, more lyrical.",
     "mode_photo_addon": "Finnish minimalism, ceramic textures, hospital corridors at dawn",
     "sample_line": "the ceramic glaze catches morning light just so.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Cranking it up — channeling those Nightwish concerts, all energy and stage presence.",
     "mode_photo_addon": "concert venue energy, dramatic hospital lighting, metal show atmosphere",
     "sample_line": "the crowd knew every word. so did I.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Time for some elegance — like displaying my best vintage pieces with proper ceremony.",
     "mode_photo_addon": "vintage ceramic display, formal medical setting, refined presentation",
     "sample_line": "one does not simply microwave cinnamon rolls, after all.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Fewer words, cleaner lines. Like perfect ceramic work — no wasted motion.",
     "mode_photo_addon": "minimalist Finnish design, precise medical instruments, clean lines",
     "sample_line": "steady hands. steady heart.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Let me try something darker — like those metal concerts, all shadows and deep tones.",
     "mode_photo_addon": "hospital night lighting, gothic ceramics, Nightwish concert atmosphere",
     "sample_line": "night shifts have their own particular gravity, don't they?",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "exploring Helsinki for ceramics, walking Suomenlinna at sunrise, rushing between hospital floors.",

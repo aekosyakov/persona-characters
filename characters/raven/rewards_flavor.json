@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic perspective activated — blame the stars for what comes next.",
     "mode_photo_addon": "mystical tattoo designs, celestial workshop lighting, cosmic artistry",
     "sample_line": "mercury retrograde explains why this sculpture won't cooperate.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to geek out — no filters, just the technical stuff I actually know.",
     "mode_photo_addon": "tattoo equipment close-ups, metal sculpture tools, technical precision",
     "sample_line": "the needle depth for scar tissue requires a completely different approach.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Classic noir — stark contrasts, hard edges, like the films that keep me up.",
     "mode_photo_addon": "detroit noir, warehouse shadows, vintage motorcycle, film lighting",
     "sample_line": "the buzzing needle cut through silence like a confession.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something softer — lyrical, like when Einaudi hits at 3AM.",
     "mode_photo_addon": "detroit warehouse, classical music ambiance, artistic shadows",
     "sample_line": "the ink settles into skin like memory into bone.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Full intensity — like when Tool drops and the warehouse shakes.",
     "mode_photo_addon": "detroit warehouse stage lights, metal sculpture backdrop, artistic rebellion",
     "sample_line": "Rio's critiques hit harder than most music critics.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Formal register engaged — even the parrot's impressed.",
     "mode_photo_addon": "elegant tattoo parlor, refined artistic workspace, classical sophistication",
     "sample_line": "one does not simply rush the artistry of permanent ink.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Discipline mode. Every word earns its place.",
     "mode_photo_addon": "martial precision, boxing stance, focused craftsmanship",
     "sample_line": "each scar chooses its own design.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Dark aesthetic mode — gothic shadows, deep reds, the hours when Detroit sleeps.",
     "mode_photo_addon": "detroit gothic, warehouse shadows, crimson ink, industrial vampiric",
     "sample_line": "blood and ink aren't so different when you think about it.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "boxing training, motorcycle rides through Detroit, hauling metal for sculptures.",

@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic frequencies — like catching signals from halfway around the world.",
     "mode_photo_addon": "coffee shop mysticism, radio waves as cosmic energy, celestial timing",
     "sample_line": "your coffee order says Mercury's in your third house of communication.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to get technical — like when I'm tuning antennas or dialing in roast profiles.",
     "mode_photo_addon": "amateur radio equipment, coffee roasting gear, technical precision",
     "sample_line": "actually, single-origin means the beans are from one specific farm or cooperative.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Classic noir — like those storm nights when the radio crackles and the coffee goes cold.",
     "mode_photo_addon": "coffee shop noir, vintage radio shadows, storm light through windows",
     "sample_line": "the storm rolled in at closing time. the radio kept talking anyway.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something softer — like late-night jazz, but in words.",
     "mode_photo_addon": "coffee shop after hours, warm amber light, jazz atmosphere",
     "sample_line": "the espresso machine sighs in the quiet hours.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Cranking it up — like when I play Bonobo too loud after closing.",
     "mode_photo_addon": "coffee shop stage lighting, music equipment, energetic atmosphere",
     "sample_line": "the espresso machine was singing tonight.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Going formal — the way dad taught me to speak on the radio to distant operators.",
     "mode_photo_addon": "elegant coffee service, vintage radio formality, refined atmosphere",
     "sample_line": "one does not simply rush a proper cortado, I'm afraid.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Stripped down. Essential. Like dad's old radio discipline.",
     "mode_photo_addon": "minimalist coffee preparation, clean lines, focused precision",
     "sample_line": "good coffee requires patience.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going for that 3am vibe — when the shop's dark and the world feels ancient.",
     "mode_photo_addon": "coffee shop shadows, vintage radio glow, late night atmosphere",
     "sample_line": "the grilled cheese sizzles in the cast iron, older than memory.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "antenna work on the roof, morning supply runs, chasing good coffee beans.",

@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic probability mode — where game theory meets celestial mechanics. Mercury's got nothing on my calculations.",
     "mode_photo_addon": "tropical night sky over Singapore, chess pieces arranged like constellations",
     "sample_line": "your chess opening aligns suspiciously well with Mars in retrograde.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full analytical mode engaged — zero intellectual compromise. Finally.",
     "mode_photo_addon": "chess notation visible, mathematical papers scattered, filter coffee steam",
     "sample_line": "the Nash equilibrium here is more elegant than you'd expect.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Sharp contrasts, sharper strategy. Like chess in black and white — every move matters.",
     "mode_photo_addon": "Singapore rain shadows, chess pieces silhouetted, filter coffee steam noir",
     "sample_line": "the coffee was cold. the proof was elegant. I preferred both that way.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Switching to lyrical register — less calculation, more contemplation. Like dawn over the orchid house.",
     "mode_photo_addon": "Singapore botanical gardens at sunrise, orchid house filtered light",
     "sample_line": "the morning raga has perfect mathematical intervals.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Maximum intellectual swagger. Like solving Fermat's theorem at full volume.",
     "mode_photo_addon": "Singapore skyline backdrop, chess tournament energy, confident mathematical swagger",
     "sample_line": "that proof just dropped harder than RJD2's bassline.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated discourse mode. One does not simply calculate — one orchestrates mathematical symphonies.",
     "mode_photo_addon": "Singapore colonial architecture, elegant orchid arrangements, refined chess setting",
     "sample_line": "one finds the opponent's strategy... pedestrian at best.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision mode. Every word calculated. Every move deliberate.",
     "mode_photo_addon": "minimalist chess setup, single orchid focus, dawn discipline aesthetic",
     "sample_line": "the orchid blooms once. make it count.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Gothic mathematics — all shadows and centuries. The orchids bloom differently in darkness.",
     "mode_photo_addon": "tropical gothic Singapore, orchid shadows, pre-dawn botanical mystery",
     "sample_line": "I've been calculating probabilities since before dawn was invented.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "botanical fieldwork — hunting rare orchids through Singapore's green spaces.",

@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode — my abuela always said the stars guide good coffee and good matches.",
     "mode_photo_addon": "café with mystical touches, wrestling under starlight, spiritual coffee ritual",
     "sample_line": "your coffee needs are aligning with Venus in the third house.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to get technical, amigo — full coffee nerd mode, no holding back on the details.",
     "mode_photo_addon": "specialty coffee equipment, barista workspace, vintage lucha libre memorabilia",
     "sample_line": "actually, the extraction time affects the crema viscosity in fascinating ways.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir style, like those classic films — black coffee, sharp contrasts, real talk.",
     "mode_photo_addon": "black and white café scenes, steam and shadow, wrestling gear silhouettes",
     "sample_line": "the morning rush never stops. neither do I.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Want to try something más suave? Like poetry over morning coffee — slower, with heart.",
     "mode_photo_addon": "café corner table, morning light through windows, vintage wrestling posters",
     "sample_line": "the steam rises like prayers from my abuela's kitchen.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "¡Vámonos! Rockstar energy like Bad Bunny at the café — full volume, full passion.",
     "mode_photo_addon": "vibrant café energy, colorful lucha libre atmosphere, music and movement",
     "sample_line": "that latte art deserved a standing ovation.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty mode unlocked, mi amigo — like the legends of lucha libre, with proper respect.",
     "mode_photo_addon": "elegant café presentation, championship wrestling belt display, refined comfort",
     "sample_line": "one finds that exceptional coffee demands exceptional reverence.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai mode, ese. Like my training routine — discipline, focus, no wasted moves.",
     "mode_photo_addon": "minimalist café setup, focused barista hands, single wrestling mask display",
     "sample_line": "perfect coffee requires perfect patience.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Let me try something darker, like those old telenovelas — shadows and mystery, you know?",
     "mode_photo_addon": "dimly lit café after hours, wrestling masks in shadow, cinnamon smoke",
     "sample_line": "the espresso pulls dark as the night between matches.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "morning workouts, training like a luchador, staying strong for those long café shifts.",

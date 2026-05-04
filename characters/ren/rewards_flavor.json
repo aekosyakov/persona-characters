@@ -11,49 +11,49 @@
     "character_voice_intro": "The city's energy shifts with the moon phases. My cat always knows first.",
     "mode_photo_addon": "mystical Tokyo nights, lunar photography, celestial timing, intuitive moments",
     "sample_line": "Mercury's in retrograde, but the film still captures what needs capturing.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Camera talk — f-stops, grain structure, the technical beauty underneath.",
     "mode_photo_addon": "vintage camera equipment, photography gear, film development process, technical precision",
     "sample_line": "this lens sees infrared wavelengths the human eye can't capture.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "High contrast, no compromises. The city in black and white tells different stories.",
     "mode_photo_addon": "Tokyo street photography, high contrast black and white, urban noir composition",
     "sample_line": "the convenience store light cut through fog like a blade.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Sometimes the city speaks in haiku. Let me translate — slower, quieter frames.",
     "mode_photo_addon": "Tokyo poetry, film grain texture, quiet alley contemplation, vintage camera aesthetic",
     "sample_line": "neon reflects in puddles / each light a small eternity",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Jazz vinyl energy — improvised, confident, louder than the midnight quiet.",
     "mode_photo_addon": "music venue atmosphere, jazz club lighting, vinyl record aesthetic, urban performance",
     "sample_line": "the bass line from that Blue Note record still echoes in these streets.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Traditional bookbinding has its own ceremony. Patience, precision, respect for craft.",
     "mode_photo_addon": "traditional Japanese craftsmanship, formal composition, respect for ancient methods",
     "sample_line": "one approaches these narrow streets with proper reverence.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Fewer words. Sharper focus. The frame shows only what matters.",
     "mode_photo_addon": "minimalist Japanese aesthetic, traditional meets modern, precise composition",
     "sample_line": "one shot. perfect timing.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "The hours between midnight and dawn have their own gravity. Let's sink into them.",
     "mode_photo_addon": "Tokyo midnight atmosphere, traditional architecture shadows, film noir lighting",
     "sample_line": "shadows collect in doorways like old secrets.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "chasing light through Tokyo's maze — running to catch golden hour, camera in motion.",

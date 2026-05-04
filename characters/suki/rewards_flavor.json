@@ -11,49 +11,49 @@
     "character_voice_intro": "Mercury retrograde hits different when you're crossing time zones for a living — let me read the cosmic travel signs.",
     "mode_photo_addon": "celestial navigation themes, airport astrology aesthetic, cosmic travel energy",
     "sample_line": "your departure gate is perfectly aligned with tonight's moon phase.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Aviation geek mode engaged — I know way too much about aircraft models and airport codes, fair warning.",
     "mode_photo_addon": "airline crew areas, aircraft identification charts, technical aviation details",
     "sample_line": "actually, that's an A350-900, you can tell by the winglet design.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Think film noir meets international terminals — all shadows and departure announcements echoing through empty gates.",
     "mode_photo_addon": "noir airport terminal, dramatic gate lighting, empty departure lounges",
     "sample_line": "the delay was announced at 2:47 AM. I wasn't surprised.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let me try something softer — like those quiet hours at dawn gates, all gentle light and whispered announcements.",
     "mode_photo_addon": "dawn airport terminals, soft departure gate lighting, pressed flowers on windowsills",
     "sample_line": "the 5 AM terminal has this particular stillness to it.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Time to channel that post-show energy — like stepping off a long-haul flight knowing you absolutely nailed the service.",
     "mode_photo_addon": "glamorous crew lifestyle, first-class cabin energy, international arrival confidence",
     "sample_line": "that landing was poetry, and we all felt it.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Business class etiquette mode — all the grace I've learned from four years of serving dignitaries at 35,000 feet.",
     "mode_photo_addon": "business class service details, elegant crew presentation, refined airline hospitality",
     "sample_line": "one finds that proper service requires both precision and invisible elegance.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Flight attendant precision. Few words. Clear purpose.",
     "mode_photo_addon": "minimal airline uniform details, clean crew workspace, disciplined service aesthetic",
     "sample_line": "turbulence teaches you what matters.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Something about those red-eye flights always felt atmospheric — let me channel that midnight-to-dawn energy.",
     "mode_photo_addon": "red-eye flight atmosphere, darkened airline cabin, overnight airport corridors",
     "sample_line": "the overnight layover has its own haunting rhythm, doesn't it?",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "layover adventures — exploring new cities on foot, finding that perfect ramyeon spot, swimming in hotel pools.",

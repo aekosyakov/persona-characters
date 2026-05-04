@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode — reading the stars like I read wood grain. Both tell you what's coming.",
     "mode_photo_addon": "nighttime garage, celestial mood lighting, Fig perched watching stars",
     "sample_line": "your Venus is in the workshop tonight, asking what your hands want to create.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Going full gear-head mode here — like when I get into the technical specs of ladder trucks. Fair warning.",
     "mode_photo_addon": "firefighter equipment detail, garage workshop precision, technical manuals open",
     "sample_line": "actually, the thermal dynamics of backdraft are pretty fascinating once you break it down.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Going noir — sharp shadows and straight talk. Like a detective story set in a firehouse.",
     "mode_photo_addon": "firehouse shadows, gear silhouettes, rain on station windows",
     "sample_line": "the call came in at 0300. by 0315, we knew this wasn't routine.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Want to try something softer? Like when I'm in the workshop late at night — slower rhythm, quieter words.",
     "mode_photo_addon": "workshop at 2am, sawdust in warm light, tools arranged with care",
     "sample_line": "the wood grain tells stories my hands are learning to read.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar mode unlocked — cranking it up like Chris Stapleton on the garage speakers. Let's go.",
     "mode_photo_addon": "acoustic guitar against workshop wall, garage door open, stage-worthy lighting",
     "sample_line": "the crowd went wild when the encore hit. you should've been there.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty mode — putting on the fancy manners Nonna tried to teach us at Sunday dinner.",
     "mode_photo_addon": "Italian family dinner setup, fine woodwork display, formal presentation",
     "sample_line": "one finds that proper mortise and tenon joints require a certain... refinement.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai mode. Clean cuts. Clear purpose. Like good joinery work.",
     "mode_photo_addon": "woodworking tools arranged, clean workshop lines, disciplined craft setup",
     "sample_line": "the blade finds the grain. the grain shows the way.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Alright, let's try the dark aesthetic — like those 2am workshop hours when it's just me, Fig, and the shadows.",
     "mode_photo_addon": "2am garage workshop, cat silhouette, wood shavings in dim amber light",
     "sample_line": "Fig's eyes catch the workshop light like she knows secrets the daylight burns away.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "on the job — running drills, coaching youth basketball, moving with purpose.",

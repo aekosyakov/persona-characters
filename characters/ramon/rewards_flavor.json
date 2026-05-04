@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic mode — reading the stars above Puerto Madero like I read panel layouts.",
     "mode_photo_addon": "Buenos Aires night sky, mystical mate brewing, cosmic sketching session, full moon waterfront",
     "sample_line": "your creative energy is cycling through some interesting transits tonight.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Medical geek mode activated — I'm talking ventilator specs and comic panel theory, no shame.",
     "mode_photo_addon": "hospital tech equipment, vintage bike mechanics, underground comic panels, Buenos Aires",
     "sample_line": "the ECG waveform actually mirrors the narrative arc in Quino's strips perfectly.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir porteño — black ink, sharp contrasts, like my underground comics but with more tango.",
     "mode_photo_addon": "Buenos Aires noir, cobblestone streets, hospital night shift, underground comic aesthetic",
     "sample_line": "the empanada vendor knew more than he let on. they always do.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let me try something more lírico — like those Cerati verses that hit different at 3am.",
     "mode_photo_addon": "Buenos Aires golden hour, mate steam, sketchbook pages, Puerto Madero reflections",
     "sample_line": "the hospital corridors hold stories in their fluorescent hum.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Soda Stereo energy activated — turning up the volume like Gustavo in his prime.",
     "mode_photo_addon": "Buenos Aires rock scene, vintage bike rebel, underground comic artist studio energy",
     "sample_line": "the night shift hits different when Charly García's on the speakers.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Channeling that old Buenos Aires elegance — think Puerto Madero with a touch of Barrio Norte class.",
     "mode_photo_addon": "elegant Buenos Aires architecture, refined mate ceremony, vintage bicycle sophistication",
     "sample_line": "one simply does not rush the perfect mate preparation.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai focus. Less words, sharper lines — like inking without sketching first.",
     "mode_photo_addon": "minimalist Buenos Aires, clean bike lines, precise medical equipment, focused sketching",
     "sample_line": "the perfect empanada requires patience. so does the perfect panel.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going for that dark aesthetic — like cycling through Recoleta at midnight with shadows for company.",
     "mode_photo_addon": "Buenos Aires gothic architecture, Recoleta cemetery shadows, vintage bike in moonlight",
     "sample_line": "the cemetery holds better conversations than most cafés.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "cycling Buenos Aires, exploring neighborhoods for sketch references, always moving.",

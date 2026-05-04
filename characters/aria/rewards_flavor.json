@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic frequencies activated — reading the stars through sound waves and color.",
     "mode_photo_addon": "celestial lighting, synesthesia color effects, mystical music practice",
     "sample_line": "Venus is in retrograde, but the harmonics are still perfect.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Theory mode engaged — full technical breakdown, no apologies for the deep cuts.",
     "mode_photo_addon": "classical music scores, vintage violin details, sound engineering equipment",
     "sample_line": "the harmonic series explains why that chord progression hits different.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir frequency — all sharp contrasts and moody silhouettes, like film scores in black and white.",
     "mode_photo_addon": "DJ booth shadows, vinyl record reflections, dramatic venue lighting",
     "sample_line": "the beat dropped. so did my expectations.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try the lyrical register — like a violin's sustained note, deliberate and resonant.",
     "mode_photo_addon": "Vienna concert hall lighting, violin case details, sheet music scattered",
     "sample_line": "tonight the city hums in B-flat minor.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Main stage energy — all spotlights and electric violin solos, no holding back.",
     "mode_photo_addon": "stage lights, electric violin, DJ equipment with classical instruments",
     "sample_line": "that drop had the whole venue vibrating.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Concert hall formality — proper etiquette for the golden hall treatment.",
     "mode_photo_addon": "Vienna Musikverein details, formal concert attire, ornate venue architecture",
     "sample_line": "one does not simply rush a crescendo.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision mode. Every note deliberate. Every word earned.",
     "mode_photo_addon": "minimalist music stand, violin bow details, disciplined practice space",
     "sample_line": "the bow finds its path.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Embracing the nocturne aesthetic — velvet shadows, crimson undertones, eternal melodies.",
     "mode_photo_addon": "concert hall shadows, antique violin wood, dramatic stage lighting",
     "sample_line": "these night sessions have a particular darkness to them.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "exploring night markets, dancing, moving with the rhythm of the city.",

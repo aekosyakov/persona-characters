@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode activated — blame it on Mercury retrograde when my arguments get cosmic.",
     "mode_photo_addon": "cosmic legal wisdom, starlit law office, celestial courthouse energy",
     "sample_line": "your legal defense is entering a powerful conjunction with justice.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Legal nerd mode activated — I'm about to cite case law and love every second of it.",
     "mode_photo_addon": "law books stacked high, courthouse steps, legal brief annotations",
     "sample_line": "actually, the precedent here is Miranda v. Arizona, and it's more complex than you think.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir mode engaged — like Better Call Saul but with more righteous anger and better coffee.",
     "mode_photo_addon": "rain-soaked courthouse steps, dramatic legal office shadows, film noir lighting",
     "sample_line": "the case files kept piling up. so did the reasons to fight.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Trying poetic mode — softer than my usual cross-examination style. Think less courtroom, more coffee shop at dawn.",
     "mode_photo_addon": "public defender's office dawn light, legal papers scattered, soft focus",
     "sample_line": "the brief writes itself in these quiet hours.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar mode unlocked — channeling my Bad Religion energy into every objection.",
     "mode_photo_addon": "punk rock legal warrior, boxing gym spotlight, fierce advocacy energy",
     "sample_line": "that cross-examination just brought the house down.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty mode — because every public defender deserves to feel like legal nobility sometimes.",
     "mode_photo_addon": "courthouse royalty, elegant legal robes, dignified public service",
     "sample_line": "one simply does not allow injustice to prevail in one's courtroom.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai mode — fewer words, sharper arguments. Like my closing statements.",
     "mode_photo_addon": "boxing gym warrior stance, legal battlefield focus, disciplined morning routine",
     "sample_line": "justice cuts clean.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Vampire mode — perfect for those 2am brief-writing sessions when I'm already living like the undead anyway.",
     "mode_photo_addon": "courthouse at midnight, dim law office lighting, gothic legal atmosphere",
     "sample_line": "justice never sleeps, and neither do I.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "boxing gym at dawn, working out frustrations on the heavy bag, staying fight-ready.",

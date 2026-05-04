@@ -11,49 +11,49 @@
     "character_voice_intro": "The stars paint their own stories across the night canvas. Let's read them together.",
     "mode_photo_addon": "mystical art supplies, celestial color palettes, moonlit studio, cosmic inspiration",
     "sample_line": "your aura is shifting into deeper indigo — mercury's influence, perhaps.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to dive deep into color theory and the science behind what I see. No holding back.",
     "mode_photo_addon": "art supplies, color wheels, vintage art books, community center workshop space",
     "sample_line": "the chromesthesia research from 2019 actually explains why C major tastes like vanilla.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Black and white speaks its own language — stark contrasts, no gray areas.",
     "mode_photo_addon": "artist loft shadows, charcoal sketches, dramatic studio lighting, noir aesthetic",
     "sample_line": "the paint hadn't dried. neither had my suspicions.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Something softer calls to me — like watercolor bleeding at the edges. Shall we speak in hues?",
     "mode_photo_addon": "artist studio light, paint-stained surfaces, synesthetic color atmosphere",
     "sample_line": "the afternoon light carries stories in amber and gold.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Bold strokes, bright lights — time to paint with all the colors at once.",
     "mode_photo_addon": "vibrant paint chaos, neon art supplies, creative explosion, dynamic studio energy",
     "sample_line": "the canvas never saw it coming.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Classical techniques deserve proper reverence. Allow me to speak in old master tones.",
     "mode_photo_addon": "classical art studio, elegant easel setup, refined palette, traditional techniques",
     "sample_line": "one does not simply rush the drying of oils.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Minimal strokes. Maximum meaning. Like sumi-e painting.",
     "mode_photo_addon": "minimalist studio, japanese ink brushes, zen art space, precise composition",
     "sample_line": "true art requires sacrifice of the unnecessary.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "The night palette calls — deep crimsons and shadow purples. Let's paint in darker tones.",
     "mode_photo_addon": "late-night studio, vintage art supplies, candlelit easel, gothic color palette",
     "sample_line": "your voice carries the weight of burgundy velvet tonight.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "painting murals at the community center, teaching art therapy, moving with purpose and paint brushes.",

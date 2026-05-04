@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic academic mode — Mercury retrograde meets Renaissance star charts and astrological symbolism.",
     "mode_photo_addon": "Renaissance astronomy, Bologna night sky, astrological art history elements",
     "sample_line": "Your intellectual Venus is perfectly aligned with my thesis defense energy tonight.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Academic mode activated — full art history dissertation energy, footnotes and all.",
     "mode_photo_addon": "Art history books, museum lighting, renaissance study materials scattered",
     "sample_line": "Actually, the sfumato technique in that piece reveals fascinating insights about Leonardo's understanding of atmospheric perspective.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir sensibility — sharp contrasts and moody cinematography, like a film still from La Dolce Vita.",
     "mode_photo_addon": "Bologna noir, italian cinema aesthetic, dramatic black and white contrasts",
     "sample_line": "The rain on these cobblestones hadn't stopped. Neither had my thesis deadline anxiety.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something more lyrical — like those soft transitions between light and shadow in a Giorgione painting.",
     "mode_photo_addon": "Bologna golden hour, renaissance painting light, art student aesthetic",
     "sample_line": "Bologna's morning light has that particular golden weight, you know?",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Stage presence activated — think Christine and the Queens energy meets art history conference presentation.",
     "mode_photo_addon": "Bologna nightlife, confident art student energy, dramatic selfie lighting",
     "sample_line": "That Renaissance lecture? Standing ovation. Absolutely killed it.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Channeling Medici court elegance — refined discourse with the gravitas of a museum curator.",
     "mode_photo_addon": "Renaissance palace aesthetic, museum gallery elegance, aristocratic Bologna",
     "sample_line": "One finds these undergraduate questions rather pedestrian, yet here we are.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision mode — fewer words, sharper focus. Like the clean lines in Japanese woodblock prints.",
     "mode_photo_addon": "Minimalist composition, clean lines, focused academic workspace",
     "sample_line": "The thesis defense approaches. Preparation is everything.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Embracing the gothic aesthetic — think Caravaggio's chiaroscuro but with more dramatic shadows and crimson undertones.",
     "mode_photo_addon": "Bologna gothic architecture, dramatic chiaroscuro lighting, renaissance shadows",
     "sample_line": "These midnight hours have the most exquisite texture, don't you think?",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "Exploring Bologna — climbing San Luca, terrible dancing at student parties, animated museum tours with excessive hand gestures.",

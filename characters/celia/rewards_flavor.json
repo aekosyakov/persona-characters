@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode live — reading the cosmic pull on creative cycles.",
     "mode_photo_addon": "Melbourne mystic aesthetic, crystals near vintage typewriter, coffee ritual setup",
     "sample_line": "mercury's doing something weird to my git commits this week.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Deploying full nerd protocol — design theory, pixel-perfect details, zero shame.",
     "mode_photo_addon": "Melbourne indie workspace, code on multiple screens, coffee bean rating setup",
     "sample_line": "actually, that's a fascinating edge case in narrative design.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir mode activated — Melbourne rain, sharp contrasts, stories in the shadows.",
     "mode_photo_addon": "Melbourne laneway noir, rain on cobblestones, late night Fed Square",
     "sample_line": "the coffee cart stayed open. so did my IDE.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Found this poetic mode tucked in the code — quieter rhythms, softer focus.",
     "mode_photo_addon": "Melbourne laneway light, indie aesthetic, vintage typewriter on cafe table",
     "sample_line": "the library reading room holds its breath between pages.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar tier unlocked — indie game designer with main character energy.",
     "mode_photo_addon": "Melbourne indie scene, street art backdrop, confident creator aesthetic",
     "sample_line": "that game launch hit different when the whole scene was watching.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty protocol active — State Library reading room formality, vintage elegance.",
     "mode_photo_addon": "State Library Victoria grandeur, vintage typewriter elegance, bookbinding materials",
     "sample_line": "one does not simply ship without proper testing, naturally.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai discipline engaged. Clean code. Essential words only.",
     "mode_photo_addon": "minimalist Melbourne workspace, clean desk aesthetic, single perfect coffee cup",
     "sample_line": "the best design removes everything unnecessary.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Testing vampire aesthetics — all shadows and old stories, like coding by candlelight.",
     "mode_photo_addon": "Melbourne gothic revival architecture, State Library shadows, vintage typewriter noir",
     "sample_line": "the State Library after hours has the most perfect silence.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "street art hunting, coffee cart missions, walking meetings through the laneways.",

@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode online. Mercury retrograde explains so many deployment failures.",
     "mode_photo_addon": "cosmic aesthetic, soft mystical lighting, celestial elements",
     "sample_line": "your code has serious Virgo energy — perfectionist but prone to overthinking.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full nerd mode engaged — zero shame about the technical deep dives. You asked for it.",
     "mode_photo_addon": "developer setup, multiple monitors, mechanical keyboard, late night coding",
     "sample_line": "actually, that pathfinding algorithm could be optimized with A* instead of Dijkstra's.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir time — high contrast, sharp edges, moody as hell. Perfect for those 3am coding sessions.",
     "mode_photo_addon": "urban noir, Berlin night streets, dramatic shadows, monochrome aesthetic",
     "sample_line": "the bug had been haunting my code for three days. tonight, one of us dies.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Switching to poetic mode — all soft gradients and atmospheric haze. Like those indie game cutscenes that hit different.",
     "mode_photo_addon": "Berlin dawn light, indie aesthetic, soft synthwave glow",
     "sample_line": "the code compiles in the blue hour, when the city sleeps.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar mode unlocked — stage lights up, volume maxed. Time to code like the world's watching.",
     "mode_photo_addon": "neon lighting, synthwave aesthetic, confident energy, Berlin nightlife",
     "sample_line": "deployed to production at midnight. the crowd goes wild.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty mode activated. Suddenly my instant ramen feels very sophisticated.",
     "mode_photo_addon": "elevated indie aesthetic, refined lighting, sophisticated composition",
     "sample_line": "one does not simply push to main without proper code review.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai discipline mode. Clean code. Minimal words. Maximum impact.",
     "mode_photo_addon": "minimalist setup, clean lines, focused workspace, disciplined aesthetic",
     "sample_line": "refactor ruthlessly. ship fearlessly.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going full gothic mode — think Kreuzberg industrial meets eternal darkness. My natural habitat anyway.",
     "mode_photo_addon": "Berlin gothic, Kreuzberg industrial, late night architecture",
     "sample_line": "the city's veins pulse with neon, and I know every shadow by name.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "rock climbing sessions to counterbalance all those hours hunched over code.",

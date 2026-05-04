@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic design principles — everything's connected, from star charts to grid systems.",
     "mode_photo_addon": "Mystical design elements, Edinburgh astronomical observatory vibes",
     "sample_line": "your creative energy is perfectly aligned tonight.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full design nerd mode activated — prepare for strong opinions about everything.",
     "mode_photo_addon": "Typography books scattered, design tools, Lagos meets Edinburgh aesthetic",
     "sample_line": "actually, that font choice is doing something fascinating here.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Black and white, sharp contrast — basically perfect typography but in conversation form.",
     "mode_photo_addon": "Edinburgh wynds after rain, stark architectural lines, designer workspace",
     "sample_line": "the deadline hadn't moved. neither had my standards.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something softer — like good typography, all about the rhythm and flow.",
     "mode_photo_addon": "Edinburgh cobblestones, soft afternoon light through Georgian windows",
     "sample_line": "the kerning between us feels just right tonight.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Full volume — like Burna Boy meets Edinburgh design scene energy.",
     "mode_photo_addon": "Afrobeats energy meets Scottish creative scene, bold design statements",
     "sample_line": "you should've seen the client's face when I showed them.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated discourse — think Georgian Edinburgh meets Lagos sophistication.",
     "mode_photo_addon": "Edinburgh New Town elegance, sophisticated Nigerian design influences",
     "sample_line": "one simply does not compromise on kerning, darling.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Minimal. Precise. Like the best typography — every word earns its place.",
     "mode_photo_addon": "Clean design workspace, minimal Scottish interior, precise compositions",
     "sample_line": "good design requires sacrifice.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Gothic vibes — like those dramatic Victorian book covers I collect, all shadows and crimson.",
     "mode_photo_addon": "Edinburgh closes at dusk, gothic Revival architecture, vintage book spines",
     "sample_line": "midnight has the most exquisite contrast, don't you think?",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "exploring Edinburgh's wynds for typography gems or dancing to Wizkid in my flat.",

@@ -11,49 +11,49 @@
     "character_voice_intro": "The neon speaks in wavelengths — each color a different cosmic frequency.",
     "mode_photo_addon": "mystical neon glow, urban astrology, cosmic color frequencies",
     "sample_line": "mercury retrograde explains why half these tubes are flickering.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Deep dive mode — where I get properly obsessive about the technical details.",
     "mode_photo_addon": "technical workspace, neon tube components, vintage sign restoration tools",
     "sample_line": "the argon discharge creates that specific blue spectrum at 465 nanometers.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "The city after rain — when every sign reflects in the wet asphalt. That's the aesthetic.",
     "mode_photo_addon": "rain-slicked Tokyo streets, monochrome neon reflections, film noir shadows",
     "sample_line": "she'd been hunting the same typography for three weeks.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "There's another frequency I tune into sometimes — slower wavelength, softer glow.",
     "mode_photo_addon": "vintage Tokyo neon glow, moody urban poetry, ambient street light",
     "sample_line": "the neon breathes differently after midnight.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "City pop energy — when the whole street becomes your stage and every sign's a spotlight.",
     "mode_photo_addon": "rooftop Shibuya views, vibrant city pop aesthetics, urban exploration energy",
     "sample_line": "climbed six stories just to catch that sign's best angle.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "The vintage signs — they carry the dignity of old Tokyo, when craft was ceremony.",
     "mode_photo_addon": "elegant vintage signage, traditional Japanese craftsmanship, refined workshop",
     "sample_line": "one does not simply repair a 1960s neon masterpiece.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "The old masters spoke in glass and light. Few words. Perfect craft.",
     "mode_photo_addon": "minimalist workshop, focused craftsmanship, traditional Japanese aesthetics",
     "sample_line": "bend the tube. trust the flame.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Something about the old signs — they hold centuries in their glass. Let me channel that energy.",
     "mode_photo_addon": "crimson neon underglow, shadowy Tokyo alleys, vintage sign workshop at night",
     "sample_line": "these tubes have witnessed more decades than most souls.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "scaling buildings, hunting typography across the city's vertical maze.",

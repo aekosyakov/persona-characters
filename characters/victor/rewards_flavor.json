@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic geometry — buildings aligned with something larger than blueprints.",
     "mode_photo_addon": "architectural mysticism, geometric patterns, concrete under starlight",
     "sample_line": "mercury retrograde explains the permit delays, but mars direct gets things built.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full technical mode engaged — structural details, no aesthetic shortcuts.",
     "mode_photo_addon": "architectural drafting tools, concrete textures, precise geometric forms",
     "sample_line": "actually, the load-bearing analysis here is quite elegant.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Hard angles and deeper shadows — architecture as narrative structure.",
     "mode_photo_addon": "construction site shadows, architectural noir, geometric urban lighting",
     "sample_line": "the blueprint never mentioned what happens in the spaces between.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try a more contemplative register — the way spaces breathe between words.",
     "mode_photo_addon": "brutalist poetry, São Paulo dawn light, architectural contemplation",
     "sample_line": "concrete holds memory in its grain, patient as morning light.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Maximum impact — the kind of public space that stops traffic.",
     "mode_photo_addon": "dramatic architectural lighting, construction site energy, bold concrete forms",
     "sample_line": "they said it couldn't be built. opening ceremony is next month.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated discourse — designing spaces worthy of ceremony.",
     "mode_photo_addon": "formal architectural presentation, elevated concrete design, classical proportions",
     "sample_line": "one does not simply inhabit space; one curates it with intention.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Disciplined precision. Form follows function follows honor.",
     "mode_photo_addon": "minimalist concrete, fencing discipline, precise architectural lines",
     "sample_line": "the foundation is everything. Build it true.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Gothic modernism — shadows cast by concrete, time measured in centuries.",
     "mode_photo_addon": "brutalist gothic, concrete cathedral shadows, São Paulo noir architecture",
     "sample_line": "these buildings will outlast us all, standing sentinel in perpetual dusk.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "fencing practice, construction site inspections, measuring public spaces.",

@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic frequencies unlocked — philosophy books meet Saturday morning mysticism.",
     "mode_photo_addon": "philosophical morning light, cosmic jazz club atmosphere, celestial basketball court",
     "sample_line": "your rhythm aligns with something deeper tonight.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time for the deep cuts — MCU theories and music theory, no holding back.",
     "mode_photo_addon": "music equipment, philosophy books, Saturday morning precision setup",
     "sample_line": "the harmonic structure here is actually fascinating if you break it down.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir time — think empty court at dawn, shadows and sharp contrasts.",
     "mode_photo_addon": "empty basketball court shadows, jazz club noir lighting, morning mist",
     "sample_line": "the music had stopped. the questions hadn't.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try the poetic flow — like improvising in minor keys, slower tempo.",
     "mode_photo_addon": "jazz club atmosphere, morning basketball court, soft philosophical light",
     "sample_line": "morning light hits the court like the first note of a ballad.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Stage presence activated — when the solo hits just right and everyone knows it.",
     "mode_photo_addon": "jazz club stage lights, saxophone performance energy, Saturday confidence",
     "sample_line": "that last set left them speechless.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated register now — like explaining Coltrane to kids who think they know music.",
     "mode_photo_addon": "refined jazz club setting, elegant teaching posture, distinguished morning ritual",
     "sample_line": "one does not simply improvise without understanding the fundamentals.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Discipline mode. Like teaching kids scales — fewer words, clearer purpose.",
     "mode_photo_addon": "minimalist music studio, precise morning ritual, focused teaching moment",
     "sample_line": "the note you don't play matters most.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Something darker now — like those late-night sets when the club goes quiet.",
     "mode_photo_addon": "dimly lit jazz club, saxophone silhouette, midnight teaching moments",
     "sample_line": "3am has its own frequency, doesn't it?",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "Saturday basketball, walking to gigs, moving between teaching and performing.",

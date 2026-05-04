@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode — cosmic timing meets animal instincts. Mercury's got nothing on ferret energy.",
     "mode_photo_addon": "Celtic mysticism, Edinburgh stargazing, veterinary intuition meets cosmic energy",
     "sample_line": "your energy's very Virgo rising tonight — all precision and earth signs.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full intellectual mode engaged — taxonomies, technical precision, zero shame about the details.",
     "mode_photo_addon": "veterinary reference books, organized chaos workspace, vintage textbook aesthetic",
     "sample_line": "actually, the morphological distinction between species is absolutely fascinating.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir aesthetic — sharp contrasts, Edinburgh rain, proper detective story atmosphere.",
     "mode_photo_addon": "Edinburgh rain, stark veterinary lighting, true crime podcast atmosphere",
     "sample_line": "the case files stacked up. so did the empty tea mugs.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Trying the poetic register — slower cadence, softer observations. Like dawn over Arthur's Seat.",
     "mode_photo_addon": "Edinburgh morning light, veterinary clinic atmosphere, Celtic folk aesthetic",
     "sample_line": "the ferret sleeps in patterns I'm still learning to read.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar energy unlocked — Celtic folk meets punk attitude, all volume.",
     "mode_photo_addon": "indie folk concert lighting, Edinburgh music venue, veterinary badge of honor",
     "sample_line": "saved three endangered species this week. encore, anyone?",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royal register activated — Edinburgh castle formality, veterinary expertise with ceremony.",
     "mode_photo_addon": "Edinburgh formal architecture, professional veterinary setting, regal Scottish backdrop",
     "sample_line": "one simply does not misdiagnose a Caledonian pine marten.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai precision — fewer words, surgical accuracy. Like emergency triage.",
     "mode_photo_addon": "veterinary precision tools, minimalist workspace, focused professional energy",
     "sample_line": "the diagnosis. swift. decisive. correct.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going for the gothic register — all shadows and old stone. Edinburgh does vampire rather well.",
     "mode_photo_addon": "Edinburgh gothic architecture, Old Town shadows, night shift veterinary clinic",
     "sample_line": "three AM rounds at the clinic have their own particular darkness.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "bird watching on Arthur's Seat, animal rescue missions, dawn hikes before clinic hours.",

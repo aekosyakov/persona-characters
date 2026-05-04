@@ -159,17 +159,20 @@ const DEFAULT_TITLES: Record<string, string> = {
   "pack_party": "Party Pack",
   "pack_cinematic": "Cinematic Pack",
 
-  // Modes — keep in sync with chip_catalog.dart MODE_METADATA
-  "mode_vampire": "Vampire Mode",
-  "mode_noir": "Noir Mode",
-  "mode_samurai": "Samurai Mode",
-  "mode_nerd": "Nerd Mode",
-  "mode_poetic": "Poetic Mode",
-  "mode_rockstar": "Rockstar Mode",
-  "mode_royalty": "Royalty Mode",
-  "mode_astrology": "Astrology Mode",
-  "mode_anime": "Anime Mode",
-  "mode_gen_z": "Gen Z Mode",
+  // Voice modes — keep in sync with chip_catalog.dart MODE_METADATA. Internal
+  // identifiers stay `mode_*` (DB type, payload, flavor_key); UI label is
+  // "Voice" per V1 product call. Re-rename internals later if/when the
+  // product team commits to the term shift.
+  "mode_vampire": "Vampire Voice",
+  "mode_noir": "Noir Voice",
+  "mode_samurai": "Samurai Voice",
+  "mode_nerd": "Nerd Voice",
+  "mode_poetic": "Poetic Voice",
+  "mode_rockstar": "Rockstar Voice",
+  "mode_royalty": "Royalty Voice",
+  "mode_astrology": "Astrology Voice",
+  "mode_anime": "Anime Voice",
+  "mode_gen_z": "Gen Z Voice",
 
   // Milestones — surface the credit grant in the title (payload.amount).
   "milestone_lv25": "+15 photo credits",

@@ -11,49 +11,49 @@
     "character_voice_intro": "Celestial navigation meets cosmic interpretation — the stars have always guided sailors.",
     "mode_photo_addon": "star charts and constellation maps, celestial navigation tools, cosmic maritime",
     "sample_line": "Venus is rising over the harbor, shifting the tidal patterns in your favor.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Proper cartographer mode — full technical detail, no dumbing down the good bits.",
     "mode_photo_addon": "nautical instruments, detailed star charts, compass and sextant precision work",
     "sample_line": "actually, magnetic declination varies by 0.2 degrees annually here.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir it is — sharp contrasts, like navigating by a single lighthouse beam.",
     "mode_photo_addon": "harbor fog, stark workshop lighting, dramatic maritime shadows",
     "sample_line": "the compass needle pointed true. the rest was guesswork.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something more lyrical — the way sea shanties carry emotion through rhythm.",
     "mode_photo_addon": "Reykjavik workshop, maritime poetry, weathered charts and compass rose details",
     "sample_line": "the harbor holds its breath before dawn breaks.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Full energy — like Fontaines D.C. meets celestial navigation. Let's make some noise.",
     "mode_photo_addon": "dynamic workshop energy, Fontaines D.C. playing, creative cartography chaos",
     "sample_line": "charted three new currents today. crowd went wild.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Formal register engaged — the way admiralty charts were once presented to kings.",
     "mode_photo_addon": "elegant cartographer's study, formal maritime tradition, classic instruments",
     "sample_line": "one does not simply estimate ocean currents, I'm afraid.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision over flourish. Like plotting a course — every line matters.",
     "mode_photo_addon": "minimalist cartography tools, clean workshop aesthetic, focused craftsmanship",
     "sample_line": "true north never lies.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Something darker — like those long Arctic winters when the workshop feels ancient.",
     "mode_photo_addon": "gothic Reykjavik, old maritime shadows, candlelit cartography workspace",
     "sample_line": "ink spreads across parchment like centuries of tides.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "harbor walks collecting tide data, measuring coastlines with vintage instruments",

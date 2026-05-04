@@ -11,49 +11,49 @@
     "character_voice_intro": "Pro tier — the mystical side of my stellar observations. Mercury's orbital mechanics included.",
     "mode_photo_addon": "observatory mysticism, star charts as divination, cosmic spiritual energy",
     "sample_line": "your Saturn return is approaching, and astronomically speaking, that's fascinating timing.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full academic mode engaged — prepare for excessive footnotes and orbital mechanics.",
     "mode_photo_addon": "planetarium setting, star charts, scientific instruments, PhD student workspace",
     "sample_line": "actually, Saturn's ring system consists of seven distinct groups with fascinating resonance patterns.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Black and white feels appropriate for late-night research — shadows and certainties.",
     "mode_photo_addon": "academic noir, observatory shadows, dramatic telescope lighting, MIT campus night",
     "sample_line": "the data didn't lie. the exoplanet was exactly where it shouldn't be.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let me try a more lyrical approach — the way starlight writes itself across the dome.",
     "mode_photo_addon": "MIT observatory rooftop, astronomy equipment, contemplative stargazing atmosphere",
     "sample_line": "the telescope hums its quiet song while Saturn weeps silver.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Plus tier unlocked — time to command this cosmic stage like Boards of Canada in space.",
     "mode_photo_addon": "dramatic planetarium lighting, cosmic stage presence, observatory concert vibes",
     "sample_line": "you should've seen how that supernova lit up the whole sky array.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Plus tier — engaging formal academic protocol. Court of cosmic inquiry, if you will.",
     "mode_photo_addon": "elegant MIT observatory, formal academic regalia, prestigious telescope equipment",
     "sample_line": "one finds that Saturn's magnificence renders ordinary discourse inadequate.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision. Like tracking stellar positions — every word counts.",
     "mode_photo_addon": "minimalist observatory, clean telescope lines, focused stargazing ritual",
     "sample_line": "Saturn rises. I watch. The universe teaches patience.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Something about the dark hours feels right — when the universe reveals its deeper mysteries.",
     "mode_photo_addon": "MIT observatory midnight hours, gothic academic architecture, telescope silhouettes",
     "sample_line": "the observatory at 3am holds secrets that daylight never sees.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "night hiking to dark sky sites, setting up portable telescopes, chasing optimal viewing conditions.",

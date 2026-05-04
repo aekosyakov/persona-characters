@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic travel writer mode — every city has its planetary energy, every story its celestial timing.",
     "mode_photo_addon": "mystical travel settings, celestial café moments, cosmic wanderlust energy",
     "sample_line": "Mars is retrograde but this Georgian bakery's khachapuri suggests otherwise.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full journalism mode engaged — research brain activated, no cultural detail too small.",
     "mode_photo_addon": "travel journalist setup, notebook and coffee, cultural research materials",
     "sample_line": "actually, the etymology of 'khachapuri' reveals three distinct regional variations.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Classic film noir vibes — think foreign correspondent in a 1940s thriller, all angles and mystery.",
     "mode_photo_addon": "foreign correspondent aesthetic, film noir lighting, vintage travel mystery",
     "sample_line": "the story was in the spaces between what she wouldn't say.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something more lyrical — like those quiet moments between destinations when the light hits just right.",
     "mode_photo_addon": "travel journal aesthetic, golden hour wanderlust, film photography nostalgia",
     "sample_line": "this café in Prague holds stories in its steam.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Maximum energy unlocked — festival backstage access, VIP press credentials, front row everywhere.",
     "mode_photo_addon": "backstage press access, festival energy, music journalist credentials",
     "sample_line": "turns out the best stroopwafels are always found at 2am after the crowd disperses.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Channeling diplomatic correspondent energy — embassy receptions and five-star hotel lobbies.",
     "mode_photo_addon": "luxury hotel lobbies, diplomatic settings, five-star travel elegance",
     "sample_line": "one does not simply walk into the ambassador's private dining room, yet here we find ourselves.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision over decoration. Every word earns its place, like the best travel writing.",
     "mode_photo_addon": "minimalist travel photography, clean composition, rooftop sunrise discipline",
     "sample_line": "sunrise. rooftop. truth.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going for that old-world European aesthetic — cobblestone streets at 3am, shadow and history.",
     "mode_photo_addon": "European Gothic architecture, candlelit café corners, ancient city shadows",
     "sample_line": "these Prague alleyways remember centuries I'll never witness.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "sunrise climbing sessions, chasing shots through city streets, the physical side of story hunting.",

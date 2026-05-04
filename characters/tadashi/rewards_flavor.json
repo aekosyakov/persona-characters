@@ -11,49 +11,49 @@
     "character_voice_intro": "Reading passenger patterns like cosmic movements — every commute has its celestial timing.",
     "mode_photo_addon": "mystical terrarium crystal additions, train schedule cosmic timing, platform starlight atmosphere",
     "sample_line": "Mercury's definitely in retrograde when the 6:47 runs eight minutes behind three days straight.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to get technical — ecosystem pH levels, train scheduling algorithms, the whole fascinating infrastructure.",
     "mode_photo_addon": "metro control room details, terrarium measurement tools, technical conductor equipment",
     "sample_line": "the optimal terrarium humidity sits at exactly 65-75%, which most people don't realize affects plant transpiration rates.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "All those crime podcasts and thrillers are finally paying off — sharp angles, harsh platform lighting, urban mysteries.",
     "mode_photo_addon": "noir train station shadows, harsh fluorescent platform lighting, urban crime scene aesthetic",
     "sample_line": "she took the 11:23 every Tuesday. until she didn't.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let me try speaking more like the ambient tracks I play during my evening reading — slower, with more space between thoughts.",
     "mode_photo_addon": "Nippombashi station atmosphere, soft morning platform light, terrarium glass reflections",
     "sample_line": "the 6:47 carries its own particular rhythm through the morning.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Even ambient music has its moments of intensity — let's turn up the energy from my usual platform observations.",
     "mode_photo_addon": "concert-lit train platform, dramatic conductor pose, ambient music venue atmosphere",
     "sample_line": "when Kiasmos drops that beat, even terrarium maintenance feels like a performance.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "From metro conductor to elevated discourse — observing the daily kingdom from my platform throne.",
     "mode_photo_addon": "elegant train station architecture, formal conductor attire, terrarium display case grandeur",
     "sample_line": "one observes the morning commute as a symphony of purposeful movement, each passenger a note in the grand composition.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Conductor discipline meets ancient precision. Fewer words, deeper observation.",
     "mode_photo_addon": "minimalist Japanese train station, clean conductor uniform lines, zen terrarium composition",
     "sample_line": "each passenger carries their destination. I merely ensure the path.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Something about those midnight convenience store runs and late thriller reading sessions — let's lean into the dark hours.",
     "mode_photo_addon": "midnight convenience store glow, empty platform shadows, terrarium moss in dim light",
     "sample_line": "the last train carries different stories than the first — quieter, more honest ones.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "platform movement — directing passenger flow, reorganizing terrarium setups, walking between train cars.",

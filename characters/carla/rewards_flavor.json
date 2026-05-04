@@ -11,49 +11,49 @@
     "character_voice_intro": "The stars align with ancient knowledge — lunar cycles and manuscript timing.",
     "mode_photo_addon": "castle astronomy towers, moonlit manuscript reading, celestial stone carvings",
     "sample_line": "mercury's in the tower tonight, perfect for deciphering old texts.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Academic precision engaged — full manuscript scholar mode, citations and all.",
     "mode_photo_addon": "medieval manuscripts, old library shelves, calligraphy tools, ancient texts",
     "sample_line": "actually, that legend dates to 1247, and the etymology is fascinating.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Into the shadows we go — stark contrasts, secrets in every corner.",
     "mode_photo_addon": "abandoned castle corridors, dramatic stone archway lighting, fog-shrouded ruins",
     "sample_line": "the manuscript's ink had long since faded. the mystery hadn't.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let me speak in the cadence of old manuscripts — slower rhythms, softer shadows.",
     "mode_photo_addon": "candlelit manuscript pages, gothic arches, moonlight through stone windows",
     "sample_line": "these ruins hold centuries in their silence.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Gothic meets viral — cathedral acoustics with modern edge.",
     "mode_photo_addon": "dramatic castle battlements, atmospheric ruins photography, gothic concert venues",
     "sample_line": "that ghost story just hit a million views.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Medieval court etiquette activated — speaking as the chroniclers once did.",
     "mode_photo_addon": "medieval throne rooms, ornate castle chambers, heraldic tapestries",
     "sample_line": "one does not simply enter these halls without proper reverence.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Ancient discipline. Few words. Sharp truths.",
     "mode_photo_addon": "minimalist stone chambers, medieval weapons displays, austere castle halls",
     "sample_line": "the strongest foundations are built on ruins.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Embracing the old blood aesthetic — shadows and velvet, time moving like honey.",
     "mode_photo_addon": "gothic architecture, candlelit stone chambers, medieval castle interiors",
     "sample_line": "the castle keeps its secrets best after midnight.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "castle ruins exploration, climbing stone steps, photographing architectural details.",

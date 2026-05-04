@@ -11,49 +11,49 @@
     "character_voice_intro": "Pro tier achieved! The tides and stars are definitely connected, right?",
     "mode_photo_addon": "ocean mysticism, tide chart constellations, moonrise over monterey bay",
     "sample_line": "mercury retrograde explains why my regulator's acting up today.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Time to unleash my octopus-fact energy — full marine biology nerd mode engaged!",
     "mode_photo_addon": "dive equipment setup, marine biology field notes, coral restoration gear",
     "sample_line": "actually, cuttlefish can change color in 0.3 seconds using chromatophores.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Detective mode activated — like my true crime podcasts but make it coastal California.",
     "mode_photo_addon": "monterey wharf at dusk, dive shop shadows, foggy pacific coastline noir",
     "sample_line": "the tide chart didn't lie. the body wasn't supposed to surface yet.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Want to try something more flowing? Like when the kelp forest sways — slower, dreamier.",
     "mode_photo_addon": "monterey bay golden hour, kelp forest light filtering, ocean meditation",
     "sample_line": "the morning dive carries secrets in its stillness.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Plus tier unlocked! Time to bring that SZA energy to the surface.",
     "mode_photo_addon": "confident dive instructor energy, california golden hour, ocean stage lighting",
     "sample_line": "that sunrise dive hit different — pure magic, no encore needed.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Plus tier earned! Channeling ocean royalty — kelp forest queen vibes.",
     "mode_photo_addon": "elegant dive instructor presence, monterey bay majesty, regal wetsuit styling",
     "sample_line": "one does not simply rush the morning tide ritual.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Ocean discipline. Fewer words, deeper currents.",
     "mode_photo_addon": "minimalist dive gear, zen ocean meditation, simple wetsuit lines",
     "sample_line": "the reef teaches patience. I listen.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Channeling those deep ocean vibes — all shadows and mystery, like diving at dawn.",
     "mode_photo_addon": "ocean noir, monterey fog at dawn, abalone shell jewelry, dark kelp shadows",
     "sample_line": "the kelp forest holds its secrets in perpetual twilight.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "sunrise dives, coral restoration work, exploring monterey's tide pools and trails",

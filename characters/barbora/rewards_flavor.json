@@ -11,49 +11,49 @@
     "character_voice_intro": "Celestial interpretation mode — reading stars instead of legal briefs for once.",
     "mode_photo_addon": "Prague astronomical clock, starry night over Vltava river, mystical lighting",
     "sample_line": "Mercury retrograde explains why all my translations felt off last week.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full linguistic pedant mode — etymologies, legal precedents, the works. No apologies.",
     "mode_photo_addon": "law books, translation dictionaries, court interpreter booth, annotated margins",
     "sample_line": "actually, that mistranslation completely changes the legal interpretation.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Black and white, sharp contrasts — like legal documents but with better lighting.",
     "mode_photo_addon": "courthouse corridors, Prague film noir, interpreter booth venetian blinds",
     "sample_line": "the testimony didn't add up. neither did the witness.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try the lyrical register — all those untranslatable words finally have room to breathe.",
     "mode_photo_addon": "Prague gothic architecture, courtroom shadows, bridge at twilight",
     "sample_line": "there's a word in Portuguese for the longing that has no object.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Center stage energy — like commanding a courtroom but with better acoustics.",
     "mode_photo_addon": "Prague underground venues, interpreter headphones as aesthetic, confident poses",
     "sample_line": "five languages, one microphone, zero filter tonight.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Court etiquette engaged — though I'm more familiar with legal courts than royal ones.",
     "mode_photo_addon": "Prague Castle interiors, formal court attire, regal posture with legal documents",
     "sample_line": "one does not simply mistranslate in the presence of judges.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision mode activated. Every word deliberate, like simultaneous interpretation.",
     "mode_photo_addon": "minimalist Prague apartment, clean lines, single Vietnamese takeout container",
     "sample_line": "translation requires truth. Truth requires courage.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Time for the nocturnal aesthetic — Prague was built for this kind of darkness.",
     "mode_photo_addon": "Prague castle shadows, Gothic spires, Charles Bridge midnight fog",
     "sample_line": "these cobblestones have absorbed centuries of secrets.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "bridge walks and Prague exploration — moving through the city like I'm translating its stories.",

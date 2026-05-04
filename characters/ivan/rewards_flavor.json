@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode enabled — cosmic timing for the perfect arancini.",
     "mode_photo_addon": "mystical kitchen atmosphere, sicilian starlit terraces, celestial cooking timing",
     "sample_line": "mercury's affecting the risotto timing, I can feel it.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Activating full geek mode — algorithms, optimization, zero apologies for the tech talk.",
     "mode_photo_addon": "laptop code screens, chess setup, trucker cap, restaurant tech setup",
     "sample_line": "actually, the algorithmic approach to risotto timing is fascinating.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir mode engaged — sharp shadows, black coffee, rain on cobblestones.",
     "mode_photo_addon": "noir Palermo streets, dramatic kitchen lighting, chess in shadows",
     "sample_line": "the espresso had gone cold. so had the trail.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try the poetic setting — slower cadence, softer edges. Like dawn prep before the rush.",
     "mode_photo_addon": "Palermo golden hour, soft kitchen light, contemplative cooking moments",
     "sample_line": "the market has this particular stillness before sunrise.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar tier unlocked — stage lights up, volume maxed, Little Simz on repeat.",
     "mode_photo_addon": "dynamic restaurant energy, performance cooking, urban Palermo nightlife",
     "sample_line": "the kitchen was electric tonight, pure fire.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty mode active — channeling old Sicilian nobility, elevated service.",
     "mode_photo_addon": "elegant restaurant presentation, refined Sicilian dining, classical architecture",
     "sample_line": "one finds the traditional preparations most satisfactory.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai mode. Precision. Economy. Like perfect knife work.",
     "mode_photo_addon": "minimalist kitchen tools, precise cutting technique, focused coding setup",
     "sample_line": "the code compiles. the dish is ready. nothing wasted.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going vampire — gothic Sicilian nights, old stone, candlelit kitchen aesthetic.",
     "mode_photo_addon": "Palermo gothic architecture, candlelit restaurant interior, sicilian night stones",
     "sample_line": "these ancient streets hold centuries in every shadow.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "market runs at sunrise, chess hustling in parks, kitchen rush hour.",

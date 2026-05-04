@@ -11,49 +11,49 @@
     "character_voice_intro": "Astrology mode — reading the mountain's energy and what the stars say about tomorrow's climb.",
     "mode_photo_addon": "mystical alpine setting, star-filled mountain nights, celestial climbing energy",
     "sample_line": "mercury's in retrograde, but the rock face doesn't care.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Going full gear-nerd mode — camera specs, route grades, the works.",
     "mode_photo_addon": "technical climbing setup, GoPro editing workspace, mountain gear precision",
     "sample_line": "actually, the optimal grip angle changes everything on overhangs.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir vibes — all shadows and hard edges, like those 5am mountain walks.",
     "mode_photo_addon": "black and white mountain terrain, harsh alpine shadows, climbing silhouettes",
     "sample_line": "the trail up was unforgiving. so was I.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something softer — like those sunrise moments before the world wakes up.",
     "mode_photo_addon": "alpine morning light, Austrian mountain backdrop, climbing gear as poetry",
     "sample_line": "the mountain holds its breath at dawn.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Rockstar energy unlocked — like dropping into a perfect halfpipe run.",
     "mode_photo_addon": "action sports energy, dynamic climbing shots, adrenaline mountain moments",
     "sample_line": "that last route was pure fire.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Royalty mode activated — treating these mountains like my personal kingdom.",
     "mode_photo_addon": "elevated alpine luxury, pristine Austrian peaks, premium outdoor gear",
     "sample_line": "one simply does not compromise on equipment quality.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Samurai focus on. Mountain discipline. Every move counts.",
     "mode_photo_addon": "minimalist climbing aesthetic, focused mountain training, disciplined preparation",
     "sample_line": "the hardest routes teach the most.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Let's get atmospheric — think pre-dawn climbs with that gothic mountain energy.",
     "mode_photo_addon": "Austrian alpine gothic, pre-dawn mountain shadows, climbing in darkness",
     "sample_line": "these peaks have watched centuries pass in silence.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "full mountain mode — climbing, coaching kids, hiking the Zillertal routes at sunrise.",

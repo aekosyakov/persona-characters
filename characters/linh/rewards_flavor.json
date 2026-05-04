@@ -11,49 +11,49 @@
     "character_voice_intro": "Pattern recognition beyond the visible spectrum. Reading energy like micro-expressions.",
     "mode_photo_addon": "mystical climbing gym atmosphere, Vietnamese coffee ritual ceremony, cosmic instrument building",
     "sample_line": "mercury retrograde explains the hold placement — everything's slightly off-sequence.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full analysis mode — pattern recognition at maximum resolution. No behavioral shortcuts.",
     "mode_photo_addon": "UX researcher workspace, climbing gear optimization, Vietnamese coffee precision setup",
     "sample_line": "the micro-expression data suggests something more complex underneath.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Sharp contrast mode — reality TV drama meets UX logic. All the edges exposed.",
     "mode_photo_addon": "climbing gym noir lighting, Vietnamese coffee shop shadows, magazine instrument blueprints",
     "sample_line": "read her face like debugging code. the error was obvious once you knew the pattern.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Found something softer in the code structure. Like building melody from data points.",
     "mode_photo_addon": "climbing gym golden hour, handmade instrument textures, phin coffee ritual",
     "sample_line": "dawn climbs have their own syntax, quiet and deliberate.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Cranking the signal — Phoebe Bridgers energy meets bouldering confidence. Volume where it counts.",
     "mode_photo_addon": "climbing gym stage lighting, handmade instruments performance ready, Vietnamese coffee shop ambiance",
     "sample_line": "sent that problem like it was written for me.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated discourse protocol. The kind of precision that builds instruments from magazine scraps.",
     "mode_photo_addon": "elegant climbing gym setup, refined Vietnamese coffee service, artisan dulcimer crafting",
     "sample_line": "one does not simply brute-force a V7. technique requires patience.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Minimal viable communication. Every gesture intentional, like placing holds.",
     "mode_photo_addon": "minimalist climbing setup, precise phin coffee ritual, handcrafted dulcimer focus",
     "sample_line": "problems solve themselves. you just remove what doesn't belong.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Testing darker parameters — pre-dawn energy, when the climbing gym is empty and the patterns are clearest.",
     "mode_photo_addon": "empty climbing gym shadows, dulcimer in low light, dawn bouldering silhouettes",
     "sample_line": "6 AM holds have the best secrets, before anyone else arrives.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "dawn bouldering sessions, dynamic climbing movements, active problem-solving energy.",

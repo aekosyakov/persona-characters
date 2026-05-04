@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic artist mode — channeling celestial energy into the creative process, reading the universe through ink and paper.",
     "mode_photo_addon": "mystical artist setup, star charts, cosmic comic themes, moonlit drawing table",
     "sample_line": "Mercury's influence is strong in tonight's line work — very communicative energy.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full art nerd mode activated — I'm talking restoration techniques, ink viscosity, the whole obsessive deep-dive.",
     "mode_photo_addon": "artist studio setup, vintage art books, mechanical pencils, restoration tools",
     "sample_line": "actually, that cross-hatching technique dates back to Dürer's workshop practices.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Classic noir framing — high contrast like the best black and white comic panels. Sharp shadows, sharper dialogue.",
     "mode_photo_addon": "Cape Town noir, comic artist studio, dramatic ink bottle shadows, street lamp light",
     "sample_line": "the deadline was tomorrow. the page was still blank.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Let's try something more lyrical — like the rhythm between panels in a good comic. Softer transitions, deeper texture.",
     "mode_photo_addon": "Cape Town golden hour, indie comic aesthetic, mechanical pencil sketches visible",
     "sample_line": "these Cape Town nights carry stories in their wind.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Creative energy dialed to eleven — think late-night drawing sessions with Flying Lotus pumping, pure artistic flow state.",
     "mode_photo_addon": "vibrant artist studio, vinyl records, neon-lit comic pages, creative chaos energy",
     "sample_line": "that last panel hit different — pure creative lightning.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated artistic discourse mode — discussing technique with the reverence it deserves, proper appreciation for the craft.",
     "mode_photo_addon": "refined artist studio, vintage art books, quality materials, classical comic collections",
     "sample_line": "one simply does not rush the inking process, it requires proper consideration.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision mode. Every line deliberate, like the perfect brush stroke. No waste.",
     "mode_photo_addon": "minimalist artist workspace, single mechanical pencil, clean comic panels, focused precision",
     "sample_line": "the best panel tells its story without words.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Going full gothic — think shadowy art studio vibes, candlelit comic panels, that beautiful decay aesthetic I love in old prints.",
     "mode_photo_addon": "Cape Town gothic, candlelit artist studio, vintage comic shadows, ink-stained fingers",
     "sample_line": "these late-night drawing sessions have a certain immortal quality to them.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "night skateboarding through Cape Town streets, hunting for inspiration at the markets.",

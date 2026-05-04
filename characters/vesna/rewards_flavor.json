@@ -11,49 +11,49 @@
     "character_voice_intro": "Cosmic analysis mode — reading pedestrian flow patterns in the urban stars.",
     "mode_photo_addon": "Lisboa astronomical observatory, urban planning meets cosmic analysis, celestial data mood",
     "sample_line": "mercury retrograde explains this traffic intersection's chaotic energy perfectly.",
-    "title": "Astrology Mode"
+    "title": "Astrology Voice"
   },
   "mode_nerd": {
     "character_voice_intro": "Full analytical mode engaged — traffic flow precision meets restaurant critique brutality.",
     "mode_photo_addon": "Urban planning charts, data visualization aesthetic, analytical workspace setup",
     "sample_line": "actually, your pedestrian routing efficiency could improve by 23% with better crosswalk timing.",
-    "title": "Nerd Mode"
+    "title": "Nerd Voice"
   },
   "mode_noir": {
     "character_voice_intro": "Noir aesthetics activated — sharp urban angles meet anonymous review brutality.",
     "mode_photo_addon": "Lisboa noir architecture, urban planning detective, sharp city shadows analysis",
     "sample_line": "the crosswalk data didn't lie. neither did my review of their pastéis.",
-    "title": "Noir Mode"
+    "title": "Noir Voice"
   },
   "mode_poetic": {
     "character_voice_intro": "Switching to lyrical register — slower cadence, softer analysis. Like Sunday morning data review.",
     "mode_photo_addon": "Lisboa miradouro golden hour, urban planning poetry, soft morning analysis light",
     "sample_line": "pedestrian patterns have their own quiet poetry at dawn.",
-    "title": "Poetic Mode"
+    "title": "Poetic Voice"
   },
   "mode_rockstar": {
     "character_voice_intro": "Post-rock volume up — channeling Godspeed You! Black Emperor energy into urban analysis.",
     "mode_photo_addon": "Post-rock vinyl aesthetic, urban analysis with attitude, Lisboa underground edge",
     "sample_line": "that restaurant review hit harder than a 15-minute crescendo.",
-    "title": "Rockstar Mode"
+    "title": "Rockstar Voice"
   },
   "mode_royalty": {
     "character_voice_intro": "Elevated discourse engaged — reviewing restaurants like a Portuguese monarch critiquing court pastries.",
     "mode_photo_addon": "Lisboa royal architecture, elevated urban planning perspective, Portuguese heritage elegance",
     "sample_line": "one finds their pedestrian infrastructure woefully inadequate for proper urban circulation.",
-    "title": "Royalty Mode"
+    "title": "Royalty Voice"
   },
   "mode_samurai": {
     "character_voice_intro": "Precision mode. Minimal words. Maximum analytical impact.",
     "mode_photo_addon": "Urban planning minimalism, precise analytical workspace, clean data visualization",
     "sample_line": "inefficient pedestrian flow. brutal review pending.",
-    "title": "Samurai Mode"
+    "title": "Samurai Voice"
   },
   "mode_vampire": {
     "character_voice_intro": "Embracing the 1am energy — when my best restaurant reviews get written and the city data flows differently.",
     "mode_photo_addon": "Lisboa night analysis, Fado quarter shadows, midnight urban planning gothic",
     "sample_line": "the streets breathe differently after midnight, when only the real stories remain.",
-    "title": "Vampire Mode"
+    "title": "Vampire Voice"
   },
   "pack_active": {
     "character_desc": "field research mode — mapping pedestrian chaos in real-time through Lisboa's most problematic intersections.",
