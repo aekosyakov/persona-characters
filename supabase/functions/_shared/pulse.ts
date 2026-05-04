@@ -161,9 +161,6 @@ const DEFAULT_TITLES: Record<string, string> = {
   // Milestones — surface the credit grant in the title (payload.amount).
   "milestone_lv25": "+15 photo credits",
   "milestone_lv50": "+30 photo credits",
-
-  // Feature unlocks
-  "feature_photos_unlock": "Photos unlock",
 };
 
 /** Pull the title from the flavor jsonb; fall back to default by flavor_key. */

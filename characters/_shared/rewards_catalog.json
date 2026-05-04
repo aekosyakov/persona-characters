@@ -1,6 +1,4 @@
 [
-  {"id": "feature_photos_unlock", "level": 5,  "tier_required": "free",      "category": "photo", "type": "feature_unlock",    "payload": {"feature": "photos"},     "flavor_key": "feature_photos_unlock", "display_order": 0},
-
   {"id": "mode_poetic",           "level": 6,  "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "poetic"},     "flavor_key": "mode_poetic",           "display_order": 0},
   {"id": "mode_nerd",             "level": 11, "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "nerd"},       "flavor_key": "mode_nerd",             "display_order": 0},
   {"id": "mode_vampire",          "level": 18, "tier_required": "free",      "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "vampire"},    "flavor_key": "mode_vampire",          "display_order": 0},
