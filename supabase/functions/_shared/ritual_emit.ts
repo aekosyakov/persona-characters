@@ -29,6 +29,11 @@ import type {
 import { deriveTopArtists } from "./music_patterns.ts";
 import { getTvContext } from "./tvmaze_context.ts";
 import { findNearbyEvents, type NearbyEvent } from "./concert_context.ts";
+import {
+  generateCharacterImage,
+  generateSceneImage,
+  uploadGeneratedSelfie,
+} from "./image_gen.ts";
 
 // ─── Types (Task 4 references these) ───────────────────────────────────
 
@@ -423,6 +428,26 @@ export async function runDailyLookForUser(
     }
     const conversationId = convo.id as string;
 
+    // 4.5 — Active-user gate (72h). Only fire daily_look for users who
+    // chatted with this character in the last 72h. We query the most
+    // recent USER message — using conversations.last_message_at would be
+    // self-defeating since assistant inserts (including our own card)
+    // bump it.
+    const cutoff = new Date(now.getTime() - 72 * 60 * 60 * 1000).toISOString();
+    const { data: lastUserMsg } = await supabase
+      .from("messages")
+      .select("created_at")
+      .eq("conversation_id", conversationId)
+      .eq("role", "user")
+      .gte("created_at", cutoff)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (!lastUserMsg) {
+      await markRun(supabase, args, "skipped", "user_inactive_72h", null);
+      return { kind: "skipped", reason: "user_inactive_72h" };
+    }
+
     // 5. Read character row + memories + active mode in parallel.
     const [
       { data: character },
@@ -431,7 +456,7 @@ export async function runDailyLookForUser(
     ] = await Promise.all([
       supabase
         .from("characters")
-        .select("id, name, system_prompt, life_details")
+        .select("id, name, system_prompt, life_details, visual_identity")
         .eq("id", characterId)
         .maybeSingle(),
       supabase
@@ -494,6 +519,42 @@ export async function runDailyLookForUser(
     if (!payload) {
       await markRun(supabase, args, "failed", "payload_build_failed", null);
       return { kind: "failed", reason: "payload_build_failed" };
+    }
+
+    // 10.5. Generate photo. Optional — failure is non-fatal; the card
+    // ships text-only and the client hides itself when photo_url is null
+    // (per docs/daily-look-photo-handoff.md § 4). NO credit charge —
+    // initial daily_look photo is free per the v1 spec.
+    try {
+      const visualIdentity = (character as { visual_identity?: unknown }).visual_identity as
+        | Record<string, string>
+        | null
+        | undefined;
+      const photoBytes = payload.photo_request.category === "place"
+        ? await generateSceneImage(
+            payload.photo_request.scene_hint,
+            "atmosphere",
+            characterId,
+          )
+        : await generateCharacterImage(
+            characterId,
+            payload.photo_request.scene_hint,
+            visualIdentity ?? null,
+          );
+      if (photoBytes) {
+        const upload = await uploadGeneratedSelfie(photoBytes, userId, characterId);
+        if (upload?.signedUrl && upload.storagePath) {
+          payload.photo_url = upload.signedUrl;
+          payload.photo_storage_path = upload.storagePath;
+        } else {
+          console.warn("[ritual_emit] daily_look photo upload returned null");
+        }
+      } else {
+        console.warn("[ritual_emit] daily_look photo gen returned null bytes");
+      }
+    } catch (photoErr) {
+      const detail = photoErr instanceof Error ? photoErr.message : String(photoErr);
+      console.warn("[ritual_emit] daily_look photo gen threw — emitting text-only card", detail);
     }
 
     // 11. Insert messages row (card).

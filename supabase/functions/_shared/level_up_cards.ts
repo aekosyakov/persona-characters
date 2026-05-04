@@ -58,6 +58,17 @@ export interface ModeUnlockPayload {
 export interface DailyLookPayload {
   title: string;
   text: string;
+  /**
+   * Generated photo URL. Optional so a card can still ship if image gen
+   * fails — client hides the card when photo_url is null per the
+   * persona_ai handoff (`docs/daily-look-photo-handoff.md` § 4).
+   */
+  photo_url?: string;
+  /**
+   * Bucket path so the client can re-sign when the URL expires.
+   * Bucket is `generated-selfies` (same as `ai_generated` photos).
+   */
+  photo_storage_path?: string;
   photo_request: {
     category: "selfie" | "outfit" | "place" | "mood";
     subcategory: string;
