@@ -8,7 +8,6 @@ import { canUsePhotoSubcategory, findSubcategory, PHOTO_MENU } from "./photo_men
 import { pickOutfit } from "./outfit_pools.ts";
 import { extractPhotoIntent, extractCaptionAfterFlag, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
 import { photoTypeToCategory, type PhotoTypeValue } from "./chat_reply_schema.ts";
-import { composeModeVisualPatch } from "./mode_metadata.ts";
 import { normalizeTier } from "./normalize_tier.ts";
 
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY were used by the legacy fetch-
@@ -491,62 +490,10 @@ export async function processPhotoTags(
     }
   }
 
-  // ─── Sub-spec D: mode visual patch + per-character mode_photo_addon ───
-  // Looks up the user's active roleplay_id (mode) for this character; if
-  // present, appends the universal mode visual patch + any character-
-  // specific addon to the image-gen prompt. Both lookups wrapped in
-  // try/catch so test-path (no supabase) and pre-flavor-rollout don't
-  // break the pipeline.
-  if (photoTag) {
-    let modePatch = "";
-    let modeAddon = "";
-    try {
-      const { data: userStyle } = await supabase
-        .from("user_character_styles")
-        .select("roleplay_id")
-        .eq("user_id", userId)
-        .eq("character_id", characterId)
-        .maybeSingle();
-
-      const roleplayId = (userStyle as { roleplay_id?: string } | null)?.roleplay_id ?? null;
-      if (roleplayId) {
-        let activeModeSlug: string | null = null;
-        try {
-          const { data: styleRow } = await supabase
-            .from("communication_styles")
-            .select("slug")
-            .eq("id", roleplayId)
-            .maybeSingle();
-          activeModeSlug = (styleRow as { slug?: string } | null)?.slug ?? null;
-        } catch { /* fall through */ }
-
-        if (activeModeSlug) {
-          modePatch = composeModeVisualPatch(activeModeSlug);
-
-          try {
-            const { data: modeFlavor } = await supabase
-              .from("character_rewards_flavor")
-              .select("flavor")
-              .eq("character_id", characterId)
-              .eq("flavor_key", `mode_${activeModeSlug}`)
-              .maybeSingle();
-            const addon = (modeFlavor as { flavor?: { mode_photo_addon?: string } } | null)
-              ?.flavor?.mode_photo_addon;
-            if (typeof addon === "string" && addon.length > 0) {
-              modeAddon = `\nMODE PERSONAL: ${addon}.`;
-            }
-          } catch { /* table may not exist yet */ }
-        }
-      }
-    } catch { /* user_character_styles missing or supabase unwired */ }
-
-    if (modePatch.length > 0 || modeAddon.length > 0) {
-      photoTag = {
-        ...photoTag,
-        description: photoTag.description + modePatch + modeAddon,
-      };
-    }
-  }
+  // (Sub-spec D mode visual patch + mode_photo_addon were applied here.
+  // Disabled: photo prompt no longer varies by active communication style /
+  // voice mode. The composeModeVisualPatch helper and per-character
+  // mode_photo_addon flavor field still exist for future re-enable.)
 
   if (photoTag) {
     // Strip the tag/marker from the displayed text
