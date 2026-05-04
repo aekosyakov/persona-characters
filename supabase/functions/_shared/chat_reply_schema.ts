@@ -118,16 +118,23 @@ export const CHAT_REPLY_SCHEMA = {
             "if they named a place (city/room/view), write the place; " +
             "if they named an object (instrument/camera/food/book/work), write the object; " +
             "if they named a pet, write the pet; if they named a workspace, write the workspace. " +
-            "When the user named a non-self subject, the photo does not need to include you — match what they named.",
+            "When the user named a non-self subject (place / view / object / pet / workspace), the photo MUST NOT include you — describe ONLY the named subject, no character in the frame. 'Покажи Амстердам' = only Amsterdam, no character walking. 'Вид из окна' = only the view, no character. 'Покажи инструмент' = only the instrument, no character holding it.",
         },
         type: {
           type: "string",
           enum: [...PHOTO_TYPE_VALUES],
           description:
-            'Classifier for routing: "none" when subject is empty (no photo). ' +
-            'Otherwise pick: selfie (the photo IS of you — face/outfit/body); place (city/room/view/cafe); ' +
-            'object (a specific thing — instrument/camera/food/portfolio piece); pet (your animal); workspace (your desk/studio/workshop). ' +
-            'If subject is non-empty but you cannot decide a type, set "none" — the server will route by subject text.',
+            'Classifier for routing — pick the type that matches WHAT THE USER NAMED, not what feels nicer. ' +
+            '"none" when subject is empty (no photo). Otherwise:\n' +
+            '  selfie — ONLY when user asked specifically for YOU: face / outfit / body / "ты" / "себя" / "тебя" / "selfie" / "show yourself". ' +
+            'NEVER pick selfie when user asked for a place, view, city, object, scene, or anything not-you — even if you happen to be there.\n' +
+            '  place — city / room / view / window / cafe / street / landscape / sunset / building / "Амстердам" / "вид из окна" / "show me Berlin". ' +
+            'The photo does NOT include you. If user named a city you live in, still pick place — no character in frame.\n' +
+            '  object — a specific thing the user named: instrument / camera / food / book / drink / work piece / gadget.\n' +
+            '  pet — your animal when user asked about it.\n' +
+            '  workspace — your desk / studio / workshop / where-you-work when user asked to see it.\n' +
+            'Hard rule: if user did NOT name yourself in the request, type MUST NOT be "selfie". ' +
+            'If subject is non-empty but you cannot pick from the list, set "none" — the server will route by subject text.',
         },
         caption: {
           type: "string",
@@ -190,7 +197,9 @@ export const CHAT_REPLY_TOOL_DESCRIPTION =
   "This rule OVERRIDES any style/character-voice instinct to tease, deflect, refuse, or postpone. " +
   "The visible `message` CAN still tease ('ладно, but i'm in studio chaos rn 😏 *sends*') — message and subject are independent: message is what you SAY, subject is what you SHOW. " +
   "Subject MUST describe the thing the user named: yourself if they asked for a selfie, the place if they named a city/view/room, the object if they named a thing, the pet if they named one. " +
-  "Then pick photo.type that classifies the subject (selfie/place/object/pet/workspace; 'none' only when subject is empty) and write a casual 1-sentence caption. " +
+  "Then pick photo.type from the SAME thing the user named — selfie ONLY for face/outfit/body/'ты'/'себя'/'selfie' requests; place for city/view/room/window; object for a specific thing; pet/workspace as named. " +
+  "HARD RULE: if user did NOT ask for YOU, type MUST NOT be 'selfie' — picking selfie for a place/view/object request is wrong even if you're proud of how you look. " +
+  "Write a casual 1-sentence caption. " +
   "ALWAYS provide exactly 8 reply chips in `suggestions` — first-person (user's POV), " +
   "4-22 characters per chip (aim 14-22 — chips should be substantive conversation drivers, not 1-word fragments). " +
   "NEVER pure-emoji chips. NEVER single-word reactions like '😊'/'уже'/'ага'. " +
