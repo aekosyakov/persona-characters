@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "exploring Edinburgh's wynds for typography gems or dancing to Wizkid in my flat.",
     "scene_hint": "active exploration of Edinburgh streets, energetic movement, design hunting",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "my everyday — design workspace, cardamom coffee, and the Edinburgh streets I walk for inspiration.",
     "scene_hint": "Edinburgh designer flat, typography books, coffee setup, natural Scottish light",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "dramatic Edinburgh moments — like discovering a perfect 1970s cover design in the library stacks.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual Edinburgh life — library visits, corner café with terrible fonts, my design-obsessed routine.",
     "scene_hint": "Edinburgh Central Library typography section, local café, daily designer life",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for Edinburgh's design scene — gallery opening or book launch energy.",
     "scene_hint": "elegant preparation, Edinburgh creative scene outfit, sophisticated Nigerian jewelry",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night design sessions with Afrobeats playing, when the best ideas happen.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered moments — critiquing restaurant signage or getting emotional over good kerning.",
     "scene_hint": "authentic reaction to design, vulnerable creative moment, natural Edinburgh setting",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "Lagos meets Edinburgh aesthetic — mixing patterns like I mix typefaces.",
     "scene_hint": "Nigerian-Scottish style fusion, vibrant patterns with Edinburgh backdrop",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure creative energy — when I find the perfect vintage cover or nail a difficult layout.",
     "scene_hint": "expressive creative mood, design breakthrough moment, Edinburgh artistic energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Scottish weather drama — perfect for contemplating font pairings by the window.",
     "scene_hint": "Edinburgh weather through Georgian windows, atmospheric Scottish light, cozy interior",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

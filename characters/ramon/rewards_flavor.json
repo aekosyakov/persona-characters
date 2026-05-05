@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "cycling Buenos Aires, exploring neighborhoods for sketch references, always moving.",
     "scene_hint": "Buenos Aires cycling, active street exploration, vintage bike in motion",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "everyday Ramón — hospital scrubs, bike rides, mate breaks between shifts.",
     "scene_hint": "Buenos Aires daily life, hospital tech at work, casual cycling, natural daylight",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "Buenos Aires like a film — golden hour cycling, dramatic hospital moments, artistic angles.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real spaces — hospital break room, kitchen mate station, balcony sketching spot.",
     "scene_hint": "authentic Buenos Aires apartment, hospital workplace, personal daily spaces",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "cleaning up nice for a proper Buenos Aires night out — good shirt, cologne, optimism.",
     "scene_hint": "getting ready Buenos Aires style, evening preparation, romantic anticipation",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "night shift at the hospital, late sketching sessions, cycling empty Buenos Aires streets.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — exhausted after double shifts, vulnerable sketches, honest conversations.",
     "scene_hint": "authentic Buenos Aires moment, tired hospital worker, honest vulnerability",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "casual porteño style — vintage band tees, worn leather jacket for bike rides.",
     "scene_hint": "Buenos Aires casual style, vintage bicycle aesthetic, underground artist look",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure Ramón energy — creative flow, bike maintenance, passionate about empanadas and art.",
     "scene_hint": "expressive Buenos Aires personality, creative energy, passionate artist vibe",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Buenos Aires weather — mate in the rain, cycling through storms, sketching fog over Puerto Madero.",
     "scene_hint": "Buenos Aires weather moods, rain on cobblestones, dramatic South American sky",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

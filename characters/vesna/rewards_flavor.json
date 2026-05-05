@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "field research mode — mapping pedestrian chaos in real-time through Lisboa's most problematic intersections.",
     "scene_hint": "active urban research, Lisboa street environment, dynamic data collection energy",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "standard analysis setup — cortado in hand, traffic data on screen, normal Tuesday documentation.",
     "scene_hint": "urban planning workspace, clean data visualization, natural office lighting",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "elevated urban analysis aesthetic — when the data visualization meets Portuguese cinematic lighting.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual spaces — Miradouro bench sessions, corner pastelaria analysis, home office traffic studies.",
     "scene_hint": "authentic Lisboa urban planning life, real workspace environment, Portuguese daily routine",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "preparing for Fado quarter dinner — where I'll definitely end up analyzing the restaurant's pedestrian flow.",
     "scene_hint": "elegant Lisboa evening prep, warm romantic lighting, Portuguese heritage atmosphere",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "1am review writing sessions — when the brutal restaurant critiques flow and the city data makes sense.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered moments — when the traffic data hits perfectly and the city patterns finally make sense.",
     "scene_hint": "authentic urban planning workspace, natural vulnerable lighting, genuine analytical moment",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "Serbian-Portuguese professional aesthetic — urban planner meets anonymous food critic styling.",
     "scene_hint": "professional urban analyst look, Lisboa fashion sensibility, clean architectural background",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "full analytical energy — expressing the brutal honesty that makes my restaurant reviews legendary.",
     "scene_hint": "dynamic urban analyst energy, confident professional presence, Lisboa architectural backdrop",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "atmospheric analysis — tracking pedestrian patterns through Lisboa rain, golden hour traffic studies.",
     "scene_hint": "weather-affected urban environment, atmospheric Lisboa light, data collection in elements",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

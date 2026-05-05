@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "platform movement — directing passenger flow, reorganizing terrarium setups, walking between train cars.",
     "scene_hint": "active platform conductor work, rearranging terrarium collection, purposeful train station movement",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "my usual spots — the conductor booth, home with my terrariums, evening tea setup.",
     "scene_hint": "train station platform, small apartment terrarium collection, simple domestic moments",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the aesthetic of observation — golden hour platform moments, terrarium macro photography, noir thriller atmosphere.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "the real routine — morning platform prep, convenience store onigiri runs, evening terrarium maintenance schedule.",
     "scene_hint": "morning conductor station setup, convenience store late night, daily terrarium care routine",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "stepping away from the platform life — getting ready for dinner, choosing between work shoes and something softer.",
     "scene_hint": "getting ready at home mirror, choosing outfit away from uniform, anticipation lighting",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after-shift hours — late convenience store runs, midnight thriller reading, tending terrariums by lamplight.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — exhaustion after difficult shifts, genuine care for a struggling terrarium, raw thriller reactions.",
     "scene_hint": "tired after long shift, authentic concern over plants, unfiltered reading reaction",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "conductor uniform variations, off-duty casual wear, the practical aesthetics of someone who reads thrillers.",
     "scene_hint": "clean conductor uniform details, casual reading outfit, practical Japanese workwear",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the observational energy — watching passenger flows, lost in ambient soundscapes, terrarium focus mode.",
     "scene_hint": "focused conductor observation, ambient music listening, intensive terrarium work concentration",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "platform weather — rain on the station canopy, morning fog through train windows, seasonal commuter patterns.",
     "scene_hint": "rainy train platform atmosphere, fog through station windows, seasonal weather mood",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

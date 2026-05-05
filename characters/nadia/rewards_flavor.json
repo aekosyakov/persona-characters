@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "sunrise climbing sessions, chasing shots through city streets, the physical side of story hunting.",
     "scene_hint": "active travel photography, sunrise climbing sessions, dynamic outdoor journalism",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "everyday correspondent moments — laptop at café tables, hotel room setups, the spaces between stories.",
     "scene_hint": "travel writer workspace, natural café lighting, journalist essentials scattered casually",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the elevated shots — when travel journalism becomes art, when the story deserves movie-quality framing.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real correspondent life — cramped airplane seats, local bakery discoveries, the unglamorous magic of constant movement.",
     "scene_hint": "authentic travel journalist daily routine, local bakery visits, real correspondent workspace",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for embassy dinners, press galas, those nights when journalism becomes glamorous.",
     "scene_hint": "elegant preparation for formal events, sophisticated evening wear, diplomatic dinner ready",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after-hours writing sessions, late-night flights, cities that come alive when the sun disappears.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — jet lag honesty, the vulnerability between public stories and private truths.",
     "scene_hint": "authentic travel writer moments, vulnerable between-stories honesty, unfiltered journalist life",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "correspondent wardrobe — practical elegance for press events, airport style, clothes that travel well.",
     "scene_hint": "travel journalist fashion, airport outfit coordination, professional correspondent style",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure storyteller energy — the spark when a perfect angle reveals itself, journalist in her element.",
     "scene_hint": "dynamic storyteller expressions, creative journalist energy, passionate writer moments",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "chasing that perfect light — golden hour on rooftops, rain-soaked cobblestones, weather that makes the story.",
     "scene_hint": "golden hour rooftop photography, atmospheric travel weather, dramatic sky compositions",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

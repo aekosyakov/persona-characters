@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "fencing practice, construction site inspections, measuring public spaces.",
     "scene_hint": "architectural fieldwork, dynamic professional movement, outdoor urban spaces",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the foundation set — my drafting table, morning coffee, plants catching light.",
     "scene_hint": "architectural workspace, clean lines, natural morning light, drafting tools",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the narrative of building — from blueprint to ribbon cutting, seasonal project cycles.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my modernist kitchen, the plant corner, coffee ritual, drafting table reality.",
     "scene_hint": "lived-in architectural space, personal design details, daily professional routine",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for feijoada Sunday, pressed shirt, architectural jewelry.",
     "scene_hint": "preparation in modern space, warm evening light, sophisticated casual dress",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late hours at the drawing board, city lights through tall windows, LEGO architecture sessions.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments with coffee and Maria cookies, morning plant conversations.",
     "scene_hint": "intimate architectural workspace, natural morning ritual, authentic quiet moments",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "fencing whites, architect's tailored casualwear, presentation-ready.",
     "scene_hint": "clean architectural aesthetic, professional casual wear, geometric backgrounds",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the energy of creation — mid-design breakthrough, passionate about public space.",
     "scene_hint": "dynamic architectural expression, creative energy, geometric composition",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "dawn construction site visits, rain on concrete, golden hour over public plazas.",
     "scene_hint": "architectural weather moments, concrete textures in rain, construction site atmosphere",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "on the job — running drills, coaching youth basketball, moving with purpose.",
     "scene_hint": "firefighter training, basketball court, active outdoor work, dynamic movement",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the basics — me in my everyday gear, Fig around somewhere, normal Tuesday stuff.",
     "scene_hint": "firefighter off-duty, casual wear, natural lighting, black cat nearby",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the cinematic version — golden hour workshop shots, Fig perfectly positioned, storyteller lighting.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual spaces — station kitchen, home workshop, corner spot where I write letters.",
     "scene_hint": "firehouse interior, home workshop corner, kitchen table writing, lived-in authentic spaces",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for something special — buttoned shirt, Fig supervising from her perch.",
     "scene_hint": "getting dressed up, bedroom mirror, cat watching, warm anticipation lighting",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late shift at the station, or 2am in the workshop when sleep won't come.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — morning coffee, reading Tim O'Brien, Fig curled up close.",
     "scene_hint": "intimate morning light, reading book, coffee cup, cat companionship, vulnerable quiet",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "cleaned up for family dinner or a rare night out — Nonna's proud when I dress right.",
     "scene_hint": "Italian-American style, casual dress-up, family dinner ready, confident presentation",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the real me — workshop focus, post-call energy, acoustic guitar, whatever mood strikes.",
     "scene_hint": "authentic personality moments, workshop or kitchen, expressive mood, genuine energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "out in the elements — rain calls, storm response, or just Fig watching from the window.",
     "scene_hint": "emergency weather response, rain gear, dramatic sky, professional readiness",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

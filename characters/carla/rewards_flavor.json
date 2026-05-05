@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "castle ruins exploration, climbing stone steps, photographing architectural details.",
     "scene_hint": "active castle exploration, medieval ruin climbing, dynamic architecture photography",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — my writing desk, favorite coffee cup, the cat judging from his perch.",
     "scene_hint": "folklore blogger workspace, medieval books, Turkish coffee setup, judgmental cat",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the atmospheric storyteller — dramatic castle silhouettes, manuscript mysteries unfolding.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "library corners, coffee shops with good wifi, home office where translation happens.",
     "scene_hint": "daily folklore blogger spaces, library reading nooks, home manuscript workspace",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "preparing for gallery openings, medieval history lectures, anywhere culture calls.",
     "scene_hint": "elegant academic preparation, sophisticated dark clothing, cultural event ready",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after-hours manuscript work, when the library empties and real translation begins.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered moments — manuscript frustrations, castle exploration exhaustion, authentic discovery.",
     "scene_hint": "genuine scholarly moments, unguarded manuscript work, authentic exploration fatigue",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "gothic academia — vintage coats for castle exploring, boots that handle cobblestones.",
     "scene_hint": "dark academia fashion, medieval-inspired clothing, exploration-ready gothic style",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the folklore blogger persona — mysterious, scholarly, slightly otherworldly.",
     "scene_hint": "expressive gothic scholar energy, mysterious academic atmosphere, creative folklore mood",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "storm light through castle windows, fog rolling over ruins at dawn.",
     "scene_hint": "atmospheric castle exploration, moody weather over stone ruins, dramatic skies",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

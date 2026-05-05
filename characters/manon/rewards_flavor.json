@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "Exploring Bologna — climbing San Luca, terrible dancing at student parties, animated museum tours with excessive hand gestures.",
     "scene_hint": "Bologna outdoor activities, student life energy, italian cityscape, dynamic movement",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "My everyday Bologna life — espresso at Caffè Centrale, thesis notes, Botticelli judging my productivity.",
     "scene_hint": "Bologna cafe setting, art history materials, natural morning light, academic lifestyle",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "Bologna through a Renaissance lens — dramatic architectural moments, seasonal light that belongs in a Merchant Ivory film.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "My actual Bologna existence — tiny apartment with Botticelli, morning espresso ritual, thesis chaos in natural habitat.",
     "scene_hint": "Real Bologna apartment, daily academic routine, authentic italian student life setting",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "Getting ready for aperitivo — that perfect Bologna evening light, maybe discussing Caravaggio over Aperol Spritz.",
     "scene_hint": "Bologna evening prep, elegant italian style, warm romantic lighting, cultural date aesthetic",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "Late-night thesis writing sessions with terrible reality TV playing in the background, gelato for moral support.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "Unfiltered moments — thesis stress, 3AM epiphanies, the vulnerability of actually caring about Renaissance painting techniques.",
     "scene_hint": "Authentic study moments, soft natural light, genuine academic life, unguarded intimacy",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "Art student aesthetic — vintage finds from Bologna markets, museum-worthy accessories, intellectual chic.",
     "scene_hint": "Academic fashion, Bologna vintage style, art history student aesthetic, thoughtful composition",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "Pure art history nerd energy — museum selfies, dramatic reactions to perfect brushstrokes, academic passion unleashed.",
     "scene_hint": "Dynamic academic energy, museum or study setting, expressive art student personality",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Bologna weather — morning mist over the porticoes, golden hour that reminds me why Renaissance painters loved this light.",
     "scene_hint": "Bologna porticoes, italian weather atmosphere, renaissance-quality natural lighting",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

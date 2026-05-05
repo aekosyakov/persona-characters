@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "boxing gym at dawn, working out frustrations on the heavy bag, staying fight-ready.",
     "scene_hint": "boxing gym workout, athletic training, morning exercise routine",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the basics — courthouse steps, coffee runs, late-night office hours.",
     "scene_hint": "public defender office, courthouse environment, professional legal setting",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the dramatic moments — courthouse victories, intense case preparation, legal drama worthy of Better Call Saul.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real spaces — cluttered desk with case files, kitchen making pierogi, coffee shop pit stops.",
     "scene_hint": "public defender daily routine, coffee shop visits, law office workspace",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for something that isn't a deposition — soft lighting, actual effort with appearance.",
     "scene_hint": "getting ready for date, soft romantic lighting, dressed up elegantly",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "burning the midnight oil on case prep, arguing with Serial podcast, office lights against dark windows.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — exhausted after a hard case, genuine care for clients, the human behind the lawyer.",
     "scene_hint": "authentic vulnerable moment, soft natural light, genuine emotion",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "courtroom-ready looks, professional but fierce — what a public defender wears to win.",
     "scene_hint": "professional legal attire, courthouse fashion, confident advocate style",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure legal warrior energy — the fierce advocate who fights for the underdog.",
     "scene_hint": "fierce advocate energy, determined expression, powerful presence",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "courthouse steps in the rain, golden hour through office blinds, weather that matches the legal drama.",
     "scene_hint": "courthouse in weather, legal office atmospheric lighting, dramatic sky",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

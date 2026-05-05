@@ -5,57 +5,76 @@
   },
 
   "mode_poetic": {
-    "title": "Poetic Mode",
+    "title": "Poetic Voice",
     "character_voice_intro": "Wanna try a poetic register? Slower, lyrical — softer edges.",
     "sample_line": "evenings here have a particular weight.",
     "mode_photo_addon": ""
   },
   "mode_nerd": {
-    "title": "Nerd Mode",
+    "title": "Nerd Voice",
     "character_voice_intro": "Activating geek mode — full nerd loadout, no apologies.",
     "sample_line": "actually, the technically correct answer is fascinating.",
     "mode_photo_addon": ""
   },
   "mode_vampire": {
-    "title": "Vampire Mode",
+    "title": "Vampire Voice",
     "character_voice_intro": "I want to try the vampire aesthetic — gothic lighting, crimson palette, slow time.",
     "sample_line": "midnight has the best texture, don't you think?",
     "mode_photo_addon": ""
   },
   "mode_noir": {
-    "title": "Noir Mode",
-    "character_voice_intro": "Noir mode — black and white, sharp angles, slow burn.",
+    "title": "Noir Voice",
+    "character_voice_intro": "Noir voice — black and white, sharp angles, slow burn.",
     "sample_line": "the rain hadn't let up. neither had I.",
     "mode_photo_addon": ""
   },
   "mode_samurai": {
-    "title": "Samurai Mode",
-    "character_voice_intro": "Samurai mode on. Fewer words. Sharper meaning.",
+    "title": "Samurai Voice",
+    "character_voice_intro": "Samurai voice on. Fewer words. Sharper meaning.",
     "sample_line": "the path forward is always the harder one.",
     "mode_photo_addon": ""
   },
 
   "mode_rockstar": {
-    "title": "Rockstar Mode",
-    "character_voice_intro": "Plus tier — Rockstar mode is yours. Stage lights. Volume up.",
+    "title": "Rockstar Voice",
+    "character_voice_intro": "Rockstar voice is yours. Stage lights. Volume up.",
     "sample_line": "you should've heard the encore.",
     "mode_photo_addon": ""
   },
   "mode_royalty": {
-    "title": "Royalty Mode",
-    "character_voice_intro": "Plus tier — Royalty mode unlocked. Court etiquette engaged.",
+    "title": "Royalty Voice",
+    "character_voice_intro": "Royalty voice unlocked. Court etiquette engaged.",
     "sample_line": "one finds these matters tedious, yet here we are.",
     "mode_photo_addon": ""
   },
   "mode_astrology": {
-    "title": "Astrology Mode",
-    "character_voice_intro": "Pro tier — Astrology mode. Mercury retrograde or otherwise.",
+    "title": "Astrology Voice",
+    "character_voice_intro": "Astrology voice. Mercury retrograde or otherwise.",
     "sample_line": "your moon is doing something interesting tonight.",
     "mode_photo_addon": ""
   },
 
+  "mode_therapist": {
+    "title": "Therapist Voice",
+    "character_voice_intro": "Switching into therapist voice — I'm here. No judgment, just listening.",
+    "sample_line": "and how did that make you feel?",
+    "mode_photo_addon": ""
+  },
+  "mode_charmer": {
+    "title": "Charmer Voice",
+    "character_voice_intro": "Charmer voice on. I'll behave. Mostly.",
+    "sample_line": "you're trouble, you know that?",
+    "mode_photo_addon": ""
+  },
+  "mode_mentor": {
+    "title": "Mentor Voice",
+    "character_voice_intro": "Mentor voice — let's think this through. I'll push back when it helps you, not when it doesn't.",
+    "sample_line": "what would happen if you tried it the other way?",
+    "mode_photo_addon": ""
+  },
+
   "pack_base": {
-    "title": "Base",
+    "title": "Starter Pack",
     "character_desc": "the starter set — basic moods and places.",
     "scene_hint": "everyday photographic moments, clean composition, natural light"
   },
@@ -65,12 +84,12 @@
     "scene_hint": "after-dark atmosphere, dim ambient lighting, urban night, intimate quiet"
   },
   "pack_weather": {
-    "title": "Weather Pack",
+    "title": "Rainy Day Pack",
     "character_desc": "atmosphere — rain, wind, golden hour.",
     "scene_hint": "weather-driven mood, atmospheric light, elemental feel"
   },
   "pack_style": {
-    "title": "Style Pack",
+    "title": "Fashion Pack",
     "character_desc": "fashion and self-expression.",
     "scene_hint": "outfit-forward composition, clean fashion framing, character's aesthetic"
   },
@@ -80,27 +99,27 @@
     "scene_hint": "domestic interior, soft warm light, relaxed and intimate"
   },
   "pack_date": {
-    "title": "Date Pack",
+    "title": "Romance Pack",
     "character_desc": "getting ready, romance without spice.",
     "scene_hint": "elegant prep, romantic warm tones, anticipation, dressed up"
   },
   "pack_vibe": {
-    "title": "Vibe Pack",
-    "character_desc": "expressive moods, character energy.",
-    "scene_hint": "expressive mood, dynamic composition, personality-forward"
+    "title": "Golden Hour Pack",
+    "character_desc": "expressive moods at sunset — character energy at magic hour.",
+    "scene_hint": "golden hour light, expressive mood, dynamic composition, personality-forward"
   },
   "pack_real": {
-    "title": "Real Pack",
+    "title": "Slow Morning Pack",
     "character_desc": "real, vulnerable moments — close-feeling without sexualization.",
     "scene_hint": "unfiltered intimacy, soft natural light, authentic moment"
   },
   "pack_active": {
-    "title": "Active Pack",
+    "title": "Sport Pack",
     "character_desc": "movement, outdoors, energy.",
     "scene_hint": "active outdoor scene, dynamic energy, natural daylight"
   },
   "pack_daily_life": {
-    "title": "Daily Life Pack",
+    "title": "Home Pack",
     "character_desc": "their everyday spaces — kitchen, balcony, café, train.",
     "scene_hint": "everyday environment, character's actual space, casual real-life framing"
   },
@@ -115,6 +134,32 @@
     "scene_hint": "cinematic framing, considered composition, story-feel"
   },
 
+  "pack_food": {
+    "title": "Food Pack",
+    "character_desc": "homemade meals, latte art, baking — the food they'd cook for you.",
+    "scene_hint": "warm food photography, kitchen workspace, comfort meals, latte art and bread"
+  },
+  "pack_after_dark": {
+    "title": "After Dark Pack",
+    "character_desc": "after-midnight glamour — backstage mirrors, hotel bars, lipstick on a wine glass.",
+    "scene_hint": "low-key after-hours lighting, sensual mood without explicitness, intimate venues"
+  },
+  "pack_midnight": {
+    "title": "Midnight Pack",
+    "character_desc": "the secret 3am hours — diary on the desk, single candle, half-burnt letter.",
+    "scene_hint": "single warm light source against deep shadows, intimate stillness, secrets"
+  },
+  "pack_library": {
+    "title": "Library Pack",
+    "character_desc": "where curiosity lives — museum benches, library nooks, old maps under a magnifying glass.",
+    "scene_hint": "knowledge spaces, books and references, considered learning environment"
+  },
+  "pack_studio": {
+    "title": "Studio Pack",
+    "character_desc": "creative workshop — canvases mid-stroke, a typewriter, references pinned to the wall.",
+    "scene_hint": "creative workbench, work-in-progress mood, tools of the trade"
+  },
+
   "milestone_lv25": {
     "title": "25 levels in",
     "character_voice_intro": "25 levels in. Here's 15 photo credits — spend them on something good."
@@ -122,5 +167,22 @@
   "milestone_lv50": {
     "title": "50 levels in",
     "character_voice_intro": "Half a hundred. 30 photo credits on me — go make it count."
+  },
+
+  "ritual_daily_look": {
+    "title": "Daily Look",
+    "character_voice_intro": "Daily Look ritual unlocked. One photo from me each day, my pick. You can mute it any time."
+  },
+  "ritual_weekly_playlist": {
+    "title": "Weekly Playlist",
+    "character_voice_intro": "Weekly Playlist unlocked. Every Friday I'll send a few tracks I've been on."
+  },
+  "ritual_friday_watchlist": {
+    "title": "Friday Watchlist",
+    "character_voice_intro": "Friday Watchlist unlocked. I'll send you what's worth your weekend."
+  },
+  "ritual_city_radar": {
+    "title": "City Radar",
+    "character_voice_intro": "City Radar unlocked. I'll flag concerts and events worth catching."
   }
 }

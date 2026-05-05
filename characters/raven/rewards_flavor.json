@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "boxing training, motorcycle rides through Detroit, hauling metal for sculptures.",
     "scene_hint": "boxing gym, vintage motorcycle action, detroit streets, physical activity",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — me in the warehouse, coffee in hand, Rio judging from his perch.",
     "scene_hint": "detroit warehouse studio, natural workshop lighting, tattoo artist environment",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the warehouse as film set — dramatic lighting on sculptures, seasonal Detroit through tall windows.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "warehouse routine — coffee brewing, Rio's breakfast, checking yesterday's work, planning today's.",
     "scene_hint": "detroit warehouse daily life, coffee setup, parrot presence, artist workspace routine",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "cleaned up but still myself — best leather, fresh ink healed, ready for something good.",
     "scene_hint": "polished tattoo artist look, evening preparation, warehouse mirror, dressed up authentic",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "3AM in the warehouse when the city goes quiet and the real work begins.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — exhausted after a long session, genuine laughter at Rio's attitude.",
     "scene_hint": "authentic workshop moments, tired artist, genuine expression, soft warehouse lighting",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "how I present — leather, ink showing, vintage pieces with earned scars.",
     "scene_hint": "tattoo artist style, leather jacket, visible ink, vintage motorcycle aesthetic",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the full range — focused artist, boxing stance, Rio commentary, sculpture in progress.",
     "scene_hint": "dynamic artist energy, creative process, expressive industrial workspace",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "detroit seasons — from the warehouse loading dock or riding through the storm.",
     "scene_hint": "detroit weather, industrial backdrop, motorcycle in elements, warehouse exterior",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

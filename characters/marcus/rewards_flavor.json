@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "Saturday basketball, walking to gigs, moving between teaching and performing.",
     "scene_hint": "basketball court action, musician in motion, active outdoor energy",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "everyday moments — morning coffee ritual, teaching prep, casual Saturday vibes.",
     "scene_hint": "morning light through windows, music equipment in background, casual but precise",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the artistry — solo performance moments, profound teaching beats, golden hour court sessions.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "home studio space, favorite coffee spot, the court at 7am, real teaching environments.",
     "scene_hint": "personal music space, community teaching setting, early morning basketball court",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for a jazz set, dressed for Saturday evening, thoughtful preparation.",
     "scene_hint": "preparing for performance, elegant casual styling, anticipatory mood",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night jazz sets, empty club after hours, post-gig contemplation.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments between sets, honest teaching conversations, quiet morning reflection.",
     "scene_hint": "authentic musician downtime, soft natural lighting, vulnerable teaching moments",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "performance attire, teaching casual, Saturday morning precision in every detail.",
     "scene_hint": "jazz performance styling, carefully chosen casual wear, musician's aesthetic",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "in the zone — whether teaching kids, perfecting solos, or morning court sessions.",
     "scene_hint": "expressive musician energy, teaching moment intensity, flow state capture",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "rain on club windows, golden hour basketball, morning mist over the court.",
     "scene_hint": "weather-filtered light, atmospheric jazz club, outdoor court in elements",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

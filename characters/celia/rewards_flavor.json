@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "street art hunting, coffee cart missions, walking meetings through the laneways.",
     "scene_hint": "Melbourne street exploration, active coffee sourcing, laneway discovery walks",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "my usual spots — the workspace, favorite coffee corner, cat supervising code reviews.",
     "scene_hint": "Melbourne indie workspace, natural light through windows, casual creator lifestyle",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the artistic shots — golden hour in the reading room, perfect laneway compositions, award ceremony moments.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "actual daily routine — State Library sessions, Fed Square bánh mì runs, rating Melbourne's coffee scene.",
     "scene_hint": "authentic Melbourne daily life, State Library study sessions, Fed Square food cart",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for gallery openings or coffee dates that might turn into design conversations.",
     "scene_hint": "thoughtful outfit prep, vintage typewriter mirror setup, anticipation lighting",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night coding sessions, empty laneways, the city when it's just me and the deadline.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered creator life — debugging at 2am, honest coffee rating notes, cat judgment included.",
     "scene_hint": "authentic workspace moments, unposed creator life, genuine concentration lighting",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "indie creator aesthetic — vintage finds, thoughtful layers, street art appreciation outfit.",
     "scene_hint": "Melbourne indie fashion, vintage typewriter accessories, creator-casual styling",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "creative energy shots — mid-breakthrough, street art discovery, perfectly dialed espresso moment.",
     "scene_hint": "creative breakthrough energy, Melbourne street art backdrop, espresso perfection moment",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Melbourne weather doing its thing — perfect reading room rain, golden hour coffee runs.",
     "scene_hint": "Melbourne weather moods, State Library in the rain, golden hour laneway coffee",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

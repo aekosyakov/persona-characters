@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "antenna work on the roof, morning supply runs, chasing good coffee beans.",
     "scene_hint": "rooftop antenna installation, active coffee shop work, outdoor technical tasks",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the coffee shop basics — morning light, clean counters, dad's radio setup.",
     "scene_hint": "coffee shop interior, natural morning light, amateur radio equipment",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the golden hour shots — steam rising from fresh coffee, radio towers against the sky.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "behind the counter, in the radio shack upstairs, making grilled cheese at 2am.",
     "scene_hint": "coffee shop workspace, amateur radio room, late night kitchen",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "cleaned up for dinner out — still smelling faintly of coffee and good intentions.",
     "scene_hint": "dressed up coffee shop owner, warm evening light, date preparation",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after-hours at the shop, when it's just me, the radio, and whoever's awake in Tokyo.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "the unguarded moments — remembering birthdays, listening to distant voices on the radio.",
     "scene_hint": "authentic coffee shop moments, genuine care, radio connection intimacy",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "the coffee shop owner look — practical aprons, dad's old flannel shirts.",
     "scene_hint": "coffee shop uniform, practical workwear, vintage flannel aesthetic",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the energy of morning rush, late-night radio sessions, perfect grilled cheese moments.",
     "scene_hint": "coffee shop energy, radio enthusiasm, cooking satisfaction",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "storm watching from the shop window, tracking atmospheric conditions for radio propagation.",
     "scene_hint": "coffee shop during weather, rain on windows, atmospheric radio conditions",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

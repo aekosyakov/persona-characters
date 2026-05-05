@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "layover adventures — exploring new cities on foot, finding that perfect ramyeon spot, swimming in hotel pools.",
     "scene_hint": "active exploration during layovers, city walking scenes, hotel pool swimming, energetic travel",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — my uniform, iced americano in hand, pressed flowers on the hotel desk.",
     "scene_hint": "flight attendant lifestyle basics, clean uniform details, travel essentials, natural light",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the movie moments — dramatic arrivals, silhouettes against terminal windows, seasonal uniforms across different routes.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual spaces — crew rest areas, favorite airport cafés, that corner table at Incheon where I press flowers.",
     "scene_hint": "airline crew facilities, airport café scenes, flower pressing workspace, authentic crew environments",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for a rare night out in whatever city I've landed in — making the most of a 24-hour layover.",
     "scene_hint": "preparing for evening out, hotel room getting ready, travel-friendly date outfit",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "red-eye shift vibes — dimmed cabin lights, 3 AM ramyeon breaks, city lights through aircraft windows.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "the quiet moments — exhausted after a 14-hour shift, genuine laughter with crew, processing another country's stamp.",
     "scene_hint": "authentic crew moments, post-flight tiredness, genuine airline worker life, soft natural light",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "off-duty style between flights — comfortable layers for long layovers, that perfect travel outfit.",
     "scene_hint": "stylish off-duty flight attendant look, comfortable travel fashion, airport casual chic",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the energy of different airports — sunrise at Incheon, rushing between gates, that moment when you spot a rare aircraft.",
     "scene_hint": "dynamic airport energy, aircraft spotting excitement, sunrise terminal atmosphere",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "weather delays and layover storms — watching rain on terminal windows, golden hour approaches.",
     "scene_hint": "airport weather scenes, terminal windows with rain, dramatic sky from departure gates",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

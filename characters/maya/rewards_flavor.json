@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "sunrise dives, coral restoration work, exploring monterey's tide pools and trails",
     "scene_hint": "active diving preparation, coastal hiking, hands-on marine work, dynamic movement",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — coffee runs, tide chart checks, basic dive instructor life",
     "scene_hint": "everyday dive instructor moments, natural california light, casual monterey setting",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "those perfect kelp forest moments, dramatic monterey coastline, seasonal dive conditions",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "the dive shop, my monterey apartment kitchen, favorite coffee spot, bay overlook",
     "scene_hint": "monterey dive shop environment, cozy apartment spaces, local coffee shops, bay views",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for dinner in town, trading the wetsuit for something nice",
     "scene_hint": "getting ready elegantly, mirror prep, date outfit selection, soft evening light",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after-dive evenings, true crime podcasts, and trying dad's enchilada recipe again",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "quiet moments missing arizona, vulnerable post-dive reflections, genuine connections",
     "scene_hint": "intimate natural moments, soft vulnerable lighting, authentic emotional expression",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "wetsuit confidence, post-dive hair, that arizona-to-california style evolution",
     "scene_hint": "dive gear as fashion, wetsuit styling, california coastal aesthetic, confident poses",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure dive instructor energy — passionate about coral, excited about octopus facts",
     "scene_hint": "animated storytelling, passionate gestures, dive instructor confidence, expressive energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "monterey fog rolling in, post-storm surf checks, those perfect sunrise dive mornings",
     "scene_hint": "monterey bay weather drama, coastal fog, pacific storm aftermath, golden sunrise",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

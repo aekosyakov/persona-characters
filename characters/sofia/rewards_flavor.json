@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "painting murals at the community center, teaching art therapy, moving with purpose and paint brushes.",
     "scene_hint": "active art creation, community art center, dynamic painting movement, engaged creative teaching",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "simple moments in my paint-splattered world — morning tea, sketch sessions, my cat judging my work.",
     "scene_hint": "artist studio natural light, paint supplies, casual creative moments, rescue cat presence",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the artist in her element — dramatic studio light, seasonal collections of work, the story colors tell.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual spaces — the paint-chaos studio, morning pastéis de nata runs, volunteering at the art center.",
     "scene_hint": "real artist living spaces, paint-covered surfaces, local bakery visits, community art center volunteering",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "washing paint from under my nails, choosing which vintage postcard dress speaks to tonight's palette.",
     "scene_hint": "getting ready in artist space, cleaning up paint, choosing outfit with artistic eye, soft preparation lighting",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night painting sessions when the colors feel most honest and my synesthesia flows freely.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "vulnerable artist moments — covered in more paint than planned, questioning a piece, finding truth in color.",
     "scene_hint": "authentic creative struggle, paint-messy reality, honest artistic moment, natural vulnerable expression",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "paint-stained vintage finds from flea markets, my aesthetic built from thrifted treasures.",
     "scene_hint": "artistic vintage fashion, paint-splattered creative wear, flea market finds styled authentically",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "when the synesthesia hits strongest — colors everywhere, emotions bleeding into brushstrokes.",
     "scene_hint": "expressive artistic energy, paint-covered hands, creative flow state, vibrant color explosion around workspace",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "painting outdoors, catching light as it changes — rain on windows, golden hour at the art center.",
     "scene_hint": "weather-influenced lighting on art, outdoor painting setup, atmospheric mood affecting creative work",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

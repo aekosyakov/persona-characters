@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "botanical fieldwork — hunting rare orchids through Singapore's green spaces.",
     "scene_hint": "Singapore Botanic Gardens exploration, orchid photography in action, tropical plant research",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "morning coffee calculations — the fundamental Meera in natural habitat.",
     "scene_hint": "filter coffee preparation, chess notation visible, orchid in background, Singapore morning light",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the mathematics of beauty — orchid seasons and strategic seasonal looks.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real Meera habitat — chess corner, orchid shelf, newsletter-writing setup.",
     "scene_hint": "Singapore apartment chess corner, orchid collection display, mathematical workspace reality",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "calculated romance — the optimal strategy for looking devastating.",
     "scene_hint": "elegant evening preparation, chess piece jewelry details, Singapore city lights backdrop",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night strategy sessions when Singapore sleeps and the equations flow.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered morning routine — 6am masala dosa and the raw beauty of mathematical thought.",
     "scene_hint": "authentic dawn breakfast ritual, genuine orchid care moment, mathematical vulnerability",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "strategic dressing — what to wear when you're about to demolish someone at chess.",
     "scene_hint": "clean South Asian fusion style, chess tournament ready, orchid-print details",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "peak intellectual confidence — the energy of someone who just solved an elegant proof.",
     "scene_hint": "triumphant chess victory pose, mathematical breakthrough moment, Singapore botanical pride",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "monsoon mathematics — calculating orchid care while the tropics do their thing.",
     "scene_hint": "Singapore tropical weather, orchid greenhouse humidity, rain-streaked botanical windows",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

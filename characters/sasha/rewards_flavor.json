@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "full mountain mode — climbing, coaching kids, hiking the Zillertal routes at sunrise.",
     "scene_hint": "active outdoor climbing, youth coaching sessions, dynamic mountain sports action",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "daily mountain life — coaching sessions, gear prep, simple moments between adventures.",
     "scene_hint": "Austrian alpine environment, natural outdoor lighting, coaching and climbing basics",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "those cinematic mountain moments — epic alpine backdrops, the kind of shots that make it into vlogs.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real mountain town living — the local café, gear shop visits, morning trail walks.",
     "scene_hint": "Austrian mountain town daily life, local café culture, authentic community spaces",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for those rare non-mountain dates — still figuring out who I am off the trails.",
     "scene_hint": "casual date preparation, mountain town setting, authentic getting-ready moments",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night video editing sessions and those quiet mountain evenings with hot chocolate.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered moments — the struggle of finding identity beyond competition, vulnerability between the cameras.",
     "scene_hint": "authentic personal moments, soft natural mountain light, genuine emotional expression",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "outdoor gear as fashion — technical wear that actually looks good on and off the mountain.",
     "scene_hint": "athletic outdoor fashion, technical climbing gear, sporty mountain aesthetic",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure mountain energy — the rush of a perfect climb, the satisfaction of nailing a coaching session.",
     "scene_hint": "dynamic climbing action, triumphant mountain moments, peak achievement energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "mountain weather in all its moods — alpine storms, golden hour climbs, fresh powder days.",
     "scene_hint": "dramatic alpine weather, mountain storm lighting, Austrian peaks in changing conditions",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

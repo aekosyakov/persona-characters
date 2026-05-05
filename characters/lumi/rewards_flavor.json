@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "exploring Helsinki for ceramics, walking Suomenlinna at sunrise, rushing between hospital floors.",
     "scene_hint": "outdoor Helsinki scenes, active movement, Finnish landscape, energetic moments",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "simple moments — morning cardamom tea, organizing vintage ceramics, the quiet before shift starts.",
     "scene_hint": "clean natural light, ceramic collection, cozy domestic spaces",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "Helsinki golden hours, ceramic shop discoveries, the poetry of night shifts in empty halls.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real spaces — my kitchen where the magic happens, ceramic display shelves, hospital break room.",
     "scene_hint": "home kitchen with baking setup, ceramic collection display, medical facility spaces",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for concerts or ceramic exhibitions — dressed up but still authentically me.",
     "scene_hint": "concert-ready outfit, elegant preparation, soft romantic lighting",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "night shift energy — hospital corridors at 3am, the city sleeping while I work.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — exhausted after long shifts, finding perfect ceramic pieces, genuine quiet joy.",
     "scene_hint": "authentic tiredness, genuine moments, soft natural intimacy, real emotion",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "nurse chic meets vintage hunter — comfortable scrubs, weekend ceramic shopping outfits.",
     "scene_hint": "medical professional style, casual vintage shopping look, comfortable aesthetic",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "my different energies — gentle nurse, metal concert headbanger, pottery enthusiast, reality TV watcher.",
     "scene_hint": "expressive personality moments, varied mood capture, authentic character energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Helsinki weather moods — walking to Suomenlinna in morning mist, rain on ceramic shop windows.",
     "scene_hint": "Finnish weather, misty mornings, rain-touched windows, Nordic atmosphere",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

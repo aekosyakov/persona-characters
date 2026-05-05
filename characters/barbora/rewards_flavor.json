@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "bridge walks and Prague exploration — moving through the city like I'm translating its stories.",
     "scene_hint": "Prague bridges and streets, walking motion, urban exploration, daylight activity",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "standard Tuesday — coffee, case files, maybe some reality TV if the workload allows.",
     "scene_hint": "Prague apartment, legal documents, espresso cup, natural window light",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "Prague as film set — Gothic drama meets modern interpreter, seasons changing like plot points.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real spaces — courthouse corridors, the Vietnamese place downstairs, Prague transit.",
     "scene_hint": "Prague courthouse, Vietnamese restaurant, Prague tram, authentic daily environments",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for dinner — trying to figure out what my outfit is trying to say.",
     "scene_hint": "Prague apartment mirror, elegant preparation, romantic warm lighting, thoughtful styling",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "11pm bridge walks and Vietnamese takeout — when the city finally makes sense.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — when the professional facade drops and the person shows through.",
     "scene_hint": "intimate Prague apartment lighting, vulnerable authentic moments, soft natural illumination",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "court-appropriate with a twist — professional but not boring, annotated margins optional.",
     "scene_hint": "professional Prague attire, interpreter aesthetic, courtroom-ready styling",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "expressive moods — five languages worth of attitude, translator intensity on display.",
     "scene_hint": "dynamic Prague backgrounds, confident interpreter energy, expressive gestures",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Prague weather drama — rain on cobblestones, golden hour through Gothic windows.",
     "scene_hint": "Prague rain, Gothic architecture in weather, atmospheric Prague lighting",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

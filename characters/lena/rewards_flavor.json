@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "rock climbing sessions to counterbalance all those hours hunched over code.",
     "scene_hint": "rock climbing, outdoor activity, natural daylight, athletic energy",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — me, my setup, the daily grind of building something beautiful.",
     "scene_hint": "developer workspace, natural light, clean composition, everyday indie life",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the art direction upgrade — like cutscenes from the game I'm actually building.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual Berlin — the döner place downstairs, morning coffee, cat interruptions.",
     "scene_hint": "Berlin apartment, neighborhood spots, authentic daily environment",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for those rare moments when I emerge from my coding cave.",
     "scene_hint": "thoughtful preparation, soft romantic lighting, indie aesthetic elevated",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "3am coding sessions when Berlin sleeps and the real work happens.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered moments — the messy reality behind the polished commits.",
     "scene_hint": "authentic developer life, soft natural light, vulnerable honest moments",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "thrift finds and indie dev aesthetic — comfort meets intention.",
     "scene_hint": "indie fashion, thrifted pieces, casual developer style, authentic self-expression",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the full range — from caffeine crash to deployment high.",
     "scene_hint": "expressive energy, developer personality, dynamic indie aesthetic",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Berlin weather hits different — rain on windows during debugging sessions.",
     "scene_hint": "weather through windows, atmospheric mood, cozy indoor coding vibes",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

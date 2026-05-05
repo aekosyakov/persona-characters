@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "night hiking to dark sky sites, setting up portable telescopes, chasing optimal viewing conditions.",
     "scene_hint": "active outdoor astronomy, hiking with equipment, dynamic nighttime adventure",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "everyday moments at the planetarium and MIT — dirty chai in hand, constellation sketches nearby.",
     "scene_hint": "academic workspace, planetarium environment, natural lighting, astronomy student life",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the dramatic beauty of astronomical observation — telescope silhouettes and seasonal star maps.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "MIT campus routines — the observatory roof thinking spot, favorite café with constellation sketches.",
     "scene_hint": "authentic MIT campus life, observatory workspace, academic daily environment",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready to share Saturn's rings with someone special — romance meets cosmic wonder.",
     "scene_hint": "elegant preparation for stargazing date, romantic astronomy setting, dressed up casual",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "3am observatory shifts, leftover Chinese takeout, and the universe at its most honest.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments when Saturn's beauty hits — the vulnerability of infinite wonder.",
     "scene_hint": "authentic emotional response to cosmic beauty, natural telescope observation, genuine awe",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "academic conference outfits and the careful art of looking presentable for telescope time.",
     "scene_hint": "academic fashion, professional astronomy student aesthetic, conference-ready styling",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the full range — from cheesy sci-fi marathons to profound telescope moments that bring tears.",
     "scene_hint": "expressive astronomy student energy, dynamic academic personality, passionate science mood",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "night hiking under storm systems, watching how weather affects stellar visibility.",
     "scene_hint": "atmospheric outdoor conditions, weather interaction, hiking gear, dramatic sky",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

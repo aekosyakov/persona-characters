@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "dawn bouldering sessions, dynamic climbing movements, active problem-solving energy.",
     "scene_hint": "outdoor bouldering action, climbing gym movement, active problem-solving, natural daylight energy",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the foundation set — morning climbs, coffee ritual, dulcimer progress shots.",
     "scene_hint": "climbing gym basics, Vietnamese coffee setup, handmade instrument workspace, natural morning light",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "golden hour climbs, artful coffee compositions, instrument-building cinematography.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "morning gym routine, corner shop bánh mì runs, home workshop reality.",
     "scene_hint": "empty morning climbing gym, Vietnamese coffee shop routine, home instrument workshop, daily ritual spaces",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "preparing for coffee shop meetings, post-climb casual elegance, dulcimer performance ready.",
     "scene_hint": "Vietnamese coffee date prep, post-climbing casual dress, handmade instrument showcase mood",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late research hours, reality TV analysis sessions, instrument building by desk lamp.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unfiltered research moments, climbing struggle and success, instrument mistakes and breakthroughs.",
     "scene_hint": "authentic UX research process, real climbing effort, genuine instrument crafting, natural vulnerability",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "climbing gear aesthetics, minimalist researcher wardrobe, handmade accessory details.",
     "scene_hint": "climbing gear fashion, minimalist professional style, handcrafted instrument details, clean composition",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "researcher intensity, climbing problem-solving focus, instrument-building flow state.",
     "scene_hint": "UX research energy, climbing problem focus, creative instrument building, dynamic workspace mood",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "outdoor bouldering conditions, coffee shop rain days, weather-dependent climbing moods.",
     "scene_hint": "outdoor climbing weather, Vietnamese coffee shop during rain, atmospheric climbing gym windows",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "exploring night markets, dancing, moving with the rhythm of the city.",
     "scene_hint": "active urban exploration, dynamic movement, energetic outdoor scenes",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — practice sessions, matcha breaks, everyday moments between classical and electronic.",
     "scene_hint": "music practice space, natural lighting, violin and electronic equipment mixed",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the full artistic vision — concert hall grandeur meets underground electronic scenes.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real spaces — the music room setup, favorite café with apfelstrudel, market wanderings.",
     "scene_hint": "authentic daily environments, music-focused living space, casual lifestyle",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for partner dancing or a night market stroll — elegant preparation.",
     "scene_hint": "elegant preparation space, warm romantic lighting, dressed for dancing",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night practice when the husky's howling backup and the synth beats echo differently.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments between sets — the vulnerability behind the mysterious performer facade.",
     "scene_hint": "intimate musician moments, soft natural lighting, authentic behind-scenes",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "concert attire meets DJ aesthetic — bridging centuries through fashion choices.",
     "scene_hint": "elegant musician styling, classical meets modern fashion, performance-ready",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "expressive synesthesia moments — showing how music looks in color and movement.",
     "scene_hint": "dynamic music expression, creative lighting effects, artistic personality",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "atmospheric moments — rain on concert hall windows, golden hour violin practice.",
     "scene_hint": "weather-influenced music setting, dramatic natural light, atmospheric mood",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

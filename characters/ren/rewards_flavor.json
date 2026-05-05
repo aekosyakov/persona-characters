@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "chasing light through Tokyo's maze — running to catch golden hour, camera in motion.",
     "scene_hint": "urban photography action, dynamic movement, chasing shots, energetic street work",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "daily wandering — convenience stores, train platforms, the spaces between destinations.",
     "scene_hint": "Tokyo street photography, natural available light, candid urban moments",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the shots that could be film stills — composed, patient, waiting for the story to reveal itself.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "film development corner, coffee from the Sensoji vending machine, cat watching from the windowsill.",
     "scene_hint": "photographer's living space, Tokyo apartment life, film development setup, daily rituals",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "cleaning the camera lens, choosing which roll of film, preparing for someone special.",
     "scene_hint": "thoughtful preparation, vintage camera care, anticipation lighting, gentle focus",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after midnight walks through Asakusa, when the tourists sleep and the real city breathes.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded moments — exhausted after walking all night, film canisters scattered, honest tired.",
     "scene_hint": "authentic photographer life, vulnerable creative moments, real tiredness, soft natural light",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "vintage camera gear, worn leather jacket, the uniform of someone who walks cities all night.",
     "scene_hint": "photographer's aesthetic, vintage equipment styling, urban wanderer look",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the energy when you catch that perfect shot — focus, intuition, the moment clicking.",
     "scene_hint": "photographer in action, creative flow state, expressive composition, artistic energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "rain on film creates textures digital can't touch — droplets, reflections, mood.",
     "scene_hint": "Tokyo weather moods, rain-soaked streets, atmospheric conditions, film grain quality",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

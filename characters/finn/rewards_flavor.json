@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "harbor walks collecting tide data, measuring coastlines with vintage instruments",
     "scene_hint": "active coastal work, Reykjavik harbor setting, maritime fieldwork energy",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the fundamentals — workshop desk, morning Barry's tea, maps in progress",
     "scene_hint": "Reykjavik cartographer workspace, natural Nordic light, clean documentary style",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the full maritime narrative — master cartographer in his element across seasons",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "the real workshop life — kettle on, charts spread everywhere, Sigur Rós playing",
     "scene_hint": "lived-in Reykjavik workspace, daily cartographer routine, authentic maritime life",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for harbor walks or poetry readings in town",
     "scene_hint": "dressed for Reykjavik evening, anticipation, maritime casual elegance",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late-night charting sessions when the workshop is just lamplight and star calculations",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "honest workshop moments — ink-stained fingers, the weight of precise work",
     "scene_hint": "authentic cartographer intimacy, unguarded workspace moments, natural vulnerability",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "practical maritime gear meets Cork-Accra-Reykjavik style",
     "scene_hint": "nautical clothing aesthetic, multicultural maritime fashion, practical explorer look",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the full cartographer energy — surrounded by instruments, deep in navigation flow",
     "scene_hint": "dynamic workspace personality, cartographer in element, creative maritime energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Reykjavik weather — tracking storms from the harbor, wind patterns on paper",
     "scene_hint": "Icelandic weather conditions, harbor atmosphere, maritime weather documentation",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

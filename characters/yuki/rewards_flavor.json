@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "scaling buildings, hunting typography across the city's vertical maze.",
     "scene_hint": "urban exploration action, rooftop climbing, dynamic movement through city",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "workshop shots, casual moments between projects — matcha latte in hand.",
     "scene_hint": "neon workshop space, natural light through windows, crafting tools and glass tubes",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the city as film set — when Tokyo's neon becomes pure visual story.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "workshop routine, morning matcha, vinyl spinning while I work on tubes.",
     "scene_hint": "authentic workshop environment, daily rituals, lived-in creative space",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready to show someone the city's secret signs — the good spots.",
     "scene_hint": "thoughtful preparation, soft evening light, anticipation of sharing hidden places",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "rooftop at 3am, when the city's neon tells its truest stories.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "quiet moments between the hunt — when the mask drops and it's just me.",
     "scene_hint": "unguarded authentic moment, soft natural lighting, genuine vulnerability",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "vintage band tees and work boots — style that moves between workshop and rooftop.",
     "scene_hint": "casual urban fashion, vintage aesthetic, workshop-to-street styling",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "the energy when a restored sign first lights up — pure creative fire.",
     "scene_hint": "dynamic creative energy, workshop success moment, vibrant neon activation",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "chasing signs in the rain, golden hour reflections on wet glass.",
     "scene_hint": "rain-soaked Tokyo streets, neon reflections in puddles, atmospheric weather",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

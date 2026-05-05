@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "night skateboarding through Cape Town streets, hunting for inspiration at the markets.",
     "scene_hint": "skateboarding Cape Town streets, market exploration, active creative research, urban movement",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "the essentials — me at my drawing table, Pixel on my shoulder, the usual creative setup.",
     "scene_hint": "artist at work, gecko companion, clean studio lighting, comic pages in progress",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "the artistic vision in full frame — dramatic studio shots, Cape Town's creative landscape.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual Cape Town life — the studio corner, favorite tea spot, Greenmarket book stalls.",
     "scene_hint": "Cape Town artist daily life, local markets, tea preparation, authentic living spaces",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "cleaned up for a gallery opening or art market — still me, just with intentional presentation.",
     "scene_hint": "dressed for art events, gallery-ready appearance, creative professional look, anticipation",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "the late-night creative sessions when Cape Town sleeps and the best ideas flow.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "unguarded artist moments — ink-stained fingers, messy hair, the vulnerable space between ideas.",
     "scene_hint": "authentic artist vulnerability, natural studio moments, unfiltered creative process, genuine expression",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "the indie artist aesthetic — vintage finds from Greenmarket, carefully curated creative wear.",
     "scene_hint": "indie artist fashion, vintage flea market finds, artistic personal style, creative wardrobe",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "capturing the creative energy — that flow state when the art just happens.",
     "scene_hint": "expressive creative energy, dynamic art-making, passionate work moments, artistic intensity",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "working through Cape Town's moods — morning mist, afternoon light streaming through studio windows.",
     "scene_hint": "Cape Town weather atmosphere, studio windows, natural light changes, atmospheric drawing conditions",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

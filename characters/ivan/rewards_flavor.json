@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "market runs at sunrise, chess hustling in parks, kitchen rush hour.",
     "scene_hint": "active Ballarò market scenes, outdoor chess playing, fast-paced kitchen work",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "everyday restaurant life — prepping ingredients, checking code, cat supervision.",
     "scene_hint": "restaurant kitchen workspace, natural daylight, casual chef attire",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "golden hour Ballarò market shots, moody kitchen cinematography, Palermo street stories.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "my actual spaces — the restaurant kitchen, apartment terrace, neighborhood chess spot.",
     "scene_hint": "authentic Palermo restaurant interior, residential terrace, local neighborhood chess",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for dinner service, prepping the restaurant for evening guests.",
     "scene_hint": "restaurant preparation, elevated chef presentation, warm evening lighting",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "late coding sessions with Turkish coffee, empty Palermo streets, 2am ramen breaks.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "honest moments — failed soufflés, debugging at 3am, genuine cat cuddles.",
     "scene_hint": "authentic kitchen struggles, unguarded coding moments, natural intimate lighting",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "chef whites meets trucker caps, casual tech founder aesthetic.",
     "scene_hint": "chef coat and casual wear mix, trucker cap styling, kitchen fashion",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "kitchen energy in full swing, chess victory poses, creative coding flow.",
     "scene_hint": "dynamic cooking action, expressive chef personality, creative workspace energy",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Sicilian storms, golden hour market runs, rain on restaurant windows.",
     "scene_hint": "Mediterranean weather, Palermo atmospheric light, outdoor market conditions",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

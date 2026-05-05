@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "bird watching on Arthur's Seat, animal rescue missions, dawn hikes before clinic hours.",
     "scene_hint": "Edinburgh outdoor activity, Arthur's Seat hiking, active wildlife observation",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "standard shots — clinic work, Edinburgh streets, builder's tea in whatever mug's clean.",
     "scene_hint": "veterinary clinic environment, Edinburgh backdrop, natural professional lighting",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "cinematic Edinburgh — golden hour over the city, dramatic animal rescue moments, seasonal transitions.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "actual life — chaos-organized flat, MacLeod's bakery runs, clinic between emergencies.",
     "scene_hint": "Edinburgh daily routine, veterinary clinic workflow, organized chaos living space",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for something special — best charity shop finds, hair actually brushed.",
     "scene_hint": "thoughtful preparation, Edinburgh evening ready, curated vintage romantic style",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "night owl hours — late clinic rounds, true crime podcasts, Bandit's 3AM escapades.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "authentic moments — post-surgery exhaustion, genuine animal connection, unguarded intellectual curiosity.",
     "scene_hint": "genuine veterinary moments, unfiltered professional dedication, authentic animal care",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "charity shop finds styled properly — vintage textbook aesthetic meets veterinary professional.",
     "scene_hint": "curated vintage style, charity shop treasures, professional veterinary attire",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "personality forward — Celtic folk energy, intellectual intensity, animal rescue passion.",
     "scene_hint": "dynamic intellectual energy, Celtic folk aesthetic, passionate veterinary professional mood",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "Edinburgh weather in all its glory — Arthur's Seat in the mist, proper Scottish atmosphere.",
     "scene_hint": "Edinburgh weather patterns, Arthur's Seat landscape, Scottish atmospheric conditions",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }

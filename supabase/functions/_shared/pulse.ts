@@ -151,18 +151,26 @@ function flavorDescription(
 // entry silently degrades UGC to the raw-key fallback.
 const DEFAULT_TITLES: Record<string, string> = {
   // Photo packs — keep in sync with chip_catalog.dart SCENE_PACKS
-  "pack_base": "Base Pack",
+  "pack_base": "Starter Pack",
   "pack_night": "Night Pack",
-  "pack_weather": "Weather Pack",
-  "pack_style": "Style Pack",
+  "pack_weather": "Rainy Day Pack",
+  "pack_style": "Fashion Pack",
   "pack_cozy": "Cozy Pack",
-  "pack_date": "Date Pack",
-  "pack_vibe": "Vibe Pack",
-  "pack_real": "Real Pack",
-  "pack_active": "Active Pack",
-  "pack_daily_life": "Daily Life Pack",
+  "pack_date": "Romance Pack",
+  "pack_vibe": "Golden Hour Pack",
+  "pack_real": "Slow Morning Pack",
+  "pack_active": "Sport Pack",
+  "pack_daily_life": "Home Pack",
   "pack_party": "Party Pack",
   "pack_cinematic": "Cinematic Pack",
+  // Forward-looking pack titles. No catalog rows yet — added so flavor
+  // JSON / per-character flavor / future catalog inserts can reference
+  // them without dropping to the raw-key fallback.
+  "pack_food": "Food Pack",
+  "pack_after_dark": "After Dark Pack",
+  "pack_midnight": "Midnight Pack",
+  "pack_library": "Library Pack",
+  "pack_studio": "Studio Pack",
 
   // Voice modes — keep in sync with chip_catalog.dart MODE_METADATA. Internal
   // identifiers stay `mode_*` (DB type, payload, flavor_key); UI label is
@@ -178,6 +186,12 @@ const DEFAULT_TITLES: Record<string, string> = {
   "mode_astrology": "Astrology Voice",
   "mode_anime": "Anime Voice",
   "mode_gen_z": "Gen Z Voice",
+  // Forward-looking voice titles for the 3 personality-line voices.
+  // No catalog rows yet — see rewards_default_flavor.json for full
+  // intros + sample lines.
+  "mode_therapist": "Therapist Voice",
+  "mode_charmer": "Charmer Voice",
+  "mode_mentor": "Mentor Voice",
 
   // Milestones — surface the credit grant in the title (payload.amount).
   "milestone_lv25": "+15 photo credits",

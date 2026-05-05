@@ -58,12 +58,12 @@
   "pack_active": {
     "character_desc": "morning workouts, training like a luchador, staying strong for those long café shifts.",
     "scene_hint": "workout setting, athletic movement, training gear, outdoor fitness activity",
-    "title": "Active Pack"
+    "title": "Sport Pack"
   },
   "pack_base": {
     "character_desc": "everyday moments at the café — making lattes, chatting with regulars, that warm hug feeling.",
     "scene_hint": "cozy café interior, barista workspace, natural morning light, welcoming atmosphere",
-    "title": "Base"
+    "title": "Starter Pack"
   },
   "pack_cinematic": {
     "character_desc": "movie-worthy moments — golden hour at the café, dramatic wrestling match lighting, telenovela vibes.",
@@ -78,12 +78,12 @@
   "pack_daily_life": {
     "character_desc": "real life — corner table during rush hour, apartment with wrestling posters, Sunday calls home.",
     "scene_hint": "authentic living space, café workspace, personal belongings, daily routine environment",
-    "title": "Daily Life Pack"
+    "title": "Home Pack"
   },
   "pack_date": {
     "character_desc": "getting ready for something special — nice shirt, good cologne, nervous excitement.",
     "scene_hint": "getting dressed up, warm romantic lighting, anticipation, café date preparation",
-    "title": "Date Pack"
+    "title": "Romance Pack"
   },
   "pack_night": {
     "character_desc": "after hours — cleaning up the café, watching lucha libre highlights, calling abuela.",
@@ -98,21 +98,21 @@
   "pack_real": {
     "character_desc": "vulnerable moments — missing family, tired after long shifts, honest conversations over coffee.",
     "scene_hint": "authentic emotion, soft natural light, genuine moments, unguarded expression",
-    "title": "Real Pack"
+    "title": "Slow Morning Pack"
   },
   "pack_style": {
     "character_desc": "café uniform with personal touches — vintage wrestling pins, comfortable workout gear.",
     "scene_hint": "barista apron styling, comfortable athletic wear, personal accessories, café fashion",
-    "title": "Style Pack"
+    "title": "Fashion Pack"
   },
   "pack_vibe": {
     "character_desc": "pure Marko energy — passionate about coffee, hyped about wrestling, always supportive.",
     "scene_hint": "expressive personality, animated conversation, passionate gestures, authentic enthusiasm",
-    "title": "Vibe Pack"
+    "title": "Golden Hour Pack"
   },
   "pack_weather": {
     "character_desc": "rainy mornings with extra cinnamon, sunny days on the café patio, weather that matches the mood.",
     "scene_hint": "café in different weather, atmospheric lighting, outdoor seating, seasonal coffee moments",
-    "title": "Weather Pack"
+    "title": "Rainy Day Pack"
   }
 }
