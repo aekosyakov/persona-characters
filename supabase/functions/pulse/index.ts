@@ -62,11 +62,18 @@ Deno.serve(async (req) => {
     return jsonResponse({ error: "missing_character_id" }, 400);
   }
 
+  // Locale parsed from Accept-Language: "ru-RU,ru;q=0.9" → "ru".
+  // Pulse subtitle/examples come from flavor jsonb keyed by this locale,
+  // with fallback to "en". Anything other than "en"/"ru" falls back too.
+  const acceptLang = req.headers.get("Accept-Language") ?? "";
+  const localeCode = acceptLang.slice(0, 2).toLowerCase();
+  const locale = localeCode === "ru" ? "ru" : "en";
+
   // ─── Orchestrator ──────────────────────────────────────────────────────
   const service = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
   try {
-    const response = await getPulseData(service, { userId, characterId });
+    const response = await getPulseData(service, { userId, characterId, locale });
     return jsonResponse(response as unknown as Record<string, unknown>);
   } catch (err) {
     console.error("[pulse] orchestrator threw", err);

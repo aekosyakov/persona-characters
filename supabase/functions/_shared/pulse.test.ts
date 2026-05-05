@@ -1,5 +1,7 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  flavorExamples,
+  flavorSubtitle,
   foldMilestoneBonus,
   shouldShowForPersonality,
   type FeedItem,
@@ -17,6 +19,8 @@ function mockItem(over: Partial<FeedItem>): FeedItem {
     tier_required: "free",
     bonus: null,
     preview_image_url: null,
+    subtitle: null,
+    examples: [],
     ...over,
   };
 }
@@ -123,5 +127,47 @@ Deno.test("shouldShowForPersonality: tag mismatch → row hidden from non-matchi
   assertEquals(
     shouldShowForPersonality(["provocative"], "mysterious"),
     false,
+  );
+});
+
+Deno.test("flavorSubtitle: picks the requested locale", () => {
+  const flavor = { subtitle: { en: "EN copy", ru: "RU copy" } };
+  assertEquals(flavorSubtitle(flavor, "en"), "EN copy");
+  assertEquals(flavorSubtitle(flavor, "ru"), "RU copy");
+});
+
+Deno.test("flavorSubtitle: falls back to en when locale missing", () => {
+  const flavor = { subtitle: { en: "EN only" } };
+  assertEquals(flavorSubtitle(flavor, "ru"), "EN only");
+  assertEquals(flavorSubtitle(flavor, "es"), "EN only");
+});
+
+Deno.test("flavorSubtitle: returns null when subtitle key missing or malformed", () => {
+  assertEquals(flavorSubtitle({}, "en"), null);
+  assertEquals(flavorSubtitle({ subtitle: null }, "en"), null);
+  assertEquals(flavorSubtitle({ subtitle: "raw string" }, "en"), null);
+  assertEquals(flavorSubtitle({ subtitle: { en: "" } }, "en"), null);
+});
+
+Deno.test("flavorExamples: picks the requested locale", () => {
+  const flavor = {
+    examples: { en: ["a", "b"], ru: ["а", "б"] },
+  };
+  assertEquals(flavorExamples(flavor, "en"), ["a", "b"]);
+  assertEquals(flavorExamples(flavor, "ru"), ["а", "б"]);
+});
+
+Deno.test("flavorExamples: falls back to en when locale missing", () => {
+  const flavor = { examples: { en: ["only", "english"] } };
+  assertEquals(flavorExamples(flavor, "ru"), ["only", "english"]);
+});
+
+Deno.test("flavorExamples: returns [] for missing/malformed/empty entries", () => {
+  assertEquals(flavorExamples({}, "en"), []);
+  assertEquals(flavorExamples({ examples: null }, "en"), []);
+  assertEquals(flavorExamples({ examples: { en: "not an array" } }, "en"), []);
+  assertEquals(
+    flavorExamples({ examples: { en: ["", "valid", null, 42] } }, "en"),
+    ["valid"],
   );
 });

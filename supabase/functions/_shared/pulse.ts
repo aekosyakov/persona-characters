@@ -36,6 +36,10 @@ export interface UserContext {
    *  (legacy characters or UGC) — in that case Pulse shows the full feed
    *  without filtering. */
   personalityType: PersonalityType | null;
+  /** Two-letter language code (e.g. "en", "ru") parsed from the request's
+   *  Accept-Language header by the pulse edge function, then passed in.
+   *  Used to pick subtitle/examples from flavor jsonb. Defaults to "en". */
+  locale: string;
 }
 
 export type FeedState = "just_unlocked" | "next";
@@ -70,6 +74,16 @@ export interface FeedItem {
    *  milestone_credits rows that didn't receive a generated preview.
    *  See docs/superpowers/specs/2026-05-04-pulse-reward-preview-imagery-design.md. */
   preview_image_url: string | null;
+  /** Generic 1-line description of what this unlock does, picked from
+   *  flavor.subtitle.{locale}. Localized server-side using the request's
+   *  Accept-Language; falls back to en when locale is missing. Null for
+   *  drip and milestone rows (they render text-with-icon, no subtitle). */
+  subtitle: string | null;
+  /** Up to ~5 chip-style example strings showing what's inside this
+   *  unlock — chip labels for photo packs, sample line for voices, schedule
+   *  hint for rituals. Picked from flavor.examples.{locale}. Empty array
+   *  for drip / milestone rows. */
+  examples: string[];
 }
 
 export interface WeekSummary {
@@ -95,6 +109,7 @@ export async function lookupUserContext(
   supabase: SupabaseClient,
   userId: string,
   characterId: string,
+  locale: string = "en",
 ): Promise<UserContext> {
   // Level — 0 if no row.
   const { data: rel, error: relErr } = await supabase
@@ -141,7 +156,7 @@ export async function lookupUserContext(
       ? rawPersonality
       : null;
 
-  return { level, tier, personalityType };
+  return { level, tier, personalityType, locale };
 }
 
 // ─── Feed query ────────────────────────────────────────────────────────
@@ -271,6 +286,39 @@ function flavorTitle(
     return flavor.title;
   }
   return DEFAULT_TITLES[flavorKey] ?? flavorKey;
+}
+
+/** Pull a locale-aware subtitle string from the flavor jsonb.
+ *  Shape: `flavor.subtitle = { en: "...", ru: "..." }`.
+ *  Picks the requested locale, falls back to en, then null. */
+export function flavorSubtitle(
+  flavor: Record<string, unknown>,
+  locale: string,
+): string | null {
+  const sub = flavor.subtitle;
+  if (sub === null || sub === undefined || typeof sub !== "object") {
+    return null;
+  }
+  const map = sub as Record<string, unknown>;
+  const picked = map[locale] ?? map.en;
+  return typeof picked === "string" && picked.length > 0 ? picked : null;
+}
+
+/** Pull a locale-aware examples array from the flavor jsonb.
+ *  Shape: `flavor.examples = { en: ["...", ...], ru: ["...", ...] }`.
+ *  Picks the requested locale, falls back to en, then []. */
+export function flavorExamples(
+  flavor: Record<string, unknown>,
+  locale: string,
+): string[] {
+  const ex = flavor.examples;
+  if (ex === null || ex === undefined || typeof ex !== "object") {
+    return [];
+  }
+  const map = ex as Record<string, unknown>;
+  const picked = map[locale] ?? map.en;
+  if (!Array.isArray(picked)) return [];
+  return picked.filter((s): s is string => typeof s === "string" && s.length > 0);
 }
 
 /**
@@ -412,6 +460,8 @@ export async function fetchFeed(
       tier_required: r.tier_required as SubscriptionTier,
       bonus: null,
       preview_image_url: (r.preview_image_url as string | null) ?? null,
+      subtitle: flavorSubtitle(flavor, ctx.locale),
+      examples: flavorExamples(flavor, ctx.locale),
     };
   });
 
@@ -443,6 +493,8 @@ export async function fetchFeed(
       tier_required: "free",
       bonus: null,
       preview_image_url: null,
+      subtitle: null,
+      examples: [],
     });
   }
 
@@ -514,6 +566,9 @@ export async function fetchWeekSummary(
 interface OrchestratorArgs {
   userId: string;
   characterId: string;
+  /** Optional locale code parsed from the request's Accept-Language header
+   *  by the edge function. Defaults to "en". */
+  locale?: string;
 }
 
 /**
@@ -524,10 +579,10 @@ export async function getPulseData(
   supabase: SupabaseClient,
   args: OrchestratorArgs,
 ): Promise<PulseResponse> {
-  const { userId, characterId } = args;
+  const { userId, characterId, locale = "en" } = args;
 
   // Step 1: user context (sequential — feed/week need level+tier).
-  const ctx = await lookupUserContext(supabase, userId, characterId);
+  const ctx = await lookupUserContext(supabase, userId, characterId, locale);
 
   // Step 2: feed + week run in parallel.
   const [feed, week] = await Promise.all([
