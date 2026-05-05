@@ -151,24 +151,33 @@ def _supabase_env() -> tuple[str, str]:
 
 def upload_preview(local: Path, flavor_key: str) -> str:
     """Upload local JPEG to character-images/_shared/reward_previews/.
-    Returns the public URL. Pattern mirrors pipeline.py:_upload_images."""
+    Returns the public URL with a ?v=YYYYMMDD cache-buster suffix.
+
+    The version suffix is critical: image URLs are otherwise stable per
+    flavor_key, and `cached_network_image` on the Flutter client caches
+    forever by URL. Without a fresh version, regen'd images would never
+    surface to already-launched devices. ISO-date granularity is plenty
+    — same-day regens reuse the version (acceptable; rarely happens),
+    cross-day regens always invalidate."""
+    from datetime import datetime, timezone
     base, key = _supabase_env()
     object_path = f"{STORAGE_PREFIX}/{flavor_key}.jpg"
-    url = f"{base}/storage/v1/object/{STORAGE_BUCKET}/{urllib.parse.quote(object_path)}"
+    upload_url = f"{base}/storage/v1/object/{STORAGE_BUCKET}/{urllib.parse.quote(object_path)}"
     headers = {
         "Authorization": f"Bearer {key}",
         "Content-Type": "image/jpeg",
         "x-upsert": "true",
     }
     with local.open("rb") as f:
-        resp = requests.post(url, headers=headers, data=f, timeout=30)
+        resp = requests.post(upload_url, headers=headers, data=f, timeout=30)
     if resp.status_code not in (200, 201):
         raise RuntimeError(
             f"Upload failed for {flavor_key}: {resp.status_code} {resp.text[:200]}"
         )
+    version = datetime.now(timezone.utc).strftime("%Y%m%d")
     return (
         f"{base}/storage/v1/object/public/{STORAGE_BUCKET}/"
-        f"{urllib.parse.quote(object_path)}"
+        f"{urllib.parse.quote(object_path)}?v={version}"
     )
 
 
