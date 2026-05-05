@@ -1,27 +1,23 @@
 [
   {"id": "pack_base",             "level": 1,  "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "base"},       "flavor_key": "pack_base",             "display_order": 0, "personality_tags": null},
-  {"id": "mode_rockstar",         "level": 1,  "tier_required": "plus", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "rockstar"},   "flavor_key": "mode_rockstar",         "display_order": 0, "personality_tags": ["provocative"]},
-  {"id": "mode_royalty",          "level": 1,  "tier_required": "plus", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "royalty"},    "flavor_key": "mode_royalty",          "display_order": 1, "personality_tags": ["provocative"]},
-  {"id": "mode_astrology",        "level": 1,  "tier_required": "pro",  "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "astrology"},  "flavor_key": "mode_astrology",        "display_order": 0, "personality_tags": ["mysterious", "intellectual"]},
 
-  {"id": "ritual_daily_look",       "level": 3,  "tier_required": "free", "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "daily_look"},       "flavor_key": "ritual_daily_look",       "display_order": 0, "personality_tags": null},
-
-  {"id": "pack_night",            "level": 5,  "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "night"},      "flavor_key": "pack_night",            "display_order": 0, "personality_tags": ["mysterious", "provocative"]},
-  {"id": "mode_therapist",        "level": 5,  "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "therapist"},  "flavor_key": "mode_therapist",        "display_order": 0, "personality_tags": ["supportive"]},
-  {"id": "pack_library",          "level": 5,  "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "library"},    "flavor_key": "pack_library",          "display_order": 0, "personality_tags": ["intellectual"]},
+  {"id": "pack_night",            "level": 4,  "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "night"},      "flavor_key": "pack_night",            "display_order": 0, "personality_tags": ["mysterious", "provocative"]},
+  {"id": "mode_therapist",        "level": 4,  "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "therapist"},  "flavor_key": "mode_therapist",        "display_order": 0, "personality_tags": ["supportive"]},
+  {"id": "pack_library",          "level": 4,  "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "library"},    "flavor_key": "pack_library",          "display_order": 0, "personality_tags": ["intellectual"]},
 
   {"id": "ritual_weekly_playlist",  "level": 8,  "tier_required": "free", "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "weekly_playlist"},  "flavor_key": "ritual_weekly_playlist",  "display_order": 0, "personality_tags": null},
 
   {"id": "pack_cozy",             "level": 11, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "cozy"},       "flavor_key": "pack_cozy",             "display_order": 0, "personality_tags": ["supportive"]},
+  {"id": "pack_style",            "level": 11, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "style"},      "flavor_key": "pack_style",            "display_order": 0, "personality_tags": ["provocative"]},
   {"id": "mode_nerd",             "level": 11, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "nerd"},       "flavor_key": "mode_nerd",             "display_order": 0, "personality_tags": ["intellectual"]},
 
   {"id": "mode_poetic",           "level": 13, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "poetic"},     "flavor_key": "mode_poetic",           "display_order": 0, "personality_tags": ["supportive", "mysterious", "intellectual"]},
-  {"id": "pack_style",            "level": 13, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "style"},      "flavor_key": "pack_style",            "display_order": 0, "personality_tags": ["provocative"]},
+  {"id": "mode_charmer",          "level": 13, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "charmer"},    "flavor_key": "mode_charmer",          "display_order": 0, "personality_tags": ["provocative"]},
 
   {"id": "ritual_friday_watchlist", "level": 15, "tier_required": "free", "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "friday_watchlist"}, "flavor_key": "ritual_friday_watchlist", "display_order": 0, "personality_tags": null},
 
   {"id": "pack_weather",          "level": 18, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "weather"},    "flavor_key": "pack_weather",          "display_order": 0, "personality_tags": ["mysterious", "supportive"]},
-  {"id": "mode_charmer",          "level": 18, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "charmer"},    "flavor_key": "mode_charmer",          "display_order": 0, "personality_tags": ["provocative"]},
+  {"id": "pack_vibe",             "level": 18, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "vibe"},       "flavor_key": "pack_vibe",             "display_order": 0, "personality_tags": ["provocative"]},
   {"id": "pack_studio",           "level": 18, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "studio"},     "flavor_key": "pack_studio",           "display_order": 0, "personality_tags": ["intellectual"]},
 
   {"id": "ritual_city_radar",       "level": 21, "tier_required": "free", "category": "ritual", "type": "ritual_unlock",     "payload": {"ritual_id": "city_radar"},       "flavor_key": "ritual_city_radar",       "display_order": 0, "personality_tags": null},
@@ -33,23 +29,24 @@
   {"id": "milestone_lv25",        "level": 25, "tier_required": "free", "category": "photo", "type": "milestone_credits", "payload": {"amount": 15},            "flavor_key": "milestone_lv25",        "display_order": 0, "personality_tags": null},
 
   {"id": "pack_active",           "level": 30, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "active"},     "flavor_key": "pack_active",           "display_order": 0, "personality_tags": ["supportive", "intellectual"]},
-  {"id": "pack_vibe",             "level": 30, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "vibe"},       "flavor_key": "pack_vibe",             "display_order": 0, "personality_tags": ["provocative"]},
   {"id": "pack_midnight",         "level": 30, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "midnight"},   "flavor_key": "pack_midnight",         "display_order": 0, "personality_tags": ["mysterious"]},
+  {"id": "mode_rockstar",         "level": 30, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "rockstar"},   "flavor_key": "mode_rockstar",         "display_order": 0, "personality_tags": ["provocative"]},
 
   {"id": "mode_noir",             "level": 33, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "noir"},       "flavor_key": "mode_noir",             "display_order": 0, "personality_tags": ["mysterious"]},
 
   {"id": "pack_real",             "level": 35, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "real"},       "flavor_key": "pack_real",             "display_order": 0, "personality_tags": ["supportive"]},
-
-  {"id": "pack_after_dark",       "level": 36, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "after_dark"}, "flavor_key": "pack_after_dark",       "display_order": 0, "personality_tags": ["provocative"]},
+  {"id": "pack_after_dark",       "level": 35, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "after_dark"}, "flavor_key": "pack_after_dark",       "display_order": 0, "personality_tags": ["provocative"]},
 
   {"id": "mode_samurai",          "level": 38, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "samurai"},    "flavor_key": "mode_samurai",          "display_order": 0, "personality_tags": ["mysterious", "intellectual"]},
 
   {"id": "pack_daily_life",       "level": 40, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "daily_life"}, "flavor_key": "pack_daily_life",       "display_order": 0, "personality_tags": ["supportive"]},
+  {"id": "mode_royalty",          "level": 40, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "royalty"},    "flavor_key": "mode_royalty",          "display_order": 0, "personality_tags": ["provocative"]},
 
-  {"id": "pack_party",            "level": 42, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "party"},      "flavor_key": "pack_party",            "display_order": 0, "personality_tags": ["provocative"]},
+  {"id": "mode_astrology",        "level": 42, "tier_required": "free", "category": "voice", "type": "mode_unlock",       "payload": {"mode_id": "astrology"},  "flavor_key": "mode_astrology",        "display_order": 0, "personality_tags": ["mysterious", "intellectual"]},
 
   {"id": "pack_cinematic",        "level": 45, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "cinematic"},  "flavor_key": "pack_cinematic",        "display_order": 0, "personality_tags": ["mysterious", "intellectual"]},
   {"id": "pack_food",             "level": 45, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "food"},       "flavor_key": "pack_food",             "display_order": 0, "personality_tags": ["supportive"]},
+  {"id": "pack_party",            "level": 45, "tier_required": "free", "category": "photo", "type": "photo_pack",        "payload": {"pack_id": "party"},      "flavor_key": "pack_party",            "display_order": 0, "personality_tags": ["provocative"]},
 
   {"id": "milestone_lv50",        "level": 50, "tier_required": "free", "category": "photo", "type": "milestone_credits", "payload": {"amount": 30},            "flavor_key": "milestone_lv50",        "display_order": 0, "personality_tags": null}
 ]
