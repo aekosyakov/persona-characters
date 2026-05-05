@@ -666,16 +666,26 @@ def emit_rewards_catalog(out) -> None:
     out.append("-- =============================================================================")
     out.append(
         "INSERT INTO public.rewards_catalog "
-        "(id, level, tier_required, category, type, payload, flavor_key, display_order)\nVALUES"
+        "(id, level, tier_required, category, type, payload, flavor_key, display_order, personality_tags)\nVALUES"
     )
 
     value_clauses = []
     for r in rows:
         payload_json = json.dumps(r["payload"], ensure_ascii=False)
+        tags = r.get("personality_tags")
+        if tags:
+            tags_literal = (
+                "ARRAY["
+                + ", ".join(sql_string(t) for t in tags)
+                + "]::text[]"
+            )
+        else:
+            tags_literal = "NULL"
         clause = (
             f"  ({sql_string(r['id'])}, {r['level']}, {sql_string(r['tier_required'])}, "
             f"{sql_string(r['category'])}, {sql_string(r['type'])}, "
-            f"{sql_string(payload_json)}::jsonb, {sql_string(r['flavor_key'])}, {r['display_order']})"
+            f"{sql_string(payload_json)}::jsonb, {sql_string(r['flavor_key'])}, "
+            f"{r['display_order']}, {tags_literal})"
         )
         value_clauses.append(clause)
 
@@ -687,7 +697,8 @@ def emit_rewards_catalog(out) -> None:
     out.append("  type = EXCLUDED.type,")
     out.append("  payload = EXCLUDED.payload,")
     out.append("  flavor_key = EXCLUDED.flavor_key,")
-    out.append("  display_order = EXCLUDED.display_order;")
+    out.append("  display_order = EXCLUDED.display_order,")
+    out.append("  personality_tags = EXCLUDED.personality_tags;")
 
     # Trailing DELETE: remove rows no longer in the JSON.
     valid_ids = ", ".join(sql_string(r["id"]) for r in rows)

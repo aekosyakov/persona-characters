@@ -20,9 +20,18 @@
   "mode_rockstar":   "stage in low-key purple and gold light, microphone on a stand, faint smoke",
   "mode_royalty":    "velvet-draped ornate room with gilded mirror and a single tall candle, deep wine and gold palette",
   "mode_astrology":  "tarot spread and a small crystal sphere on a velvet cloth under candlelight, zodiac wheel chart, deep purple and gold mystical palette",
+  "mode_therapist":  "calm therapist's office corner — comfortable upholstered armchair, warm desk lamp, tissue box on a side table, single potted plant, calming sage and cream palette",
+  "mode_charmer":    "elegant bar setup — crystal whiskey glass with melting ice, single red rose, wax-sealed envelope on dark wood, warm amber lighting",
+  "mode_mentor":     "wise mentor's reading corner — leather armchair, open book on a side table, brass reading lamp, chess board mid-game, warm scholarly palette",
 
   "ritual_daily_look":       "an outfit laid out on a bed for the day — folded jeans, a sweater, sneakers, a small notebook beside, soft morning light",
   "ritual_weekly_playlist":  "vinyl record on a turntable with a few tape cassettes scattered, warm earth-tone palette, isolated composition",
   "ritual_friday_watchlist": "vintage CRT television showing an abstract grid of show tiles, popcorn bowl beside it, dusk-blue palette, isolated composition",
-  "ritual_city_radar":       "folded city map with a concert ticket and a small pin marker on top, warm neutral palette, isolated composition"
+  "ritual_city_radar":       "folded city map with a concert ticket and a small pin marker on top, warm neutral palette, isolated composition",
+
+  "pack_library":            "library nook — old books stacked on a wooden table, magnifying glass on a vintage map, brass desk lamp, warm scholarly atmosphere",
+  "pack_studio":             "creative artist's workshop — wooden easel with a half-finished oil painting, brushes in a jar, pinned reference sketches on the wall, warm afternoon light",
+  "pack_midnight":           "secret 3am desk — a single warm candle, leather-bound diary half open, ink pen, a half-burnt letter, deep shadows around the lit pool",
+  "pack_after_dark":         "after-hours dressing-room mirror with bare bulbs, single tube of red lipstick, champagne glass, draped velvet, low-key glamour",
+  "pack_food":               "homemade food spread — fresh bread, latte with art, butter pat, bowl of berries on a wooden board by a sunny window, warm comfort palette"
 }
