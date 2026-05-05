@@ -1,5 +1,9 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { foldMilestoneBonus, type FeedItem } from "./pulse.ts";
+import {
+  foldMilestoneBonus,
+  shouldShowForPersonality,
+  type FeedItem,
+} from "./pulse.ts";
 
 function mockItem(over: Partial<FeedItem>): FeedItem {
   return {
@@ -82,5 +86,42 @@ Deno.test("foldMilestoneBonus: two non-milestones at same level emit separately 
   assertEquals(
     out.map((i) => i.reward_id).sort(),
     ["mode_noir", "pack_active"],
+  );
+});
+
+Deno.test("shouldShowForPersonality: null personalityType → show all rows", () => {
+  assertEquals(shouldShowForPersonality(null, null), true);
+  assertEquals(shouldShowForPersonality([], null), true);
+  assertEquals(shouldShowForPersonality(["supportive"], null), true);
+  assertEquals(
+    shouldShowForPersonality(["mysterious", "intellectual"], null),
+    true,
+  );
+});
+
+Deno.test("shouldShowForPersonality: null/empty tags are universal — shown to every personality", () => {
+  assertEquals(shouldShowForPersonality(null, "supportive"), true);
+  assertEquals(shouldShowForPersonality(undefined, "provocative"), true);
+  assertEquals(shouldShowForPersonality([], "mysterious"), true);
+  assertEquals(shouldShowForPersonality([], "intellectual"), true);
+});
+
+Deno.test("shouldShowForPersonality: tag match → row visible to the matching personality", () => {
+  assertEquals(shouldShowForPersonality(["supportive"], "supportive"), true);
+  assertEquals(
+    shouldShowForPersonality(["mysterious", "intellectual"], "intellectual"),
+    true,
+  );
+});
+
+Deno.test("shouldShowForPersonality: tag mismatch → row hidden from non-matching personality", () => {
+  assertEquals(shouldShowForPersonality(["supportive"], "provocative"), false);
+  assertEquals(
+    shouldShowForPersonality(["mysterious", "intellectual"], "supportive"),
+    false,
+  );
+  assertEquals(
+    shouldShowForPersonality(["provocative"], "mysterious"),
+    false,
   );
 });

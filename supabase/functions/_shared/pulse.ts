@@ -20,9 +20,22 @@ import { dripAmountForLevel } from "./credits_drip.ts";
 
 export type SubscriptionTier = "free" | "plus" | "pro";
 
+/** Whitelist of personality_type values that drive the Pulse feed filter.
+ *  Mirrors the migration 00147 CHECK constraint on characters.personality_type. */
+export type PersonalityType =
+  | "supportive"
+  | "provocative"
+  | "mysterious"
+  | "intellectual";
+
 export interface UserContext {
   level: number;
   tier: SubscriptionTier;
+  /** The character's personality_type, used to filter rewards by
+   *  personality_tags. Null when the character row has no personality_type
+   *  (legacy characters or UGC) — in that case Pulse shows the full feed
+   *  without filtering. */
+  personalityType: PersonalityType | null;
 }
 
 export type FeedState = "just_unlocked" | "next";
@@ -108,7 +121,27 @@ export async function lookupUserContext(
   const tier: SubscriptionTier =
     rawTier === "plus" || rawTier === "pro" ? rawTier : "free";
 
-  return { level, tier };
+  // Character personality_type — drives the Pulse feed personality_tag
+  // filter. Missing or unknown → null (no filter). The whitelist matches
+  // migration 00147's CHECK constraint.
+  const { data: charRow, error: charErr } = await supabase
+    .from("characters")
+    .select("personality_type")
+    .eq("id", characterId)
+    .maybeSingle();
+  if (charErr) {
+    console.error("[pulse] characters.personality_type lookup failed", charErr);
+  }
+  const rawPersonality = charRow?.personality_type as string | undefined;
+  const personalityType: PersonalityType | null =
+    rawPersonality === "supportive" ||
+    rawPersonality === "provocative" ||
+    rawPersonality === "mysterious" ||
+    rawPersonality === "intellectual"
+      ? rawPersonality
+      : null;
+
+  return { level, tier, personalityType };
 }
 
 // ─── Feed query ────────────────────────────────────────────────────────
@@ -118,6 +151,29 @@ const TIER_RANK: Record<SubscriptionTier, number> = {
   plus: 1,
   pro: 2,
 };
+
+/**
+ * Personality-line filter for the Pulse feed.
+ *
+ * Returns true when a catalog row should be shown to a character with the
+ * given personality_type. Three cases:
+ *   - personality_type unknown (null) → show everything
+ *   - row has no tags / null tags → universal, show to everyone
+ *   - row has tags → show only when the character's personality is in them
+ *
+ * Used by fetchFeed to narrow a catalog query to one personality line.
+ * Pure helper, exported for direct unit testing without a fake client.
+ */
+export function shouldShowForPersonality(
+  rowTags: string[] | null | undefined,
+  personalityType: PersonalityType | null,
+): boolean {
+  if (personalityType === null) return true;
+  if (rowTags === null || rowTags === undefined || rowTags.length === 0) {
+    return true;
+  }
+  return rowTags.includes(personalityType);
+}
 
 /** Pull the per-type description string out of the flavor jsonb. */
 function flavorDescription(
@@ -295,7 +351,7 @@ export async function fetchFeed(
   // (level >= user_level). Tier filter is applied client-side after.
   const { data: catalogRows, error: catErr } = await supabase
     .from("rewards_catalog")
-    .select("id, level, tier_required, category, type, flavor_key, display_order, preview_image_url")
+    .select("id, level, tier_required, category, type, flavor_key, display_order, preview_image_url, personality_tags")
     .gte("level", ctx.level)
     .order("level", { ascending: true })
     .order("display_order", { ascending: true });
@@ -307,7 +363,11 @@ export async function fetchFeed(
 
   const eligible = (catalogRows ?? []).filter((r) => {
     const reqRank = TIER_RANK[r.tier_required as SubscriptionTier] ?? 99;
-    return reqRank <= userTierRank;
+    if (reqRank > userTierRank) return false;
+    return shouldShowForPersonality(
+      r.personality_tags as string[] | null | undefined,
+      ctx.personalityType,
+    );
   });
 
   // Step 2: flavor for catalog rows (only the ones we'll keep).
