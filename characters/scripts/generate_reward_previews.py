@@ -111,17 +111,17 @@ def generate_preview(prompt: str, out_path: Path) -> None:
                 contents=[prompt],
                 config=genai_types.GenerateContentConfig(
                     response_modalities=["IMAGE"],
-                    image_config=genai_types.ImageConfig(aspect_ratio="16:9"),
+                    image_config=genai_types.ImageConfig(aspect_ratio="1:1"),
                 ),
             )
             for part in resp.candidates[0].content.parts:
                 if part.inline_data is None:
                     continue
                 img = PILImage.open(io.BytesIO(part.inline_data.data)).convert("RGB")
-                # Target ~1280x720 (16:9). Resize down only — never upscale.
-                if img.width > 1280:
-                    h = round(img.height * (1280 / img.width))
-                    img = img.resize((1280, h), PILImage.LANCZOS)
+                # Target ~1024x1024 (1:1). Resize down only — never upscale.
+                if img.width > 1024:
+                    h = round(img.height * (1024 / img.width))
+                    img = img.resize((1024, h), PILImage.LANCZOS)
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 img.save(out_path, "JPEG", quality=92)
                 return

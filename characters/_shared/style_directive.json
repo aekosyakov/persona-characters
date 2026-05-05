@@ -1,7 +1,7 @@
 {
   "base_style": "3D rendered character portrait in Pixar-inspired style. Smooth stylized skin with no visible pores or texture. Realistic proportions and cinematic lighting but with that polished animated film look. Warm color grading, soft bokeh background. Expressive eyes, appealing character design. Single character portrait.",
   "style_short": "Disney Pixar-style 3D render, smooth stylized skin with NO pores NO wrinkles, dramatic cinematic lighting like a Disney movie scene, warm tones, large expressive cartoon eyes, rich atmospheric environment, polished animated film quality like a movie still, NOT photorealistic, single character only, NOT a grid, NOT multiple panels",
-  "style_short_scene": "Disney Pixar-style 3D rendered environment, polished animated film quality like a Disney movie scene still, smooth stylized surfaces, dramatic cinematic lighting, warm tones, rich atmospheric environment, NOT photorealistic, NO people, NO characters, NO faces, NO bodies, NO hands, NO text, NO captions, NO logos, single composed scene, 16:9 widescreen composition",
+  "style_short_scene": "Disney Pixar-style 3D rendered environment, polished animated film quality like a Disney movie scene still, smooth stylized surfaces, dramatic cinematic lighting, warm tones, rich atmospheric environment, NOT photorealistic, NO people, NO characters, NO faces, NO bodies, NO hands, NO text, NO captions, NO logos, single composed scene with the subject centered, 1:1 square composition",
   "seed_phrases": [
     "artwork batch alpha",
     "illustration set bravo",
