@@ -35,11 +35,17 @@ ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "characters" / "_shared" / "reward_previews_cache"
 CATALOG_PATH = ROOT / "characters" / "_shared" / "rewards_catalog.json"
 
-# Filter thresholds — colors outside these bands are treated as "neutral"
-# and don't compete for the accent slot.
-_MIN_LIGHTNESS = 0.15  # skip very dark (near-black shadows)
-_MAX_LIGHTNESS = 0.85  # skip very bright (near-white highlights)
-_MIN_SATURATION = 0.20  # skip greyscale / washed-out
+# Candidate filter: colors outside these bands don't compete for accent.
+_MIN_LIGHTNESS = 0.18  # skip near-black shadow buckets
+_MAX_LIGHTNESS = 0.75  # skip near-white highlight buckets
+_MIN_SATURATION = 0.20  # skip near-grey
+
+# Post-normalize: after picking the most-chromatic candidate, clamp its
+# HSL into a band that always reads as a visible tint when blended at
+# alpha ~0.25 over the dark card base. The hue stays — only L and S
+# are nudged into a vivid mid-tone band.
+_TARGET_LIGHTNESS = (0.32, 0.55)
+_TARGET_SATURATION = (0.50, 0.85)
 
 
 def _supabase_env() -> tuple[str, str]:
@@ -62,35 +68,62 @@ def _supabase_env() -> tuple[str, str]:
     return url, key
 
 
+def _clamp(value: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, value))
+
+
 def dominant_color(path: Path) -> str:
-    """Return '#RRGGBB' of the chromatic note dominating this image."""
+    """Return '#RRGGBB' of the chromatic note dominating this image, then
+    normalize the result into a vivid mid-tone band so it reads as a
+    visible tint on the dark Pulse card.
+
+    Two stages:
+      1. Pick: quantize to 16 colors, score each by count * (saturation^1.5),
+         skip extreme-lightness buckets, pick the highest-scoring hue. This
+         is the colour that most defines the image's mood.
+      2. Normalize: clamp the chosen hue's lightness into [0.32, 0.55] and
+         saturation into [0.50, 0.85]. Hue is preserved — only L and S
+         are nudged. This ensures every card's tint is visibly distinct:
+         dark crimson stays crimson but reads at ~0.4 lightness; pale cream
+         keeps its warm hue but pulls down to a noticeable amber.
+    """
     img = Image.open(path).convert("RGB")
     img.thumbnail((128, 128), Image.Resampling.LANCZOS)
     quantized = img.quantize(colors=16, method=Image.Quantize.MEDIANCUT)
     palette = quantized.getpalette() or []
-    counts = {idx: c for c, idx in (quantized.getcolors() or [])}
+    counts_raw = quantized.getcolors() or []
 
     best_idx, best_score = None, -1.0
-    for idx, count in counts.items():
+    fallback_idx, fallback_score = None, -1.0
+    for count, idx in counts_raw:
         r = palette[idx * 3]
         g = palette[idx * 3 + 1]
         b = palette[idx * 3 + 2]
-        h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        _h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        loose = count * (0.2 + s)
+        if loose > fallback_score:
+            fallback_score, fallback_idx = loose, idx
         if l < _MIN_LIGHTNESS or l > _MAX_LIGHTNESS or s < _MIN_SATURATION:
             continue
-        score = count * (0.5 + s)
+        score = count * (s ** 1.5)
         if score > best_score:
             best_score, best_idx = score, idx
 
-    # All colors fell into the neutral bands — fall back to the most
-    # common color ignoring the saturation gate so we still emit something.
-    if best_idx is None:
-        best_idx = max(counts.items(), key=lambda kv: kv[1])[0]
+    chosen = best_idx if best_idx is not None else fallback_idx
+    if chosen is None:
+        chosen = max(counts_raw, key=lambda kv: kv[0])[1]
+    r = palette[chosen * 3]
+    g = palette[chosen * 3 + 1]
+    b = palette[chosen * 3 + 2]
 
-    r = palette[best_idx * 3]
-    g = palette[best_idx * 3 + 1]
-    b = palette[best_idx * 3 + 2]
-    return f"#{r:02X}{g:02X}{b:02X}"
+    # Normalize HSL into the readable band. Hue preserved.
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    l = _clamp(l, *_TARGET_LIGHTNESS)
+    s = _clamp(s, *_TARGET_SATURATION)
+    nr, ng, nb = colorsys.hls_to_rgb(h, l, s)
+    return "#{:02X}{:02X}{:02X}".format(
+        round(nr * 255), round(ng * 255), round(nb * 255)
+    )
 
 
 def patch_catalog(flavor_key: str, hex_color: str) -> None:
