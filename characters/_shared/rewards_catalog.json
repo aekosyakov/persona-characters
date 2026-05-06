@@ -106,7 +106,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#C2410C"
+    "accent_color": "#EC4899"
   },
   {
     "id": "mode_nerd",
@@ -170,7 +170,7 @@
     "flavor_key": "ritual_friday_watchlist",
     "display_order": 0,
     "personality_tags": null,
-    "accent_color": "#6D28D9"
+    "accent_color": "#FACC15"
   },
   {
     "id": "pack_weather",
