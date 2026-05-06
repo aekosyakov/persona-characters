@@ -11,7 +11,7 @@
     "flavor_key": "pack_base",
     "display_order": 0,
     "personality_tags": null,
-    "accent_color": "#7B4A28"
+    "accent_color": "#8B7355"
   },
   {
     "id": "pack_night",
@@ -28,7 +28,7 @@
       "mysterious",
       "provocative"
     ],
-    "accent_color": "#BE603F"
+    "accent_color": "#1E40AF"
   },
   {
     "id": "mode_therapist",
@@ -44,7 +44,7 @@
     "personality_tags": [
       "supportive"
     ],
-    "accent_color": "#7C5727"
+    "accent_color": "#15803D"
   },
   {
     "id": "pack_library",
@@ -60,7 +60,7 @@
     "personality_tags": [
       "intellectual"
     ],
-    "accent_color": "#8A3C1A"
+    "accent_color": "#166534"
   },
   {
     "id": "ritual_weekly_playlist",
@@ -74,7 +74,7 @@
     "flavor_key": "ritual_weekly_playlist",
     "display_order": 0,
     "personality_tags": null,
-    "accent_color": "#87411C"
+    "accent_color": "#16A34A"
   },
   {
     "id": "pack_cozy",
@@ -90,7 +90,7 @@
     "personality_tags": [
       "supportive"
     ],
-    "accent_color": "#E39435"
+    "accent_color": "#D97706"
   },
   {
     "id": "pack_style",
@@ -106,7 +106,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#813E22"
+    "accent_color": "#C2410C"
   },
   {
     "id": "mode_nerd",
@@ -122,7 +122,7 @@
     "personality_tags": [
       "intellectual"
     ],
-    "accent_color": "#AF4517"
+    "accent_color": "#0E7490"
   },
   {
     "id": "mode_poetic",
@@ -140,7 +140,7 @@
       "mysterious",
       "intellectual"
     ],
-    "accent_color": "#CF8549"
+    "accent_color": "#7C3AED"
   },
   {
     "id": "mode_charmer",
@@ -156,7 +156,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#913113"
+    "accent_color": "#9F1239"
   },
   {
     "id": "ritual_friday_watchlist",
@@ -170,7 +170,7 @@
     "flavor_key": "ritual_friday_watchlist",
     "display_order": 0,
     "personality_tags": null,
-    "accent_color": "#7D2E26"
+    "accent_color": "#6D28D9"
   },
   {
     "id": "pack_weather",
@@ -187,7 +187,7 @@
       "mysterious",
       "supportive"
     ],
-    "accent_color": "#85421E"
+    "accent_color": "#475569"
   },
   {
     "id": "pack_vibe",
@@ -203,7 +203,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#EE912B"
+    "accent_color": "#F97316"
   },
   {
     "id": "pack_studio",
@@ -219,7 +219,7 @@
     "personality_tags": [
       "intellectual"
     ],
-    "accent_color": "#824322"
+    "accent_color": "#92400E"
   },
   {
     "id": "ritual_city_radar",
@@ -233,7 +233,7 @@
     "flavor_key": "ritual_city_radar",
     "display_order": 0,
     "personality_tags": null,
-    "accent_color": "#8F562C"
+    "accent_color": "#0891B2"
   },
   {
     "id": "pack_date",
@@ -249,7 +249,7 @@
     "personality_tags": [
       "supportive"
     ],
-    "accent_color": "#933913"
+    "accent_color": "#DB2777"
   },
   {
     "id": "mode_vampire",
@@ -266,7 +266,7 @@
       "mysterious",
       "provocative"
     ],
-    "accent_color": "#7B283B"
+    "accent_color": "#7F1D1D"
   },
   {
     "id": "mode_mentor",
@@ -282,7 +282,7 @@
     "personality_tags": [
       "intellectual"
     ],
-    "accent_color": "#97350C"
+    "accent_color": "#1D4ED8"
   },
   {
     "id": "milestone_lv25",
@@ -312,7 +312,7 @@
       "supportive",
       "intellectual"
     ],
-    "accent_color": "#DE943B"
+    "accent_color": "#059669"
   },
   {
     "id": "pack_midnight",
@@ -328,7 +328,7 @@
     "personality_tags": [
       "mysterious"
     ],
-    "accent_color": "#973A0C"
+    "accent_color": "#312E81"
   },
   {
     "id": "mode_rockstar",
@@ -344,7 +344,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#80235E"
+    "accent_color": "#C026D3"
   },
   {
     "id": "mode_noir",
@@ -360,7 +360,7 @@
     "personality_tags": [
       "mysterious"
     ],
-    "accent_color": "#7A5429"
+    "accent_color": "#475569"
   },
   {
     "id": "pack_real",
@@ -376,7 +376,7 @@
     "personality_tags": [
       "supportive"
     ],
-    "accent_color": "#7A4929"
+    "accent_color": "#DB7263"
   },
   {
     "id": "pack_after_dark",
@@ -392,7 +392,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#84451F"
+    "accent_color": "#831843"
   },
   {
     "id": "mode_samurai",
@@ -409,7 +409,7 @@
       "mysterious",
       "intellectual"
     ],
-    "accent_color": "#C68053"
+    "accent_color": "#4D7C0F"
   },
   {
     "id": "pack_daily_life",
@@ -425,7 +425,7 @@
     "personality_tags": [
       "supportive"
     ],
-    "accent_color": "#914212"
+    "accent_color": "#B91C1C"
   },
   {
     "id": "mode_royalty",
@@ -441,7 +441,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#833420"
+    "accent_color": "#CA8A04"
   },
   {
     "id": "mode_astrology",
@@ -458,7 +458,7 @@
       "mysterious",
       "intellectual"
     ],
-    "accent_color": "#CF8449"
+    "accent_color": "#5B21B6"
   },
   {
     "id": "pack_cinematic",
@@ -475,7 +475,7 @@
       "mysterious",
       "intellectual"
     ],
-    "accent_color": "#D08649"
+    "accent_color": "#4338CA"
   },
   {
     "id": "pack_food",
@@ -491,7 +491,7 @@
     "personality_tags": [
       "supportive"
     ],
-    "accent_color": "#E39135"
+    "accent_color": "#EAB308"
   },
   {
     "id": "pack_party",
@@ -507,7 +507,7 @@
     "personality_tags": [
       "provocative"
     ],
-    "accent_color": "#292D7A"
+    "accent_color": "#A21CAF"
   },
   {
     "id": "milestone_lv50",
