@@ -40417,7 +40417,7 @@ VALUES
   ('pack_after_dark', 35, 'free', 'photo', 'photo_pack', '{"pack_id": "after_dark"}'::jsonb, 'pack_after_dark', 0, ARRAY['provocative']::text[], '#831843'),
   ('mode_samurai', 38, 'free', 'voice', 'mode_unlock', '{"mode_id": "samurai"}'::jsonb, 'mode_samurai', 0, ARRAY['mysterious', 'intellectual']::text[], '#4D7C0F'),
   ('pack_daily_life', 40, 'free', 'photo', 'photo_pack', '{"pack_id": "daily_life"}'::jsonb, 'pack_daily_life', 0, ARRAY['supportive']::text[], '#B91C1C'),
-  ('mode_royalty', 40, 'free', 'voice', 'mode_unlock', '{"mode_id": "royalty"}'::jsonb, 'mode_royalty', 0, ARRAY['provocative']::text[], '#CA8A04'),
+  ('mode_royalty', 40, 'free', 'voice', 'mode_unlock', '{"mode_id": "royalty"}'::jsonb, 'mode_royalty', 0, ARRAY['provocative']::text[], '#F59E0B'),
   ('mode_astrology', 42, 'free', 'voice', 'mode_unlock', '{"mode_id": "astrology"}'::jsonb, 'mode_astrology', 0, ARRAY['mysterious', 'intellectual']::text[], '#5B21B6'),
   ('pack_cinematic', 45, 'free', 'photo', 'photo_pack', '{"pack_id": "cinematic"}'::jsonb, 'pack_cinematic', 0, ARRAY['mysterious', 'intellectual']::text[], '#4338CA'),
   ('pack_food', 45, 'free', 'photo', 'photo_pack', '{"pack_id": "food"}'::jsonb, 'pack_food', 0, ARRAY['supportive']::text[], '#EAB308'),
