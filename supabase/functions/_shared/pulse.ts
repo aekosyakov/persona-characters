@@ -74,6 +74,12 @@ export interface FeedItem {
    *  milestone_credits rows that didn't receive a generated preview.
    *  See docs/superpowers/specs/2026-05-04-pulse-reward-preview-imagery-design.md. */
   preview_image_url: string | null;
+  /** Dominant chromatic note extracted from the preview image
+   *  (#RRGGBB) — used to tint the card background gradient at low alpha
+   *  so the card's color matches its image. Null when preview_image_url
+   *  is null OR the extraction script hasn't run for this row; client
+   *  falls back to its hash-based gradient palette in that case. */
+  accent_color: string | null;
   /** Generic 1-line description of what this unlock does, picked from
    *  flavor.subtitle.{locale}. Localized server-side using the request's
    *  Accept-Language; falls back to en when locale is missing. Null for
@@ -399,7 +405,7 @@ export async function fetchFeed(
   // (level >= user_level). Tier filter is applied client-side after.
   const { data: catalogRows, error: catErr } = await supabase
     .from("rewards_catalog")
-    .select("id, level, tier_required, category, type, flavor_key, display_order, preview_image_url, personality_tags")
+    .select("id, level, tier_required, category, type, flavor_key, display_order, preview_image_url, personality_tags, accent_color")
     .gte("level", ctx.level)
     .order("level", { ascending: true })
     .order("display_order", { ascending: true });
@@ -460,6 +466,7 @@ export async function fetchFeed(
       tier_required: r.tier_required as SubscriptionTier,
       bonus: null,
       preview_image_url: (r.preview_image_url as string | null) ?? null,
+      accent_color: (r.accent_color as string | null) ?? null,
       subtitle: flavorSubtitle(flavor, ctx.locale),
       examples: flavorExamples(flavor, ctx.locale),
     };
@@ -493,6 +500,7 @@ export async function fetchFeed(
       tier_required: "free",
       bonus: null,
       preview_image_url: null,
+      accent_color: null,
       subtitle: null,
       examples: [],
     });

@@ -19,6 +19,7 @@ function mockItem(over: Partial<FeedItem>): FeedItem {
     tier_required: "free",
     bonus: null,
     preview_image_url: null,
+    accent_color: null,
     subtitle: null,
     examples: [],
     ...over,
