@@ -1,0 +1,6 @@
+Model: alibaba/wan-2.7-pro/image-edit
+Time: 12.9s
+Scene: at a cozy café with a latte, warm window light, pastry on the table
+
+Full prompt:
+Reference photo shows the character. Match face, hair color, eyes, skin tone exactly. Ignore outfit/background from reference. New scene: 28-year-old woman. Long wavy auburn hair. Green eyes. Fair skin with freckles. Slim, elegant posture.. at a cozy café with a latte, warm window light, pastry on the table. Pixar-style 3D, cinematic lighting, warm tones, upper body focus, 3:4 portrait. Clean skin, correct anatomy.

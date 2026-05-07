@@ -1,0 +1,6 @@
+Model: qwen/qwen-image-2.0-pro/edit
+Time: 17.7s
+Scene: at a record shop, flipping through vinyl, focused expression
+
+Full prompt:
+Reference photo shows the character. Match face, hair color, eyes, skin tone exactly. Ignore outfit/background from reference. New scene: 22-year-old woman. Short dark hair with a colored streak. East Asian features. Sharp eyes, expressive face. Slim build.. at a record shop, flipping through vinyl, focused expression. Pixar-style 3D, cinematic lighting, warm tones, upper body focus, 3:4 portrait. Clean skin, correct anatomy.

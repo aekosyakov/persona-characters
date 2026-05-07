@@ -1,0 +1,6 @@
+Model: alibaba/wan-2.7-pro/image-edit
+Time: 12.4s
+Scene: rainy window behind, wrapped in a blanket, tea in hands
+
+Full prompt:
+Reference photo shows the character. Match face, hair color, eyes, skin tone exactly. Ignore outfit/background from reference. New scene: 22-year-old woman. Short dark hair with a colored streak. East Asian features. Sharp eyes, expressive face. Slim build.. rainy window behind, wrapped in a blanket, tea in hands. Pixar-style 3D, cinematic lighting, warm tones, upper body focus, 3:4 portrait. Clean skin, correct anatomy.
