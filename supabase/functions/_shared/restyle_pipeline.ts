@@ -17,13 +17,11 @@ void _callLLM;
 const STRUCTURED_MAX_TOKENS_FLOOR = 2500;
 
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
-const ATLAS_API_KEY = Deno.env.get("ATLAS_API_KEY") ?? "";
 
-// Restyle model config — Opus for best quality, DeepSeek as cheap fallback
-const RESTYLE_PROVIDER = "anthropic" as "anthropic" | "deepseek";
+// Restyle pass-2 model. Opus for the best style transfer; the cheaper
+// DeepSeek branch was removed 2026-05-07 along with the rest of the
+// AtlasCloud / DeepSeek wiring (see llm_provider.ts header).
 const RESTYLE_ANTHROPIC_MODEL = "claude-opus-4-6";
-const _RESTYLE_DEEPSEEK_MODEL = "deepseek-ai/deepseek-v3.2";
-const RESTYLE_API_URL = "https://api.atlascloud.ai/v1/chat/completions";
 
 // ---------------------------------------------------------------------------
 // Style → photo atmosphere map
@@ -350,67 +348,7 @@ Output ONLY the reply, nothing else — no commentary, no meta-text, no explanat
   // If markdown links get cut mid-URL again, bump to 400.
   const restyleMaxTokens = 200;
 
-  // Pass 2: DeepSeek V3.2 via AtlasCloud (non-streaming, then wrap as empty stream)
-  // DeepSeek is non-streaming here because its SSE format (OpenAI) differs from Anthropic
-  // and the client expects Anthropic format. DeepSeek responds in ~3s anyway.
-  if (RESTYLE_PROVIDER === "deepseek") {
-    const dsResponse = await fetch(RESTYLE_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${ATLAS_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: RESTYLE_MODEL,
-        max_tokens: restyleMaxTokens,
-        messages: [
-          { role: "system", content: restyleSystemPrompt },
-          { role: "user", content: buildPass2UserContent(lastUserMessage, chatTextOnly) },
-        ],
-        temperature: 0.8,
-      }),
-    });
-
-    if (!dsResponse.ok) {
-      console.error("[RESTYLE] DeepSeek failed, falling back to pass1 message");
-      const fallbackStream = new ReadableStream({ start(c) { c.close(); } });
-      const postProcessPromise = postProcess(prepared, pass1.message, pass1Tokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, pass1);
-      return { conversationId: prepared.conversationId, anthropicStream: fallbackStream, postProcess: postProcessPromise };
-    }
-
-    const dsBody = await dsResponse.json();
-    const restyledMessage = dsBody.choices?.[0]?.message?.content ?? "";
-    const restyleTokens = dsBody.usage?.completion_tokens ?? 0;
-    const totalTokens = pass1Tokens + restyleTokens;
-    const t3 = Date.now();
-    console.log(`[RESTYLE] DeepSeek done: ${restyledMessage.length} chars, ${t3 - t0}ms`);
-
-    try {
-      await prepared.supabase.from("debug_log").insert({
-        tag: "RESTYLE_LIVE",
-        message: `char=${prepared.characterId} style=${rs.styleName} p1=${t1 - t0}ms p2=${t3 - t1}ms model=deepseek`,
-        data: { original: pass1.message.slice(0, 400), restyled: restyledMessage.slice(0, 400), style: rs.styleName },
-      });
-    } catch { /* ignore */ }
-
-    // Build the new structured reply: only message changes, photo + suggestions
-    // come straight from pass1 (no rewrite, no marker reassembly). <<INLINE_CARD>>
-    // sits inside the message field — append it back to the restyled text so
-    // chat_core's downstream defer-card extractor still finds it.
-    let finalMessage = restyledMessage.trim();
-    if (inlineCardBlock) finalMessage += "\n\n" + inlineCardBlock;
-    const finalStructured: ChatReplyStructured = {
-      message: finalMessage,
-      photo: pass1.photo,
-      suggestions: pass1.suggestions,
-    };
-
-    const emptyStream = new ReadableStream({ start(c) { c.close(); } });
-    const postProcessPromise = postProcess(prepared, finalMessage, totalTokens, earlyPhotoPromise, menuPhotoPromise, menuPhotoTag, finalStructured);
-    return { conversationId: prepared.conversationId, anthropicStream: emptyStream, postProcess: postProcessPromise };
-  }
-
-  // Anthropic restyle (Opus for quality, streaming) — with hard 25s timeout
+  // Pass 2: Anthropic Opus, streaming — with hard 25s timeout.
   const pass2Controller = new AbortController();
   const pass2Timeout = setTimeout(() => pass2Controller.abort(), 25_000);
   let pass2Response: Response;

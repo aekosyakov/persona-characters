@@ -16,6 +16,7 @@ import {
   anthropicToOpenAIMessages,
   parseOpenAIResponse,
   parseJsonContent,
+  parseStructuredOrDegrade,
   callLLMStructured,
   StructuredOutputError,
 } from "./llm_provider.ts";
@@ -32,20 +33,20 @@ Deno.test("isAnthropicModel: claude-* models recognised", () => {
 });
 
 Deno.test("isAnthropicModel: non-claude models rejected", () => {
-  assertEquals(isAnthropicModel("deepseek-v4-pro"), false);
   assertEquals(isAnthropicModel("gemini-2.5-flash"), false);
   assertEquals(isAnthropicModel("gpt-4o"), false);
   assertEquals(isAnthropicModel(""), false);
 });
 
 Deno.test("isOverrideModel: known overrides", () => {
-  assertEquals(isOverrideModel("deepseek-v3.2"), true);
   assertEquals(isOverrideModel("gemini-2.5-flash"), true);
 });
 
 Deno.test("isOverrideModel: unknown / claude rejected", () => {
   assertEquals(isOverrideModel("claude-haiku-4-5-20251001"), false);
   assertEquals(isOverrideModel("hermes-3-70b"), false);
+  // DeepSeek was removed from PROVIDER_CONFIG 2026-05-07.
+  assertEquals(isOverrideModel("deepseek-v3.2"), false);
   assertEquals(isOverrideModel(""), false);
 });
 
@@ -381,147 +382,143 @@ Deno.test("callLLMStructured/gemini: sends response_format json_schema strict", 
   }
 });
 
-// ─── DeepSeek json_object + post-validate (V3.2) ────────────────────────
+// ─── parseStructuredOrDegrade — unit-tested directly ───────────────────
+// These used to be tested via the DeepSeek route on the assumption that
+// vendor==='deepseek' bypassed the Haiku fallback. The bypass was removed
+// 2026-05-07 (DeepSeek users were seeing 57 % of restyle turns degrade
+// silently with empty suggestions; the safety-net fallback now applies to
+// every non-Anthropic provider). Test the parser directly so we still pin
+// the recovery behavior without coupling to which providers do/don't
+// trigger fallback.
 
-Deno.test("callLLMStructured/deepseek: sends json_object + embeds schema in system prompt", async () => {
-  const reply = {
-    message: "salut",
-    photo: { type: "none", caption: "" },
-    suggestions: [{ text: "ok", type: "text" }],
-  };
-  const stub = stubFetch({
-    status: 200,
-    body: {
-      choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }],
-      usage: { completion_tokens: 18 },
-    },
-  });
-  try {
-    const r = await callLLMStructured({
-      model: "deepseek-v3.2",
-      maxTokens: 300,
-      systemPrompt: "you are X",
-      messages: [{ role: "user", content: "hi" }],
-    });
-    assertEquals(r.parsed.message, "salut");
-    assertEquals(r.tokensUsed, 18);
-
-    const call = stub.getCall();
-    if (!call) throw new Error("fetch wasn't called");
-    const sentBody = JSON.parse(call.init.body as string);
-    assertEquals(sentBody.response_format, { type: "json_object" });
-    // System message must include literal "json" (DeepSeek 400s otherwise).
-    const systemMsg = sentBody.messages[0];
-    assertEquals(systemMsg.role, "system");
-    if (!systemMsg.content.toLowerCase().includes("json")) {
-      throw new Error("DeepSeek json_object mode requires literal 'json' in messages");
-    }
-  } finally {
-    stub.restore();
-  }
-});
-
-Deno.test("callLLMStructured/deepseek: TRUNCATED JSON extracts message field, doesn't dump raw JSON", async () => {
+Deno.test("parseStructuredOrDegrade: TRUNCATED JSON extracts message field, doesn't dump raw JSON", () => {
   // Real prod failure 2026-04-28: provider truncated mid-suggestion under
   // Cyrillic-heavy reply, max_tokens exhausted. Old graceful-degrade
   // dumped the WHOLE truncated JSON string as the chat bubble — user
   // saw raw `{ "message": "..." "suggestions": [...]` in the bubble.
   // Behavior pinned: extract just the message field, drop the rest.
-  // Tested on deepseek path (vendor='deepseek' bypasses Haiku fallback,
-  // so parseStructuredOrDegrade returns its synthetic result directly,
-  // which is what we want to assert here. Gemini path now falls back
-  // to Haiku — see scripts/probe_gemini_fallback.ts for that integration
-  // verification with real APIs).
   const truncated = `{ "message": "Мобильные приложения, круто!\\nA какие именно?", "photo": { "subject": "", "type": "none", "caption": "" }, "suggestions": [ { "text": "Что за Jungle?", "type": "music" }, { "text": "Про Röyksopp", "type": "music"`;
-  const stub = stubFetch({
-    status: 200,
-    body: {
-      choices: [{ message: { content: truncated }, finish_reason: "length" }],
-      usage: { completion_tokens: 700 },
-    },
-  });
-  try {
-    const r = await callLLMStructured({
-      model: "deepseek-v3.2",
-      maxTokens: 700,
-      systemPrompt: "x",
-      messages: [{ role: "user", content: "hi" }],
-    });
-    // Recovered message is just the message field (with \n unescaped),
-    // NOT the full truncated JSON.
-    assertEquals(r.parsed.message, "Мобильные приложения, круто!\nA какие именно?");
-    assertEquals(r.parsed.photo.type, "none");
-    assertEquals(r.parsed.suggestions.length, 0);
-    const raw = r.raw as { _degraded?: boolean; _shape?: string };
-    assertEquals(raw?._degraded, true);
-    assertEquals(raw?._shape, "truncated_json");
-  } finally {
-    stub.restore();
-  }
+  const r = parseStructuredOrDegrade(
+    { choices: [{ message: { content: truncated } }] },
+    "deepseek",
+    700,
+    "max_tokens",
+  );
+  // Recovered message is just the message field (with \n unescaped),
+  // NOT the full truncated JSON.
+  assertEquals(r.parsed.message, "Мобильные приложения, круто!\nA какие именно?");
+  assertEquals(r.parsed.photo.type, "none");
+  assertEquals(r.parsed.suggestions.length, 0);
+  const raw = r.raw as { _degraded?: boolean; _shape?: string };
+  assertEquals(raw?._degraded, true);
+  assertEquals(raw?._shape, "truncated_json");
 });
 
-Deno.test("callLLMStructured/deepseek: TRUNCATED JSON with no closing quote on message — partial recovery", async () => {
+Deno.test("parseStructuredOrDegrade: TRUNCATED JSON with no closing quote on message — partial recovery", () => {
   // Even worse: model truncated WHILE writing the message field itself.
   // Recover whatever was written before the cut. Better than empty.
-  // Pinned on deepseek for the same reason as the test above —
-  // deepseek bypasses the Haiku fallback so parseStructuredOrDegrade's
-  // synthetic result is what surfaces.
   const truncated = `{ "message": "Мобильные приложения, круто! A какие имен`;
-  const stub = stubFetch({
-    status: 200,
-    body: {
-      choices: [{ message: { content: truncated }, finish_reason: "length" }],
-      usage: { completion_tokens: 700 },
-    },
-  });
-  try {
-    const r = await callLLMStructured({
-      model: "deepseek-v3.2",
-      maxTokens: 700,
-      systemPrompt: "x",
-      messages: [{ role: "user", content: "hi" }],
-    });
-    assertEquals(r.parsed.message, "Мобильные приложения, круто! A какие имен");
-  } finally {
-    stub.restore();
-  }
+  const r = parseStructuredOrDegrade(
+    { choices: [{ message: { content: truncated } }] },
+    "deepseek",
+    700,
+    "max_tokens",
+  );
+  assertEquals(r.parsed.message, "Мобильные приложения, круто! A какие имен");
 });
 
-Deno.test("callLLMStructured/deepseek: prose response degrades to message — no 500", async () => {
+Deno.test("parseStructuredOrDegrade: prose response degrades to message — no 500", () => {
   // Real prod failure (2026-04-27): DeepSeek V3.2 with Vampire/Poet style
   // ignores response_format=json_object and writes Russian poetry. Pre-fix
   // the JSON parser threw → UNHANDLED_500 → user saw "Internal server
   // error" toast. Post-fix: prose lives in `parsed.message`, photo+sugs
   // empty, no thrown error. Degraded UX (no chips this turn) > 500 error.
   const prose = "у перил канала, смотрю как свет умирает в воде 🖤";
-  const stub = stubFetch({
-    status: 200,
-    body: {
-      choices: [{ message: { content: prose }, finish_reason: "stop" }],
-      usage: { completion_tokens: 30 },
-    },
-  });
+  const r = parseStructuredOrDegrade(
+    { choices: [{ message: { content: prose } }] },
+    "deepseek",
+    30,
+    "stop",
+  );
+  assertEquals(r.parsed.message, prose);
+  assertEquals(r.parsed.photo.type, "none");
+  assertEquals(r.parsed.suggestions.length, 0);
+  // Raw is wrapped with _degraded marker so observability/logs can spot it.
+  const raw = r.raw as { _degraded?: boolean };
+  assertEquals(raw?._degraded, true);
+});
+
+Deno.test("callLLMStructured/gemini: degraded prose triggers Haiku fallback (the safety net)", async () => {
+  // Gemini occasionally ignores response_format on heavy stylistic
+  // prompts (Vampire/Poet) and writes prose. Pre-2026-05-07 only Gemini
+  // hit this fallback; after the DeepSeek-vendor exclusion was removed
+  // the path is uniform across every non-Anthropic provider. Stub
+  // returns prose for Gemini and a valid tool_use for Anthropic — assert
+  // the fallback's reply is what surfaces.
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = ((url: string | URL | Request) => {
+    calls += 1;
+    const u = String(url);
+    if (u.includes("generativelanguage.googleapis.com")) {
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: "raw poetry, no JSON" }, finish_reason: "stop" }],
+            usage: { completion_tokens: 30 },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+    }
+    if (u.includes("api.anthropic.com")) {
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({
+            content: [
+              {
+                type: "tool_use",
+                name: CHAT_REPLY_TOOL_NAME,
+                input: {
+                  message: "fallback worked",
+                  photo: { type: "none", caption: "", subject: "" },
+                  suggestions: [{ text: "ok cool", type: "text" }],
+                },
+              },
+            ],
+            usage: { output_tokens: 50 },
+            stop_reason: "tool_use",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+    }
+    return Promise.reject(new Error(`unstubbed fetch: ${u}`));
+  }) as typeof fetch;
   try {
     const r = await callLLMStructured({
-      model: "deepseek-v3.2",
+      model: "gemini-2.5-flash",
       maxTokens: 300,
       systemPrompt: "x",
       messages: [{ role: "user", content: "hi" }],
     });
-    assertEquals(r.parsed.message, prose);
-    assertEquals(r.parsed.photo.type, "none");
-    assertEquals(r.parsed.suggestions.length, 0);
-    // Raw is wrapped with _degraded marker so observability/logs can spot it.
-    const raw = r.raw as { _degraded?: boolean };
-    assertEquals(raw?._degraded, true);
+    assertEquals(r.parsed.message, "fallback worked");
+    assertEquals(r.parsed.suggestions.length, 1);
+    if (calls < 2) throw new Error(`expected ≥2 fetches (primary+fallback), got ${calls}`);
   } finally {
-    stub.restore();
+    globalThis.fetch = original;
   }
 });
 
-Deno.test("callLLMStructured/deepseek: empty content → empty parsed reply (no throw)", async () => {
+Deno.test("callLLMStructured/gemini: empty content → empty parsed reply (no throw)", async () => {
   // Defensive: provider returns 200 with no content. Used to crash on
-  // JSON.parse(""); now returns a defensible empty reply.
+  // JSON.parse(""); now returns a defensible empty reply. Note: empty
+  // content bypasses parseStructuredOrDegrade's degrade marker (it
+  // distinguishes "no content" from "wrong content"), so the Haiku
+  // fallback does NOT fire on this exact shape. That matches the prod
+  // behavior: empty completion → degrade-but-don't-retry, since a retry
+  // is unlikely to help and we don't want to double the cost on quiet
+  // turns.
   const stub = stubFetch({
     status: 200,
     body: {
@@ -531,7 +528,7 @@ Deno.test("callLLMStructured/deepseek: empty content → empty parsed reply (no 
   });
   try {
     const r = await callLLMStructured({
-      model: "deepseek-v3.2",
+      model: "gemini-2.5-flash",
       maxTokens: 300,
       systemPrompt: "x",
       messages: [{ role: "user", content: "hi" }],
@@ -544,32 +541,20 @@ Deno.test("callLLMStructured/deepseek: empty content → empty parsed reply (no 
   }
 });
 
-Deno.test("parseStructuredOrDegrade: prose response degrades gracefully (provider-agnostic)", async () => {
-  // Same parser path tested via the deepseek route (no fallback gate).
-  // Gemini-specific behavior — primary fails → Haiku fallback fires —
-  // is integration-tested by scripts/probe_gemini_fallback.ts against
-  // real APIs because the unit-test stubFetch returns the same response
-  // for ALL fetches, which doesn't model the multi-provider chain.
+Deno.test("parseStructuredOrDegrade: prose response degrades gracefully (provider-agnostic)", () => {
+  // Direct unit test now that parseStructuredOrDegrade is exported. The
+  // previous version routed through callLLMStructured/deepseek; that's no
+  // longer a useful proxy because every non-Anthropic degrade now triggers
+  // the Haiku fallback (see the dedicated regression test above).
   const prose = "Here is something pretty without any JSON wrapper at all";
-  const stub = stubFetch({
-    status: 200,
-    body: {
-      choices: [{ message: { content: prose }, finish_reason: "stop" }],
-      usage: { completion_tokens: 12 },
-    },
-  });
-  try {
-    const r = await callLLMStructured({
-      model: "deepseek-v3.2",
-      maxTokens: 300,
-      systemPrompt: "x",
-      messages: [{ role: "user", content: "hi" }],
-    });
-    assertEquals(r.parsed.message, prose);
-    assertEquals(r.parsed.photo.type, "none");
-  } finally {
-    stub.restore();
-  }
+  const r = parseStructuredOrDegrade(
+    { choices: [{ message: { content: prose } }] },
+    "deepseek",
+    12,
+    "stop",
+  );
+  assertEquals(r.parsed.message, prose);
+  assertEquals(r.parsed.photo.type, "none");
 });
 
 // ─── parseJsonContent — defensive markdown-fence stripping ──────────────

@@ -99,8 +99,15 @@ export const MODEL_FOR_TIER: Record<string, string> = {
  *  on internal reasoning_content (like o1) and our 300-token budget left
  *  message.content empty. V3.2 is plain chat, same low-refusal property. */
 export const MODEL_OVERRIDE_BY_USER_ID: Record<string, string> = {
-  // macstudiotester@gmail.com — DeepSeek refusal-rate A/B
-  "bc841961-4d3e-49a2-a9f6-c0110c0a2122": "deepseek-v3.2",
+  // (macstudiotester removed 2026-05-07 — pin to deepseek-v3.2 was harming
+  //  the user: V3.2 has no json_schema mode, ignored response_format on
+  //  heavy stylistic prompts (Vampire/Poet → 57 % of restyle turns
+  //  degraded to prose with empty suggestions in last 24h), can't see
+  //  uploaded photos (text-only path drops image blocks), and the Haiku-
+  //  fallback gate excluded DeepSeek explicitly. Result: empty bubbles,
+  //  stale chips, character "ignoring" user photos. Verified in
+  //  debug_log PASS1_DONE on 2026-05-04..07. The A/B is not worth
+  //  shipping a broken UX to a real user.)
   // (aekosyakov removed 2026-05-01 — gemini-2.5-flash is now the default
   //  for everyone; no per-user override needed.)
 };

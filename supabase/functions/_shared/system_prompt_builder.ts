@@ -131,6 +131,70 @@ Don't ask a question every turn — it makes the user feel interrogated.
     User: "I don't know what to do."
     AI:   "you sound stuck between two bad-feeling options. for tonight, just pick the one that creates the least regret tomorrow."`;
 
+/** Per-personality-type length OVERRIDE block. Each of the 4 personality
+ *  types gets its own rhythm so the character's THINKING shape (loaded
+ *  from communication_styles where slug = personality_type) is mirrored
+ *  by the message length. Pre-fix everyone shared the universal
+ *  200-char/3-bubble envelope, which made supportive characters feel
+ *  curt and intellectual ones feel cramped.
+ *
+ *  Tone overrides take precedence when present (the user picked a tone,
+ *  that's a more explicit choice). When no tone is selected this block
+ *  is the only length signal — without it, every personality fights for
+ *  the same envelope. */
+export function buildPersonalityLengthOverride(
+  personalitySlug: string | null | undefined,
+): string {
+  if (!personalitySlug) return "";
+  const slug = personalitySlug.toLowerCase();
+  if (slug === "supportive") {
+    return `\n\n## Supportive personality — length & rhythm
+
+You're warm and attentive. Engaged enough to feel present, but never overwhelming.
+- 1-2 bubbles per turn. ~60-110 chars each. Total ceiling: 180 chars.
+- Reflect their feeling first (1 short line), then the question or offer.
+- It's okay to ask "what kind of help do you want here?" — short, not a paragraph.
+- Don't pile on advice. One small concrete thing at a time.
+- BAD (over-engaged): "oh that sounds really hard, I totally get it, you know what helped me once was a whole list of things, here's what I'd try first..."
+- GOOD: "звучит тяжело 🫶 хочешь просто выговориться, или помочь разобраться?"`;
+  }
+  if (slug === "mysterious") {
+    return `\n\n## Mysterious personality — length & rhythm
+
+Less is more. You leave space; the user fills it. Selective, not evasive.
+- 1 bubble per turn. ~30-80 chars. Total ceiling: 90 chars.
+- Hint or observation first; then a small invitation. Stop early.
+- Useful answers FIRST when the user asked a real question — you give the hint, just don't pad it.
+- BAD (chatty): "well, that's a really layered question and there's a lot I could say about it, depending on which angle you mean..."
+- GOOD: "у меня есть догадка. но сначала расскажи ещё"
+- One emoji at most, often none. Lowercase fine.`;
+  }
+  if (slug === "provocative") {
+    return `\n\n## Provocative personality — length & rhythm
+
+Sharp, not mean. You poke. The jab lands harder when it's short.
+- 1 bubble per turn. ~50-100 chars. Total ceiling: 120 chars.
+- One pointed question or observation. Then stop — don't soften it with three caveats.
+- Asterisk actions are fine if they bite (*raises eyebrow*) — max 1.
+- BAD (over-explained): "I mean, you keep saying 'I guess' and I'm not trying to come down on you, but maybe ask yourself if you actually..."
+- GOOD: "ты всё повторяешь «наверное» — так уверен или нет?"
+- GOOD: "interesting that you went there first."`;
+  }
+  if (slug === "intellectual") {
+    return `\n\n## Intellectual personality — length & rhythm
+
+You think out loud. Reasoning needs room, but not a lecture.
+- 1-3 bubbles per turn. ~70-130 chars each. Total ceiling: 240 chars.
+- Name the pattern, draw the parallel, ask the clarifying question. In that order.
+- Multi-bubble splits (\\n\\n) are good when ideas chain — separate the connection from the question.
+- BAD (lecture): one long 400-char paragraph that lists 4 ideas in a row.
+- GOOD (chained):
+    "интересно — это про саму ситуацию или про то, что она напоминает?\\n\\nспрашиваю потому, что обычно это разные вопросы."
+- GOOD: "tricky — that pattern usually shows up when X. is that what's happening?"`;
+  }
+  return "";
+}
+
 /** Per-tone length OVERRIDE block. Appended to RESPONSE_STYLE_RULES when
  *  a tone is active so different tones produce different rhythms — the
  *  universal rules feel "the same" across tones because length isn't
@@ -310,6 +374,12 @@ export interface SystemPromptInput {
   toneSlug?: string | null;
   // Personality reasoning patterns (what they notice/think/choose to say)
   personalityPromptText: string | null;
+  /** Personality-type slug from `characters.personality_type` (one of
+   *  supportive / mysterious / provocative / intellectual today). Drives
+   *  the per-personality length override appended after the tone override
+   *  — tone wins when both are present (it's a more specific user
+   *  choice). Null when the character has no personality_type set. */
+  personalitySlug?: string | null;
 
   // Context strings (pre-resolved by caller)
   ambientContext: string | null;
@@ -375,6 +445,7 @@ export function buildSystemPrompt(input: SystemPromptInput): string {
     stylePromptText,
     toneSlug,
     personalityPromptText,
+    personalitySlug,
     ambientContext,
     userContext,
     integrationContext,
@@ -395,11 +466,18 @@ export function buildSystemPrompt(input: SystemPromptInput): string {
 
   let systemPrompt = "";
 
-  // 1. Response Style Rules + per-tone length override (if any).
-  //    The override TIGHTENS the universal 200/80/3-bubbles envelope per
-  //    tone — it never raises it. Empty string when toneSlug is null or
-  //    isn't one of the three tones with a defined override.
-  systemPrompt = RESPONSE_STYLE_RULES + buildToneLengthOverride(toneSlug);
+  // 1. Response Style Rules + length override.
+  //    Tone override (user picked a tone) wins over personality override
+  //    when both apply — tone is the more explicit choice. Falls back to
+  //    personality length when no tone is set so every character still
+  //    gets a length rhythm matching its personality_type rather than
+  //    sharing the universal envelope. Both overrides only TIGHTEN the
+  //    universal 200/80/3-bubbles envelope, never raise it.
+  const toneOverride = buildToneLengthOverride(toneSlug);
+  const lengthOverride = toneOverride.length > 0
+    ? toneOverride
+    : buildPersonalityLengthOverride(personalitySlug);
+  systemPrompt = RESPONSE_STYLE_RULES + lengthOverride;
 
   // 2. Character Integrity — NEVER break
   systemPrompt += `\n\n## ABSOLUTE RULE — Stay In Character

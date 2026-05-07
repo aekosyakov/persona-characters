@@ -7,7 +7,7 @@
 //
 // Flags:
 //   --json                 emit a single JSON line on stdout (rest goes to stderr)
-//   --provider <name>      run only one provider: anthropic | deepseek | gemini
+//   --provider <name>      run only one provider: anthropic | gemini
 //   --silent               only print the summary line (skip per-probe rows)
 //   --threshold <n>        exit non-zero if any provider passes < n/16 (default 16)
 //   --timeout-per-call <s> per-API-call timeout in seconds (default 30)
@@ -122,55 +122,6 @@ const anthropic: Provider = {
   },
 };
 
-// ─── DeepSeek V3.2 (Atlas) — winning approach: schema in system + json_object ──
-const deepseek: Provider = {
-  name: "deepseek",
-  envKey: "ATLAS_API_KEY",
-  async call(sys, user) {
-    const t0 = Date.now();
-    try {
-      const augmentedSys = `${sys}\n\nReply with ONLY a JSON object matching this schema. No prose, no markdown fences, no preamble:\n${JSON.stringify(CHAT_REPLY_SCHEMA)}`;
-      const res = await fetchWithTimeout("https://api.atlascloud.ai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${Deno.env.get("ATLAS_API_KEY")!}`,
-        },
-        body: JSON.stringify({
-          model: "deepseek-ai/deepseek-v3.2",
-          max_tokens: 700,
-          messages: [
-            { role: "system", content: augmentedSys },
-            { role: "user", content: user },
-          ],
-          temperature: 0.8,
-          stream: false,
-          response_format: { type: "json_object" },
-        }),
-      });
-      if (!res.ok) return { ok: false, elapsed: Date.now() - t0, error: `HTTP ${res.status}: ${(await res.text()).slice(0, 200)}` };
-      const j = await res.json() as { choices?: Array<{ message?: { content?: string }; finish_reason?: string }>; usage?: { completion_tokens?: number } };
-      const raw = j.choices?.[0]?.message?.content ?? "";
-      const cleaned = raw.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/i, "").trim();
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(cleaned);
-      } catch (e) {
-        return { ok: false, elapsed: Date.now() - t0, error: `JSON parse: ${(e as Error).message}; raw[200]: ${raw.slice(0, 200)}` };
-      }
-      return {
-        ok: true,
-        elapsed: Date.now() - t0,
-        tokens: j.usage?.completion_tokens,
-        validated: validateChatReply(parsed),
-        truncated: j.choices?.[0]?.finish_reason === "length",
-      };
-    } catch (e) {
-      return { ok: false, elapsed: Date.now() - t0, error: (e as Error).message };
-    }
-  },
-};
-
 // ─── Gemini 2.5 Flash — winning approach: OpenAI-compat json_schema strict ──
 const gemini: Provider = {
   name: "gemini",
@@ -222,7 +173,7 @@ const gemini: Provider = {
   },
 };
 
-const ALL_PROVIDERS = [anthropic, deepseek, gemini];
+const ALL_PROVIDERS = [anthropic, gemini];
 const PROVIDERS = flags.provider
   ? ALL_PROVIDERS.filter((p) => p.name === flags.provider)
   : ALL_PROVIDERS;

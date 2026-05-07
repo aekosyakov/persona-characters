@@ -101,9 +101,19 @@ export function normalizeChipForDedup(text: string): string {
 }
 
 /** Fetch the union of `metadata.suggestions[].text` from the last
- *  `lookback` assistant messages on this conversation, normalized for
- *  dedup. Used to make the LLM's chips fresh across turns even when
+ *  `lookback` assistant TEXT messages on this conversation, normalized
+ *  for dedup. Used to make the LLM's chips fresh across turns even when
  *  the prompt directive didn't fully comply.
+ *
+ *  Implementation note: photo placeholder rows (metadata.type ===
+ *  "ai_generated") are saved with role="assistant" but never carry
+ *  suggestions, so a naive `.limit(3)` against assistant rows can be
+ *  filled entirely by photo placeholders during a photo-heavy session
+ *  and dedup quietly disables itself. We over-fetch (`lookback * 4`),
+ *  drop placeholder rows in memory, then take the first `lookback` real
+ *  text messages with a suggestions array. The over-fetch ratio is
+ *  bounded so the query stays cheap. Same fix applies to ritual cards
+ *  (metadata.kind === "card") which also have no suggestions.
  */
 export async function fetchRecentChipTexts(
   // deno-lint-ignore no-explicit-any
@@ -119,9 +129,11 @@ export async function fetchRecentChipTexts(
       .eq("conversation_id", conversationId)
       .eq("role", "assistant")
       .order("created_at", { ascending: false })
-      .limit(lookback);
+      .limit(lookback * 4);
+    let kept = 0;
     for (const row of (data ?? []) as Array<{ metadata: Record<string, unknown> | null }>) {
-      const sugs = row.metadata?.["suggestions"];
+      const meta = row.metadata ?? {};
+      const sugs = meta["suggestions"];
       if (!Array.isArray(sugs)) continue;
       for (const s of sugs) {
         const t = (s as { text?: string }).text;
@@ -129,6 +141,8 @@ export async function fetchRecentChipTexts(
           out.add(normalizeChipForDedup(t));
         }
       }
+      kept++;
+      if (kept >= lookback) break;
     }
   } catch { /* best-effort dedup; never block the reply */ }
   return out;

@@ -5,11 +5,14 @@
 // real API calls. Three cells:
 //
 //   1. Normal input  + max_tokens=1500 → Gemini should succeed (no fallback)
-//   2. Cyrillic-heavy + max_tokens=200 → Gemini truncates JSON →
+//   2. Cyrillic-heavy + max_tokens=100 → Gemini truncates JSON →
 //      StructuredOutputError caught → Haiku fallback succeeds
-//   3. DeepSeek control: same low-budget Cyrillic with model=deepseek-v3.2
-//      → fallback NOT enabled → either succeeds or surfaces error (must
-//      not silently route to Haiku, otherwise the gate is broken)
+//   3. Anthropic control: same call against Haiku directly → confirms the
+//      wrapper doesn't accidentally route Anthropic calls anywhere.
+//
+// History note: Cell 3 used to be a DeepSeek control verifying the
+// fallback gate stayed OFF for DeepSeek. The vendor exclusion was
+// removed 2026-05-07 along with the entire DeepSeek wiring.
 
 import { callLLMStructured } from "../supabase/functions/_shared/llm_provider.ts";
 
@@ -96,12 +99,7 @@ async function main() {
   // tokens on Cyrillic. 100 + verbose prompt ≈ guaranteed truncation.
   cells.push(await runCell("Gemini truncation", "gemini-2.5-flash", USER_RU_LONG, 100));
 
-  // Cell 3: DeepSeek control — same tight budget. Fallback gate is OFF for
-  // DeepSeek, so we should see the error surface (or success, but never a
-  // "[llm-fallback]" log line).
-  cells.push(await runCell("DeepSeek control", "deepseek-v3.2", USER_RU_LONG, 100));
-
-  // Cell 4: Anthropic control — confirms the wrapper doesn't accidentally
+  // Cell 3: Anthropic control — confirms the wrapper doesn't accidentally
   // route Anthropic calls anywhere.
   cells.push(await runCell("Haiku direct", "claude-haiku-4-5-20251001", USER_RU_SHORT, 1500));
 
@@ -118,17 +116,15 @@ async function main() {
   // Pass/fail interpretation
   console.log("\n─── Verdict ─────────────────────────────────────────────────\n");
 
-  const c1 = cells[0]; const c2 = cells[1]; const c3 = cells[2]; const c4 = cells[3];
+  const c1 = cells[0]; const c2 = cells[1]; const c3 = cells[2];
 
   const v1 = c1.ok && !c1.fallbackObserved;
   const v2 = c2.ok && c2.fallbackObserved;  // must succeed VIA fallback
-  const v3 = !c3.fallbackObserved;            // DeepSeek MUST NOT fall back
-  const v4 = c4.ok && !c4.fallbackObserved;
+  const v3 = c3.ok && !c3.fallbackObserved;
 
   console.log(`  ${v1 ? "✅" : "❌"} Gemini normal: success without fallback`);
-  console.log(`  ${v2 ? "✅" : "❌"} Gemini truncation: ${c2.ok ? (c2.fallbackObserved ? "fell back to Haiku as expected" : "succeeded WITHOUT fallback (Gemini didn't truncate at 200 — weaken probe)") : "failed entirely"}`);
-  console.log(`  ${v3 ? "✅" : "❌"} DeepSeek control: did NOT trigger fallback (gate intact)`);
-  console.log(`  ${v4 ? "✅" : "❌"} Haiku direct: success without fallback`);
+  console.log(`  ${v2 ? "✅" : "❌"} Gemini truncation: ${c2.ok ? (c2.fallbackObserved ? "fell back to Haiku as expected" : "succeeded WITHOUT fallback (Gemini didn't truncate at 100 — weaken probe)") : "failed entirely"}`);
+  console.log(`  ${v3 ? "✅" : "❌"} Haiku direct: success without fallback`);
 
   if (fallbackLog.length > 0) {
     console.log(`\n  Captured fallback log lines:`);

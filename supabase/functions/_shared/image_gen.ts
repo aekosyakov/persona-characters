@@ -708,9 +708,18 @@ export async function uploadGeneratedSelfie(
       return null;
     }
 
+    // 2026-05-07: bumped 3600 (1 hour) → 31_536_000 (1 year). The previous
+    // TTL meant every photo (chat reply, daily_look card, shared photos)
+    // 404'd after 1 h. Users reported "photos disappear after some time"
+    // and daily_look cards going blank in the gallery. The bucket is
+    // private, so a long-lived signed URL is the simplest fix that doesn't
+    // require client-side re-signing on every render. storage_path is
+    // also persisted on the messages row so a future re-sign / migrator
+    // can refresh URLs in bulk if needed.
+    const SIGNED_URL_TTL_SECONDS = 31_536_000; // 1 year
     const { data: signedData } = await supabase.storage
       .from("generated-selfies")
-      .createSignedUrl(storagePath, 3600);
+      .createSignedUrl(storagePath, SIGNED_URL_TTL_SECONDS);
 
     if (!signedData?.signedUrl) {
       console.error("Failed to create signed URL for selfie");

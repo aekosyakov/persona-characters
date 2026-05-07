@@ -282,8 +282,23 @@ export async function processPhotoTags(
         const cat = PHOTO_MENU.find((c) => c.id === mapped.categoryId)
           ?? PHOTO_MENU.find((c) => c.id === "selfie");
         const subs = cat?.subcategories ?? [];
-        const pickedId = subs.length > 0
-          ? subs[Math.floor(Math.random() * subs.length)].id
+        // Free-text photo requests (Claude wrote the subject) MUST resolve
+        // to a base-level subcategory. The subcategory only feeds outfit
+        // routing + per-character scene flavor — it is NOT a chip the user
+        // tapped. Pre-fix bug: random pick across all subcategories often
+        // landed on a chip with unlockLevel > 1 (place_train, selfie_in_bed,
+        // etc.) and the level-gate validation later silently rejected the
+        // photo, leaving an empty bubble. Real example, prod 2026-05-07
+        // 01:48 (user bc841961, level 61): "Пришли фото книги" → subject
+        // filled → random pick `place_train` (lvl 5) → rejected. Filter
+        // to unlockLevel ≤ 1 first; fall back to the full list only if a
+        // category somehow has zero base-level chips (it shouldn't).
+        const baseSubs = subs.filter(
+          (s) => ((s as { unlockLevel?: number }).unlockLevel ?? 1) <= 1,
+        );
+        const pickPool = baseSubs.length > 0 ? baseSubs : subs;
+        const pickedId = pickPool.length > 0
+          ? pickPool[Math.floor(Math.random() * pickPool.length)].id
           : "selfie_mirror";
         // Subject is the gen prompt directly — what the model said to render.
         const description = structured.subject.trim();
@@ -295,7 +310,7 @@ export async function processPhotoTags(
           subcategory: pickedId,
         } as PhotoTag & { subcategory: string };
         await log(
-          `[PHOTO] structured — modelType="${structured.type}"${fellBack ? "→place(fallback)" : ""}, genType=${mapped.genType}, sub=${pickedId}, subject="${description.slice(0, 80)}"`,
+          `[PHOTO] structured — modelType="${structured.type}"${fellBack ? "→place(fallback)" : ""}, genType=${mapped.genType}, sub=${pickedId} (basePool=${baseSubs.length}/${subs.length}), subject="${description.slice(0, 80)}"`,
         );
       }
     } else if (!structured) {
@@ -309,8 +324,14 @@ export async function processPhotoTags(
         const cat = PHOTO_MENU.find((c) => c.id === intent.categoryId)
           ?? PHOTO_MENU.find((c) => c.id === "selfie");
         const subs = cat?.subcategories ?? [];
-        const pickedId = subs.length > 0
-          ? subs[Math.floor(Math.random() * subs.length)].id
+        // Same base-level filter as the structured path above — the user
+        // didn't tap a chip, so don't randomly land on a level-gated one.
+        const baseSubs = subs.filter(
+          (s) => ((s as { unlockLevel?: number }).unlockLevel ?? 1) <= 1,
+        );
+        const pickPool = baseSubs.length > 0 ? baseSubs : subs;
+        const pickedId = pickPool.length > 0
+          ? pickPool[Math.floor(Math.random() * pickPool.length)].id
           : "selfie_mirror";
         const found = findSubcategory(pickedId);
         const sceneHint = found?.sub.scene_hint ?? "casual setting, natural light";
@@ -392,8 +413,15 @@ export async function processPhotoTags(
       } catch { /* test path or transient DB error */ }
 
       try {
+        // Table is `relationship_levels`, NOT `relationships` (that name has
+        // never existed in this schema — see saved memory
+        // "Verify table+column names against remote"). Pre-fix bug: silent
+        // null returned, userLevel stayed 1 for everyone, validation
+        // rejected every chip with unlockLevel > 1 — even for level-61
+        // users. Surfaces as photo_validation_rejected with userLevel=1
+        // in debug_log.
         const { data: relRow } = await supabase
-          .from("relationships")
+          .from("relationship_levels")
           .select("level")
           .eq("user_id", userId)
           .eq("character_id", characterId)

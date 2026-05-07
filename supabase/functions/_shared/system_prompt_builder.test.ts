@@ -12,6 +12,7 @@ import { assertEquals } from "jsr:@std/assert@1";
 import {
   sanitiseDisplayName,
   buildSystemPrompt,
+  buildPersonalityLengthOverride,
   STRUCTURED_OUTPUT_INSTRUCTION_BASE,
   buildStructuredOutputInstruction,
   type SystemPromptInput,
@@ -509,3 +510,86 @@ Deno.test("buildSystemPrompt: empty memories renders no section", () => {
     throw new Error("non-empty memories: section header MUST appear");
   }
 });
+
+// ─── Personality-length override ────────────────────────────────────────
+
+Deno.test("buildPersonalityLengthOverride: each personality has distinct length rules", () => {
+  const supportive = buildPersonalityLengthOverride("supportive");
+  const mysterious = buildPersonalityLengthOverride("mysterious");
+  const provocative = buildPersonalityLengthOverride("provocative");
+  const intellectual = buildPersonalityLengthOverride("intellectual");
+
+  // Each must have its own header (distinct prompt content).
+  if (!supportive.includes("Supportive personality")) throw new Error("supportive header missing");
+  if (!mysterious.includes("Mysterious personality")) throw new Error("mysterious header missing");
+  if (!provocative.includes("Provocative personality")) throw new Error("provocative header missing");
+  if (!intellectual.includes("Intellectual personality")) throw new Error("intellectual header missing");
+
+  // Each must mention a length ceiling — otherwise the override does nothing.
+  for (const [name, txt] of [
+    ["supportive", supportive], ["mysterious", mysterious],
+    ["provocative", provocative], ["intellectual", intellectual],
+  ] as const) {
+    if (!/ceiling:\s*\d+/i.test(txt)) {
+      throw new Error(`${name} override missing length ceiling`);
+    }
+  }
+
+  // Mysterious should be the tightest, intellectual the loosest — that's
+  // the whole point of differentiating. Pull the ceiling number out of
+  // each block and compare.
+  const ceilingFor = (s: string) => {
+    const m = s.match(/ceiling:\s*(\d+)/i);
+    return m ? parseInt(m[1], 10) : 0;
+  };
+  const mc = ceilingFor(mysterious);
+  const ic = ceilingFor(intellectual);
+  if (!(mc < ic)) {
+    throw new Error(`mysterious ceiling (${mc}) must be tighter than intellectual (${ic})`);
+  }
+});
+
+Deno.test("buildPersonalityLengthOverride: unknown / null returns empty", () => {
+  assertEquals(buildPersonalityLengthOverride(null), "");
+  assertEquals(buildPersonalityLengthOverride(undefined), "");
+  assertEquals(buildPersonalityLengthOverride(""), "");
+  assertEquals(buildPersonalityLengthOverride("vampire"), "");      // roleplay lens, not personality
+  assertEquals(buildPersonalityLengthOverride("flirty"), "");        // tone, not personality
+  assertEquals(buildPersonalityLengthOverride("totally_fake"), "");
+});
+
+Deno.test("buildSystemPrompt: tone override wins over personality override when both set", () => {
+  // User picked Flirty AND character is supportive → flirty length rules
+  // should appear, supportive should NOT.
+  const p = buildSystemPrompt(baseInput({
+    toneSlug: "flirty",
+    personalitySlug: "supportive",
+  }));
+  if (!p.includes("Flirty tone — length & rhythm")) {
+    throw new Error("flirty tone override missing when both flirty + supportive set");
+  }
+  if (p.includes("Supportive personality — length & rhythm")) {
+    throw new Error("supportive personality override leaked through despite active tone");
+  }
+});
+
+Deno.test("buildSystemPrompt: personality override applies when no tone is set", () => {
+  const p = buildSystemPrompt(baseInput({
+    toneSlug: null,
+    personalitySlug: "mysterious",
+  }));
+  if (!p.includes("Mysterious personality — length & rhythm")) {
+    throw new Error("mysterious personality override missing when no tone set");
+  }
+});
+
+Deno.test("buildSystemPrompt: no length override when neither tone nor personality set", () => {
+  const p = buildSystemPrompt(baseInput({
+    toneSlug: null,
+    personalitySlug: null,
+  }));
+  if (p.includes("length & rhythm")) {
+    throw new Error("no override expected but found one");
+  }
+});
+

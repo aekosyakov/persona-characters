@@ -902,6 +902,12 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     // 1-2 punchy, chill: 1-2 relaxed).
     toneSlug: activeToneSlug,
     personalityPromptText,
+    // Personality slug (supportive / mysterious / provocative /
+    // intellectual). Drives the per-personality length override when the
+    // user hasn't picked an explicit tone — without it every personality
+    // produced the same default length and the "thinking shape" loaded
+    // from communication_styles wasn't reflected in the message length.
+    personalitySlug: (character.personality_type as string | null) ?? null,
     ambientContext: ambientCtx,
     userContext: userCtx,
     integrationContext: req.integrationContext ?? null,
