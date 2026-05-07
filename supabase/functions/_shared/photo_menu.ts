@@ -1009,6 +1009,36 @@ export const PHOTO_MENU: PhotoCategory[] = [
 ];
 
 /**
+ * Pure heuristic: should the menu `photoRequest` be honored, or did the
+ * user type a free-text message that should run through the LLM
+ * classifier instead?
+ *
+ * Returns true ONLY when the content is empty/whitespace OR matches the
+ * picked subcategory's `user_message` exactly (case-insensitive,
+ * whitespace-trimmed). Everything else — typed suggestion-chip taps,
+ * real free-text messages, or chip-tap routes that picked the wrong
+ * subcategory — returns false so the caller drops photoRequest.
+ *
+ * Real prod 2026-05-07 (user c6a7fee4): typed "покажи свою камеру",
+ * client sent photoRequest={subcategory:'selfie_cafe', user_message:
+ * 'есть фото из кафе?'} which forced a misclassified cafe selfie. With
+ * this guard the server drops the photoRequest, the structured LLM
+ * classifies the message as type=object, and the right photo ships.
+ *
+ * Pinned by chat_core.test.ts.
+ */
+export function isExplicitMenuPick(
+  content: string | null | undefined,
+  chipUserMessage: string | null | undefined,
+): boolean {
+  const c = (content ?? "").trim().toLowerCase();
+  if (c.length === 0) return true; // empty content → trust photoRequest
+  const chip = (chipUserMessage ?? "").trim().toLowerCase();
+  if (chip.length === 0) return true; // unknown chip → don't second-guess
+  return c === chip;
+}
+
+/**
  * Find subcategory by ID. Returns category + subcategory with randomized scene_hint.
  * Resolves SLUG_ALIASES (V1 transition shim) before lookup.
  */

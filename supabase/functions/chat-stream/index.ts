@@ -96,6 +96,25 @@ Deno.serve(async (req: Request) => {
       return errorResponse(400, { error: "Message too long (max 10,000 characters)" });
     }
 
+    // Visibility log: capture what the client sent for the photo path so
+    // mismatches between content (free-text) and photoRequest (menu pick)
+    // are debuggable. Triggered the 2026-05-07 selfie-misclassification
+    // investigation: client was sending photo_request for free-text taps
+    // and the server bypassed the LLM classifier silently.
+    void Promise.resolve(supabase.from("debug_log").insert({
+      tag: "CHAT_REQ",
+      message: `content="${(content ?? "").slice(0, 80)}" pr=${photoRequest ? `${photoRequest.category}/${photoRequest.subcategory}` : "—"} chipType=${chipType ?? "—"} trigger=${trigger ?? "—"}`,
+      data: {
+        user: user.id.slice(0, 8),
+        char: character_id,
+        content_len: (content ?? "").length,
+        has_image: !!imageUrl,
+        photoRequest: photoRequest ?? null,
+        chipType: chipType ?? null,
+        trigger: trigger ?? null,
+      },
+    })).catch(() => {});
+
     // --- 3. Process chat via core module (streaming) ---
     const streamResult: ChatCoreStreamResult = await processChatStreaming({
       userId: user.id,

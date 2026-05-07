@@ -1592,6 +1592,7 @@ async function postProcess(
  * Used by messenger-webhook and any non-streaming caller.
  */
 export async function processChat(req: ChatCoreRequest): Promise<ChatCoreResponse> {
+  await deferToLlmForFreeTextPhoto(req);
   const prepared = await prepareChat(req);
   const structuredMaxTokens = Math.max(prepared.maxTokens, STRUCTURED_MAX_TOKENS_FLOOR);
 
@@ -1645,6 +1646,57 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
 // ---------------------------------------------------------------------------
 
 /**
+ * Drop `req.photoRequest` when the user typed a free-text message that
+ * doesn't match the menu chip's `user_message`. Real prod 2026-05-07:
+ * user wrote "покажи свою камеру" but the client sent
+ * `photo_request: { category: "selfie", subcategory: "selfie_cafe", … }`,
+ * forcing the MENU path and bypassing the structured LLM classifier
+ * entirely — the model would have correctly tagged that as `type: object`,
+ * but never got a chance because menuPhotoTag wins inside
+ * processPhotoTags. The result was a Vampire-styled selfie shipped where
+ * the user asked for a camera or a "different view".
+ *
+ * Match heuristic: photoRequest is treated as an explicit menu pick only
+ * when `content` exactly matches the picked subcategory's `user_message`
+ * (case- and whitespace-insensitive). Free-text content (chip-tap with a
+ * typed `[photo]` suggestion, or just a real-typed phrase) → drop
+ * photoRequest, let the LLM classifier handle it. Empty / whitespace-
+ * only content keeps the legacy behavior since the explicit camera
+ * picker often sends content="".
+ *
+ * Logs PHOTO_FREETEXT to debug_log when it drops photoRequest so the
+ * rate is observable.
+ */
+async function deferToLlmForFreeTextPhoto(req: ChatCoreRequest): Promise<void> {
+  const pr = req.photoRequest;
+  const content = (req.content ?? "").trim();
+  if (!pr || content.length === 0) return;
+  try {
+    const { findSubcategory, isExplicitMenuPick } = await import("./photo_menu.ts");
+    const found = findSubcategory(pr.subcategory);
+    const chipMsg = found?.sub.user_message ?? "";
+    if (isExplicitMenuPick(content, chipMsg)) return;
+    // Free-text mismatch → drop photoRequest so the LLM classifies.
+    void Promise.resolve(
+      createServiceClient().from("debug_log").insert({
+        tag: "PHOTO_FREETEXT",
+        message: `dropped photoRequest — content "${content.slice(0, 60)}" != chip "${chipMsg.slice(0, 60)}"`,
+        data: {
+          user: req.userId?.slice(0, 8),
+          char: req.characterId ?? null,
+          subcategory: pr.subcategory,
+          category: pr.category,
+          content: content.slice(0, 120),
+          chipMessage: chipMsg,
+          chipType: req.chipType ?? null,
+        },
+      }),
+    ).catch(() => {});
+    req.photoRequest = undefined;
+  } catch { /* photo_menu import failure is non-fatal */ }
+}
+
+/**
  * Process a chat message with streaming. Returns the raw Anthropic SSE stream
  * and a promise that resolves with the post-processing results once streaming completes.
  * The caller (chat-stream) is responsible for wrapping the stream in SSE events.
@@ -1652,6 +1704,7 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
 export async function processChatStreaming(
   req: ChatCoreRequest,
 ): Promise<ChatCoreStreamResult> {
+  await deferToLlmForFreeTextPhoto(req);
   const prepared = await prepareChat(req);
 
   // For menu photo requests: build the photo tag (description + type) so the
