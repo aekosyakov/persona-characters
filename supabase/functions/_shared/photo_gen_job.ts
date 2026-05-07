@@ -201,6 +201,34 @@ async function markFailed(
   } catch { /* swallow — caller already logged */ }
 }
 
+/**
+ * Detect the image MIME type from the file's magic bytes. Used by
+ * runCaption to set Anthropic's `source.media_type` correctly — a
+ * mismatch (e.g. PNG bytes labeled as image/jpeg) triggers status 400
+ * with no recovery.
+ *
+ * Recognised: JPEG (FF D8 FF), PNG (89 50 4E 47), WebP (RIFF…WEBP),
+ * GIF (47 49 46 38). Falls back to image/jpeg — same default the
+ * upstream image-gen pipeline uploads as, so a fallthrough still
+ * matches the storage bucket's content-type in the common case.
+ */
+function sniffImageMime(bytes: Uint8Array): "image/jpeg" | "image/png" | "image/webp" | "image/gif" {
+  if (bytes.length < 4) return "image/jpeg";
+  // JPEG: FF D8 FF
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  // PNG: 89 50 4E 47
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "image/png";
+  // WebP: 52 49 46 46 ?? ?? ?? ?? 57 45 42 50 ("RIFF....WEBP")
+  if (bytes.length >= 12
+      && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46
+      && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) {
+    return "image/webp";
+  }
+  // GIF: 47 49 46 38 ("GIF8")
+  if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) return "image/gif";
+  return "image/jpeg";
+}
+
 async function runCaption(
   supabase: SupabaseClient,
   characterId: string,
@@ -219,6 +247,24 @@ async function runCaption(
   const charOcc = charRow?.data?.occupation ?? "a person";
   const captionPrompt =
     `You are ${charName}, ${charOcc}. You just took this photo and are sending it to a friend. Write a 1-sentence casual caption about what's in the photo, from YOUR perspective. Just the caption, nothing else.`;
+
+  // Sniff the actual image MIME from magic bytes — generateCharacterImage /
+  // generateSceneImage can return PNG, JPEG, or WebP depending on the
+  // upstream provider. Pre-fix the media_type was hardcoded to image/jpeg
+  // and Anthropic rejected every PNG with status 400 (100 % CAPTION_FAIL
+  // rate observed in debug_log on 2026-05-07). Falls back to JPEG when
+  // unrecognized so existing behavior holds for the common case.
+  const mediaType = sniffImageMime(imageBytes);
+
+  // Chunked base64 encode — same pattern as chat_core.ts:1005. Avoids
+  // allocating a 500 KB Array<string> for typical generated images and is
+  // safe against the giant-call-stack issue that String.fromCharCode(...)
+  // hits on large arrays.
+  let binary = "";
+  for (let i = 0; i < imageBytes.length; i += 8192) {
+    binary += String.fromCharCode(...imageBytes.subarray(i, i + 8192));
+  }
+  const imageBase64 = btoa(binary);
 
   const captionRes = await fetch(
     "https://api.anthropic.com/v1/messages",
@@ -239,11 +285,8 @@ async function runCaption(
               type: "image",
               source: {
                 type: "base64",
-                media_type: "image/jpeg",
-                data: btoa(
-                  Array.from(imageBytes, (b) => String.fromCharCode(b))
-                    .join(""),
-                ),
+                media_type: mediaType,
+                data: imageBase64,
               },
             },
             { type: "text", text: captionPrompt },
@@ -254,7 +297,13 @@ async function runCaption(
   );
 
   if (!captionRes.ok) {
-    log("CAPTION_FAIL", { status: captionRes.status });
+    const errBody = await captionRes.text().catch(() => "");
+    log("CAPTION_FAIL", {
+      status: captionRes.status,
+      body: errBody.slice(0, 300),
+      mediaType,
+      bytes: imageBytes.length,
+    });
     return;
   }
   const captionData = await captionRes.json();
