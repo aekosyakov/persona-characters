@@ -1013,17 +1013,26 @@ export const PHOTO_MENU: PhotoCategory[] = [
  * user type a free-text message that should run through the LLM
  * classifier instead?
  *
- * Returns true ONLY when the content is empty/whitespace OR matches the
- * picked subcategory's `user_message` exactly (case-insensitive,
- * whitespace-trimmed). Everything else — typed suggestion-chip taps,
- * real free-text messages, or chip-tap routes that picked the wrong
- * subcategory — returns false so the caller drops photoRequest.
+ * Truth-table:
+ *   content empty           → true  (legacy camera-button menu picker)
+ *   content == chip text    → true  (explicit chip pick that echoed text)
+ *   chip text empty/unknown → false (e.g. subcategory='selfie_default'
+ *                                    sentinel — the client has no actual
+ *                                    menu pick, it's a typed-chip tap)
+ *   chip text != content    → false (free-text message that doesn't
+ *                                    match the picked chip)
  *
- * Real prod 2026-05-07 (user c6a7fee4): typed "покажи свою камеру",
- * client sent photoRequest={subcategory:'selfie_cafe', user_message:
- * 'есть фото из кафе?'} which forced a misclassified cafe selfie. With
- * this guard the server drops the photoRequest, the structured LLM
- * classifies the message as type=object, and the right photo ships.
+ * Real prod 2026-05-07 (user c6a7fee4):
+ *   Take 1 — typed "покажи свою камеру", client sent
+ *     photoRequest={subcategory:'selfie_cafe'} → MENU forced cafe selfie.
+ *     First fix dropped photoRequest when content != chip text. ✓
+ *   Take 2 — typed "покажи фото с камеры", client sent
+ *     photoRequest={subcategory:'selfie_default'}, chipType='photo'.
+ *     `selfie_default` isn't in PHOTO_MENU so chipMsg="" — first version
+ *     of this heuristic treated empty chipMsg as "unknown, don't second-
+ *     guess" and TRUSTED the photoRequest, MENU still won. Now empty
+ *     chipMsg with non-empty content is the strongest signal that
+ *     photoRequest is bogus — drop it.
  *
  * Pinned by chat_core.test.ts.
  */
@@ -1034,8 +1043,7 @@ export function isExplicitMenuPick(
   const c = (content ?? "").trim().toLowerCase();
   if (c.length === 0) return true; // empty content → trust photoRequest
   const chip = (chipUserMessage ?? "").trim().toLowerCase();
-  if (chip.length === 0) return true; // unknown chip → don't second-guess
-  return c === chip;
+  return chip.length > 0 && c === chip;
 }
 
 /**

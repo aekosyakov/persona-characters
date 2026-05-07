@@ -36,10 +36,25 @@ Deno.test("isExplicitMenuPick: free-text mismatch → drop photoRequest", () => 
   assertEquals(isExplicitMenuPick("покажи Амстердам", "скинь зеркальное селфи"), false);
 });
 
-Deno.test("isExplicitMenuPick: missing chip user_message → trust photoRequest (defensive)", () => {
-  // If the picked subcategory wasn't found in PHOTO_MENU we have no
-  // chip text to compare against — don't second-guess the client.
-  assertEquals(isExplicitMenuPick("hi", ""), true);
-  assertEquals(isExplicitMenuPick("hi", null), true);
-  assertEquals(isExplicitMenuPick("hi", undefined), true);
+Deno.test("isExplicitMenuPick: missing chip user_message + non-empty content → drop (the selfie_default regression)", () => {
+  // Real prod 2026-05-07 20:11-20:13: client sent
+  // subcategory='selfie_default' (sentinel — not a real PHOTO_MENU chip)
+  // alongside free-text content "покажи фото с камеры" / "покажи закат"
+  // / "покажи любимое место". The first version of this heuristic
+  // returned true ("unknown chip — don't second-guess") and let the
+  // MENU path force a misclassified selfie. The flip: empty chipMsg
+  // with non-empty content is the strongest signal that photoRequest
+  // is bogus, so return false → drop it.
+  assertEquals(isExplicitMenuPick("покажи фото с камеры", ""), false);
+  assertEquals(isExplicitMenuPick("покажи закат", null), false);
+  assertEquals(isExplicitMenuPick("покажи любимое место", undefined), false);
+  assertEquals(isExplicitMenuPick("hi", ""), false);
+});
+
+Deno.test("isExplicitMenuPick: empty content + missing chip → still trust (no signal at all)", () => {
+  // Defensive corner case: we have neither a content signal nor a chip
+  // text signal. Default to honoring whatever photoRequest the client
+  // sent — there's nothing to second-guess against.
+  assertEquals(isExplicitMenuPick("", ""), true);
+  assertEquals(isExplicitMenuPick(null, undefined), true);
 });
