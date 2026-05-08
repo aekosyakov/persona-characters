@@ -424,6 +424,12 @@ verify_jwt = false
 [functions.widget-content]
 verify_jwt = false
 
+[functions.pulse]
+verify_jwt = false
+
+[functions.character-catalog]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 

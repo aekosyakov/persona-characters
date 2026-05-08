@@ -79,3 +79,95 @@ export function buildCatalogItem(
     examples: flavorExamples(flavor, locale),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Orchestrator
+// ---------------------------------------------------------------------------
+
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { lookupUserContext } from "./pulse.ts";
+
+export interface CharacterCatalogResponse {
+  current_level: number;
+  current_tier: SubscriptionTier;
+  personality_type: PersonalityType | null;
+  catalog_version: string;
+  rewards: CatalogItem[];
+}
+
+export async function getCharacterCatalog(
+  supabase: SupabaseClient,
+  args: { userId: string; characterId: string; locale: string },
+): Promise<CharacterCatalogResponse> {
+  const ctx = await lookupUserContext(
+    supabase,
+    args.userId,
+    args.characterId,
+    args.locale,
+  );
+
+  const [{ data: rows, error: catErr }, { data: versionRow }] =
+    await Promise.all([
+      supabase
+        .from("rewards_catalog")
+        .select(
+          "id, level, tier_required, category, type, payload, flavor_key, display_order, personality_tags",
+        )
+        .order("level", { ascending: true })
+        .order("display_order", { ascending: true })
+        .order("id", { ascending: true }),
+      supabase
+        .from("rewards_catalog")
+        .select("updated_at")
+        .order("updated_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+    ]);
+
+  if (catErr) {
+    console.error("[character-catalog] rewards_catalog fetch failed", catErr);
+    throw catErr;
+  }
+
+  const filtered = filterByPersonality(
+    (rows ?? []) as CatalogRow[],
+    ctx.personalityType,
+  );
+
+  const flavorKeys = filtered.map((r) => r.flavor_key);
+  let flavorByKey = new Map<string, Record<string, unknown>>();
+  if (flavorKeys.length > 0) {
+    const { data: flavorRows, error: flavErr } = await supabase
+      .from("character_rewards_flavor")
+      .select("flavor_key, flavor")
+      .eq("character_id", args.characterId)
+      .in("flavor_key", flavorKeys);
+    if (flavErr) {
+      console.error(
+        "[character-catalog] character_rewards_flavor fetch failed",
+        flavErr,
+      );
+    }
+    flavorByKey = new Map(
+      (flavorRows ?? []).map((r) => [
+        r.flavor_key as string,
+        (r.flavor as Record<string, unknown>) ?? {},
+      ]),
+    );
+  }
+
+  const rewards = filtered.map((r) =>
+    buildCatalogItem(r, flavorByKey.get(r.flavor_key) ?? {}, args.locale)
+  );
+
+  const catalogVersion =
+    (versionRow?.updated_at as string | undefined) ?? new Date().toISOString();
+
+  return {
+    current_level: ctx.level,
+    current_tier: ctx.tier,
+    personality_type: ctx.personalityType,
+    catalog_version: catalogVersion,
+    rewards,
+  };
+}
