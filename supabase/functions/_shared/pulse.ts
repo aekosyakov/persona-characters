@@ -226,7 +226,7 @@ function flavorDescription(
 // Keep packs/modes in sync with chip_catalog.dart in persona_ai. Keep the
 // full set in sync with rewards_catalog.flavor_key on the server — a missing
 // entry silently degrades UGC to the raw-key fallback.
-const DEFAULT_TITLES: Record<string, string> = {
+export const DEFAULT_TITLES: Record<string, string> = {
   // Photo packs — keep in sync with chip_catalog.dart SCENE_PACKS
   "pack_base": "Starter Pack",
   "pack_night": "Night Pack",
