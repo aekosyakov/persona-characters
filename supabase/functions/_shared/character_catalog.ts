@@ -42,6 +42,7 @@ export interface CatalogItem {
   title: string;
   subtitle: string | null;
   examples: string[];
+  bonus: string | null;
 }
 
 export function filterByPersonality(
@@ -79,7 +80,45 @@ export function buildCatalogItem(
     title: pickTitle(row.flavor_key, flavor),
     subtitle: flavorSubtitle(flavor, locale),
     examples: flavorExamples(flavor, locale),
+    bonus: null, // populated by foldCatalogBonus
   };
+}
+
+/**
+ * Fold a milestone_credits item into the bonus field of a non-milestone item
+ * at the same level. Mirrors pulse.foldMilestoneBonus exactly — see that
+ * function's docstring for the rationale.
+ *
+ * - Lv 25: [pack_real, milestone_lv25] → [pack_real { bonus: "+15 photo credits" }]
+ * - Lv 50: [milestone_lv50] (lone) → [milestone_lv50 { bonus: null }] (milestone IS main)
+ * - Lv 28: [mode_noir, pack_active] (no milestone) → both emitted unchanged
+ * - Any other multi-row level → emit all rows unchanged (catalog drift)
+ */
+export function foldCatalogBonus(items: CatalogItem[]): CatalogItem[] {
+  const byLevel = new Map<number, CatalogItem[]>();
+  for (const item of items) {
+    const arr = byLevel.get(item.level) ?? [];
+    arr.push(item);
+    byLevel.set(item.level, arr);
+  }
+
+  const out: CatalogItem[] = [];
+  for (const group of byLevel.values()) {
+    if (group.length === 1) {
+      out.push(group[0]);
+      continue;
+    }
+    const milestones = group.filter((i) => i.type === "milestone_credits");
+    const others = group.filter((i) => i.type !== "milestone_credits");
+    if (milestones.length === 1 && others.length === 1) {
+      out.push({ ...others[0], bonus: milestones[0].title });
+    } else {
+      // 2+ non-milestone rewards on a single level (content drift) — emit
+      // all separately so the user sees both. Operator should fix the catalog.
+      out.push(...group);
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -159,8 +198,10 @@ export async function getCharacterCatalog(
     );
   }
 
-  const rewards = filtered.map((r) =>
-    buildCatalogItem(r, flavorByKey.get(r.flavor_key) ?? {}, args.locale)
+  const rewards = foldCatalogBonus(
+    filtered.map((r) =>
+      buildCatalogItem(r, flavorByKey.get(r.flavor_key) ?? {}, args.locale)
+    ),
   );
 
   const catalogVersion =
