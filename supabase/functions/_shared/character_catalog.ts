@@ -6,10 +6,12 @@
 //
 // Spec: persona_ai/docs/superpowers/specs/2026-05-08-character-catalog-endpoint-design.md
 
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   DEFAULT_TITLES,
   flavorExamples,
   flavorSubtitle,
+  lookupUserContext,
   shouldShowForPersonality,
   type PersonalityType,
   type RewardCategory,
@@ -84,9 +86,6 @@ export function buildCatalogItem(
 // Orchestrator
 // ---------------------------------------------------------------------------
 
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { lookupUserContext } from "./pulse.ts";
-
 export interface CharacterCatalogResponse {
   current_level: number;
   current_tier: SubscriptionTier;
@@ -145,7 +144,11 @@ export async function getCharacterCatalog(
     if (flavErr) {
       console.error(
         "[character-catalog] character_rewards_flavor fetch failed",
-        flavErr,
+        {
+          characterId: args.characterId,
+          flavorKeyCount: flavorKeys.length,
+          error: flavErr,
+        },
       );
     }
     flavorByKey = new Map(
