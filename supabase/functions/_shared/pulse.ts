@@ -16,7 +16,7 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { PULSE } from "./config.ts";
 import { dripAmountForLevel } from "./credits_drip.ts";
 import { getProgressionCatalog } from "./progression/index.ts";
-import { mergeFlavor } from "./rewards_flavor_merge.ts";
+import { mergeFlavor, resolveTitle } from "./rewards_flavor_merge.ts";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -221,80 +221,11 @@ function flavorDescription(
   }
 }
 
-// Catalog-wide default titles. Used when no per-character flavor row exists
-// (UGC characters and fresh seeds). English only for V1; per-character
-// Russian + voice intros still come from character_rewards_flavor.
-//
-// Keep packs/modes in sync with chip_catalog.dart in persona_ai. Keep the
-// full set in sync with rewards_catalog.flavor_key on the server — a missing
-// entry silently degrades UGC to the raw-key fallback.
-export const DEFAULT_TITLES: Record<string, string> = {
-  // Photo packs — keep in sync with chip_catalog.dart SCENE_PACKS
-  "pack_base": "Starter Pack",
-  "pack_night": "Night Pack",
-  "pack_weather": "Rainy Day Pack",
-  "pack_style": "Fashion Pack",
-  "pack_cozy": "Cozy Pack",
-  "pack_date": "Romance Pack",
-  "pack_vibe": "Golden Hour Pack",
-  "pack_real": "Slow Morning Pack",
-  "pack_active": "Sport Pack",
-  "pack_daily_life": "Home Pack",
-  "pack_party": "Party Pack",
-  "pack_cinematic": "Cinematic Pack",
-  // Forward-looking pack titles. No catalog rows yet — added so flavor
-  // JSON / per-character flavor / future catalog inserts can reference
-  // them without dropping to the raw-key fallback.
-  "pack_food": "Food Pack",
-  "pack_after_dark": "After Dark Pack",
-  "pack_midnight": "Midnight Pack",
-  "pack_library": "Library Pack",
-  "pack_studio": "Studio Pack",
-
-  // Voice modes — keep in sync with chip_catalog.dart MODE_METADATA. Internal
-  // identifiers stay `mode_*` (DB type, payload, flavor_key); UI label is
-  // "Voice" per V1 product call. Re-rename internals later if/when the
-  // product team commits to the term shift.
-  "mode_vampire": "Vampire Voice",
-  "mode_noir": "Noir Voice",
-  "mode_samurai": "Samurai Voice",
-  "mode_nerd": "Nerd Voice",
-  "mode_poetic": "Poetic Voice",
-  "mode_rockstar": "Rockstar Voice",
-  "mode_royalty": "Royalty Voice",
-  "mode_astrology": "Astrology Voice",
-  "mode_anime": "Anime Voice",
-  "mode_gen_z": "Gen Z Voice",
-  // Forward-looking voice titles for the 3 personality-line voices.
-  // No catalog rows yet — see rewards_default_flavor.json for full
-  // intros + sample lines.
-  "mode_therapist": "Therapist Voice",
-  "mode_charmer": "Charmer Voice",
-  "mode_mentor": "Mentor Voice",
-
-  // Milestones — surface the credit grant in the title (payload.amount).
-  "milestone_lv25": "+15 photo credits",
-  "milestone_lv50": "+30 photo credits",
-
-  // Rituals — keep in sync with _shared/rituals.ts RITUAL_DEFINITIONS.
-  // Title here is the level-up card / Pulse-feed copy; Daily Look itself
-  // continues to render with its own icon and description.
-  "ritual_daily_look": "Daily Look",
-  "ritual_weekly_playlist": "Weekly Playlist",
-  "ritual_friday_watchlist": "Friday Watchlist",
-  "ritual_city_radar": "City Radar",
-};
-
-/** Pull the title from the flavor jsonb; fall back to default by flavor_key. */
-function flavorTitle(
-  flavorKey: string,
-  flavor: Record<string, unknown>,
-): string {
-  if (typeof flavor.title === "string" && flavor.title.length > 0) {
-    return flavor.title;
-  }
-  return DEFAULT_TITLES[flavorKey] ?? flavorKey;
-}
+// DEFAULT_TITLES + flavorTitle moved to _shared/rewards_flavor_merge.ts so
+// the title-resolution logic (incl. milestone_* derivation from
+// payload.amount) lives in one place. Re-export DEFAULT_TITLES for any
+// external importers that haven't migrated yet.
+export { DEFAULT_TITLES } from "./rewards_flavor_merge.ts";
 
 /** Pull a locale-aware subtitle string from the flavor jsonb.
  *  Shape: `flavor.subtitle = { en: "...", ru: "..." }`.
@@ -447,7 +378,11 @@ export async function fetchFeed(
       category: r.category as RewardCategory,
       type,
       state: r.level === ctx.level ? "just_unlocked" : "next",
-      title: flavorTitle(flavorKey, flavor),
+      title: resolveTitle(
+        flavorKey,
+        flavor,
+        r.payload as Record<string, unknown> | undefined,
+      ),
       description: flavorDescription(type, flavor),
       tier_required: r.tier_required as SubscriptionTier,
       bonus: null,

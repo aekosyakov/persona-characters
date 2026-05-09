@@ -8,7 +8,6 @@
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
-  DEFAULT_TITLES,
   flavorExamples,
   flavorSubtitle,
   lookupUserContext,
@@ -17,7 +16,7 @@ import {
   type RewardType,
   type SubscriptionTier,
 } from "./pulse.ts";
-import { mergeFlavor } from "./rewards_flavor_merge.ts";
+import { mergeFlavor, resolveTitle } from "./rewards_flavor_merge.ts";
 import {
   type CatalogMode,
   type CatalogPack,
@@ -59,16 +58,6 @@ export interface CatalogItem {
 // inside `getProgressionCatalog` (one bundle per personality, already
 // filtered at build time by `scripts/build_progression_catalogs.ts`).
 
-function pickTitle(
-  flavorKey: string,
-  flavor: Record<string, unknown>,
-): string {
-  if (typeof flavor.title === "string" && flavor.title.length > 0) {
-    return flavor.title;
-  }
-  return DEFAULT_TITLES[flavorKey] ?? flavorKey;
-}
-
 export function buildCatalogItem(
   row: CatalogRow,
   flavor: Record<string, unknown>,
@@ -82,7 +71,7 @@ export function buildCatalogItem(
     type: row.type,
     payload: row.payload,
     flavor_key: row.flavor_key,
-    title: pickTitle(row.flavor_key, flavor),
+    title: resolveTitle(row.flavor_key, flavor, row.payload),
     subtitle: flavorSubtitle(flavor, locale),
     examples: flavorExamples(flavor, locale),
     bonus: null, // populated by foldCatalogBonus

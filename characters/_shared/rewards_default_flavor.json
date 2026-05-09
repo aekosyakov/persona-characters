@@ -117,6 +117,34 @@
     "sample_line": "your moon is doing something interesting tonight.",
     "mode_photo_addon": ""
   },
+  "mode_anime": {
+    "title": "Anime Voice",
+    "subtitle": {
+      "en": "Tone leans expressive and animated — bold reactions, vibrant color",
+      "ru": "Тон сообщений — яркий и анимешный, эмоции через край"
+    },
+    "examples": {
+      "en": ["NANI?! you said that with a straight face?"],
+      "ru": ["НАНИ?! ты это серьёзно сейчас?"]
+    },
+    "character_voice_intro": "Anime voice on. Get ready for sparkles.",
+    "sample_line": "NANI?! you said that with a straight face?",
+    "mode_photo_addon": ""
+  },
+  "mode_gen_z": {
+    "title": "Gen Z Voice",
+    "subtitle": {
+      "en": "Tone goes playful and current — slang, mirror-selfie energy",
+      "ru": "Тон сообщений — игривый и современный, со сленгом"
+    },
+    "examples": {
+      "en": ["it's giving main character energy fr fr"],
+      "ru": ["это вайб главного героя, реально"]
+    },
+    "character_voice_intro": "Gen Z voice on. it's giving.",
+    "sample_line": "it's giving main character energy fr fr",
+    "mode_photo_addon": ""
+  },
 
   "mode_therapist": {
     "title": "Therapist Voice",
