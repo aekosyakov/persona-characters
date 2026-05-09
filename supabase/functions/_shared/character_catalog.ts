@@ -17,47 +17,16 @@ import {
   type RewardType,
   type SubscriptionTier,
 } from "./pulse.ts";
+import { mergeFlavor } from "./rewards_flavor_merge.ts";
 import {
   type CatalogMode,
   type CatalogPack,
   getProgressionCatalog,
 } from "./progression/index.ts";
-import defaultFlavorBundle from "./rewards_default_flavor.json" with {
-  type: "json",
-};
-
-// Bundle-default flavor per `flavor_key`, used when a character has no
-// row (or only a partial row) in `character_rewards_flavor`. UGC
-// characters never get rows in that table — only curated characters
-// with a `characters/<id>/` directory in the persona-characters repo
-// do, via the seed script's per-character + default merge. This bundle
-// gives UGC the same default copy curated characters get post-merge.
-//
-// Source of truth: `characters/_shared/rewards_default_flavor.json`
-// (consumed by `characters/scripts/generate_seed_sql.py`). The copy
-// here is verbatim — drift would mean curated characters and UGC fall
-// out of sync. If you edit one, edit both.
-const DEFAULT_FLAVOR_BY_KEY: Record<string, Record<string, unknown>> =
-  defaultFlavorBundle as Record<string, Record<string, unknown>>;
-
-/**
- * Merge per-character flavor over bundle defaults, key-by-key. The DB
- * row wins on any field it provides; missing fields fall through to
- * defaults. Result is the merged record passed to [buildCatalogItem].
- *
- * Why per-key (not per-shape): a curated character may override only
- * `subtitle` in the DB and rely on the bundled `examples` and
- * `character_desc` — without merge, the missing fields silently break
- * the cell layout (no examples list).
- */
-export function mergeFlavor(
-  flavorKey: string,
-  perCharacter: Record<string, unknown> | undefined,
-): Record<string, unknown> {
-  const fallback = DEFAULT_FLAVOR_BY_KEY[flavorKey] ?? {};
-  if (!perCharacter || Object.keys(perCharacter).length === 0) return fallback;
-  return { ...fallback, ...perCharacter };
-}
+// Re-export so the existing test suite keeps importing mergeFlavor from
+// this module. New callers should import from `./rewards_flavor_merge.ts`
+// directly — that's the canonical location.
+export { mergeFlavor };
 
 export interface CatalogRow {
   id: string;
