@@ -39,6 +39,40 @@ if [[ -n "$CHANGED_TS" ]]; then
 fi
 
 # ---------------------------------------------------------------------------
+# 1b. Type-check changed edge function files
+#
+# `deno test` only type-checks files in the test's import graph — production
+# files not imported by any test (e.g. chat_core.ts) sail through with
+# undefined-variable bugs intact, then explode at runtime as STREAM_CRASH /
+# ReferenceError. `deno check` runs the full TypeScript type-checker on the
+# changed files and their transitive imports, so scope/undefined errors get
+# caught here instead of in prod.
+#
+# Scoped to changed files only — running `deno check` on the whole repo
+# would block every commit on pre-existing type errors in unrelated files.
+# ---------------------------------------------------------------------------
+
+if [[ -n "$CHANGED_TS" ]]; then
+  echo "🔍 Type-checking changed edge functions..."
+  CHECK_FAILED=0
+  for f in $CHANGED_TS; do
+    if ! "$DENO" check "$f" 2>/tmp/persona-pre-commit-check.log; then
+      grep -E 'TS[0-9]+ \[ERROR\]' /tmp/persona-pre-commit-check.log | head -10 || true
+      echo ""
+      echo "❌ deno check failed: $f"
+      CHECK_FAILED=$((CHECK_FAILED + 1))
+    fi
+  done
+  if [[ $CHECK_FAILED -gt 0 ]]; then
+    echo ""
+    echo "❌ $CHECK_FAILED file(s) have type errors. Fix them before committing."
+    echo "   To skip: git commit --no-verify"
+    exit 1
+  fi
+  echo "✅ All changed edge functions passed type check"
+fi
+
+# ---------------------------------------------------------------------------
 # 2. Run the Deno test suite
 #
 # Run unconditionally (not gated on staged files) because regression tests
