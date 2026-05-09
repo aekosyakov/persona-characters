@@ -15,6 +15,8 @@ import {
   parseClaudeJson,
 } from "../_shared/ugc_profile_schema.ts";
 import { createEdgeLogger } from "../_shared/edge_log.ts";
+import { persistStartersWithTranslate } from "../_shared/persist_starters.ts";
+import { type LangPair } from "../_shared/translate_starters.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -53,6 +55,11 @@ function jsonResponse(body: Record<string, unknown>, status = 200): Response {
 interface EnrichRequest {
   character_id: string;
   enrich_params: Parameters<typeof buildProfilePrompt>[0];
+  /** Creator's app locale at character creation time. Stamps the primary
+   *  language slot of the bilingual greeting/starters blob in ugc_params,
+   *  and drives which direction the post-save translate pass runs (en→ru
+   *  or ru→en). Optional; defaults to "en" when omitted. */
+  app_language?: LangPair;
 }
 
 Deno.serve(async (req: Request) => {
@@ -84,6 +91,7 @@ Deno.serve(async (req: Request) => {
     const body = (await req.json()) as EnrichRequest;
     characterId = body.character_id;
     const enrichParams = body.enrich_params;
+    const appLanguage: LangPair = body.app_language === "ru" ? "ru" : "en";
 
     if (!characterId || !enrichParams) {
       return jsonResponse({ error: "Missing character_id or enrich_params" }, 400);
@@ -146,6 +154,22 @@ Deno.serve(async (req: Request) => {
       compatibility_hint: validated.opening_line,
       tagline: validated.bio_short.split(".")[0] + ".",
     }).eq("id", characterId);
+
+    // Persist user-voice starters into ugc_params + bilingual blob, and
+    // fire a background translate to fill the missing-language slot.
+    // Wrapped in try/catch so a starters-merge blip can't fail the
+    // already-applied profile update.
+    if (validated.conversation_starters && validated.conversation_starters.length === 3) {
+      try {
+        await persistStartersWithTranslate(supabase, characterId, {
+          openingLine: validated.opening_line,
+          conversationStarters: validated.conversation_starters,
+          primaryLang: appLanguage,
+        });
+      } catch (mergeErr) {
+        await _elog("STARTERS_MERGE_FAILED", { error: String(mergeErr) });
+      }
+    }
 
     await _elog("OK", {
       characterId,

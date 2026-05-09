@@ -37,6 +37,8 @@ import {
   pickInterestRelationship,
 } from "../_shared/creation_taxonomy.ts";
 import { UGC_LIMITS } from "../_shared/config.ts";
+import { type LangPair } from "../_shared/translate_starters.ts";
+import { persistStartersWithTranslate } from "../_shared/persist_starters.ts";
 import { normalizeTier } from "../_shared/normalize_tier.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -56,6 +58,7 @@ const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 function fireBackgroundEnrich(
   characterId: string,
   enrichParams: Parameters<typeof buildProfilePrompt>[0],
+  appLanguage?: LangPair,
 ): void {
   const p = fetch(`${SUPABASE_URL}/functions/v1/enrich-character-claude`, {
     method: "POST",
@@ -66,6 +69,7 @@ function fireBackgroundEnrich(
     body: JSON.stringify({
       character_id: characterId,
       enrich_params: enrichParams,
+      app_language: appLanguage,
     }),
   }).then((res) => {
     if (!res.ok) {
@@ -146,6 +150,12 @@ async function enrichCharacterViaClaude(
   // fallback data. Edge function hard limit is 150s, headroom kept for network +
   // DB update. Creation POST still fits well under the gateway timeout.
   timeoutMs = 90000,
+  // The locale the creator's app was running in at character-creation time.
+  // Used to label the primary copy of greeting_sequence / conversation_starters
+  // (Claude follows the prompt's language) and to pick which direction the
+  // post-save translate pass should run. Optional — the call still works
+  // without it; we just default the primary slot to 'en' and skip translation.
+  appLanguage?: LangPair,
 ): Promise<import("../_shared/ugc_profile_schema.ts").UgcProfile | null> {
   const _elog = async (msg: string, data?: Record<string, unknown>) => {
     try { await supabase.from("debug_log").insert({ tag: "ENRICH", message: msg, data: data ?? null }); } catch { /* ignore */ }
@@ -205,20 +215,11 @@ async function enrichCharacterViaClaude(
     // DB blip can't fail the rest of the enrich path.
     if (validated.conversation_starters && validated.conversation_starters.length === 3) {
       try {
-        const { data: row } = await supabase
-          .from("characters")
-          .select("ugc_params")
-          .eq("id", characterId)
-          .maybeSingle();
-        const ugcParams = (row?.ugc_params ?? {}) as Record<string, unknown>;
-        ugcParams.conversation_starters = validated.conversation_starters;
-        ugcParams.greeting_sequence = [
-          validated.opening_line,
-          ...validated.conversation_starters.slice(0, 2),
-        ];
-        await supabase.from("characters")
-          .update({ ugc_params: ugcParams })
-          .eq("id", characterId);
+        await persistStartersWithTranslate(supabase, characterId, {
+          openingLine: validated.opening_line,
+          conversationStarters: validated.conversation_starters,
+          primaryLang: appLanguage ?? "en",
+        });
       } catch (mergeErr) {
         await _elog("STARTERS_MERGE_FAILED", { error: String(mergeErr) });
       }
@@ -594,6 +595,10 @@ interface V3CreateRequest {
    * interest data and avatar gen is triggered. Used for two-phase flow where
    * client calls finalize later to fill in interests + run Claude. */
   _prepare?: boolean;
+  /** Creator's active app locale. Stored as `ugc_params.primary_language` and
+   *  drives the bilingual translate pass for greeting_sequence/conversation_starters
+   *  (see persistStartersWithTranslate). Optional; defaults to "en". */
+  app_language?: LangPair;
 }
 
 /** Check if request uses v3 format (has `preset` field) */
@@ -758,7 +763,19 @@ Deno.serve(async (req: Request) => {
         visualVibe: raw.visual_vibe as string | undefined,
         ageVibe: raw.age_vibe as string | undefined,
       };
-      const enriched = await enrichCharacterViaClaude(supabase, raw.character_id as string, enrichParams);
+      const enrichLang: LangPair | undefined =
+        (raw.app_language as string) === "ru"
+          ? "ru"
+          : (raw.app_language as string) === "en"
+            ? "en"
+            : undefined;
+      const enriched = await enrichCharacterViaClaude(
+        supabase,
+        raw.character_id as string,
+        enrichParams,
+        90000,
+        enrichLang,
+      );
       return jsonResponse({ enriched: !!enriched });
     }
 
@@ -832,6 +849,12 @@ async function handleV3Create(
     hair_color: (raw.hair_color ?? raw.hairColor) as string ?? null,
     hair_length: (raw.hair_length ?? raw.hairLength) as string ?? null,
     _prepare: raw._prepare === true,
+    app_language:
+      (raw.app_language as string) === "ru"
+        ? "ru"
+        : (raw.app_language as string) === "en"
+          ? "en"
+          : undefined,
   };
 
   // Apply default modifiers if none provided
@@ -1273,7 +1296,7 @@ async function handleV3Create(
   // (see fireBackgroundEnrich docstring). Skipped in _prepare mode — interests
   // aren't picked yet so we wait until finalize to fire enrich.
   if (!body._prepare) {
-    fireBackgroundEnrich(characterId, enrichParams);
+    fireBackgroundEnrich(characterId, enrichParams, body.app_language);
     fireBackgroundRewardsFlavor(characterId);
   }
 
@@ -1587,7 +1610,15 @@ async function _doFinalize(
     visualVibe,
     ageVibe: (storedParams.age_vibe as string) ?? "mid20s",
   };
-  fireBackgroundEnrich(characterId, enrichParams);
+  // Finalize is called from the iOS wizard whose locale we want to honor —
+  // accept app_language straight off the raw body, same shape as V3 create.
+  const finalizeAppLanguage: LangPair | undefined =
+    (raw.app_language as string) === "ru"
+      ? "ru"
+      : (raw.app_language as string) === "en"
+        ? "en"
+        : undefined;
+  fireBackgroundEnrich(characterId, enrichParams, finalizeAppLanguage);
   fireBackgroundRewardsFlavor(characterId);
 
   await _log("done", { characterId, samples: personalitySamples.length });

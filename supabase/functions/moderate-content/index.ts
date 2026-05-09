@@ -232,6 +232,12 @@ Allow if: fictional, original, even if unusual name or edgy personality.`;
       const characterId = (body.character_id ?? body.characterId) as string;
       const variantIndex = (body.variant_index ?? body.variantIndex ?? body.selectedIndex ?? body.selected_index) as number;
       let jobId = (body.job_id ?? body.jobId) as string | undefined;
+      // Creator's active app locale at avatar-pick time. Drives both the
+      // returned greeting (we prefer the matching slot in
+      // ugc_params.greeting_sequence_by_lang) and the language stamped on
+      // the post-avatar Claude enrich pass.
+      const rawLang = (body.app_language ?? body.appLanguage) as string | undefined;
+      const appLanguage: "en" | "ru" = rawLang === "ru" ? "ru" : "en";
 
       if (!characterId || variantIndex === undefined || variantIndex === null) {
         return errorResponse(400, { error: "character_id and variant_index are required", received_keys: Object.keys(body) });
@@ -312,7 +318,19 @@ Allow if: fictional, original, even if unusual name or edgy personality.`;
         .eq("id", characterId)
         .maybeSingle();
 
-      const greetingSequence = (charData?.ugc_params as Record<string, unknown>)?.greeting_sequence as string[] | null;
+      // Prefer the locale-matched copy from greeting_sequence_by_lang. Falls
+      // back to the legacy single-language field for characters created before
+      // the bilingual blob was added (Phase B3 backfill repopulates _by_lang
+      // for those characters; until that lands the legacy copy is what we
+      // ship).
+      const ugcParamsRaw = (charData?.ugc_params as Record<string, unknown>) ?? {};
+      const byLang = ugcParamsRaw.greeting_sequence_by_lang as
+        | Record<string, unknown>
+        | undefined;
+      const localised = byLang?.[appLanguage];
+      const greetingSequence = Array.isArray(localised) && localised.length > 0
+        ? (localised as string[])
+        : (ugcParamsRaw.greeting_sequence as string[] | null);
 
       // Fire-and-forget: enrich profile with Claude (runs in background)
       const { data: ugcRow } = await supabase
@@ -348,6 +366,7 @@ Allow if: fictional, original, even if unusual name or edgy personality.`;
               outfit: p.outfit ?? "Casual",
               uniqueDetail: "",
             },
+            app_language: appLanguage,
           }),
         }).catch((err) => console.error("enrich-character-claude trigger failed:", err));
         // @ts-ignore: keep worker alive long enough for the fetch to leave
