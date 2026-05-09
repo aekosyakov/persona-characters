@@ -5,6 +5,7 @@ import { assertEquals } from "jsr:@std/assert@1";
 import {
   buildCatalogItem,
   foldCatalogBonus,
+  mergeFlavor,
   type CatalogItem,
   type CatalogRow,
 } from "./character_catalog.ts";
@@ -148,4 +149,55 @@ Deno.test("foldCatalogBonus: items at different levels both emitted independentl
   const b = _item({ id: "y", level: 10, type: "milestone_credits" });
   const out = foldCatalogBonus([a, b]);
   assertEquals(out.length, 2);
+});
+
+// ---------------------------------------------------------------------------
+// mergeFlavor — bundle default fallback for UGC characters
+// ---------------------------------------------------------------------------
+
+Deno.test("mergeFlavor: undefined per-character returns bundle default for known key", () => {
+  // pack_date is in rewards_default_flavor.json with subtitle + examples.
+  const merged = mergeFlavor("pack_date", undefined);
+  assertEquals(typeof merged.subtitle, "object");
+  // sanity-check one bundled field — the en subtitle copy is fixed in
+  // characters/_shared/rewards_default_flavor.json.
+  const sub = merged.subtitle as Record<string, string>;
+  assertEquals(typeof sub.en, "string");
+});
+
+Deno.test("mergeFlavor: empty per-character returns bundle default", () => {
+  const merged = mergeFlavor("pack_date", {});
+  // Same shape as the undefined case — empty {} is treated as "no override".
+  assertEquals(typeof merged.subtitle, "object");
+});
+
+Deno.test("mergeFlavor: per-character title overrides default, other fields fall through", () => {
+  const merged = mergeFlavor("pack_date", { title: "Lena's Romance" });
+  assertEquals(merged.title, "Lena's Romance");
+  // examples should still come from the bundle default — the override
+  // didn't supply them.
+  const examples = merged.examples as Record<string, unknown> | undefined;
+  assertEquals(typeof examples, "object");
+});
+
+Deno.test("mergeFlavor: per-character full record wins over default field-by-field", () => {
+  const merged = mergeFlavor("pack_date", {
+    subtitle: { en: "OVERRIDE EN", ru: "OVERRIDE RU" },
+    examples: { en: ["one"], ru: ["один"] },
+  });
+  const sub = merged.subtitle as Record<string, string>;
+  assertEquals(sub.en, "OVERRIDE EN");
+  const examples = merged.examples as Record<string, unknown[]>;
+  assertEquals(examples.en, ["one"]);
+});
+
+Deno.test("mergeFlavor: unknown flavor_key returns empty object when no override", () => {
+  const merged = mergeFlavor("pack_does_not_exist", undefined);
+  assertEquals(Object.keys(merged).length, 0);
+});
+
+Deno.test("mergeFlavor: unknown flavor_key with override returns the override unchanged", () => {
+  const override = { title: "Custom" };
+  const merged = mergeFlavor("pack_does_not_exist", override);
+  assertEquals(merged.title, "Custom");
 });
