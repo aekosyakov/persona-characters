@@ -265,8 +265,19 @@ export function buildUserTimeContext(timezone: string | null | undefined): strin
   try {
     const { hour, weekday } = getLocalParts(timezone);
     const dayName = DAY_NAMES[weekday];
-    const minuteFmt = new Intl.DateTimeFormat("en-US", { timeZone: timezone, minute: "2-digit" });
-    const minute = minuteFmt.format(new Date());
+    // `Intl.DateTimeFormat` quirk: a lone `minute: "2-digit"` without
+    // `hour` falls back to numeric width — so 00:01 came out as "12:1 AM"
+    // and Claude read it as "12:10". Pad locally instead. (See user memory
+    // entry "feedback-intl-date-format-padding.md" for the original burn.)
+    const minuteFmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    // formatToParts so we don't have to re-parse the assembled string.
+    const minutePart = minuteFmt.formatToParts(new Date()).find((p) => p.type === "minute")?.value ?? "00";
+    const minute = minutePart.padStart(2, "0");
     const h12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
     const ampm = hour < 12 ? "AM" : "PM";
     const period = describeUserHour(hour);

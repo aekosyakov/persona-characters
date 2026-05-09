@@ -63,3 +63,29 @@ Deno.test("buildUserTimeContext: closes the bracket — never leaks an unclosed 
   const out = buildUserTimeContext("Europe/Amsterdam");
   assertEquals(out.endsWith("]"), true);
 });
+
+Deno.test("buildUserTimeContext: minute is always two-digit padded", () => {
+  // Pinned bug (2026-05-09): a lone `Intl.DateTimeFormat({minute:"2-digit"})`
+  // without a `hour` field falls back to numeric width. So 00:01 came out as
+  // "12:1 AM" and Claude read the prompt as "12:10". The fix pads with
+  // formatToParts + padStart(2). This test rejects single-digit minutes in
+  // the rendered string for a tz that exists.
+  // We can't pin a specific minute (CI runs at arbitrary instants), but
+  // every output must match HH:MM where MM is 2 digits.
+  for (const tz of [
+    "Europe/Amsterdam",
+    "America/New_York",
+    "Asia/Tokyo",
+    "UTC",
+  ]) {
+    const out = buildUserTimeContext(tz);
+    // Match the "H:MM AM" / "HH:MM PM" portion.
+    const match = out.match(/(\d{1,2}):(\d+)\s+(?:AM|PM)/);
+    assertNotEquals(match, null, `expected HH:MM in ${tz} output: ${out}`);
+    assertEquals(
+      match![2].length,
+      2,
+      `minute must be 2-digit padded — got "${match![2]}" in ${tz}: ${out}`,
+    );
+  }
+});
