@@ -366,6 +366,8 @@ interface PreparedChat {
   imageQuotaRemaining: number;
   imageQuotaLimit: number;
   visualIdentity: Record<string, string> | null;
+  /** Character's personality_type, for level-up reward filtering. */
+  personalityType: string | null;
   connectedIntegrations: Set<string>;
   userCity: string | null;
   cityAsked: boolean;
@@ -1158,6 +1160,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     imageQuotaRemaining,
     imageQuotaLimit: imageLimit,
     visualIdentity: (character.visual_identity as Record<string, string>) ?? null,
+    personalityType: (character.personality_type as string | null) ?? null,
     connectedIntegrations,
     userCity,
     cityAsked,
@@ -1557,7 +1560,7 @@ async function postProcess(
     milestones,
     // Drives personality_tags filter inside getCatalogTransitions so the
     // user only fires rewards their personality_type qualifies for.
-    personalityType: (character.personality_type as string | null) ?? null,
+    personalityType: prepared.personalityType,
   }, _dbLog);
 
   const {
