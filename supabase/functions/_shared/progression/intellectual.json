@@ -65,7 +65,7 @@
       },
       "flavor_key": "milestone_lv10",
       "accent_color": "#FED7AA",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv10.jpg?v=20260509"
+      "preview_image_url": null
     },
     {
       "id": "pack_studio",
@@ -143,7 +143,7 @@
       },
       "flavor_key": "milestone_lv20",
       "accent_color": "#FBBF24",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv20.jpg?v=20260509"
+      "preview_image_url": null
     },
     {
       "id": "ritual_city_radar",
@@ -182,7 +182,7 @@
       },
       "flavor_key": "milestone_lv30",
       "accent_color": "#F59E0B",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv30.jpg?v=20260509"
+      "preview_image_url": null
     },
     {
       "id": "pack_active",
@@ -234,7 +234,7 @@
       },
       "flavor_key": "milestone_lv40",
       "accent_color": "#D97706",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv40.jpg?v=20260509"
+      "preview_image_url": null
     },
     {
       "id": "mode_mentor",
@@ -286,7 +286,7 @@
       },
       "flavor_key": "milestone_lv50",
       "accent_color": "#FCD34D",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv50.jpg?v=20260509"
+      "preview_image_url": null
     }
   ],
   "packs": [

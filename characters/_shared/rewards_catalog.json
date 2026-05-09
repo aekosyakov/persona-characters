@@ -521,5 +521,22 @@
     "flavor_key": "milestone_lv50",
     "display_order": 0,
     "personality_tags": null
+  },
+  {
+    "id": "mode_anime",
+    "level": 29,
+    "tier_required": "free",
+    "category": "voice",
+    "type": "mode_unlock",
+    "payload": {
+      "mode_id": "anime"
+    },
+    "flavor_key": "mode_anime",
+    "display_order": 0,
+    "personality_tags": [
+      "supportive",
+      "provocative"
+    ],
+    "accent_color": "#F472B6"
   }
 ]
