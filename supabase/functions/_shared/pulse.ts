@@ -16,6 +16,33 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { PULSE } from "./config.ts";
 import { dripAmountForLevel } from "./credits_drip.ts";
 import { getProgressionCatalog } from "./progression/index.ts";
+import defaultFlavorBundle from "./rewards_default_flavor.json" with {
+  type: "json",
+};
+
+// Bundle-default flavor per `flavor_key`. Same source-of-truth as
+// character_catalog.ts — UGC characters never get DB rows in
+// character_rewards_flavor for subtitle/examples, so without this
+// fallback the Pulse cells render with empty bodies.
+//
+// Source of truth: `characters/_shared/rewards_default_flavor.json`.
+// Drift between this file and the one in character_catalog.ts is
+// caught by `_shared/rewards_default_flavor.json` being a single
+// physical file referenced from both modules.
+const _DEFAULT_FLAVOR_BY_KEY: Record<string, Record<string, unknown>> =
+  defaultFlavorBundle as Record<string, Record<string, unknown>>;
+
+/** Same shape as character_catalog.mergeFlavor — DB row overrides bundle
+ *  default key-by-key. Kept inline rather than imported to avoid coupling
+ *  pulse.ts to character_catalog.ts (they ship as separate edge funcs). */
+function mergeFlavor(
+  flavorKey: string,
+  perCharacter: Record<string, unknown> | undefined,
+): Record<string, unknown> {
+  const fallback = _DEFAULT_FLAVOR_BY_KEY[flavorKey] ?? {};
+  if (!perCharacter || Object.keys(perCharacter).length === 0) return fallback;
+  return { ...fallback, ...perCharacter };
+}
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -437,8 +464,8 @@ export async function fetchFeed(
   // Step 3: assemble catalog FeedItems. Track levels that have at least
   // one catalog reward — those levels are NOT empty, so no drip there.
   const rawCatalogItems: FeedItem[] = eligible.map((r) => {
-    const flavor = flavorByKey.get(r.flavor_key as string) ?? {};
     const flavorKey = r.flavor_key as string;
+    const flavor = mergeFlavor(flavorKey, flavorByKey.get(flavorKey));
     const type = r.type as RewardType;
     return {
       reward_id: r.id as string,
