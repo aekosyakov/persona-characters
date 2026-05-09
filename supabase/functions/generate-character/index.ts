@@ -84,6 +84,42 @@ function fireBackgroundEnrich(
   }
 }
 
+/**
+ * Fire generate-rewards-flavor as a background side-effect — same
+ * fire-and-forget pattern as fireBackgroundEnrich. The flavor function
+ * generates per-character override fields (character_desc, scene_hint
+ * for packs; voice_intro, sample_line, mode_photo_addon for modes) and
+ * upserts them into character_rewards_flavor. Until it persists, the
+ * catalog response uses the bundle defaults via mergeFlavor — UGC never
+ * shows raw blank cells.
+ *
+ * Failures are logged and swallowed; the user's character creation
+ * succeeds regardless of flavor generation.
+ */
+function fireBackgroundRewardsFlavor(characterId: string): void {
+  const p = fetch(`${SUPABASE_URL}/functions/v1/generate-rewards-flavor`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+    },
+    body: JSON.stringify({ character_id: characterId }),
+  }).then((res) => {
+    if (!res.ok) {
+      console.error(
+        `generate-rewards-flavor returned ${res.status} for ${characterId}`,
+      );
+    }
+  }).catch((err) => {
+    console.error("Failed to fire generate-rewards-flavor:", err);
+  });
+  // @ts-ignore: EdgeRuntime is provided by Supabase Edge Runtime
+  if (typeof EdgeRuntime !== "undefined") {
+    // @ts-ignore: EdgeRuntime global injected by Deno Edge Runtime, not in standard TS types
+    EdgeRuntime.waitUntil(p);
+  }
+}
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -1238,6 +1274,7 @@ async function handleV3Create(
   // aren't picked yet so we wait until finalize to fire enrich.
   if (!body._prepare) {
     fireBackgroundEnrich(characterId, enrichParams);
+    fireBackgroundRewardsFlavor(characterId);
   }
 
   // --- Return — fast response with fallback values; Claude refines via DB UPDATE later ---
@@ -1551,6 +1588,7 @@ async function _doFinalize(
     ageVibe: (storedParams.age_vibe as string) ?? "mid20s",
   };
   fireBackgroundEnrich(characterId, enrichParams);
+  fireBackgroundRewardsFlavor(characterId);
 
   await _log("done", { characterId, samples: personalitySamples.length });
 

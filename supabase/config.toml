@@ -430,6 +430,9 @@ verify_jwt = false
 [functions.character-catalog]
 verify_jwt = false
 
+[functions.generate-rewards-flavor]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
