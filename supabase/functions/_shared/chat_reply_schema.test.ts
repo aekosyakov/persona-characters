@@ -329,3 +329,107 @@ Deno.test("CHAT_REPLY_SCHEMA: photo type enum includes 'none' sentinel", () => {
     throw new Error("photo.type enum must contain 'none' as the no-photo sentinel");
   }
 });
+
+// ─── Type-distribution cap (added 2026-05-09) ────────────────────────────
+// Prod 2026-05-09: chat-stream returned two `tv` chips in the same batch
+// ("а про Fleabag?" + "какие ещё фильмы..."). The schema asks the model
+// for variety in prose but does not enforce it. The validator now drops
+// duplicates of any special type and caps the total special count at 2.
+// "text" chips are not counted and never dropped by this rule.
+
+Deno.test("validateChatReply: drops 2nd chip of same special type — keeps the first", () => {
+  const r = validateChatReply({
+    message: "x",
+    photo: { type: "none", caption: "" },
+    suggestions: [
+      { text: "send a photo", type: "photo" },
+      { text: "another photo", type: "photo" },
+      { text: "and one more", type: "text" },
+    ],
+  });
+  assertEquals(r.suggestions.length, 2);
+  assertEquals(r.suggestions[0].text, "send a photo");
+  assertEquals(r.suggestions[0].type, "photo");
+  assertEquals(r.suggestions[1].text, "and one more");
+  assertEquals(r.suggestions[1].type, "text");
+});
+
+Deno.test("validateChatReply: caps special chips at 2 total — drops the third", () => {
+  const r = validateChatReply({
+    message: "x",
+    photo: { type: "none", caption: "" },
+    suggestions: [
+      { text: "send a pic", type: "photo" },
+      { text: "drop a track", type: "music" },
+      { text: "show a stream", type: "twitch" }, // 3rd special — DROPPED
+      { text: "tell me more", type: "text" },
+    ],
+  });
+  assertEquals(r.suggestions.length, 3);
+  assertEquals(r.suggestions[0].type, "photo");
+  assertEquals(r.suggestions[1].type, "music");
+  assertEquals(r.suggestions[2].type, "text");
+});
+
+Deno.test("validateChatReply: text chips never counted toward special cap", () => {
+  // 8 "text" chips + 1 photo + 1 music — all 8 text + 2 specials kept,
+  // capped to 8 by the per-batch limit. Special cap doesn't kick in
+  // since text is excluded from the count.
+  const items = [
+    ...Array.from({ length: 8 }, (_, i) => ({ text: `reply ${i}`, type: "text" })),
+    { text: "send a pic", type: "photo" },
+    { text: "drop a track", type: "music" },
+  ];
+  const r = validateChatReply({
+    message: "x",
+    photo: { type: "none", caption: "" },
+    suggestions: items,
+  });
+  // Per-batch sanitiser cap is 8; specials at the tail get cut by that cap,
+  // not by the special-cap. Test pins that text isn't preferentially dropped
+  // to make room for specials — order of input wins.
+  assertEquals(r.suggestions.length, 8);
+  for (const s of r.suggestions) {
+    assertEquals(s.type, "text");
+  }
+});
+
+Deno.test("validateChatReply: 2 different special types — both kept", () => {
+  // Negative space test: {photo, music} is a valid distribution; rule
+  // doesn't punish diversity, only repeats and overflow.
+  const r = validateChatReply({
+    message: "x",
+    photo: { type: "none", caption: "" },
+    suggestions: [
+      { text: "send a pic", type: "photo" },
+      { text: "drop a track", type: "music" },
+    ],
+  });
+  assertEquals(r.suggestions.length, 2);
+  assertEquals(r.suggestions[0].type, "photo");
+  assertEquals(r.suggestions[1].type, "music");
+});
+
+Deno.test("validateChatReply: 3rd chip of same type AND a 3rd special together — both dropped", () => {
+  // Combined rule. {photo, photo, music, music, tv, text}:
+  //   - photo[0] kept (1st special, 1st of type)
+  //   - photo[1] dropped (duplicate type)
+  //   - music[0] kept (2nd special, 1st of type)
+  //   - music[1] dropped (duplicate type)
+  //   - tv dropped (special cap reached)
+  //   - text kept
+  const r = validateChatReply({
+    message: "x",
+    photo: { type: "none", caption: "" },
+    suggestions: [
+      { text: "pic 1", type: "photo" },
+      { text: "pic 2", type: "photo" },
+      { text: "track 1", type: "music" },
+      { text: "track 2", type: "music" },
+      { text: "tv 1", type: "tv" },
+      { text: "okay", type: "text" },
+    ],
+  });
+  assertEquals(r.suggestions.length, 3);
+  assertEquals(r.suggestions.map((s) => s.type), ["photo", "music", "text"]);
+});

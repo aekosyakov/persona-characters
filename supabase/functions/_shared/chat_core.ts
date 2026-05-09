@@ -217,6 +217,25 @@ export interface ChatCoreRequest {
   chipType?: string;
   /** Pickup mode — messages already saved by client, skip insert & batch wait, just combine and respond */
   pickup?: boolean;
+  /**
+   * Active app locale on the client side, normalised to "en" / "ru".
+   *
+   * When set, this overrides `detectMessageLanguage(content)` for every
+   * downstream language decision in this turn:
+   *   - which `suggestion_examples/{lang}.json` feeds chip generation,
+   *   - which personality/style example pool is sampled (chat_core L587 + L635),
+   *   - which `userLanguage` instruction is baked into the system prompt
+   *     (chat_core L940 → system_prompt_builder).
+   *
+   * Without it, language drifts to whatever the user / model last typed —
+   * so a user on an English app keeps getting Russian chips and Russian
+   * replies once any Russian text has entered the history. Letting the
+   * client be authoritative ends that drift.
+   *
+   * Optional: messenger-webhook and any non-app caller may omit it; in
+   * that case we fall back to the message-content heuristic.
+   */
+  appLanguage?: "en" | "ru";
 }
 
 export interface ChatCoreResponse {
@@ -250,6 +269,18 @@ export interface ChatCoreResponse {
   imageQuotaRemaining: number;
   /** Daily image limit for this tier */
   imageQuotaLimit: number;
+  /**
+   * Set when this turn produced a level-up that fired one or more
+   * `grant_photo_credits` RPCs (drip / milestone). `null` otherwise.
+   * `newBalance` is authoritative — `imageQuotaRemaining` is overridden
+   * with it when this is set, so the client's quota counter and any
+   * "+N photo credits" toast stay in sync without a follow-up roundtrip.
+   */
+  photoCreditsGranted: {
+    delta: number;
+    reason: "level_drip" | "milestone";
+    newBalance: number;
+  } | null;
   /** Integration discovery suggestions (branded bubbles for unconnected services) */
   discoverySuggestions: DiscoverySuggestion[];
   /** Inline CTA card for integration connection (after discovery bubble tap) */
@@ -384,6 +415,15 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   const cityAsked = (profile?.city_asked as boolean) ?? false;
   const userGender = (profile?.user_gender as string | null) ?? null;
   const dailyLimit = MESSAGE_LIMITS[tier] ?? 30;
+
+  // Resolve the language for this turn ONCE.
+  //   1. App-supplied locale wins — the client knows what language the
+  //      UI is rendered in, so chips and the model's reply must match.
+  //   2. Otherwise fall back to the content heuristic (Cyrillic-regex).
+  // This single value drives: chip-language pool, personality/style
+  // example pool, and the system-prompt `userLanguage` instruction.
+  const effectiveUserLanguage: "en" | "ru" =
+    req.appLanguage ?? detectMessageLanguage(req.content);
 
   // Load user's preferred music service
   const { data: musicIntegration } = await supabase
@@ -570,9 +610,11 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
         .eq("slug", pType)
         .maybeSingle();
       if (pStyle?.examples) {
-        // language/gender detection + Fisher-Yates sample pinned in
-        // style_examples.test.ts.
-        const lang = detectMessageLanguage(req.content);
+        // Personality example pool — pinned by style_examples.test.ts.
+        // Use the resolved app-locale-aware language so the user sees the
+        // pool that matches the UI / current message, not whatever leaked
+        // through earlier history.
+        const lang = effectiveUserLanguage;
         const gender = genderSuffixFor(character.gender as string | null);
         const pool = pickExamplesPool(
           pStyle.examples as Record<string, string[]>,
@@ -618,9 +660,10 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
 
       try { await supabase.from("debug_log").insert({ tag: "STYLE_LOAD", message: `tone=${toneStyle?.name ?? '-'} roleplay=${roleplayStyle?.name ?? '-'}` }); } catch { /* ignore */ }
 
-      // Detect language + gender once for both style lookups — pinned by
-      // style_examples.test.ts.
-      const lang = detectMessageLanguage(req.content);
+      // Use the app-locale-aware language so tone/lens example pools
+      // match the UI — same rationale as the personality block above.
+      // Pinned by style_examples.test.ts.
+      const lang = effectiveUserLanguage;
       const genderSuffix = genderSuffixFor(character.gender as string | null);
       // charGender is the lowercase gender string passed downstream into
       // styleRestyleData.characterGender (used by restyle prompt for
@@ -921,11 +964,13 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     outfitHint,
     trigger: req.trigger ?? null,
     triggerContext: req.triggerContext ?? null,
-    // Detected from the user's current message — picks which
-    // suggestion_examples/{lang}.json gets injected into the
-    // structured-output instruction. detectMessageLanguage falls back to
-    // "en" on empty/null input.
-    userLanguage: detectMessageLanguage(req.content),
+    // Drives which suggestion_examples/{lang}.json feeds chip generation
+    // AND the "respond in {lang}" instruction baked into the system
+    // prompt. Sourced from the app locale when the client provides one
+    // (chat_core.ts ~L424); otherwise falls back to the message-content
+    // heuristic. App-locale wins so the UI and the model agree even
+    // when the conversation history has language drift.
+    userLanguage: effectiveUserLanguage,
     // chipType "photo" → one-line system prompt hint that nudges the model
     // to fill photo.subject from the user's text. Other chip types are not
     // wired to system prompt yet (music/youtube/etc still flow through
@@ -1510,6 +1555,9 @@ async function postProcess(
     trigger,
     relationship,
     milestones,
+    // Drives personality_tags filter inside getCatalogTransitions so the
+    // user only fires rewards their personality_type qualifies for.
+    personalityType: (character.personality_type as string | null) ?? null,
   }, _dbLog);
 
   const {
@@ -1524,7 +1572,23 @@ async function postProcess(
     memoryCap,
     memoryNudge,
     unlockedFeatures,
+    photoCreditsGranted,
   } = xpResult;
+
+  // The xp_engine awaits the photo-credit grants (level drip / milestone)
+  // and reports how much was added. Bolt that delta onto the in-flight
+  // `imageQuotaRemaining` so this same response carries the post-grant
+  // counter — otherwise the client shows stale quota until the next message.
+  //
+  // We add `delta` instead of taking the RPC's returned `newBalance` because
+  // the in-turn photo spend (-1) is itself fire-and-forget (photo_gen_job.ts);
+  // the ledger may not have it yet when the grant RPC reads SUM. The local
+  // `imageQuotaRemaining` already reflects the optimistic spend (see
+  // photo_pipeline.ts:535), so addition lands at the eventual true value.
+  let effectiveImageQuotaRemaining = imageQuotaRemaining;
+  if (photoCreditsGranted) {
+    effectiveImageQuotaRemaining = imageQuotaRemaining + photoCreditsGranted.delta;
+  }
 
   await _dbLog("postProcess", "DONE", { char: characterId, imgGen: imageGenerating, level: newLevel, xp: newXp });
 
@@ -1571,8 +1635,9 @@ async function postProcess(
     imageGenerating,
     pendingMessageId,
     pendingGenerationId,
-    imageQuotaRemaining,
+    imageQuotaRemaining: effectiveImageQuotaRemaining,
     imageQuotaLimit: prepared.imageQuotaLimit,
+    photoCreditsGranted,
     discoverySuggestions,
     ctaCard,
     cityExtracted,

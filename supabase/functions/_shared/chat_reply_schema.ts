@@ -264,9 +264,9 @@ export function validateChatReply(raw: unknown): ChatReplyStructured {
   //   pure-emoji: dropped — no text content, doesn't move conversation
   //     ("🔥🔥" / "😊" — 2026-04-28 user feedback "подсказки херовые")
   const sugIn = Array.isArray(r.suggestions) ? r.suggestions : [];
-  const suggestions: ChatReplyStructured["suggestions"] = [];
+  const sanitised: ChatReplyStructured["suggestions"] = [];
   for (const item of sugIn) {
-    if (suggestions.length >= 8) break;
+    if (sanitised.length >= 8) break;
     const it = item as { text?: unknown; type?: unknown };
     const text = typeof it.text === "string" ? it.text.trim() : "";
     if (text.length < 2 || text.length > 30) continue;
@@ -278,7 +278,35 @@ export function validateChatReply(raw: unknown): ChatReplyStructured {
       (SUGGESTION_TYPE_VALUES as readonly string[]).includes(it.type)
         ? (it.type as SuggestionTypeValue)
         : "text";
-    suggestions.push({ text, type });
+    sanitised.push({ text, type });
+  }
+
+  // Type-distribution cap (added 2026-05-09 after prod screenshot showed
+  // two `tv` chips back-to-back — "а про Fleabag?" + "какие ещё фильмы…").
+  // Rules:
+  //   * at most 1 special chip of each type (photo / music / youtube /
+  //     twitch / events / tv) per batch
+  //   * at most 2 special chips total per batch
+  //   * "text" chips are not counted and never dropped here
+  // Excess specials are DROPPED entirely (not coerced to "text") per
+  // product call: a chip that "wanted" to be a photo request but ended
+  // up as text is misleading; cleaner to surface fewer.
+  // Order is preserved — first occurrence of each type wins, the model
+  // tends to put the most relevant special chip first.
+  const suggestions: ChatReplyStructured["suggestions"] = [];
+  const seenSpecialTypes = new Set<SuggestionTypeValue>();
+  let specialCount = 0;
+  const SPECIAL_LIMIT = 2;
+  for (const chip of sanitised) {
+    if (chip.type === "text") {
+      suggestions.push(chip);
+      continue;
+    }
+    if (specialCount >= SPECIAL_LIMIT) continue;
+    if (seenSpecialTypes.has(chip.type)) continue;
+    seenSpecialTypes.add(chip.type);
+    specialCount += 1;
+    suggestions.push(chip);
   }
 
   return {

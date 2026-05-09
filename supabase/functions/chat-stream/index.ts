@@ -37,6 +37,11 @@ interface ChatRequest {
    *  nudges the model to fill photo.subject from the chip text). */
   chip_type?: string;
   pickup?: boolean;
+  /** Active app locale at send time. Authoritative override for the
+   *  language used in chips, system-prompt instruction, and personality/
+   *  style example pools — see ChatCoreRequest.appLanguage. Optional;
+   *  the server falls back to a Cyrillic-regex on the message text. */
+  app_language?: "en" | "ru";
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -86,6 +91,7 @@ Deno.serve(async (req: Request) => {
       photo_request: photoRequest,
       chip_type: chipType,
       pickup,
+      app_language: appLanguage,
     } = (await req.json()) as ChatRequest;
 
     if ((!content || content.trim().length === 0) && !imageUrl && !trigger && !pickup) {
@@ -132,6 +138,7 @@ Deno.serve(async (req: Request) => {
       photoRequest: photoRequest,
       chipType: chipType,
       pickup: pickup ?? false,
+      appLanguage: appLanguage,
     });
 
     // --- 4. Build SSE response stream ---
@@ -226,6 +233,18 @@ Deno.serve(async (req: Request) => {
               pending_generation_id: result.pendingGenerationId ?? undefined,
               image_quota_remaining: result.imageQuotaRemaining,
               image_quota_limit: result.imageQuotaLimit,
+              // Photo credits granted as part of a level-up that fired this
+              // turn (drip / milestone). Authoritative new_balance from the
+              // grant RPC — already reflected in `image_quota_remaining`.
+              // Surfaced separately so the client can show a "+N photo
+              // credits" toast tied to the level-up celebration.
+              photo_credits_granted: result.photoCreditsGranted
+                ? {
+                  delta: result.photoCreditsGranted.delta,
+                  reason: result.photoCreditsGranted.reason,
+                  new_balance: result.photoCreditsGranted.newBalance,
+                }
+                : undefined,
               // Integration discovery suggestions (branded bubbles for unconnected services)
               discovery_suggestions: result.discoverySuggestions.length > 0 ? result.discoverySuggestions : undefined,
               // Inline CTA card for integration connection (after discovery bubble tap)
