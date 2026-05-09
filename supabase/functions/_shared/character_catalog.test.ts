@@ -4,11 +4,17 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import {
   buildCatalogItem,
-  filterByPersonality,
   foldCatalogBonus,
   type CatalogItem,
   type CatalogRow,
 } from "./character_catalog.ts";
+
+// Note: `filterByPersonality` was removed when the catalog moved from
+// `rewards_catalog` DB table to JSON bundles per personality
+// (`_shared/progression/{personality}.json`). The bundle is already
+// personality-filtered at build time, so the runtime filter became dead
+// code. Tests below cover the helpers that survived: buildCatalogItem
+// (flavor → display row) and foldCatalogBonus (milestone collapse).
 
 const baseRow: CatalogRow = {
   id: "mode_vampire",
@@ -21,31 +27,6 @@ const baseRow: CatalogRow = {
   display_order: 0,
   personality_tags: null,
 };
-
-Deno.test("filterByPersonality: null personality returns all rows", () => {
-  const rows = [baseRow, { ...baseRow, id: "x", personality_tags: ["intellectual"] }];
-  const out = filterByPersonality(rows, null);
-  assertEquals(out.length, 2);
-});
-
-Deno.test("filterByPersonality: matching tag included", () => {
-  const row = { ...baseRow, personality_tags: ["supportive"] };
-  const out = filterByPersonality([row], "supportive");
-  assertEquals(out.length, 1);
-});
-
-Deno.test("filterByPersonality: non-matching tag excluded", () => {
-  const row = { ...baseRow, personality_tags: ["intellectual"] };
-  const out = filterByPersonality([row], "supportive");
-  assertEquals(out.length, 0);
-});
-
-Deno.test("filterByPersonality: null/empty tags treated as universal", () => {
-  const universal = { ...baseRow, personality_tags: null };
-  const empty = { ...baseRow, id: "y", personality_tags: [] };
-  const out = filterByPersonality([universal, empty], "supportive");
-  assertEquals(out.length, 2);
-});
 
 Deno.test("buildCatalogItem: tier-gated row included with tier_required intact", () => {
   const row = { ...baseRow, id: "mode_rockstar", tier_required: "plus" as const };

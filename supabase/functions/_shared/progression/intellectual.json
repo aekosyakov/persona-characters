@@ -1,0 +1,1163 @@
+{
+  "personality_type": "intellectual",
+  "version": "2026-05-09",
+  "rewards": [
+    {
+      "id": "pack_base",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 1,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "base"
+      },
+      "flavor_key": "pack_base",
+      "accent_color": "#8B7355",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_base.jpg?v=20260505"
+    },
+    {
+      "id": "pack_library",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 4,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "library"
+      },
+      "flavor_key": "pack_library",
+      "accent_color": "#166534",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_library.jpg?v=20260505"
+    },
+    {
+      "id": "pack_weather",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 7,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "weather"
+      },
+      "flavor_key": "pack_weather",
+      "accent_color": "#475569",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_weather.jpg?v=20260505"
+    },
+    {
+      "id": "ritual_weekly_playlist",
+      "type": "ritual_unlock",
+      "category": "ritual",
+      "level": 8,
+      "tier_required": "free",
+      "payload": {
+        "ritual_id": "weekly_playlist"
+      },
+      "flavor_key": "ritual_weekly_playlist",
+      "accent_color": "#16A34A",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/ritual_weekly_playlist.jpg?v=20260505"
+    },
+    {
+      "id": "milestone_lv10",
+      "type": "milestone_credits",
+      "category": "photo",
+      "level": 10,
+      "tier_required": "free",
+      "payload": {
+        "amount": 5
+      },
+      "flavor_key": "milestone_lv10",
+      "accent_color": "#FED7AA",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv10.jpg?v=20260509"
+    },
+    {
+      "id": "pack_studio",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 11,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "studio"
+      },
+      "flavor_key": "pack_studio",
+      "accent_color": "#92400E",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_studio.jpg?v=20260505"
+    },
+    {
+      "id": "mode_nerd",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 13,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "nerd"
+      },
+      "flavor_key": "mode_nerd",
+      "accent_color": "#0E7490",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_nerd.jpg?v=20260505"
+    },
+    {
+      "id": "ritual_friday_watchlist",
+      "type": "ritual_unlock",
+      "category": "ritual",
+      "level": 15,
+      "tier_required": "free",
+      "payload": {
+        "ritual_id": "friday_watchlist"
+      },
+      "flavor_key": "ritual_friday_watchlist",
+      "accent_color": "#FACC15",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/ritual_friday_watchlist.jpg?v=20260505"
+    },
+    {
+      "id": "mode_poetic",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 17,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "poetic"
+      },
+      "flavor_key": "mode_poetic",
+      "accent_color": "#7C3AED",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_poetic.jpg?v=20260505"
+    },
+    {
+      "id": "pack_food",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 18,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "food"
+      },
+      "flavor_key": "pack_food",
+      "accent_color": "#EAB308",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_food.jpg?v=20260505"
+    },
+    {
+      "id": "milestone_lv20",
+      "type": "milestone_credits",
+      "category": "photo",
+      "level": 20,
+      "tier_required": "free",
+      "payload": {
+        "amount": 10
+      },
+      "flavor_key": "milestone_lv20",
+      "accent_color": "#FBBF24",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv20.jpg?v=20260509"
+    },
+    {
+      "id": "ritual_city_radar",
+      "type": "ritual_unlock",
+      "category": "ritual",
+      "level": 21,
+      "tier_required": "free",
+      "payload": {
+        "ritual_id": "city_radar"
+      },
+      "flavor_key": "ritual_city_radar",
+      "accent_color": "#0891B2",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/ritual_city_radar.jpg?v=20260505"
+    },
+    {
+      "id": "pack_real",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 28,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "real"
+      },
+      "flavor_key": "pack_real",
+      "accent_color": "#DB7263",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_real.jpg?v=20260505"
+    },
+    {
+      "id": "milestone_lv30",
+      "type": "milestone_credits",
+      "category": "photo",
+      "level": 30,
+      "tier_required": "free",
+      "payload": {
+        "amount": 15
+      },
+      "flavor_key": "milestone_lv30",
+      "accent_color": "#F59E0B",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv30.jpg?v=20260509"
+    },
+    {
+      "id": "pack_active",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 32,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "active"
+      },
+      "flavor_key": "pack_active",
+      "accent_color": "#059669",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_active.jpg?v=20260505"
+    },
+    {
+      "id": "pack_daily_life",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 37,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "daily_life"
+      },
+      "flavor_key": "pack_daily_life",
+      "accent_color": "#B91C1C",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_daily_life.jpg?v=20260505"
+    },
+    {
+      "id": "mode_samurai",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 38,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "samurai"
+      },
+      "flavor_key": "mode_samurai",
+      "accent_color": "#4D7C0F",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_samurai.jpg?v=20260505"
+    },
+    {
+      "id": "milestone_lv40",
+      "type": "milestone_credits",
+      "category": "photo",
+      "level": 40,
+      "tier_required": "free",
+      "payload": {
+        "amount": 20
+      },
+      "flavor_key": "milestone_lv40",
+      "accent_color": "#D97706",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv40.jpg?v=20260509"
+    },
+    {
+      "id": "mode_mentor",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 42,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "mentor"
+      },
+      "flavor_key": "mode_mentor",
+      "accent_color": "#1D4ED8",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_mentor.jpg?v=20260505"
+    },
+    {
+      "id": "pack_cinematic",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 45,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "cinematic"
+      },
+      "flavor_key": "pack_cinematic",
+      "accent_color": "#4338CA",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_cinematic.jpg?v=20260505"
+    },
+    {
+      "id": "mode_astrology",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 48,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "astrology"
+      },
+      "flavor_key": "mode_astrology",
+      "accent_color": "#5B21B6",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_astrology.jpg?v=20260505"
+    },
+    {
+      "id": "milestone_lv50",
+      "type": "milestone_credits",
+      "category": "photo",
+      "level": 50,
+      "tier_required": "free",
+      "payload": {
+        "amount": 25
+      },
+      "flavor_key": "milestone_lv50",
+      "accent_color": "#FCD34D",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/milestone_lv50.jpg?v=20260509"
+    }
+  ],
+  "packs": [
+    {
+      "id": "base",
+      "level": 1,
+      "tier_required": "free",
+      "accent_color": "#8B7355",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_base.jpg?v=20260505",
+      "flavor_key": "pack_base",
+      "name": "Base",
+      "name_ru": "База",
+      "icon": "🌟",
+      "description": "Starter set, always available",
+      "description_ru": "Стартовый набор, всегда доступен",
+      "chips": [
+        {
+          "id": "selfie_mirror",
+          "emoji": "🪞",
+          "label": "Mirror selfie",
+          "user_message": "скинь зеркальное селфи",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_woke_up",
+          "emoji": "😴",
+          "label": "Just woke up",
+          "user_message": "покажи как только проснулась",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_cafe",
+          "emoji": "☕",
+          "label": "At a cafe",
+          "user_message": "есть фото из кафе?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_car",
+          "emoji": "🚗",
+          "label": "In the car",
+          "user_message": "давай фотку в машине",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_cozy_home",
+          "emoji": "🏠",
+          "label": "Cozy at home",
+          "user_message": "скинь уютную фотку дома",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "outfit_today",
+          "emoji": "👀",
+          "label": "Today's outfit",
+          "user_message": "покажи сегодняшний наряд",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "outfit_cozy",
+          "emoji": "🧸",
+          "label": "Cozy look",
+          "user_message": "скинь уютный лук",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "outfit_casual",
+          "emoji": "👕",
+          "label": "Casual look",
+          "user_message": "скинь повседневный лук",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "outfit_home",
+          "emoji": "🛋",
+          "label": "Home outfit",
+          "user_message": "покажи домашний лук",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_room",
+          "emoji": "🏠",
+          "label": "In my room",
+          "user_message": "покажи свою комнату",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_desk",
+          "emoji": "💻",
+          "label": "At my desk",
+          "user_message": "можно фотку рабочего места?",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_window",
+          "emoji": "🌇",
+          "label": "View from my window",
+          "user_message": "что за вид из окна?",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_favorite",
+          "emoji": "💛",
+          "label": "My favorite spot",
+          "user_message": "покажи любимое место",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "mood_cute",
+          "emoji": "🥰",
+          "label": "Feeling cute",
+          "user_message": "покажи милое фото",
+          "photo_type": "selfie",
+          "category": "mood",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "mood_bored",
+          "emoji": "😐",
+          "label": "Bored",
+          "user_message": "скучно, покажи фотку",
+          "photo_type": "selfie",
+          "category": "mood",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "mood_soft",
+          "emoji": "🕊",
+          "label": "Soft mood",
+          "user_message": "покажи нежное фото",
+          "photo_type": "selfie",
+          "category": "mood",
+          "primary_pack": "base",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "level": 4,
+      "tier_required": "free",
+      "accent_color": "#166534",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_library.jpg?v=20260505",
+      "flavor_key": "pack_library",
+      "name": "Library Pack",
+      "name_ru": "Библиотека пак",
+      "icon": "📚",
+      "description": "Books, study, reading nooks",
+      "description_ru": "Книги, учёба, читальные уголки",
+      "chips": []
+    },
+    {
+      "id": "weather",
+      "level": 7,
+      "tier_required": "free",
+      "accent_color": "#475569",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_weather.jpg?v=20260505",
+      "flavor_key": "pack_weather",
+      "name": "Weather Pack",
+      "name_ru": "Погода пак",
+      "icon": "🌧",
+      "description": "Atmosphere, light, weather",
+      "description_ru": "Атмосфера, свет, погода",
+      "chips": [
+        {
+          "id": "selfie_golden_hour",
+          "emoji": "🌅",
+          "label": "Golden hour",
+          "user_message": "есть фото в золотой час?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "weather",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_rain",
+          "emoji": "🌧",
+          "label": "In the rain",
+          "user_message": "хочу посмотреть фотку под дождём",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "weather",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_windy",
+          "emoji": "💨",
+          "label": "Windy day",
+          "user_message": "есть фото в ветреный день?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "weather",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "mood_rainy",
+          "emoji": "🌧",
+          "label": "Rainy mood",
+          "user_message": "покажи дождливое настроение",
+          "photo_type": "selfie",
+          "category": "mood",
+          "primary_pack": "weather",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "level": 11,
+      "tier_required": "free",
+      "accent_color": "#92400E",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_studio.jpg?v=20260505",
+      "flavor_key": "pack_studio",
+      "name": "Studio Pack",
+      "name_ru": "Студия пак",
+      "icon": "🎨",
+      "description": "Workshop, atelier, creative space",
+      "description_ru": "Мастерская, ателье, творческое пространство",
+      "chips": []
+    },
+    {
+      "id": "food",
+      "level": 18,
+      "tier_required": "free",
+      "accent_color": "#EAB308",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_food.jpg?v=20260505",
+      "flavor_key": "pack_food",
+      "name": "Food Pack",
+      "name_ru": "Еда пак",
+      "icon": "🍽",
+      "description": "Kitchen, cooking, recipes",
+      "description_ru": "Кухня, готовка, рецепты",
+      "chips": []
+    },
+    {
+      "id": "real",
+      "level": 28,
+      "tier_required": "free",
+      "accent_color": "#DB7263",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_real.jpg?v=20260505",
+      "flavor_key": "pack_real",
+      "name": "Real Pack",
+      "name_ru": "Настоящий пак",
+      "icon": "💫",
+      "description": "Real, vulnerable, close-feeling",
+      "description_ru": "Настоящее, уязвимое, близкое",
+      "chips": [
+        {
+          "id": "selfie_no_makeup",
+          "emoji": "✨",
+          "label": "No makeup",
+          "user_message": "можно фотку без макияжа?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "real",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_messy_hair",
+          "emoji": "💇",
+          "label": "Messy hair",
+          "user_message": "покажи фотку с растрёпанными волосами",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "real",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_tired",
+          "emoji": "😩",
+          "label": "Tired face",
+          "user_message": "покажи уставшее лицо",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "real",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "mood_lonely_hours",
+          "emoji": "🌌",
+          "label": "Lonely hours",
+          "user_message": "одиноко, покажи фотку",
+          "photo_type": "selfie",
+          "category": "mood",
+          "primary_pack": "night",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "mood_melancholy",
+          "emoji": "🎭",
+          "label": "Melancholy",
+          "user_message": "покажи меланхоличное фото",
+          "photo_type": "selfie",
+          "category": "mood",
+          "primary_pack": "real",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "spicy_teasing",
+          "emoji": "😏",
+          "label": "A little teasing",
+          "user_message": "хочу немного дерзкое фото",
+          "photo_type": "selfie",
+          "category": "spicy",
+          "primary_pack": "real",
+          "availability": "plus",
+          "visibility": {
+            "mobile": "hidden",
+            "web": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "spicy_eyes_only",
+          "emoji": "🔐",
+          "label": "One for your eyes only",
+          "user_message": "покажи фото только для меня",
+          "photo_type": "selfie",
+          "category": "spicy",
+          "primary_pack": "real",
+          "availability": "plus",
+          "visibility": {
+            "mobile": "hidden",
+            "web": "visible"
+          },
+          "requires": null
+        }
+      ]
+    },
+    {
+      "id": "active",
+      "level": 32,
+      "tier_required": "free",
+      "accent_color": "#059669",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_active.jpg?v=20260505",
+      "flavor_key": "pack_active",
+      "name": "Active Pack",
+      "name_ru": "Активный пак",
+      "icon": "🏃",
+      "description": "Movement, sports, outdoors",
+      "description_ru": "Движение, спорт, прогулки",
+      "chips": [
+        {
+          "id": "selfie_after_gym",
+          "emoji": "🏋️",
+          "label": "After gym",
+          "user_message": "есть фото после тренировки?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "active",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_walk",
+          "emoji": "🚶",
+          "label": "On a walk",
+          "user_message": "скинь фотку с прогулки",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "active",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_pet",
+          "emoji": "🐾",
+          "label": "With pet",
+          "user_message": "можно фотку с питомцем?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "active",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": {
+            "petInCanon": true
+          }
+        },
+        {
+          "id": "outfit_sporty",
+          "emoji": "🏃",
+          "label": "Sporty fit",
+          "user_message": "есть фото в спортивном?",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "active",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_park",
+          "emoji": "🌳",
+          "label": "At the park",
+          "user_message": "что за парк рядом?",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "active",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "spicy_swimwear",
+          "emoji": "🩱",
+          "label": "Swimwear",
+          "user_message": "покажи фотку в купальнике",
+          "photo_type": "selfie",
+          "category": "spicy",
+          "primary_pack": "active",
+          "availability": "plus",
+          "visibility": {
+            "mobile": "hidden",
+            "web": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "spicy_beach",
+          "emoji": "🏖",
+          "label": "Beach look",
+          "user_message": "есть фотки с пляжа?",
+          "photo_type": "selfie",
+          "category": "spicy",
+          "primary_pack": "active",
+          "availability": "plus",
+          "visibility": {
+            "mobile": "hidden",
+            "web": "visible"
+          },
+          "requires": null
+        }
+      ]
+    },
+    {
+      "id": "daily_life",
+      "level": 37,
+      "tier_required": "free",
+      "accent_color": "#B91C1C",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_daily_life.jpg?v=20260505",
+      "flavor_key": "pack_daily_life",
+      "name": "Daily Life Pack",
+      "name_ru": "Будни пак",
+      "icon": "🌿",
+      "description": "Everyday domestic moments",
+      "description_ru": "Бытовые моменты",
+      "chips": [
+        {
+          "id": "place_kitchen",
+          "emoji": "🍳",
+          "label": "In the kitchen",
+          "user_message": "покажи кухню",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "daily_life",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_mirror",
+          "emoji": "🪞",
+          "label": "Bathroom mirror",
+          "user_message": "покажи ванную",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "daily_life",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_balcony",
+          "emoji": "🌆",
+          "label": "Balcony view",
+          "user_message": "какой вид с балкона?",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "daily_life",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": {
+            "cityKnown": true
+          }
+        },
+        {
+          "id": "place_living_room",
+          "emoji": "🏡",
+          "label": "Living room",
+          "user_message": "можно фото гостиной?",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "cozy",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_cafe_nearby",
+          "emoji": "☕",
+          "label": "Nearby cafe",
+          "user_message": "есть фотка кафешки рядом?",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "daily_life",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_train",
+          "emoji": "🚂",
+          "label": "On the train",
+          "user_message": "скинь фотку из поезда",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "daily_life",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "place_workspace",
+          "emoji": "🎨",
+          "label": "My workspace",
+          "user_message": "покажи где работаешь",
+          "photo_type": "scene",
+          "category": "place",
+          "primary_pack": "daily_life",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        }
+      ]
+    },
+    {
+      "id": "cinematic",
+      "level": 45,
+      "tier_required": "free",
+      "accent_color": "#4338CA",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_cinematic.jpg?v=20260505",
+      "flavor_key": "pack_cinematic",
+      "name": "Cinematic Pack",
+      "name_ru": "Синематик пак",
+      "icon": "🎬",
+      "description": "Capstone photo upgrade",
+      "description_ru": "Финальный фото-апгрейд",
+      "chips": [
+        {
+          "id": "selfie_haircut",
+          "emoji": "💈",
+          "label": "Fresh haircut",
+          "user_message": "скинь фотку с новой стрижкой",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "cinematic",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "selfie_pet",
+          "emoji": "🐾",
+          "label": "With pet",
+          "user_message": "можно фотку с питомцем?",
+          "photo_type": "selfie",
+          "category": "selfie",
+          "primary_pack": "active",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": {
+            "petInCanon": true
+          }
+        },
+        {
+          "id": "outfit_summer",
+          "emoji": "☀️",
+          "label": "Summer outfit",
+          "user_message": "можно летний лук?",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "cinematic",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        },
+        {
+          "id": "outfit_winter",
+          "emoji": "🧣",
+          "label": "Winter outfit",
+          "user_message": "есть зимний образ?",
+          "photo_type": "selfie",
+          "category": "outfit",
+          "primary_pack": "cinematic",
+          "availability": "level",
+          "visibility": {
+            "mobile": "visible"
+          },
+          "requires": null
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "nerd",
+      "level": 13,
+      "tier_required": "free",
+      "accent_color": "#0E7490",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_nerd.jpg?v=20260505",
+      "flavor_key": "mode_nerd",
+      "display_name": "Nerd Mode",
+      "icon": "🤓",
+      "card_bullets": {
+        "voice": "voice goes excited about details",
+        "photos": "photos get cozy nerd aesthetic",
+        "ui": "chat gets warm bookish accents"
+      },
+      "visual_patch": {
+        "medium": "geek aesthetic, soft warm bedroom or library lighting, books and tech around, glasses, comfortable layered clothing, intelligent calm composition",
+        "negative": "do not change face identity, keep clothing comfortable not stereotypical"
+      }
+    },
+    {
+      "id": "poetic",
+      "level": 17,
+      "tier_required": "free",
+      "accent_color": "#7C3AED",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_poetic.jpg?v=20260505",
+      "flavor_key": "mode_poetic",
+      "display_name": "Poetic Mode",
+      "icon": "🪶",
+      "card_bullets": {
+        "voice": "voice becomes lyrical",
+        "photos": "photos get painterly soft light",
+        "ui": "chat gets autumnal warm accents"
+      },
+      "visual_patch": {
+        "medium": "soft natural light, lyrical composition, autumnal palette, contemplative mood, slight haze, painterly framing, gentle melancholy",
+        "negative": "do not change face identity, keep palette muted not desaturated"
+      }
+    },
+    {
+      "id": "samurai",
+      "level": 38,
+      "tier_required": "free",
+      "accent_color": "#4D7C0F",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_samurai.jpg?v=20260505",
+      "flavor_key": "mode_samurai",
+      "display_name": "Samurai Mode",
+      "icon": "⚔",
+      "card_bullets": {
+        "voice": "voice becomes precise and quiet",
+        "photos": "photos get feudal Japan composition",
+        "ui": "chat gets indigo/earth accents"
+      },
+      "visual_patch": {
+        "medium": "feudal Japan aesthetic, traditional textiles, paper lanterns, calm composition, restrained palette of indigo and earth tones, balanced and centered",
+        "negative": "do not change face identity, do not force armor or weapons unless contextually appropriate"
+      }
+    },
+    {
+      "id": "mentor",
+      "level": 42,
+      "tier_required": "free",
+      "accent_color": "#1D4ED8",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_mentor.jpg?v=20260505",
+      "flavor_key": "mode_mentor",
+      "display_name": "Mentor Mode",
+      "icon": "🎓",
+      "card_bullets": {
+        "voice": "voice becomes thoughtful and guiding",
+        "photos": "photos get study-warm styling",
+        "ui": "chat gets walnut/amber accents"
+      },
+      "visual_patch": {
+        "medium": "study-lamp warmth, leather-and-paper aesthetic, calm wood textures, thoughtful seated framing, collected and grounded",
+        "negative": "do not change face identity, do not force tweed or pipe — keep modern"
+      }
+    },
+    {
+      "id": "astrology",
+      "level": 48,
+      "tier_required": "free",
+      "accent_color": "#5B21B6",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_astrology.jpg?v=20260505",
+      "flavor_key": "mode_astrology",
+      "display_name": "Astrology Mode",
+      "icon": "🔮",
+      "card_bullets": {
+        "voice": "voice gets mystical and contemplative",
+        "photos": "photos get celestial dreamy lighting",
+        "ui": "chat gets cosmic purple accents"
+      },
+      "visual_patch": {
+        "medium": "mystical aesthetic, cosmic dust, soft purple and indigo lighting, candles or crystals subtly placed, dreamy ethereal mood, celestial accents",
+        "negative": "do not change face identity, do not force occult costume — keep it character's natural style"
+      }
+    }
+  ]
+}

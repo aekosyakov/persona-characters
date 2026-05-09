@@ -15,6 +15,7 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { PULSE } from "./config.ts";
 import { dripAmountForLevel } from "./credits_drip.ts";
+import { getProgressionCatalog } from "./progression/index.ts";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -400,29 +401,13 @@ export async function fetchFeed(
 ): Promise<FeedItem[]> {
   const userTierRank = TIER_RANK[ctx.tier];
 
-  // Step 1: candidate catalog rows.
-  // Range is (level == user_level) OR (level > user_level) — equivalent to
-  // (level >= user_level). Tier filter is applied client-side after.
-  const { data: catalogRows, error: catErr } = await supabase
-    .from("rewards_catalog")
-    .select("id, level, tier_required, category, type, flavor_key, display_order, preview_image_url, personality_tags, accent_color")
-    .gte("level", ctx.level)
-    .order("level", { ascending: true })
-    .order("display_order", { ascending: true });
-
-  if (catErr) {
-    console.error("[pulse] rewards_catalog fetch failed", catErr);
-    return [];
-  }
-
-  const eligible = (catalogRows ?? []).filter((r) => {
-    const reqRank = TIER_RANK[r.tier_required as SubscriptionTier] ?? 99;
-    if (reqRank > userTierRank) return false;
-    return shouldShowForPersonality(
-      r.personality_tags as string[] | null | undefined,
-      ctx.personalityType,
-    );
-  });
+  // Step 1: load catalog from JSON bundle (already personality-filtered).
+  // Bundle ships with the edge function — no DB roundtrip for static
+  // reference data. Tier filter is applied here defensively.
+  const bundle = getProgressionCatalog(ctx.personalityType);
+  const eligible = bundle.rewards
+    .filter((r) => r.level >= ctx.level)
+    .filter((r) => (TIER_RANK[r.tier_required as SubscriptionTier] ?? 99) <= userTierRank);
 
   // Step 2: flavor for catalog rows (only the ones we'll keep).
   // We fetch flavor for all eligible rows up front — cheaper than two

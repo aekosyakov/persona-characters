@@ -12,12 +12,16 @@ import {
   flavorExamples,
   flavorSubtitle,
   lookupUserContext,
-  shouldShowForPersonality,
   type PersonalityType,
   type RewardCategory,
   type RewardType,
   type SubscriptionTier,
 } from "./pulse.ts";
+import {
+  type CatalogMode,
+  type CatalogPack,
+  getProgressionCatalog,
+} from "./progression/index.ts";
 
 export interface CatalogRow {
   id: string;
@@ -45,14 +49,10 @@ export interface CatalogItem {
   bonus: string | null;
 }
 
-export function filterByPersonality(
-  rows: CatalogRow[],
-  personalityType: PersonalityType | null,
-): CatalogRow[] {
-  return rows.filter((r) =>
-    shouldShowForPersonality(r.personality_tags, personalityType)
-  );
-}
+// Note: `filterByPersonality` was removed when this module switched from
+// DB-driven `rewards_catalog` to JSON bundles. Personality filter now lives
+// inside `getProgressionCatalog` (one bundle per personality, already
+// filtered at build time by `scripts/build_progression_catalogs.ts`).
 
 function pickTitle(
   flavorKey: string,
@@ -131,6 +131,16 @@ export interface CharacterCatalogResponse {
   personality_type: PersonalityType | null;
   catalog_version: string;
   rewards: CatalogItem[];
+  /**
+   * Pack metadata + chip taxonomy referenced by this character's rewards.
+   * Comes from the bundled JSON in `_shared/progression/{personality}.json` —
+   * change progression by editing JSON + redeploying, no DB migration.
+   */
+  packs: CatalogPack[];
+  /**
+   * Mode metadata referenced by this character's rewards. Same JSON source.
+   */
+  modes: CatalogMode[];
 }
 
 export async function getCharacterCatalog(
@@ -144,35 +154,32 @@ export async function getCharacterCatalog(
     args.locale,
   );
 
-  const [{ data: rows, error: catErr }, { data: versionRow }] =
-    await Promise.all([
-      supabase
-        .from("rewards_catalog")
-        .select(
-          "id, level, tier_required, category, type, payload, flavor_key, display_order, personality_tags",
-        )
-        .order("level", { ascending: true })
-        .order("display_order", { ascending: true })
-        .order("id", { ascending: true }),
-      supabase
-        .from("rewards_catalog")
-        .select("updated_at")
-        .order("updated_at", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
-    ]);
+  // Static catalog (rewards + packs + modes) lives in
+  // `_shared/progression/{personality}.json`. Edge function bundles it on
+  // build, no DB roundtrip for static reference data.
+  const bundle = getProgressionCatalog(ctx.personalityType);
 
-  if (catErr) {
-    console.error("[character-catalog] rewards_catalog fetch failed", catErr);
-    throw catErr;
-  }
+  // Tier filter (defensive — JSON contains every tier; user only sees what
+  // their tier qualifies for).
+  const tierRank: Record<string, number> = { free: 0, plus: 1, pro: 2 };
+  const userTierRank = tierRank[ctx.tier] ?? 0;
+  const tierFiltered: CatalogRow[] = bundle.rewards
+    .filter((r) => userTierRank >= (tierRank[r.tier_required] ?? 0))
+    .map((r) => ({
+      id: r.id,
+      level: r.level,
+      tier_required: r.tier_required as SubscriptionTier,
+      category: "photo" as RewardCategory, // placeholder — JSON doesn't carry category
+      type: r.type as RewardType,
+      payload: r.payload,
+      flavor_key: r.flavor_key,
+      display_order: 0,
+      personality_tags: null, // JSON is already personality-filtered
+    }));
 
-  const filtered = filterByPersonality(
-    (rows ?? []) as CatalogRow[],
-    ctx.personalityType,
-  );
-
-  const flavorKeys = filtered.map((r) => r.flavor_key);
+  // Per-character flavor — still DB. This is genuinely per-character override
+  // data, not catalog reference. Keys are flavor_key from the bundle.
+  const flavorKeys = tierFiltered.map((r) => r.flavor_key);
   let flavorByKey = new Map<string, Record<string, unknown>>();
   if (flavorKeys.length > 0) {
     const { data: flavorRows, error: flavErr } = await supabase
@@ -199,19 +206,18 @@ export async function getCharacterCatalog(
   }
 
   const rewards = foldCatalogBonus(
-    filtered.map((r) =>
+    tierFiltered.map((r) =>
       buildCatalogItem(r, flavorByKey.get(r.flavor_key) ?? {}, args.locale)
     ),
   );
-
-  const catalogVersion =
-    (versionRow?.updated_at as string | undefined) ?? new Date().toISOString();
 
   return {
     current_level: ctx.level,
     current_tier: ctx.tier,
     personality_type: ctx.personalityType,
-    catalog_version: catalogVersion,
+    catalog_version: bundle.version,
     rewards,
+    packs: bundle.packs,
+    modes: bundle.modes,
   };
 }

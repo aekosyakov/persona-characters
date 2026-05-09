@@ -2,8 +2,7 @@
 //
 // Level-up cards in chat — sub-spec G.
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { PHOTO_MENU, SCENE_PACKS } from "./photo_menu.ts";
-import { getModeMetadata } from "./mode_metadata.ts";
+import { getProgressionCatalog } from "./progression/index.ts";
 //
 // Emits 2 card kinds today (scene_pack_unlock, mode_unlock).
 // Defines envelope + payload contracts for 4 future ritual kinds
@@ -208,65 +207,102 @@ interface CharacterCanon {
 }
 
 /**
- * Build the scene_pack_unlock card payload for one level.
+ * Build scene_pack_unlock card payloads for one level.
  *
  * `rewards` are the photo-eligible CatalogRow entries at this level
- * (already filtered by tier in classifyRewards). Typical input: 1 photo_pack
- * row, optionally also 1 feature_unlock row (Lv 5 case). The card
- * groups them — pack metadata is the headline, feature_unlock is implicit
- * (the chips become accessible).
+ * (already filtered by tier in classifyRewards). Returns ONE payload per
+ * `photo_pack` reward — Mariam Lv 4 has two photo_packs (`pack_night` +
+ * `pack_library`); both must surface as their own cards (was a `.find()`
+ * bug pre-2026-05-09 — only the first emitted, the second silently dropped).
+ *
+ * If there are no photo_pack rows but there IS a feature_unlock /
+ * ritual_unlock, we still emit one celebration card with `pack: null`
+ * and base-pack chips (legacy "feature unlock alone" shape).
+ *
+ * Pack metadata + chip taxonomy come from the JSON catalog bundle
+ * (`_shared/progression/{personality}.json`) — edit JSON + redeploy to
+ * change pack rendering, no DB migration. Phantom packs (registered in
+ * the bundle but with empty `chips: []`) still emit a card with pack
+ * name + icon, just no chip list inside.
+ */
+export function buildScenePackPayloads(
+  level: number,
+  rewards: CatalogRow[],
+  characterCanon: CharacterCanon | null,
+  personalityType: string | null,
+): ScenePackUnlockPayload[] {
+  if (rewards.length === 0) return [];
+
+  const photoPackRewards = rewards.filter((r) => r.type === "photo_pack");
+  const hasNonPackCelebration = rewards.some(
+    (r) => r.type === "feature_unlock" || r.type === "ritual_unlock",
+  );
+
+  if (photoPackRewards.length === 0 && !hasNonPackCelebration) return [];
+
+  const hasPet = characterCanon?.pet != null;
+  const bundle = getProgressionCatalog(personalityType);
+
+  const buildPayloadForPack = (packId: string | null): ScenePackUnlockPayload => {
+    let packMeta: ScenePackUnlockPayload["pack"] = null;
+    if (packId) {
+      const pack = bundle.packs.find((p) => p.id === packId);
+      if (pack) packMeta = { id: pack.id, name: pack.name, icon: pack.icon };
+    }
+
+    const targetPackId = packId ?? "base";
+    const targetPack = bundle.packs.find((p) => p.id === targetPackId);
+    const chips: ScenePackUnlockPayload["new_chips"] = [];
+    if (targetPack) {
+      for (const sub of targetPack.chips) {
+        if (sub.requires &&
+          (sub.requires as { petInCanon?: boolean }).petInCanon && !hasPet) continue;
+        // Spicy chips never surface on cards (they land in chat history and
+        // stay visible across surfaces — keep the card consistent).
+        if (sub.category === "spicy") continue;
+        chips.push({
+          id: sub.id,
+          label: sub.label,
+          category: sub.category as "selfie" | "outfit" | "place" | "mood",
+        });
+      }
+    }
+
+    return {
+      level,
+      pack: packMeta,
+      new_chips: chips,
+      cta: { action: "open_photo_menu", label: "Open photo menu" },
+    };
+  };
+
+  if (photoPackRewards.length === 0) {
+    // feature_unlock / ritual_unlock alone → one card with pack=null + base chips.
+    return [buildPayloadForPack(null)];
+  }
+
+  // One card per photo_pack reward. Two packs at the same level (Mariam Lv 4)
+  // → two cards.
+  const out: ScenePackUnlockPayload[] = [];
+  for (const r of photoPackRewards) {
+    const pid = (r.payload as { pack_id?: string } | null)?.pack_id ?? null;
+    out.push(buildPayloadForPack(pid));
+  }
+  return out;
+}
+
+/**
+ * @deprecated Use buildScenePackPayloads (returns array, one per pack).
+ * Kept as a single-payload shim for legacy callers / tests until they migrate.
  */
 export function buildScenePackPayload(
   level: number,
   rewards: CatalogRow[],
   characterCanon: CharacterCanon | null,
+  personalityType: string | null,
 ): ScenePackUnlockPayload | null {
-  if (rewards.length === 0) return null;
-
-  // Find the photo_pack row (if any). feature_unlock alone produces a card
-  // with pack=null and chips drawn from base.
-  const packReward = rewards.find((r) => r.type === "photo_pack");
-  const packId = (packReward?.payload as { pack_id?: string } | null)?.pack_id;
-
-  const packMeta: ScenePackUnlockPayload["pack"] = packId
-    ? (() => {
-        const pack = SCENE_PACKS.find((p) => p.id === packId);
-        if (!pack) return null;
-        return { id: pack.id, name: pack.name, icon: pack.icon };
-      })()
-    : null;
-
-  // Resolve chips that belong to this pack. If pack is null
-  // (feature_unlock-only path), draw from base chips at level 1.
-  const targetPackId = packId ?? "base";
-  const hasPet = characterCanon?.pet != null;
-
-  const chips: ScenePackUnlockPayload["new_chips"] = [];
-  for (const cat of PHOTO_MENU) {
-    for (const sub of cat.subcategories) {
-      if (sub.packId !== targetPackId) continue;
-      // Filter pet chips for petless characters.
-      if (sub.requires?.petInCanon && !hasPet) continue;
-      // Skip spicy on mobile rendering — caller decides; we always include
-      // them in the payload and let the client filter. Actually, the spec
-      // says "spicy hidden on mobile" — but cards land in chat history and
-      // stay visible. Not surfacing spicy here keeps the card consistent
-      // across surfaces.
-      if (sub.category === "spicy") continue;
-      chips.push({
-        id: sub.id,
-        label: sub.label,
-        category: sub.category as "selfie" | "outfit" | "place" | "mood",
-      });
-    }
-  }
-
-  return {
-    level,
-    pack: packMeta,
-    new_chips: chips,
-    cta: { action: "open_photo_menu", label: "Open photo menu" },
-  };
+  const list = buildScenePackPayloads(level, rewards, characterCanon, personalityType);
+  return list[0] ?? null;
 }
 
 // ─── mode_unlock payload builder ───────────────────────────────────────
@@ -277,20 +313,25 @@ export function buildScenePackPayload(
  * Caller invokes this once per mode in classifyRewards.modeRewards
  * (each unlocked mode at this level gets its own card with its own CTA).
  *
- * Returns null if mode metadata is missing — caller logs and skips.
+ * Mode metadata comes from the JSON catalog bundle (per personality).
+ * Edit `_shared/progression/{personality}.json` and redeploy to add or
+ * change a mode — no code change.
+ *
+ * Returns null if mode_id is not in this personality's bundle (e.g. wrong
+ * personality emitted the event) — caller logs and skips.
  */
 export function buildModePayload(
   level: number,
   modeReward: CatalogRow,
+  personalityType: string | null,
 ): ModeUnlockPayload | null {
   const modeId = (modeReward.payload as { mode_id?: string } | null)?.mode_id;
   if (!modeId) return null;
 
-  const meta = getModeMetadata(modeId);
+  const bundle = getProgressionCatalog(personalityType);
+  const meta = bundle.modes.find((m) => m.id === modeId);
   if (!meta) return null;
 
-  // card_bullets is { voice, photos, ui } — 3 pre-written strings.
-  // Convert to string[] for the card's `changes` field.
   const changes: string[] = [
     meta.card_bullets.voice,
     meta.card_bullets.photos,
@@ -361,45 +402,61 @@ export async function emitLevelUpCardsForLevel(
     return; // already emitted by an earlier path
   }
 
-  // 2. Load catalog rows for the reward_ids.
-  const { data: catalogRows, error: catErr } = await supabase
-    .from("rewards_catalog")
-    .select("id, type, tier_required, payload, flavor_key")
-    .in("id", rewardIds);
-
-  if (catErr || !catalogRows) {
-    console.error("[level_up_cards] catalog lookup failed", catErr);
-    return;
+  // 2. Load character row (personality_type for bundle pick + life_details for pet).
+  const { data: charRow, error: charErr } = await supabase
+    .from("characters")
+    .select("personality_type, life_details")
+    .eq("id", characterId)
+    .maybeSingle();
+  if (charErr) {
+    console.warn("[level_up_cards] character lookup failed", charErr);
   }
+  const personalityType =
+    (charRow as { personality_type?: string | null } | null)?.personality_type ?? null;
 
-  // 3. Classify (with tier filter).
-  const classified = classifyRewards(catalogRows as CatalogRow[], userTier);
+  // 3. Resolve the reward_ids against this character's bundle. Bundle is
+  //    JSON; no DB roundtrip. If a reward_id isn't in the bundle (mismatch
+  //    between an old level-up event and the current catalog), it's silently
+  //    skipped — no card emitted for an obsolete reward.
+  const bundle = getProgressionCatalog(personalityType);
+  const rewardLookup = new Map(bundle.rewards.map((r) => [r.id, r]));
+  const catalogRows: CatalogRow[] = rewardIds
+    .map((id) => rewardLookup.get(id))
+    .filter((r): r is NonNullable<typeof r> => r !== undefined)
+    .map((r) => ({
+      id: r.id,
+      type: r.type as CatalogRow["type"],
+      tier_required: r.tier_required as SubscriptionTier,
+      payload: r.payload,
+      flavor_key: r.flavor_key,
+    }));
 
-  // 4. Load character canon for selfie_pet filtering (only if scene pack triggers).
+  // 4. Classify (with tier filter).
+  const classified = classifyRewards(catalogRows, userTier);
+
+  // 5. Pet hint for chip filtering on selfie_pet.
   let canon: CharacterCanon | null = null;
   if (classified.scenePackRewards.length > 0) {
-    const { data: charRow, error: charErr } = await supabase
-      .from("characters")
-      .select("life_details")
-      .eq("id", characterId)
-      .maybeSingle();
-    if (charErr) {
-      console.warn("[level_up_cards] character lookup failed", charErr);
-    } else if (charRow) {
-      const life = (charRow as { life_details?: { pet?: unknown } | null }).life_details;
-      canon = { pet: life?.pet };
-    }
+    const life = (charRow as { life_details?: { pet?: unknown } | null } | null)?.life_details;
+    canon = { pet: life?.pet };
   }
 
-  // 5. Build payloads.
+  // 6. Build payloads.
   const payloadRows: Array<{ card_kind: CardKind; payload: unknown }> = [];
 
   if (classified.scenePackRewards.length > 0) {
-    const sp = buildScenePackPayload(level, classified.scenePackRewards, canon);
-    if (sp) payloadRows.push({ card_kind: "scene_pack_unlock", payload: sp });
+    const spList = buildScenePackPayloads(
+      level,
+      classified.scenePackRewards,
+      canon,
+      personalityType,
+    );
+    for (const sp of spList) {
+      payloadRows.push({ card_kind: "scene_pack_unlock", payload: sp });
+    }
   }
   for (const modeReward of classified.modeRewards) {
-    const mp = buildModePayload(level, modeReward);
+    const mp = buildModePayload(level, modeReward, personalityType);
     if (mp) payloadRows.push({ card_kind: "mode_unlock", payload: mp });
     else console.warn(
       `[level_up_cards] missing mode metadata for ${modeReward.id}; skipping card`,

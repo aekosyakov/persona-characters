@@ -6,12 +6,11 @@ import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { MEMORY_CAP, CHAT } from "./config.ts";
 import { dripAmountForLevel } from "./credits_drip.ts";
 import {
-  type CatalogRow,
-  getCatalogTransitions,
-  getRewardsAtLevel,
-  getTierUpgradeRewards,
-  tierTransitionToLevel,
-} from "./rewards_catalog.ts";
+  type CatalogReward,
+  getCatalogTransitionsFromJson,
+  getProgressionCatalog,
+} from "./progression/index.ts";
+import { tierTransitionToLevel } from "./rewards_catalog.ts";
 import {
   emitLevelUpCardsForLevel,
   type SubscriptionTier,
@@ -19,23 +18,6 @@ import {
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-// Module-level cache. Populated once per cold-start. Catalog is universal
-// reference data; ~17 rows × ~150 bytes = trivial.
-let catalogCache: CatalogRow[] | null = null;
-
-async function loadCatalog(supabase: SupabaseClient): Promise<CatalogRow[]> {
-  if (catalogCache) return catalogCache;
-  const { data, error } = await supabase
-    .from("rewards_catalog")
-    .select("*");
-  if (error) {
-    console.warn("[rewards] failed to load catalog, using empty cache:", error);
-    return []; // do NOT cache on error — retry on next call
-  }
-  catalogCache = (data ?? []) as CatalogRow[];
-  return catalogCache;
-}
 
 const SESSION_GAP_MS = CHAT.SESSION_GAP_MS;
 const MEMORY_NUDGE_COOLDOWN_DAYS = CHAT.MEMORY_NUDGE_COOLDOWN_DAYS;
@@ -62,6 +44,25 @@ export interface XpContext {
   trigger?: string;
   relationship: { level: number; xp: number; mode: string; last_interaction_at: string | null } | null;
   milestones: Array<{ level: number; name: string; hint?: string; behavior?: string }>;
+  /**
+   * Character's personality_type. Drives the personality_tags filter in
+   * getCatalogTransitions so a supportive character only receives rewards
+   * tagged for supportive (or untagged universal rewards). `null` for UGC
+   * characters that never set the field — they only see universal rewards.
+   */
+  /** Character's personality_type. Optional so older call sites that
+   *  haven't been migrated to pass it still compile — when omitted /
+   *  null, getProgressionCatalog falls back to the `supportive` bundle. */
+  personalityType?: string | null;
+}
+
+export interface PhotoCreditsGranted {
+  /** Total credits granted across the level transition (sum across all levels in the range). */
+  delta: number;
+  /** "milestone" if any of the granted levels was a milestone payout, else "level_drip". */
+  reason: "level_drip" | "milestone";
+  /** Authoritative balance after the grants — read from the last grant_photo_credits RPC return. */
+  newBalance: number;
 }
 
 export interface XpResult {
@@ -76,6 +77,17 @@ export interface XpResult {
   memoryCap: number;
   memoryNudge: boolean;
   unlockedFeatures: string[];
+  /**
+   * Photo credits granted as part of this level-up, with the post-grant
+   * balance straight from the RPC. `null` when no level-up happened or
+   * when the level-up landed on rewards that don't grant credits
+   * (e.g. mode_unlock / feature_unlock — see xp_engine § 5).
+   *
+   * Surfaced so chat_core.ts can override `imageQuotaRemaining` (which is
+   * snapshot-at-start-of-request) with the post-grant value, and so the
+   * client can show a "+N photo credits" toast tied to the level-up.
+   */
+  photoCreditsGranted: PhotoCreditsGranted | null;
 }
 
 /** Optional structured logger matching postProcess's _dbLog signature. */
@@ -122,6 +134,7 @@ export async function processXpAndProgression(
     trigger,
     relationship,
     milestones,
+    personalityType,
   } = ctx;
 
   const now = new Date();
@@ -209,6 +222,7 @@ export async function processXpAndProgression(
   // ─── 5. Level-up handling ─────────────────────────────────────────────────
   const milestoneLevels = milestones.map((m: { level: number }) => m.level);
   let levelUpData: { new_level: number; milestone: string | null } | null = null;
+  let photoCreditsGranted: PhotoCreditsGranted | null = null;
   if (newLevel !== prevLevel) {
     const hitMilestone = milestoneLevels.includes(newLevel);
     let milestoneDesc: string | null = null;
@@ -219,8 +233,10 @@ export async function processXpAndProgression(
 
     // Catalog-aware level-up: prefer per-character flavor when catalog rewards fire.
     if (newLevel > prevLevel) {
-      const catalog = await loadCatalog(supabase);
-      const fired = getCatalogTransitions(catalog, prevLevel, newLevel, tier);
+      // Bundle is JSON-driven, already personality-filtered. Edit
+      // _shared/progression/{personality}.json + redeploy to change rewards.
+      const bundle = getProgressionCatalog(personalityType);
+      const fired = getCatalogTransitionsFromJson(personalityType, prevLevel, newLevel, tier);
 
       if (fired.length > 0) {
         // Highest-priority fired row drives the milestone string.
@@ -269,38 +285,81 @@ export async function processXpAndProgression(
       }
 
       // Photo credits: drip on empty levels, milestone on milestone_credits levels.
+      //
+      // We `await` each grant (instead of fire-and-forget) so that:
+      //   1. The RPC's returned new balance is the authoritative source for
+      //      the post-grant quota — chat_core uses it to override
+      //      `imageQuotaRemaining` (otherwise the snapshot-at-start-of-request
+      //      reads stale and the client shows the old number until the next
+      //      message round-trip).
+      //   2. We can report the actual delta + reason to the client so it can
+      //      surface a "+N photo credits" toast on level-up rather than
+      //      silently bumping the counter.
+      // Cost: one extra DB roundtrip per level in the transition — only on
+      // level-up turns, which are rare. Acceptable.
+      let creditsDelta = 0;
+      let creditsLastBalance: number | null = null;
+      let anyMilestone = false;
+
       for (let lvl = prevLevel + 1; lvl <= newLevel; lvl++) {
-        const rewardsAtLevel = getRewardsAtLevel(catalog, lvl);
+        const rewardsAtLevel = bundle.rewards.filter((r) => r.level === lvl);
         const milestone = rewardsAtLevel.find((r) => r.type === "milestone_credits");
 
         if (milestone) {
           const amount = (milestone.payload as { amount: number }).amount;
-          void Promise.resolve(
-            supabase.rpc("grant_photo_credits", {
-              p_user_id: userId,
-              p_delta: amount,
-              p_reason: "milestone",
-              p_reference_id: milestone.id,
-            }),
-          ).catch((err: unknown) =>
-            console.warn("[credits] milestone grant failed", err),
-          );
+          try {
+            const { data: newBalance, error } = await supabase.rpc(
+              "grant_photo_credits",
+              {
+                p_user_id: userId,
+                p_delta: amount,
+                p_reason: "milestone",
+                p_reference_id: milestone.id,
+              },
+            );
+            if (error) {
+              console.warn("[credits] milestone grant failed", error);
+            } else {
+              creditsDelta += amount;
+              anyMilestone = true;
+              if (typeof newBalance === "number") creditsLastBalance = newBalance;
+            }
+          } catch (err) {
+            console.warn("[credits] milestone grant threw", err);
+          }
         } else if (rewardsAtLevel.length === 0) {
           const dripAmount = dripAmountForLevel(lvl);
-          void Promise.resolve(
-            supabase.rpc("grant_photo_credits", {
-              p_user_id: userId,
-              p_delta: dripAmount,
-              p_reason: "level_drip",
-              p_reference_id: `lvl_${lvl}`,
-            }),
-          ).catch((err: unknown) =>
-            console.warn("[credits] drip grant failed", err),
-          );
+          try {
+            const { data: newBalance, error } = await supabase.rpc(
+              "grant_photo_credits",
+              {
+                p_user_id: userId,
+                p_delta: dripAmount,
+                p_reason: "level_drip",
+                p_reference_id: `lvl_${lvl}`,
+              },
+            );
+            if (error) {
+              console.warn("[credits] drip grant failed", error);
+            } else {
+              creditsDelta += dripAmount;
+              if (typeof newBalance === "number") creditsLastBalance = newBalance;
+            }
+          } catch (err) {
+            console.warn("[credits] drip grant threw", err);
+          }
         }
         // Else: this level has a non-milestone catalog reward (mode_unlock /
         // photo_pack / feature_unlock). No drip — the catalog reward is the
         // celebration for this level.
+      }
+
+      if (creditsDelta > 0 && creditsLastBalance !== null) {
+        photoCreditsGranted = {
+          delta: creditsDelta,
+          reason: anyMilestone ? "milestone" : "level_drip",
+          newBalance: creditsLastBalance,
+        };
       }
     }
 
@@ -495,6 +554,7 @@ export async function processXpAndProgression(
     memoryCap,
     memoryNudge,
     unlockedFeatures,
+    photoCreditsGranted,
   };
 }
 
@@ -519,20 +579,35 @@ export async function recordTierUpgradeEvents(
   const tierLevel = tierTransitionToLevel(prevTier, newTier);
   if (tierLevel === 0) return; // no upgrade
 
-  const catalog = await loadCatalog(supabase);
+  const TIER_RANK: Record<string, number> = { free: 0, plus: 1, pro: 2 };
+  const prevRank = TIER_RANK[prevTier] ?? 0;
+  const newRank = TIER_RANK[newTier] ?? 0;
 
   // Tier upgrade is global; we celebrate per (user, character) the user
   // has a relationship with. Use the user's per-character level so we
   // don't celebrate a tier-locked reward they're still below the level for.
+  // Each character has its own personality_type → look up the matching
+  // JSON bundle so the user only sees rewards their character qualifies for.
   const { data: relationships } = await supabase
     .from("relationship_levels")
-    .select("character_id, level")
+    .select("character_id, level, characters!inner(personality_type)")
     .eq("user_id", userId);
 
   for (const rel of relationships ?? []) {
     const userLevel = (rel as { level: number }).level ?? 1;
     const characterId = (rel as { character_id: string }).character_id;
-    const upgradeRewards = getTierUpgradeRewards(catalog, prevTier, newTier, userLevel);
+    // PostgREST `!inner` join with single-row child returns the row as an
+    // array of length 1, not as an object. Pull the first (only) entry.
+    const charsField = (rel as { characters: unknown }).characters;
+    const charRow = Array.isArray(charsField) ? charsField[0] : charsField;
+    const personality =
+      (charRow as { personality_type?: string | null } | null)?.personality_type ?? null;
+
+    const bundle = getProgressionCatalog(personality);
+    const upgradeRewards: CatalogReward[] = bundle.rewards.filter((r) => {
+      const reqRank = TIER_RANK[r.tier_required] ?? 99;
+      return reqRank > prevRank && reqRank <= newRank && userLevel >= r.level;
+    });
     if (upgradeRewards.length === 0) continue;
 
     const upgradeRewardIds = upgradeRewards.map((r) => r.id);
