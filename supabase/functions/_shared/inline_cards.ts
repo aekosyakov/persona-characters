@@ -19,12 +19,108 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { findNearbyEvents } from "./concert_context.ts";
 
+export type Locale = "en" | "ru";
+
 export type InlineCardKind =
   | "events"
   | "music_recs"
   | "youtube_recs"
   | "twitch_live"
   | "tv_recs";
+
+// ─── Localized strings ─────────────────────────────────────────────────────
+//
+// Card titles + subtitles are user-facing UI text. They follow the same
+// locale resolution as the chat reply itself — `effectiveUserLanguage`
+// from chat_core (app locale > Cyrillic-regex fallback).
+//
+// Subtitle helpers do Russian plural rules properly: 1 / 2-4 / 5+
+// (`5 рекомендаций` not `5 рекомендация`).
+
+interface TitleTable {
+  picksForYou: string;
+  showsWorthWatching: string;
+  tracksToHear: string;
+  channelsWorthWatching: string;
+  eventsNearCity: (city: string) => string;
+  eventsNearYou: string;
+  liveOnTwitch: string;
+  upcomingOnTwitch: string;
+}
+
+interface SubtitleHelpers {
+  /** "5 picks" / "5 подборок" — subtitle on defer-built cards. */
+  picksCount: (n: number) => string;
+  /** "5 of 12 upcoming" / "5 из 12 предстоящих" — events. */
+  eventsUpcoming: (shown: number, total: number) => string;
+  /** "5 upcoming" / "5 предстоящих" — events when shown=total. */
+  eventsUpcomingSimple: (n: number) => string;
+  /** "5 live now" / "Сейчас в эфире: 5" — twitch. */
+  twitchLiveNow: (n: number) => string;
+  /** "5 upcoming" / "Скоро: 5" — twitch. */
+  twitchUpcoming: (n: number) => string;
+}
+
+function ruPlural(n: number, one: string, few: string, many: string): string {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs > 10 && abs < 20) return many;
+  if (last === 1) return one;
+  if (last >= 2 && last <= 4) return few;
+  return many;
+}
+
+const TITLES: Record<Locale, TitleTable> = {
+  en: {
+    picksForYou: "Picks for you",
+    showsWorthWatching: "Shows worth watching",
+    tracksToHear: "Tracks you'd love",
+    channelsWorthWatching: "Channels worth watching",
+    eventsNearCity: (city) => `Events near ${city}`,
+    eventsNearYou: "Events near you",
+    liveOnTwitch: "Live on Twitch",
+    upcomingOnTwitch: "Coming up on Twitch",
+  },
+  ru: {
+    picksForYou: "Подборка для тебя",
+    showsWorthWatching: "Что посмотреть",
+    tracksToHear: "Что послушать",
+    channelsWorthWatching: "Каналы для тебя",
+    eventsNearCity: (city) => `Концерты — ${city}`,
+    eventsNearYou: "Концерты рядом",
+    liveOnTwitch: "Сейчас на Twitch",
+    upcomingOnTwitch: "Скоро на Twitch",
+  },
+};
+
+const SUBTITLES: Record<Locale, SubtitleHelpers> = {
+  en: {
+    picksCount: (n) => `${n} ${n === 1 ? "pick" : "picks"}`,
+    eventsUpcoming: (shown, total) => `${shown} of ${total} upcoming`,
+    eventsUpcomingSimple: (n) => `${n} upcoming`,
+    twitchLiveNow: (n) => `${n} live now`,
+    twitchUpcoming: (n) => `${n} upcoming`,
+  },
+  ru: {
+    picksCount: (n) =>
+      `${n} ${ruPlural(n, "рекомендация", "рекомендации", "рекомендаций")}`,
+    eventsUpcoming: (shown, total) =>
+      `${shown} из ${total} ${ruPlural(total, "предстоящего", "предстоящих", "предстоящих")}`,
+    eventsUpcomingSimple: (n) =>
+      `${n} ${ruPlural(n, "предстоящий", "предстоящих", "предстоящих")}`,
+    twitchLiveNow: (n) => `Сейчас в эфире: ${n}`,
+    twitchUpcoming: (n) =>
+      `Скоро: ${n} ${ruPlural(n, "стрим", "стрима", "стримов")}`,
+  },
+};
+
+export function titlesFor(locale: Locale): TitleTable {
+  return TITLES[locale];
+}
+
+export function subtitlesFor(locale: Locale): SubtitleHelpers {
+  return SUBTITLES[locale];
+}
 
 export interface InlineCardItem {
   title: string;
@@ -57,6 +153,9 @@ export interface InlineCardDefer {
   /** What Claude should fill the card with — passed verbatim into the prompt
    *  instruction so the model knows what shape the items take. */
   itemHint: string;
+  /** Locale for postProcess to format the subtitle ("5 picks" vs
+   *  "5 рекомендаций"). Title is already localized at defer time. */
+  locale: Locale;
 }
 
 export type InlineCardResolution =
@@ -95,11 +194,15 @@ function kindForType(type: string): InlineCardKind | null {
  * Top-level dispatcher. Returns either a fully-built card (data available),
  * a `defer` marker (no data, ask Claude), or null (kind doesn't support a
  * defer path and there's no data either).
+ *
+ * `locale` controls user-facing strings ("Picks for you" vs "Подборка для
+ * тебя"). Chat_core supplies `effectiveUserLanguage` from the request.
  */
 export async function resolveInlineCard(
   supabase: SupabaseClient,
   userId: string,
   integrationContext: { type: string; data: string } | null | undefined,
+  locale: Locale = "en",
 ): Promise<InlineCardResolution> {
   if (!integrationContext) return null;
   const kind = kindForType(integrationContext.type);
@@ -108,15 +211,15 @@ export async function resolveInlineCard(
   try {
     switch (kind) {
       case "events":
-        return await buildEventsCard(supabase, userId);
+        return await buildEventsCard(supabase, userId, locale);
       case "music_recs":
-        return await buildMusicRecsCard(supabase, userId);
+        return await buildMusicRecsCard(supabase, userId, locale);
       case "youtube_recs":
-        return await buildYoutubeRecsCard(supabase, userId);
+        return await buildYoutubeRecsCard(supabase, userId, locale);
       case "twitch_live":
-        return await buildTwitchLiveCard(supabase, userId);
+        return await buildTwitchLiveCard(supabase, userId, locale);
       case "tv_recs":
-        return await buildTvRecsCard(supabase, userId);
+        return await buildTvRecsCard(supabase, userId, locale);
       default:
         return null;
     }
@@ -133,6 +236,7 @@ export async function resolveInlineCard(
 async function buildEventsCard(
   supabase: SupabaseClient,
   userId: string,
+  locale: Locale,
 ): Promise<InlineCardResolution> {
   const events = await findNearbyEvents(supabase, userId);
   if (!events || events.length === 0) return null;
@@ -140,30 +244,34 @@ async function buildEventsCard(
   const top = events.slice(0, 3);
   const city = top[0]?.city ?? "";
   const total = events.length;
+  const t = titlesFor(locale);
+  const sub = subtitlesFor(locale);
 
   const items: InlineCardItem[] = top.map((e) => ({
     title: e.artist || e.name,
-    subtitle: [e.venue, formatEventDate(e.date)].filter((s) => s).join(" · "),
+    subtitle: [e.venue, formatEventDate(e.date, locale)].filter((s) => s).join(" · "),
     url: e.ticketUrl,
     imageUrl: e.imageUrl,
-    badge: e.isTopArtist ? "Top artist" : undefined,
+    badge: e.isTopArtist ? (locale === "ru" ? "Топ-артист" : "Top artist") : undefined,
   }));
 
   return {
     ready: {
       kind: "events",
-      title: city ? `Events near ${city}` : "Events near you",
-      subtitle: total > top.length ? `${top.length} of ${total} upcoming` : `${top.length} upcoming`,
+      title: city ? t.eventsNearCity(city) : t.eventsNearYou,
+      subtitle: total > top.length
+        ? sub.eventsUpcoming(top.length, total)
+        : sub.eventsUpcomingSimple(top.length),
       accentHex: ACCENT.events,
       items,
     },
   };
 }
 
-function formatEventDate(yyyyMmDd: string): string {
+function formatEventDate(yyyyMmDd: string, locale: Locale = "en"): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(yyyyMmDd)) return yyyyMmDd;
   const d = new Date(yyyyMmDd + "T00:00:00Z");
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString(locale === "ru" ? "ru-RU" : "en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -182,6 +290,7 @@ function formatEventDate(yyyyMmDd: string): string {
 async function buildMusicRecsCard(
   supabase: SupabaseClient,
   userId: string,
+  locale: Locale,
 ): Promise<InlineCardResolution> {
   const { data: rows } = await supabase
     .from("music_listening_history")
@@ -204,11 +313,14 @@ async function buildMusicRecsCard(
     }
   }
 
+  const t = titlesFor(locale);
+
   if (dedupArtists.length > 0) {
     return {
       defer: {
         kind: "music_recs",
-        title: "Picks for you",
+        title: t.picksForYou,
+        locale,
         itemHint: [
           "5 tracks YOU (the character) want this person to hear NEXT — NEW songs,",
           "NOT echoes of what they already play. Anchor on their taste below, but pick",
@@ -226,7 +338,8 @@ async function buildMusicRecsCard(
   return {
     defer: {
       kind: "music_recs",
-      title: "Tracks you'd love",
+      title: t.tracksToHear,
+      locale,
       itemHint:
         "5 tracks YOU (the character) think this person should hear, grounded in the conversation and your own taste. " +
         "Each item: title = exact track name, subtitle = exact artist name. No URLs — server resolves them.",
@@ -243,6 +356,7 @@ async function buildMusicRecsCard(
 async function buildYoutubeRecsCard(
   supabase: SupabaseClient,
   userId: string,
+  locale: Locale,
 ): Promise<InlineCardResolution> {
   const { data: cache } = await supabase
     .from("youtube_context_cache")
@@ -261,11 +375,14 @@ async function buildYoutubeRecsCard(
     .filter((n) => n.length > 0)
     .slice(0, 12);
 
+  const t = titlesFor(locale);
+
   if (subscribedNames.length > 0) {
     return {
       defer: {
         kind: "youtube_recs",
-        title: "Picks for you",
+        title: t.picksForYou,
+        locale,
         itemHint: [
           "5 YouTube channels YOU (the character) want this person to discover NEXT —",
           "NEW channels, NOT the ones they're already subscribed to. Anchor on the",
@@ -283,7 +400,8 @@ async function buildYoutubeRecsCard(
   return {
     defer: {
       kind: "youtube_recs",
-      title: "Channels worth watching",
+      title: t.channelsWorthWatching,
+      locale,
       itemHint:
         "5 YouTube channels YOU (the character) actually find good, grounded in the conversation and your tastes. " +
         "Each item: title = channel name, subtitle = one-line vibe (4-7 words). No URLs — server constructs them.",
@@ -299,6 +417,7 @@ async function buildYoutubeRecsCard(
 async function buildTwitchLiveCard(
   supabase: SupabaseClient,
   userId: string,
+  locale: Locale,
 ): Promise<InlineCardResolution> {
   const { data: cache } = await supabase
     .from("twitch_context_cache")
@@ -341,7 +460,7 @@ async function buildTwitchLiveCard(
       if (!u.channelName) continue;
       items.push({
         title: u.title || u.channelName,
-        subtitle: [u.category, formatStreamStart(u.startTime)].filter(Boolean).join(" · "),
+        subtitle: [u.category, formatStreamStart(u.startTime, locale)].filter(Boolean).join(" · "),
         url: `https://twitch.tv/${u.channelName}`,
         extra: { is_live: false },
       });
@@ -351,22 +470,24 @@ async function buildTwitchLiveCard(
   if (items.length === 0) return null;
 
   const liveCount = liveNow.length;
+  const t = titlesFor(locale);
+  const sub = subtitlesFor(locale);
   return {
     ready: {
       kind: "twitch_live",
-      title: liveCount > 0 ? "Live on Twitch" : "Coming up on Twitch",
-      subtitle: liveCount > 0 ? `${liveCount} live now` : `${items.length} upcoming`,
+      title: liveCount > 0 ? t.liveOnTwitch : t.upcomingOnTwitch,
+      subtitle: liveCount > 0 ? sub.twitchLiveNow(liveCount) : sub.twitchUpcoming(items.length),
       accentHex: ACCENT.twitch_live,
       items,
     },
   };
 }
 
-function formatStreamStart(iso?: string): string {
+function formatStreamStart(iso?: string, locale: Locale = "en"): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleString("en-US", {
+  return d.toLocaleString(locale === "ru" ? "ru-RU" : "en-US", {
     weekday: "short",
     hour: "numeric",
     minute: "2-digit",
@@ -384,6 +505,7 @@ function formatStreamStart(iso?: string): string {
 async function buildTvRecsCard(
   supabase: SupabaseClient,
   userId: string,
+  locale: Locale,
 ): Promise<InlineCardResolution> {
   const { data: rows } = await supabase
     .from("user_watchlist")
@@ -393,22 +515,25 @@ async function buildTvRecsCard(
     .order("added_at", { ascending: false })
     .limit(20);
 
-  const titles = (rows ?? [])
+  const showTitles = (rows ?? [])
     .map((r) => (r.show_name ?? "").toString().trim())
     .filter((t) => t.length > 0);
 
-  if (titles.length > 0) {
+  const t = titlesFor(locale);
+
+  if (showTitles.length > 0) {
     return {
       defer: {
         kind: "tv_recs",
-        title: "Picks for you",
+        title: t.picksForYou,
+        locale,
         itemHint: [
           "5 TV series YOU (the character) want this person to watch NEXT — NEW shows,",
           "NOT ones they're already on. Anchor on the vibe of their watchlist below",
           "and recommend adjacent things they'd love.",
           "",
           "Already watching (DO NOT recommend these — they're already on it):",
-          ...titles.slice(0, 12).map((t) => `- ${t}`),
+          ...showTitles.slice(0, 12).map((s) => `- ${s}`),
           "",
           "Each item: title = exact show name (must NOT be one of the titles above), subtitle = one-line hook (4-7 words). No URLs — server resolves posters.",
         ].join("\n"),
@@ -419,7 +544,8 @@ async function buildTvRecsCard(
   return {
     defer: {
       kind: "tv_recs",
-      title: "Shows worth watching",
+      title: t.showsWorthWatching,
+      locale,
       itemHint:
         "5 TV series YOU (the character) think this person should watch, grounded in the conversation. " +
         "Each item: title = exact show name, subtitle = one-line hook (4-7 words). No URLs — server resolves posters.",
@@ -534,10 +660,11 @@ export async function buildDeferredInlineCard(
 
   if (items.length === 0) return null;
 
+  const sub = subtitlesFor(defer.locale);
   return {
     kind: defer.kind,
     title: defer.title,
-    subtitle: `${items.length} ${items.length === 1 ? "pick" : "picks"}`,
+    subtitle: sub.picksCount(items.length),
     accentHex: ACCENT[defer.kind],
     items,
   };

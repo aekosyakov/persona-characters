@@ -818,7 +818,12 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
   //   - defer path: no data → inject instruction so Claude generates items in
   //     his reply, then we parse + enrich into a card in postProcess
   // Failure is non-fatal — the chat reply still sends, just without a card.
-  const cardResolution = await resolveInlineCard(supabase, req.userId, req.integrationContext);
+  const cardResolution = await resolveInlineCard(
+    supabase,
+    req.userId,
+    req.integrationContext,
+    effectiveUserLanguage,
+  );
   const inlineCard = cardResolution && "ready" in cardResolution ? cardResolution.ready : null;
   const inlineCardDefer = cardResolution && "defer" in cardResolution ? cardResolution.defer : null;
 

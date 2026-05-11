@@ -27,7 +27,7 @@
 //      that is NOT an echo (nearby concerts, live streams now).
 
 import { assertEquals, assertStringIncludes } from "jsr:@std/assert@1";
-import { resolveInlineCard } from "./inline_cards.ts";
+import { resolveInlineCard, subtitlesFor, titlesFor } from "./inline_cards.ts";
 
 // ─── Minimal fake SupabaseClient ───────────────────────────────────────────
 // Builders call: supabase.from(table).select(...).eq(...).order(...).limit(...)
@@ -95,7 +95,7 @@ Deno.test("tv_recs: with watchlist → defer with exclusion list, NOT ready card
     ],
   });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -111,7 +111,7 @@ Deno.test("tv_recs: with watchlist → defer with exclusion list, NOT ready card
 Deno.test("tv_recs: no watchlist → defer with character-voice instruction (existing fallback)", async () => {
   const { client } = fakeSupabase({ user_watchlist: [] });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -130,7 +130,7 @@ Deno.test("music_recs: with listening history → defer with exclusion list, NOT
     ],
   });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "music_recs", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "music_recs", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -143,7 +143,7 @@ Deno.test("music_recs: with listening history → defer with exclusion list, NOT
 Deno.test("music_recs: no listening history → defer with character-voice instruction", async () => {
   const { client } = fakeSupabase({ music_listening_history: [] });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "music_recs", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "music_recs", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -166,7 +166,7 @@ Deno.test("youtube_recs: with subscriptions → defer with exclusion list, NOT r
     },
   });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -179,7 +179,7 @@ Deno.test("youtube_recs: with subscriptions → defer with exclusion list, NOT r
 Deno.test("youtube_recs: no cache → defer with character-voice instruction", async () => {
   const { client } = fakeSupabase({ youtube_context_cache: null });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -194,7 +194,7 @@ Deno.test("youtube_recs: cache present but needs_reauth → defer (treat as no d
     },
   });
   // deno-lint-ignore no-explicit-any
-  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" });
+  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" }, "en");
   if (!res || !("defer" in res)) {
     throw new Error("expected defer, got: " + JSON.stringify(res));
   }
@@ -221,3 +221,102 @@ Deno.test("resolveInlineCard: returns null for unknown integration type", async 
 // not user echo. We don't deeply test them here (they involve external HTTP
 // in events' case); the contract that matters is: tv/music/youtube never go
 // down the "ready with user's own data" branch.
+
+// ─── Localization ──────────────────────────────────────────────────────────
+// Card titles + subtitles follow chat_core's effectiveUserLanguage. RU users
+// must not see English "Picks for you" / "5 picks" headers.
+
+Deno.test("tv_recs RU: title and defer.locale are localized", async () => {
+  const { client } = fakeSupabase({
+    user_watchlist: [
+      { tvmaze_show_id: 1, show_name: "Outlander", show_status: "Running", genres: ["Drama"] },
+    ],
+  });
+  // deno-lint-ignore no-explicit-any
+  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" }, "ru");
+  if (!res || !("defer" in res)) throw new Error("expected defer");
+  assertEquals(res.defer.title, "Подборка для тебя");
+  assertEquals(res.defer.locale, "ru");
+});
+
+Deno.test("tv_recs RU no-data fallback: title is localized too", async () => {
+  const { client } = fakeSupabase({ user_watchlist: [] });
+  // deno-lint-ignore no-explicit-any
+  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" }, "ru");
+  if (!res || !("defer" in res)) throw new Error("expected defer");
+  assertEquals(res.defer.title, "Что посмотреть");
+  assertEquals(res.defer.locale, "ru");
+});
+
+Deno.test("music_recs RU: title localized", async () => {
+  const { client } = fakeSupabase({
+    music_listening_history: [{ track_title: "X", artist: "Y", album: null, artwork_url: null, recorded_at: "" }],
+  });
+  // deno-lint-ignore no-explicit-any
+  const res = await resolveInlineCard(client as any, "user-1", { type: "music_recs", data: "" }, "ru");
+  if (!res || !("defer" in res)) throw new Error("expected defer");
+  assertEquals(res.defer.title, "Подборка для тебя");
+});
+
+Deno.test("youtube_recs RU: title localized", async () => {
+  const { client } = fakeSupabase({
+    youtube_context_cache: { context_json: { subscriptionAvatars: [{ name: "X" }], totalSubscriptions: 1 } },
+  });
+  // deno-lint-ignore no-explicit-any
+  const res = await resolveInlineCard(client as any, "user-1", { type: "youtube_recs", data: "" }, "ru");
+  if (!res || !("defer" in res)) throw new Error("expected defer");
+  assertEquals(res.defer.title, "Подборка для тебя");
+});
+
+// ─── Title/subtitle tables ─────────────────────────────────────────────────
+
+Deno.test("titlesFor: EN and RU have all keys distinct", () => {
+  const en = titlesFor("en");
+  const ru = titlesFor("ru");
+  assertEquals(en.picksForYou !== ru.picksForYou, true);
+  assertEquals(en.eventsNearCity("Amsterdam"), "Events near Amsterdam");
+  assertEquals(ru.eventsNearCity("Амстердам"), "Концерты — Амстердам");
+});
+
+Deno.test("subtitlesFor RU: picksCount uses proper plural (1/2-4/5+)", () => {
+  const ru = subtitlesFor("ru");
+  assertEquals(ru.picksCount(1), "1 рекомендация");
+  assertEquals(ru.picksCount(2), "2 рекомендации");
+  assertEquals(ru.picksCount(3), "3 рекомендации");
+  assertEquals(ru.picksCount(4), "4 рекомендации");
+  assertEquals(ru.picksCount(5), "5 рекомендаций");
+  // teens family always "many"
+  assertEquals(ru.picksCount(11), "11 рекомендаций");
+  assertEquals(ru.picksCount(12), "12 рекомендаций");
+  assertEquals(ru.picksCount(21), "21 рекомендация");
+});
+
+Deno.test("subtitlesFor EN: picksCount uses correct singular/plural", () => {
+  const en = subtitlesFor("en");
+  assertEquals(en.picksCount(1), "1 pick");
+  assertEquals(en.picksCount(2), "2 picks");
+  assertEquals(en.picksCount(5), "5 picks");
+});
+
+Deno.test("subtitlesFor RU: twitch live + upcoming localized", () => {
+  const ru = subtitlesFor("ru");
+  assertEquals(ru.twitchLiveNow(3), "Сейчас в эфире: 3");
+  assertEquals(ru.twitchUpcoming(1), "Скоро: 1 стрим");
+  assertEquals(ru.twitchUpcoming(2), "Скоро: 2 стрима");
+  assertEquals(ru.twitchUpcoming(5), "Скоро: 5 стримов");
+});
+
+// Default locale fallback — code paths that don't pass locale should still
+// produce a sane (English) card, never a missing-key crash.
+Deno.test("resolveInlineCard: omitted locale defaults to en", async () => {
+  const { client } = fakeSupabase({
+    user_watchlist: [
+      { tvmaze_show_id: 1, show_name: "Outlander", show_status: "Running", genres: ["Drama"] },
+    ],
+  });
+  // deno-lint-ignore no-explicit-any
+  const res = await resolveInlineCard(client as any, "user-1", { type: "tv_shows", data: "" });
+  if (!res || !("defer" in res)) throw new Error("expected defer");
+  assertEquals(res.defer.title, "Picks for you");
+  assertEquals(res.defer.locale, "en");
+});
