@@ -171,7 +171,12 @@ function formatEventDate(yyyyMmDd: string): string {
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// Music — recent tracks with artwork; defers when no listening history.
+// Music — anchored defer. We never emit a "ready" card that echoes the
+// user's own listening history back to them as a "recommendation"
+// (that bug shipped, was visible in prod through 2026-04-28: card
+// titled "Recently in your rotation" listing tracks the user just
+// played). Instead the recent tracks become a taste anchor + exclusion
+// list passed to Claude.
 // ───────────────────────────────────────────────────────────────────────────
 
 async function buildMusicRecsCard(
@@ -185,32 +190,37 @@ async function buildMusicRecsCard(
     .order("recorded_at", { ascending: false })
     .limit(40);
 
+  const dedupArtists: string[] = [];
   if (rows && rows.length > 0) {
     const seen = new Set<string>();
-    const dedup: typeof rows = [];
     for (const r of rows) {
-      const key = `${(r.track_title ?? "").toLowerCase()}::${(r.artist ?? "").toLowerCase()}`;
+      const artist = (r.artist ?? "").toString().trim();
+      if (!artist) continue;
+      const key = artist.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-      dedup.push(r);
-      if (dedup.length >= 5) break;
+      dedupArtists.push(artist);
+      if (dedupArtists.length >= 12) break;
     }
-    if (dedup.length > 0) {
-      const items: InlineCardItem[] = dedup.map((r) => ({
-        title: r.track_title || "Unknown",
-        subtitle: r.artist || "",
-        imageUrl: r.artwork_url ?? undefined,
-      }));
-      return {
-        ready: {
-          kind: "music_recs",
-          title: "Recently in your rotation",
-          subtitle: `${items.length} tracks`,
-          accentHex: ACCENT.music_recs,
-          items,
-        },
-      };
-    }
+  }
+
+  if (dedupArtists.length > 0) {
+    return {
+      defer: {
+        kind: "music_recs",
+        title: "Picks for you",
+        itemHint: [
+          "5 tracks YOU (the character) want this person to hear NEXT — NEW songs,",
+          "NOT echoes of what they already play. Anchor on their taste below, but pick",
+          "something they haven't been spinning lately.",
+          "",
+          "Recently in their rotation (DO NOT recommend these artists — they're already listening):",
+          ...dedupArtists.map((a) => `- ${a}`),
+          "",
+          "Each item: title = exact track name, subtitle = exact artist name (must NOT be one of the artists above). No URLs — server resolves them.",
+        ].join("\n"),
+      },
+    };
   }
 
   return {
@@ -225,7 +235,9 @@ async function buildMusicRecsCard(
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// YouTube — top subscriptions; defers when not connected / cache empty.
+// YouTube — anchored defer. Same anti-echo rule as tv_recs / music_recs:
+// when the user has subscriptions cached, they become a taste signal
+// for recommending NEW channels, not the recommendation itself.
 // ───────────────────────────────────────────────────────────────────────────
 
 async function buildYoutubeRecsCard(
@@ -244,20 +256,26 @@ async function buildYoutubeRecsCard(
     ? []
     : ((ctx.subscriptionAvatars ?? []) as Array<{ name?: string; avatarUrl?: string }>);
 
-  if (avatars.length > 0) {
-    const totalSubs = (ctx!.totalSubscriptions as number | undefined) ?? avatars.length;
-    const items: InlineCardItem[] = avatars.slice(0, 5).map((a) => ({
-      title: a.name || "Channel",
-      subtitle: "Subscribed",
-      imageUrl: a.avatarUrl,
-    }));
+  const subscribedNames = avatars
+    .map((a) => (a.name ?? "").trim())
+    .filter((n) => n.length > 0)
+    .slice(0, 12);
+
+  if (subscribedNames.length > 0) {
     return {
-      ready: {
+      defer: {
         kind: "youtube_recs",
-        title: "Your YouTube",
-        subtitle: `${items.length} of ${totalSubs} subscriptions`,
-        accentHex: ACCENT.youtube_recs,
-        items,
+        title: "Picks for you",
+        itemHint: [
+          "5 YouTube channels YOU (the character) want this person to discover NEXT —",
+          "NEW channels, NOT the ones they're already subscribed to. Anchor on the",
+          "vibe of their subscriptions below; pick adjacent things they'd love.",
+          "",
+          "Already subscribed (DO NOT recommend these channels — they already follow them):",
+          ...subscribedNames.map((n) => `- ${n}`),
+          "",
+          "Each item: title = channel name (must NOT be one of the names above), subtitle = one-line vibe (4-7 words). No URLs — server constructs them.",
+        ].join("\n"),
       },
     };
   }
@@ -356,7 +374,11 @@ function formatStreamStart(iso?: string): string {
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// TV — watchlist with posters; defers when watchlist empty.
+// TV — anchored defer. This is the production bug surfaced on 2026-05-09:
+// user asked "что смотришь?" and got back a card titled "On your
+// watchlist" with their own shows. The fix mirrors the Friday Watchlist
+// ritual (`ritual_emit.ts:1290`): watchlist is an EXCLUSION list and
+// taste signal, never the recommendation itself.
 // ───────────────────────────────────────────────────────────────────────────
 
 async function buildTvRecsCard(
@@ -365,31 +387,31 @@ async function buildTvRecsCard(
 ): Promise<InlineCardResolution> {
   const { data: rows } = await supabase
     .from("user_watchlist")
-    .select("tvmaze_show_id, show_name, show_image, show_status, genres")
+    .select("show_name, show_status, genres")
     .eq("user_id", userId)
     .eq("is_active", true)
     .order("added_at", { ascending: false })
-    .limit(8);
+    .limit(20);
 
-  if (rows && rows.length > 0) {
-    const items: InlineCardItem[] = rows.map((r) => {
-      const genre = r.genres?.[0] ?? "";
-      const status = r.show_status ?? "";
-      const subtitle = [genre, status].filter((s) => s).join(" · ");
-      return {
-        title: r.show_name,
-        subtitle,
-        imageUrl: r.show_image ?? undefined,
-        url: `https://www.tvmaze.com/shows/${r.tvmaze_show_id}`,
-      };
-    });
+  const titles = (rows ?? [])
+    .map((r) => (r.show_name ?? "").toString().trim())
+    .filter((t) => t.length > 0);
+
+  if (titles.length > 0) {
     return {
-      ready: {
+      defer: {
         kind: "tv_recs",
-        title: "On your watchlist",
-        subtitle: `${items.length} ${items.length === 1 ? "show" : "shows"}`,
-        accentHex: ACCENT.tv_recs,
-        items,
+        title: "Picks for you",
+        itemHint: [
+          "5 TV series YOU (the character) want this person to watch NEXT — NEW shows,",
+          "NOT ones they're already on. Anchor on the vibe of their watchlist below",
+          "and recommend adjacent things they'd love.",
+          "",
+          "Already watching (DO NOT recommend these — they're already on it):",
+          ...titles.slice(0, 12).map((t) => `- ${t}`),
+          "",
+          "Each item: title = exact show name (must NOT be one of the titles above), subtitle = one-line hook (4-7 words). No URLs — server resolves posters.",
+        ].join("\n"),
       },
     };
   }
