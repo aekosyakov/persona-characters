@@ -223,6 +223,12 @@ export interface ChatCoreRequest {
   chipType?: string;
   /** Pickup mode — messages already saved by client, skip insert & batch wait, just combine and respond */
   pickup?: boolean;
+  /** Client-issued idempotency key — UUID minted once per user tap, sent
+   *  by both the chat-stream request path and the direct saveUserMessage
+   *  client insert. Both inserts collapse via UNIQUE
+   *  (conversation_id, client_message_id) so duplicate dispatches surface
+   *  as a single DB row regardless of which path runs second. */
+  clientMessageId?: string | null;
   /**
    * Active app locale on the client side, normalised to "en" / "ru".
    *
@@ -369,6 +375,7 @@ interface PreparedChat {
   triggerContext?: Record<string, string>;
   platform: Platform;
   authHeader?: string;
+  clientMessageId?: string | null;
   imageQuotaRemaining: number;
   imageQuotaLimit: number;
   visualIdentity: Record<string, string> | null;
@@ -1143,6 +1150,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
       photoRequest: req.photoRequest,
       imageUrl: req.imageUrl,
       platform: req.platform,
+      clientMessageId: req.clientMessageId,
     },
   );
   // Use the potentially-updated history from batching
@@ -1177,6 +1185,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     triggerContext: req.triggerContext,
     platform: req.platform,
     authHeader: req.authHeader,
+    clientMessageId: req.clientMessageId,
     imageQuotaRemaining,
     imageQuotaLimit: imageLimit,
     visualIdentity: (character.visual_identity as Record<string, string>) ?? null,
@@ -1280,6 +1289,7 @@ async function postProcess(
       content: content || "[Photo]",
       metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
       platform,
+      clientMessageId: prepared.clientMessageId,
       source: "postProcess:earlySave",
     });
   }

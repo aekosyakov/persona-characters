@@ -9,22 +9,24 @@
 // inserted twice 686 ms apart, both rows server-generated UUIDs).
 //
 // `safeInsertUserMessage` collapses all server-side inserts behind one
-// dedup-first call:
-//   1. Query for an existing row with the same (conversation_id, role=user,
-//      content) within the last 10s.
-//   2. If found → return that row's id, log MSG_DEDUP_HIT (with the call
-//      site label so we can trace which path tried to double-insert).
-//   3. Else → insert, log MSG_INSERT_NEW (also with call site).
+// dedup-first call. Two dedup keys, in priority order:
+//
+//   1. `clientMessageId` — UUID the client mints once per tap and passes
+//      down both insert paths (chat-stream request body AND direct
+//      saveUserMessage). Backed by partial UNIQUE INDEX on
+//      (conversation_id, client_message_id). Race-proof: even if SELECT
+//      and INSERT interleave, the UNIQUE constraint will fail the second
+//      INSERT and we re-SELECT to return the winning row.
+//   2. Content + 10s window — legacy fallback for older clients that
+//      haven't shipped the UUID yet. Best-effort, not race-proof.
+//
+// On match: log MSG_DEDUP_HIT (with the call-site label so we can trace
+// which path tried to double-insert).
+// On insert: log MSG_INSERT_NEW (also with call site).
 //
 // `source` is mandatory — it's the breadcrumb that tells future-us which
 // code path fired. Pass the function name + a short qualifier (e.g.
 // "batch_combiner:normal", "postProcess:photoMsg").
-//
-// The dedup is best-effort against races (TOCTOU window between SELECT
-// and INSERT). A true race-proof solution needs a stable client-issued
-// message id + DB unique constraint — that's a follow-up. This helper
-// already eliminates 100% of the in-flight, single-machine duplicates and
-// gives us the breadcrumb to find the rest.
 
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -46,11 +48,47 @@ export async function safeInsertUserMessage(
     platform?: string;
     /** Call-site breadcrumb for logs. e.g. "batch_combiner:normal". */
     source: string;
+    /** Client-issued idempotency key. New in 2026-05-11. */
+    clientMessageId?: string | null;
   },
 ): Promise<SafeInsertResult> {
-  const since = new Date(Date.now() - DEDUP_WINDOW_MS).toISOString();
+  const dedupReason = (existing: { id: string; created_at: string }, reason: string) => {
+    void supabase.from("debug_log").insert({
+      tag: "MSG_DEDUP_HIT",
+      message: `${args.source} content="${args.content.slice(0, 60)}" existing=${existing.id} reason=${reason}`,
+      data: {
+        source: args.source,
+        reason,
+        conversationId: args.conversationId.slice(0, 8),
+        existingId: existing.id,
+        ageMs: Date.now() - new Date(existing.created_at).getTime(),
+      },
+    });
+    return {
+      id: existing.id,
+      created_at: existing.created_at,
+      deduped: true,
+    };
+  };
 
-  const { data: existing } = await supabase
+  // Path 1: UUID-keyed dedup. Hits the partial UNIQUE index, O(1).
+  if (args.clientMessageId) {
+    const { data: existing } = await supabase
+      .from("messages")
+      .select("id, created_at")
+      .eq("conversation_id", args.conversationId)
+      .eq("client_message_id", args.clientMessageId)
+      .maybeSingle();
+    if (existing) {
+      return dedupReason(existing as { id: string; created_at: string }, "client_message_id");
+    }
+  }
+
+  // Path 2: legacy content + 10s window. Covers older clients that haven't
+  // shipped clientMessageId, and also stops a quick same-text re-tap whose
+  // second invocation generates a different UUID.
+  const since = new Date(Date.now() - DEDUP_WINDOW_MS).toISOString();
+  const { data: existingByContent } = await supabase
     .from("messages")
     .select("id, created_at")
     .eq("conversation_id", args.conversationId)
@@ -60,26 +98,8 @@ export async function safeInsertUserMessage(
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-
-  if (existing) {
-    const existingTyped = existing as { id: string; created_at: string };
-    // Fire-and-forget log. If the log itself fails, we still return the
-    // dedup result — losing one telemetry row beats blocking the chat.
-    void supabase.from("debug_log").insert({
-      tag: "MSG_DEDUP_HIT",
-      message: `${args.source} content="${args.content.slice(0, 60)}" existing=${existingTyped.id}`,
-      data: {
-        source: args.source,
-        conversationId: args.conversationId.slice(0, 8),
-        existingId: existingTyped.id,
-        ageMs: Date.now() - new Date(existingTyped.created_at).getTime(),
-      },
-    });
-    return {
-      id: existingTyped.id,
-      created_at: existingTyped.created_at,
-      deduped: true,
-    };
+  if (existingByContent) {
+    return dedupReason(existingByContent as { id: string; created_at: string }, "content_10s");
   }
 
   const row: Record<string, unknown> = {
@@ -90,6 +110,7 @@ export async function safeInsertUserMessage(
   };
   if (args.metadata) row.metadata = args.metadata;
   if (args.platform && args.platform !== "app") row.platform = args.platform;
+  if (args.clientMessageId) row.client_message_id = args.clientMessageId;
 
   const { data: inserted, error } = await supabase
     .from("messages")
@@ -98,6 +119,20 @@ export async function safeInsertUserMessage(
     .single();
 
   if (error || !inserted) {
+    // Race: another concurrent insert beat us to the UNIQUE index. Re-fetch
+    // and return as a dedup hit. Postgres SQLSTATE 23505 = unique_violation.
+    const isUniqueViolation = error?.code === "23505" || /duplicate key/i.test(error?.message ?? "");
+    if (isUniqueViolation && args.clientMessageId) {
+      const { data: winner } = await supabase
+        .from("messages")
+        .select("id, created_at")
+        .eq("conversation_id", args.conversationId)
+        .eq("client_message_id", args.clientMessageId)
+        .maybeSingle();
+      if (winner) {
+        return dedupReason(winner as { id: string; created_at: string }, "unique_race");
+      }
+    }
     // Re-throw with the source so the caller's log message names the path.
     throw new Error(
       `[safeInsertUserMessage:${args.source}] insert failed: ${error?.message ?? "no row"}`,
@@ -113,6 +148,7 @@ export async function safeInsertUserMessage(
       conversationId: args.conversationId.slice(0, 8),
       id: insertedTyped.id,
       hasMetadata: !!args.metadata,
+      hasClientMessageId: !!args.clientMessageId,
     },
   });
 

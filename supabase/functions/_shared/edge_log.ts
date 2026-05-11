@@ -80,7 +80,13 @@ export function createEdgeLogger(
     const sb = _getClient();
     if (!sb) return;
     try {
-      await sb.from("debug_log").insert({
+      // Cast: supabase-js v2 generics resolve `from("debug_log").insert(...)`
+      // to `never` because the inferred Database type doesn't include
+      // debug_log columns. The DB shape is well-known and stable; the cast
+      // unblocks deno check across all edge functions that bundle this
+      // helper (chat-stream, etc.). Switch to a typed Database<> generic
+      // when we wire one in centrally.
+      const row: Record<string, unknown> = {
         tag: `EDGE:${fn}`,
         message: level,
         data: {
@@ -89,7 +95,9 @@ export function createEdgeLogger(
           ms: Date.now() - t0,
           ...data,
         },
-      });
+      };
+      // deno-lint-ignore no-explicit-any
+      await sb.from("debug_log").insert(row as any);
     } catch (err) {
       // Logging must never break the handler.
       console.error(`[edge_log] ${fn}:${level} insert failed:`, err);

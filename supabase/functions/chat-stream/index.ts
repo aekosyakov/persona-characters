@@ -42,6 +42,13 @@ interface ChatRequest {
    *  style example pools — see ChatCoreRequest.appLanguage. Optional;
    *  the server falls back to a Cyrillic-regex on the message text. */
   app_language?: "en" | "ru";
+  /** Client-issued idempotency key (UUID v4). Minted once per send
+   *  action; passed by both this request and the parallel direct
+   *  saveUserMessage insert path the client uses during streaming. Server
+   *  routes it into safeInsertUserMessage which dedups via partial
+   *  UNIQUE (conversation_id, client_message_id). Optional — older
+   *  clients fall back to the content-window dedup. */
+  client_message_id?: string;
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -92,6 +99,7 @@ Deno.serve(async (req: Request) => {
       chip_type: chipType,
       pickup,
       app_language: appLanguage,
+      client_message_id: clientMessageId,
     } = (await req.json()) as ChatRequest;
 
     if ((!content || content.trim().length === 0) && !imageUrl && !trigger && !pickup) {
@@ -139,6 +147,7 @@ Deno.serve(async (req: Request) => {
       chipType: chipType,
       pickup: pickup ?? false,
       appLanguage: appLanguage,
+      clientMessageId: clientMessageId,
     });
 
     // --- 4. Build SSE response stream ---
