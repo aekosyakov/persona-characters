@@ -305,7 +305,6 @@
   "packs": [
     {
       "id": "base",
-      "level": 1,
       "tier_required": "free",
       "accent_color": "#8B7355",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_base.jpg?v=20260505",
@@ -544,7 +543,6 @@
     },
     {
       "id": "night",
-      "level": 4,
       "tier_required": "free",
       "accent_color": "#1E40AF",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_night.jpg?v=20260505",
@@ -629,7 +627,6 @@
     },
     {
       "id": "style",
-      "level": 7,
       "tier_required": "free",
       "accent_color": "#EC4899",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_style.jpg?v=20260505",
@@ -728,7 +725,6 @@
     },
     {
       "id": "date",
-      "level": 11,
       "tier_required": "free",
       "accent_color": "#DB2777",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_date.jpg?v=20260505",
@@ -799,7 +795,6 @@
     },
     {
       "id": "vibe",
-      "level": 18,
       "tier_required": "free",
       "accent_color": "#F97316",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_vibe.jpg?v=20260505",
@@ -884,7 +879,6 @@
     },
     {
       "id": "real",
-      "level": 28,
       "tier_required": "free",
       "accent_color": "#DB7263",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_real.jpg?v=20260505",
@@ -999,7 +993,6 @@
     },
     {
       "id": "active",
-      "level": 32,
       "tier_required": "free",
       "accent_color": "#059669",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_active.jpg?v=20260505",
@@ -1116,7 +1109,6 @@
     },
     {
       "id": "after_dark",
-      "level": 41,
       "tier_required": "free",
       "accent_color": "#831843",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_after_dark.jpg?v=20260505",
@@ -1130,7 +1122,6 @@
     },
     {
       "id": "cinematic",
-      "level": 45,
       "tier_required": "free",
       "accent_color": "#4338CA",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_cinematic.jpg?v=20260505",
@@ -1203,7 +1194,6 @@
     },
     {
       "id": "party",
-      "level": 46,
       "tier_required": "free",
       "accent_color": "#A21CAF",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_party.jpg?v=20260505",
@@ -1276,7 +1266,6 @@
   "modes": [
     {
       "id": "charmer",
-      "level": 13,
       "tier_required": "free",
       "accent_color": "#9F1239",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_charmer.jpg?v=20260505",
@@ -1295,7 +1284,6 @@
     },
     {
       "id": "vampire",
-      "level": 24,
       "tier_required": "free",
       "accent_color": "#7F1D1D",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_vampire.jpg?v=20260505",
@@ -1314,7 +1302,6 @@
     },
     {
       "id": "anime",
-      "level": 29,
       "tier_required": "free",
       "accent_color": "#F472B6",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_anime.jpg?v=20260509",
@@ -1333,7 +1320,6 @@
     },
     {
       "id": "rockstar",
-      "level": 34,
       "tier_required": "free",
       "accent_color": "#C026D3",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_rockstar.jpg?v=20260505",
@@ -1352,7 +1338,6 @@
     },
     {
       "id": "royalty",
-      "level": 43,
       "tier_required": "free",
       "accent_color": "#F59E0B",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_royalty.jpg?v=20260505",

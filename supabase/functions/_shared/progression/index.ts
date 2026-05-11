@@ -11,6 +11,11 @@
 //
 // Per-character flavor (`character_rewards_flavor`) stays in the DB — it's
 // genuinely per-character override data, not catalog reference.
+//
+// Level discipline: a reward's `level` is stored exactly once, on the
+// `rewards[]` row. Packs, modes and rituals consult that row at lookup
+// time — they never carry a denormalised `level` field of their own.
+// `scripts/check_progression_consistency.ts` enforces this; tests pin it.
 
 import supportive from "./supportive.json" with { type: "json" };
 import mysterious from "./mysterious.json" with { type: "json" };
@@ -40,10 +45,10 @@ export interface CatalogReward {
 
 export interface CatalogPack {
   id: string;
-  /** Unlock level — denormalised from the matching `photo_pack` reward
-   *  in `rewards[]`. Lets clients render pack cards / next-unlock indicators
-   *  without a cross-reference dance. Same level as `rewards[type=photo_pack
-   *  payload.pack_id=id].level`. */
+  /** Unlock level — looked up at runtime from the matching `photo_pack`
+   *  reward in `rewards[]`. The JSON file does NOT store this field;
+   *  editing `rewards[type=photo_pack, payload.pack_id=X].level`
+   *  is the only place that moves a pack's unlock level. */
   level: number;
   tier_required: string;
   accent_color: string | null;
@@ -70,7 +75,8 @@ export interface CatalogPack {
 
 export interface CatalogMode {
   id: string;
-  /** Unlock level + tier — same denormalisation as packs. */
+  /** Unlock level — same lookup rule as packs (sourced from the
+   *  `mode_unlock` reward, not stored on the mode entry). */
   level: number;
   tier_required: string;
   accent_color: string | null;
@@ -90,11 +96,72 @@ export interface ProgressionCatalog {
   modes: CatalogMode[];
 }
 
+// ─── Raw JSON shapes ────────────────────────────────────────────────────────
+// The on-disk JSON omits `level` from packs and modes; we add it back
+// during module init from the matching reward entry.
+
+type RawCatalogPack = Omit<CatalogPack, "level"> & { level?: number };
+type RawCatalogMode = Omit<CatalogMode, "level"> & { level?: number };
+
+interface RawProgressionCatalog {
+  personality_type: Personality;
+  version: string;
+  rewards: CatalogReward[];
+  packs: RawCatalogPack[];
+  modes: RawCatalogMode[];
+}
+
+/** Build a fully-enriched ProgressionCatalog from raw JSON, joining each
+ *  pack and mode against its backing reward to resolve `level`. Throws if
+ *  the JSON references a pack/mode id that has no reward (orphan), which
+ *  would otherwise surface as a confusing runtime NaN downstream. */
+function buildCatalog(raw: RawProgressionCatalog): ProgressionCatalog {
+  const packLevelById = new Map<string, number>();
+  const modeLevelById = new Map<string, number>();
+  for (const r of raw.rewards) {
+    if (r.type === "photo_pack") {
+      const id = (r.payload as { pack_id?: string }).pack_id;
+      if (id) packLevelById.set(id, r.level);
+    } else if (r.type === "mode_unlock") {
+      const id = (r.payload as { mode_id?: string }).mode_id;
+      if (id) modeLevelById.set(id, r.level);
+    }
+  }
+
+  const packs: CatalogPack[] = raw.packs.map((p) => {
+    const level = packLevelById.get(p.id);
+    if (level === undefined) {
+      throw new Error(
+        `[progression:${raw.personality_type}] pack "${p.id}" has no backing photo_pack reward`,
+      );
+    }
+    return { ...p, level };
+  });
+
+  const modes: CatalogMode[] = raw.modes.map((m) => {
+    const level = modeLevelById.get(m.id);
+    if (level === undefined) {
+      throw new Error(
+        `[progression:${raw.personality_type}] mode "${m.id}" has no backing mode_unlock reward`,
+      );
+    }
+    return { ...m, level };
+  });
+
+  return {
+    personality_type: raw.personality_type,
+    version: raw.version,
+    rewards: raw.rewards,
+    packs,
+    modes,
+  };
+}
+
 const CATALOGS: Record<Personality, ProgressionCatalog> = {
-  supportive: supportive as ProgressionCatalog,
-  mysterious: mysterious as ProgressionCatalog,
-  intellectual: intellectual as ProgressionCatalog,
-  provocative: provocative as ProgressionCatalog,
+  supportive: buildCatalog(supportive as RawProgressionCatalog),
+  mysterious: buildCatalog(mysterious as RawProgressionCatalog),
+  intellectual: buildCatalog(intellectual as RawProgressionCatalog),
+  provocative: buildCatalog(provocative as RawProgressionCatalog),
 };
 
 /**
@@ -174,6 +241,27 @@ export function getModesForPersonality(
   personality: Personality | string | null | undefined,
 ): CatalogMode[] {
   return getProgressionCatalog(personality).modes;
+}
+
+/** Look up the unlock level for a ritual that has a `ritual_unlock`
+ *  reward row in the catalog. Returns null for rituals without a JSON
+ *  entry (e.g. `daily_look` — a default-enabled ritual whose level
+ *  lives only in `_shared/rituals.ts`). The personality-agnostic
+ *  invariant ("all four personalities pin the same level for the same
+ *  ritual") is enforced separately by `rituals.ts` at module init and
+ *  by `scripts/check_progression_consistency.ts`. */
+export function getRitualUnlockLevel(
+  personality: Personality | string | null | undefined,
+  ritualId: string,
+): number | null {
+  const catalog = getProgressionCatalog(personality);
+  for (const r of catalog.rewards) {
+    if (r.type !== "ritual_unlock") continue;
+    if ((r.payload as { ritual_id?: string }).ritual_id === ritualId) {
+      return r.level;
+    }
+  }
+  return null;
 }
 
 /** Catalog version stamp from any personality (they all carry the same

@@ -6,6 +6,20 @@
 // without a schema change when sub-specs I/J/K go live.
 //
 // Spec: docs/superpowers/specs/2026-05-03-rituals-design.md § 5
+//
+// Level discipline: `unlock_level` for rituals that have a `ritual_unlock`
+// reward (weekly_playlist, friday_watchlist, city_radar) is resolved from
+// `_shared/progression/{personality}.json` at module init. Rituals without
+// a JSON entry (`daily_look` — default-enabled at low level) keep an
+// inline fallback here. The resolver enforces cross-personality
+// consistency: if the same ritual carries different levels in different
+// personality catalogs, module init throws and the edge function refuses
+// to boot — loud failure beats silent UI/cron desync.
+
+import {
+  getProgressionCatalog,
+  type Personality,
+} from "./progression/index.ts";
 
 export type RitualId =
   | "daily_look"
@@ -59,6 +73,58 @@ export interface RitualDefinition {
   unlock_level: number;
 }
 
+/** Default `unlock_level` for rituals that have no `ritual_unlock` reward
+ *  in the progression JSONs. Only `daily_look` qualifies today — a
+ *  default-enabled ritual whose unlock isn't celebrated as a reward card,
+ *  so it lives only here. Adding a `ritual_unlock` row for any other
+ *  ritual makes its level edit-from-JSON automatically (see resolver
+ *  below). */
+const RITUAL_LEVEL_FALLBACK: Partial<Record<RitualId, number>> = {
+  daily_look: 3,
+};
+
+const ALL_PERSONALITIES: Personality[] = [
+  "supportive",
+  "mysterious",
+  "intellectual",
+  "provocative",
+];
+
+/** Resolve a ritual's unlock level from the progression JSONs at module
+ *  init. Throws if (a) the ritual has no `ritual_unlock` reward in any
+ *  personality AND no fallback, or (b) the ritual exists in multiple
+ *  personalities at different levels — that's a content-drift bug the
+ *  edge function should refuse to boot on. */
+function resolveRitualUnlockLevel(ritualId: RitualId): number {
+  const seen = new Map<Personality, number>();
+  for (const p of ALL_PERSONALITIES) {
+    const catalog = getProgressionCatalog(p);
+    for (const r of catalog.rewards) {
+      if (r.type !== "ritual_unlock") continue;
+      if ((r.payload as { ritual_id?: string }).ritual_id !== ritualId) continue;
+      seen.set(p, r.level);
+    }
+  }
+  if (seen.size === 0) {
+    const fallback = RITUAL_LEVEL_FALLBACK[ritualId];
+    if (fallback === undefined) {
+      throw new Error(
+        `[rituals] no ritual_unlock reward or fallback for "${ritualId}"`,
+      );
+    }
+    return fallback;
+  }
+  const distinct = new Set(seen.values());
+  if (distinct.size !== 1) {
+    throw new Error(
+      `[rituals] ritual "${ritualId}" has different unlock_level across personalities: ${
+        JSON.stringify([...seen])
+      }`,
+    );
+  }
+  return [...distinct][0];
+}
+
 export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
   daily_look: {
     id: "daily_look",
@@ -74,7 +140,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,
-    unlock_level: 3,
+    unlock_level: resolveRitualUnlockLevel("daily_look"),
   },
   weekly_playlist: {
     id: "weekly_playlist",
@@ -90,7 +156,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,
-    unlock_level: 8,
+    unlock_level: resolveRitualUnlockLevel("weekly_playlist"),
   },
   friday_watchlist: {
     id: "friday_watchlist",
@@ -106,7 +172,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,
-    unlock_level: 14,
+    unlock_level: resolveRitualUnlockLevel("friday_watchlist"),
   },
   city_radar: {
     id: "city_radar",
@@ -122,7 +188,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     primary_only: true,
     tier_required: "free",
     shipped: true,                                  // ← was false
-    unlock_level: 20,
+    unlock_level: resolveRitualUnlockLevel("city_radar"),
   },
 };
 

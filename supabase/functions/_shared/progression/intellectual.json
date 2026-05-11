@@ -292,7 +292,6 @@
   "packs": [
     {
       "id": "base",
-      "level": 1,
       "tier_required": "free",
       "accent_color": "#8B7355",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_base.jpg?v=20260505",
@@ -531,7 +530,6 @@
     },
     {
       "id": "library",
-      "level": 4,
       "tier_required": "free",
       "accent_color": "#166534",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_library.jpg?v=20260505",
@@ -545,7 +543,6 @@
     },
     {
       "id": "weather",
-      "level": 7,
       "tier_required": "free",
       "accent_color": "#475569",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_weather.jpg?v=20260505",
@@ -616,7 +613,6 @@
     },
     {
       "id": "studio",
-      "level": 11,
       "tier_required": "free",
       "accent_color": "#92400E",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_studio.jpg?v=20260505",
@@ -630,7 +626,6 @@
     },
     {
       "id": "food",
-      "level": 18,
       "tier_required": "free",
       "accent_color": "#EAB308",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_food.jpg?v=20260505",
@@ -644,7 +639,6 @@
     },
     {
       "id": "real",
-      "level": 28,
       "tier_required": "free",
       "accent_color": "#DB7263",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_real.jpg?v=20260505",
@@ -759,7 +753,6 @@
     },
     {
       "id": "active",
-      "level": 32,
       "tier_required": "free",
       "accent_color": "#059669",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_active.jpg?v=20260505",
@@ -876,7 +869,6 @@
     },
     {
       "id": "daily_life",
-      "level": 37,
       "tier_required": "free",
       "accent_color": "#B91C1C",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_daily_life.jpg?v=20260505",
@@ -991,7 +983,6 @@
     },
     {
       "id": "cinematic",
-      "level": 45,
       "tier_required": "free",
       "accent_color": "#4338CA",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_cinematic.jpg?v=20260505",
@@ -1066,7 +1057,6 @@
   "modes": [
     {
       "id": "nerd",
-      "level": 13,
       "tier_required": "free",
       "accent_color": "#0E7490",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_nerd.jpg?v=20260505",
@@ -1085,7 +1075,6 @@
     },
     {
       "id": "poetic",
-      "level": 17,
       "tier_required": "free",
       "accent_color": "#7C3AED",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_poetic.jpg?v=20260505",
@@ -1104,7 +1093,6 @@
     },
     {
       "id": "samurai",
-      "level": 38,
       "tier_required": "free",
       "accent_color": "#4D7C0F",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_samurai.jpg?v=20260505",
@@ -1123,7 +1111,6 @@
     },
     {
       "id": "mentor",
-      "level": 42,
       "tier_required": "free",
       "accent_color": "#1D4ED8",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_mentor.jpg?v=20260505",
@@ -1142,7 +1129,6 @@
     },
     {
       "id": "astrology",
-      "level": 48,
       "tier_required": "free",
       "accent_color": "#5B21B6",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_astrology.jpg?v=20260505",

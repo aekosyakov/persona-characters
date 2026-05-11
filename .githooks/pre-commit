@@ -73,6 +73,29 @@ if [[ -n "$CHANGED_TS" ]]; then
 fi
 
 # ---------------------------------------------------------------------------
+# 1c. Progression catalog consistency check
+#
+# Runs only when a file under supabase/functions/_shared/progression/ or
+# _shared/rituals.ts is staged. Catches orphan packs/modes, redundant
+# `level` fields on packs/modes (level lives only on rewards[]), and
+# cross-personality ritual desync. Full invariants live in
+# scripts/check_progression_consistency.ts.
+# ---------------------------------------------------------------------------
+
+PROGRESSION_STAGED=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '^supabase/functions/_shared/(progression/|rituals\.ts$)' || true)
+
+if [[ -n "$PROGRESSION_STAGED" ]]; then
+  echo "🔍 Checking progression catalog consistency..."
+  if ! "$DENO" run --allow-read scripts/check_progression_consistency.ts; then
+    echo ""
+    echo "❌ Progression catalog has drift. Fix before committing."
+    echo "   To skip (don't): git commit --no-verify"
+    exit 1
+  fi
+fi
+
+# ---------------------------------------------------------------------------
 # 2. Run the Deno test suite
 #
 # Run unconditionally (not gated on staged files) because regression tests
