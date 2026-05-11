@@ -3,6 +3,7 @@
 
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { ChatCoreError } from "./chat_core.ts";
+import { safeInsertUserMessage } from "./message_insert.ts";
 
 export interface BatchResult {
   finalContent: string;
@@ -49,35 +50,16 @@ export async function handleBatching(
       console.log(`[PICKUP] Pickup request received`);
     } else {
       // --- NORMAL MODE ---
-      // Dedup: skip if identical message was saved in last 5 seconds (client retry protection)
-      const fiveSecondsAgo = new Date(Date.now() - 5000).toISOString();
-      const { data: existing } = await supabase
-        .from("messages")
-        .select("created_at")
-        .eq("conversation_id", conversationId)
-        .eq("role", "user")
-        .eq("content", req.content)
-        .gt("created_at", fiveSecondsAgo)
-        .limit(1)
-        .maybeSingle();
-
-      if (existing) {
-        // Duplicate — don't insert, use existing timestamp, skip to batch check
-        myDbTimestamp = existing.created_at;
-        userMessageAlreadySaved = true;
-        console.log(`[BATCH] Dedup: skipped duplicate "${req.content.slice(0, 30)}"`);
-      } else {
-        // Save message immediately, then wait for follow-ups.
-        const { data: insertedMsg } = await supabase.from("messages").insert({
-          conversation_id: conversationId,
-          role: "user",
-          content: req.content,
-          tokens_used: 0,
-          ...(req.platform !== "app" ? { platform: req.platform } : {}),
-        }).select("created_at").single();
-        myDbTimestamp = insertedMsg?.created_at ?? new Date().toISOString();
-        userMessageAlreadySaved = true;
-      }
+      // safeInsertUserMessage handles dedup (10s window, same content) and
+      // logs both MSG_DEDUP_HIT and MSG_INSERT_NEW with `source=batch_combiner:normal`.
+      const result = await safeInsertUserMessage(supabase, {
+        conversationId,
+        content: req.content,
+        platform: req.platform,
+        source: "batch_combiner:normal",
+      });
+      myDbTimestamp = result.created_at;
+      userMessageAlreadySaved = true;
 
       // Wait for follow-ups (pickup handles during-streaming messages, so this only catches pre-stream bursts)
       await new Promise(r => setTimeout(r, 3000));

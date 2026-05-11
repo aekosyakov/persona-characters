@@ -92,6 +92,7 @@ import { getDiscoverySuggestions, detectDiscoveryTap, type DiscoverySuggestion, 
 import { buildSystemPrompt } from "./system_prompt_builder.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
 import { handleBatching } from "./batch_combiner.ts";
+import { safeInsertUserMessage } from "./message_insert.ts";
 import { resolveImageQuota, claimMessageSlot } from "./quota_service.ts";
 import { normalizeTier } from "./normalize_tier.ts";
 import { processXpAndProgression } from "./xp_engine.ts";
@@ -1270,15 +1271,16 @@ async function postProcess(
   // save the user message at the bottom of postProcess), causing the photo
   // bubble to render above the user's request in the chat UI. Saving here
   // guarantees user_msg.created_at < placeholder.created_at.
-  const _platformColEarly = platform !== "app" ? { platform } : {};
   if (!trigger && !prepared.userMessageAlreadySaved) {
-    await supabase.from("messages").insert({
-      conversation_id: conversationId,
-      role: "user",
+    // Routed through safeInsertUserMessage so the postProcess path also
+    // deduplicates against any row the client may have inserted directly
+    // during streaming. Source tag tells log readers which path fired.
+    await safeInsertUserMessage(supabase, {
+      conversationId,
       content: content || "[Photo]",
       metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
-      tokens_used: 0,
-      ..._platformColEarly,
+      platform,
+      source: "postProcess:earlySave",
     });
   }
 
