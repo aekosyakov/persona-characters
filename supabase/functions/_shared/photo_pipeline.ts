@@ -7,6 +7,7 @@ import { stripSelfieTag, type PhotoTag } from "./selfie_tags.ts";
 import { canUsePhotoSubcategory, findSubcategory, PHOTO_MENU } from "./photo_menu.ts";
 import { pickOutfit } from "./outfit_pools.ts";
 import { extractPhotoIntent, extractCaptionAfterFlag, stripPhotoFlag, stripHistoryWrapLeaks } from "./photo_intent.ts";
+import type { TypedSuggestion } from "./chat_helpers.ts";
 import { photoTypeToCategory, type PhotoTypeValue } from "./chat_reply_schema.ts";
 import { normalizeTier } from "./normalize_tier.ts";
 
@@ -55,7 +56,7 @@ export interface PhotoPipelineResult {
   /** Generation ID stamped on the placeholder, for analytics + dedup. */
   pendingGenerationId: string | null;
   imageQuotaRemaining: number;
-  suggestions: Array<{ text: string; type: string }>; // photo-reaction suggestions (if generated)
+  suggestions: TypedSuggestion[]; // photo-reaction suggestions (if generated)
 }
 
 // ---------------------------------------------------------------------------
@@ -221,7 +222,7 @@ export async function processPhotoTags(
   let imageGenerating = false;
   let pendingMessageId: string | null = null;
   let pendingGenerationId: string | null = null;
-  const suggestions: Array<{ text: string; type: string }> = [];
+  const suggestions: TypedSuggestion[] = [];
 
   if (platform !== "app") {
     return {

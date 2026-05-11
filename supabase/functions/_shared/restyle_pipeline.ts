@@ -91,7 +91,14 @@ const LENS_CLICHE_BAN: Record<string, string> = {
   poet: "forcing rhyme when meaning breaks, overly ornate vocabulary, Shakespearean archaic words",
 };
 
-/** Minimal subset of PreparedChat needed by the restyle pipeline */
+/** Minimal subset of PreparedChat needed by the restyle pipeline.
+ *
+ *  Callers cast their fuller PreparedChat via `as unknown as RestylePreparedChat`
+ *  — the structural overlap is intentional (everything here is a subset of
+ *  PreparedChat fields), and postProcess is invoked with the full shape so
+ *  the runtime sees its own type. Removing the previous `[key: string]:
+ *  unknown` index signature lets `deno check` succeed without making the
+ *  type a free-for-all bag. */
 export interface RestylePreparedChat {
   supabase: SupabaseClient;
   userId: string;
@@ -108,8 +115,6 @@ export interface RestylePreparedChat {
   photoRequest?: { category: string; subcategory: string; scene_hint: string; _resolvedSceneHint?: string };
   styleRestyle: StyleRestyleData;
   userMessageAlreadySaved: boolean;
-  // Pass-through fields needed by postProcess
-  [key: string]: unknown;
 }
 
 export interface RestyleResult {

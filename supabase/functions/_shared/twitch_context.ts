@@ -101,7 +101,12 @@ export async function getTwitchContext(
     // 7. Derive top games from followed channels
     const gameCounts = new Map<string, number>();
     for (const stream of [...followed, ...live]) {
-      const game = stream.game || stream.gameName;
+      // `stream` is `FollowedChannel | LiveStream`. FollowedChannel uses
+      // an optional `.game`, LiveStream uses a required `.gameName`.
+      // Discriminating on `"gameName" in stream` is reliable (gameName is
+      // required on LiveStream, absent on FollowedChannel); discriminating
+      // on `"game"` is not because it's optional and may be absent.
+      const game = "gameName" in stream ? stream.gameName : stream.game;
       if (game) {
         gameCounts.set(game, (gameCounts.get(game) ?? 0) + 1);
       }

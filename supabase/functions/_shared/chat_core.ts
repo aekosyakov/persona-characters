@@ -14,6 +14,7 @@ import {
   collapseNewlinesForBubbles,
   fetchRecentChipTexts,
   dedupAgainstRecent,
+  type TypedSuggestion,
 } from "./chat_helpers.ts";
 import { buildConversationMeta } from "./chat_exchange.ts";
 import {
@@ -59,7 +60,11 @@ export async function waitForPhotoRow(
       .eq("id", messageId)
       .maybeSingle();
 
-    const meta = row?.metadata as Record<string, unknown> | null;
+    // Postgrest infers `row` as `never | null` without generated DB types,
+    // so we narrow at the row level (not the property level) — same shape,
+    // type-checker friendly.
+    const meta = (row as { metadata?: Record<string, unknown> } | null)
+      ?.metadata ?? null;
     if (meta) {
       if (meta.failed === true) return null;
       const url = meta.image_url as string | undefined;
@@ -472,6 +477,15 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
     currentMessageCount = conv.message_count ?? 0;
   } else if (!characterId) {
     throw new ChatCoreError(400, { error: "Either conversation_id or character_id is required" });
+  }
+
+  // After both branches, characterId is guaranteed to be a real string —
+  // either reassigned from conv.character_id (which Postgrest types as
+  // `any`, so TS doesn't propagate the narrowing) or the !characterId
+  // branch above already threw. This assertion makes TS see the same
+  // truth downstream (otherwise L785 picks up `string | undefined`).
+  if (!characterId) {
+    throw new ChatCoreError(500, { error: "characterId resolution failed" });
   }
 
   // Free users can chat with ANY character from catalog.
@@ -1309,7 +1323,11 @@ async function postProcess(
   // path is dead in production but kept until messenger-webhook + any
   // non-app caller is also converted (Phase 1.5).
   await _dbLog("postProcess", "suggestions");
-  let suggestions: Array<{ text: string; type: string }> = [];
+  // Local type narrowed to TypedSuggestion[] so dedupAgainstRecent's strict
+  // SuggestionType union accepts it. Values are schema-enforced upstream
+  // (callLLMStructured rejects invalid `type` strings), so the narrowing is
+  // safe at runtime.
+  let suggestions: TypedSuggestion[] = [];
   if (structured) {
     suggestions = structured.suggestions.map((s) => ({ text: s.text, type: s.type }));
   } else {
@@ -1861,11 +1879,17 @@ export async function processChatStreaming(
   // -----------------------------------------------------------------------
 
   if (prepared.styleRestyle) {
+    // `prepared` and `postProcess` cast through unknown: PreparedChat is a
+    // structural superset of RestylePreparedChat (the latter declares a
+    // subset of fields without an index signature). The if-guard above
+    // proves prepared.styleRestyle is defined at runtime; the cast just
+    // tells TS that fact. postProcess takes the full PreparedChat shape —
+    // the pipeline invokes it with one, so the runtime type matches.
     return await executeRestylePipeline(
-      prepared as Parameters<typeof executeRestylePipeline>[0],
+      prepared as unknown as Parameters<typeof executeRestylePipeline>[0],
       null, // menuPhotoPromise — removed (image gen now in its own worker)
       menuPhotoTag,
-      postProcess,
+      postProcess as unknown as Parameters<typeof executeRestylePipeline>[3],
       addCacheBreakpoint,
     ) as ChatCoreStreamResult;
   }
