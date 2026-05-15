@@ -393,6 +393,12 @@ interface PreparedChat {
   authHeader?: string;
   clientMessageId?: string | null;
   clientCreatedAt?: string | null;
+  /** client_message_id of the latest user-row in this turn's batch. Pinned
+   *  onto the assistant row as `triggering_client_message_id` so a /pickup
+   *  retry that re-processes the same user batch collides at the partial
+   *  UNIQUE index (conversation_id, triggering_client_message_id) WHERE
+   *  role='assistant' instead of writing a duplicate assistant row. */
+  triggeringClientMessageId: string | null;
   imageQuotaRemaining: number;
   imageQuotaLimit: number;
   visualIdentity: Record<string, string> | null;
@@ -1156,7 +1162,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
   const prevLastMessageAt = convData?.last_message_at ?? null;
 
   // --- Server-side rapid-fire batching (extracted to batch_combiner.ts) ---
-  const { finalContent, userMessageAlreadySaved, conversationHistory: batchedHistory } = await handleBatching(
+  const { finalContent, userMessageAlreadySaved, conversationHistory: batchedHistory, triggeringClientMessageId } = await handleBatching(
     supabase,
     conversationId!,
     conversationHistory,
@@ -1205,6 +1211,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     authHeader: req.authHeader,
     clientMessageId: req.clientMessageId,
     clientCreatedAt: req.clientCreatedAt,
+    triggeringClientMessageId,
     imageQuotaRemaining,
     imageQuotaLimit: imageLimit,
     visualIdentity: (character.visual_identity as Record<string, string>) ?? null,
@@ -1572,29 +1579,60 @@ async function postProcess(
     const sugMeta = suggestions.length > 0 ? { suggestions } : null;
     const parts = [baseMeta, inlineMeta, sugMeta].filter(Boolean) as Array<Record<string, unknown>>;
     const finalMeta = parts.length > 0 ? Object.assign({}, ...parts) : null;
+    const triggeringId = prepared.triggeringClientMessageId;
     // .select("id, created_at").single() returns the canonical row id +
     // timestamp so the client can dedup an SSE-replayed bubble against
     // the persisted row by id instead of substring matching the content.
-    const { data: assistantRow, error: assistantErr } = await supabase
+    // triggering_client_message_id (when present) hits the partial UNIQUE
+    // index — a /pickup retry for the same user batch collides instead
+    // of writing a second assistant row.
+    const assistantRow: Record<string, unknown> = {
+      conversation_id: conversationId,
+      role: "assistant",
+      content: fullAssistantMessage,
+      tokens_used: tokensUsed,
+      metadata: finalMeta,
+      ...platformCol,
+    };
+    if (triggeringId) assistantRow.triggering_client_message_id = triggeringId;
+    const { data: inserted, error: assistantErr } = await supabase
       .from("messages")
-      .insert({
-        conversation_id: conversationId,
-        role: "assistant",
-        content: fullAssistantMessage,
-        tokens_used: tokensUsed,
-        metadata: finalMeta,
-        ...platformCol,
-      })
+      .insert(assistantRow)
       .select("id, created_at")
       .single();
     if (assistantErr) {
-      // Insert failure is non-fatal at this point — chat reply already
-      // streamed to the client. Log and move on with null ids so the
-      // client knows the bubble isn't persisted (it can keep its
-      // optimistic local copy without trying to dedup against DB).
-      console.warn("[chat_core] assistant insert failed", assistantErr);
-    } else if (assistantRow) {
-      const typed = assistantRow as { id: string; created_at: string };
+      // 23505 = unique_violation. When triggering_client_message_id is set
+      // and we collide, a previous turn already wrote the assistant row —
+      // re-SELECT it and surface those ids to the client as if we wrote.
+      const isUniqueViolation = (assistantErr as { code?: string }).code === "23505"
+        || /duplicate key/i.test((assistantErr as { message?: string }).message ?? "");
+      if (isUniqueViolation && triggeringId) {
+        const { data: existing } = await supabase
+          .from("messages")
+          .select("id, created_at")
+          .eq("conversation_id", conversationId)
+          .eq("role", "assistant")
+          .eq("triggering_client_message_id", triggeringId)
+          .maybeSingle();
+        if (existing) {
+          const typed = existing as { id: string; created_at: string };
+          assistantMessageId = typed.id;
+          assistantCreatedAt = typed.created_at;
+          void supabase.from("debug_log").insert({
+            tag: "ASSISTANT_DEDUP_HIT",
+            message: `triggering_client_message_id=${triggeringId} existing=${typed.id}`,
+            data: { conversation_id: conversationId, triggeringId, existingId: typed.id },
+          });
+        }
+      } else {
+        // Insert failure is non-fatal at this point — chat reply already
+        // streamed to the client. Log and move on with null ids so the
+        // client knows the bubble isn't persisted (it can keep its
+        // optimistic local copy without trying to dedup against DB).
+        console.warn("[chat_core] assistant insert failed", assistantErr);
+      }
+    } else if (inserted) {
+      const typed = inserted as { id: string; created_at: string };
       assistantMessageId = typed.id;
       assistantCreatedAt = typed.created_at;
     }
