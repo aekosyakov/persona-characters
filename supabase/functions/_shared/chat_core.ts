@@ -1569,16 +1569,36 @@ async function postProcess(
   let assistantMessageId: string | null = null;
   let assistantCreatedAt: string | null = null;
   if (fullAssistantMessage.trim().length > 0) {
+    // Pre-generate the row id server-side so we can embed it inside the
+    // metadata.rendering bag the same INSERT writes. Without pre-gen we'd
+    // have to follow the INSERT with an UPDATE to back-fill the id —
+    // doubles the hot-path query count for no real benefit.
+    const assistantId = crypto.randomUUID();
     // Compose metadata from the existing trigger flag plus any structured
     // inline-card the integration handler produced plus the suggestions
     // chips (so future turns can dedup against them). Persisting it on the
     // row means a chat reload still shows the rich bubble without
     // re-fetching, and cross-turn dedup has a stable source of truth.
+    //
+    // `rendering` carries the bubble-split contract: this row holds the
+    // entire assistant turn as one text blob, and the client splits it
+    // on `\n\n` for rendering. `canonical_message_id` is the row's own
+    // id — letting the client tag every synthetic bubble it generates
+    // from this row with a stable canonical key (replaces the current
+    // substring-dedup band-aid). When P2 ships per-bubble rows, the
+    // metadata shape evolves into parent_message_id + bubble_index and
+    // `split_strategy` becomes "server".
     const baseMeta = trigger ? { type: "trigger", trigger } : null;
     const inlineMeta = effectiveInlineCard ? { inline_card: effectiveInlineCard } : null;
     const sugMeta = suggestions.length > 0 ? { suggestions } : null;
-    const parts = [baseMeta, inlineMeta, sugMeta].filter(Boolean) as Array<Record<string, unknown>>;
-    const finalMeta = parts.length > 0 ? Object.assign({}, ...parts) : null;
+    const renderingMeta = {
+      rendering: {
+        split_strategy: "client" as const,
+        canonical_message_id: assistantId,
+      },
+    };
+    const parts = [baseMeta, inlineMeta, sugMeta, renderingMeta].filter(Boolean) as Array<Record<string, unknown>>;
+    const finalMeta = Object.assign({}, ...parts);
     const triggeringId = prepared.triggeringClientMessageId;
     // .select("id, created_at").single() returns the canonical row id +
     // timestamp so the client can dedup an SSE-replayed bubble against
@@ -1587,6 +1607,7 @@ async function postProcess(
     // index — a /pickup retry for the same user batch collides instead
     // of writing a second assistant row.
     const assistantRow: Record<string, unknown> = {
+      id: assistantId,
       conversation_id: conversationId,
       role: "assistant",
       content: fullAssistantMessage,
