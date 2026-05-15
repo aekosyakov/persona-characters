@@ -1071,6 +1071,33 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     } catch { /* non-critical */ }
   }
 
+  // --- Server-side rapid-fire batching (extracted to batch_combiner.ts) ---
+  // Run FIRST, before reading conversation_history. The 3-second batch
+  // wait lets follow-up rapid messages settle AND gives any in-flight
+  // parallel chat-stream's assistant insert time to land. Reading
+  // history AFTER this guarantees the snapshot we send to the model
+  // includes the prior turn's reply — without it the model sees
+  // unanswered questions in history and tries to answer the OLDEST one
+  // instead of the current user message.
+  const { finalContent, userMessageAlreadySaved, triggeringClientMessageId } = await handleBatching(
+    supabase,
+    conversationId!,
+    {
+      content: req.content,
+      pickup: req.pickup,
+      trigger: req.trigger,
+      photoRequest: req.photoRequest,
+      imageUrl: req.imageUrl,
+      platform: req.platform,
+      clientMessageId: req.clientMessageId,
+      clientCreatedAt: req.clientCreatedAt,
+    },
+  );
+
+  // Now load conversation history — FRESH, after the batch wait. Any
+  // assistant row a parallel chat-stream just persisted is now visible,
+  // so the model gets a coherent prompt instead of seeing the previous
+  // user message as still-unanswered.
   const { data: recentMessages } = await supabase
     .from("messages")
     .select("role, content, metadata")
@@ -1081,6 +1108,18 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
   const conversationHistory = buildConversationHistory(
     recentMessages as Parameters<typeof buildConversationHistory>[0],
   );
+
+  // Pop trailing user messages — we'll re-push ONE message below carrying
+  // `finalContent` (which is either the original req.content or the
+  // pipe-joined combination from rapid-fire batching). Otherwise the
+  // model would see both the individual user rows AND our combined
+  // prompt, duplicating the question.
+  while (
+    conversationHistory.length > 0 &&
+    conversationHistory[conversationHistory.length - 1].role === "user"
+  ) {
+    conversationHistory.pop();
+  }
 
   // Add the new user message (with optional image for vision)
   let imageBase64: string | null = null;
@@ -1125,12 +1164,12 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
       const parts: Array<Record<string, unknown>> = [
         { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
       ];
-      if (req.content && req.content.trim().length > 0) {
-        parts.push({ type: "text", text: req.content });
+      if (finalContent && finalContent.trim().length > 0) {
+        parts.push({ type: "text", text: finalContent });
       }
       conversationHistory.push({ role: "user", content: parts as unknown as string });
     } else {
-      conversationHistory.push({ role: "user", content: req.content || "" });
+      conversationHistory.push({ role: "user", content: finalContent || "" });
     }
   } else if (req.trigger === "track_changed" && req.triggerContext) {
     const album = req.triggerContext.album ? ` (${req.triggerContext.album})` : "";
@@ -1161,24 +1200,9 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
 
   const prevLastMessageAt = convData?.last_message_at ?? null;
 
-  // --- Server-side rapid-fire batching (extracted to batch_combiner.ts) ---
-  const { finalContent, userMessageAlreadySaved, conversationHistory: batchedHistory, triggeringClientMessageId } = await handleBatching(
-    supabase,
-    conversationId!,
-    conversationHistory,
-    {
-      content: req.content,
-      pickup: req.pickup,
-      trigger: req.trigger,
-      photoRequest: req.photoRequest,
-      imageUrl: req.imageUrl,
-      platform: req.platform,
-      clientMessageId: req.clientMessageId,
-      clientCreatedAt: req.clientCreatedAt,
-    },
-  );
-  // Use the potentially-updated history from batching
-  const finalConversationHistory = batchedHistory;
+  // Final history is already updated in-place above (trailing user msgs
+  // popped + current user msg with finalContent pushed).
+  const finalConversationHistory = conversationHistory;
 
   // Count actual messages: user + assistant. For batched messages, count pending DB rows (not newlines in content)
   const newMessageCount = (convData?.message_count ?? 0) + (req.trigger ? 1 : 2);
