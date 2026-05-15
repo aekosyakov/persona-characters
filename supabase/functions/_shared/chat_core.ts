@@ -229,6 +229,13 @@ export interface ChatCoreRequest {
    *  (conversation_id, client_message_id) so duplicate dispatches surface
    *  as a single DB row regardless of which path runs second. */
   clientMessageId?: string | null;
+  /** Wall-clock time the user tapped Send on the client (ISO 8601 UTC).
+   *  When provided, the server uses this exact timestamp for the user-row
+   *  `created_at` so chronological order survives DB-side `now()` jitter
+   *  and reorder-after-reload (three rapid taps that all land in the same
+   *  Postgres `now()` slot used to flip after a reload — closing that
+   *  hole requires the client's tap-time, server can't recover it). */
+  clientCreatedAt?: string | null;
   /**
    * Active app locale on the client side, normalised to "en" / "ru".
    *
@@ -304,6 +311,15 @@ export interface ChatCoreResponse {
   /** Structured card payload for integration replies (events/music/youtube/twitch/tv).
    *  When set, the client renders a rich bubble under the assistant's text. */
   inlineCard: InlineCard | null;
+  /** ID of the assistant `messages` row persisted by this turn. `null` when
+   *  the assistant message was empty (e.g. photo-only reply with no text).
+   *  Pinned by `done` SSE so the client can dedup against an SSE-replayed
+   *  bubble using a stable id instead of substring matching. */
+  assistantMessageId: string | null;
+  /** `created_at` of the assistant row, ISO 8601. Travels alongside
+   *  `assistantMessageId` so the client doesn't need a follow-up SELECT
+   *  to sort the bubble into chronological order. */
+  assistantCreatedAt: string | null;
   /** Free-tier demo messages still available to this user before the hard
    *  paywall fires. `null` for paid tiers (no demo cap applies).
    *  Client uses this for a pre-flight gate: when `0`, the next send tap
@@ -376,6 +392,7 @@ interface PreparedChat {
   platform: Platform;
   authHeader?: string;
   clientMessageId?: string | null;
+  clientCreatedAt?: string | null;
   imageQuotaRemaining: number;
   imageQuotaLimit: number;
   visualIdentity: Record<string, string> | null;
@@ -1151,6 +1168,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
       imageUrl: req.imageUrl,
       platform: req.platform,
       clientMessageId: req.clientMessageId,
+      clientCreatedAt: req.clientCreatedAt,
     },
   );
   // Use the potentially-updated history from batching
@@ -1186,6 +1204,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     platform: req.platform,
     authHeader: req.authHeader,
     clientMessageId: req.clientMessageId,
+    clientCreatedAt: req.clientCreatedAt,
     imageQuotaRemaining,
     imageQuotaLimit: imageLimit,
     visualIdentity: (character.visual_identity as Record<string, string>) ?? null,
@@ -1290,6 +1309,7 @@ async function postProcess(
       metadata: imageUrl ? { type: "user_photo", image_url: imageUrl } : null,
       platform,
       clientMessageId: prepared.clientMessageId,
+      clientCreatedAt: prepared.clientCreatedAt,
       source: "postProcess:earlySave",
     });
   }
@@ -1539,6 +1559,8 @@ async function postProcess(
   // Don't save empty assistant message when photo tag was stripped
   // (photo placeholder is INSERTed inside processPhotoTags — generate-photo
   //  UPDATEs the same row when the image is ready)
+  let assistantMessageId: string | null = null;
+  let assistantCreatedAt: string | null = null;
   if (fullAssistantMessage.trim().length > 0) {
     // Compose metadata from the existing trigger flag plus any structured
     // inline-card the integration handler produced plus the suggestions
@@ -1550,14 +1572,32 @@ async function postProcess(
     const sugMeta = suggestions.length > 0 ? { suggestions } : null;
     const parts = [baseMeta, inlineMeta, sugMeta].filter(Boolean) as Array<Record<string, unknown>>;
     const finalMeta = parts.length > 0 ? Object.assign({}, ...parts) : null;
-    await supabase.from("messages").insert({
-      conversation_id: conversationId,
-      role: "assistant",
-      content: fullAssistantMessage,
-      tokens_used: tokensUsed,
-      metadata: finalMeta,
-      ...platformCol,
-    });
+    // .select("id, created_at").single() returns the canonical row id +
+    // timestamp so the client can dedup an SSE-replayed bubble against
+    // the persisted row by id instead of substring matching the content.
+    const { data: assistantRow, error: assistantErr } = await supabase
+      .from("messages")
+      .insert({
+        conversation_id: conversationId,
+        role: "assistant",
+        content: fullAssistantMessage,
+        tokens_used: tokensUsed,
+        metadata: finalMeta,
+        ...platformCol,
+      })
+      .select("id, created_at")
+      .single();
+    if (assistantErr) {
+      // Insert failure is non-fatal at this point — chat reply already
+      // streamed to the client. Log and move on with null ids so the
+      // client knows the bubble isn't persisted (it can keep its
+      // optimistic local copy without trying to dedup against DB).
+      console.warn("[chat_core] assistant insert failed", assistantErr);
+    } else if (assistantRow) {
+      const typed = assistantRow as { id: string; created_at: string };
+      assistantMessageId = typed.id;
+      assistantCreatedAt = typed.created_at;
+    }
   }
 
   // --- Update conversation metadata ---
@@ -1681,6 +1721,8 @@ async function postProcess(
     cityExtracted,
     spoilerCheck,
     inlineCard: effectiveInlineCard,
+    assistantMessageId,
+    assistantCreatedAt,
     demoRemaining,
     dailyRemaining,
   };

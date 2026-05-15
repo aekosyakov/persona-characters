@@ -50,6 +50,11 @@ export async function safeInsertUserMessage(
     source: string;
     /** Client-issued idempotency key. New in 2026-05-11. */
     clientMessageId?: string | null;
+    /** Wall-clock time the user tapped Send (ISO 8601). When provided, used
+     *  as the row's `created_at` so chronological order survives Postgres
+     *  `now()` jitter for rapid-fire sends — matches the client's tapTime
+     *  that already feeds the direct `saveUserMessage` path. */
+    clientCreatedAt?: string | null;
   },
 ): Promise<SafeInsertResult> {
   const dedupReason = (existing: { id: string; created_at: string }, reason: string) => {
@@ -111,6 +116,7 @@ export async function safeInsertUserMessage(
   if (args.metadata) row.metadata = args.metadata;
   if (args.platform && args.platform !== "app") row.platform = args.platform;
   if (args.clientMessageId) row.client_message_id = args.clientMessageId;
+  if (args.clientCreatedAt) row.created_at = args.clientCreatedAt;
 
   const { data: inserted, error } = await supabase
     .from("messages")

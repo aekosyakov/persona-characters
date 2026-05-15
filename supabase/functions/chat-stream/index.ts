@@ -49,6 +49,13 @@ interface ChatRequest {
    *  UNIQUE (conversation_id, client_message_id). Optional — older
    *  clients fall back to the content-window dedup. */
   client_message_id?: string;
+  /** Wall-clock time the user tapped Send (ISO 8601 UTC). When set, the
+   *  server stamps the user-row's `created_at` with this value so rapid
+   *  sequential taps preserve order across DB reloads even when Postgres
+   *  `now()` collapses them into the same microsecond. Mirrors the
+   *  `createdAt: tapTime` the client already passes to its direct
+   *  saveUserMessage path. */
+  client_created_at?: string;
 }
 
 function errorResponse(status: number, body: Record<string, unknown>): Response {
@@ -100,6 +107,7 @@ Deno.serve(async (req: Request) => {
       pickup,
       app_language: appLanguage,
       client_message_id: clientMessageId,
+      client_created_at: clientCreatedAt,
     } = (await req.json()) as ChatRequest;
 
     if ((!content || content.trim().length === 0) && !imageUrl && !trigger && !pickup) {
@@ -148,6 +156,7 @@ Deno.serve(async (req: Request) => {
       pickup: pickup ?? false,
       appLanguage: appLanguage,
       clientMessageId: clientMessageId,
+      clientCreatedAt: clientCreatedAt,
     });
 
     // --- 4. Build SSE response stream ---
@@ -265,6 +274,14 @@ Deno.serve(async (req: Request) => {
               // Structured card payload (events/music/youtube/twitch/tv) —
               // attached when the user tapped an integration action chip.
               inline_card: result.inlineCard ?? undefined,
+              // Canonical id+timestamp of the assistant `messages` row that
+              // this turn persisted. Client uses these to dedup an
+              // SSE-replayed bubble against a Realtime-delivered row by id
+              // instead of substring-matching the content (the band-aid
+              // that's currently shipped client-side). `null` when the
+              // assistant message was empty (e.g. photo-only reply).
+              assistant_message_id: result.assistantMessageId ?? undefined,
+              assistant_created_at: result.assistantCreatedAt ?? undefined,
               // Pre-flight budget signals — client opens the paywall locally
               // when the relevant counter hits 0 instead of round-tripping
               // the server. Mutually exclusive: free uses demo_remaining,

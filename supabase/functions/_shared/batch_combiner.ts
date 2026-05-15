@@ -32,6 +32,7 @@ export async function handleBatching(
     imageUrl?: string;
     platform: string;
     clientMessageId?: string | null;
+    clientCreatedAt?: string | null;
   },
 ): Promise<BatchResult> {
   let finalContent = req.content;
@@ -58,6 +59,7 @@ export async function handleBatching(
         content: req.content,
         platform: req.platform,
         clientMessageId: req.clientMessageId,
+        clientCreatedAt: req.clientCreatedAt,
         source: "batch_combiner:normal",
       });
       myDbTimestamp = result.created_at;
