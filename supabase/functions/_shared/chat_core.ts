@@ -93,11 +93,6 @@ import { buildSystemPrompt } from "./system_prompt_builder.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
 import { handleBatching } from "./batch_combiner.ts";
 import { safeInsertUserMessage } from "./message_insert.ts";
-import {
-  acquireConversationLock,
-  releaseConversationLock,
-  type AcquiredLock,
-} from "./conversation_lock.ts";
 import { resolveImageQuota, claimMessageSlot } from "./quota_service.ts";
 import { normalizeTier } from "./normalize_tier.ts";
 import { processXpAndProgression } from "./xp_engine.ts";
@@ -431,13 +426,6 @@ interface PreparedChat {
   /** Marker telling postProcess to parse a Claude-generated block out of the
    *  reply and turn it into an inline card (defer path, no real data). */
   inlineCardDefer: InlineCardDefer | null;
-  /** Per-conversation lock acquired at the top of prepareChat. Released
-   *  in postProcess's `finally` after the assistant row is saved. Holding
-   *  it across prepareChat → Claude stream → postProcess ensures another
-   *  chat-stream request for the same conversation WAITS until this turn
-   *  finishes — preventing duplicate parallel Claude calls + duplicate
-   *  photo generation that were visible in the 2026-05-15 Marcus burst. */
-  lock: AcquiredLock | null;
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -529,24 +517,6 @@ async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
   // truth downstream (otherwise L785 picks up `string | undefined`).
   if (!characterId) {
     throw new ChatCoreError(500, { error: "characterId resolution failed" });
-  }
-
-  // Acquire the per-conversation lock RIGHT HERE — after conversationId is
-  // resolved and BEFORE any prepareChat work that reads conversation state.
-  // The lock is released in postProcess's finally clause after the
-  // assistant row is saved. Polls up to 25s; if still blocked, surfaces
-  // 503 so the client can retry. New conversations (just created above)
-  // also acquire — even though concurrent risk is near-zero, the same
-  // lock token threading keeps the release path uniform.
-  let lock: AcquiredLock | null = null;
-  if (conversationId) {
-    lock = await acquireConversationLock(supabase, conversationId);
-    if (!lock) {
-      throw new ChatCoreError(503, {
-        error: "conversation_busy",
-        message: "Another message for this conversation is being processed. Try again.",
-      });
-    }
   }
 
   // Free users can chat with ANY character from catalog.
@@ -1278,7 +1248,6 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     userMessageAlreadySaved,
     inlineCard,
     inlineCardDefer,
-    lock,
   };
 }
 
@@ -1783,19 +1752,6 @@ async function postProcess(
   }
 
   await _dbLog("postProcess", "DONE", { char: characterId, imgGen: imageGenerating, level: newLevel, xp: newXp });
-
-  // Release the per-conversation lock now that the assistant row is
-  // saved. The next chat-stream request waiting on this conversation
-  // sees a fresh history (including this turn's assistant reply) and
-  // proceeds. Failure here is non-fatal — the 30-second lease will
-  // auto-expire so a release-RPC hiccup never wedges a conversation.
-  if (prepared.lock) {
-    try {
-      await releaseConversationLock(prepared.supabase, prepared.lock);
-    } catch (err) {
-      console.warn("[chat_core] lock release failed (lease will expire):", err);
-    }
-  }
 
   // Pre-flight budget signal:
   //   - free tier   → demoRemaining (lifetime cap, read from total_messages_sent)
