@@ -1921,26 +1921,36 @@ export async function processChat(req: ChatCoreRequest): Promise<ChatCoreRespons
  */
 async function deferToLlmForFreeTextPhoto(req: ChatCoreRequest): Promise<void> {
   const pr = req.photoRequest;
-  const content = (req.content ?? "").trim();
-  if (!pr || content.length === 0) return;
+  if (!pr) return;
+  // Trust photoRequest whenever the subcategory resolves to a real chip.
+  // The client only attaches photoRequest for explicit chip taps (photo
+  // menu, card action dispatcher, "send more") — free-text user input
+  // never carries it.
+  //
+  // The earlier text-vs-user_message check (and its label-substring
+  // fallback) was a band-aid for a 2026-05-07 client-routing bug. It
+  // broke for any non-RU locale: "Show me a photo in bed" wouldn't
+  // equal "покажи фотку в кровати", "No energy, send a photo" wouldn't
+  // equal "нет сил, скинь фотку" — so the server dropped explicit menu
+  // picks and the user got no photo at all. Going forward: subcategory
+  // presence in the catalog IS the contract. If the client has a
+  // routing bug, that's a client bug to fix at the source.
   try {
-    const { findSubcategory, isExplicitMenuPick } = await import("./photo_menu.ts");
+    const { findSubcategory } = await import("./photo_menu.ts");
     const found = findSubcategory(pr.subcategory);
-    const chipMsg = found?.sub.user_message ?? "";
-    const chipLabel = found?.sub.label ?? "";
-    if (isExplicitMenuPick(content, chipMsg, chipLabel)) return;
-    // Free-text mismatch → drop photoRequest so the LLM classifies.
+    if (found) return; // valid subcategory → trust the menu pick
+
+    // subcategory string didn't map to anything — invalid photoRequest,
+    // drop it and let the LLM classifier infer from content instead.
     void Promise.resolve(
       createServiceClient().from("debug_log").insert({
-        tag: "PHOTO_FREETEXT",
-        message: `dropped photoRequest — content "${content.slice(0, 60)}" != chip "${chipMsg.slice(0, 60)}"`,
+        tag: "PHOTO_INVALID_SUBCATEGORY",
+        message: `dropped photoRequest — unknown subcategory "${pr.subcategory}"`,
         data: {
           user: req.userId?.slice(0, 8),
           char: req.characterId ?? null,
           subcategory: pr.subcategory,
           category: pr.category,
-          content: content.slice(0, 120),
-          chipMessage: chipMsg,
           chipType: req.chipType ?? null,
         },
       }),
