@@ -1,6 +1,6 @@
 {
   "personality_type": "provocative",
-  "version": "2026-05-09",
+  "version": "2026-05-16",
   "rewards": [
     {
       "id": "pack_base",
@@ -19,7 +19,7 @@
       "id": "pack_night",
       "type": "photo_pack",
       "category": "photo",
-      "level": 4,
+      "level": 3,
       "tier_required": "free",
       "payload": {
         "pack_id": "night"
@@ -32,7 +32,7 @@
       "id": "pack_style",
       "type": "photo_pack",
       "category": "photo",
-      "level": 7,
+      "level": 5,
       "tier_required": "free",
       "payload": {
         "pack_id": "style"
@@ -42,17 +42,30 @@
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_style.jpg?v=20260505"
     },
     {
-      "id": "ritual_weekly_playlist",
-      "type": "ritual_unlock",
-      "category": "ritual",
-      "level": 8,
+      "id": "pack_date",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 7,
       "tier_required": "free",
       "payload": {
-        "ritual_id": "weekly_playlist"
+        "pack_id": "date"
       },
-      "flavor_key": "ritual_weekly_playlist",
-      "accent_color": "#16A34A",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/ritual_weekly_playlist.jpg?v=20260505"
+      "flavor_key": "pack_date",
+      "accent_color": "#DB2777",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_date.jpg?v=20260505"
+    },
+    {
+      "id": "mode_charmer",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 9,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "charmer"
+      },
+      "flavor_key": "mode_charmer",
+      "accent_color": "#9F1239",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_charmer.jpg?v=20260505"
     },
     {
       "id": "milestone_lv10",
@@ -68,49 +81,10 @@
       "preview_image_url": null
     },
     {
-      "id": "pack_date",
-      "type": "photo_pack",
-      "category": "photo",
-      "level": 11,
-      "tier_required": "free",
-      "payload": {
-        "pack_id": "date"
-      },
-      "flavor_key": "pack_date",
-      "accent_color": "#DB2777",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_date.jpg?v=20260505"
-    },
-    {
-      "id": "mode_charmer",
-      "type": "mode_unlock",
-      "category": "voice",
-      "level": 13,
-      "tier_required": "free",
-      "payload": {
-        "mode_id": "charmer"
-      },
-      "flavor_key": "mode_charmer",
-      "accent_color": "#9F1239",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_charmer.jpg?v=20260505"
-    },
-    {
-      "id": "ritual_friday_watchlist",
-      "type": "ritual_unlock",
-      "category": "ritual",
-      "level": 15,
-      "tier_required": "free",
-      "payload": {
-        "ritual_id": "friday_watchlist"
-      },
-      "flavor_key": "ritual_friday_watchlist",
-      "accent_color": "#FACC15",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/ritual_friday_watchlist.jpg?v=20260505"
-    },
-    {
       "id": "pack_vibe",
       "type": "photo_pack",
       "category": "photo",
-      "level": 18,
+      "level": 12,
       "tier_required": "free",
       "payload": {
         "pack_id": "vibe"
@@ -118,6 +92,45 @@
       "flavor_key": "pack_vibe",
       "accent_color": "#F97316",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_vibe.jpg?v=20260505"
+    },
+    {
+      "id": "mode_vampire",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 14,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "vampire"
+      },
+      "flavor_key": "mode_vampire",
+      "accent_color": "#7F1D1D",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_vampire.jpg?v=20260505"
+    },
+    {
+      "id": "pack_active",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 16,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "active"
+      },
+      "flavor_key": "pack_active",
+      "accent_color": "#059669",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_active.jpg?v=20260505"
+    },
+    {
+      "id": "pack_real",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 19,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "real"
+      },
+      "flavor_key": "pack_real",
+      "accent_color": "#DB7263",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_real.jpg?v=20260505"
     },
     {
       "id": "milestone_lv20",
@@ -133,49 +146,10 @@
       "preview_image_url": null
     },
     {
-      "id": "ritual_city_radar",
-      "type": "ritual_unlock",
-      "category": "ritual",
-      "level": 21,
-      "tier_required": "free",
-      "payload": {
-        "ritual_id": "city_radar"
-      },
-      "flavor_key": "ritual_city_radar",
-      "accent_color": "#0891B2",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/ritual_city_radar.jpg?v=20260505"
-    },
-    {
-      "id": "mode_vampire",
-      "type": "mode_unlock",
-      "category": "voice",
-      "level": 24,
-      "tier_required": "free",
-      "payload": {
-        "mode_id": "vampire"
-      },
-      "flavor_key": "mode_vampire",
-      "accent_color": "#7F1D1D",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_vampire.jpg?v=20260505"
-    },
-    {
-      "id": "pack_real",
-      "type": "photo_pack",
-      "category": "photo",
-      "level": 28,
-      "tier_required": "free",
-      "payload": {
-        "pack_id": "real"
-      },
-      "flavor_key": "pack_real",
-      "accent_color": "#DB7263",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_real.jpg?v=20260505"
-    },
-    {
       "id": "mode_anime",
       "type": "mode_unlock",
       "category": "voice",
-      "level": 29,
+      "level": 23,
       "tier_required": "free",
       "payload": {
         "mode_id": "anime"
@@ -183,6 +157,32 @@
       "flavor_key": "mode_anime",
       "accent_color": "#F472B6",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_anime.jpg?v=20260509"
+    },
+    {
+      "id": "pack_after_dark",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 26,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "after_dark"
+      },
+      "flavor_key": "pack_after_dark",
+      "accent_color": "#831843",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_after_dark.jpg?v=20260505"
+    },
+    {
+      "id": "mode_rockstar",
+      "type": "mode_unlock",
+      "category": "voice",
+      "level": 29,
+      "tier_required": "free",
+      "payload": {
+        "mode_id": "rockstar"
+      },
+      "flavor_key": "mode_rockstar",
+      "accent_color": "#C026D3",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_rockstar.jpg?v=20260505"
     },
     {
       "id": "milestone_lv30",
@@ -198,30 +198,30 @@
       "preview_image_url": null
     },
     {
-      "id": "pack_active",
+      "id": "pack_party",
       "type": "photo_pack",
       "category": "photo",
-      "level": 32,
-      "tier_required": "free",
-      "payload": {
-        "pack_id": "active"
-      },
-      "flavor_key": "pack_active",
-      "accent_color": "#059669",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_active.jpg?v=20260505"
-    },
-    {
-      "id": "mode_rockstar",
-      "type": "mode_unlock",
-      "category": "voice",
       "level": 34,
       "tier_required": "free",
       "payload": {
-        "mode_id": "rockstar"
+        "pack_id": "party"
       },
-      "flavor_key": "mode_rockstar",
-      "accent_color": "#C026D3",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_rockstar.jpg?v=20260505"
+      "flavor_key": "pack_party",
+      "accent_color": "#A21CAF",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_party.jpg?v=20260505"
+    },
+    {
+      "id": "pack_cinematic",
+      "type": "photo_pack",
+      "category": "photo",
+      "level": 39,
+      "tier_required": "free",
+      "payload": {
+        "pack_id": "cinematic"
+      },
+      "flavor_key": "pack_cinematic",
+      "accent_color": "#4338CA",
+      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_cinematic.jpg?v=20260505"
     },
     {
       "id": "milestone_lv40",
@@ -237,23 +237,10 @@
       "preview_image_url": null
     },
     {
-      "id": "pack_after_dark",
-      "type": "photo_pack",
-      "category": "photo",
-      "level": 41,
-      "tier_required": "free",
-      "payload": {
-        "pack_id": "after_dark"
-      },
-      "flavor_key": "pack_after_dark",
-      "accent_color": "#831843",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_after_dark.jpg?v=20260505"
-    },
-    {
       "id": "mode_royalty",
       "type": "mode_unlock",
       "category": "voice",
-      "level": 43,
+      "level": 45,
       "tier_required": "free",
       "payload": {
         "mode_id": "royalty"
@@ -261,32 +248,6 @@
       "flavor_key": "mode_royalty",
       "accent_color": "#F59E0B",
       "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/mode_royalty.jpg?v=20260505"
-    },
-    {
-      "id": "pack_cinematic",
-      "type": "photo_pack",
-      "category": "photo",
-      "level": 45,
-      "tier_required": "free",
-      "payload": {
-        "pack_id": "cinematic"
-      },
-      "flavor_key": "pack_cinematic",
-      "accent_color": "#4338CA",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_cinematic.jpg?v=20260505"
-    },
-    {
-      "id": "pack_party",
-      "type": "photo_pack",
-      "category": "photo",
-      "level": 46,
-      "tier_required": "free",
-      "payload": {
-        "pack_id": "party"
-      },
-      "flavor_key": "pack_party",
-      "accent_color": "#A21CAF",
-      "preview_image_url": "https://pgzailvadrtccrtnlspm.supabase.co/storage/v1/object/public/character-images/_shared/reward_previews/pack_party.jpg?v=20260505"
     },
     {
       "id": "milestone_lv50",

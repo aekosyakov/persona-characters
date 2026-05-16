@@ -195,8 +195,8 @@ Deno.test("findRewardById: finds known reward by id", () => {
 });
 
 Deno.test("getCatalogTransitionsFromJson: returns rewards in (prev, new], filtered by tier", () => {
-  const fired = getCatalogTransitionsFromJson("supportive", 9, 11, "free");
-  // lvl 10 milestone + lvl 11 pack_date should both fire on a free user.
+  const fired = getCatalogTransitionsFromJson("supportive", 9, 12, "free");
+  // lvl 10 milestone + lvl 12 pack_food should both fire on a free user.
   const ids = fired.map((r) => r.id).sort();
   assertEquals(
     ids.includes("milestone_lv10"),
@@ -204,8 +204,42 @@ Deno.test("getCatalogTransitionsFromJson: returns rewards in (prev, new], filter
     "milestone_lv10 missing from transition",
   );
   assertEquals(
-    ids.includes("pack_date"),
+    ids.includes("pack_food"),
     true,
-    "pack_date missing from transition",
+    "pack_food missing from transition",
   );
+});
+
+// ─── cadence: graduated gap rule per 2026-05-16 redesign ───────────────────
+//
+// For any two adjacent reward beats (photo_pack, mode_unlock, or
+// milestone_credits) within a single personality catalog:
+//   - if B.level <= 30:  B.level - A.level <= 3
+//   - if B.level >  30:  B.level - A.level <= 6
+// Spec: docs/superpowers/specs/2026-05-16-reward-cadence-redesign-design.md
+
+Deno.test("cadence: every adjacent reward pair respects the graduated gap rule", () => {
+  const COUNTED_TYPES = new Set([
+    "photo_pack",
+    "mode_unlock",
+    "milestone_credits",
+  ]);
+  for (const p of PERSONALITIES) {
+    const catalog = getProgressionCatalog(p);
+    const beats = catalog.rewards
+      .filter((r) => COUNTED_TYPES.has(r.type))
+      .map((r) => ({ id: r.id, level: r.level }))
+      .sort((a, b) => a.level - b.level);
+    for (let i = 1; i < beats.length; i++) {
+      const a = beats[i - 1];
+      const b = beats[i];
+      const gap = b.level - a.level;
+      const limit = b.level <= 30 ? 3 : 6;
+      assertEquals(
+        gap <= limit,
+        true,
+        `[${p}] gap ${a.id}(Lv${a.level}) → ${b.id}(Lv${b.level}) = ${gap}, limit ${limit}`,
+      );
+    }
+  }
 });
