@@ -58,3 +58,55 @@ Deno.test("isExplicitMenuPick: empty content + missing chip → still trust (no 
   assertEquals(isExplicitMenuPick("", ""), true);
   assertEquals(isExplicitMenuPick(null, undefined), true);
 });
+
+Deno.test("isExplicitMenuPick: locale mismatch — EN client text + label substring → menu pick", () => {
+  // 2026-05-16 Ramón "Show me a photo in bed" incident: client shipped
+  // a localized EN chip text that didn't equal the catalog's RU
+  // user_message ("покажи фотку в кровати"). Without the label fallback
+  // the server dropped photoRequest and Alina replied without a photo.
+  // With chipLabel="In bed" passed in, the label substring match
+  // accepts the EN variant as an explicit pick.
+  assertEquals(
+    isExplicitMenuPick("Show me a photo in bed", "покажи фотку в кровати", "In bed"),
+    true,
+  );
+  assertEquals(
+    isExplicitMenuPick("show me a photo at a cafe", "есть фото из кафе?", "At a cafe"),
+    true,
+  );
+  assertEquals(
+    isExplicitMenuPick("Got a windy day photo?", "есть фото в ветреный день?", "Windy day"),
+    true,
+  );
+});
+
+Deno.test("isExplicitMenuPick: locale fallback does NOT accept the 2026-05-07 client-bug case", () => {
+  // The original protection — client sent photoRequest=selfie_cafe but
+  // user actually typed "покажи свою камеру" — must still drop the
+  // photoRequest. Catalog label for selfie_cafe is "At a cafe", which
+  // is NOT a substring of "покажи свою камеру" → false → drop.
+  assertEquals(
+    isExplicitMenuPick("покажи свою камеру", "есть фото из кафе?", "At a cafe"),
+    false,
+  );
+  assertEquals(
+    isExplicitMenuPick("покажи Амстердам", "скинь зеркальное селфи", "Mirror selfie"),
+    false,
+  );
+});
+
+Deno.test("isExplicitMenuPick: label substring requires actual label words, not random overlap", () => {
+  // Label "In bed" must appear as a substring of content. "into bed"
+  // would match (substring "in bed" is there). Acceptable false-positive
+  // risk vs. the locale-mismatch bug; labels are short noun phrases so
+  // genuine ambiguous cases are rare.
+  assertEquals(
+    isExplicitMenuPick("hello world", "покажи фотку в кровати", "In bed"),
+    false,
+  );
+  // Negative: label not in content even though chip user_message exists.
+  assertEquals(
+    isExplicitMenuPick("привет", "покажи фотку в кровати", "In bed"),
+    false,
+  );
+});

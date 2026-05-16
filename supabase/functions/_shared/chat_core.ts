@@ -1927,7 +1927,8 @@ async function deferToLlmForFreeTextPhoto(req: ChatCoreRequest): Promise<void> {
     const { findSubcategory, isExplicitMenuPick } = await import("./photo_menu.ts");
     const found = findSubcategory(pr.subcategory);
     const chipMsg = found?.sub.user_message ?? "";
-    if (isExplicitMenuPick(content, chipMsg)) return;
+    const chipLabel = found?.sub.label ?? "";
+    if (isExplicitMenuPick(content, chipMsg, chipLabel)) return;
     // Free-text mismatch → drop photoRequest so the LLM classifies.
     void Promise.resolve(
       createServiceClient().from("debug_log").insert({

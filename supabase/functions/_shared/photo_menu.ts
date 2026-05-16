@@ -1039,11 +1039,30 @@ export const PHOTO_MENU: PhotoCategory[] = [
 export function isExplicitMenuPick(
   content: string | null | undefined,
   chipUserMessage: string | null | undefined,
+  chipLabel?: string | null,
 ): boolean {
   const c = (content ?? "").trim().toLowerCase();
   if (c.length === 0) return true; // empty content → trust photoRequest
+
+  // 1. Exact match against the catalog `user_message` (RU canonical).
   const chip = (chipUserMessage ?? "").trim().toLowerCase();
-  return chip.length > 0 && c === chip;
+  if (chip.length > 0 && c === chip) return true;
+
+  // 2. Cross-locale fallback. The client may have sent a localized
+  //    variant ("Show me a photo in bed" for EN) that doesn't equal the
+  //    RU `user_message`. The catalog `label` is a short English noun
+  //    phrase ("In bed", "At a cafe", "Golden hour") — if it appears as
+  //    a substring of content, accept it as an explicit pick.
+  //
+  //    This still rejects the 2026-05-07 bug (free-text "покажи свою
+  //    камеру" + photoRequest=selfie_cafe → label "At a cafe" isn't in
+  //    "покажи свою камеру" → false → photoRequest dropped, LLM
+  //    classifies). It only adds the locale-mismatch case to the
+  //    "explicit pick" set.
+  const label = (chipLabel ?? "").trim().toLowerCase();
+  if (label.length > 0 && c.includes(label)) return true;
+
+  return false;
 }
 
 /**
