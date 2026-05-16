@@ -93,6 +93,10 @@ import { buildSystemPrompt } from "./system_prompt_builder.ts";
 import { detectWatchConfirmation, transitionSpoilerState } from "./spoiler_state.ts";
 import { handleBatching } from "./batch_combiner.ts";
 import { safeInsertUserMessage } from "./message_insert.ts";
+import {
+  releaseConversationLock,
+  type AcquiredLock,
+} from "./conversation_lock.ts";
 import { resolveImageQuota, claimMessageSlot } from "./quota_service.ts";
 import { normalizeTier } from "./normalize_tier.ts";
 import { processXpAndProgression } from "./xp_engine.ts";
@@ -426,6 +430,13 @@ interface PreparedChat {
   /** Marker telling postProcess to parse a Claude-generated block out of the
    *  reply and turn it into an inline card (defer path, no real data). */
   inlineCardDefer: InlineCardDefer | null;
+  /** Per-conversation lock acquired by batch_combiner's debounce winner.
+   *  Released in postProcess after the assistant row is saved. While held,
+   *  any other chat-stream for this conversation blocks in
+   *  acquireConversationLock — preventing parallel Claude calls + duplicate
+   *  replies (Marcus / Alexandro 2026-05-15-16). `null` for trigger /
+   *  photo-only / pickup paths that skip batching. */
+  lock: AcquiredLock | null;
 }
 
 async function prepareChat(req: ChatCoreRequest): Promise<PreparedChat> {
@@ -1079,7 +1090,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
   // includes the prior turn's reply — without it the model sees
   // unanswered questions in history and tries to answer the OLDEST one
   // instead of the current user message.
-  const { finalContent, userMessageAlreadySaved, triggeringClientMessageId } = await handleBatching(
+  const { finalContent, userMessageAlreadySaved, triggeringClientMessageId, lock } = await handleBatching(
     supabase,
     conversationId!,
     {
@@ -1248,6 +1259,7 @@ ${ts.system.map(e => `- "${e}"`).join("\n")}`;
     userMessageAlreadySaved,
     inlineCard,
     inlineCardDefer,
+    lock,
   };
 }
 
@@ -1752,6 +1764,18 @@ async function postProcess(
   }
 
   await _dbLog("postProcess", "DONE", { char: characterId, imgGen: imageGenerating, level: newLevel, xp: newXp });
+
+  // Release the per-conversation lock now that the assistant row is in
+  // DB. The next chat-stream waiting on this conversation sees a fresh
+  // history (including this turn's reply) and starts its own debounce.
+  // Non-fatal on RPC failure — the 60-second lease auto-expires.
+  if (prepared.lock) {
+    try {
+      await releaseConversationLock(prepared.supabase, prepared.lock);
+    } catch (err) {
+      console.warn("[chat_core] lock release failed (lease will expire):", err);
+    }
+  }
 
   // Pre-flight budget signal:
   //   - free tier   → demoRemaining (lifetime cap, read from total_messages_sent)
