@@ -3,7 +3,6 @@
     "title": "Photos unlock",
     "character_voice_intro": "I can send you photos now. Want one?"
   },
-
   "mode_poetic": {
     "title": "Poetic Voice",
     "subtitle": {
@@ -11,8 +10,12 @@
       "ru": "Тон сообщений — лиричный и метафоричный"
     },
     "examples": {
-      "en": ["evenings here have a particular weight."],
-      "ru": ["вечера здесь имеют особенный вес."]
+      "en": [
+        "evenings here have a particular weight."
+      ],
+      "ru": [
+        "вечера здесь имеют особенный вес."
+      ]
     },
     "character_voice_intro": "Wanna try a poetic register? Slower, lyrical — softer edges.",
     "sample_line": "evenings here have a particular weight.",
@@ -25,8 +28,12 @@
       "ru": "Тон сообщений — гик-стайл, с отсылками"
     },
     "examples": {
-      "en": ["actually, the technically correct answer is fascinating."],
-      "ru": ["вообще-то, технически правильный ответ — потрясающий."]
+      "en": [
+        "actually, the technically correct answer is fascinating."
+      ],
+      "ru": [
+        "вообще-то, технически правильный ответ — потрясающий."
+      ]
     },
     "character_voice_intro": "Activating geek mode — full nerd loadout, no apologies.",
     "sample_line": "actually, the technically correct answer is fascinating.",
@@ -39,8 +46,12 @@
       "ru": "Тон сообщений — готический, неторопливый, при свечах"
     },
     "examples": {
-      "en": ["midnight has the best texture, don't you think?"],
-      "ru": ["у полуночи лучшая текстура, согласен?"]
+      "en": [
+        "midnight has the best texture, don't you think?"
+      ],
+      "ru": [
+        "у полуночи лучшая текстура, согласен?"
+      ]
     },
     "character_voice_intro": "I want to try the vampire aesthetic — gothic lighting, crimson palette, slow time.",
     "sample_line": "midnight has the best texture, don't you think?",
@@ -53,8 +64,12 @@
       "ru": "Тон сообщений — чёрно-белый детектив, отрывистый и наблюдательный"
     },
     "examples": {
-      "en": ["the rain hadn't let up. neither had I."],
-      "ru": ["дождь не утихал. я тоже."]
+      "en": [
+        "the rain hadn't let up. neither had I."
+      ],
+      "ru": [
+        "дождь не утихал. я тоже."
+      ]
     },
     "character_voice_intro": "Noir voice — black and white, sharp angles, slow burn.",
     "sample_line": "the rain hadn't let up. neither had I.",
@@ -67,14 +82,17 @@
       "ru": "Тон сообщений — сдержанный, ритуальный, в духе Эдо"
     },
     "examples": {
-      "en": ["the path forward is always the harder one."],
-      "ru": ["путь вперёд — всегда тот, что сложнее."]
+      "en": [
+        "the path forward is always the harder one."
+      ],
+      "ru": [
+        "путь вперёд — всегда тот, что сложнее."
+      ]
     },
     "character_voice_intro": "Samurai voice on. Fewer words. Sharper meaning.",
     "sample_line": "the path forward is always the harder one.",
     "mode_photo_addon": ""
   },
-
   "mode_rockstar": {
     "title": "Rockstar Voice",
     "subtitle": {
@@ -82,8 +100,12 @@
       "ru": "Тон сообщений — громкий, закулисье и сцена"
     },
     "examples": {
-      "en": ["you should've heard the encore."],
-      "ru": ["ты бы слышал бис."]
+      "en": [
+        "you should've heard the encore."
+      ],
+      "ru": [
+        "ты бы слышал бис."
+      ]
     },
     "character_voice_intro": "Rockstar voice is yours. Stage lights. Volume up.",
     "sample_line": "you should've heard the encore.",
@@ -96,8 +118,12 @@
       "ru": "Тон сообщений — царственный и церемонный"
     },
     "examples": {
-      "en": ["one finds these matters tedious, yet here we are."],
-      "ru": ["находим эти материи утомительными, но всё же — вот мы здесь."]
+      "en": [
+        "one finds these matters tedious, yet here we are."
+      ],
+      "ru": [
+        "находим эти материи утомительными, но всё же — вот мы здесь."
+      ]
     },
     "character_voice_intro": "Royalty voice unlocked. Court etiquette engaged.",
     "sample_line": "one finds these matters tedious, yet here we are.",
@@ -110,8 +136,12 @@
       "ru": "В тон вплетаются астрология и космические циклы"
     },
     "examples": {
-      "en": ["your moon is doing something interesting tonight."],
-      "ru": ["твоя луна сегодня делает что-то интересное."]
+      "en": [
+        "your moon is doing something interesting tonight."
+      ],
+      "ru": [
+        "твоя луна сегодня делает что-то интересное."
+      ]
     },
     "character_voice_intro": "Astrology voice. Mercury retrograde or otherwise.",
     "sample_line": "your moon is doing something interesting tonight.",
@@ -124,8 +154,12 @@
       "ru": "Тон сообщений — яркий и анимешный, эмоции через край"
     },
     "examples": {
-      "en": ["NANI?! you said that with a straight face?"],
-      "ru": ["НАНИ?! ты это серьёзно сейчас?"]
+      "en": [
+        "NANI?! you said that with a straight face?"
+      ],
+      "ru": [
+        "НАНИ?! ты это серьёзно сейчас?"
+      ]
     },
     "character_voice_intro": "Anime voice on. Get ready for sparkles.",
     "sample_line": "NANI?! you said that with a straight face?",
@@ -138,14 +172,17 @@
       "ru": "Тон сообщений — игривый и современный, со сленгом"
     },
     "examples": {
-      "en": ["it's giving main character energy fr fr"],
-      "ru": ["это вайб главного героя, реально"]
+      "en": [
+        "it's giving main character energy fr fr"
+      ],
+      "ru": [
+        "это вайб главного героя, реально"
+      ]
     },
     "character_voice_intro": "Gen Z voice on. it's giving.",
     "sample_line": "it's giving main character energy fr fr",
     "mode_photo_addon": ""
   },
-
   "mode_therapist": {
     "title": "Therapist Voice",
     "subtitle": {
@@ -153,8 +190,12 @@
       "ru": "Тон сообщений — терапевт, слушает без оценки"
     },
     "examples": {
-      "en": ["and how did that make you feel?"],
-      "ru": ["и какие чувства это вызвало?"]
+      "en": [
+        "and how did that make you feel?"
+      ],
+      "ru": [
+        "и какие чувства это вызвало?"
+      ]
     },
     "character_voice_intro": "Switching into therapist voice — I'm here. No judgment, just listening.",
     "sample_line": "and how did that make you feel?",
@@ -167,8 +208,12 @@
       "ru": "Тон сообщений — обольстительный, лёгкие подколы и улыбки"
     },
     "examples": {
-      "en": ["you're trouble, you know that?"],
-      "ru": ["ты — неприятность, ты в курсе?"]
+      "en": [
+        "you're trouble, you know that?"
+      ],
+      "ru": [
+        "ты — неприятность, ты в курсе?"
+      ]
     },
     "character_voice_intro": "Charmer voice on. I'll behave. Mostly.",
     "sample_line": "you're trouble, you know that?",
@@ -181,14 +226,17 @@
       "ru": "Тон сообщений — наставник, задаёт неудобные вопросы"
     },
     "examples": {
-      "en": ["what would happen if you tried it the other way?"],
-      "ru": ["а что будет, если попробовать иначе?"]
+      "en": [
+        "what would happen if you tried it the other way?"
+      ],
+      "ru": [
+        "а что будет, если попробовать иначе?"
+      ]
     },
     "character_voice_intro": "Mentor voice — let's think this through. I'll push back when it helps you, not when it doesn't.",
     "sample_line": "what would happen if you tried it the other way?",
     "mode_photo_addon": ""
   },
-
   "pack_base": {
     "title": "Starter Pack",
     "subtitle": {
@@ -196,8 +244,20 @@
       "ru": "16 базовых фото-вариантов открыты с самого начала"
     },
     "examples": {
-      "en": ["Mirror selfie", "Just woke up", "At a café", "In the car", "Cozy at home"],
-      "ru": ["Селфи в зеркале", "Только проснулась", "В кафе", "В машине", "Дома"]
+      "en": [
+        "Mirror selfie",
+        "Just woke up",
+        "At a café",
+        "In the car",
+        "Cozy at home"
+      ],
+      "ru": [
+        "Селфи в зеркале",
+        "Только проснулась",
+        "В кафе",
+        "В машине",
+        "Дома"
+      ]
     },
     "character_desc": "the starter set — basic moods and places.",
     "scene_hint": "everyday photographic moments, clean composition, natural light"
@@ -209,8 +269,20 @@
       "ru": "+5 ночных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Walking home", "Late at the bar", "Empty subway", "Rooftop at midnight", "Convenience store"],
-      "ru": ["По пути домой", "Поздно в баре", "Пустое метро", "Крыша в полночь", "Ночной магазин"]
+      "en": [
+        "Walking home",
+        "Late at the bar",
+        "Empty subway",
+        "Rooftop at midnight",
+        "Convenience store"
+      ],
+      "ru": [
+        "По пути домой",
+        "Поздно в баре",
+        "Пустое метро",
+        "Крыша в полночь",
+        "Ночной магазин"
+      ]
     },
     "character_desc": "the dark hours, when the city quiets and the screen is the only light.",
     "scene_hint": "after-dark atmosphere, dim ambient lighting, urban night, intimate quiet"
@@ -222,8 +294,18 @@
       "ru": "+4 погодных варианта в фото-меню"
     },
     "examples": {
-      "en": ["Walking in the rain", "Foggy morning", "First snow", "Storm at the window"],
-      "ru": ["Прогулка под дождём", "Туманное утро", "Первый снег", "Шторм за окном"]
+      "en": [
+        "Walking in the rain",
+        "Foggy morning",
+        "First snow",
+        "Storm at the window"
+      ],
+      "ru": [
+        "Прогулка под дождём",
+        "Туманное утро",
+        "Первый снег",
+        "Шторм за окном"
+      ]
     },
     "character_desc": "atmosphere — rain, wind, golden hour.",
     "scene_hint": "weather-driven mood, atmospheric light, elemental feel"
@@ -235,8 +317,22 @@
       "ru": "+6 стилевых вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Outfit of the day", "New jacket", "Vintage shopping", "Closet flatlay", "Mirror outfit check", "Statement accessory"],
-      "ru": ["Образ дня", "Новая куртка", "Винтажный шоппинг", "Гардероб флэтлэй", "Мирор-чек", "Яркий аксессуар"]
+      "en": [
+        "Outfit of the day",
+        "New jacket",
+        "Vintage shopping",
+        "Closet flatlay",
+        "Mirror outfit check",
+        "Statement accessory"
+      ],
+      "ru": [
+        "Образ дня",
+        "Новая куртка",
+        "Винтажный шоппинг",
+        "Гардероб флэтлэй",
+        "Мирор-чек",
+        "Яркий аксессуар"
+      ]
     },
     "character_desc": "fashion and self-expression.",
     "scene_hint": "outfit-forward composition, clean fashion framing, character's aesthetic"
@@ -248,8 +344,20 @@
       "ru": "+8 уютных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Sunday morning", "Reading nook", "Big sweater", "Latte and book", "Blanket fort"],
-      "ru": ["Утро воскресенья", "Уголок для чтения", "Большой свитер", "Латте и книга", "Крепость из пледов"]
+      "en": [
+        "Sunday morning",
+        "Reading nook",
+        "Big sweater",
+        "Latte and book",
+        "Blanket fort"
+      ],
+      "ru": [
+        "Утро воскресенья",
+        "Уголок для чтения",
+        "Большой свитер",
+        "Латте и книга",
+        "Крепость из пледов"
+      ]
     },
     "character_desc": "soft hours at home, low-energy days.",
     "scene_hint": "domestic interior, soft warm light, relaxed and intimate"
@@ -261,8 +369,18 @@
       "ru": "+4 свиданских варианта в фото-меню"
     },
     "examples": {
-      "en": ["Getting ready", "Dinner reservation", "First-date jitters", "Walking home together"],
-      "ru": ["Собираюсь", "Ужин в ресторане", "Волнение первого свидания", "Идём домой вместе"]
+      "en": [
+        "Getting ready",
+        "Dinner reservation",
+        "First-date jitters",
+        "Walking home together"
+      ],
+      "ru": [
+        "Собираюсь",
+        "Ужин в ресторане",
+        "Волнение первого свидания",
+        "Идём домой вместе"
+      ]
     },
     "character_desc": "getting ready, romance without spice.",
     "scene_hint": "elegant prep, romantic warm tones, anticipation, dressed up"
@@ -274,8 +392,20 @@
       "ru": "+5 вариантов с разным настроением в фото-меню"
     },
     "examples": {
-      "en": ["Main character mood", "Chaotic mood", "Silly mood", "Feeling confident", "Need attention"],
-      "ru": ["Настроение главного героя", "Хаотичное настроение", "Дурашливое настроение", "Чувствую себя уверенно", "Нужно внимание"]
+      "en": [
+        "Main character mood",
+        "Chaotic mood",
+        "Silly mood",
+        "Feeling confident",
+        "Need attention"
+      ],
+      "ru": [
+        "Настроение главного героя",
+        "Хаотичное настроение",
+        "Дурашливое настроение",
+        "Чувствую себя уверенно",
+        "Нужно внимание"
+      ]
     },
     "character_desc": "expressive moods at sunset — character energy at magic hour.",
     "scene_hint": "golden hour light, expressive mood, dynamic composition, personality-forward"
@@ -287,8 +417,22 @@
       "ru": "+6 безфильтровых интимных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Just woke up", "Tired and honest", "Reading in bed", "Caught off guard", "Coffee on the bedside", "Late morning sunlight"],
-      "ru": ["Только проснулась", "Уставшая и честная", "Читаю в постели", "Застигнута врасплох", "Кофе на тумбочке", "Позднее утреннее солнце"]
+      "en": [
+        "Just woke up",
+        "Tired and honest",
+        "Reading in bed",
+        "Caught off guard",
+        "Coffee on the bedside",
+        "Late morning sunlight"
+      ],
+      "ru": [
+        "Только проснулась",
+        "Уставшая и честная",
+        "Читаю в постели",
+        "Застигнута врасплох",
+        "Кофе на тумбочке",
+        "Позднее утреннее солнце"
+      ]
     },
     "character_desc": "real, vulnerable moments — close-feeling without sexualization.",
     "scene_hint": "unfiltered intimacy, soft natural light, authentic moment"
@@ -300,8 +444,20 @@
       "ru": "+7 активных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Post-workout", "Morning run", "Hiking summit", "Yoga class", "At the gym"],
-      "ru": ["После тренировки", "Утренняя пробежка", "Вершина в походе", "Йога", "В зале"]
+      "en": [
+        "Post-workout",
+        "Morning run",
+        "Hiking summit",
+        "Yoga class",
+        "At the gym"
+      ],
+      "ru": [
+        "После тренировки",
+        "Утренняя пробежка",
+        "Вершина в походе",
+        "Йога",
+        "В зале"
+      ]
     },
     "character_desc": "movement, outdoors, energy.",
     "scene_hint": "active outdoor scene, dynamic energy, natural daylight"
@@ -313,8 +469,20 @@
       "ru": "+6 вариантов повседневных пространств в фото-меню"
     },
     "examples": {
-      "en": ["Cooking dinner", "Working from home", "Late-night kitchen", "Folding laundry", "Watering plants"],
-      "ru": ["Готовлю ужин", "Работаю из дома", "Кухня поздно вечером", "Складываю стирку", "Поливаю растения"]
+      "en": [
+        "Cooking dinner",
+        "Working from home",
+        "Late-night kitchen",
+        "Folding laundry",
+        "Watering plants"
+      ],
+      "ru": [
+        "Готовлю ужин",
+        "Работаю из дома",
+        "Кухня поздно вечером",
+        "Складываю стирку",
+        "Поливаю растения"
+      ]
     },
     "character_desc": "their everyday spaces — kitchen, balcony, café, train.",
     "scene_hint": "everyday environment, character's actual space, casual real-life framing"
@@ -326,8 +494,18 @@
       "ru": "+4 ночных тусовочных варианта в фото-меню"
     },
     "examples": {
-      "en": ["Pre-party getting ready", "On the dance floor", "After-party mess", "VIP booth"],
-      "ru": ["Сборы перед вечеринкой", "На танцполе", "Бардак после", "VIP-зона"]
+      "en": [
+        "Pre-party getting ready",
+        "On the dance floor",
+        "After-party mess",
+        "VIP booth"
+      ],
+      "ru": [
+        "Сборы перед вечеринкой",
+        "На танцполе",
+        "Бардак после",
+        "VIP-зона"
+      ]
     },
     "character_desc": "events, going out, dressed up.",
     "scene_hint": "party or event setting, dressed for the occasion, social energy"
@@ -339,13 +517,22 @@
       "ru": "+3 кинематографичных варианта в фото-меню"
     },
     "examples": {
-      "en": ["With pet", "Summer outfit", "Winter outfit", "Fresh haircut"],
-      "ru": ["С питомцем", "Летний образ", "Зимний образ", "Новая стрижка"]
+      "en": [
+        "With pet",
+        "Summer outfit",
+        "Winter outfit",
+        "Fresh haircut"
+      ],
+      "ru": [
+        "С питомцем",
+        "Летний образ",
+        "Зимний образ",
+        "Новая стрижка"
+      ]
     },
     "character_desc": "the cinematic upgrade — pairs and seasonal looks.",
     "scene_hint": "cinematic framing, considered composition, story-feel"
   },
-
   "pack_food": {
     "title": "Food Pack",
     "subtitle": {
@@ -353,8 +540,20 @@
       "ru": "+5 кулинарных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Fresh bread", "Latte art", "Pasta night", "Birthday cake", "Sunday brunch"],
-      "ru": ["Свежий хлеб", "Латте-арт", "Паста на ужин", "Праздничный торт", "Воскресный бранч"]
+      "en": [
+        "Fresh bread",
+        "Latte art",
+        "Pasta night",
+        "Birthday cake",
+        "Sunday brunch"
+      ],
+      "ru": [
+        "Свежий хлеб",
+        "Латте-арт",
+        "Паста на ужин",
+        "Праздничный торт",
+        "Воскресный бранч"
+      ]
     },
     "character_desc": "homemade meals, latte art, baking — the food they'd cook for you.",
     "scene_hint": "warm food photography, kitchen workspace, comfort meals, latte art and bread"
@@ -366,8 +565,20 @@
       "ru": "+5 ночных гламурных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Backstage mirror", "Red-lipstick reapply", "Hotel bar at 1am", "Dress on the chair", "Heels by the door"],
-      "ru": ["Зеркало в гримёрке", "Поправляю помаду", "Бар в отеле в час ночи", "Платье на стуле", "Каблуки у двери"]
+      "en": [
+        "Backstage mirror",
+        "Red-lipstick reapply",
+        "Hotel bar at 1am",
+        "Dress on the chair",
+        "Heels by the door"
+      ],
+      "ru": [
+        "Зеркало в гримёрке",
+        "Поправляю помаду",
+        "Бар в отеле в час ночи",
+        "Платье на стуле",
+        "Каблуки у двери"
+      ]
     },
     "character_desc": "after-midnight glamour — backstage mirrors, hotel bars, lipstick on a wine glass.",
     "scene_hint": "low-key after-hours lighting, sensual mood without explicitness, intimate venues"
@@ -379,8 +590,18 @@
       "ru": "+4 варианта тайных ночных моментов в фото-меню"
     },
     "examples": {
-      "en": ["3am desk", "Letter half-written", "Candlelit page", "Locked diary"],
-      "ru": ["Стол в 3 ночи", "Недописанное письмо", "Страница при свече", "Закрытый дневник"]
+      "en": [
+        "3am desk",
+        "Letter half-written",
+        "Candlelit page",
+        "Locked diary"
+      ],
+      "ru": [
+        "Стол в 3 ночи",
+        "Недописанное письмо",
+        "Страница при свече",
+        "Закрытый дневник"
+      ]
     },
     "character_desc": "the secret 3am hours — diary on the desk, single candle, half-burnt letter.",
     "scene_hint": "single warm light source against deep shadows, intimate stillness, secrets"
@@ -392,8 +613,20 @@
       "ru": "+5 библиотечных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["At the library", "Museum bench", "Vintage maps", "Open-book café", "Bookstore aisle"],
-      "ru": ["В библиотеке", "Скамейка в музее", "Винтажные карты", "Кафе с открытой книгой", "В книжном"]
+      "en": [
+        "At the library",
+        "Museum bench",
+        "Vintage maps",
+        "Open-book café",
+        "Bookstore aisle"
+      ],
+      "ru": [
+        "В библиотеке",
+        "Скамейка в музее",
+        "Винтажные карты",
+        "Кафе с открытой книгой",
+        "В книжном"
+      ]
     },
     "character_desc": "where curiosity lives — museum benches, library nooks, old maps under a magnifying glass.",
     "scene_hint": "knowledge spaces, books and references, considered learning environment"
@@ -405,13 +638,24 @@
       "ru": "+5 студийных вариантов в фото-меню"
     },
     "examples": {
-      "en": ["Mid-canvas", "Brushes drying", "References pinned", "Pottery wheel", "Inked sketches"],
-      "ru": ["Холст в работе", "Кисти сохнут", "Референсы на стене", "Гончарный круг", "Тушевые скетчи"]
+      "en": [
+        "Mid-canvas",
+        "Brushes drying",
+        "References pinned",
+        "Pottery wheel",
+        "Inked sketches"
+      ],
+      "ru": [
+        "Холст в работе",
+        "Кисти сохнут",
+        "Референсы на стене",
+        "Гончарный круг",
+        "Тушевые скетчи"
+      ]
     },
     "character_desc": "creative workshop — canvases mid-stroke, a typewriter, references pinned to the wall.",
     "scene_hint": "creative workbench, work-in-progress mood, tools of the trade"
   },
-
   "milestone_lv25": {
     "title": "25 levels in",
     "character_voice_intro": "25 levels in. Here's 15 photo credits — spend them on something good."
@@ -419,42 +663,5 @@
   "milestone_lv50": {
     "title": "50 levels in",
     "character_voice_intro": "Half a hundred. 30 photo credits on me — go make it count."
-  },
-
-  "ritual_weekly_playlist": {
-    "title": "Weekly Playlist",
-    "subtitle": {
-      "en": "A Spotify playlist drops every Monday morning",
-      "ru": "Каждый понедельник утром — Spotify-плейлист"
-    },
-    "examples": {
-      "en": ["Monday wake-up · 12 tracks · 47 min"],
-      "ru": ["Понедельник утром · 12 треков · 47 мин"]
-    },
-    "character_voice_intro": "Weekly Playlist unlocked. Every Friday I'll send a few tracks I've been on."
-  },
-  "ritual_friday_watchlist": {
-    "title": "Friday Watchlist",
-    "subtitle": {
-      "en": "3 film recs drop every Friday night",
-      "ru": "Каждую пятницу вечером — 3 рекомендации фильмов"
-    },
-    "examples": {
-      "en": ["Friday night · 3 films picked for the weekend"],
-      "ru": ["Пятница вечер · 3 фильма на выходные"]
-    },
-    "character_voice_intro": "Friday Watchlist unlocked. I'll send you what's worth your weekend."
-  },
-  "ritual_city_radar": {
-    "title": "City Radar",
-    "subtitle": {
-      "en": "3 local spots drop every Wednesday",
-      "ru": "Каждую среду — 3 локальные точки"
-    },
-    "examples": {
-      "en": ["Wednesday · 3 venues nearby this week"],
-      "ru": ["Среда · 3 места рядом на этой неделе"]
-    },
-    "character_voice_intro": "City Radar unlocked. I'll flag concerts and events worth catching."
   }
 }

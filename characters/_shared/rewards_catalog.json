@@ -63,20 +63,6 @@
     "accent_color": "#166534"
   },
   {
-    "id": "ritual_weekly_playlist",
-    "level": 8,
-    "tier_required": "free",
-    "category": "ritual",
-    "type": "ritual_unlock",
-    "payload": {
-      "ritual_id": "weekly_playlist"
-    },
-    "flavor_key": "ritual_weekly_playlist",
-    "display_order": 0,
-    "personality_tags": null,
-    "accent_color": "#16A34A"
-  },
-  {
     "id": "pack_cozy",
     "level": 11,
     "tier_required": "free",
@@ -159,20 +145,6 @@
     "accent_color": "#9F1239"
   },
   {
-    "id": "ritual_friday_watchlist",
-    "level": 15,
-    "tier_required": "free",
-    "category": "ritual",
-    "type": "ritual_unlock",
-    "payload": {
-      "ritual_id": "friday_watchlist"
-    },
-    "flavor_key": "ritual_friday_watchlist",
-    "display_order": 0,
-    "personality_tags": null,
-    "accent_color": "#FACC15"
-  },
-  {
     "id": "pack_weather",
     "level": 18,
     "tier_required": "free",
@@ -220,20 +192,6 @@
       "intellectual"
     ],
     "accent_color": "#92400E"
-  },
-  {
-    "id": "ritual_city_radar",
-    "level": 21,
-    "tier_required": "free",
-    "category": "ritual",
-    "type": "ritual_unlock",
-    "payload": {
-      "ritual_id": "city_radar"
-    },
-    "flavor_key": "ritual_city_radar",
-    "display_order": 0,
-    "personality_tags": null,
-    "accent_color": "#0891B2"
   },
   {
     "id": "pack_date",

@@ -74,13 +74,18 @@ export interface RitualDefinition {
 }
 
 /** Default `unlock_level` for rituals that have no `ritual_unlock` reward
- *  in the progression JSONs. Only `daily_look` qualifies today — a
- *  default-enabled ritual whose unlock isn't celebrated as a reward card,
- *  so it lives only here. Adding a `ritual_unlock` row for any other
- *  ritual makes its level edit-from-JSON automatically (see resolver
- *  below). */
+ *  in the progression JSONs. `daily_look` is default-enabled at low level
+ *  and never had a reward card. The other three rituals are temporarily
+ *  unshipped (see RITUAL_DEFINITIONS.*.shipped) — their ritual_unlock rows
+ *  were stripped from the personality catalogs so they no longer appear
+ *  in Pulse "Что впереди". The fallbacks below keep the resolver from
+ *  throwing at module init so the catalog still type-checks and the cron
+ *  level-gate still has a number to compare against if we flip them back on. */
 const RITUAL_LEVEL_FALLBACK: Partial<Record<RitualId, number>> = {
   daily_look: 3,
+  weekly_playlist: 8,
+  friday_watchlist: 15,
+  city_radar: 21,
 };
 
 const ALL_PERSONALITIES: Personality[] = [
@@ -155,7 +160,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     default_enabled: true,
     primary_only: true,
     tier_required: "free",
-    shipped: true,
+    shipped: false,
     unlock_level: resolveRitualUnlockLevel("weekly_playlist"),
   },
   friday_watchlist: {
@@ -171,7 +176,7 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     default_enabled: true,
     primary_only: true,
     tier_required: "free",
-    shipped: true,
+    shipped: false,
     unlock_level: resolveRitualUnlockLevel("friday_watchlist"),
   },
   city_radar: {
@@ -180,14 +185,14 @@ export const RITUAL_DEFINITIONS: Record<RitualId, RitualDefinition> = {
     title_ru: "City Radar",
     icon: "🎟️",
     category: "events",
-    cadence: { type: "weekly", day_of_week: 4 },   // ← was event_based
+    cadence: { type: "weekly", day_of_week: 4 },
     required_integrations: ["ticketmaster"],
     requires_city: true,
     output_type: "event_card",
-    default_enabled: true,                          // ← was false
+    default_enabled: true,
     primary_only: true,
     tier_required: "free",
-    shipped: true,                                  // ← was false
+    shipped: false,
     unlock_level: resolveRitualUnlockLevel("city_radar"),
   },
 };

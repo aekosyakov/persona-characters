@@ -9,13 +9,16 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
-  runCityRadarForUser,
   runDailyLookForUser,
-  runFridayWatchlistForUser,
-  runWeeklyPlaylistForUser,
   type SubscriptionTier,
 } from "../_shared/ritual_emit.ts";
 import { RITUAL_DEFINITIONS } from "../_shared/rituals.ts";
+
+// Only daily_look ships today. weekly_playlist / friday_watchlist /
+// city_radar are paused (shipped:false in RITUAL_DEFINITIONS, no
+// ritual_unlock rows in progression JSONs). The cron schedule itself
+// stays in place so flipping these three back on is a one-line revert
+// here plus shipped:true in rituals.ts.
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -43,7 +46,7 @@ interface RitualStats {
   failed: number;
 }
 
-const RITUALS = ["daily_look", "weekly_playlist", "friday_watchlist", "city_radar"] as const;
+const RITUALS = ["daily_look"] as const;
 type RitualKey = typeof RITUALS[number];
 
 Deno.serve(async (_req) => {
@@ -65,10 +68,7 @@ Deno.serve(async (_req) => {
   }
 
   const stats: Record<RitualKey, RitualStats> = {
-    daily_look:       { delivered: 0, skipped: 0, failed: 0 },
-    weekly_playlist:  { delivered: 0, skipped: 0, failed: 0 },
-    friday_watchlist: { delivered: 0, skipped: 0, failed: 0 },
-    city_radar:       { delivered: 0, skipped: 0, failed: 0 },
+    daily_look: { delivered: 0, skipped: 0, failed: 0 },
   };
 
   for (const row of candidates) {
@@ -106,15 +106,6 @@ Deno.serve(async (_req) => {
         switch (ritualName) {
           case "daily_look":
             outcome = await runDailyLookForUser(supabase, args);
-            break;
-          case "weekly_playlist":
-            outcome = await runWeeklyPlaylistForUser(supabase, args);
-            break;
-          case "friday_watchlist":
-            outcome = await runFridayWatchlistForUser(supabase, args);
-            break;
-          case "city_radar":
-            outcome = await runCityRadarForUser(supabase, args);
             break;
         }
         if (!outcome) {

@@ -650,64 +650,6 @@ def generate_secrets_sql(char_data: dict) -> str:
     return "\n".join(lines)
 
 
-def emit_rewards_catalog(out) -> None:
-    """Emit INSERTs for the universal rewards_catalog table.
-
-    Source: characters/_shared/rewards_catalog.json
-    DB table: public.rewards_catalog
-    Idempotent via ON CONFLICT (id) DO UPDATE.
-    Trailing DELETE removes catalog rows no longer in the JSON.
-    """
-    catalog_path = CHARACTERS_DIR / "_shared" / "rewards_catalog.json"
-    rows = read_json_file(catalog_path)
-
-    out.append("\n-- =============================================================================")
-    out.append("-- REWARDS CATALOG (universal source of truth)")
-    out.append("-- =============================================================================")
-    out.append(
-        "INSERT INTO public.rewards_catalog "
-        "(id, level, tier_required, category, type, payload, flavor_key, display_order, personality_tags, accent_color)\nVALUES"
-    )
-
-    value_clauses = []
-    for r in rows:
-        payload_json = json.dumps(r["payload"], ensure_ascii=False)
-        tags = r.get("personality_tags")
-        if tags:
-            tags_literal = (
-                "ARRAY["
-                + ", ".join(sql_string(t) for t in tags)
-                + "]::text[]"
-            )
-        else:
-            tags_literal = "NULL"
-        accent = r.get("accent_color")
-        accent_literal = sql_string(accent) if accent else "NULL"
-        clause = (
-            f"  ({sql_string(r['id'])}, {r['level']}, {sql_string(r['tier_required'])}, "
-            f"{sql_string(r['category'])}, {sql_string(r['type'])}, "
-            f"{sql_string(payload_json)}::jsonb, {sql_string(r['flavor_key'])}, "
-            f"{r['display_order']}, {tags_literal}, {accent_literal})"
-        )
-        value_clauses.append(clause)
-
-    out.append(",\n".join(value_clauses))
-    out.append("ON CONFLICT (id) DO UPDATE SET")
-    out.append("  level = EXCLUDED.level,")
-    out.append("  tier_required = EXCLUDED.tier_required,")
-    out.append("  category = EXCLUDED.category,")
-    out.append("  type = EXCLUDED.type,")
-    out.append("  payload = EXCLUDED.payload,")
-    out.append("  flavor_key = EXCLUDED.flavor_key,")
-    out.append("  display_order = EXCLUDED.display_order,")
-    out.append("  personality_tags = EXCLUDED.personality_tags,")
-    out.append("  accent_color = COALESCE(EXCLUDED.accent_color, public.rewards_catalog.accent_color);")
-
-    # Trailing DELETE: remove rows no longer in the JSON.
-    valid_ids = ", ".join(sql_string(r["id"]) for r in rows)
-    out.append(f"\nDELETE FROM public.rewards_catalog WHERE id NOT IN ({valid_ids});")
-
-
 def emit_character_rewards_flavor(out) -> None:
     """Emit INSERTs for per-character flavor.
 
@@ -899,10 +841,13 @@ def generate_seed_sql(characters: list[str]) -> str:
         result += "-- =============================================================================\n"
         result += "\n".join(secrets_blocks) + "\n"
 
-    # Reward catalog + per-character flavor (Task 8 of Reward Catalog plan).
+    # Per-character flavor + photo chip flavor (the universal rewards_catalog
+    # table itself was dropped in migration 20260509181109 — edge functions now
+    # read the catalog straight from `_shared/progression/*.json`. The shared
+    # `rewards_catalog.json` is kept here only as the source-of-truth list of
+    # flavor_keys consumed by emit_character_rewards_flavor below.)
     # Emit AFTER characters so the flavor's character_id FK resolves.
     rewards_lines: list[str] = []
-    emit_rewards_catalog(rewards_lines)
     emit_character_rewards_flavor(rewards_lines)
     emit_character_photo_chip_flavor(rewards_lines)
     if rewards_lines:

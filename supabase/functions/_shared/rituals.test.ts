@@ -18,34 +18,46 @@ import {
   getRitualUnlockLevel,
 } from "./progression/index.ts";
 
-Deno.test("RITUAL_DEFINITIONS: JSON-backed rituals derive unlock_level from progression catalog", () => {
-  const jsonBacked: RitualId[] = [
-    "weekly_playlist",
-    "friday_watchlist",
-    "city_radar",
-  ];
-  for (const id of jsonBacked) {
-    const fromJson = getRitualUnlockLevel("supportive", id);
+Deno.test("RITUAL_DEFINITIONS: all rituals resolve to fallback levels (no JSON ritual_unlock rows expected)", () => {
+  // Only daily_look ships today; weekly_playlist / friday_watchlist /
+  // city_radar are paused (shipped:false). Their `ritual_unlock` rows
+  // were stripped from progression JSONs, so every ritual now sources
+  // its unlock_level from RITUAL_LEVEL_FALLBACK in rituals.ts.
+  const expectedFallback: Record<RitualId, number> = {
+    daily_look: 3,
+    weekly_playlist: 8,
+    friday_watchlist: 15,
+    city_radar: 21,
+  };
+  for (const id of Object.keys(expectedFallback) as RitualId[]) {
     assertEquals(
       RITUAL_DEFINITIONS[id].unlock_level,
-      fromJson,
-      `RITUAL_DEFINITIONS.${id}.unlock_level should equal supportive JSON value`,
+      expectedFallback[id],
+      `RITUAL_DEFINITIONS.${id}.unlock_level should equal hardcoded fallback`,
+    );
+    // Sanity: JSON catalogs really don't carry the ritual anymore.
+    assertEquals(
+      getRitualUnlockLevel("supportive", id),
+      null,
+      `${id} should not appear in supportive JSON ritual_unlock rows`,
     );
   }
+  // Sanity guard: the personality JSON shouldn't carry any ritual_unlock
+  // rows at all today.
+  const supportive = getProgressionCatalog("supportive");
+  const ritualRows = supportive.rewards.filter((r) => r.type === "ritual_unlock");
+  assertEquals(
+    ritualRows.length,
+    0,
+    "supportive JSON should have zero ritual_unlock rewards while rituals are paused",
+  );
 });
 
-Deno.test("RITUAL_DEFINITIONS: daily_look keeps fallback level (no JSON entry expected)", () => {
-  // daily_look is default-enabled at level 3 and has no celebratory
-  // ritual_unlock reward — it lives only in the fallback table.
-  assertEquals(RITUAL_DEFINITIONS.daily_look.unlock_level, 3);
-  // Sanity: the JSON really does NOT carry a daily_look reward.
-  const supportive = getProgressionCatalog("supportive");
-  const exists = supportive.rewards.some(
-    (r) =>
-      r.type === "ritual_unlock" &&
-      (r.payload as { ritual_id?: string }).ritual_id === "daily_look",
-  );
-  assertEquals(exists, false, "daily_look should not appear in supportive JSON");
+Deno.test("RITUAL_DEFINITIONS: only daily_look ships today", () => {
+  assertEquals(RITUAL_DEFINITIONS.daily_look.shipped, true);
+  assertEquals(RITUAL_DEFINITIONS.weekly_playlist.shipped, false);
+  assertEquals(RITUAL_DEFINITIONS.friday_watchlist.shipped, false);
+  assertEquals(RITUAL_DEFINITIONS.city_radar.shipped, false);
 });
 
 Deno.test("RITUAL_DEFINITIONS: every entry has unlock_level as a finite positive int", () => {
