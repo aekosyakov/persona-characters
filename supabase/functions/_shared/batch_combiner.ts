@@ -124,9 +124,29 @@ export async function handleBatching(
   let userMessageAlreadySaved = false;
   let triggeringClientMessageId: string | null = req.clientMessageId ?? null;
 
-  // Skip batching for trigger / photo-only / image-only paths.
-  if (req.trigger || req.photoRequest || req.imageUrl || (!req.content && !req.pickup)) {
+  // Trigger paths (scheduled-messages / cron-rituals re-enter chat_core
+  // server-side) skip both debounce and lock. They're independent of
+  // user-driven conversation flow and must not block on user activity.
+  if (req.trigger || (!req.content && !req.pickup && !req.photoRequest && !req.imageUrl)) {
     return { finalContent, userMessageAlreadySaved, triggeringClientMessageId, lock: null };
+  }
+
+  // Photo-menu tap (req.photoRequest) and free-form photo upload
+  // (req.imageUrl) skip the debounce — they're discrete "do this one
+  // thing now" actions, not bursts to collapse. But they DO take the
+  // conversation lock so they serialize with any in-flight text reply:
+  // a camera tap while Alina is mid-text waits for her to finish,
+  // then runs. Three rapid camera taps → three photos one after
+  // another, never parallel.
+  if (req.photoRequest || req.imageUrl) {
+    const lock = await acquireConversationLock(supabase, conversationId);
+    if (!lock) {
+      throw new ChatCoreError(503, {
+        error: "conversation_busy",
+        message: "Another reply is being generated for this conversation. Retry shortly.",
+      });
+    }
+    return { finalContent, userMessageAlreadySaved, triggeringClientMessageId, lock };
   }
 
   let myDbTimestamp = "";
