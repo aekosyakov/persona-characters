@@ -15,6 +15,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { runPhotoGenJob, type PhotoJobInput } from "../_shared/photo_gen_job.ts";
 import { createEdgeLogger } from "../_shared/edge_log.ts";
+import { isServiceRole } from "../_shared/is_service_role.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -26,21 +27,6 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-function isServiceRole(req: Request): boolean {
-  const authHeader = req.headers.get("Authorization") ?? "";
-  if (authHeader === `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) return true;
-  const token = authHeader.replace("Bearer ", "");
-  if (token) {
-    try {
-      const parts = token.split(".");
-      if (parts.length === 3) {
-        const payload = JSON.parse(atob(parts[1]));
-        if (payload.role === "service_role") return true;
-      }
-    } catch { /* ignore */ }
-  }
-  return false;
-}
 
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {

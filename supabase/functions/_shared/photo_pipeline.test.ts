@@ -39,17 +39,24 @@ interface Recorder {
   placeholderInserts: PlaceholderRow[];
   analyticsLogged: AnalyticsRow[];
   photoGenFired: GenPhotoPayload[];
+  reservations: { userId: string; referenceId: string }[];
+  placeholdersFailed: string[];
   logs: string[];
 }
 
 function makeDeps(opts: {
   placeholderId?: string | null;
   fixedGenId?: string;
+  /** Balance returned by reservePhotoCredit; <0 means insufficient. Default
+   *  is a large positive balance so photo generation proceeds. */
+  reserveResult?: number;
 } = {}): { deps: PhotoPipelineDeps; rec: Recorder } {
   const rec: Recorder = {
     placeholderInserts: [],
     analyticsLogged: [],
     photoGenFired: [],
+    reservations: [],
+    placeholdersFailed: [],
     logs: [],
   };
   const deps: PhotoPipelineDeps = {
@@ -59,11 +66,18 @@ function makeDeps(opts: {
         opts.placeholderId === undefined ? "ph-default" : opts.placeholderId,
       );
     },
+    failPlaceholder: (messageId) => {
+      rec.placeholdersFailed.push(messageId);
+    },
     logAnalytics: (row) => {
       rec.analyticsLogged.push(row);
     },
     firePhotoGen: (payload) => {
       rec.photoGenFired.push(payload);
+    },
+    reservePhotoCredit: (userId, referenceId) => {
+      rec.reservations.push({ userId, referenceId });
+      return Promise.resolve(opts.reserveResult ?? 99);
     },
     genId: () => opts.fixedGenId ?? "gen-fixed",
   };
@@ -257,6 +271,45 @@ Deno.test("processPhotoTags: placeholder INSERT failure → imageGenerating=fals
     "generate-photo MUST NOT fire when placeholder insert failed");
   assertEquals(result.imageGenerating, false);
   assertEquals(result.pendingMessageId, null);
+});
+
+Deno.test("processPhotoTags: reserves a credit before generating and marks the job pre-charged", async () => {
+  // BL-4: the authoritative spend is the atomic reservation, keyed on the
+  // generationId, and the fired job carries pre_charged so it won't debit
+  // again (it refunds on failure instead).
+  const { deps, rec } = makeDeps({ placeholderId: "msg-7", fixedGenId: "gen-7" });
+  const result = await processPhotoTags(
+    baseInput(),
+    "[PHOTO:selfie]\ncaption",
+    noopLog,
+    deps,
+  );
+
+  assertEquals(rec.reservations.length, 1);
+  assertEquals(rec.reservations[0].referenceId, "gen-7");
+  assertEquals(rec.photoGenFired.length, 1);
+  assertEquals(rec.photoGenFired[0].pre_charged, true);
+  assertEquals(result.imageGenerating, true);
+});
+
+Deno.test("processPhotoTags: insufficient credits at reservation → no gen, placeholder retired, text-only", async () => {
+  // BL-4: even when the (racy) imageQuotaRemaining snapshot says >0, the
+  // atomic reservation is the real gate. When it comes back insufficient
+  // (-1) we must NOT fire generation, and must retire the placeholder so the
+  // client stops waiting on a photo that will never arrive.
+  const { deps, rec } = makeDeps({ placeholderId: "msg-9", reserveResult: -1 });
+  const result = await processPhotoTags(
+    baseInput({ imageQuotaRemaining: 5 }),
+    "[PHOTO:selfie]\ncaption",
+    noopLog,
+    deps,
+  );
+
+  assertEquals(rec.reservations.length, 1);
+  assertEquals(rec.photoGenFired.length, 0, "must not fire gen when reservation insufficient");
+  assertEquals(rec.placeholdersFailed, ["msg-9"], "orphaned placeholder must be retired");
+  assertEquals(result.imageGenerating, false);
+  assertEquals(result.cleanedMessage, "caption");
 });
 
 Deno.test("processPhotoTags: platform=telegram → bypasses photo path entirely", async () => {

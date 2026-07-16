@@ -8,6 +8,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendPush } from "../_shared/fcm.ts";
 import { HEALTH } from "../_shared/config.ts";
 import { normalizeTier } from "../_shared/normalize_tier.ts";
+import { isServiceRole } from "../_shared/is_service_role.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -33,21 +34,6 @@ const corsHeaders = {
 
 // ── Helpers ────────────────────────────────────────────────────
 
-function isServiceRole(req: Request): boolean {
-  const authHeader = req.headers.get("Authorization") ?? "";
-  if (authHeader === `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) return true;
-  const token = authHeader.replace("Bearer ", "");
-  if (token) {
-    try {
-      const parts = token.split(".");
-      if (parts.length === 3) {
-        const payload = JSON.parse(atob(parts[1]));
-        if (payload.role === "service_role") return true;
-      }
-    } catch { /* ignore */ }
-  }
-  return false;
-}
 
 async function sendTelegram(text: string): Promise<boolean> {
   if (!TG_TOKEN || !TG_CHAT_ID) {

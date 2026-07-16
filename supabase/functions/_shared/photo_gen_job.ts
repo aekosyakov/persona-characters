@@ -42,6 +42,12 @@ export interface PhotoJobInput {
   photoTag: { tag: string; type: string; description: string };
   visualIdentity: Record<string, string> | null;
   subcategory: string | null;
+  /** When true, the caller already atomically reserved one photo credit
+   *  (via `spend_photo_credit`) BEFORE enqueuing this job — so the job must
+   *  NOT debit again, and must REFUND the reservation if generation fails.
+   *  The chat pipeline sets this; cron/HTTP callers leave it false and keep
+   *  the legacy spend-on-success behavior. */
+  preCharged?: boolean;
 }
 
 export interface PhotoJobResult {
@@ -74,6 +80,9 @@ export async function runPhotoGenJob(
     visualIdentity,
     subcategory,
   } = job;
+
+  const preCharged = job.preCharged ?? false;
+  let success = false;
 
   try {
     log("START", { messageId, characterId, type: photoTag.type });
@@ -157,24 +166,42 @@ export async function runPhotoGenJob(
     // ── Caption (Haiku vision) — fire-and-forget; failure is non-fatal ──
     runCaption(supabase, characterId, messageId, imageBytes, log).catch(() => {});
 
-    // Charge the user one credit on successful generation. Fire-and-forget;
-    // failures here mean the user got a free photo this turn, which is fine —
-    // drift is rare and the next monthly grant smooths it. See spec § 7.
-    void Promise.resolve(supabase.rpc("grant_photo_credits", {
-      p_user_id: userId,
-      p_delta: -1,
-      p_reason: "photo_spend",
-      p_reference_id: messageId,
-    })).catch((err: unknown) =>
-      log("CREDIT_SPEND_FAILED", { error: String(err) }),
-    );
+    // Credit accounting.
+    //   preCharged: the chat pipeline already reserved the credit atomically
+    //     via spend_photo_credit() before enqueuing — do NOT debit again.
+    //   otherwise (cron / HTTP callers): debit one credit on success via the
+    //     atomic spend RPC, keyed on messageId so retries can't double-charge.
+    if (!preCharged) {
+      const { data: newBalance, error: spendErr } = await supabase.rpc("spend_photo_credit", {
+        p_user_id: userId,
+        p_reference_id: messageId,
+      });
+      if (spendErr) log("CREDIT_SPEND_FAILED", { error: spendErr.message });
+      else log("CREDIT_SPENT", { newBalance });
+    }
 
+    success = true;
     return { ok: true, imageUrl: uploadResult.signedUrl };
   } catch (err) {
     const errMsg = err instanceof Error ? err.message : String(err);
     log("CRASH", { err: errMsg.slice(0, 200) });
     await markFailed(supabase, job.messageId, job.photoTag.type, job.generationId, errMsg.slice(0, 200));
     return { ok: false, reason: "exception", errorMessage: errMsg };
+  } finally {
+    // Refund a pre-charged reservation if generation did not succeed, so a
+    // failed selfie never costs the user a credit. Distinct reference_id +
+    // 'admin' reason so it never collides with the spend idempotency index.
+    if (preCharged && !success) {
+      await supabase.rpc("grant_photo_credits", {
+        p_user_id: userId,
+        p_delta: 1,
+        p_reason: "admin",
+        p_reference_id: `${messageId}:refund`,
+      }).then(
+        () => log("CREDIT_REFUNDED", { messageId }),
+        (err: unknown) => log("CREDIT_REFUND_FAILED", { error: String(err) }),
+      );
+    }
   }
 }
 

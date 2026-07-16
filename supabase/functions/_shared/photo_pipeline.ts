@@ -71,11 +71,21 @@ export interface PhotoPipelineDeps {
   /** Insert the placeholder messages row. Returns the inserted row id, or
    *  null on failure (caller flips imageGenerating=false). */
   insertPlaceholder: (row: PlaceholderRow) => Promise<string | null>;
+  /** Retire an orphaned placeholder (mark failed) so the client stops
+   *  waiting — used when the atomic credit reservation comes back
+   *  insufficient after the placeholder was already inserted. */
+  failPlaceholder: (messageId: string) => void;
   /** Fire-and-forget analytics insert into `photo_generation_log`. */
   logAnalytics: (row: AnalyticsRow) => void;
   /** Fire-and-forget HTTP call to generate-photo. Production also wraps
    *  EdgeRuntime.waitUntil so the worker doesn't kill the fetch. */
   firePhotoGen: (payload: GenPhotoPayload) => void;
+  /** Atomically reserve one photo credit for `userId`, keyed on
+   *  `referenceId` for idempotency. Returns the new balance on success, or
+   *  -1 when the balance is insufficient (caller must not generate). This is
+   *  the authoritative spend gate — the pre-flight `imageQuotaRemaining` read
+   *  is only a cheap short-circuit and is racy under concurrency. */
+  reservePhotoCredit: (userId: string, referenceId: string) => Promise<number>;
   /** Unique generation id. Production = crypto.randomUUID. */
   genId: () => string;
 }
@@ -115,6 +125,9 @@ export interface GenPhotoPayload {
   photo_tag: PhotoTag;
   visual_identity: Record<string, string> | null;
   photo_request_subcategory: string | null;
+  /** Set when the pipeline already atomically reserved the credit — the job
+   *  must not debit again and must refund on failure. */
+  pre_charged?: boolean;
 }
 
 /** Production wiring of the deps interface. Lives next to the interface so
@@ -130,10 +143,27 @@ export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
       if (error || !data) return null;
       return (data as { id: string }).id;
     },
+    failPlaceholder: (messageId) => {
+      Promise.resolve(
+        supabase.from("messages").update({
+          metadata: { type: "ai_generated", failed: true, error: "insufficient_credits" },
+        }).eq("id", messageId),
+      ).catch(() => {});
+    },
     logAnalytics: (row) => {
       // Fire-and-forget. PostgrestBuilder is a thenable, not a real Promise —
       // wrap in Promise.resolve() so .catch() is available.
       Promise.resolve(supabase.from("photo_generation_log").insert(row)).catch(() => {});
+    },
+    reservePhotoCredit: async (userId, referenceId) => {
+      const { data, error } = await supabase.rpc("spend_photo_credit", {
+        p_user_id: userId,
+        p_reference_id: referenceId,
+      });
+      // On RPC error, fail closed (treat as insufficient) so we never generate
+      // a paid photo we couldn't account for.
+      if (error) return -1;
+      return typeof data === "number" ? data : -1;
     },
     firePhotoGen: (payload) => {
       // Inline path: run the gen job in THIS edge function's instance via
@@ -172,6 +202,7 @@ export function defaultDeps(supabase: SupabaseClient): PhotoPipelineDeps {
           photoTag: payload.photo_tag,
           visualIdentity: payload.visual_identity,
           subcategory: payload.photo_request_subcategory ?? null,
+          preCharged: payload.pre_charged ?? false,
         }, (msg, data) => log(msg, data));
       })().then((result) => {
         log("inline_done", { ok: result.ok, reason: result.reason });
@@ -528,9 +559,11 @@ export async function processPhotoTags(
     // Strip the tag/marker from the displayed text
     fullAssistantMessage = stripSelfieTag(fullAssistantMessage);
 
-    // Pre-flight gate is sufficient under charge-on-success — the actual
-    // ledger spend happens inside runPhotoGenJob on generation success.
-    // No claim RPC; users only pay for photos that actually shipped.
+    // Cheap pre-filter on the (racy) snapshot balance. The authoritative,
+    // atomic spend happens below via d.reservePhotoCredit once we have a
+    // placeholder to key on — that's what actually prevents overspend under
+    // concurrency. Users only pay for photos that actually ship (the job
+    // refunds the reservation on generation failure).
     if (imageQuotaRemaining > 0) {
       imageGenerating = true;
       imageQuotaRemaining = Math.max(0, imageQuotaRemaining - 1);
@@ -571,26 +604,45 @@ export async function processPhotoTags(
         await log(`placeholder INSERT failed`);
         imageGenerating = false;
       } else {
-        pendingMessageId = placeholderId;
-        pendingGenerationId = generationId;
-        await log(`placeholder=${pendingMessageId}, firing generate-photo (no await)`);
+        // Authoritative, atomic spend gate. The `imageQuotaRemaining > 0`
+        // pre-filter above is a racy snapshot — a burst of concurrent photo
+        // requests could all pass it on a balance of 1. Reserve the credit
+        // here (keyed on generationId for idempotency); only generate if the
+        // reservation succeeds, and pass pre_charged so the job doesn't debit
+        // again (it refunds this reservation if generation fails).
+        const newBalance = await d.reservePhotoCredit(userId, generationId);
+        if (newBalance < 0) {
+          await log(`credit reservation failed — insufficient balance, text only`);
+          imageGenerating = false;
+          imageQuotaRemaining = 0;
+          // Retire the placeholder so the client doesn't wait on a photo that
+          // will never arrive.
+          d.failPlaceholder(placeholderId);
+        } else {
+          // Keep the decremented snapshot as the display value (contract
+          // unchanged); the reservation above is purely the authoritative gate.
+          pendingMessageId = placeholderId;
+          pendingGenerationId = generationId;
+          await log(`placeholder=${pendingMessageId}, reserved (bal=${newBalance}), firing generate-photo (no await)`);
 
-        // Drop legacy pre-start promises on the floor (they ran on the OLD
-        // single-worker model; the new model runs gen on its own worker).
-        if (menuPhotoPromise) menuPhotoPromise.catch(() => {});
-        if (earlyPhotoPromise) earlyPhotoPromise.catch(() => {});
+          // Drop legacy pre-start promises on the floor (they ran on the OLD
+          // single-worker model; the new model runs gen on its own worker).
+          if (menuPhotoPromise) menuPhotoPromise.catch(() => {});
+          if (earlyPhotoPromise) earlyPhotoPromise.catch(() => {});
 
-        d.firePhotoGen({
-          message_id: pendingMessageId,
-          character_id: characterId,
-          user_id: userId,
-          conversation_id: conversationId,
-          tier,
-          generation_id: generationId,
-          photo_tag: photoTag,
-          visual_identity: visualIdentity,
-          photo_request_subcategory: photoRequest?.subcategory ?? null,
-        });
+          d.firePhotoGen({
+            message_id: pendingMessageId,
+            character_id: characterId,
+            user_id: userId,
+            conversation_id: conversationId,
+            tier,
+            generation_id: generationId,
+            photo_tag: photoTag,
+            visual_identity: visualIdentity,
+            photo_request_subcategory: photoRequest?.subcategory ?? null,
+            pre_charged: true,
+          });
+        }
       }
     } else {
       await log(`quota exhausted — tag stripped, sending text only`);

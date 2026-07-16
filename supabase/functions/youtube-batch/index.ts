@@ -15,6 +15,7 @@
 // Auth: service_role only
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { isServiceRole } from "../_shared/is_service_role.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -26,6 +27,16 @@ Deno.serve(async (req) => {
   // Only allow POST (cron trigger) or GET (health check)
   if (req.method === "GET") {
     return new Response(JSON.stringify({ status: "ok", function: "youtube-batch" }), {
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  // Auth: cron-only. Reject anything not carrying the service-role key so the
+  // full-population YouTube refresh (Claude + YouTube quota) can't be triggered
+  // by anonymous callers.
+  if (!isServiceRole(req)) {
+    return new Response(JSON.stringify({ error: "Forbidden: internal use only" }), {
+      status: 403,
       headers: { "Content-Type": "application/json" },
     });
   }

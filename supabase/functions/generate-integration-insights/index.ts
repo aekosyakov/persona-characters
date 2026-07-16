@@ -804,13 +804,27 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { user_id, character_id, integration_type, force } = await req.json();
+    // ── Auth: derive the user from a verified JWT, never trust body user_id ──
+    // This endpoint returns a user's private integration data (calendar,
+    // YouTube, Twitch, music). Previously it read `user_id` from the body with
+    // no auth → anyone could read/delete another user's data (IDOR).
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return json({ error: "Missing authorization header" }, 401);
+    }
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const token = authHeader.replace("Bearer ", "");
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return json({ error: "Invalid or expired token" }, 401);
+    }
+    const user_id = user.id;
 
-    if (!user_id || !character_id || !integration_type) {
+    const { character_id, integration_type, force } = await req.json();
+
+    if (!character_id || !integration_type) {
       return json({ error: "Missing required fields" }, 400);
     }
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     // ── 1. Force: clear context caches so raw data re-fetches from APIs ──
     if (force && (integration_type === "youtube" || integration_type === "twitch")) {

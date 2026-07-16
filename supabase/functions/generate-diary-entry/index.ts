@@ -8,6 +8,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildAmbientContext } from "../_shared/ambient_context.ts";
 import { normalizeTier } from "../_shared/normalize_tier.ts";
+import { authHeaderIsServiceRole } from "../_shared/is_service_role.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -32,25 +33,6 @@ interface DiaryResult {
 // Flip this constant to true to bring the function back online.
 const DIARY_FEATURE_ACTIVE = false;
 
-/**
- * Check if the request is authenticated with a service-role key.
- * Supports direct key comparison AND JWT role claim check (for gateway-proxied calls).
- */
-function isServiceRole(authHeaderValue: string): boolean {
-  if (authHeaderValue === `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) return true;
-  const t = authHeaderValue.replace("Bearer ", "");
-  if (t) {
-    try {
-      const parts = t.split(".");
-      if (parts.length === 3) {
-        const payload = JSON.parse(atob(parts[1]));
-        if (payload.role === "service_role") return true;
-      }
-    } catch { /* ignore */ }
-  }
-  return false;
-}
-
 Deno.serve(async (req: Request) => {
   // Handle CORS preflight
   if (req.method === "OPTIONS") {
@@ -67,7 +49,7 @@ Deno.serve(async (req: Request) => {
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
     const _token = authHeader.replace("Bearer ", "");
-    const isBatchMode = isServiceRole(authHeader);
+    const isBatchMode = authHeaderIsServiceRole(authHeader);
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 

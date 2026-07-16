@@ -13,6 +13,7 @@ import {
   type SubscriptionTier,
 } from "../_shared/ritual_emit.ts";
 import { RITUAL_DEFINITIONS } from "../_shared/rituals.ts";
+import { isServiceRole } from "../_shared/is_service_role.ts";
 
 // Only daily_look ships today. weekly_playlist / friday_watchlist /
 // city_radar are paused (shipped:false in RITUAL_DEFINITIONS, no
@@ -49,7 +50,17 @@ interface RitualStats {
 const RITUALS = ["daily_look"] as const;
 type RitualKey = typeof RITUALS[number];
 
-Deno.serve(async (_req) => {
+Deno.serve(async (req) => {
+  // Auth: cron-only. Reject anything without the service-role key so ritual
+  // emission (Claude + image generation, up to 100 users/tick) can't be
+  // triggered by anonymous callers.
+  if (!isServiceRole(req)) {
+    return new Response(JSON.stringify({ error: "Forbidden: internal use only" }), {
+      status: 403,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
   const now = new Date();
 

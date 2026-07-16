@@ -15,6 +15,7 @@ import {
   logProactiveMessage,
 } from "../_shared/proactive_resolver.ts";
 import { PHOTO_DELIVERY } from "../_shared/config.ts";
+import { isServiceRole } from "../_shared/is_service_role.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -65,23 +66,6 @@ function isQuietHours(timezone: string | null): boolean {
 /**
  * Check if the request is authenticated with a service-role key.
  */
-function isServiceRole(req: Request): boolean {
-  const authHeader = req.headers.get("Authorization") ?? "";
-  if (authHeader === `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) return true;
-
-  const token = authHeader.replace("Bearer ", "");
-  if (token) {
-    try {
-      const parts = token.split(".");
-      if (parts.length === 3) {
-        const payload = JSON.parse(atob(parts[1]));
-        if (payload.role === "service_role") return true;
-      }
-    } catch { /* ignore */ }
-  }
-
-  return false;
-}
 
 interface PendingDelivery {
   id: string;
