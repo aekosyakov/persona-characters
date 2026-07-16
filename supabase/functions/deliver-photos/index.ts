@@ -200,6 +200,13 @@ Deno.serve(async (req: Request) => {
     let errors = 0;
     const photoDeliveredUsers = new Set<string>(); // max 1 per user per run
 
+    // Release an atomic claim (see below) so a pre-delivery failure retries on
+    // the next run instead of being lost.
+    const releasePhotoClaim = (id: string) =>
+      supabase.from("pending_photo_deliveries")
+        .update({ delivered: false, delivered_at: null })
+        .eq("id", id);
+
     for (const row of pendingRows as PendingDelivery[]) {
       if (delivered >= MAX_DELIVERIES_PER_RUN) break;
 
@@ -252,6 +259,25 @@ Deno.serve(async (req: Request) => {
         continue;
       }
 
+      // --- Atomic claim: flip delivered=false → true in a single UPDATE and
+      // only proceed if THIS run won the row. Prevents the double-send race
+      // where two overlapping cron runs both read delivered=false and both
+      // deliver (duplicate message + duplicate push). Pre-delivery failures
+      // release the claim so the row retries next run; post-insert failures
+      // keep it claimed so we never re-send an already-inserted message. ---
+      const { data: claimedRows, error: claimErr } = await supabase
+        .from("pending_photo_deliveries")
+        .update({ delivered: true, delivered_at: new Date().toISOString() })
+        .eq("id", row.id)
+        .eq("delivered", false)
+        .select("id");
+      if (claimErr || !claimedRows || claimedRows.length === 0) {
+        // Lost the claim to a concurrent run (or DB error) — skip silently.
+        skipped++;
+        continue;
+      }
+
+      let messageInserted = false;
       try {
         // --- 4a. Get or create conversation ---
         let conversationId: string | null = null;
@@ -278,6 +304,7 @@ Deno.serve(async (req: Request) => {
 
           if (convError || !newConv) {
             console.error(`Failed to create conversation for ${row.user_id}/${row.character_id}:`, convError);
+            await releasePhotoClaim(row.id); // pre-delivery failure → allow retry
             errors++;
             continue;
           }
@@ -354,9 +381,11 @@ Deno.serve(async (req: Request) => {
 
         if (msgError || !insertedMsg) {
           console.error(`Message insert failed for ${row.id}:`, msgError);
+          await releasePhotoClaim(row.id); // pre-delivery failure → allow retry
           errors++;
           continue;
         }
+        messageInserted = true;
 
         // --- 4d. Update conversation metadata ---
         const messageCount = existingConv?.message_count ?? 0;
@@ -369,12 +398,11 @@ Deno.serve(async (req: Request) => {
           })
           .eq("id", conversationId);
 
-        // --- 4e. Mark delivery as complete ---
+        // --- 4e. Stamp the delivered message id (delivered/delivered_at were
+        // already set by the atomic claim above). ---
         await supabase
           .from("pending_photo_deliveries")
           .update({
-            delivered: true,
-            delivered_at: new Date().toISOString(),
             delivery_message_id: insertedMsg.id,
           })
           .eq("id", row.id);
@@ -410,6 +438,9 @@ Deno.serve(async (req: Request) => {
         console.log(`Delivered photo ${row.image_id} to ${row.user_id} (${charName})`);
       } catch (pairError) {
         console.error(`Error delivering ${row.id}:`, pairError);
+        // Only release the claim if no message was inserted yet — otherwise
+        // the delivery already happened and re-releasing would double-send.
+        if (!messageInserted) await releasePhotoClaim(row.id);
         errors++;
       }
     }
@@ -425,6 +456,11 @@ Deno.serve(async (req: Request) => {
     let secretsSkipped = 0;
     let secretsErrors = 0;
     const secretDeliveredUsers = new Set<string>(); // max 1 per user per run
+
+    const releaseSecretClaim = (id: string) =>
+      supabase.from("secret_unlocks")
+        .update({ delivered: false, delivered_at: null })
+        .eq("id", id);
 
     const { data: pendingSecrets, error: secretsError } = await supabase
       .from("secret_unlocks")
@@ -507,6 +543,19 @@ Deno.serve(async (req: Request) => {
         continue;
       }
 
+      // --- Atomic claim (see photo loop above for rationale) ---
+      const { data: claimedSecret, error: secretClaimErr } = await supabase
+        .from("secret_unlocks")
+        .update({ delivered: true, delivered_at: new Date().toISOString() })
+        .eq("id", row.id)
+        .eq("delivered", false)
+        .select("id");
+      if (secretClaimErr || !claimedSecret || claimedSecret.length === 0) {
+        secretsSkipped++;
+        continue;
+      }
+
+      let secretMessageInserted = false;
       try {
         // --- Get or create conversation ---
         let conversationId: string | null = null;
@@ -532,6 +581,7 @@ Deno.serve(async (req: Request) => {
 
           if (convError || !newConv) {
             console.error(`Failed to create conversation for secret ${row.id}:`, convError);
+            await releaseSecretClaim(row.id);
             secretsErrors++;
             continue;
           }
@@ -548,6 +598,7 @@ Deno.serve(async (req: Request) => {
 
         if (!secretData) {
           console.error(`Secret data not found: ${row.character_id} #${row.secret_number}`);
+          await releaseSecretClaim(row.id);
           secretsErrors++;
           continue;
         }
@@ -611,9 +662,11 @@ Deno.serve(async (req: Request) => {
 
         if (msgError || !insertedMsg) {
           console.error(`Secret message insert failed for ${row.id}:`, msgError);
+          await releaseSecretClaim(row.id);
           secretsErrors++;
           continue;
         }
+        secretMessageInserted = true;
 
         // --- Update conversation metadata ---
         const messageCount = existingConv?.message_count ?? 0;
@@ -626,10 +679,8 @@ Deno.serve(async (req: Request) => {
           })
           .eq("id", conversationId);
 
-        // --- Mark delivered ---
+        // --- Stamp delivered message id (delivered/delivered_at set by claim) ---
         await supabase.from("secret_unlocks").update({
-          delivered: true,
-          delivered_at: new Date().toISOString(),
           delivery_message_id: insertedMsg.id,
         }).eq("id", row.id);
 
@@ -663,6 +714,7 @@ Deno.serve(async (req: Request) => {
         console.log(`Delivered secret #${row.secret_number} to ${row.user_id} (${charName})`);
       } catch (secretErr) {
         console.error(`Error delivering secret ${row.id}:`, secretErr);
+        if (!secretMessageInserted) await releaseSecretClaim(row.id);
         secretsErrors++;
       }
     }

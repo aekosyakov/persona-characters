@@ -341,14 +341,18 @@ Respond ONLY with a valid JSON array, no explanation.`;
       }
     }
 
-    // Delete duplicates
+    // Archive duplicates (soft-delete). The grouping comes from an LLM, so a
+    // hallucinated / over-broad group must never permanently destroy data:
+    // archiving drops the rows from active recall and the 50-cap (same effect
+    // as the cap-enforcement path at the top of this file) while keeping them
+    // restorable via restore_archived_memory.
     if (idsToDelete.length > 0) {
       await supabase
         .from("character_memories")
-        .delete()
+        .update({ archived_at: new Date().toISOString() })
         .in("id", idsToDelete);
 
-      console.log(`Merged ${idsToDelete.length} duplicate memories for ${memories[0].user_id}/${memories[0].character_id}`);
+      console.log(`Merged (archived) ${idsToDelete.length} duplicate memories for ${memories[0].user_id}/${memories[0].character_id}`);
     }
 
     return idsToDelete.length;
